@@ -121,6 +121,14 @@ let silentWavUrl: string | null = null
 
 const RESUME_TIMEOUT_MS = 180
 
+/** Dipicu tepat sebelum pemutaran dihentikan karena perpindahan aplikasi / reset AudioContext. */
+export const AUDIO_INTERRUPTED_EVENT = 'atum:audio-interrupted'
+
+function notifyInterrupted() {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new Event(AUDIO_INTERRUPTED_EVENT))
+}
+
 const isIosDevice = () =>
   typeof navigator !== 'undefined' &&
   (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
@@ -289,6 +297,7 @@ function resetAudioContext() {
   mediaSessionPrimed = false
   sessionEpoch += 1
   needsContextReset = false
+  notifyInterrupted()
   silence()
   if (musicWanted) music?.stop()
   resetDecodedVoice()
@@ -445,6 +454,7 @@ if (webAudio) {
     mediaSessionPrimed = false
     sessionEpoch += 1
     returnedFromBackground = true
+    notifyInterrupted()
     silence()
     if (musicWanted) music?.stop()
   }
@@ -562,6 +572,7 @@ function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
     return
   }
   const token = playToken
+  const epoch = sessionEpoch
   const onFallback = () => fallbackToMediaOrSpeech(text, slow, speaker, token)
   if (!isUsableContext(ctx)) {
     onFallback()
@@ -573,7 +584,7 @@ function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
     return
   }
   void clipBuffer(ctx, text, slow, speaker).then((clip) => {
-    if (token !== playToken) return
+    if (token !== playToken || epoch !== sessionEpoch) return
     if (clip) startClip(ctx, clip, undefined, onFallback)
     else onFallback()
   })
@@ -740,8 +751,9 @@ function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) 
       startClip(stepCtx, ready, next, onFallback)
       return
     }
+    const stepEpoch = sessionEpoch
     void clipBuffer(stepCtx, ref.text, ref.slow ?? false, ref.speaker).then((clip) => {
-      if (token !== playToken) return
+      if (token !== playToken || stepEpoch !== sessionEpoch) return
       if (clip) {
         startClip(stepCtx, clip, next, onFallback)
         return

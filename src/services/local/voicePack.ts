@@ -117,6 +117,7 @@ export const isVoiceIndexLoaded = isVoiceIndexReady
 
 /** Cache persisten browser untuk byte klip suara (termasuk request Range yang dilewati Service Worker). */
 const VOICE_CACHE = 'atum-voice-clips-v1'
+const MAX_SW_VOICE_PACK_BYTES = 2 * 1024 * 1024
 let cachePromise: Promise<Cache | null> | null = null
 
 function getCacheStorage(): CacheStorage | null {
@@ -296,10 +297,13 @@ async function clipBytes(
   const cached = await readCache(pack, offset, length)
   if (cached) return cached
   const url = packUrls.get(pack)
-  const whole = () =>
-    loadPack(pack).then((data) =>
-      data && data.byteLength >= offset + length ? data.slice(offset, offset + length) : null,
-    )
+  const whole = (persistSlice = false) =>
+    loadPack(pack).then((data) => {
+      if (!data || data.byteLength < offset + length) return null
+      const slice = data.slice(offset, offset + length)
+      if (persistSlice) writeCache(pack, offset, length, slice)
+      return slice
+    })
   const isSameOriginHttp = (() => {
     if (!url || url.startsWith('data:') || typeof window === 'undefined') return false
     try {
@@ -309,6 +313,9 @@ async function clipBytes(
       return false
     }
   })()
+  const needsSliceCache = () =>
+    (noRangePacks.has(pack) || (originIgnoresRange && isSameOriginHttp)) &&
+    !(packSize(pack) <= MAX_SW_VOICE_PACK_BYTES)
   if (
     ready.has(pack) ||
     noRangePacks.has(pack) ||
@@ -316,7 +323,7 @@ async function clipBytes(
     !url ||
     url.startsWith('data:')
   )
-    return whole()
+    return whole(needsSliceCache())
   const cachedPack = await readCachedPack(pack)
   if (cachedPack && cachedPack.byteLength >= offset + length)
     return cachedPack.slice(offset, offset + length)
@@ -324,7 +331,7 @@ async function clipBytes(
   for (let attempt = 0; attempt <= RANGE_RETRY_DELAYS_MS.length; attempt += 1) {
     if (attempt > 0) await pause(RANGE_RETRY_DELAYS_MS[attempt - 1]!)
     if (ready.has(pack) || noRangePacks.has(pack) || (originIgnoresRange && isSameOriginHttp))
-      return whole()
+      return whole(needsSliceCache())
     try {
       const response = await fetch(url, {
         headers: { Range: `bytes=${offset}-${offset + length - 1}` },

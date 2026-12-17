@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { expect, test } from './base.ts'
+import { flushStaleVoiceReload, scheduleStaleVoiceReload } from '../../src/lib/staleVoiceReload.ts'
 import { contentTranslator } from '../../src/services/local/contentLocale.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
 import { initialState } from '../../src/services/local/store.ts'
@@ -231,6 +232,7 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
   // dan fallback navigasi yang terkunci ke cache shell versi aktif.
   const stored: { cacheName: string; key: string }[] = []
   const matchCalls: { key: string; options?: { cacheName?: string } }[] = []
+  const posted: unknown[] = []
   const pending: Promise<unknown>[] = []
   let fetchImpl: (req: { url: string }) => Promise<Response>
   const listeners = new Map<string, (event: unknown) => void>()
@@ -239,6 +241,11 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
     Response,
     self: {
       location: { origin: 'https://atum.test' },
+      clients: {
+        get: async () => ({
+          postMessage: (msg: unknown) => posted.push(msg),
+        }),
+      },
       addEventListener: (type: string, fn: (event: unknown) => void) => listeners.set(type, fn),
     },
     caches: {
@@ -267,6 +274,7 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
     }
     let result!: Promise<Response>
     listeners.get('fetch')!({
+      clientId: 'client-1',
       request: {
         method: 'GET',
         headers: new Headers(),
@@ -290,6 +298,21 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
     new Response('<html>stale</html>', { status: 200, headers: { 'Content-Type': 'TEXT/HTML' } }),
   )
   expect(htmlRes.type).toBe('error')
+  expect(posted).toEqual([])
+
+  // Aset suara (voice-*.bin / index-*.json) yang dibalas HTML tetap mengembalikan error tanpa dicache,
+  // sekaligus memberi tahu tab lewat postMessage agar reload pemulihan tetap terpicu di balik SW.
+  const staleVoiceRes = await dispatchFetch(
+    '/assets/voice-0-abc.bin',
+    new Response('<html>stale</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+  )
+  expect(staleVoiceRes.type).toBe('error')
+  const staleIndexRes = await dispatchFetch(
+    '/assets/index-abc.json',
+    new Response('<html>stale</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+  )
+  expect(staleIndexRes.type).toBe('error')
+  expect(posted).toEqual([{ type: 'atum:stale-voice-asset' }, { type: 'atum:stale-voice-asset' }])
 
   const bigVoice = await dispatchFetch(
     '/assets/voice-1-abc.bin',
@@ -662,8 +685,13 @@ test('audioService: membuat ulang AudioContext dan mengklaim ulang audioSession 
     }
     const instances: FakeCtx[] = []
     const sessionChanges: string[] = []
+    let interruptedEvents = 0
     let sessionType = 'auto'
     let visibility: DocumentVisibilityState = 'visible'
+
+    window.addEventListener('atum:audio-interrupted', () => {
+      interruptedEvents += 1
+    })
 
     Object.defineProperty(document, 'visibilityState', {
       configurable: true,
@@ -734,12 +762,16 @@ test('audioService: membuat ulang AudioContext dan mengklaim ulang audioSession 
         __switchAudit: {
           instances: FakeCtx[]
           sessionChanges: string[]
+          readonly interruptedEvents: number
           setVisibility: (next: DocumentVisibilityState) => void
         }
       }
     ).__switchAudit = {
       instances,
       sessionChanges,
+      get interruptedEvents() {
+        return interruptedEvents
+      },
       setVisibility: (next) => {
         visibility = next
         document.dispatchEvent(new Event('visibilitychange'))
@@ -838,13 +870,76 @@ test('audioService: membuat ulang AudioContext dan mengklaim ulang audioSession 
   const afterTap2 = await page.evaluate(() => {
     const audit = (
       window as unknown as {
-        __switchAudit: { instances: { closed: boolean }[] }
+        __switchAudit: { instances: { closed: boolean }[]; interruptedEvents: number }
       }
     ).__switchAudit
     return {
       count: audit.instances.length,
       secondClosed: audit.instances[1]!.closed,
+      interrupted: audit.interruptedEvents,
     }
   })
-  expect(afterTap2).toEqual({ count: 3, secondClosed: true })
+  expect(afterTap2.count).toBe(3)
+  expect(afterTap2.secondClosed).toBe(true)
+  expect(afterTap2.interrupted).toBeGreaterThanOrEqual(2)
+})
+
+test('staleVoiceReload: menunda muat ulang di tengah sesi aktif dan menyalakannya saat keluar ke rute aman', () => {
+  let reloads = 0
+  const reload = () => {
+    reloads += 1
+  }
+  expect(scheduleStaleVoiceReload('/pelajaran/paw-01', reload)).toBe(false)
+  expect(reloads).toBe(0)
+  expect(flushStaleVoiceReload('/ujian/simulasi-n5')).toBe(false)
+  expect(reloads).toBe(0)
+  expect(flushStaleVoiceReload('/belajar')).toBe(true)
+  expect(reloads).toBe(1)
+  expect(flushStaleVoiceReload('/belajar')).toBe(false)
+  expect(reloads).toBe(1)
+  expect(scheduleStaleVoiceReload('/ujian/jlpt', reload)).toBe(true)
+  expect(reloads).toBe(2)
+})
+
+test('voicePack: tetap menyimpan potongan klip paket > 2 MB ke Cache Storage saat origin mengabaikan Range', async ({
+  page,
+}) => {
+  await page.goto('/mulai')
+  await expect(page.getByRole('button', { name: 'Mulai belajar', exact: true })).toBeVisible()
+
+  const pack0Ranges: (string | undefined)[] = []
+  // Pasang route setelah /mulai siap agar tidak mencegat modul Vite `voice-*.bin?import&url`.
+  await page.route('**/voice-*.bin*', async (route) => {
+    const req = route.request()
+    if (req.url().includes('?import')) return route.continue()
+    const headers = { ...req.headers() }
+    if (req.url().includes('voice-0.bin')) pack0Ranges.push(headers.range ?? headers.Range)
+    delete headers.range
+    delete headers.Range
+    await route.continue({ headers })
+  })
+  const beforeKeys = await page.evaluate(async () => {
+    await caches.delete('atum-voice-clips-v1')
+    const served = (p: string) => p
+    const { ensureVoiceIndex, clipRawBytes } = await import(
+      served('/src/services/local/voicePack.ts')
+    )
+    await ensureVoiceIndex()
+    // Paket 300 (0.47 MB) membalas 200 utuh untuk permintaan Range -> menandai originIgnoresRange.
+    await clipRawBytes('い', false, 'kana')
+    const cache = await caches.open('atum-voice-clips-v1')
+    const before = (await cache.keys()).length
+    // Paket 0 (3.55 MB > 2 MB, tidak dicache utuh oleh SW) tetap harus menyimpan potongan klip ke atum-voice-clips-v1.
+    await clipRawBytes('いいえ、まだです', true)
+    return before
+  })
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const cache = await caches.open('atum-voice-clips-v1')
+        return (await cache.keys()).length
+      }),
+    )
+    .toBeGreaterThan(beforeKeys)
+  expect(pack0Ranges.every((value) => !value)).toBe(true)
 })

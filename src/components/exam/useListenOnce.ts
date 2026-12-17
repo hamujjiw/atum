@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ListenStep } from '@/domain/examMode'
 import { audioService } from '@/services'
 
+const AUDIO_INTERRUPTED_EVENT = 'atum:audio-interrupted'
+
 /** Jeda sebelum rekaman pertama, antarbaris percakapan, dan antarpilihan yang diucapkan. */
 const LEAD_MS = 700
 const LINE_GAP_MS = 450
@@ -42,10 +44,14 @@ function playOnce(
   let settled = false
   let started = false
   let retried = false
+  let interruptRetried = false
+  let waitingForRetry = false
   let startTimer = 0
   let limitTimer = 0
   let blockedTimer = 0
   let gestureOff: (() => void) | null = null
+  let visOff: (() => void) | null = null
+  let interruptOff: (() => void) | null = null
   let off: () => void = () => {}
   let resolvePromise: () => void = () => {}
 
@@ -60,11 +66,20 @@ function playOnce(
     gestureOff = null
   }
 
+  const clearVis = () => {
+    visOff?.()
+    visOff = null
+  }
+
   const finish = () => {
     if (settled) return
     settled = true
+    waitingForRetry = false
     clearTimers()
     clearGesture()
+    clearVis()
+    interruptOff?.()
+    interruptOff = null
     off()
     onBlockedChange(false, null)
     resolvePromise()
@@ -86,23 +101,17 @@ function playOnce(
     limitTimer = window.setTimeout(timeoutFinish, maxDurationMs)
   }
 
-  const startPlayback = () => {
-    if (settled || started) return
-    if (!step.text.trim() || !audioService.supported) {
-      finish()
-      return
-    }
+  const waitForGestureRetry = () => {
+    if (settled || waitingForRetry) return
+    waitingForRetry = true
     clearTimers()
     clearGesture()
-    onBlockedChange(false, null)
-    startTimer = window.setTimeout(() => {
-      if (settled || started) return
-      if (!audioService.supported || retried) {
-        timeoutFinish()
-        return
+    const arm = () => {
+      if (settled || !waitingForRetry) return
+      const retry = () => {
+        waitingForRetry = false
+        startPlayback()
       }
-      retried = true
-      const retry = () => startPlayback()
       const onGesture = () => retry()
       for (const type of GESTURE_EVENTS)
         window.addEventListener(type, onGesture, { capture: true, once: true, passive: true })
@@ -112,13 +121,56 @@ function playOnce(
       }
       blockedTimer = window.setTimeout(timeoutFinish, BLOCKED_TIMEOUT_MS)
       onBlockedChange(true, retry)
+    }
+    if (document.visibilityState === 'hidden') {
+      clearVis()
+      const onVisible = () => {
+        if (document.visibilityState !== 'visible') return
+        clearVis()
+        arm()
+      }
+      document.addEventListener('visibilitychange', onVisible)
+      visOff = () => document.removeEventListener('visibilitychange', onVisible)
+      return
+    }
+    arm()
+  }
+
+  const startPlayback = () => {
+    if (settled || started) return
+    waitingForRetry = false
+    if (!step.text.trim() || !audioService.supported) {
+      finish()
+      return
+    }
+    clearTimers()
+    clearGesture()
+    clearVis()
+    onBlockedChange(false, null)
+    startTimer = window.setTimeout(() => {
+      if (settled || started || waitingForRetry) return
+      if (!audioService.supported || retried) {
+        timeoutFinish()
+        return
+      }
+      retried = true
+      waitForGestureRetry()
     }, START_TIMEOUT_MS)
     audioService.play(step.text, step.speaker ? { speaker: step.speaker } : undefined)
     if (audioService.isSpeaking()) markStarted()
   }
 
+  const onInterrupted = () => {
+    if (settled || waitingForRetry || interruptRetried) return
+    interruptRetried = true
+    started = false
+    waitForGestureRetry()
+  }
+
   const promise = new Promise<void>((resolve) => {
     resolvePromise = resolve
+    window.addEventListener(AUDIO_INTERRUPTED_EVENT, onInterrupted)
+    interruptOff = () => window.removeEventListener(AUDIO_INTERRUPTED_EVENT, onInterrupted)
     off = audioService.onSpeakingChange(() => {
       if (audioService.isSpeaking()) markStarted()
       else if (started) finish()

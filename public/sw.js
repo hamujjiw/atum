@@ -23,6 +23,8 @@ const MAX_RUNTIME_ENTRIES = 160
 const isHtml = (response) =>
   (response.headers.get('content-type') ?? '').toLowerCase().includes('text/html')
 const isVoicePack = (pathname) => /^\/assets\/voice-\d+[^/]*\.bin$/.test(pathname)
+const isVoiceAsset = (pathname) =>
+  isVoicePack(pathname) || /^\/assets\/index[^/]*\.json$/.test(pathname)
 
 function trimCache(cache) {
   if (typeof cache.keys !== 'function' || typeof cache.delete !== 'function') return
@@ -164,7 +166,16 @@ self.addEventListener('fetch', (event) => {
       caches.match(request).then((cached) => {
         if (cached && !isHtml(cached)) return cached
         return fetch(request).then((response) => {
-          if (isHtml(response)) return Response.error()
+          if (isHtml(response)) {
+            if (isVoiceAsset(url.pathname) && event.clientId && self.clients?.get) {
+              const notify = self.clients
+                .get(event.clientId)
+                .then((client) => client?.postMessage({ type: 'atum:stale-voice-asset' }))
+                .catch(() => {})
+              if (typeof event.waitUntil === 'function') event.waitUntil(notify)
+            }
+            return Response.error()
+          }
           if (response.ok && response.status === 200) {
             const lengthHeader = response.headers.get('content-length')
             const contentLength = lengthHeader ? Number(lengthHeader) : 0
