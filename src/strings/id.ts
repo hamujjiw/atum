@@ -2534,6 +2534,22 @@ export const t = {
       name: 'Barista Kissaten Retro',
       line: 'Topi kafe moka dan dasi kupu-kupu ceri. Kopi susu siap dituang.',
     },
+    roti: {
+      name: 'Pembuat Roti',
+      line: 'Baret melonpan emas dan celemek kayu manis. Baru keluar dari oven.',
+    },
+    pos: {
+      name: 'Kurir Surat',
+      line: 'Topi merah berpin amplop dan jaket biru langit. Semua surat sampai tepat waktu.',
+    },
+    taiyaki: {
+      name: 'Kedai Taiyaki',
+      line: 'Topi karamel berpita azuki dan celemek krem. Isiannya masih hangat.',
+    },
+    bento: {
+      name: 'Koki Bento',
+      line: 'Topi mint berpin onigiri dan baju krem rapi. Bekal siang paling gemes.',
+    },
     kimono: { name: 'Kimono', line: 'Sakura di kain, obi bersimpul. Anggun tapi tetap empuk.' },
     ninja: { name: 'Ninja', line: 'Tudung bulat dan syal berkibar. Diam-diam menggemaskan.' },
     yukata: {
@@ -2557,6 +2573,26 @@ export const t = {
       name: 'Gugur Daun Momiji',
       line: 'Baret maple berpin daun dan syal ginkgo. Musim gugur di Hiroshima.',
     },
+    persik: {
+      name: 'Ksatria Persik',
+      line: 'Baret persik berdaun mint dan jinbei lembut. Salam manis dari Okayama.',
+    },
+    pelabuhan: {
+      name: 'Pelancong Kobe',
+      line: 'Topi krem berpita biru dan mantel kancing emas. Jalan santai di tepi pelabuhan Kobe.',
+    },
+    takoyaki: {
+      name: 'Koki Takoyaki',
+      line: 'Topi jeruk berhias takoyaki bulat dan happi krem. Ceria khas jalanan Osaka.',
+    },
+    kitsune: {
+      name: 'Penjaga Kuil',
+      line: 'Topi kubah gading berlonceng emas dan hakama merah. Tenang di sudut Kyoto.',
+    },
+    shachihoko: {
+      name: 'Kastil Nagoya',
+      line: 'Topi atap giok berpuncak emas dan haori lembut. Megah ala Nagoya.',
+    },
     peri: { name: 'Peri', line: 'Mahkota bunga dan sayap bulat. Terbang pelan, mendarat empuk.' },
     kerajaan: {
       name: 'Kerajaan',
@@ -2569,6 +2605,18 @@ export const t = {
     hanabi: {
       name: 'Malam Kembang Api',
       line: 'Topi festival malam, yukata percikan emas, dan pita obi besar. Langit musim panas menyala.',
+    },
+    astronot: {
+      name: 'Penjelajah Bintang',
+      line: 'Topi visor berantena kembar dan jetpack mungil. Siap meluncur ke langit malam.',
+    },
+    sakura: {
+      name: 'Putri Sakura',
+      line: 'Baret bunga mekar, furisode berenda, dan pita obi besar. Musim semi ikut ke mana pun.',
+    },
+    awan: {
+      name: 'Penjaga Awan',
+      line: 'Baret awan empuk, tunik biru langit, dan sayap awan lembut. Nyaman buat melayang pelan.',
     },
     samurai: {
       name: 'Samurai',

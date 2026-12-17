@@ -27,6 +27,10 @@ const ORDER = [
   'yatai',
   'tsuyu',
   'kissaten',
+  'roti',
+  'pos',
+  'taiyaki',
+  'bento',
   'kimono',
   'ninja',
   'yukata',
@@ -35,10 +39,18 @@ const ORDER = [
   'penyihir',
   'matcha',
   'momiji',
+  'persik',
+  'pelabuhan',
+  'takoyaki',
+  'kitsune',
+  'shachihoko',
   'peri',
   'kerajaan',
   'bulan',
   'hanabi',
+  'astronot',
+  'sakura',
+  'awan',
   'samurai',
   'kaligrafer-kana',
 ]
@@ -185,6 +197,23 @@ function bow(cx, cy, s, fill, knot) {
   const L = `M${cx} ${cy} C${cx - 7 * s} ${cy - 8 * s} ${cx - 17 * s} ${cy - 6 * s} ${cx - 15 * s} ${cy + 1 * s} C${cx - 13 * s} ${cy + 8 * s} ${cx - 6 * s} ${cy + 6 * s} ${cx} ${cy} Z`
   const R = `M${cx} ${cy} C${cx + 7 * s} ${cy - 8 * s} ${cx + 17 * s} ${cy - 6 * s} ${cx + 15 * s} ${cy + 1 * s} C${cx + 13 * s} ${cy + 8 * s} ${cx + 6 * s} ${cy + 6 * s} ${cx} ${cy} Z`
   return shape(L, fill) + shape(R, fill) + dot(cx, cy, 3.4 * s, knot)
+}
+
+/** Bunga lima kelopak bulat berpusat (cx, cy). */
+function blossom(cx, cy, r, fill, core = C.butter, w = 1.6) {
+  const petals = [0, 72, 144, 216, 288]
+    .map((a) => {
+      const t = ((a - 90) * Math.PI) / 180
+      return dot(
+        fmt(cx + r * 0.68 * Math.cos(t)),
+        fmt(cy + r * 0.68 * Math.sin(t)),
+        fmt(r * 0.54),
+        fill,
+        w,
+      )
+    })
+    .join('')
+  return petals + dot(cx, cy, fmt(r * 0.42), core, 0)
 }
 
 const fmt = (n) => Number(n.toFixed(2))
@@ -856,6 +885,557 @@ const NEW = {
         `<rect x="115" y="200" width="10" height="10" rx="2.5" fill="#F7F0E2" stroke="${INK}" stroke-width="1.8"/>` +
         dot(120, 205, 2.1, '#D96F6C', 0),
     }),
+  },
+
+  // ---------- Batch 2: 12 set baru ----------
+
+  // Pembuat Roti: topi baret melonpan emas bergaris lembut; baju biskuit hangat, celemek kayu manis, bros melonpan.
+  roti: {
+    top: 24,
+    head:
+      shape('M86 58 C79 39 98 28 120 28 C142 28 161 39 154 58 Q120 66 86 58 Z', '#EFC88B', 3.6) +
+      // Goresan kotak-kotak lembut khas kulit melonpan.
+      line('M98 40 Q109 49 116 58', '#D1A05E', 1.6) +
+      line('M112 31 Q124 44 134 57', '#D1A05E', 1.6) +
+      line('M131 32 Q140 42 146 54', '#D1A05E', 1.6) +
+      line('M142 40 Q131 49 124 58', '#D1A05E', 1.6) +
+      line('M128 31 Q116 44 106 57', '#D1A05E', 1.6) +
+      line('M109 32 Q100 42 94 54', '#D1A05E', 1.6) +
+      shape('M89 53 Q120 60 151 53 Q153 58 150 62 Q120 69 90 62 Q87 58 89 53 Z', C.cream, 2.2) +
+      dot(120, 27, 4, C.cream, 2) +
+      shine(103, 37, 4.8, 2.2, -22),
+    body: body({
+      base: '#F7E3C6',
+      cuff: '#EED4B0',
+      seam: '#CFA97A',
+      front:
+        line('M98 186 Q100 178 104 171', INK, 5) +
+        line('M98 186 Q100 178 104 171', '#C88E65', 2.4) +
+        line('M142 186 Q140 178 136 171', INK, 5) +
+        line('M142 186 Q140 178 136 171', '#C88E65', 2.4) +
+        shape(
+          'M95 184 Q120 187.5 145 184 Q150 184 150 189 L151 209 Q151 214 145 214.5 Q120 216.5 95 214.5 Q89 214 89 209 L90 189 Q90 184 95 184 Z',
+          '#C88E65',
+          2.2,
+        ) +
+        dot(97, 189, 2.6, C.cream, 1.6) +
+        dot(143, 189, 2.6, C.cream, 1.6) +
+        // Saku bundar krem & roti melonpan mungil.
+        shape(
+          'M109 196 Q120 198 131 196 L130 206 C130 211 125 213 120 213 C115 213 110 211 110 206 Z',
+          C.cream,
+          1.8,
+        ) +
+        `<ellipse cx="120" cy="203.5" rx="6.2" ry="4.4" fill="#EFC88B" stroke="${INK}" stroke-width="1.6"/>` +
+        line('M116.5 200.5 L122.5 206.5 M123.5 200.5 L117.5 206.5', '#C88E65', 1.2) +
+        shine(82, 190, 4.4, 2.2, -55),
+    }),
+  },
+
+  // Kurir Surat: topi pos merah koral berpin amplop; jaket biru langit, kerah krem, tali tas selempang & kancing kuningan.
+  pos: {
+    top: 26,
+    head:
+      shape('M90 56 C87 38 102 30 120 30 C138 30 153 38 150 56 Q120 62 90 56 Z', '#E47E78', 3.6) +
+      shape('M91 50 Q120 55.5 149 50 L150 56 Q120 61.5 90 56 Z', C.cream, 2.2) +
+      shape('M88 57 Q120 64 152 57 Q146 65.5 120 67.5 Q94 65.5 88 57 Z', '#D46A64', 2.4) +
+      dot(120, 29, 3.2, C.butter, 1.8) +
+      // Pin amplop putih mungil bersegel koral.
+      `<rect x="111.5" y="38.5" width="17" height="11" rx="2.8" fill="${C.white}" stroke="${INK}" stroke-width="1.8"/>` +
+      line('M113 40 L120 45 L127 40', INK, 1.6) +
+      dot(120, 44.8, 1.8, '#E47E78', 0) +
+      shine(103, 39, 4.2, 2, -20),
+    body: body({
+      base: '#B4D6EE',
+      cuff: '#A3C9E5',
+      seam: '#7BA8C9',
+      front:
+        // Tali tas selempang merah koral mengarah ke amplop di sisi kanan.
+        shape('M90 172 Q96 170 101 175 L154 209 Q150 215 143 212 Z', '#E47E78', 2.2) +
+        // Kerah kemeja bulat krem.
+        shape('M120 180 C110 176 99 179 101 186 C103 192 113 191 120 185 Z', C.cream, 2) +
+        shape('M120 180 C130 176 141 179 139 186 C137 192 127 191 120 185 Z', C.cream, 2) +
+        dot(113, 195, 3.2, C.butter, 1.8) +
+        dot(113, 207, 3.2, C.butter, 1.8) +
+        // Amplop kecil menyembul di ujung tali selempang sisi kanan.
+        `<g transform="rotate(10 144 205)">` +
+        `<rect x="135" y="199" width="18" height="12" rx="2.8" fill="${C.white}" stroke="${INK}" stroke-width="1.8"/>` +
+        line('M136.5 200.5 L144 205.8 L151.5 200.5', INK, 1.5) +
+        dot(144, 205.6, 1.6, '#E47E78', 0) +
+        '</g>' +
+        shine(84, 192, 4.2, 2, -55),
+    }),
+  },
+
+  // Kedai Taiyaki: topi casquette karamel berpita azuki; baju azuki lembut, celemek krem, dan emblem taiyaki mungil.
+  taiyaki: {
+    top: 27,
+    head:
+      shape('M89 58 C85 41 101 32 120 32 C139 32 155 41 151 58 Q120 64 89 58 Z', '#DF9F68', 3.6) +
+      shape(
+        'M91 51 Q120 56.5 149 51 Q151 56.5 149 60 Q120 66 91 60 Q89 56.5 91 51 Z',
+        '#B87E8E',
+        2.2,
+      ) +
+      shape('M90 59 Q120 66 150 59 Q145 67 120 68.5 Q95 67 90 59 Z', '#CC8B54', 2.4) +
+      dot(120, 31, 3.2, '#B87E8E', 1.8) +
+      // Pin ikan taiyaki bundar keemasan di depan topi.
+      shape(
+        'M127 45 C127 41 121 39 116 41 C113 42.5 113 47.5 116 49 C121 51 127 49 127 45 Z',
+        '#F3C789',
+        1.8,
+      ) +
+      shape('M126 45 L131 41.5 Q132 45 131 48.5 Z', '#F3C789', 1.6) +
+      dot(117.5, 44.5, 1.1, INK, 0) +
+      shine(102, 41, 4.2, 2, -20),
+    body: body({
+      base: '#C88E9D',
+      cuff: '#BA7F8F',
+      seam: '#9B6070',
+      front:
+        line('M98 186 Q100 178 104 171', INK, 5) +
+        line('M98 186 Q100 178 104 171', C.cream, 2.4) +
+        line('M142 186 Q140 178 136 171', INK, 5) +
+        line('M142 186 Q140 178 136 171', C.cream, 2.4) +
+        shape(
+          'M96 184 Q120 187.5 144 184 Q149 184 149 189 L150 209 Q150 214 144 214.5 Q120 216.5 96 214.5 Q90 214 90 209 L91 189 Q91 184 96 184 Z',
+          C.cream,
+          2.2,
+        ) +
+        // Emblem taiyaki bulat di tengah celemek.
+        shape(
+          'M125 200 C125 194.5 117 192.5 111 195.5 C107.5 197.5 107.5 202.5 111 204.5 C117 207.5 125 205.5 125 200 Z',
+          '#DF9F68',
+          1.8,
+        ) +
+        shape('M124 200 L131 195.5 Q132.5 200 131 204.5 Z', '#DF9F68', 1.8) +
+        dot(113, 199.2, 1.3, INK, 0) +
+        line('M118 197.5 Q120 200 118 202.5', '#B97843', 1.4) +
+        line(
+          'M93 210 Q100 206 107 210 Q114 206 121 210 Q128 206 135 210 Q142 206 147 210',
+          '#DF9F68',
+          1.8,
+        ) +
+        shine(82, 190, 4.4, 2.2, -55),
+    }),
+  },
+
+  // Koki Bento: topi koki mint mengembang berpin onigiri; baju krem kotak mint tipis, pita koral, dan saku mint.
+  bento: {
+    top: 12,
+    head:
+      shape(
+        'M96 52 C86 46 88 30 101 32 C100 18 115 13 122 20 C129 12 145 18 140 32 C153 31 154 46 144 52 Z',
+        '#A4D8B9',
+        3.6,
+      ) +
+      line('M109 30 Q111 40 110 50', '#7EBA97', 1.7) +
+      line('M120 27 V51', '#7EBA97', 1.6) +
+      line('M131 30 Q129 40 130 50', '#7EBA97', 1.7) +
+      shape(
+        'M94 50 Q120 56 146 50 Q148 56 146 61.5 Q120 67.5 94 61.5 Q92 56 94 50 Z',
+        C.white,
+        2.2,
+      ) +
+      // Pin onigiri bundar putih berbungkus nori duduk rapi di pita topi.
+      shape(
+        'M120 45 C124.8 45 130.5 52.5 129.2 57 C128 60.2 112 60.2 110.8 57 C109.5 52.5 115.2 45 120 45 Z',
+        C.white,
+        1.9,
+      ) +
+      `<rect x="116" y="53.4" width="8" height="6" rx="1.6" fill="#4E5955" stroke="${INK}" stroke-width="1.3"/>` +
+      dot(120, 50.2, 1.7, '#F29A9B', 0) +
+      shine(104, 28, 4.4, 2.2, -25),
+    body: body({
+      base: '#FFF6DC',
+      cuff: '#F5E9C5',
+      seam: '#D6C493',
+      motif: {
+        size: 14,
+        tile:
+          '<rect x="0" y="0" width="14" height="2.4" fill="#D5EEDB"/>' +
+          '<rect x="0" y="0" width="2.4" height="14" fill="#D5EEDB"/>',
+      },
+      front:
+        // Saku celemek pinggang hijau mint berenda lembut.
+        shape('M72 199 Q120 207 168 199 L170 214 Q120 220 70 214 Z', '#A4D8B9', 2.2) +
+        line('M74 201 Q120 208.5 166 201', C.white, 2.2) +
+        // Kerah putih kecil & dasi pita koral tamago.
+        shape('M120 180 C111 177 102 180 104 186 C106 190 114 189 120 185 Z', C.white, 1.8) +
+        shape('M120 180 C129 177 138 180 136 186 C134 190 126 189 120 185 Z', C.white, 1.8) +
+        bow(120, 187, 0.78, '#F4A29A', '#E58980') +
+        dot(102, 208, 2.6, C.white, 1.6) +
+        dot(138, 208, 2.6, C.white, 1.6),
+    }),
+  },
+
+  // Ksatria Persik (Okayama): baret buah persik berdaun mint kembar; jinbei persik berlapis mint, obi emas & emblem persik.
+  persik: {
+    top: 15,
+    head:
+      shape('M88 57 C82 40 99 28 120 28 C141 28 158 40 152 57 Q120 66 88 57 Z', '#FCB5B0', 3.6) +
+      // Semburat rona persik lembut di puncak.
+      `<ellipse cx="120" cy="40" rx="22" ry="11" fill="#F28C88" opacity=".45"/>` +
+      line('M120 29 Q124 44 120 57', '#DF7875', 1.7) +
+      // Dua daun mint bulat di puncak baret.
+      shape('M119 29 C109 27 104 19 111 18 C117 18 120 24 119 29 Z', '#A7DFB9', 2) +
+      shape('M121 29 C131 27 136 19 129 18 C123 18 120 24 121 29 Z', '#A7DFB9', 2) +
+      dot(120, 28.5, 2.4, '#7EBE94', 1.4) +
+      shine(103, 41, 4.6, 2.2, -22),
+    body: body({
+      base: '#FAC4C0',
+      cuff: '#F2B2AD',
+      seam: '#D58782',
+      front:
+        // Kerah silang jinbei krem & lapisan mint lembut.
+        shape('M102 171 Q120 183 138 171 Q128 189 120 196 Q112 189 102 171 Z', C.cream, 2) +
+        shape('M137 171 Q130 185 117 195 Q113 192 112 188 Q124 181 129 171 Z', '#A7DFB9', 2) +
+        shape('M103 171 Q111 188 128 200 Q132 198 134 194 Q119 186 111 171 Z', '#A7DFB9', 2) +
+        // Obi mentega mulai y 198 dengan emblem persik mungil.
+        shape(
+          'M65 198 Q120 206.5 175 198 Q176 202.5 175 207 Q120 215.5 65 207 Q64 202.5 65 198 Z',
+          C.butter,
+          2.2,
+        ) +
+        line('M67 202.5 Q120 211 173 202.5', '#F59F92', 1.8) +
+        dot(120, 205, 5.2, '#F59F92', 1.8) +
+        shape('M119.5 199.5 C115.5 197.5 115 194 119 195.5 Z', '#A7DFB9', 1.2) +
+        shape('M120.5 199.5 C124.5 197.5 125 194 121 195.5 Z', '#A7DFB9', 1.2) +
+        shine(84, 190, 4.4, 2.2, -55),
+    }),
+  },
+
+  // Pelancong Kobe (Kobe): topi cloche krem berpita biru batu & pin emas; mantel pelabuhan biru batu, kerah capelet krem, pita mawar.
+  pelabuhan: {
+    top: 26,
+    head:
+      shape('M96 55 C94 38 106 30 120 30 C134 30 146 38 144 55 Z', C.cream, 3.6) +
+      shape('M95 45.5 Q120 50.5 145 45.5 L146 53.5 Q120 58 94 53.5 Z', '#7095AC', 2.2) +
+      shape(
+        'M82 56 Q120 49 158 56 Q162 63 151 65.5 Q120 70.5 89 65.5 Q78 63 82 56 Z',
+        C.cream,
+        3.6,
+      ) +
+      line('M90 60 Q120 56 150 60', '#E2D0B8', 1.4) +
+      bow(135, 48.5, 0.56, '#E69AA8', C.butter) +
+      shine(107, 38, 4.4, 2.1, -20),
+    body: body({
+      base: '#87ACC2',
+      cuff: '#789EB5',
+      seam: '#567B91',
+      front:
+        // Kerah capelet pelabuhan krem lembut.
+        shape(
+          'M74 173 Q120 183 166 173 Q165 186 146 190 Q133 193 120 187 Q107 193 94 190 Q75 186 74 173 Z',
+          C.cream,
+          2.2,
+        ) +
+        bow(120, 187, 0.85, '#E69AA8', '#D38291') +
+        // Kancing ganda mentega-emas klasik.
+        dot(109, 198, 3.2, C.butter, 1.8) +
+        dot(131, 198, 3.2, C.butter, 1.8) +
+        dot(109, 209, 3.2, C.butter, 1.8) +
+        dot(131, 209, 3.2, C.butter, 1.8) +
+        line('M68 212 Q120 219.5 172 212', C.cream, 3.4),
+    }),
+  },
+
+  // Koki Takoyaki (Osaka): topi casquette jeruk hangat berpin takoyaki bulat; happi krem berlapel jeruk & sabuk cokelat hangat.
+  takoyaki: {
+    top: 16,
+    head:
+      shape('M89 58 C86 42 101 33 120 33 C139 33 154 42 151 58 Q120 64 89 58 Z', '#F29A63', 3.6) +
+      shape(
+        'M92 52 Q120 57.5 148 52 Q150 57.5 148 61 Q120 66.5 92 61 Q90 57.5 92 52 Z',
+        '#FFF0D2',
+        2.2,
+      ) +
+      shape('M90 59 Q120 66 150 59 Q145 67 120 68.5 Q95 67 90 59 Z', '#DF834B', 2.4) +
+      // Hiasan bola takoyaki bundar gemes di puncak topi.
+      dot(120, 29, 9.6, '#E09A60', 3) +
+      shape(
+        'M111.5 28 C113 21.5 127 21.5 128.5 28 Q125 31 122 28.5 Q119 31.5 116 28.5 Q113.5 30.5 111.5 28 Z',
+        '#9A6347',
+        1.6,
+      ) +
+      line('M114 25 Q117 22.5 120 25 Q123 22.5 126 25', '#FFF2CC', 1.5) +
+      dot(118, 26.8, 0.9, '#8CC7A1', 0) +
+      dot(122.5, 26.6, 0.9, '#8CC7A1', 0) +
+      shine(103, 42, 4, 1.9, -20),
+    body: body({
+      base: '#FFF1D0',
+      cuff: '#F5E2B6',
+      seam: '#D6B97E',
+      front:
+        // Lapel happi tegak warna jeruk hangat bertitik krem.
+        shape('M103 171 Q101 194 103 216 L113 216 Q111 194 113 171 Z', '#F29A63', 2.2) +
+        shape('M137 171 Q139 194 137 216 L127 216 Q129 194 127 171 Z', '#F29A63', 2.2) +
+        [182, 190, 208]
+          .map((y) => dot(108, y, 1.4, '#FFF1D0', 0) + dot(132, y, 1.4, '#FFF1D0', 0))
+          .join('') +
+        // Sabuk obi cokelat saus hangat mulai y 198.
+        shape(
+          'M65 198 Q120 206.5 175 198 Q176 202.5 175 207 Q120 215.5 65 207 Q64 202.5 65 198 Z',
+          '#B87449',
+          2.2,
+        ) +
+        // Medali takoyaki kecil di tengah sabuk.
+        dot(120, 205, 5.2, '#E09A60', 1.8) +
+        line('M116.5 203.8 Q118.5 201.8 120 203.8 Q121.5 201.8 123.5 203.8', '#FFF2CC', 1.4) +
+        shine(82, 190, 4.4, 2.2, -55),
+    }),
+  },
+
+  // Penjaga Kuil (Kyoto): topi kubah kuil gading berpinggir merah tua & lonceng emas; kimono gading berkerah & hakama merah tua.
+  kitsune: {
+    top: 19,
+    head:
+      shape('M92 58 C90 36 102 24 120 24 C138 24 150 36 148 58 Q120 65 92 58 Z', '#FFF8F0', 3.6) +
+      // Pita silang tipis & simpul kuil di belakang lonceng suzu.
+      line('M98 42 Q120 48 142 42', '#E8746B', 2.2) +
+      shape(
+        'M91 50 Q120 56 149 50 Q151 56.5 148 61 Q120 67.5 92 61 Q89 56.5 91 50 Z',
+        '#E8746B',
+        2.4,
+      ) +
+      line('M94 55.5 Q120 61 146 55.5', C.butter, 2.2) +
+      // Pom kecil mentega di tepi topi & pita + lonceng suzu emas di tengah.
+      dot(90, 56, 4.4, C.butter, 1.8) +
+      dot(150, 56, 4.4, C.butter, 1.8) +
+      bow(120, 39, 0.58, '#E8746B', '#E8746B') +
+      dot(120, 44, 4.8, C.butter, 1.8) +
+      line('M117 44 H123', INK, 1.4) +
+      dot(120, 44, 1.2, INK, 0) +
+      shine(105, 34, 3.8, 1.9, -25),
+    body: body({
+      base: '#FFF6EB',
+      cuff: '#F3E6D5',
+      seam: '#D2BEA6',
+      front:
+        // Kerah silang kimono merah vermilion.
+        shape('M140 171 Q134 186 122 195 Q118 193 116 189 Q128 182 132 171 Z', '#E8746B', 2) +
+        shape('M100 171 Q108 189 126 200 Q130 198 132 194 Q117 187 109 171 Z', '#E8746B', 2) +
+        // Bagian bawah gaya hakama merah vermilion mulai y 198.
+        shape('M65 198 Q120 206.5 175 198 L175 218 Q120 222 65 218 Z', '#E8746B', 2.2) +
+        line(
+          'M90 203 L88 217 M104 205 L103 218 M136 205 L137 218 M150 203 L152 217',
+          '#CF5C53',
+          1.5,
+        ) +
+        line('M67 202 Q120 210 173 202', C.butter, 2.8) +
+        dot(120, 206, 4.4, C.butter, 1.8) +
+        line('M117.2 206 H122.8', INK, 1.3),
+    }),
+  },
+
+  // Kastil Nagoya (Nagoya): topi atap giok berhias puncak emas melengkung; haori giok, kerah gading, obi emas & simpul koral.
+  shachihoko: {
+    top: 11,
+    head:
+      shape('M93 56 C91 37 104 28 120 28 C136 28 149 37 147 56 Z', '#82C8C6', 3.6) +
+      line('M107 32 Q105 43 106 53', '#60A8A6', 1.6) +
+      line('M120 29 V54', '#60A8A6', 1.6) +
+      line('M133 32 Q135 43 134 53', '#60A8A6', 1.6) +
+      // Pinggiran atap melengkung lembut krem-emas.
+      shape(
+        'M82 56 Q120 49 158 56 Q162 62 151 64.5 Q120 69.5 89 64.5 Q78 62 82 56 Z',
+        '#F7EFE0',
+        3.2,
+      ) +
+      line('M88 59.5 Q120 55.5 152 59.5', '#82C8C6', 2.2) +
+      // Puncak hiasan shachihoko emas membulat berujung bola.
+      shape(
+        'M113 30 C110 22 117 16 123 18 C127 19.5 126 24 123 25 C126 26 128 28.5 127 30 Z',
+        C.butter,
+        2.2,
+      ) +
+      dot(123, 17, 4, C.butter, 1.8) +
+      dot(120, 41.5, 3.2, C.butter, 1.6) +
+      shine(103, 39, 4.2, 2, -20),
+    body: body({
+      base: '#82C8C6',
+      cuff: '#72BCBC',
+      seam: '#529B9B',
+      motif: {
+        size: 16,
+        tile: '<circle cx="8" cy="8" r="2.1" fill="#FBE6AA"/><circle cx="1" cy="1" r="1.1" fill="#FFFFFF"/>',
+      },
+      front:
+        shape('M140 171 Q134 186 122 195 Q118 193 116 189 Q128 182 132 171 Z', '#F7EFE0', 2) +
+        shape('M100 171 Q108 189 126 200 Q130 198 132 194 Q117 187 109 171 Z', '#F7EFE0', 2) +
+        shape(
+          'M65 198 Q120 206.5 175 198 Q176 202.5 175 207 Q120 215.5 65 207 Q64 202.5 65 198 Z',
+          C.butter,
+          2.2,
+        ) +
+        line('M67 202.5 Q120 211 173 202.5', '#E88A7E', 2) +
+        bow(120, 205, 0.72, '#E88A7E', '#D47266'),
+    }),
+  },
+
+  // Penjelajah Bintang (Langka): topi kadet antariksa bervisor & antena kembar; baju putih berlapis biru, panel bintang & jetpack belakang.
+  astronot: {
+    top: 8,
+    head:
+      // Dua antena mungil berujung bola mentega.
+      line('M106 34 Q102 24 100 18', INK, 2.4) +
+      dot(100, 17, 4.2, C.butter, 2) +
+      line('M134 34 Q138 24 140 18', INK, 2.4) +
+      dot(140, 17, 4.2, C.butter, 2) +
+      // Kubah topi putih mutiara duduk di antara telinga.
+      shape('M90 58 C86 38 101 28 120 28 C139 28 154 38 150 58 Q120 66 90 58 Z', '#F4F7FC', 3.6) +
+      // Visor kacamata biru langit membulat naik di dahi topi.
+      shape(
+        'M97 49 C96 40 107 36 120 36 C133 36 144 40 143 49 Q142 56 120 57 Q98 56 97 49 Z',
+        '#8FD0F5',
+        2.4,
+      ) +
+      shine(109, 43, 5.2, 2, -16, '.75') +
+      dot(132, 46, 1.8, C.white, 0) +
+      dot(90, 52, 4.8, '#F4A28C', 2) +
+      dot(150, 52, 4.8, '#F4A28C', 2),
+    body: body({
+      base: '#F4F7FC',
+      cuff: '#E4ECF6',
+      seam: '#B5C5DC',
+      front:
+        // Kerah cincin biru langit.
+        shape(
+          'M88 172 Q120 184 152 172 Q154 178 150 182 Q120 193 90 182 Q86 178 88 172 Z',
+          '#8FD0F5',
+          2.2,
+        ) +
+        // Panel kendali dada dengan bintang mentega & tombol koral.
+        `<rect x="106" y="187" width="28" height="14" rx="4.5" fill="#DCEBFB" stroke="${INK}" stroke-width="1.8"/>` +
+        star(114.5, 194, 3.8, C.butter, 1.2) +
+        dot(124, 192.5, 2.1, '#F4A28C', 1.1) +
+        dot(128.5, 196, 1.8, '#8FD0F5', 1.1) +
+        // Sabuk koral lembut mulai y 201.
+        shape(
+          'M66 201 Q120 209 174 201 Q175 204.5 174 208 Q120 216 66 208 Q65 204.5 66 201 Z',
+          '#F4A28C',
+          2.2,
+        ) +
+        `<rect x="114" y="202.5" width="12" height="8" rx="2.6" fill="${C.butter}" stroke="${INK}" stroke-width="1.8"/>`,
+    }),
+    back:
+      // Dua tabung jetpack mungil membulat mengintip lebih lebar dengan percikan lembut.
+      shape('M46 202 C43 213 51 219 57 214 C62 218 67 212 63 202 Z', C.butter, 2.8) +
+      shape('M194 202 C197 213 189 219 183 214 C178 218 173 212 177 202 Z', C.butter, 2.8) +
+      shape('M50 201 C49 208 54 212 57.5 208 C61 210 62 205 60 201 Z', '#F4A28C', 1.6) +
+      shape('M190 201 C191 208 186 212 182.5 208 C179 210 178 205 180 201 Z', '#F4A28C', 1.6) +
+      `<rect x="44" y="171" width="23" height="33" rx="10.5" fill="#8FD0F5" stroke="${INK}" stroke-width="3.6"/>` +
+      `<rect x="173" y="171" width="23" height="33" rx="10.5" fill="#8FD0F5" stroke="${INK}" stroke-width="3.6"/>` +
+      line('M47 188 H64 M176 188 H193', '#F4F7FC', 3.4) +
+      shine(51, 179, 3.2, 1.6, -30) +
+      shine(181, 179, 3.2, 1.6, -30),
+  },
+
+  // Putri Sakura (Langka): baret mawar bermahkota bunga sakura mekar; furisode merah muda berenda & pita obi kelopak besar belakang.
+  sakura: {
+    top: 16,
+    head:
+      shape('M86 58 C80 41 98 31 120 31 C142 31 160 41 154 58 Q120 66 86 58 Z', '#F4A5C2', 3.6) +
+      line('M90 54 Q120 61 150 54', '#DF86A8', 1.8) +
+      // Daun mint lembut & bunga sakura mekar 5 kelopak di puncak.
+      shape('M111 33 C101 30 98 22 106 21 C112 21 114 28 111 33 Z', C.mint, 1.8) +
+      shape('M129 33 C139 30 142 22 134 21 C128 21 126 28 129 33 Z', C.mint, 1.8) +
+      blossom(120, 31, 9.5, '#FFE4EE', C.butter, 1.8) +
+      dot(145, 51, 3.2, '#FFE4EE', 1.6) +
+      dot(150, 56, 2.4, C.butter, 1.4) +
+      shine(102, 43, 4.4, 2, -20),
+    body: body({
+      base: '#FFEAF2',
+      cuff: '#F8DCE7',
+      seam: '#E1AFC2',
+      hem: 'lace',
+      motif: {
+        size: 16,
+        tile:
+          '<ellipse cx="4" cy="5" rx="2.4" ry="1.5" fill="#F4A5C2" transform="rotate(-25 4 5)"/>' +
+          '<ellipse cx="12" cy="12" rx="2.2" ry="1.4" fill="#F4A5C2" transform="rotate(30 12 12)"/>',
+      },
+      front:
+        // Kerah silang ganda mawar lembut & krem.
+        shape('M140 171 Q134 186 122 195 Q118 193 116 189 Q128 182 132 171 Z', '#F08EB3', 2) +
+        shape('M100 171 Q108 189 126 200 Q130 198 132 194 Q117 187 109 171 Z', '#F08EB3', 2) +
+        // Obi mawar mulai y 198 dengan bunga sakura di tengah.
+        shape(
+          'M65 198 Q120 206.5 175 198 Q176 202.5 175 207 Q120 215.5 65 207 Q64 202.5 65 198 Z',
+          '#F08EB3',
+          2.2,
+        ) +
+        line('M67 202.5 Q120 211 173 202.5', C.butter, 2) +
+        blossom(120, 206, 5.2, '#FFE4EE', C.butter, 1.4),
+    }),
+    back:
+      // Pita obi kelopak sakura besar mengintip di belakang.
+      shape('M75 189 C53 171 34 183 39 199 C44 212 61 212 75 201 Z', '#F08EB3', 3.6) +
+      shape('M75 200 C59 204 48 215 55 221 C63 225 74 215 78 206 Z', '#F8C1D6', 3.2) +
+      shape('M165 189 C187 171 206 183 201 199 C196 212 179 212 165 201 Z', '#F08EB3', 3.6) +
+      shape('M165 200 C181 204 192 215 185 221 C177 225 166 215 162 206 Z', '#F8C1D6', 3.2) +
+      dot(50, 193, 2.4, C.butter, 0) +
+      dot(190, 193, 2.4, C.butter, 0) +
+      shine(52, 186, 3.6, 1.7, -25) +
+      shine(188, 186, 3.6, 1.7, 25),
+  },
+
+  // Penjaga Awan (Langka): baret awan putih mengembang berbintang; tunik biru langit berenda, kerah awan & sayap awan belakang.
+  awan: {
+    top: 15,
+    head:
+      shape(
+        'M88 57 C79 52 82 37 94 37 C95 25 110 20 119 27 C126 17 144 21 144 36 C157 36 161 52 152 57 Q120 66 88 57 Z',
+        '#FFFFFF',
+        3.6,
+      ) +
+      shape(
+        'M90 54 Q120 61 150 54 Q152 58.5 149 62 Q120 69 91 62 Q88 58.5 90 54 Z',
+        '#A9CCF5',
+        2.2,
+      ) +
+      line('M98 44 Q106 49 114 44 M126 42 Q134 47 142 42', '#CFE3FA', 1.8) +
+      star(132, 34, 4.6, C.butter, 1.6) +
+      dot(106, 35, 1.8, '#A9CCF5', 0) +
+      shine(110, 29, 4.6, 2.2, -20),
+    body: body({
+      base: '#AED2F7',
+      cuff: '#9DC4EE',
+      seam: '#76A2D4',
+      hem: 'lace',
+      motif: {
+        size: 18,
+        tile:
+          '<circle cx="5" cy="6" r="2.2" fill="#FFFFFF"/><circle cx="8" cy="6.6" r="1.7" fill="#FFFFFF"/>' +
+          '<circle cx="14" cy="14" r="1.5" fill="#FFFFFF"/>',
+      },
+      front:
+        // Kerah awan putih empuk bergelombang.
+        shape(
+          'M78 173 Q120 183 162 173 Q164 182 154 186 C148 190 138 190 133 185 C127 192 113 192 107 185 C102 190 92 190 86 186 Q76 182 78 173 Z',
+          '#FFFFFF',
+          2.2,
+        ) +
+        bow(120, 191, 0.8, C.butter, '#F2CF78') +
+        star(120, 206, 5, C.butter, 1.8) +
+        shine(84, 196, 4.2, 2, -55),
+    }),
+    back:
+      // Sepasang sayap awan putih gembul di belakang.
+      shape(
+        'M80 172 C70 156 50 158 48 171 C36 173 35 190 47 195 C47 207 64 213 76 205 L84 190 Z',
+        '#FFFFFF',
+        3.6,
+      ) +
+      shape(
+        'M160 172 C170 156 190 158 192 171 C204 173 205 190 193 195 C193 207 176 213 164 205 L156 190 Z',
+        '#FFFFFF',
+        3.6,
+      ) +
+      line('M52 184 Q59 190 67 186', '#CFE3FA', 2.4) +
+      line('M188 184 Q181 190 173 186', '#CFE3FA', 2.4) +
+      dot(56, 173, 2, C.butter, 0) +
+      dot(184, 173, 2, C.butter, 0),
   },
 }
 

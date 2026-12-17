@@ -440,42 +440,97 @@ test('koban: saldo dihitung dari koban lama, koban baru, bonus, dan yang dibelan
   expect(balance(emptyCloset())).toBe(0)
 })
 
-test('katalog set: 23 set, tingkat, kota, dan harga', () => {
+test('katalog set: 35 set, tingkat, kota, dan harga', () => {
   const ids = CATALOG.map((entry) => entry.id)
-  expect(ids).toHaveLength(23)
-  expect(new Set(ids).size).toBe(23)
+  expect(ids).toHaveLength(35)
+  expect(new Set(ids).size).toBe(35)
   expect([...ids].sort()).toEqual([...SETS].sort())
   for (const entry of CATALOG) expect(isSet(entry.id) && entry.available).toBe(true)
-  expect(availableIds()).toHaveLength(23)
+  expect(availableIds()).toHaveLength(35)
   expect(priceOf(catalogEntry('kerja')!)).toBe(150)
   expect(priceOf(catalogEntry('yatai')!)).toBe(150)
   expect(priceOf(catalogEntry('tsuyu')!)).toBe(150)
   expect(priceOf(catalogEntry('kissaten')!)).toBe(150)
+  expect(priceOf(catalogEntry('roti')!)).toBe(150)
   expect(priceOf(catalogEntry('kimono')!)).toBe(300)
   expect(priceOf(catalogEntry('matcha')!)).toBe(300)
   expect(priceOf(catalogEntry('momiji')!)).toBe(300)
+  expect(priceOf(catalogEntry('persik')!)).toBe(300)
   expect(priceOf(catalogEntry('peri')!)).toBe(600)
   expect(priceOf(catalogEntry('hanabi')!)).toBe(600)
+  expect(priceOf(catalogEntry('astronot')!)).toBe(600)
   expect(priceOf(catalogEntry('samurai')!)).toBe(0)
   expect(priceOf(catalogEntry('kaligrafer-kana')!)).toBe(0)
-  // 21 set dijual dengan total 6.150 koban: 9 Biasa (1.350), 8 Spesial (2.400), 4 Langka (2.400).
+  // 33 set dijual dengan total 10.050 koban: 13 Biasa (1.950), 13 Spesial (3.900), 7 Langka (4.200).
   const sold = CATALOG.filter((entry) => entry.tier !== 'eksklusif')
-  expect(sold).toHaveLength(21)
-  expect(sold.reduce((sum, entry) => sum + priceOf(entry), 0)).toBe(6150)
+  expect(sold).toHaveLength(33)
+  expect(sold.reduce((sum, entry) => sum + priceOf(entry), 0)).toBe(10050)
   // Toko menampilkan set umum + kota yang sudah terbuka, tanpa set eksklusif.
   const shop = (cities: string[]) =>
     CATALOG.filter((entry) => inShop(entry, cities)).map((entry) => entry.id)
-  expect(shop(['fukuoka'])).toHaveLength(20)
+  expect(shop(['fukuoka'])).toHaveLength(27)
   expect(shop(['fukuoka'])).toContain('yatai')
   expect(shop(['fukuoka'])).not.toContain('momiji')
+  expect(shop(['fukuoka'])).not.toContain('persik')
   expect(shop(['fukuoka'])).not.toContain('samurai')
   expect(shop(['fukuoka'])).not.toContain('kaligrafer-kana')
-  expect(shop(['fukuoka', 'hiroshima'])).toHaveLength(21)
+  expect(shop(['fukuoka', 'hiroshima'])).toHaveLength(28)
   expect(shop(['fukuoka', 'hiroshima'])).toContain('momiji')
+  expect(
+    shop(['fukuoka', 'hiroshima', 'okayama', 'kobe', 'osaka', 'kyoto', 'nagoya']),
+  ).toHaveLength(33)
   expect(catalogEntry('yatai')).toMatchObject({ tier: 'biasa', city: 'fukuoka' })
   expect(catalogEntry('momiji')).toMatchObject({ tier: 'spesial', city: 'hiroshima' })
   expect(catalogEntry('samurai')).toMatchObject({ tier: 'eksklusif' })
   expect(catalogEntry('kaligrafer-kana')).toMatchObject({ tier: 'eksklusif' })
+})
+
+test('batch 2 kostum: 12 set, kunci 5 kota aktif, dan SVG set valid', () => {
+  const rich = { ...emptyCloset(CLOSET_VERSION), earned: 5000 }
+  const citySets = [
+    ['persik', 'okayama'],
+    ['pelabuhan', 'kobe'],
+    ['takoyaki', 'osaka'],
+    ['kitsune', 'kyoto'],
+    ['shachihoko', 'nagoya'],
+  ] as const
+  for (const [id, city] of citySets) {
+    expect(catalogEntry(id)).toMatchObject({ tier: 'spesial', city })
+    expect(canBuy(rich, id, ['fukuoka', 'hiroshima'])).toEqual({ ok: false, reason: 'locked' })
+    expect(canBuy(rich, id, ['fukuoka', city])).toEqual({ ok: true, price: 300 })
+  }
+  const batch2 = [
+    'roti',
+    'pos',
+    'taiyaki',
+    'bento',
+    'persik',
+    'pelabuhan',
+    'takoyaki',
+    'kitsune',
+    'shachihoko',
+    'astronot',
+    'sakura',
+    'awan',
+  ] as const
+  for (const id of batch2) {
+    const art = SET_ART[id]
+    expect(art).toBeDefined()
+    expect(Number.isFinite(art.top)).toBe(true)
+    expect(art.head.length).toBeGreaterThan(20)
+    expect(art.body).toContain('data-arm="l"')
+    expect(art.body).toContain('data-arm="r"')
+    expect(art.head).toContain('#4B4146')
+    expect(art.body).toContain('#4B4146')
+    // Jangan pernah pakai garis 3,6 di dalam detail badan depan (flagged oleh costume-check).
+    expect(art.body).not.toContain('stroke-width="3.6"')
+  }
+  for (const rare of ['astronot', 'sakura', 'awan'] as const) {
+    expect(catalogEntry(rare)).toMatchObject({ tier: 'langka' })
+    expect(canBuy(rich, rare, ['fukuoka'])).toEqual({ ok: true, price: 600 })
+    expect(SET_ART[rare].back).toBeTruthy()
+    expect(SET_ART[rare].back).toContain('#4B4146')
+  }
 })
 
 test('batch 1 kostum: kunci kota fukuoka/hiroshima, eksklusif kaligrafer-kana, dan SVG set valid', () => {

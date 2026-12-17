@@ -42,7 +42,7 @@ const set = (id: SetId, tier: ItemTier, city?: string): CatalogEntry => ({
   ...(city ? { city } : {}),
 })
 
-/** Katalog kostum set: 21 set dijual (9 Biasa, 8 Spesial, 4 Langka) ditambah 2 set eksklusif prestasi. */
+/** Katalog kostum set: 33 set dijual (13 Biasa, 13 Spesial, 7 Langka) ditambah 2 set eksklusif prestasi. */
 export const CATALOG: readonly CatalogEntry[] = [
   set('kerja', 'biasa'),
   set('kondektur', 'biasa'),
@@ -53,6 +53,10 @@ export const CATALOG: readonly CatalogEntry[] = [
   set('yatai', 'biasa', 'fukuoka'),
   set('tsuyu', 'biasa'),
   set('kissaten', 'biasa'),
+  set('roti', 'biasa'),
+  set('pos', 'biasa'),
+  set('taiyaki', 'biasa'),
+  set('bento', 'biasa'),
   set('kimono', 'spesial'),
   set('ninja', 'spesial'),
   set('yukata', 'spesial'),
@@ -61,10 +65,18 @@ export const CATALOG: readonly CatalogEntry[] = [
   set('penyihir', 'spesial'),
   set('matcha', 'spesial'),
   set('momiji', 'spesial', 'hiroshima'),
+  set('persik', 'spesial', 'okayama'),
+  set('pelabuhan', 'spesial', 'kobe'),
+  set('takoyaki', 'spesial', 'osaka'),
+  set('kitsune', 'spesial', 'kyoto'),
+  set('shachihoko', 'spesial', 'nagoya'),
   set('peri', 'langka'),
   set('kerajaan', 'langka'),
   set('bulan', 'langka'),
   set('hanabi', 'langka'),
+  set('astronot', 'langka'),
+  set('sakura', 'langka'),
+  set('awan', 'langka'),
   set('samurai', 'eksklusif'),
   set('kaligrafer-kana', 'eksklusif'),
 ]

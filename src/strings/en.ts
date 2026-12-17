@@ -2506,6 +2506,22 @@ export const t: Strings = {
       name: 'Retro Kissaten Barista',
       line: 'A mocha cafe cap and a cherry bow tie. Milk coffee ready to pour.',
     },
+    roti: {
+      name: 'Melonpan Baker',
+      line: 'A golden melonpan beret and a cinnamon apron. Fresh out of the oven.',
+    },
+    pos: {
+      name: 'Mail Carrier',
+      line: 'A coral cap with an envelope pin and a sky jacket. Every letter arrives on time.',
+    },
+    taiyaki: {
+      name: 'Taiyaki Stand',
+      line: 'A caramel cap with an azuki band and a cream apron. The filling is still warm.',
+    },
+    bento: {
+      name: 'Bento Chef',
+      line: 'A mint cap with an onigiri pin and a neat cream coat. The cutest lunchbox in town.',
+    },
     kimono: {
       name: 'Kimono',
       line: 'Sakura on the fabric, a knotted obi. Elegant and still fluffy.',
@@ -2529,6 +2545,26 @@ export const t: Strings = {
       name: 'Autumn Momiji',
       line: 'A maple beret with a leaf pin and a ginkgo scarf. Autumn in Hiroshima.',
     },
+    persik: {
+      name: 'Peach Traveler',
+      line: 'A leafy peach beret and a soft jinbei. Sweet greetings from Okayama.',
+    },
+    pelabuhan: {
+      name: 'Kobe Harbor',
+      line: 'A cream hat with a blue ribbon and a gold button coat. A breezy stroll in Kobe.',
+    },
+    takoyaki: {
+      name: 'Takoyaki Chef',
+      line: 'A tangerine cap topped with a tiny takoyaki and a cream happi. Bright Osaka spirit.',
+    },
+    kitsune: {
+      name: 'Shrine Keeper',
+      line: 'An ivory dome cap with a tiny gold bell and vermilion hakama. Peaceful Kyoto charm.',
+    },
+    shachihoko: {
+      name: 'Nagoya Castle',
+      line: 'A jade roof cap with a golden crest and a soft haori. Royal Nagoya style.',
+    },
     peri: { name: 'Fairy', line: 'A flower crown and round wings. Floats gently, lands softly.' },
     kerajaan: { name: 'Royal', line: 'A round crown and a furry cape. The most honored cat.' },
     bulan: {
@@ -2538,6 +2574,18 @@ export const t: Strings = {
     hanabi: {
       name: 'Summer Hanabi',
       line: 'A night festival boater, gold-spark yukata, and a big obi bow. The summer sky lights up.',
+    },
+    astronot: {
+      name: 'Star Explorer',
+      line: 'A visor cap with twin antennae and a tiny jetpack. Ready to drift across the stars.',
+    },
+    sakura: {
+      name: 'Sakura Blossom',
+      line: 'A blooming beret, laced furisode, and a big petal obi bow. Spring follows everywhere.',
+    },
+    awan: {
+      name: 'Cloud Keeper',
+      line: 'A fluffy cloud beret, sky tunic, and puffy cloud wings. Soft enough for a gentle float.',
     },
     samurai: {
       name: 'Samurai',

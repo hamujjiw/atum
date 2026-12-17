@@ -240,6 +240,43 @@ test('batch 1 kostum: applySet valid untuk semua 7 set dan hanabi memakai lapisa
   }
 })
 
+test('batch 2 kostum: applySet valid untuk semua 12 set dan 3 set langka memakai lapisan belakang', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await setUser(
+    page,
+    `for (const id of ['roti', 'pos', 'taiyaki', 'bento', 'persik', 'pelabuhan', 'takoyaki', 'kitsune', 'shachihoko', 'astronot', 'sakura', 'awan']) {
+      user.closet.owned[id] = { at: 1, price: 0, from: 'shop' }
+    }`,
+  )
+  await page.reload()
+  await openWardrobe(page)
+  const cat = page.locator('main [data-cat]').first()
+  const backNames = new Set(['Penjelajah Bintang', 'Putri Sakura', 'Penjaga Awan'])
+  const names = [
+    'Pembuat Roti',
+    'Kurir Surat',
+    'Kedai Taiyaki',
+    'Koki Bento',
+    'Ksatria Persik',
+    'Pelancong Kobe',
+    'Koki Takoyaki',
+    'Penjaga Kuil',
+    'Kastil Nagoya',
+    'Penjelajah Bintang',
+    'Putri Sakura',
+    'Penjaga Awan',
+  ]
+  for (const name of names) {
+    await button(page, `Pakai ${name}`).click()
+    await expect(cat.locator('.set-head')).toHaveCount(1)
+    await expect(cat.locator('.set-body')).toHaveCount(1)
+    await expect(cat.locator('parsererror')).toHaveCount(0)
+    await expect(cat.locator('.set-back')).toHaveCount(backNames.has(name) ? 1 : 0)
+  }
+})
+
 test('toko: saldo kurang mematikan tombol beli', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
   await setUser(
