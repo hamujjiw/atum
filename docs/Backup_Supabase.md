@@ -25,24 +25,26 @@ Paket gratis Supabase tidak punya backup otomatis. Saat dijalankan manual, workf
      set -euo pipefail
      tmp="$(mktemp)"
      trap 'rm -f "$tmp"' EXIT
-     gzip -dc backup.sql.gz > "$tmp"
      {
        printf '%s\n' \
+         'BEGIN;' \
          'ALTER TABLE public.feedback DISABLE TRIGGER feedback_limit;' \
          'ALTER TABLE public.content_reports DISABLE TRIGGER content_reports_limit;' \
          'ALTER TABLE public.buku_paw_downloads DISABLE TRIGGER buku_paw_downloads_limit;' \
          'ALTER TABLE public.client_errors DISABLE TRIGGER client_errors_limit;'
-       cat "$tmp"
+       gzip -dc backup.sql.gz
        printf '%s\n' \
          'ALTER TABLE public.feedback ENABLE TRIGGER feedback_limit;' \
          'ALTER TABLE public.content_reports ENABLE TRIGGER content_reports_limit;' \
          'ALTER TABLE public.buku_paw_downloads ENABLE TRIGGER buku_paw_downloads_limit;' \
-         'ALTER TABLE public.client_errors ENABLE TRIGGER client_errors_limit;'
-     } | psql -v ON_ERROR_STOP=1 --single-transaction -f - "ALAMAT_DATABASE"
+         'ALTER TABLE public.client_errors ENABLE TRIGGER client_errors_limit;' \
+         'COMMIT;'
+     } > "$tmp"
+     psql -v ON_ERROR_STOP=1 -f "$tmp" "ALAMAT_DATABASE"
    )
    ```
 
-   Jika ada galat di tengah jalan, seluruh transaksi dibatalkan otomatis sehingga keempat trigger tidak pernah tertinggal mati.
+   Karena memakai `BEGIN;` dan `COMMIT;` eksplisit (tanpa `--single-transaction`), kegagalan di tengah `gzip` atau `psql` akan membatalkan seluruh transaksi otomatis sehingga keempat trigger tidak pernah tertinggal mati.
 
 4. Periksa jumlah baris tiap tabel serta contoh tanggal `created_at` historisnya.
 
