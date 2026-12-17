@@ -4,8 +4,6 @@ import { isPawMapCity, pawMapDone, pawStageExamsOf, unitDone } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 import { sample, shuffle } from './shuffle'
 
-export const LEVEL_EXAM_PASS = 0.8
-
 /** Batas tingkat mengikuti kota terakhirnya, termasuk kota yang belum dirilis. */
 /** `open`: admin (`adminOpen`) membuka ujian level kapan pun, dengan semua ujian tahapnya. */
 export function levelExamOf(course: Course, progress: ProgressDoc, level: string, open = false) {

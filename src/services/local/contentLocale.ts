@@ -4,7 +4,6 @@ import type {
   Course,
   ExamContent,
   Item,
-  PlacementContent,
   Question,
   StageMeta,
   UnitContent,
@@ -253,15 +252,6 @@ export function contentTranslator(dictionary: Dictionary) {
         ]),
       ) as Record<LatsolType, LatsolContent['pools'][LatsolType]>
       return { ...source, pools }
-    },
-    placement(source: PlacementContent): PlacementContent {
-      return {
-        ...source,
-        kosakata: source.kosakata.map((group) => ({
-          ...group,
-          questions: group.questions.map(question),
-        })),
-      }
     },
   }
 }

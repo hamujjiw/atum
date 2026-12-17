@@ -20,11 +20,6 @@ export function lastDays(today: string, count: number): string[] {
   return Array.from({ length: count }, (_, index) => addDays(today, index - count + 1))
 }
 
-export function dayTime(day: string): number {
-  const [year, month, date] = parts(day)
-  return new Date(year, month - 1, date, 12).getTime()
-}
-
 export function weekday(day: string): number {
   const [year, month, date] = parts(day)
   return new Date(year, month - 1, date, 12).getDay()

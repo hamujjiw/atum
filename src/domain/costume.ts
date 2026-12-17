@@ -70,9 +70,6 @@ export const COSTUMES = [
 ] as const
 export type CostumeId = (typeof COSTUMES)[number]
 
-export const isCostume = (value: unknown): value is CostumeId =>
-  typeof value === 'string' && (COSTUMES as readonly string[]).includes(value)
-
 /** Kostum satu set (topi dan baju serasi), dijual per tema. Katalog, tingkat, dan harganya di closet.ts; gambarnya di setArt.ts. */
 export const SETS = [
   'kerja',

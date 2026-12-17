@@ -79,7 +79,7 @@ src/assets/kota/      peron Hakata (kota.py), plaza, yatai, Momochi, dan kartu k
 src/components/exercises/  L01 sampai L09 (L08 menulis huruf)
 src/components/player/     pemutar pelajaran, kartu penjelasan, lembar umpan balik, pop kombo (ComboPop)
 src/components/app/        bar statistik, bar tab dan ikonnya (TabIcons), toast, hadiah terbang (RewardFly), Segmented/Switch, BarChart, Page.module.css,
-                           ikon Toko dengan titik merah dan pantulan (ShopButton), maskot hias CatPile dan CatNap, hadiah set lemari (CostumeReward)
+                           ikon Toko dengan titik merah dan pantulan (ShopButton), maskot hias CatPile, hadiah set lemari (CostumeReward)
 src/services/         kontrak layanan (types.ts), implementasi local/, akun dan sinkron Supabase di supabase/, pemilihan di index.ts
 src/domain/           logika murni tanpa React: SRS, streak, XP, antrean soal, normalisasi, penempatan,
                       penyusun sesi (sessionMix), sesi huruf dan kanji, furigana (hints)
@@ -90,7 +90,7 @@ src/styles/           tokens.css, reset.css, global.css
 tests/                playwright.config.ts dan tsconfig.json untuk tes
 tests/e2e/            Playwright; cloud.spec.ts memakai Supabase tiruan (fakeSupabase.ts) di server uji port 5198
 tools/content-generator/  generator konten: core.py (pembangun soal), build.py (menulis content/), merge-en.mjs,
-                      spesifikasi Fukuoka di kota1/ (g1.py sampai g8.py, chats1.py, stories1.py, pemeriksa pedoman.py) dan kota lain per tahap di mnn1/ (t1.py sampai t8.py, focus.py, chats.py, signs.py, stories.py; nama folder lama, id konten tidak berubah),
+                      spesifikasi Fukuoka di kota1/ (g1.py sampai g8.py, chats1.py, stories1.py, pemeriksa pedoman.py) dan kota lain per tahap di mnn1/ (t1.py sampai t8.py, focus.py, signs.py; nama folder lama, id konten tidak berubah),
                       letters.py (pembangun surat) dan tegami/ (naskah.py: naskah 15 surat; check_naskah.py dan check_cerita.py: pemeriksa naskah)
 tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/scene; kota.py dan walk.py: gambar kota ke src/assets/kota; shinkansen3d/: model Shinkansen dan stasiun 3D (three.js) yang dirender jadi gambar tiba-*
 ```

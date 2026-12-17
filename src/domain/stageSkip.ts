@@ -1,6 +1,6 @@
 import { pawStageExamId } from './pawMap'
 import type { ExamContent, Question } from './content'
-import type { CourseView, StageView } from './courseView'
+import type { StageView } from './courseView'
 
 /** Panjang tes lompat tahap kalau yang dilewati lebih dari satu tahap. */
 const SKIP_EXAM_SIZE = 30
@@ -24,11 +24,6 @@ export function skippedStagesFrom(stages: readonly StageView[], target: number):
   const before = stages.slice(0, index).filter((entry) => entry.city === stage.city)
   const first = before.findIndex((entry) => entry.units.some((unit) => unit.status !== 'completed'))
   return first < 0 ? [] : before.slice(first)
-}
-
-/** Tahap yang dilewati kalau melompat ke tahap `target`: tahap sebelumnya yang unitnya belum semua selesai. */
-export function skippedStages(view: CourseView, target: number): StageView[] {
-  return skippedStagesFrom(view.stages, target)
 }
 
 /** Id ujian tahap untuk mengambil bank soal lompat tahap, baik tahap standar maupun tahap peta Paw. */

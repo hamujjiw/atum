@@ -87,13 +87,6 @@ export function bukuPawUrl(pawId: string): string {
   return `/buku/${pawId}.pdf`
 }
 
-/** Warna tahap (1..8) sesuai aturan warna tahap di bukukit.py dan tokens.css. */
-export function bukuPawStageColor(pawNumber: number): number {
-  const cityIndex = (pawNumber - 1) % 24
-  const stage = Math.floor(cityIndex / PAWS_PER_STAGE) + 1
-  return ((stage - 1) % 8) + 1
-}
-
 export interface BukuPawListItem {
   pawId: string
   number: number
