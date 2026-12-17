@@ -18,7 +18,26 @@ Paket gratis Supabase tidak punya backup otomatis. Saat dijalankan manual, workf
 1. Unduh artefak dari tab Actions, ekstrak zip-nya, lalu dekripsi:
    `gpg --output backup.sql.gz --decrypt atum-backup-TANGGAL.sql.gz.gpg`
 2. Pastikan proyek tujuan sudah punya tabel (jalankan migrasi di `supabase/migrations/`) dan akun pengguna dengan id yang sama sudah ada di `auth.users` (profil memakai kunci asing ke akun itu).
-3. Muat data: `gzip -dc backup.sql.gz | psql "ALAMAT_DATABASE"`.
-4. Periksa jumlah baris tiap tabel.
+3. Muat data sebagai pemilik tabel (`postgres`) dalam satu transaksi dengan `ON_ERROR_STOP=1`, sambil menonaktifkan sementara keempat trigger pembatas laju agar `created_at` historis tidak ditimpa `now()` dan baris di atas batas per jam tidak ditolak (pemeriksaan kunci asing tetap aktif karena hanya trigger bernama yang dinonaktifkan):
+
+   ```bash
+   {
+     printf '%s\n' \
+       'ALTER TABLE public.feedback DISABLE TRIGGER feedback_limit;' \
+       'ALTER TABLE public.content_reports DISABLE TRIGGER content_reports_limit;' \
+       'ALTER TABLE public.buku_paw_downloads DISABLE TRIGGER buku_paw_downloads_limit;' \
+       'ALTER TABLE public.client_errors DISABLE TRIGGER client_errors_limit;'
+     gzip -dc backup.sql.gz
+     printf '%s\n' \
+       'ALTER TABLE public.feedback ENABLE TRIGGER feedback_limit;' \
+       'ALTER TABLE public.content_reports ENABLE TRIGGER content_reports_limit;' \
+       'ALTER TABLE public.buku_paw_downloads ENABLE TRIGGER buku_paw_downloads_limit;' \
+       'ALTER TABLE public.client_errors ENABLE TRIGGER client_errors_limit;'
+   } | psql -v ON_ERROR_STOP=1 --single-transaction "ALAMAT_DATABASE"
+   ```
+
+   Jika ada galat di tengah jalan, seluruh transaksi dibatalkan otomatis sehingga keempat trigger tidak pernah tertinggal mati.
+
+4. Periksa jumlah baris tiap tabel serta contoh tanggal `created_at` historisnya.
 
 Untuk proyek baru yang akunnya kosong, pemulihan hanya berguna kalau akun dibuat ulang dengan id lama. Backup ini terutama melindungi dari data yang terhapus atau rusak di proyek yang sama, bukan dari proyek yang hilang seluruhnya. Kalau itu juga ingin dicakup, pakai paket Supabase Pro yang punya backup penuh.

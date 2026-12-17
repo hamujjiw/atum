@@ -112,7 +112,7 @@ as $$
   from (
     select case
       when p is null or pg_catalog.char_length(p) > 256 then null::text
-      else pg_catalog.btrim(p, E' \t\n\r\f\v')
+      else pg_catalog.btrim(p, E' \t\n\r\f\013')
     end as trimmed
   ) as s;
 $$;
