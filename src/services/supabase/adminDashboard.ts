@@ -94,12 +94,25 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
     },
 
     onSessionChange(listener) {
+      let seq = 0
+      let disposed = false
+      let timer: number | undefined
       const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-        window.setTimeout(() => {
-          void resolveSession(session).then(listener)
+        const current = ++seq
+        if (timer !== undefined) window.clearTimeout(timer)
+        timer = window.setTimeout(() => {
+          timer = undefined
+          void resolveSession(session).then((state) => {
+            if (!disposed && current === seq) listener(state)
+          })
         }, 0)
       })
-      return () => data.subscription.unsubscribe()
+      return () => {
+        disposed = true
+        seq += 1
+        if (timer !== undefined) window.clearTimeout(timer)
+        data.subscription.unsubscribe()
+      }
     },
 
     async signInWithGoogle(): Promise<AdminAuthResult> {
