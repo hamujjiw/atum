@@ -11,21 +11,27 @@ interface ReportSheetProps {
   onClose: () => void
   /** Isi laporan selain jenis dan catatan; diisi pemutar dari soal yang sedang tampil. */
   report: Pick<QuestionReport, 'questionId' | 'questionText' | 'context'>
+  /** Cuplikan aman yang ditampilkan saat lembar terbuka (dikosongkan jika berisiko membocorkan jawaban). */
+  preview?: string
 }
 
 /** Lembar lapor soal: pilih jenis masalah, catatan opsional, kirim. Tidak memengaruhi jawaban atau kombo. */
-export function ReportSheet({ open, onClose, report }: ReportSheetProps) {
+export function ReportSheet({ open, onClose, report, preview }: ReportSheetProps) {
   const [kind, setKind] = useState<ReportKind | null>(null)
   const [note, setNote] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | ReportResult>('idle')
   const [snapshot, setSnapshot] = useState(report)
+  const [previewSnapshot, setPreviewSnapshot] = useState(preview)
   const [prevOpen, setPrevOpen] = useState(open)
   const resetTimer = useRef<number | undefined>(undefined)
+  const sendSeq = useRef(0)
+  const sending = useRef(false)
 
   if (open !== prevOpen) {
     setPrevOpen(open)
     if (open) {
       setSnapshot(report)
+      setPreviewSnapshot(preview)
       setKind(null)
       setNote('')
       setState('idle')
@@ -36,12 +42,16 @@ export function ReportSheet({ open, onClose, report }: ReportSheetProps) {
     if (open) {
       window.clearTimeout(resetTimer.current)
       resetTimer.current = undefined
+      sendSeq.current += 1
+      sending.current = false
     }
   }, [open])
 
   useEffect(() => () => window.clearTimeout(resetTimer.current), [])
 
   function close() {
+    sendSeq.current += 1
+    sending.current = false
     onClose()
     window.clearTimeout(resetTimer.current)
     // Lembar menutup dengan animasi; keadaan dikosongkan sesudahnya supaya laporan berikutnya mulai bersih.
@@ -53,11 +63,18 @@ export function ReportSheet({ open, onClose, report }: ReportSheetProps) {
   }
 
   async function send() {
-    if (!kind || state === 'sending') return
+    if (!kind || sending.current) return
+    sending.current = true
+    const seq = ++sendSeq.current
     setState('sending')
     try {
-      setState(await reportService.send({ ...snapshot, kind, note: note.trim() }))
+      const result = await reportService.send({ ...snapshot, kind, note: note.trim() })
+      if (seq !== sendSeq.current) return
+      sending.current = false
+      setState(result)
     } catch {
+      if (seq !== sendSeq.current) return
+      sending.current = false
       setState('failed')
     }
   }
@@ -76,7 +93,7 @@ export function ReportSheet({ open, onClose, report }: ReportSheetProps) {
         </div>
       ) : (
         <div className={styles.body}>
-          {snapshot.questionText && <p className={styles.preview}>{snapshot.questionText}</p>}
+          {open && previewSnapshot && <p className={styles.preview}>{previewSnapshot}</p>}
           <div role="group" aria-label={t.report.kindLabel} className={styles.kinds}>
             {REPORT_KINDS.map((item) => (
               <ChoiceButton

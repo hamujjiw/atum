@@ -225,6 +225,10 @@ function Quiz({
   const [right, setRight] = useState(0)
   const [rereading, setRereading] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
+  const onCloseRef = useRef(onClose)
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
   const question = questions[index]
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const praise = useMemo(() => randomPraise(), [index])
@@ -237,12 +241,12 @@ function Quiz({
         !event.defaultPrevented &&
         !document.querySelector('dialog[open]')
       ) {
-        onClose()
+        onCloseRef.current()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose, rereading])
+  }, [rereading])
   if (!question) return null
   const checked = picked !== null
   const stateOf = (choice: number): ChoiceState => {
@@ -355,6 +359,10 @@ function Reply({
 }) {
   const inputId = useId()
   const dialogRef = useRef<HTMLDivElement>(null)
+  const onCloseRef = useRef(onClose)
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
   const [typed, setTyped] = useState('')
   const kanaInput = useKanaInput(setTyped)
   const [grade, setGrade] = useState<(ReplyGrade & { model: string }) | null>(null)
@@ -369,7 +377,7 @@ function Reply({
         !event.isComposing &&
         !document.querySelector('dialog[open]')
       ) {
-        onClose()
+        onCloseRef.current()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -377,7 +385,7 @@ function Reply({
       window.removeEventListener('keydown', onKey)
       if (previous?.isConnected) previous.focus({ preventScroll: true })
     }
-  }, [onClose])
+  }, [])
   const send = () => {
     if (!kana || grade) return
     const normalized = hasKanji(kana) ? kanaOf(kana) : kana

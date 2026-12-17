@@ -1389,6 +1389,8 @@ export const t: Strings = {
     listenPlaying: 'Recording playing',
     listenDone: 'Recording finished',
     listenWait: 'Recording starts in a moment',
+    listenBlocked: 'Audio paused by browser, tap to play',
+    listenRetry: 'Play recording',
     spokenChoice: (number: number) => `Reply ${number}`,
     dontKnow: "Don't know, skip",
     official: 'Official attempt',

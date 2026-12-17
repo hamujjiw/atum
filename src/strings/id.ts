@@ -1418,6 +1418,8 @@ export const t = {
     listenPlaying: 'Rekaman sedang diputar',
     listenDone: 'Rekaman selesai',
     listenWait: 'Rekaman mulai sebentar lagi',
+    listenBlocked: 'Audio tertahan, ketuk untuk memutar',
+    listenRetry: 'Putar rekaman',
     spokenChoice: (number: number) => `Ucapan ${number}`,
     dontKnow: 'Nggak tahu, lanjut',
     official: 'Percobaan resmi',

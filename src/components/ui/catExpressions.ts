@@ -12,6 +12,26 @@ import type { CatExpression, CatMood, CatReaction, MascotId } from '@/domain/mas
  * Dipakai bersama oleh CatRig2D (animasi 2D penuh) dan lapisan ekspresi kostum di CatRig.
  */
 
+const FACE_INK = '#4B4146'
+const FACE_HALO = '#EDE6EA'
+
+/** Tambahkan pinggiran terang di balik garis tinta gelap (selaras `coatArt.ts` `haloFace`). */
+export function withFaceHalo(markup: string): string {
+  return markup.replace(/<(path|ellipse)\b([^>]*?)\/>/g, (tag, kind: string, attrs: string) => {
+    if (!attrs.includes(`stroke="${FACE_INK}"`)) return tag
+    const widthMatch = /stroke-width="([\d.]+)"/.exec(attrs)
+    const width = (widthMatch ? Number(widthMatch[1]) : 2.5) + 2.4
+    let haloAttrs = attrs.replace(`stroke="${FACE_INK}"`, `stroke="${FACE_HALO}"`)
+    haloAttrs = widthMatch
+      ? haloAttrs.replace(/stroke-width="[\d.]+"/, `stroke-width="${width.toFixed(1)}"`)
+      : `${haloAttrs} stroke-width="${width.toFixed(1)}"`
+    haloAttrs = /fill="[^"]*"/.test(haloAttrs)
+      ? haloAttrs.replace(/fill="[^"]*"/, 'fill="none"')
+      : `${haloAttrs} fill="none"`
+    return `<${kind}${haloAttrs}/>${tag}`
+  })
+}
+
 export interface CatPalette {
   mascot: MascotId
   fur: string
@@ -30,6 +50,8 @@ export interface CatPalette {
   tailTip: string | null
   armStyle: 'tabby' | 'aceSpot' | 'plain'
   armColor?: string
+  /** Warna kelopak mata atas bila berbeda dari warna dasar `fur` (mis. topi berwarna pada `bicolor`). */
+  lidColor?: string
   crownStyle: 'tabby3' | 'ace3' | 'miko2' | 'none'
   pattern: PatternId
   ahoge: boolean
@@ -216,6 +238,7 @@ export function resolvePalette(mascot: MascotId, look?: CatLook | null): CatPale
     palette.tailTip = null
     palette.armStyle = 'plain'
     palette.crownStyle = 'none'
+    palette.lidColor = sh.main
     palette.darkFaceHalo = look.color === 'hitam'
   } else if (look.pattern === 'tuxedo') {
     palette.fur = sh.main
@@ -349,10 +372,13 @@ export function buildFaceParts(opts: {
   absS: number
 }): FacePartsMarkup {
   const { palette, expr, talking, t, s, pitch, absS } = opts
-  const ink = palette.darkFaceHalo ? '#EDE6EA' : '#4B4146'
+  // Selalu gunakan tinta gelap `#4B4146` agar mulut/alis di moncong putih (`bicolor`/`tuxedo`) atau
+  // wajah krem (`siam`) tetap kontras; saat `darkFaceHalo` aktif, pinggiran terang ditambahkan di baliknya.
+  const ink = FACE_INK
   const eCol = palette.eye
   const eSc = palette.eyeScale
   const furCol = palette.fur
+  const lidCol = palette.lidColor ?? palette.fur
   const gx = Number((s * 1.1).toFixed(2))
   const gy = Number((pitch * 1.1).toFixed(2))
   const blinkCycle = t % 4.5
@@ -369,7 +395,7 @@ export function buildFaceParts(opts: {
       <circle cx="${(3.9 + gx + dxOff).toFixed(1)}" cy="${(3.8 + gy + dyOff).toFixed(1)}" r="${(1.6 * eSc).toFixed(1)}" fill="#fff" opacity=".9" />
       <circle cx="${(4.3 + gx + dxOff).toFixed(1)}" cy="${(-3.3 + gy + dyOff).toFixed(1)}" r="${(1.3 * eSc).toFixed(1)}" fill="#fff" />`
     if (palette.defaultLids && !forceOpen && expr === 'normal') {
-      base += `<path d="M-11.5 -12.5 H11.5 V-1.0 H-11.5 Z" fill="${furCol}" />
+      base += `<path d="M-11.5 -12.5 H11.5 V-1.0 H-11.5 Z" fill="${lidCol}" />
         <path d="M-10.2 -1.0 H10.2" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" />`
     }
     return base
@@ -421,7 +447,7 @@ export function buildFaceParts(opts: {
     return `<ellipse cx="0" cy="1.8" rx="9.8" ry="10.2" fill="${eCol}" />
       <circle cx="-2.0" cy="0.4" r="3.1" fill="#fff" />
       <circle cx="3.5" cy="4.8" r="1.4" fill="#fff" opacity=".85" />
-      <path d="M-11.5 -11.5 H11.5 V${lidY} H-11.5 Z" fill="${furCol}" />
+      <path d="M-11.5 -11.5 H11.5 V${lidY} H-11.5 Z" fill="${lidCol}" />
       <path d="M-10.2 ${lidY} Q0 ${(Number(lidY) + 2.4).toFixed(1)} 10.2 ${lidY}" fill="none" stroke="${ink}" stroke-width="2.7" stroke-linecap="round" />
       <path d="M-7 8.5 q7 2.8 14 0" fill="none" stroke="#9FD3F5" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />`
   }
@@ -429,12 +455,14 @@ export function buildFaceParts(opts: {
   const eyeSmug = () => `<ellipse cx="0" cy="1.2" rx="10.2" ry="10.6" fill="${eCol}" />
     <circle cx="-1.4" cy="-0.6" r="3.9" fill="#fff" />
     <circle cx="4.0" cy="3.8" r="1.6" fill="#fff" />
-    <path d="M-11.5 -12.5 H11.5 V-4.2 Q0 -1.6 -11.5 -4.2 Z" fill="${furCol}" />
+    <path d="M-11.5 -12.5 H11.5 V-4.2 Q0 -1.6 -11.5 -4.2 Z" fill="${lidCol}" />
     <path d="M-10.5 -4.0 Q0 -1.6 10.5 -4.0" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round" />
     <path d="M-11.5 7.2 Q0 3.6 11.5 7.2 L11.5 13 H-11.5 Z" fill="${furCol}" />
     <path d="M-9.4 6.8 Q0 3.8 9.4 6.8" fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" />`
 
-  const eyeBlank = `<circle cx="0" cy="1" r="4.0" fill="${palette.darkFaceHalo ? '#EDE6EA' : eCol}" />`
+  const eyeBlank = palette.darkFaceHalo
+    ? `<circle cx="0" cy="1" r="5.2" fill="${FACE_HALO}" /><circle cx="0" cy="1" r="4.0" fill="${FACE_INK}" />`
+    : `<circle cx="0" cy="1" r="4.0" fill="${eCol}" />`
   const eyeLaughL = `<path d="M-7 -5.5 L6 0.5 L-7 6.5" fill="none" stroke="${ink}" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" />`
   const eyeLaughR = `<path d="M7 -5.5 L-6 0.5 L7 6.5" fill="none" stroke="${ink}" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" />`
 
@@ -641,7 +669,17 @@ export function buildFaceParts(opts: {
         : mouthW(palette.normalFang)
   }
 
-  return { eyeL, eyeR, browL, browR, mouth, blushOp, blushScale, yawnPeak }
+  const wrap = (part: string) => (palette.darkFaceHalo && part ? withFaceHalo(part) : part)
+  return {
+    eyeL: wrap(eyeL),
+    eyeR: wrap(eyeR),
+    browL: wrap(browL),
+    browR: wrap(browR),
+    mouth: wrap(mouth),
+    blushOp,
+    blushScale,
+    yawnPeak,
+  }
 }
 
 const CUSTOM_SVG_EXPRESSIONS = new Set<CatExpression>([

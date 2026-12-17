@@ -243,9 +243,6 @@ if (webAudio) {
   let unlocked = false
   const wake = (event: Event) => {
     if (unlocked && context?.state === 'running') return
-    const settings = store.getState().user?.settings
-    if (settings && !settings.autoAudio && settings.sfx === false && settings.music === false)
-      return
     if (!(VALID_UNLOCK_EVENTS as readonly string[]).includes(event.type)) return
     const ctx = audioContext()
     if (!ctx) return
@@ -570,7 +567,11 @@ export const audioService: AudioService = {
     const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
     if (!original.trim()) return
-    if (webAudio && !isVoiceIndexReady() && (options?.speaker === 'kana' || !preferDevice())) {
+    if (
+      webAudio &&
+      !isVoiceIndexReady() &&
+      (options?.speaker === 'kana' || !preferDevice() || isOneMora(kanaOf(original)))
+    ) {
       claimPlaybackSession()
       audioContext()
       const token = playToken
