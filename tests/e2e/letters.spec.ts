@@ -1,6 +1,60 @@
 import { expect, test, type Page } from './base.ts'
 import { freshStart } from './helpers'
-import { letterAddressee } from '../../src/domain/letters'
+import {
+  letterAddressee,
+  letterLocation,
+  letterSortOrder,
+  type LetterScript,
+} from '../../src/domain/letters.ts'
+import type { Course } from '../../src/domain/content.ts'
+import stagesJson from '../../content/stages.json' with { type: 'json' }
+import lettersJson from '../../content/letters.json' with { type: 'json' }
+import chatsJson from '../../content/chats.json' with { type: 'json' }
+import storiesJson from '../../content/stories.json' with { type: 'json' }
+
+test('narasi 12/12: total obrolan/cerita/surat lintas 11 kota dan urutan kronologis surat tahap Paw', () => {
+  const course = stagesJson as unknown as Course
+  const letters = lettersJson.letters as unknown as LetterScript[]
+  expect(chatsJson.chats).toHaveLength(132)
+  expect(storiesJson.stories).toHaveLength(132)
+  expect(letters).toHaveLength(118)
+  const byCity = new Map<string, number>()
+  for (const letter of letters) {
+    const loc = letterLocation(course, letter)
+    expect(loc).toBeTruthy()
+    expect(loc!.pawStage).toBeGreaterThanOrEqual(1)
+    expect(loc!.pawStage).toBeLessThanOrEqual(12)
+    byCity.set(loc!.city, (byCity.get(loc!.city) ?? 0) + 1)
+  }
+  expect(byCity.get('fukuoka') ?? 0).toBe(0)
+  expect(byCity.get('hiroshima')).toBe(10)
+  for (const city of [
+    'okayama',
+    'kobe',
+    'osaka',
+    'kyoto',
+    'nagoya',
+    'shizuoka',
+    'yokohama',
+    'tokyo',
+    'sendai',
+  ]) {
+    expect(byCity.get(city)).toBe(12)
+  }
+  const byId = (id: string) => letters.find((entry) => entry.id === id)!
+  expect(letterSortOrder(course, byId('surat-h3'))).toBeLessThan(
+    letterSortOrder(course, byId('surat-h10')),
+  )
+  expect(letterSortOrder(course, byId('surat-h10'))).toBeLessThan(
+    letterSortOrder(course, byId('surat-h4')),
+  )
+  expect(letterSortOrder(course, byId('surat-os9'))).toBeLessThan(
+    letterSortOrder(course, byId('surat-os1')),
+  )
+  expect(letterSortOrder(course, byId('surat-sd12'))).toBeLessThan(
+    letterSortOrder(course, byId('surat-sd7')),
+  )
+})
 
 test('surat: nama di teks Jepang memakai kana atau sapaan, bukan huruf Latin', () => {
   for (const [name, expected] of [

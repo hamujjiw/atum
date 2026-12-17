@@ -72,11 +72,31 @@ function clipBoundsBetween(
   return { left, right }
 }
 
+function collectTextRects(scope: HTMLElement): DOMRect[] {
+  const textRects: DOMRect[] = []
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.textContent?.trim()) continue
+    const parent = node.parentElement
+    if (!parent || parent.closest('ruby, rt, [role="tooltip"]')) continue
+    if (getComputedStyle(parent).visibility === 'hidden') continue
+    const range = document.createRange()
+    range.selectNodeContents(node)
+    for (const screenRect of range.getClientRects()) {
+      const rect = toCss(screenRect)
+      if (rect.width > 0 && rect.height > 0) textRects.push(rect)
+    }
+  }
+  return textRects
+}
+
 interface MeasuredRuby {
   ruby: HTMLElement
+  baseEl: HTMLElement
   track: HTMLElement | null
   parts: HTMLElement[]
   baseRect: DOMRect
+  hasLeftNeighbor: boolean
   rtPx: number
   layout: JukugoLayout
   clip: { left: number; right: number }
@@ -122,20 +142,7 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
   const vw = viewportWidth() - 1
   for (const group of prepared) {
     const { scope, rubies, measured } = group
-    const textRects: DOMRect[] = []
-    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (!node.textContent?.trim()) continue
-      const parent = node.parentElement
-      if (!parent || parent.closest('ruby, rt, [role="tooltip"]')) continue
-      if (getComputedStyle(parent).visibility === 'hidden') continue
-      const range = document.createRange()
-      range.selectNodeContents(node)
-      for (const screenRect of range.getClientRects()) {
-        const rect = toCss(screenRect)
-        if (rect.width > 0 && rect.height > 0) textRects.push(rect)
-      }
-    }
+    const textRects = collectTextRects(scope)
 
     // Romaji di atas kana (rt lang ja-Latn) tidak ikut dijajarkan, tapi luberan furigana tidak boleh menumpuknya.
     const foreignRts: DOMRect[] = []
@@ -194,9 +201,11 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
 
       measured.push({
         ruby,
+        baseEl,
         track,
         parts,
         baseRect,
+        hasLeftNeighbor,
         rtPx,
         layout,
         clip,
@@ -292,6 +301,19 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
     // Padding fase 3 bisa memindah ubin atau kata ke baris lain, jadi batas kartunya juga diukur ulang di posisi
     // akhirnya. Batas lama membuat bacaan yang aman terlihat keluar dan base melebar tanpa perlu.
     const scopeClip = clipBoundsBetween(group.scope, document.body, 1, vw)
+    // Jika padding fase 3 mendorong huruf sebelumnya turun ke baris yang sama dengan ruby yang semula
+    // berada di awal baris (`!hasLeftNeighbor`), longgarkan `padL` agar tidak menyisakan celah kiri semu.
+    const needsLeftRecheck = group.measured.some((m) => !m.hasLeftNeighbor && m.padL > 0)
+    const finalTextRects = needsLeftRecheck ? collectTextRects(group.scope) : null
+    const finalTracks = needsLeftRecheck
+      ? group.measured
+          .filter((m) => m.track)
+          .map((m) => ({
+            ruby: m.ruby,
+            base: cssRect(m.baseEl),
+            track: cssRect(m.track!),
+          }))
+      : null
     for (const item of group.measured) {
       if (!item.track) continue
       const tr = cssRect(item.track)
@@ -303,7 +325,38 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       )
       let padL = item.padL
       let padR = item.padR
-      if (tr.left < clip.left && padL < item.layout.overLeft)
+      let relaxedLeft = false
+      if (!item.hasLeftNeighbor && padL > 0 && finalTextRects && finalTracks) {
+        const curRuby = cssRect(item.ruby)
+        const curBase = cssRect(item.baseEl)
+        const midY = curBase.top + curBase.height / 2
+        const tol = Math.max(curBase.height * 0.7, 10)
+        const sameLine = (r: DOMRect) => Math.abs(r.top + r.height / 2 - midY) < tol
+        const nowHasLeft = finalTextRects.some(
+          (r) => sameLine(r) && r.right <= curRuby.left + 2 && r.right >= curRuby.left - 3,
+        )
+        if (nowHasLeft) {
+          let availLeft = Math.min(item.rtPx, Math.max(0, curRuby.left - clip.left))
+          for (const other of finalTracks) {
+            if (other.ruby === item.ruby || !sameLine(other.base)) continue
+            if (other.base.right <= curBase.left + 1) {
+              availLeft = Math.min(availLeft, curRuby.left - other.track.right - MIN_RUBY_GAP)
+            }
+          }
+          for (const r of foreign) {
+            if (Math.min(r.bottom, tr.bottom) - Math.max(r.top, tr.top) <= 1) continue
+            if (r.left + r.width / 2 <= tr.left + tr.width / 2) {
+              availLeft = Math.min(availLeft, curRuby.left - r.right - MIN_RUBY_GAP)
+            }
+          }
+          const nextPadL = Math.max(0, item.layout.overLeft - availLeft)
+          if (nextPadL < padL - 0.05) {
+            padL = nextPadL
+            relaxedLeft = true
+          }
+        }
+      }
+      if (!relaxedLeft && tr.left < clip.left && padL < item.layout.overLeft)
         padL = Math.min(item.layout.overLeft, padL + (clip.left - tr.left))
       if (tr.right > clip.right && padR < item.layout.overRight)
         padR = Math.min(item.layout.overRight, padR + (tr.right - clip.right))
@@ -312,7 +365,7 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
         if (r.left + r.width / 2 >= tr.left + tr.width / 2) {
           const over = tr.right + MIN_RUBY_GAP - r.left
           if (over > 0) padR = Math.max(padR, item.padR + over)
-        } else {
+        } else if (!relaxedLeft) {
           const over = r.right + MIN_RUBY_GAP - tr.left
           if (over > 0) padL = Math.max(padL, item.padL + over)
         }
