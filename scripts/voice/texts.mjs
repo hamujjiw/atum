@@ -317,23 +317,44 @@ for (const story of read('content/stories.json').stories) {
 // naskah tidak menandai pembicara per kalimat), tanpa versi pelan. {nama}さん direkam sebagai あなた (spokenSentence).
 // Paketnya paket unit terakhir tahap pemicu surat.
 const stageLastUnit = new Map(course.stages.map((stage) => [stage.id, stage.units.at(-1)?.id]))
+const PAW_STAGE_BASES = {
+  fukuoka: 1000,
+  hiroshima: 2000,
+  okayama: 3000,
+  kobe: 4000,
+  osaka: 5000,
+  kyoto: 6000,
+  nagoya: 7000,
+  yokohama: 8000,
+  tokyo: 9000,
+  shizuoka: 10000,
+  sendai: 11000,
+}
+const pawStageCity = (stageId) =>
+  Object.entries(PAW_STAGE_BASES).find(([, base]) => stageId > base && stageId <= base + 12)?.[0]
+const PAW_CITY_FIRST = {
+  fukuoka: 1,
+  hiroshima: 25,
+  okayama: 49,
+  kobe: 73,
+  osaka: 97,
+  kyoto: 121,
+  nagoya: 145,
+  shizuoka: 169,
+  yokohama: 193,
+  tokyo: 217,
+  sendai: 241,
+}
 for (const letter of read('content/letters.json').letters) {
-  // Surat kota N3 dan N2 tidak punya unit lama: paketnya Paw terakhir tahap peta pemicunya.
-  const pawFirst = {
-    osaka: 97,
-    kyoto: 121,
-    nagoya: 145,
-    shizuoka: 169,
-    yokohama: 193,
-    tokyo: 217,
-    sendai: 241,
-  }[cityByStage.get(letter.stage)]
+  // Surat yang tersambung ke tahap Paw (termasuk N3/N2 dan tahap Paw tambahan): paketnya Paw terakhir tahap peta pemicunya.
+  const letterCity = cityByStage.get(letter.stage) ?? pawStageCity(letter.stage)
+  const pawFirst = PAW_CITY_FIRST[letterCity]
   const { pack, city } =
-    pawFirst && letter.pawStage
-      ? activityVoice(`paw-${pawFirst - 1 + 2 * letter.pawStage}`)
+    pawFirst && letter.pawStage && !stageLastUnit.get(letter.stage)
+      ? activityVoice(`paw-${String(pawFirst - 1 + 2 * letter.pawStage).padStart(2, '0')}`)
       : {
           pack: unitPack.get(stageLastUnit.get(letter.stage)) ?? 1,
-          city: cityByStage.get(letter.stage),
+          city: letterCity,
         }
   // Sama dengan letterSpeaker di src/domain/letters.ts.
   const speaker =

@@ -5,8 +5,8 @@ import pickerStyles from '@/components/app/CollectionPicker.module.css'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Icon } from '@/components/ui'
-import { citiesOf, cityOfStage, FIRST_CITY, tahapOf } from '@/domain/city'
-import { letterProgress, type LetterScript } from '@/domain/letters'
+import { citiesOf, FIRST_CITY } from '@/domain/city'
+import { letterLocation, letterProgress, type LetterScript } from '@/domain/letters'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useLetters } from '@/hooks/useLetters'
@@ -23,15 +23,13 @@ const cityMeta = (id: string) => courseCities.find((entry) => entry.id === id)
 const senderName = (letter: LetterScript) =>
   letter.sender === 'bersama' ? t.letters.together : t.mascots[letter.sender].name
 
-/** Nomor tahap yang tampil untuk tahap pemicu surat. */
+/** Nomor tahap yang tampil untuk tahap pemicu surat (`1..12` di dalam kotanya). */
 function tahapNumber(letter: LetterScript): number {
-  const stage = course.stages.find((candidate) => candidate.id === letter.stage)
-  return stage ? tahapOf(stage) : letter.stage
+  return letterLocation(course, letter)?.pawStage ?? letter.pawStage ?? letter.stage
 }
 
 function letterCityOf(letter: LetterScript): string {
-  const stage = course.stages.find((candidate) => candidate.id === letter.stage)
-  return stage ? cityOfStage(course, stage) : FIRST_CITY
+  return letterLocation(course, letter)?.city ?? FIRST_CITY
 }
 
 /** Kartu Surat di Profil: amplop surat terbaru/belum dibaca, dan lembar bawah per level dan kota. */
