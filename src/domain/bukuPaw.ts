@@ -56,7 +56,11 @@ let manifestMap: Map<string, BukuPawManifestEntry> | null = null
 /** Muat katalog lengkap Buku Paw secara malas dan simpan janjinya (coba ulang bila gagal). */
 export function loadBukuPawManifest(): Promise<readonly BukuPawManifestEntry[]> {
   if (manifestCache) return Promise.resolve(manifestCache)
-  manifestPromise ??= import('./bukuPawManifest.json', { with: { type: 'json' } })
+  manifestPromise ??= (
+    import.meta.env
+      ? import('./bukuPawManifest.json')
+      : import('./bukuPawManifest.json', { with: { type: 'json' } })
+  )
     .then((mod) => {
       const entries = (mod.default ?? mod) as BukuPawManifestEntry[]
       manifestCache = entries

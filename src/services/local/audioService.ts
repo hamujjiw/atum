@@ -539,9 +539,11 @@ export const audioService: AudioService = {
     const list = [...entries]
     if (list.length === 0) return
     if (!isVoiceIndexReady()) {
-      void ensureVoiceIndex().then(() => {
-        if (isVoiceIndexReady()) audioService.preload(list, options)
-      })
+      if (options?.prioritize) {
+        void ensureVoiceIndex().then(() => {
+          if (isVoiceIndexReady()) audioService.preload(list, options)
+        })
+      }
       return
     }
     const device = preferDevice()
