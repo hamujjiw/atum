@@ -90,7 +90,7 @@ export function Envelope({
         />
       </svg>
       <span className={styles.flap}>
-        <svg viewBox="0 0 248 112" focusable="false" className={styles.flapOut}>
+        <svg viewBox="0 0 248 112" focusable="false">
           <path
             d="M16 2 H232 a14 14 0 0 1 13 19 L130 106 a10 10 0 0 1 -12 0 L3 21 a14 14 0 0 1 13 -19 Z"
             fill="var(--env-light)"

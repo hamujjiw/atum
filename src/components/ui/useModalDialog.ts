@@ -31,16 +31,27 @@ export function useModalDialog(open: boolean, onDismiss?: () => void) {
     ref,
     onCancel: (event: SyntheticEvent<HTMLDialogElement>) => {
       event.preventDefault()
+      if (event.currentTarget.dataset.closing !== undefined) return
       onDismiss?.()
     },
     // Esc yang ditekan dua kali tetap menutup dialog, jadi samakan lagi dengan prop `open`.
     onClose: () => {
       if (!open) return
       if (onDismiss) onDismiss()
-      else ref.current?.showModal()
+      else if (ref.current?.isConnected && !ref.current.open) ref.current.showModal()
     },
     onClick: (event: MouseEvent<HTMLDialogElement>) => {
-      if (event.target === event.currentTarget) onDismiss?.()
+      if (!onDismiss || event.target !== event.currentTarget) return
+      if (event.currentTarget.dataset.closing !== undefined) return
+      // Klik sintetis dari keyboard tidak membawa koordinat pointer; abaikan agar tidak menutup dialog.
+      if (event.detail === 0 && event.clientX === 0 && event.clientY === 0) return
+      const rect = event.currentTarget.getBoundingClientRect()
+      const outside =
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      if (outside) onDismiss()
     },
   }
 

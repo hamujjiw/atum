@@ -10,6 +10,7 @@ interface BottomSheetProps {
   open: boolean
   onClose?: () => void
   title?: ReactNode
+  ariaLabel?: string
   children: ReactNode
   footer?: ReactNode
   className?: string
@@ -39,6 +40,7 @@ export function BottomSheet({
   open,
   onClose,
   title,
+  ariaLabel,
   children,
   footer,
   className,
@@ -51,6 +53,7 @@ export function BottomSheet({
       {...dialogProps}
       className={cx(styles.sheet, className)}
       aria-labelledby={title ? titleId : undefined}
+      aria-label={!title ? (ariaLabel ?? t.app.name) : undefined}
     >
       <div className={styles.handle} aria-hidden="true" />
       {(title || onClose) && (
@@ -70,7 +73,13 @@ export function BottomSheet({
           )}
         </header>
       )}
-      <div className={styles.body}>{children}</div>
+      <div
+        className={styles.body}
+        tabIndex={!title ? -1 : undefined}
+        data-initial-focus={!title ? '' : undefined}
+      >
+        {children}
+      </div>
       {footer && <div className={styles.footer}>{footer}</div>}
     </dialog>
   )
