@@ -82,11 +82,14 @@ export type CoursePawStepSummary = {
 export type CoursePawSummary = Omit<CoursePaw, 'steps'> & { steps: CoursePawStepSummary[] }
 
 const summaries = pawIndex.paws as unknown as CoursePawSummary[]
+const pawNumber = (id: string) => Number(id.slice('paw-'.length))
 const pawRange = (first: number, last: number) =>
-  summaries.filter(({ id }) => {
-    const n = Number(id.slice('paw-'.length))
-    return n >= first && n <= last
-  })
+  summaries
+    .filter(({ id }) => {
+      const n = pawNumber(id)
+      return n >= first && n <= last
+    })
+    .sort((a, b) => pawNumber(a.id) - pawNumber(b.id))
 
 /** Fukuoka 24 Paw (1–24; Paw 1–2 punya modul sendiri). */
 export const fukuokaPawCourse = pawRange(3, 24)
