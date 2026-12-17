@@ -172,14 +172,23 @@ export function TeachCard({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Enter' || event.defaultPrevented) return
+      if (
+        event.key !== 'Enter' ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.defaultPrevented
+      ) {
+        return
+      }
+      if (document.querySelector('dialog[open]')) return
       const active = document.activeElement
       if (
         active &&
         active !== document.body &&
-        active.closest('button, a, input, textarea, select')
-      )
+        active.closest('button, a, input, textarea, select, dialog, [role="dialog"]')
+      ) {
         return
+      }
       onContinue()
     }
     window.addEventListener('keydown', onKeyDown)
@@ -284,6 +293,7 @@ export function TeachCard({
                 {item.type !== 'kana' && (
                   <Button
                     variant="secondary"
+                    size="icon"
                     icon={<Icon name="turtle" size={20} />}
                     aria-label={t.common.listenSlow}
                     onClick={() => audioService.play(item.audioText, { slow: true })}

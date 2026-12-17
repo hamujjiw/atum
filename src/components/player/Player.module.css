@@ -237,6 +237,7 @@
 
 .warn .fbIcon {
   background: var(--color-done-edge);
+  color: var(--color-done-ink);
 }
 
 .note .fbIcon {
@@ -523,11 +524,11 @@
 
 .patternRules dd {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-2);
   margin: 0;
-  white-space: nowrap;
   color: var(--color-text-muted);
   font-size: var(--jp-base);
   line-height: var(--jp-leading);
@@ -951,6 +952,12 @@
     padding: var(--space-8) var(--space-5) 0;
   }
 
+  /* Soal non-pilihan (L06/L07) memakai lembar umpan balik lebih tinggi dari satu tombol Periksa. */
+  .body + .dock > .foot {
+    align-items: flex-end;
+    min-height: 112px;
+  }
+
   .foot > button {
     width: min(100%, 360px);
   }
@@ -979,9 +986,17 @@
     inset: auto;
   }
 
+  /* Soal pasangkan (L05) tidak punya tombol Periksa di dock: lembar tampil di bawah kartu agar tidak menutupinya. */
+  .body + .dock:not(:has(.foot)) > .feedback {
+    position: relative;
+    inset: auto;
+    margin-top: var(--space-4);
+  }
+
   /* Soal pilihan: sel dock memesan tinggi lembar ringkas sejak awal sehingga lembar benar maupun salah
      menimpa tepat di selnya tanpa menambah tinggi blok atau menutupi pilihan terakhir. */
   .choiceLocked > .dock > .foot {
+    min-height: 0;
     padding: calc(var(--space-8) + var(--space-2)) var(--space-5) 0;
   }
 

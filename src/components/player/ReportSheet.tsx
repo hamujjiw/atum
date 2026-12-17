@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BottomSheet, Button, ChoiceButton } from '@/components/ui'
 import { REPORT_KINDS, REPORT_NOTE_MAX, type ReportKind } from '@/domain/questionReport'
 import { reportService } from '@/services'
@@ -18,11 +18,34 @@ export function ReportSheet({ open, onClose, report }: ReportSheetProps) {
   const [kind, setKind] = useState<ReportKind | null>(null)
   const [note, setNote] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | ReportResult>('idle')
+  const [snapshot, setSnapshot] = useState(report)
+  const [prevOpen, setPrevOpen] = useState(open)
+  const resetTimer = useRef<number | undefined>(undefined)
+
+  if (open !== prevOpen) {
+    setPrevOpen(open)
+    if (open) {
+      setSnapshot(report)
+      setKind(null)
+      setNote('')
+      setState('idle')
+    }
+  }
+
+  useEffect(() => {
+    if (open) {
+      window.clearTimeout(resetTimer.current)
+      resetTimer.current = undefined
+    }
+  }, [open])
+
+  useEffect(() => () => window.clearTimeout(resetTimer.current), [])
 
   function close() {
     onClose()
+    window.clearTimeout(resetTimer.current)
     // Lembar menutup dengan animasi; keadaan dikosongkan sesudahnya supaya laporan berikutnya mulai bersih.
-    window.setTimeout(() => {
+    resetTimer.current = window.setTimeout(() => {
       setKind(null)
       setNote('')
       setState('idle')
@@ -30,9 +53,13 @@ export function ReportSheet({ open, onClose, report }: ReportSheetProps) {
   }
 
   async function send() {
-    if (!kind) return
+    if (!kind || state === 'sending') return
     setState('sending')
-    setState(await reportService.send({ ...report, kind, note: note.trim() }))
+    try {
+      setState(await reportService.send({ ...snapshot, kind, note: note.trim() }))
+    } catch {
+      setState('failed')
+    }
   }
 
   const done = state === 'ok'
@@ -49,6 +76,7 @@ export function ReportSheet({ open, onClose, report }: ReportSheetProps) {
         </div>
       ) : (
         <div className={styles.body}>
+          {snapshot.questionText && <p className={styles.preview}>{snapshot.questionText}</p>}
           <div role="group" aria-label={t.report.kindLabel} className={styles.kinds}>
             {REPORT_KINDS.map((item) => (
               <ChoiceButton
