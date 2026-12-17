@@ -2,11 +2,93 @@ import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
 import { execSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { isAbsolute, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
+import { collectContentBuckets, type EnDictBucketName } from './scripts/i18n/strings.mjs'
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
   version: string
+}
+
+const EN_DICT_PREFIX = 'virtual:atum-en-dict/'
+const EN_DICT_RESOLVED_PREFIX = `\0${EN_DICT_PREFIX}`
+const EN_DICT_BUCKETS = new Set<EnDictBucketName>([
+  'core',
+  'units',
+  'exams',
+  'tickets',
+  'chats',
+  'letters',
+  'latsol-n5',
+  'latsol-n4',
+  'latsol-n3',
+  'latsol-n2',
+])
+
+/**
+ * Memecah content/i18n/en.json menjadi modul virtual per ember fitur saat build/dev tanpa menggandakan JSON.
+ * Ember selain `core` tidak mengulang kunci yang sudah ada di `core`.
+ */
+function enDictSplit(): Plugin {
+  const contentRoot = fileURLToPath(new URL('./content', import.meta.url))
+  const enPath = join(contentRoot, 'i18n', 'en.json')
+  let cache: {
+    en: Record<string, string>
+    buckets: Record<EnDictBucketName, Set<string>>
+  } | null = null
+
+  const getData = () => {
+    if (!cache) {
+      cache = {
+        en: JSON.parse(readFileSync(enPath, 'utf8')) as Record<string, string>,
+        buckets: collectContentBuckets(contentRoot),
+      }
+    }
+    return cache
+  }
+
+  return {
+    name: 'atum-en-dict-split',
+    buildStart() {
+      cache = null
+      if (typeof this.addWatchFile === 'function') this.addWatchFile(enPath)
+    },
+    handleHotUpdate({ file, modules, server }) {
+      const rel = relative(contentRoot, file)
+      if (rel.startsWith('..') || isAbsolute(rel)) return
+      cache = null
+      const affected = []
+      for (const name of EN_DICT_BUCKETS) {
+        const mod = server.moduleGraph.getModuleById(`${EN_DICT_RESOLVED_PREFIX}${name}`)
+        if (mod) {
+          server.moduleGraph.invalidateModule(mod)
+          affected.push(mod)
+        }
+      }
+      return affected.length ? [...modules, ...affected] : undefined
+    },
+    resolveId(id) {
+      if (!id.startsWith(EN_DICT_PREFIX)) return null
+      const name = id.slice(EN_DICT_PREFIX.length) as EnDictBucketName
+      return EN_DICT_BUCKETS.has(name) ? `${EN_DICT_RESOLVED_PREFIX}${name}` : null
+    },
+    load(id) {
+      if (!id.startsWith(EN_DICT_RESOLVED_PREFIX)) return null
+      const name = id.slice(EN_DICT_RESOLVED_PREFIX.length) as EnDictBucketName
+      if (!EN_DICT_BUCKETS.has(name)) return null
+      const { en, buckets } = getData()
+      const keys = [...buckets[name]]
+        .filter((key) => (name === 'core' || !buckets.core.has(key)) && Object.hasOwn(en, key))
+        .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+      const obj = Object.create(null) as Record<string, string>
+      for (const key of keys) obj[key] = en[key]
+      const serialized = JSON.stringify(JSON.stringify(obj))
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029')
+      return `export default JSON.parse(${serialized})`
+    },
+  }
 }
 
 /**
@@ -119,7 +201,7 @@ function swPrecache(): Plugin {
         (chunk) =>
           chunk.entry ||
           /src[\\/]app[\\/](?:NormalApp|App)\.tsx$/.test(chunk.facade ?? '') ||
-          /content[\\/]i18n[\\/]en\.json(?:\?|$)/.test(chunk.facade ?? ''),
+          /virtual:atum-en-dict\/core$/.test(chunk.facade ?? ''),
       )
       for (const root of roots) visit(root.file)
       for (const [, href] of html.matchAll(
@@ -188,6 +270,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      enDictSplit(),
       emitBuildInfo(mode),
       ...(mode === 'artifact' ? [] : [chunkGraph(), swPrecache()]),
     ],
@@ -218,6 +301,11 @@ export default defineConfig(({ mode }) => {
         : {
             rolldownOptions: {
               output: {
+                // Beri awalan `en-dict-` agar potongan kamus EN mudah dikenali dan `core` tetap cocok dengan pola precache `en-*.js`.
+                chunkFileNames: (chunk) => {
+                  const match = /virtual:atum-en-dict\/([^/]+)$/.exec(chunk.facadeModuleId ?? '')
+                  return match ? `assets/en-dict-${match[1]}-[hash].js` : 'assets/[name]-[hash].js'
+                },
                 // Bank soal ujian memuat isi lengkap semua Paw; potongannya terpisah supaya hanya dimuat rute ujian
                 // dan tes penempatan, bukan bersama aplikasi.
                 codeSplitting: {

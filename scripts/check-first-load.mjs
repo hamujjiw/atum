@@ -11,18 +11,19 @@ import { gzipSync } from 'node:zlib'
 
 /**
  * Batas gzip muatan sebelum render pertama (termasuk `src/app/App.tsx` yang ditunggu `NormalApp.tsx`).
- * Catatan (gelombang audit 1): sebelumnya `App.tsx` luput dari `AWAITED` sehingga angka `526 KB` semu
- * (kenyataan ~1.827 KB EN / ~1.376 KB ID). Setelah memindahkan `bukuPawManifest.json` dan `placement.json`
- * ke impor dinamis, jalur ID sudah di bawah 1.200 KB (~1.137 KB), sedangkan jalur EN (~1.588 KB) masih
- * memuat `content/i18n/en.json` (~451 KB gzip) dan data sinkron lain (`paw-index.json`, `items.json`,
- * `glossary.json`, `stories.json`). Turunkan kembali `BUDGET_EN_KB` ke 1200 sesudah pemecahan `en.json`.
+ * Catatan: setelah memindahkan `bukuPawManifest.json` dan `placement.json` ke impor dinamis, jalur ID
+ * berada di sekitar 1.149 KB gzip (batas 1.200 KB). Kamus `content/i18n/en.json` kini dipecah saat build
+ * menjadi modul virtual per ember fitur (`virtual:atum-en-dict/*`), sehingga render pertama jalur EN
+ * hanya menunggu ember `core` (~149 KB gzip, total ~1.298 KB gzip; ember lain dimuat malas saat rutenya
+ * dibuka). Sisa selisih menuju 1.200 KB berasal dari data sinkron `core` (`items.json`, `stories.json`,
+ * `signs.json`, `glossary.json`, dan `stages.json`).
  */
 const BUDGET_ID_KB = 1200
-const BUDGET_EN_KB = 1650
+const BUDGET_EN_KB = 1350
 const BUDGET_ADMIN_KB = 200
 /** Modul yang ditunggu sebelum render pertama (main.tsx dan NormalApp.tsx). */
 const CORE_AWAITED = [/src[\\/]app[\\/]NormalApp\.tsx$/, /src[\\/]app[\\/]App\.tsx$/]
-const EN_DICT = /content[\\/]i18n[\\/]en\.json\?raw$/
+const EN_DICT = /virtual:atum-en-dict\/core$/
 const ADMIN_ENTRY = /src[\\/]screens[\\/]admin[\\/]AdminDashboardApp\.tsx$/
 
 const failures = []
