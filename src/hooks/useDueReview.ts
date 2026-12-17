@@ -1,17 +1,57 @@
 import { practiceUnits } from '@/domain/practice'
 import { buildReviewQuestions } from '@/domain/reviewQuestions'
 import { dueItemIds, type SrsItem } from '@/domain/srs'
+import { bucketsForUnitOrPaw, VOICE_BUCKETS, type VoiceBucket } from '@/domain/voiceBuckets'
 import { audioService, contentService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
-import { ensureVoiceIndex, isVoiceIndexReady } from '@/services/local/voicePack'
+import { ensureVoiceBuckets, isVoiceBucketsReady } from '@/services/local/voicePack'
 import { useAsync } from './useAsync'
 
 const EMPTY: string[] = []
+const EMPTY_PROMISE: Promise<string[]> = Promise.resolve(EMPTY)
 const MINUTE = 60_000
 
-async function loadDue(items: Record<string, SrsItem>, taught: readonly string[], now: number) {
-  // Soal dengar hanya dibuat untuk teks yang punya suara, jadi tunggu indeks suara (tidak lagi ditunggu main.tsx).
-  await ensureVoiceIndex()
+let itemToBuckets: Map<string, readonly VoiceBucket[]> | null = null
+
+/** Pilih ember indeks suara seminimal mungkin untuk daftar butir yang benar-benar jatuh tempo. */
+function bucketsForDueItems(dueIds: readonly string[]): readonly VoiceBucket[] {
+  if (!itemToBuckets) {
+    const map = new Map<string, readonly VoiceBucket[]>()
+    for (const stage of course.stages) {
+      for (const unit of stage.units) {
+        const buckets = bucketsForUnitOrPaw(unit.id)
+        for (const id of unit.items) {
+          const prev = map.get(id)
+          if (!prev || buckets.length < prev.length) map.set(id, buckets)
+        }
+      }
+    }
+    itemToBuckets = map
+  }
+  const needed = new Set<VoiceBucket>()
+  for (const id of dueIds) {
+    const item = itemsById[id]
+    if (!item) continue
+    if (item.type === 'kana') {
+      needed.add('core')
+      continue
+    }
+    const mapped = itemToBuckets.get(id)
+    if (!mapped || mapped === VOICE_BUCKETS) return VOICE_BUCKETS
+    for (const bucket of mapped) needed.add(bucket)
+  }
+  return [...needed]
+}
+
+async function loadDue(
+  items: Record<string, SrsItem>,
+  taught: readonly string[],
+  now: number,
+  dueIds: string[],
+  buckets: readonly VoiceBucket[],
+) {
+  // Soal dengar hanya dibuat untuk teks yang punya suara, jadi tunggu ember indeks terkait sebelum menyusun soal.
+  if (buckets.length > 0) await ensureVoiceBuckets(buckets)
   const ids = practiceUnits('due', items, itemsById, now, course)
   const units = await Promise.all(ids.map((id) => contentService.getUnit(id)))
   const pool = units.flatMap(
@@ -20,7 +60,7 @@ async function loadDue(items: Record<string, SrsItem>, taught: readonly string[]
       [],
   )
   const questions = buildReviewQuestions(
-    dueItemIds(items, now),
+    dueIds,
     items,
     itemsById,
     audioService.hasVoice,
@@ -43,7 +83,13 @@ let shared: {
 
 function sharedDue(items: Record<string, SrsItem>, taught: readonly string[], now: number) {
   const minute = Math.floor(now / MINUTE)
-  const ready = isVoiceIndexReady()
+  const dueIds = dueItemIds(items, now)
+  if (dueIds.length === 0) {
+    shared = null
+    return EMPTY_PROMISE
+  }
+  const buckets = bucketsForDueItems(dueIds)
+  const ready = isVoiceBucketsReady(buckets)
   if (
     !shared ||
     shared.items !== items ||
@@ -51,12 +97,18 @@ function sharedDue(items: Record<string, SrsItem>, taught: readonly string[], no
     shared.minute !== minute ||
     shared.voiceReady !== ready
   ) {
-    const entry = { items, taught, minute, voiceReady: ready, due: loadDue(items, taught, now) }
+    const entry = {
+      items,
+      taught,
+      minute,
+      voiceReady: ready,
+      due: loadDue(items, taught, now, dueIds, buckets),
+    }
     shared = entry
     void entry.due.then(
       () => {
         if (shared !== entry) return
-        if (isVoiceIndexReady()) entry.voiceReady = true
+        if (isVoiceBucketsReady(buckets)) entry.voiceReady = true
         else shared = null
       },
       () => {

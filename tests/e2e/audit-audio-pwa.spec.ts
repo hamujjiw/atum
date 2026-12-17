@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
+import { accountState, seedAccount } from './accounts.ts'
 import { expect, test } from './base.ts'
 import {
   classifyVoiceClip,
@@ -1201,4 +1202,41 @@ test('voicePack: build produksi memuat voice-index-*.js langsung tanpa pembungku
   expect(coreCode).toMatch(/export\s*\{[^}]*\bclips\b[^}]*\}/)
   expect(coreCode).toMatch(/export\s*\{[^}]*\burls\b[^}]*\}/)
   expect(coreCode).toMatch(/export\s*\{[^}]*\bspeaker\b[^}]*\}/)
+})
+
+test('useDueReview: pengguna baru di /kana tanpa ulangan jatuh tempo tidak mengunduh ember voice-index', async ({
+  page,
+}) => {
+  const fetched: string[] = []
+  page.on('request', (request) => {
+    const url = request.url()
+    if (/voice-index(?:-|\/|%2F)|virtual:atum-voice-index/.test(url)) fetched.push(url)
+  })
+  const state = accountState('new')
+  delete state.progress.kana
+  state.srs.items = {}
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await expect(page.getByRole('button', { name: 'Tes kana', exact: true })).toBeVisible()
+  await page.waitForTimeout(500)
+  expect(fetched).toEqual([])
+})
+
+test('useDueReview: /kana dengan ulangan kana jatuh tempo hanya memuat ember core', async ({
+  page,
+}) => {
+  const fetched: string[] = []
+  page.on('request', (request) => {
+    const url = request.url()
+    if (/voice-index(?:-|\/|%2F)|virtual:atum-voice-index/.test(url)) fetched.push(url)
+  })
+  const state = accountState('new')
+  delete state.progress.kana
+  state.srs.items = { 'kana:hira:a': { lvl: 1, due: Date.now() - 60_000, ok: 1, ng: 0, last: 0 } }
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await expect(page.getByRole('button', { name: 'Tes kana', exact: true })).toBeVisible()
+  await expect.poll(() => fetched.some((url) => url.includes('core'))).toBe(true)
+  await page.waitForTimeout(300)
+  expect(fetched.some((url) => !url.includes('core'))).toBe(false)
 })
