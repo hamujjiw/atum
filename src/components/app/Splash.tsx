@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react'
 import { Paw } from '@/components/ui'
+import { useAppState } from '@/hooks/useAppState'
 import { SeasonalBackdrop } from './SeasonalBackdrop'
 import { setSplashPlaying } from '@/hooks/useSplashDone'
 import { t } from '@/strings'
@@ -21,16 +22,21 @@ const SKIP = [
 let played = false
 
 /** Sekali per pemuatan halaman. Pengujian otomatis (navigator.webdriver) tidak memutarnya supaya tidak tertahan. */
-function wanted(): boolean {
+function wanted(signedIn: boolean): boolean {
   if (played || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches)
     return false
   const { pathname } = window.location
-  return pathname !== '/' && !SKIP.some((path) => pathname.startsWith(path))
+  if (SKIP.some((path) => pathname.startsWith(path))) return false
+  // Di `/`, pengunjung yang belum masuk langsung diarahkan ke `/mulai` yang sudah punya animasi sambutan sendiri;
+  // akun yang sudah masuk/tamu diarahkan ke `/belajar` atau `/kana` sehingga animasi pembuka tetap diputar.
+  if (pathname === '/') return signedIn
+  return true
 }
 
 /** Animasi pembuka atum setiap kali web dibuka; ketuk untuk melewatinya. */
 export function Splash() {
-  const [show, setShow] = useState(wanted)
+  const { auth, user } = useAppState()
+  const [show, setShow] = useState(() => wanted(auth.status !== 'signedOut' && Boolean(user)))
   const hide = () => {
     setShow(false)
     setSplashPlaying(false)
@@ -51,6 +57,7 @@ export function Splash() {
   return (
     <div
       className={styles.splash}
+      data-splash=""
       aria-hidden="true"
       onClick={hide}
       onAnimationEnd={(event) => {
