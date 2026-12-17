@@ -13,6 +13,7 @@ import {
 import { chatFor } from '@/domain/chat'
 import type { CafeScript } from '@/domain/content'
 import { toKana } from '@/domain/romaji'
+import { cx } from '@/lib/cx'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -135,7 +136,6 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
       <ChatStage
         scene={delayed ? 'kios' : 'kafe'}
         label={title}
-        className={styles.orderStage}
         controls={
           <>
             <button
@@ -191,59 +191,67 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
           </span>
         </div>
       </ChatStage>
-      {!result ? (
-        <>
-          <form className={styles.panel} id={formId} onSubmit={submit}>
-            <ChatSituation>{delayed ? t.cafe.delayedGoal : t.cafe.practiceGoal}</ChatSituation>
-            <ChatTypingField
-              label={t.cafe.typeOrder}
-              hint={t.cafe.inputHelp}
-              placeholder={t.chat.typePlaceholder}
-              maxLength={80}
-              value={typed}
-              onChange={kanaInput.onChange}
-              onCompositionStart={() => {
-                setComposing(true)
-                kanaInput.onCompositionStart()
-              }}
-              onCompositionEnd={(event) => {
-                setComposing(false)
-                kanaInput.onCompositionEnd(event)
-              }}
-            />
-          </form>
-          <div className={styles.foot}>
-            <Button type="submit" form={formId} block disabled={!typed.trim() || composing}>
-              {t.cafe.send}
-            </Button>
-          </div>
-        </>
-      ) : (
-        <FeedbackPanel
-          inline
-          correct={matched}
-          note={!matched}
-          title={
-            matched
-              ? t.cafe.served
-              : heard?.meaning && target.meaning
-                ? t.cafe.otherDrink(heard.meaning, target.meaning)
-                : t.cafe.exampleTitle
-          }
-          detail={
-            <>
-              {!matched && (
-                <Jp as="p" className={styles.example}>
-                  {model}
-                </Jp>
-              )}
-              {matched && !delayed && <p>{t.cafe.dueLater}</p>}
-            </>
-          }
-          peek={false}
-          onContinue={home}
+      <form className={styles.panel} id={formId} onSubmit={submit}>
+        <ChatSituation>{delayed ? t.cafe.delayedGoal : t.cafe.practiceGoal}</ChatSituation>
+        <ChatTypingField
+          label={t.cafe.typeOrder}
+          hint={t.cafe.inputHelp}
+          placeholder={t.chat.typePlaceholder}
+          maxLength={80}
+          value={typed}
+          disabled={Boolean(result)}
+          onChange={kanaInput.onChange}
+          onCompositionStart={() => {
+            setComposing(true)
+            kanaInput.onCompositionStart()
+          }}
+          onCompositionEnd={(event) => {
+            setComposing(false)
+            kanaInput.onCompositionEnd(event)
+          }}
         />
-      )}
+      </form>
+      <div className={styles.dock}>
+        {result && (
+          <FeedbackPanel
+            compact={matched && delayed}
+            correct={matched}
+            note={!matched}
+            title={
+              matched
+                ? t.cafe.served
+                : heard?.meaning && target.meaning
+                  ? t.cafe.otherDrink(heard.meaning, target.meaning)
+                  : t.cafe.exampleTitle
+            }
+            detail={
+              <>
+                {!matched && (
+                  <Jp as="p" className={styles.example}>
+                    {model}
+                  </Jp>
+                )}
+                {matched && !delayed && <p>{t.cafe.dueLater}</p>}
+              </>
+            }
+            peek={false}
+            onContinue={home}
+          />
+        )}
+        <div
+          className={cx(styles.foot, styles.footCafe, result !== null && styles.footHeld)}
+          aria-hidden={result !== null || undefined}
+        >
+          <Button
+            type="submit"
+            form={formId}
+            block
+            disabled={Boolean(result) || !typed.trim() || composing}
+          >
+            {t.cafe.send}
+          </Button>
+        </div>
+      </div>
     </main>
   )
 }
