@@ -152,7 +152,7 @@ def tidy_understand(key, kind, answer, *distractors, pools=(), words=None):
     return made
 
 
-def single_understand(key, kind, primary, secondary, words=None):
+def single_understand(key, kind, primary, secondary, words=None, exclude=()):
     """Soal satu kalimat yang langsung lolos G44 (pokok sama, kata isi tertutup, mirip) dan G46 (rapi).
 
     Mengembalikan daftar kosong bila tidak ada pasangan 3 kalimat yang lolos, supaya `sessions.py` mengisi slot
@@ -189,6 +189,8 @@ def single_understand(key, kind, primary, secondary, words=None):
     if len(pool) < 3:
         return []
     for ans in pool:
+        if ans['jp'] in exclude:
+            continue
         subj = subject_of(ans)
         need = content_of(ans)
         cands = [
@@ -295,10 +297,20 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         # Jari 3: kanji Paw ini dan ulang satu pola lama (kalimat tanpa label pola).
         three_cards = [{'carrier': c['char']} for c in kanji]
         three_ex = []
-        for c in kanji:
-            others = list(dict.fromkeys(
-                x['word'] for x in carriers if x['word'] != c['word'] and usable([x['word']])
-            ))[:2]
+        same_paw = list(dict.fromkeys(x['word'] for x in kanji if usable([x['word']])))
+        earlier = list(dict.fromkeys(
+            x['word'] for x in reversed(carriers[:kanji_per * (i + 1)])
+            if x['word'] not in same_paw and usable([x['word']])
+        ))
+        fallback = list(dict.fromkeys(
+            x['word'] for x in carriers
+            if x['word'] not in same_paw and x['word'] not in earlier and usable([x['word']])
+        ))
+        for idx_c, c in enumerate(kanji):
+            own_others = [w for w in same_paw if w != c['word']]
+            shift = (i + idx_c) % len(own_others) if own_others else 0
+            own_others = own_others[shift:] + own_others[:shift]
+            others = [*own_others, *earlier, *fallback][:2]
             three_ex.append({'key': f's3-carrier-{c["char"]}', 'kind': 'carrier', 'target': c['word'],
                              'chars': [x['char'] for x in kanji if x['word'] == c['word']],
                              'choices': [c['word'], *others]})
@@ -437,7 +449,8 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             dict(copy.deepcopy(wa[0]), key='s4-write-a'),
             understand('s4-read-b', 'read', [lb[1]], [lb[0]], [la[1]]),
             dict(copy.deepcopy(wb[0]), key='s4-write-b'),
-            *single_understand('s4-read-mix', 'read', lb, la, words=words_by_key),
+            *single_understand('s4-read-mix', 'read', lb, la, words=words_by_key,
+                               exclude={la[0]['jp'], lb[1]['jp']}),
             dict(copy.deepcopy(wa[1 % len(wa)]), key='s4-write-a2'),
             dict(copy.deepcopy(wb[1 % len(wb)]), key='s4-write-b2'),
             *(match(f's4-match-{n + 1}', g) for n, g in enumerate(practice or [list(groups_of(introduced, words_by_key)[-1])])),

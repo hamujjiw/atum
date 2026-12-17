@@ -294,8 +294,192 @@ _FORM_EN = {
 }
 
 
+_GERUND_IRR = {
+    'be': 'being', 'can': 'being able to', 'have': 'having', 'do': 'doing', 'go': 'going',
+    'see': 'seeing', 'eat': 'eating', 'lie': 'lying', 'die': 'dying', 'tie': 'tying',
+    'put': 'putting', 'get': 'getting', 'sit': 'sitting', 'run': 'running', 'cut': 'cutting',
+    'drop': 'dropping', 'stop': 'stopping', 'step': 'stepping', 'forget': 'forgetting',
+    'begin': 'beginning', 'swim': 'swimming', 'shop': 'shopping', 'plan': 'planning',
+    'wrap': 'wrapping', 'shut': 'shutting', 'skip': 'skipping', 'trip': 'tripping',
+    'chat': 'chatting', 'slip': 'slipping', 'hit': 'hitting', 'let': 'letting', 'set': 'setting',
+    'win': 'winning', 'open': 'opening', 'listen': 'listening', 'visit': 'visiting',
+    'enter': 'entering', 'happen': 'happening', 'offer': 'offering', 'order': 'ordering',
+    'remember': 'remembering', 'answer': 'answering', 'travel': 'traveling', 'cancel': 'canceling',
+}
+_PP_IRR = {
+    'be': 'been', 'become': 'become', 'begin': 'begun', 'bite': 'bitten', 'blow': 'blown',
+    'break': 'broken', 'bring': 'brought', 'build': 'built', 'buy': 'bought', 'catch': 'caught',
+    'choose': 'chosen', 'come': 'come', 'cost': 'cost', 'cut': 'cut', 'do': 'done',
+    'draw': 'drawn', 'drink': 'drunk', 'drive': 'driven', 'eat': 'eaten', 'fall': 'fallen',
+    'feel': 'felt', 'find': 'found', 'fly': 'flown', 'forget': 'forgotten', 'forgive': 'forgiven',
+    'get': 'gotten', 'give': 'given', 'go': 'gone', 'grow': 'grown', 'have': 'had',
+    'hear': 'heard', 'hide': 'hidden', 'hit': 'hit', 'hold': 'held', 'hurt': 'hurt',
+    'keep': 'kept', 'know': 'known', 'lay': 'laid', 'lead': 'led', 'leave': 'left',
+    'lend': 'lent', 'let': 'let', 'lose': 'lost', 'make': 'made', 'mean': 'meant',
+    'meet': 'met', 'pay': 'paid', 'put': 'put', 'read': 'read', 'ride': 'ridden',
+    'ring': 'rung', 'rise': 'risen', 'run': 'run', 'say': 'said', 'see': 'seen',
+    'sell': 'sold', 'send': 'sent', 'set': 'set', 'show': 'shown', 'shut': 'shut',
+    'sing': 'sung', 'sit': 'sat', 'sleep': 'slept', 'speak': 'spoken', 'spend': 'spent',
+    'stand': 'stood', 'steal': 'stolen', 'stick': 'stuck', 'swim': 'swum', 'take': 'taken',
+    'teach': 'taught', 'tear': 'torn', 'tell': 'told', 'think': 'thought', 'throw': 'thrown',
+    'understand': 'understood', 'wake': 'woken', 'wear': 'worn', 'win': 'won', 'write': 'written',
+    'step': 'stepped', 'drop': 'dropped', 'stop': 'stopped', 'plan': 'planned', 'wrap': 'wrapped',
+}
+_ID_PASSIVE = {
+    'berjalan kaki': 'untuk berjalan kaki', 'belajar': 'dipelajari', 'berbicara': 'dibicarakan',
+    'berkata': 'dikatakan', 'bertemu': 'ditemui', 'minta': 'diminta', 'tahu': 'diketahui',
+    'mengerti': 'dimengerti', 'melihat': 'dilihat', 'membaca': 'dibaca', 'membawa': 'dibawa',
+    'membuat': 'dibuat', 'memakai': 'dipakai', 'memanggil': 'dipanggil', 'memarahi': 'dimarahi',
+    'memuji': 'dipuji', 'memilih': 'dipilih', 'meminum': 'diminum', 'meminjam': 'dipinjam',
+    'mencuri': 'dicuri', 'mencuci': 'dicuci', 'mencari': 'dicari', 'mencoba': 'dicoba',
+    'menulis': 'ditulis', 'menunggu': 'ditunggu', 'menutup': 'ditutup', 'menolong': 'ditolong',
+    'mendorong': 'didorong', 'menginjak': 'diinjak', 'mengambil': 'diambil', 'mengajar': 'diajar',
+    'mengajak': 'diajak', 'mengirim': 'dikirim', 'menggunakan': 'digunakan', 'mengubah': 'diubah',
+    'mengundang': 'diundang', 'mengingat': 'diingat', 'mengenalkan': 'dikenalkan',
+    'mengeluarkan': 'dikeluarkan', 'mengembalikan': 'dikembalikan', 'merusak': 'dirusak',
+    'menyalakan': 'dinyalakan', 'menyiapkan': 'disiapkan', 'menyimpan': 'disimpan',
+    'menanyakan': 'ditanyakan', 'mendengar': 'didengar', 'membuka': 'dibuka', 'membeli': 'dibeli',
+    'membayar': 'dibayar', 'membantu': 'dibantu', 'memberi': 'diberi', 'makan': 'dimakan',
+    'minum': 'diminum', 'masuk': 'dimasuki', 'naik': 'dinaiki', 'turun': 'kehujanan',
+    'memfoto': 'difoto', 'mengambil foto': 'difoto', 'menyuruh': 'disuruh', 'menggunakan': 'digunakan',
+}
+
+
 def _sense(text):
-    return text.split(';')[0].split(',')[0].strip()
+    """Ambil arti pertama yang dipisah `;` atau `,` di luar tanda kurung agar `ada (orang, hewan)` tidak terpotong."""
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch in '(（':
+            depth += 1
+        elif ch in ')）' and depth > 0:
+            depth -= 1
+        elif depth == 0 and ch in ';,':
+            return text[:i].strip()
+    return text.strip()
+
+
+def _split_note(phrase):
+    m = re.match(r'^(.*?)(\s*\([^)]*\))$', phrase)
+    return (m.group(1), m.group(2)) if m else (phrase, '')
+
+
+def _en_gerund(phrase):
+    head, note = _split_note(phrase)
+    parts = head.split(' ', 1)
+    first, rest = parts[0], (' ' + parts[1] if len(parts) > 1 else '')
+    if first in _GERUND_IRR:
+        form = _GERUND_IRR[first]
+    elif first.endswith('e') and not first.endswith(('ee', 'ye', 'oe')):
+        form = first[:-1] + 'ing'
+    else:
+        form = first + 'ing'
+    return form + rest + note
+
+
+def _en_pp(phrase):
+    head, note = _split_note(phrase)
+    parts = head.split(' ', 1)
+    first, rest = parts[0], (' ' + parts[1] if len(parts) > 1 else '')
+    if first in _PP_IRR:
+        form = _PP_IRR[first]
+    elif first.endswith('e'):
+        form = first + 'd'
+    elif len(first) >= 2 and first.endswith('y') and first[-2] not in 'aeiou':
+        form = first[:-1] + 'ied'
+    else:
+        form = first + 'ed'
+    return form + rest + note
+
+
+def _id_passive(phrase):
+    head, note = _split_note(phrase)
+    if head in _ID_PASSIVE:
+        return _ID_PASSIVE[head] + note
+    parts = head.split(' ', 1)
+    first, rest = parts[0], (' ' + parts[1] if len(parts) > 1 else '')
+    if first in _ID_PASSIVE:
+        return _ID_PASSIVE[first] + rest + note
+    if first.startswith(('di', 'ter')):
+        return head + note
+    return 'di' + head + note
+
+
+def _format_id_gloss(template, m):
+    if 'di-{m}' in template:
+        return template.replace('di-{m}', _id_passive(m))
+    return template.format(m=m)
+
+
+def _format_en_gloss(template, me, suffix=''):
+    out = template
+    if '{m} too much' in out and suffix == 'すぎました':
+        head, note = _split_note(me)
+        past = 'ate' if head == 'eat' else _en_pp(head)
+        return out.replace('{m} too much', f'{past} too much{note}')
+    if '{m}-ed' in out:
+        out = out.replace('{m}-ed', _en_pp(me))
+    if '{m}ing' in out:
+        out = out.replace('{m}ing', _en_gerund(me))
+    if 'without {m}' in out:
+        out = out.replace('without {m}', f'without {_en_gerund(me)}')
+    if 'had {m}' in out:
+        out = out.replace('had {m}', f'had {_en_pp(me)}')
+    if 'left {m}' in out:
+        out = out.replace('left {m}', f'left {_en_pp(me)}')
+    return out.format(m=me)
+
+
+def _verb_gloss(vid, form, m, me):
+    mi = _FORM_ID[form].format(m=m)
+    mie = _format_en_gloss(_FORM_EN[form], me)
+    if vid == 'vocab:dekimasu':
+        en_map = {
+            'masen': "can't", 'mashita': 'could', 'masendeshita': "couldn't",
+            'masenka': "can't (you)?", 'mashou': "let's be able to", 'mashouka': 'shall we be able to?',
+            'tai': 'want to be able to', 'takunai': "don't want to be able to",
+            'te': 'be able to (te-form)', 'nai': "can't (nai-form)", 'nakatta': "couldn't (plain)",
+            'naide': 'without being able to', 'nakereba': "if (you) can't",
+            'nakute': 'not able to (te-form)', 'ta': 'could (ta-form)',
+            'tara': 'when/if (you) can', 'dict': 'be able to (dictionary form)',
+            'temo': 'even if (you) can',
+        }
+        return mi, en_map.get(form, mie)
+    if vid == 'vocab:imasu':
+        _, note = _split_note(me)
+        id_map = {
+            'masenka': 'tidakkah ada (orang, hewan)?',
+            'mashou': 'ayo tetap di sini (orang, hewan)',
+            'mashouka': 'bagaimana kalau tetap di sini?',
+        }
+        en_map = {
+            'masen': f"there isn't{note}", 'mashita': f'there was{note}',
+            'masendeshita': f"there wasn't{note}", 'masenka': f"isn't there{note}?",
+            'mashou': f"let's stay{note}", 'mashouka': f'shall we stay{note}?',
+            'tai': f'want to stay{note}', 'takunai': f"don't want to stay{note}",
+            'te': f'be{note} (te-form)', 'nai': f"there isn't{note} (nai-form)",
+            'nakatta': f"there wasn't{note} (plain)", 'naide': f'without staying{note}',
+            'nakereba': f"if there isn't{note}", 'nakute': f'not being there{note}',
+            'ta': f'there was{note} (ta-form)', 'tara': f'if there is{note}',
+            'temo': f'even if there is{note}',
+        }
+        return id_map.get(form, mi), en_map.get(form, mie)
+    if vid == 'vocab:arimasu':
+        if form == 'masenka':
+            return 'tidak ada? (tanya)', "isn't there any?"
+        if form == 'mashou':
+            return 'mungkin ada', 'there may be'
+    if vid == 'vocab:wasuremasu' and form == 'masenka':
+        return 'tidak lupa?', "don't you forget?"
+    if me.startswith('be ') and form in ('tara', 'temo', 'masen', 'nakereba'):
+        pred = me[3:]
+        be_map = {
+            'tara': f'when/if (you) are {pred}',
+            'temo': f'even if (you) are {pred}',
+            'masen': f"aren't {pred}",
+            'nakereba': f"if (you) aren't {pred}",
+        }
+        return mi, be_map[form]
+    return mi, mie
 
 
 def verb(key, dj, dk, group, meaning=None, english=None, emoji=None):
@@ -322,7 +506,8 @@ def verb(key, dj, dk, group, meaning=None, english=None, emoji=None):
     m, me = _sense(meaning), _sense(english)
     for form, (fj, fk) in forms.items():
         if form != 'masu':
-            add_entry(fj, fk, _FORM_ID[form].format(m=m), _FORM_EN[form].format(m=me), item=id_, pos='v', form=form)
+            mi, mie = _verb_gloss(id_, form, m, me)
+            add_entry(fj, fk, mi, mie, item=id_, pos='v', form=form)
     return id_
 
 
@@ -398,10 +583,18 @@ def conj(vid, *kinds):
                     'cpass': _GA[last] + ('せられ' if last == 'す' else 'され'), 'ba': _GE[last] + 'ば'}[kind]
             pj, pk = dj[:-1] + tail, dk[:-1] + tail
         for suffix, (mi, mie) in _CONJ[kind].items():
+            if kind == 'pass' and vid == 'vocab:furimasu':
+                fi = _format_id_gloss(mi.replace('di-{m}', 'kehujanan'), m)
+                fe = (mie.replace('be {m}-ed', 'get rained on')
+                      .replace('was {m}-ed', 'got rained on')
+                      .replace('not be {m}-ed', 'not get rained on'))
+            else:
+                fi = _format_id_gloss(mi, m)
+                fe = _format_en_gloss(mie, me)
             fj, fk = pj + suffix, pk + suffix
             form = kind + suffix
             VERBS[vid][form] = (fj, fk)
-            add_entry(fj, fk, mi.format(m=m), mie.format(m=me), item=vid, pos='v', form=form)
+            add_entry(fj, fk, fi, fe, item=vid, pos='v', form=form)
             c = len(os.path.commonprefix([dj, fj]))
             _follow_kanji(dj, fj, fk, len(dj) - c, fj[c:])
     return vid
@@ -433,7 +626,8 @@ def compound(item, base, suffix, meaning, english, form=None):
     fj, fk = bj + suffix, bk + suffix
     name_ = form or f'{base}+{suffix}'
     table[name_] = (fj, fk)
-    add_entry(fj, fk, meaning.format(m=m), english.format(m=me), item=item, pos=POS[item], form=name_)
+    add_entry(fj, fk, _format_id_gloss(meaning, m), _format_en_gloss(english, me, suffix=suffix),
+              item=item, pos=POS[item], form=name_)
     _follow_kanji(bj, fj, fk, 0, suffix)
     return fj
 
@@ -660,13 +854,50 @@ def sign(jp, kana, meaning, english, place):
                   'place': SIGN_PLACES[place][0]})
 
 
+_PATTERN_TITLE_EN = [
+    ('bentuk biasa', 'plain form'),
+    ('(tanya biasa)', '(plain question)'),
+    ('(kausatif-pasif)', '(causative-passive)'),
+    ('(kausatif)', '(causative)'),
+    ('(pasif)', '(passive)'),
+    ('(alat, bahasa)', '(tool, language)'),
+    ('(sifat/pangkal V)', '(adj/V-stem)'),
+    ('(sifat/kamus)', '(adj/dict)'),
+    ('(kamus/sifat)', '(dict/adj)'),
+    ('(pangkal V)', '(V-stem)'),
+    ('(pangkal)', '(stem)'),
+    ('(kamus/nai)', '(dict/nai)'),
+    ('(kamus)', '(dict)'),
+    ('(biasa)', '(plain)'),
+    ('(ajakan)', '(volitional)'),
+    ('(bisa)', '(potential)'),
+    ('(waktu)', '(time)'),
+    ('(tempat)', '(place)'),
+    ('(kendaraan)', '(vehicle)'),
+    ('(orang)', '(person)'),
+    ('(jumlah)', '(quantity)'),
+    ('(keadaan)', '(state)'),
+    ('(katanya)', '(hearsay)'),
+    ('(sebab)', '(reason)'),
+    ('(derajat)', '(degree)'),
+    ('(V -u)', '(u-verb)'),
+]
+
+
+def _translate_pattern_title(title):
+    out = title
+    for src, dst in _PATTERN_TITLE_EN:
+        out = out.replace(src, dst)
+    return out
+
+
 def pattern(key, jp, meaning, english, audio):
     id_ = f'pattern:{key}'
     ITEMS[id_] = {'id': id_, 'type': 'pattern', 'jp': jp, 'meaning': meaning, 'audioText': audio}
     UNIT_OF[id_] = CUR['unit']
     en(meaning, english)
     if re.search(r'[A-Za-z]', jp):
-        en(jp, jp)
+        en(jp, _translate_pattern_title(jp))
     return id_
 
 
@@ -1471,7 +1702,7 @@ en('Pilih jawaban yang pas', 'Pick the right reply')
 
 # Latar obrolan kucing untuk tiap soal balasan, dipilih dari konteksnya. Konteks baru wajib diberi latar di sini.
 SCENES = {'taman', 'sekolah', 'kantor', 'rumah', 'toko', 'stasiun', 'jalan', 'restoran', 'klinik', 'museum',
-          'bandara'}
+          'bandara', 'kafe', 'kios'}
 OUTFITS = {'jas', 'seragam', 'kemeja', 'celemek', 'jas-putih', 'petugas', 'koper'}
 CHATS = []
 
@@ -1612,7 +1843,7 @@ def reply(s, who, english, line, answer, wrong):
 def card(title, body, english_body, examples, english_title=None):
     en(body, english_body)
     if re.search(r'[A-Za-z]', title):
-        en(title, english_title or title)
+        en(title, english_title or _translate_pattern_title(title))
     return [{'kind': 'pattern', 'title': title, 'body': body,
              'examples': [{'jp': e.jp, 'meaning': e.id, 'audioText': e.audio} for e in examples]}]
 

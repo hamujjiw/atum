@@ -272,7 +272,8 @@ def _append_word_to_cards(cards, word, meta=None, before_carriers=True):
     # Sisipkan ke kartu kata terakhir (sebelum kartu kanji bila before_carriers) agar G33 tetap terpenuhi.
     word_indices = [i for i, c in enumerate(cards) if 'words' in c]
     if word_indices:
-        cards[word_indices[-1]]['words'].append(word)
+        last = word_indices[-1]
+        cards[last] = {**cards[last], 'words': [*cards[last]['words'], word]}
         return
     new_card = {**(meta or {}), 'words': [word]}
     if before_carriers:
@@ -678,7 +679,16 @@ def _rebalance_paw(paw, prior_words, words_by_key):
 
     four = step_by_key['four']
     if extra_writes_for_four:
-        four['exercises'].extend(extra_writes_for_four)
+        seen_writes = {
+            (q.get('target'), q.get('example'))
+            for q in four['exercises']
+            if q.get('kind') == 'write'
+        }
+        for q in extra_writes_for_four:
+            sig = (q.get('target'), q.get('example'))
+            if sig not in seen_writes:
+                seen_writes.add(sig)
+                four['exercises'].append(q)
     # Pastikan review-listen pada Paw tidak terpecah (mis. paw-47 dari paw-35) yang gagal G44/G46 diganti pilihan 2-kalimat valid.
     import rapi
     from sessions import fair_choices
@@ -1018,7 +1028,7 @@ def _split_one_paw(old_paw, spec, new_a_num, new_b_num, prior_words, global_word
         writes_by_pat = {pk: [] for pk in own_patterns}
         two_line_listens = []
         four_candidates = []
-        for sk in ('four', 'palm', 'review', *src_step_keys):
+        for sk in dict.fromkeys(('four', 'palm', 'review', *src_step_keys)):
             for q in old_steps[sk]['exercises']:
                 cq = _clean_ex(q)
                 if cq is None:

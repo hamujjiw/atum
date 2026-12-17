@@ -15,7 +15,7 @@ import os
 import re
 
 import rapi
-from ejaan import DEFAULT_READING, KANA_OF, USED, display, kana_of
+from ejaan import DEFAULT_READING, KANA_OF, USED, carrier_spellings, display, kana_of
 from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
 
@@ -611,6 +611,9 @@ def _norm(text):
 
 FIXED_NEGATIVES = ('なければなりません', 'なければいけません', 'なくてはなりません', 'なくてはいけません', 'てはいけません',
                    'ではいけません', 'かもしれません')
+# Ungkapan sopan tetap yang tidak pernah diubah ke bentuk negatif/lampau mekanis (mis. ありがとうございませんでした).
+FIXED_EXPRESSIONS = ('ありがとうございました', 'ありがとうございます', 'おはようございます',
+                     'おめでとうございます', 'ごちそうさまでした')
 I_ADJ_ENDINGS = ('くなかったです', 'かったです', 'くないです', 'いです')
 NOUN_ENDINGS = ('じゃなかったです', 'じゃないです', 'でした', 'です')
 
@@ -633,8 +636,9 @@ def answer_variants(item, paw):
     # Kalimat tanya tidak diberi varian waktu/sangkal: ませんか ajakan, bukan sangkal.
     if body.endswith('いいです') or ka:
         return out
-    # Ungkapan sangkal tetap tidak punya bentuk positif (かえさなければなります, ふるかもしれます).
-    if body.endswith(FIXED_NEGATIVES):
+    # Ungkapan sangkal tetap tidak punya bentuk positif (かえさなければなります, ふるかもしれます),
+    # dan sapaan/ucapan sopan tetap tidak diberi varian mekanis (ありがとうございませんでした).
+    if body.endswith(FIXED_NEGATIVES) or body.endswith(FIXED_EXPRESSIONS):
         return out
     # 〜いです bisa kata sifat い (たかいです) atau kata benda (がくせいです), jadi tidak diberi varian bentuk.
     if body.endswith('いです') and not body.endswith(('くないです', 'じゃないです')):
@@ -709,24 +713,59 @@ def tokens_of(line):
     return out
 
 
+_CLAUSE_MARKERS = frozenset({
+    'だ', 'ない', 'じゃない', 'ではない', 'かけて', 'にかけて', 'たびに', 'ついでに', 'ことから', 'とは',
+    'はじめて', 'いらい', 'きっかけ', 'もちろん', '前に', 'あとで', 'うちに', 'あいだ', 'ように', 'ことに',
+    'ながら', 'ので', 'のに', 'ために', 'とおりに', 'くせに', 'わりに', 'かわりに', 'どころか', 'まみれで',
+    'まみれの', 'ことなく', 'にもかかわらず', 'にかかわらず', 'につれて', 'したがって', 'ともなって', 'としても',
+})
+_NON_SPLIT_PARTICLES = frozenset({'の', 'や', 'と'})
+_DIRECTION_PREFIX = frozenset({'右', '左', 'まっすぐ', 'みぎ', 'ひだり'})
+
+
 def reorders(tokens, line=None):
     """Urutan lain yang sama benarnya: frasa berpartikel di antara topik dan predikat boleh bertukar tempat, hanya di
     dalam klausa terakhir. Kepingan tidak pernah dipindah melewati klausa bawahan (〜たあとで、/〜て、/〜かわりに、), dan
-    frasa yang berintikan kata kerja atau kata sifat (〜てから tanpa koma) tidak dipindah."""
+    frasa yang berintikan kata kerja atau kata sifat (termasuk ejaan kanjinya) tidak dipindah. Koordinator の/や/と dan
+    rentang から〜まで tetap menyatu; semua topik bertanda は/も dikunci di depan."""
     cut = max((i for i, token in enumerate(tokens) if '、' in token), default=-1)
     prefix, tokens = list(tokens[:cut + 1]), list(tokens[cut + 1:])
-    verbal = {KNOWN[k]['jp'] for k in (line or {}).get('words', [])
-              if k in KNOWN and word_class(KNOWN[k]) in ('verb', 'form', 'adjective')}
+    verbal = set()
+    for k in (line or {}).get('words', []):
+        entry = KNOWN.get(k)
+        if entry and word_class(entry) in ('verb', 'form', 'adjective'):
+            verbal.update([entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(k, []),
+                           *carrier_spellings(k, entry['jp'])])
     phrases, current = [], []
     for token in tokens:
         current.append(token)
-        if token in PARTICLES and token != 'の':
+        if token in PARTICLES and token not in _NON_SPLIT_PARTICLES:
             phrases.append(current)
             current = []
-    head = [phrases.pop(0)] if phrases and phrases[0][-1] in ('は', 'も') else []
+    # Gabungkan rentang terikat XからYまで menjadi satu frasa agar tidak terbalik (まで…から).
+    merged = []
+    for phrase in phrases:
+        if merged and merged[-1][-1] == 'から' and phrase[-1] == 'まで':
+            merged[-1] = [*merged[-1], *phrase]
+        else:
+            merged.append(phrase)
+    phrases = merged
+    last_topic = max((i for i, phrase in enumerate(phrases) if phrase[-1] in ('は', 'も')), default=-1)
+    head = phrases[:last_topic + 1]
+    phrases = phrases[last_topic + 1:]
     if len(phrases) < 2 or len(phrases) > 5:
         return []
-    if any(t in verbal for phrase in phrases for t in phrase[:-1]):
+    if any(t in verbal or t in _CLAUSE_MARKERS for phrase in phrases for t in phrase[:-1]):
+        return []
+    tail_text = ''.join(current)
+    # Jangan tukar frasa lintas kutipan/anak kalimat (ように言われました) atau pelengkap tetap になる / 右に曲がる.
+    if 'ように' in tail_text or 'ことに言' in tail_text or 'と言' in tail_text or 'と思' in tail_text:
+        return []
+    if phrases[-1][-1] == 'に' and (
+        re.match(r'^(?:なり|なっ|なる|なら)', tail_text)
+        or (len(phrases[-1]) == 2 and phrases[-1][0] in _DIRECTION_PREFIX
+            and re.match(r'^(?:まが|曲)', tail_text))
+    ):
         return []
     fixed = prefix + [t for phrase in head for t in phrase]
     out = []
