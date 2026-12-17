@@ -39,9 +39,9 @@ export function useLetters(): {
       .sort((a, b) => letterSortOrder(course, a) - letterSortOrder(course, b))
     return {
       letters: all,
-      unlocked: unlockedLetters(course, progress, all),
-      fresh: newLetters(course, progress, all),
-      offer: letterToOffer(course, progress, all),
+      unlocked: unlockedLetters(course, progress, all, admin),
+      fresh: newLetters(course, progress, all, admin),
+      offer: letterToOffer(course, progress, all, admin),
     }
   }, [letters, progress, admin])
 }

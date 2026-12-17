@@ -76,7 +76,13 @@ export function phaseTarget(stageId: number): PhaseExamTarget | null {
 }
 
 /** Ujian kota bisa dilatih kalau sudah lulus; ujian tahap kalau tahapnya tuntas (lewat Paw atau lompat tahap). */
-export function practiceOpen(progress: ProgressDoc, target: PhaseExamTarget, stageId: number) {
+export function practiceOpen(
+  progress: ProgressDoc,
+  target: PhaseExamTarget,
+  stageId: number,
+  admin = false,
+) {
+  if (!admin && HIDDEN_CITIES.includes(target.city)) return false
   if (target.kind === 'city') return progress.units[target.examId]?.status === 'completed'
   const number = pawStageNumberOf(stageId)
   return number !== null && pawStageDone(progress, target.city, number)

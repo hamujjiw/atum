@@ -506,9 +506,17 @@ export function inPawMapCity(course: Course, unitId: string) {
   return stage !== undefined && isPawMapCity(cityOfStage(course, stage))
 }
 
-export const unitDone = (course: Course, progress: ProgressDoc, unitId: string) => {
+export const unitDone = (
+  course: Course,
+  progress: ProgressDoc,
+  unitId: string,
+  includeHidden = false,
+) => {
   // Kegiatan kota tanpa unit lama (Osaka) tersambung langsung ke Paw: selesai begitu telapaknya lulus.
-  if (isPawId(unitId)) return Boolean(pawEvidence(progress, 'palm', unitId))
+  if (isPawId(unitId)) {
+    if (!includeHidden && !pawReleased(unitId, false)) return false
+    return Boolean(pawEvidence(progress, 'palm', unitId))
+  }
   if (progress.units[unitId]?.status === 'completed') return true
   const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
   if (!stage) return false

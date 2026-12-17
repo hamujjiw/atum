@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { FeedNote } from '@/components/app/FeedNote'
 import { JpPhrases } from '@/components/exam/JpPhrases'
@@ -30,7 +30,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
 import { LoginPrompt } from '@/screens/login/LoginPrompt'
-import { Loading } from '@/screens/lesson/NotReady'
+import { LoadFailed, Loading } from '@/screens/lesson/NotReady'
 import { Sparkburst } from '@/screens/lesson/Summary'
 import { audioService, contentService, localeService, progressService } from '@/services'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
@@ -58,6 +58,7 @@ export function LatsolRoute() {
 
 function LatsolLoader({ level, type }: { level: LatsolLevel; type: LatsolType }) {
   const content = useAsync(() => contentService.getLatsol(level), [level])
+  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back="/ujian/jlpt" />
   if (!content.data) return <Loading />
   return <LatsolPlayer level={level} type={type} pool={content.data.pools[type]} />
 }
@@ -90,9 +91,11 @@ function LatsolPlayer({
   const [answers, setAnswers] = useState<number[]>([])
   const [index, setIndex] = useState(0)
   const [done, setDone] = useState(false)
-  const question = questions[index]!
+  const answeredRef = useRef(0)
+  const finishedRef = useRef(false)
+  const question = questions[index]
   const picked = answers.length > index ? answers[index]! : null
-  const correct = answers.filter((choice, at) => choice === questions[at]!.answer).length
+  const correct = answers.filter((choice, at) => choice === questions[at]?.answer).length
   const back = () => navigate(origin)
 
   useEffect(() => {
@@ -104,16 +107,20 @@ function LatsolPlayer({
   }, [questions])
 
   const pickAnswer = (choice: number) => {
-    if (picked !== null) return
+    if (!question || picked !== null || answeredRef.current > index) return
+    answeredRef.current = index + 1
     audioService.cue(choice === question.answer ? 'correct' : 'wrong')
-    setAnswers((list) => [...list, choice])
+    setAnswers((list) => (list.length === index ? [...list, choice] : list))
   }
 
   const next = () => {
+    if (picked === null) return
     if (index + 1 < questions.length) {
       setIndex(index + 1)
       return
     }
+    if (finishedRef.current) return
+    finishedRef.current = true
     audioService.cue('done')
     setDone(true)
     void progressService.completeLatsol(
@@ -122,15 +129,20 @@ function LatsolPlayer({
       type,
     )
   }
+  const resetRun = () => {
+    answeredRef.current = 0
+    finishedRef.current = false
+    setNumber((value) => value + 1)
+    setAnswers([])
+    setIndex(0)
+    setDone(false)
+  }
   const again = () => {
     if (!admin && auth.status === 'guest' && progress.guestLessonUsed) {
       setAskLogin(true)
       return
     }
-    setNumber((value) => value + 1)
-    setAnswers([])
-    setIndex(0)
-    setDone(false)
+    resetRun()
   }
 
   if (done)
@@ -156,14 +168,13 @@ function LatsolPlayer({
           onClose={() => setAskLogin(false)}
           onLinked={() => {
             setAskLogin(false)
-            setNumber((value) => value + 1)
-            setAnswers([])
-            setIndex(0)
-            setDone(false)
+            resetRun()
           }}
         />
       </div>
     )
+
+  if (!question) return <Navigate to={origin} replace />
 
   const right = picked === question.answer
   return (

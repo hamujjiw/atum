@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { LearningHandoff } from '@/components/app/LearningHandoff'
 import page from '@/components/app/Page.module.css'
@@ -14,6 +14,7 @@ import {
   kanaProgress,
   kanaQuestions,
   marksLessonDone,
+  marksLessonOpen,
   BEGINNER_PAW_PATH,
   KANA_GROUPS,
   KANA_STAGE_PATH,
@@ -22,11 +23,14 @@ import {
   type KanaGroupId,
   type KanaQuestion,
 } from '@/domain/kanaGate'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
 import { cx } from '@/lib/cx'
 import { audioService, localeService, progressService } from '@/services'
+import { kanaTable } from '@/services/local/contentService'
 import { t } from '@/strings'
+import { LoginPrompt } from '../login/LoginPrompt'
 import styles from './KanaStage.module.css'
 import { scriptOf } from './script'
 import { Milestone } from '../lesson/Milestone'
@@ -55,7 +59,7 @@ function MixedText({ text }: { text: string }) {
 export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' }) {
   const { groupId } = useParams()
   const location = useLocation()
-  const { progress, user } = useAppState()
+  const { progress, srs, user } = useAppState()
   const navigate = useNavigate()
   const evidence = kanaProgress(progress.kana)
   const ready = kanaPassed(evidence)
@@ -83,11 +87,13 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
     if (
       !shortcut &&
       !marksLessonDone(evidence) &&
+      marksLessonOpen(kanaTable, srs.items, evidence) &&
       remaining.some((entry) => entry.family === 'marks')
     )
       return <Navigate to={MARKS_PATH} replace state={location.state} />
     return (
       <KanaAttempt
+        key={script ?? 'all'}
         groups={remaining}
         back={ready || (!script && !fromOnboarding) ? KANA_STAGE_PATH : '/kana'}
         script={script}
@@ -218,10 +224,14 @@ function KanaAttempt({
   shortcut?: boolean
   verification?: boolean
 }) {
-  const { progress, user } = useAppState()
+  const { auth, progress, user } = useAppState()
+  const admin = useAdmin()
+  const location = useLocation()
   const [hadKanaBadge] = useState(() => user?.badges['penakluk-kana'] !== undefined)
   const navigate = useNavigate()
   const [chooseLevel, setChooseLevel] = useState(false)
+  const [showLogin, setShowLogin] = useState(false)
+  const answeredRef = useRef(0)
   const onBack = () => navigate(back, { replace: shortcut, state: { script } })
   const [attempt, setAttempt] = useState(() => ({
     ids: groups.map((group) => group.id),
@@ -309,6 +319,17 @@ function KanaAttempt({
     )
     const missedGroups = KANA_GROUPS.filter((group) => result.includes(group.id))
     const learnScript = script ?? missedGroups[0]?.script
+    const retryMissed = () => {
+      audioService.stop()
+      answeredRef.current = 0
+      setAttempt({
+        ids: missedGroups.map((group) => group.id),
+        questions: kanaQuestions(missedGroups, progress.kana),
+      })
+      setAnswers([])
+      setResult(null)
+      window.scrollTo(0, 0)
+    }
     return (
       <main className={player.screen}>
         <Header onBack={onBack} title={copy.notYet} />
@@ -346,14 +367,11 @@ function KanaAttempt({
           <Button
             block
             onClick={() => {
-              audioService.stop()
-              setAttempt({
-                ids: missedGroups.map((group) => group.id),
-                questions: kanaQuestions(missedGroups, progress.kana),
-              })
-              setAnswers([])
-              setResult(null)
-              window.scrollTo(0, 0)
+              if (!admin && auth.status === 'guest' && progress.guestLessonUsed) {
+                setShowLogin(true)
+                return
+              }
+              retryMissed()
             }}
           >
             {copy.tryAgain}
@@ -369,6 +387,16 @@ function KanaAttempt({
             {copy.learnFirst}
           </Button>
         </div>
+        <LoginPrompt
+          open={showLogin}
+          required
+          returnTo={`${location.pathname}${location.search}`}
+          onClose={onBack}
+          onLinked={() => {
+            setShowLogin(false)
+            retryMissed()
+          }}
+        />
       </main>
     )
   }
@@ -406,11 +434,18 @@ function KanaAttempt({
       count={questions.length}
       onBack={onBack}
       onAnswer={(answer) => {
+        if (answeredRef.current !== answers.length) return
+        answeredRef.current = answers.length + 1
         audioService.stop()
         const next = [...answers, answer]
         setAnswers(next)
         if (next.length === questions.length)
-          setResult(progressService.recordKanaAttempt(attempt.ids, next, { verification }))
+          setResult(
+            progressService.recordKanaAttempt(attempt.ids, next, {
+              verification,
+              questions: attempt.questions,
+            }),
+          )
       }}
     />
   )

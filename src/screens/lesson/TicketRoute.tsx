@@ -14,95 +14,124 @@ import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
-import tiketKobeJson from '../../../content/tiket-kobe.json' with { type: 'json' }
-import tiketOsakaJson from '../../../content/tiket-osaka.json' with { type: 'json' }
-import tiketKyotoJson from '../../../content/tiket-kyoto.json' with { type: 'json' }
-import tiketNagoyaJson from '../../../content/tiket-nagoya.json' with { type: 'json' }
-import tiketShizuokaJson from '../../../content/tiket-shizuoka.json' with { type: 'json' }
-import tiketYokohamaJson from '../../../content/tiket-yokohama.json' with { type: 'json' }
-import tiketTokyoJson from '../../../content/tiket-tokyo.json' with { type: 'json' }
-import tiketSendaiJson from '../../../content/tiket-sendai.json' with { type: 'json' }
-import type { Question } from '@/domain/content'
+import type { CityMeta, Question } from '@/domain/content'
 import { formatDuration } from './format'
-import { Loading, NotReady } from './NotReady'
+import { LoadFailed, Loading, NotReady } from './NotReady'
 import { gradePawTicketWrite, pawTicketQuestions } from './pawTicket'
 import { Summary } from './Summary'
 import { TicketPassed } from './Milestone'
 
 type Phase = 'play' | 'result'
+type StaticTicket = { passScore: number; questions: Question[] }
+
+const asStaticTicket = (mod: { default: unknown }): StaticTicket => mod.default as StaticTicket
+
+const STATIC_TICKETS: Record<string, () => Promise<StaticTicket>> = {
+  kobe: () => import('../../../content/tiket-kobe.json').then(asStaticTicket),
+  osaka: () => import('../../../content/tiket-osaka.json').then(asStaticTicket),
+  kyoto: () => import('../../../content/tiket-kyoto.json').then(asStaticTicket),
+  nagoya: () => import('../../../content/tiket-nagoya.json').then(asStaticTicket),
+  shizuoka: () => import('../../../content/tiket-shizuoka.json').then(asStaticTicket),
+  yokohama: () => import('../../../content/tiket-yokohama.json').then(asStaticTicket),
+  tokyo: () => import('../../../content/tiket-tokyo.json').then(asStaticTicket),
+  sendai: () => import('../../../content/tiket-sendai.json').then(asStaticTicket),
+}
 
 /** Tes tiket ke kota berikutnya: soal dari semua tahap kota sebelumnya, lulus 85%, jeda 24 jam kalau gagal. */
 export function TicketRoute() {
   const { city: target = '' } = useParams()
-  const navigate = useNavigate()
-  const { now } = useStats()
-  const { user, srs } = useAppState()
   const view = useCourseView(true)
   const index = view.cities.findIndex((city) => city.meta.id === target)
   const to = view.cities[index]
   const from = index > 0 ? view.cities[index - 1] : undefined
-  const stages = from ? cityStages(course, from.meta.id) : []
+  if (!to || !from) return <NotReady />
+  return (
+    <TicketInner
+      key={target}
+      target={target}
+      to={to.meta}
+      toUnlocked={to.unlocked}
+      from={from.meta}
+    />
+  )
+}
+
+function TicketInner({
+  target,
+  to,
+  toUnlocked,
+  from,
+}: {
+  target: string
+  to: CityMeta
+  toUnlocked: boolean
+  from: CityMeta
+}) {
+  const navigate = useNavigate()
+  const { now } = useStats()
+  const { user, srs } = useAppState()
+  const admin = useAdmin()
+  // Jeda dibaca sekali saat rute dibuka, supaya kegagalan di percobaan ini tidak langsung menutup layar hasil.
+  const [wait] = useState(() => ticketWait(user?.settings.ticketFailedAt?.[target], now))
+  const [allowed] = useState(() => admin || (!toUnlocked && wait === 0))
+  const canPlay = admin || allowed
+  const stages = cityStages(course, from.id)
   const examIds = stages.flatMap((stage) => (stage.exam ? [stage.exam.id] : []))
-  const staticTicket = (
-    target === 'kobe'
-      ? tiketKobeJson
-      : target === 'osaka'
-        ? tiketOsakaJson
-        : target === 'kyoto'
-          ? tiketKyotoJson
-          : target === 'nagoya'
-            ? tiketNagoyaJson
-            : target === 'shizuoka'
-              ? tiketShizuokaJson
-              : target === 'yokohama'
-                ? tiketYokohamaJson
-                : target === 'tokyo'
-                  ? tiketTokyoJson
-                  : target === 'sendai'
-                    ? tiketSendaiJson
-                    : null
-  ) as { passScore: number; questions: Question[] } | null
-  const usesPawTicket =
-    !staticTicket && (from?.meta.id === 'fukuoka' || from?.meta.id === 'hiroshima')
+  const staticLoader = STATIC_TICKETS[target]
+  const hasStatic = Boolean(staticLoader)
+  const usesPawTicket = !hasStatic && (from.id === 'fukuoka' || from.id === 'hiroshima')
+  const staticTicket = useAsync(
+    () => (canPlay && staticLoader ? staticLoader() : Promise.resolve(null)),
+    [target, canPlay],
+  )
+  const examIdsKey = examIds.join()
   const exams = useAsync(
     () =>
-      staticTicket || usesPawTicket
+      !canPlay || hasStatic || usesPawTicket
         ? Promise.resolve([])
         : Promise.all(examIds.map((id) => contentService.getExam(id))),
-    [staticTicket || usesPawTicket ? 'built-in' : examIds.join()],
+    [canPlay, hasStatic || usesPawTicket ? 'built-in' : examIdsKey],
   )
   const itemIds = stages.flatMap((stage) => stage.units.flatMap((unit) => unit.items))
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
   const [duration, setDuration] = useState(0)
   const [perfect, setPerfect] = useState(false)
-  // Jeda dibaca sekali saat rute dibuka, supaya kegagalan di percobaan ini tidak langsung menutup layar hasil.
-  const admin = useAdmin()
-  const [wait] = useState(() => ticketWait(user?.settings.ticketFailedAt?.[target], now))
   const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
   const questions = useMemo(
     () =>
-      staticTicket
-        ? varyTest(staticTicket.questions, audioService.hasVoice)
-        : usesPawTicket && from
-          ? varyTest(pawTicketQuestions(from.meta.id) ?? [], audioService.hasVoice)
-          : loaded
-            ? varyTest(
-                ticketQuestions(loaded, itemsById, itemIds, undefined, srs.items),
-                audioService.hasVoice,
-              )
-            : [],
+      !canPlay
+        ? []
+        : hasStatic
+          ? staticTicket.data
+            ? varyTest(staticTicket.data.questions, audioService.hasVoice)
+            : []
+          : usesPawTicket
+            ? varyTest(pawTicketQuestions(from.id) ?? [], audioService.hasVoice)
+            : loaded
+              ? varyTest(
+                  ticketQuestions(loaded, itemsById, itemIds, undefined, srs.items),
+                  audioService.hasVoice,
+                )
+              : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [exams.data, staticTicket, usesPawTicket, from?.meta.id],
+    [canPlay, exams.data, staticTicket.data, hasStatic, usesPawTicket, from.id],
   )
 
-  if (!to || !from) return <NotReady />
   // Penjaga hanya menahan mulai tes: lulus membuka kota tujuan, dan layar hasilnya tetap harus tampil.
   if (!outcome) {
-    if (!admin && (to.unlocked || wait > 0)) return <NotReady />
-    if (!staticTicket && !usesPawTicket && exams.status === 'loading') return <Loading />
+    if (!admin && (toUnlocked || wait > 0)) return <NotReady />
     if (
-      (!staticTicket && !usesPawTicket && (!loaded || loaded.length !== examIds.length)) ||
+      (hasStatic && staticTicket.status === 'loading') ||
+      (!hasStatic && !usesPawTicket && exams.status === 'loading')
+    )
+      return <Loading />
+    if (hasStatic && staticTicket.status === 'failed')
+      return <LoadFailed onRetry={staticTicket.retry} />
+    if (!hasStatic && !usesPawTicket && exams.status === 'failed')
+      return <LoadFailed onRetry={exams.retry} />
+    if (
+      (!hasStatic && !usesPawTicket && (!loaded || loaded.length !== examIds.length)) ||
       questions.length === 0
     )
       return <NotReady />
@@ -110,7 +139,7 @@ export function TicketRoute() {
 
   const finish = async (result: PlayerResult) => {
     const next = await progressService.completeTicket({
-      city: to.meta.id,
+      city: to.id,
       score: result.accuracy,
       passScore: TICKET_PASS,
       answers: result.answers.map((answer) => ({
@@ -118,7 +147,7 @@ export function TicketRoute() {
         correct: answer.correct,
       })),
     })
-    if (next.passed) await progressService.updateSettings({ city: to.meta.id })
+    if (next.passed) await progressService.updateSettings({ city: to.id })
     setOutcome(next)
     setDuration(result.durationMs)
     setPerfect(result.perfect)
@@ -133,7 +162,7 @@ export function TicketRoute() {
         questions={questions}
         items={itemsById}
         mode="test"
-        label={t.ticket.label(to.meta.name)}
+        label={t.ticket.label(to.name)}
         gradeTyped={usesPawTicket ? gradePawTicketWrite : undefined}
         onExit={() => navigate('/belajar')}
         onFinish={finish}
@@ -152,8 +181,8 @@ export function TicketRoute() {
   if (outcome.passed) {
     return (
       <TicketPassed
-        title={t.ticket.passedTitle(to.meta.name)}
-        destination={to.meta.name}
+        title={t.ticket.passedTitle(to.name)}
+        destination={to.name}
         outcome={outcome}
         perfect={perfect}
         stats={stats}

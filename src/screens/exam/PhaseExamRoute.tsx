@@ -13,10 +13,16 @@ import {
   STAGE_RULE,
   type ExamSection,
 } from '@/domain/examMode'
+import { citiesOf, cityStages, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
+import { pawMapDone } from '@/domain/pawMap'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { progressService } from '@/services'
+import { course } from '@/services/local/contentService'
+import { markGuestLessonUsed } from '@/services/local/progressService'
 import { t } from '@/strings'
-import { phaseExam } from '../lesson/pawExam'
+import { NotReady } from '../lesson/NotReady'
+import { gradePawTicketWrite, phaseExam } from '../lesson/pawExam'
 import { StageExamRoute } from '../lesson/StageExamRoute'
 import { phaseTarget, practiceOpen, type PhaseExamTarget } from './phaseTarget'
 
@@ -74,9 +80,11 @@ export function PhaseExam({
       ? state.attempts.length
       : (state.attempts.at(-1)?.at ?? state.attempts.length)
     : state.attempts.length + 1 + practiceOffset
+  const pawKey = target.pawIds.join(',')
   const sections: ExamSection[] = useMemo(
     () => phaseExam(target.pawIds, target.kind, seed),
-    [target, seed],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pawKey, target.kind, seed],
   )
   if (!sections.length) return <Navigate to={back} replace />
   if (celebrating && celebration)
@@ -90,6 +98,7 @@ export function PhaseExam({
         result={celebration.result}
         questions={celebration.questions}
         passScore={rule.total}
+        gradeTyped={gradePawTicketWrite}
         onRetry={() => navigate('/belajar')}
         onMap={() => navigate('/belajar')}
       />
@@ -105,7 +114,10 @@ export function PhaseExam({
       reward={reward}
       onExit={() => (celebration ? setCelebrating(true) : navigate(back))}
       onFinished={(scores, answers, results) => {
-        if (!official) return
+        if (!official) {
+          markGuestLessonUsed()
+          return
+        }
         const attempt = attemptOf(`p${state.attempts.length}`, true, scores, Date.now(), rule)
         void progressService
           .completeStageExam({
@@ -151,7 +163,13 @@ export function PracticeExamRoute() {
   const { stageId = '' } = useParams()
   const target = phaseTarget(Number(stageId))
   const { progress } = useAppState()
-  if (!target || !practiceOpen(progress, target, Number(stageId)))
+  const admin = useAdmin()
+  const cityMeta = target ? citiesOf(course).find((entry) => entry.id === target.city) : undefined
+  const blocked =
+    !admin &&
+    target !== null &&
+    (HIDDEN_CITIES.includes(target.city) || isUpcomingLevel(cityMeta?.jlptLevel ?? ''))
+  if (!target || blocked || !practiceOpen(progress, target, Number(stageId), admin))
     return <Navigate to="/ulangan" replace />
   return <PhaseExam key={target.examId} target={target} practice back="/ulangan" />
 }
@@ -163,15 +181,31 @@ export function PracticeExamRoute() {
 export function StageExamSwitch() {
   const { stageId = '' } = useParams()
   const [search] = useSearchParams()
+  const { progress } = useAppState()
+  const admin = useAdmin()
   const target = phaseTarget(Number(stageId))
-  if (target?.kind === 'city')
+  if (target?.kind === 'city') {
+    const cityMeta = citiesOf(course).find((entry) => entry.id === target.city)
+    const released =
+      !HIDDEN_CITIES.includes(target.city) && !isUpcomingLevel(cityMeta?.jlptLevel ?? '')
+    const legacyUnits = cityStages(course, target.city).flatMap((stage) => stage.units)
+    const legacyCityDone =
+      legacyUnits.length > 0 &&
+      legacyUnits.every((unit) => progress.units[unit.id]?.status === 'completed')
+    const unlocked =
+      progress.units[target.examId]?.status === 'completed' ||
+      pawMapDone(progress, target.city) ||
+      legacyCityDone
+    if (!admin && (!released || !unlocked)) return <NotReady />
+    const practice = search.has('latihan')
     return (
       <PhaseExam
-        key={target.examId}
+        key={`${target.examId}:${practice ? '1' : '0'}`}
         target={target}
-        practice={search.has('latihan')}
+        practice={practice}
         back="/belajar"
       />
     )
+  }
   return <StageExamRoute />
 }

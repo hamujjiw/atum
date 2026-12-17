@@ -1,4 +1,4 @@
-import { CITY_IDS, cityOfStage, stageNumber } from './city'
+import { CITY_IDS, cityOfStage, HIDDEN_CITIES, stageNumber } from './city'
 import type { Course, StageMeta } from './content'
 import type { MascotId } from './mascot'
 import { isPawMapCity, pawStageDone, pawStageOfId } from './pawMap'
@@ -6,15 +6,25 @@ import type { LessonProgress, ProgressDoc } from './progressModel'
 import { toKana } from './romaji'
 
 /** Nama profil tetap utuh; isi surat Jepang tidak menampilkan huruf Latin. */
-export function letterAddressee(name: string): string {
+export function letterAddressee(
+  name: string,
+  sender?: LetterSender,
+  fallbackName?: string,
+): string {
   const mascots: Record<string, string> = {
     atum: 'アトム',
     miko: 'ミコ',
     ace: 'エース',
     mochi: 'モチ',
   }
-  const known = mascots[name.toLowerCase()]
-  if (known) return known
+  const lower = name.trim().toLowerCase()
+  if (sender && sender !== 'bersama' && lower === sender) {
+    if (fallbackName && fallbackName.trim() && fallbackName.trim().toLowerCase() !== sender) {
+      return letterAddressee(fallbackName, sender)
+    }
+    return 'あなた'
+  }
+  if (Object.hasOwn(mascots, lower)) return mascots[lower]!
   const kana = toKana(name.normalize('NFKC'), { final: true, katakana: true, preserveKana: true })
   return /\p{Script=Latin}/u.test(kana) || !kana.trim() ? 'あなた' : kana
 }
@@ -125,10 +135,12 @@ export function unlockedLetters(
   course: Course,
   progress: ProgressDoc,
   letters: LetterScript[],
+  includeHidden = false,
 ): LetterScript[] {
   return letters.filter((letter) => {
     const loc = letterLocation(course, letter)
     if (!loc) return false
+    if (!includeHidden && HIDDEN_CITIES.includes(loc.city)) return false
     const examId = loc.stage?.exam?.id
     if (examId !== undefined && progress.units[examId]?.status === 'completed') return true
     return isPawMapCity(loc.city) && pawStageDone(progress, loc.city, loc.pawStage)
@@ -140,8 +152,9 @@ export function newLetters(
   course: Course,
   progress: ProgressDoc,
   letters: LetterScript[],
+  includeHidden = false,
 ): LetterScript[] {
-  return unlockedLetters(course, progress, letters).filter(
+  return unlockedLetters(course, progress, letters, includeHidden).filter(
     (letter) => progress.lessons[letterKey(letter.id)]?.openedAt === undefined,
   )
 }
@@ -151,8 +164,9 @@ export function letterToOffer(
   course: Course,
   progress: ProgressDoc,
   letters: LetterScript[],
+  includeHidden = false,
 ): LetterScript | null {
-  return newLetters(course, progress, letters).reduce<LetterScript | null>(
+  return newLetters(course, progress, letters, includeHidden).reduce<LetterScript | null>(
     (best, letter) =>
       best === null || letterSortOrder(course, letter) > letterSortOrder(course, best)
         ? letter

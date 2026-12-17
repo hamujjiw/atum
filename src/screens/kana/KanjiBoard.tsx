@@ -17,7 +17,7 @@ import {
 } from '@/domain/kanjiSession'
 import { kanjiLibrary } from '@/domain/kanjiShelves'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
-import { availableKanji } from '@/domain/kanjiAvailability'
+import { availableKanji, isKanjiReleased, visibleCitySigns } from '@/domain/kanjiAvailability'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { cx } from '@/lib/cx'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -74,7 +74,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   )
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
-  const learnedKanji = kanji.filter((item) => level(item.id) > 0)
+  const learnedKanji = kanji.filter((item) => isKanjiReleased(item, admin) && level(item.id) > 0)
   const learned = learnedKanji.length
   const canConfusable = kanjiConfusableAvailable(itemsById, available)
   const canFlash = kanjiFlashAvailable(itemsById, srs.items)
@@ -91,11 +91,12 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
   // Papan yang sama bisa muncul di beberapa kota; di lembar detail cukup sekali per kata.
+  const releasedSigns = open ? visibleCitySigns(citySigns, itemsById, admin) : []
   const signs = open
-    ? citySigns.filter(
+    ? releasedSigns.filter(
         (sign, index) =>
           sign.kanji.includes(open.id) &&
-          citySigns.findIndex((other) => other.jp === sign.jp) === index,
+          releasedSigns.findIndex((other) => other.jp === sign.jp) === index,
       )
     : []
 
@@ -288,6 +289,11 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
               variant="secondary"
               icon={<Icon name="pencil" size={22} />}
               onClick={() => {
+                if (guestBlocked) {
+                  setOpen(null)
+                  go('/kana', { state: { script: 'kanji' } })
+                  return
+                }
                 setWriteGuided(true)
                 setWriting(true)
               }}

@@ -10,11 +10,10 @@ import type {
   Question,
   TraceQuestion,
 } from './content'
-import { HIDDEN_CITIES } from './city'
 import { KANJI_GROUPS, orderConfusableTargets, rememberConfusableTargets } from './confusable'
 import { FLASH_MIN_WORDS } from './flash'
 import { hasKanji } from './hints'
-import { kanjiPawCity } from './kanjiAvailability'
+import { isKanjiReleased, visibleCitySigns } from './kanjiAvailability'
 import { kanjiGlyphReading } from './kanjiGlyph'
 import { SHELF_THEMES } from './kanjiShelves'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
@@ -295,6 +294,7 @@ export function planKanjiSession(
   signs: CitySign[] = [],
   wordSrs: Record<string, SrsItem> = {},
   available?: ReadonlySet<string>,
+  includeHidden = false,
 ): KanjiPlan {
   // Kata yang paling lemah (atau belum pernah dijawab) di hafalan per pasangan kanji dan kata didahulukan.
   const weakestWord = (kanji: Item): KanjiWord | undefined =>
@@ -304,7 +304,10 @@ export function planKanjiSession(
       return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
     })[0]
   const all = kanjiOrder(dictionary)
-  const learned = all.filter((item) => isKanjiLearned(srs, item.jp))
+  const visibleSigns = visibleCitySigns(signs, dictionary, includeHidden)
+  const learned = all.filter(
+    (item) => isKanjiReleased(item, includeHidden) && isKanjiLearned(srs, item.jp),
+  )
   const canTestReading = (word: KanjiWord) => {
     const chars = [...word.jp]
     return chars.every(
@@ -318,7 +321,7 @@ export function planKanjiSession(
   const wordPool = (list: Item[]) => poolOf(list).flatMap(wordsOf)
   const readable = (known: Item[]) => {
     const ids = new Set(known.map((item) => item.id))
-    return signs.filter((sign) => sign.kanji.every((id) => ids.has(id)))
+    return visibleSigns.filter((sign) => sign.kanji.every((id) => ids.has(id)))
   }
   const byChar = (list: Item[]) => new Map(list.map((item) => [item.jp, item]))
 
@@ -361,7 +364,7 @@ export function planKanjiSession(
     const sign = shuffle(
       readable(known).filter((entry) => fresh.some((kanji) => entry.kanji.includes(kanji.id))),
     )[0]
-    if (sign) questions.push(signQuestion(sign, signs))
+    if (sign) questions.push(signQuestion(sign, visibleSigns))
     for (const kanji of fresh) {
       const [first] = wordsOf(kanji)
       questions.push(pickKanji(kanji, pool, 3))
@@ -413,7 +416,7 @@ export function planKanjiSession(
     .map((word) => build(word, byChar(learned), pool))
     .find(Boolean)
   if (built) questions.push(built)
-  for (const sign of sample(readable(learned), 2)) questions.push(signQuestion(sign, signs))
+  for (const sign of sample(readable(learned), 2)) questions.push(signQuestion(sign, visibleSigns))
   for (const kanji of weakest.slice(0, 2))
     questions.push(pickKanji(kanji, pool, 3), trace(kanji, false))
   return {
@@ -528,10 +531,7 @@ function confusablePrompt(item: Item): ChoiceQuestionL04['prompt'] {
 
 function learnedFlashKanji(dictionary: Record<string, Item>, srs: Record<string, SrsItem>): Item[] {
   return kanjiOrder(dictionary).filter(
-    (item) =>
-      (srs[item.id]?.lvl ?? 0) > 0 &&
-      Boolean(item.meaning) &&
-      (item.paw === undefined || !HIDDEN_CITIES.includes(kanjiPawCity(item.paw) ?? '')),
+    (item) => (srs[item.id]?.lvl ?? 0) > 0 && Boolean(item.meaning) && isKanjiReleased(item, false),
   )
 }
 
@@ -552,7 +552,7 @@ export function buildKanjiFlashDeck(
 ): ChoiceQuestion[] {
   const learned = learnedFlashKanji(dictionary, srs)
   if (learned.length < FLASH_MIN_WORDS) return []
-  const allKanji = kanjiOrder(dictionary)
+  const allKanji = kanjiOrder(dictionary).filter((item) => isKanjiReleased(item, false))
   const deck: ChoiceQuestion[] = []
   let round = 0
   while (deck.length < 40) {

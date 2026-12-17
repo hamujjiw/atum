@@ -16,6 +16,7 @@ import { seededRandom, shuffleIndexedChoices } from '@/domain/shuffle'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
+import { LoadFailed, Loading } from '@/screens/lesson/NotReady'
 import { contentService, progressService } from '@/services'
 import { t } from '@/strings'
 
@@ -27,9 +28,16 @@ const back = '/ujian/jlpt'
  * per percobaan.
  */
 export function SimulationRoute({ level }: { level: SimulationLevel }) {
-  const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
+  if (!admin && (!simulationReleased(level) || !simulationPawProgress(progress, level).unlocked))
+    return <Navigate to={back} replace />
+  return <SimulationLoader key={level} level={level} />
+}
+
+function SimulationLoader({ level }: { level: SimulationLevel }) {
+  const navigate = useNavigate()
+  const { progress } = useAppState()
   const { unit, badge } = SIMULATIONS[level]
   const content = useAsync(() => contentService.getSimulation(level), [level])
   // Dibekukan saat dibuka: percobaan yang tersimpan di akhir tidak mengubah ujian yang sedang tampil.
@@ -46,8 +54,8 @@ export function SimulationRoute({ level }: { level: SimulationLevel }) {
     () => (content.data && set ? simulationSectionsForSet(content.data, set, seed) : []),
     [content.data, set, seed],
   )
-  if (!admin && !simulationPawProgress(progress, level).unlocked)
-    return <Navigate to={back} replace />
+  if (content.status === 'loading') return <Loading />
+  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back={back} />
   if (!sections.length || !set) return null
   const title = t.exam.simTitle(level)
   return (
@@ -76,8 +84,13 @@ export function SimulationRoute({ level }: { level: SimulationLevel }) {
 
 /** Contoh soal: selalu terbuka (level yang sudah rilis), tanpa waktu dan tanpa nilai. */
 export function SampleRoute({ level }: { level: SimulationLevel }) {
-  const navigate = useNavigate()
   const admin = useAdmin()
+  if (!admin && !simulationReleased(level)) return <Navigate to={back} replace />
+  return <SampleLoader key={level} level={level} />
+}
+
+function SampleLoader({ level }: { level: SimulationLevel }) {
+  const navigate = useNavigate()
   const content = useAsync(() => contentService.getSimulation(level), [level])
   const sections = useMemo(
     () =>
@@ -94,7 +107,8 @@ export function SampleRoute({ level }: { level: SimulationLevel }) {
         : [],
     [content.data, level],
   )
-  if (!admin && !simulationReleased(level)) return <Navigate to={back} replace />
+  if (content.status === 'loading') return <Loading />
+  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back={back} />
   if (!sections.length) return null
   return (
     <ExamMode
