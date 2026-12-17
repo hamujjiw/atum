@@ -442,6 +442,99 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
   expect(server.tables.profiles.get(RINA.id)?.closet).toMatchObject(migrated)
 })
 
+test('akun: sinkron mempertahankan kostum dari katalog lebih baru tanpa menghapusnya di server', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  const futureA = { at: 2, price: 300, from: 'shop' }
+  const futureB = { at: 3, price: 600, from: 'shop' }
+  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, {
+    costume: null,
+    closet: {
+      owned: {
+        ramen: { at: 1, price: 150, from: 'shop' },
+        'kaligrafer-kana': { at: 1, price: 0, from: 'achievement' },
+        'set-masa-depan': futureA,
+      },
+      wear: 'set-masa-depan',
+      spent: 450,
+      bonus: 0,
+      legacy: 1200,
+      earned: 0,
+      claims: {},
+      migrated: CLOSET_VERSION,
+    },
+  })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+
+  // State lokal hanya menyimpan set yang dikenal agar UI tidak mencoba merender set tak dikenal.
+  const local = (await localState(page)).user
+  expect(Object.keys(local.closet.owned).sort()).toEqual(['kaligrafer-kana', 'ramen'])
+  expect(local.closet.wear).toBeUndefined()
+  expect(local.closet.spent).toBe(450)
+
+  // Simulasikan perangkat lebih baru membeli satu set tambahan saat tab ini sudah terbuka.
+  const currentRow = server.tables.profiles.get(RINA.id)!
+  const currentCloset = currentRow.closet as {
+    owned: Record<string, unknown>
+    wear?: string
+    spent: number
+  }
+  expect(currentCloset.owned['set-masa-depan']).toEqual(futureA)
+  expect(currentCloset.wear).toBe('set-masa-depan')
+  server.seed('profiles', {
+    ...currentRow,
+    closet: {
+      ...currentCloset,
+      owned: { ...currentCloset.owned, 'set-batch-3': futureB },
+      spent: 1050,
+    },
+  })
+
+  await page.evaluate(() => window.dispatchEvent(new Event('online')))
+  await expect.poll(async () => (await localState(page)).user.closet.spent).toBe(1050)
+
+  // Perubahan pengaturan lokal memaksa upsert profil; kedua set tak dikenal dan `wear` tetap utuh.
+  await page.evaluate(async () => {
+    const path = '/src/services/local/progressService.ts'
+    const { progressService } = await import(path)
+    await progressService.updateSettings({ sfx: false })
+  })
+  await expect
+    .poll(() => (server.tables.profiles.get(RINA.id)?.settings as { sfx?: boolean })?.sfx)
+    .toBe(false)
+  const afterSetting = server.tables.profiles.get(RINA.id)?.closet as {
+    owned: Record<string, unknown>
+    wear?: string
+    spent: number
+  }
+  expect(afterSetting.owned['set-masa-depan']).toEqual(futureA)
+  expect(afterSetting.owned['set-batch-3']).toEqual(futureB)
+  expect(afterSetting.owned.ramen).toBeTruthy()
+  expect(afterSetting.wear).toBe('set-masa-depan')
+  expect(afterSetting.spent).toBe(1050)
+
+  // Memakai set yang dikenal secara eksplisit mengganti `wear`, tetapi tetap menjaga kepemilikan set tak dikenal.
+  await page.evaluate(async () => {
+    const path = '/src/services/local/progressService.ts'
+    const { progressService } = await import(path)
+    await progressService.setWear('ramen')
+  })
+  await expect
+    .poll(() => (server.tables.profiles.get(RINA.id)?.closet as { wear?: string })?.wear)
+    .toBe('ramen')
+  const afterWear = server.tables.profiles.get(RINA.id)?.closet as {
+    owned: Record<string, unknown>
+    wear?: string
+    spent: number
+  }
+  expect(afterWear.owned['set-masa-depan']).toEqual(futureA)
+  expect(afterWear.owned['set-batch-3']).toEqual(futureB)
+  expect(afterWear.spent).toBe(1050)
+})
+
 test('akun: lupa kata sandi mengirim tautan, lalu sandi baru dipakai untuk masuk', async ({
   page,
 }) => {

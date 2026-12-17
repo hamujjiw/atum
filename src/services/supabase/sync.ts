@@ -1,5 +1,6 @@
 import type { Session, User } from '@supabase/supabase-js'
-import { mergeClosets, normalizeCloset } from '@/domain/closet'
+import { CLOSET_VERSION, mergeClosets, normalizeCloset } from '@/domain/closet'
+import { isSet } from '@/domain/costume'
 import { kanaPassed, mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, RESET_BEFORE_VERSION, type ProgressDoc } from '@/domain/progressModel'
@@ -27,10 +28,52 @@ interface Meta {
   base?: Counters
 }
 
+const UNSAFE_CLOSET_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+
+interface UnknownCloset {
+  owned: Record<string, Record<string, unknown>>
+  wear?: string
+}
+
+/**
+ * Menyimpan entri `owned`/`wear` yang belum dikenal katalog build ini (mis. set dari rilis lebih baru)
+ * agar sinkron dari tab lama tidak menghapus pembelian yang sudah dibayar. Hanya berlaku untuk lemari
+ * versi sekarang ke atas; migrasi lemari lama (`migrated < CLOSET_VERSION`) tetap berjalan seperti biasa.
+ */
+function extractUnknownCloset(raw: unknown, allowAnyWear: boolean): UnknownCloset | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
+  const doc = raw as Record<string, unknown>
+  if (typeof doc.migrated !== 'number' || doc.migrated < CLOSET_VERSION) return undefined
+  const owned: Record<string, Record<string, unknown>> = {}
+  if (doc.owned && typeof doc.owned === 'object' && !Array.isArray(doc.owned)) {
+    for (const [id, value] of Object.entries(doc.owned as Record<string, unknown>)) {
+      if (
+        !isSet(id) &&
+        !UNSAFE_CLOSET_KEYS.has(id) &&
+        value &&
+        typeof value === 'object' &&
+        !Array.isArray(value)
+      ) {
+        owned[id] = value as Record<string, unknown>
+      }
+    }
+  }
+  const wear =
+    typeof doc.wear === 'string' &&
+    !isSet(doc.wear) &&
+    !UNSAFE_CLOSET_KEYS.has(doc.wear) &&
+    (Object.hasOwn(owned, doc.wear) || allowAnyWear)
+      ? doc.wear
+      : undefined
+  return Object.keys(owned).length > 0 || wear ? { owned, ...(wear ? { wear } : {}) } : undefined
+}
+
 interface Remote {
   user: UserDoc
   progress: ProgressDoc
   srs: SrsDoc
+  /** Entri kostum dari katalog yang lebih baru yang dibuang `normalizeCloset` agar tidak terhapus saat push balik. */
+  unknownCloset?: UnknownCloset
   /** Isi kolom yang dikirim aplikasi, apa adanya dari server, untuk tahu apakah perlu dikirim ulang. */
   sent: string
 }
@@ -184,9 +227,17 @@ async function retried<T>(task: () => Promise<T>, attempts = 3): Promise<T> {
   }
 }
 
-function rowsOf(uid: string, state: AppState) {
+function rowsOf(uid: string, state: AppState, unknownCloset?: UnknownCloset) {
   const { progress, srs } = state
   const user = state.user!
+  const closet =
+    unknownCloset && user.closet && user.closet.migrated >= CLOSET_VERSION
+      ? {
+          ...user.closet,
+          owned: { ...unknownCloset.owned, ...user.closet.owned },
+          ...(!user.closet.wear && unknownCloset.wear ? { wear: unknownCloset.wear } : {}),
+        }
+      : (user.closet ?? {})
   return {
     profile: {
       id: uid,
@@ -195,7 +246,7 @@ function rowsOf(uid: string, state: AppState) {
       content_version: user.contentVersion,
       mascot: user.mascot ?? DEFAULT_MASCOT,
       costume: null,
-      closet: json(user.closet ?? {}),
+      closet: json(closet),
       onboarding: json(user.onboarding),
       settings: json(user.settings),
       stats: json(user.stats),
@@ -299,6 +350,7 @@ export function createSync(supabase: SupabaseClient) {
     const base = newUser(Number.isFinite(parsed) ? parsed : Date.now())
     const onboarding = fromJson<UserDoc['onboarding']>(row.onboarding)
     const settings = { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) }
+    const unknownCloset = extractUnknownCloset(row.closet, allowAnyWear)
     return {
       user: {
         ...base,
@@ -338,6 +390,7 @@ export function createSync(supabase: SupabaseClient) {
         words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}) ?? {},
         kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs.data?.kanji ?? {}) ?? {},
       },
+      ...(unknownCloset ? { unknownCloset } : {}),
       sent,
     }
   }
@@ -423,9 +476,10 @@ export function createSync(supabase: SupabaseClient) {
     const meta = readMeta()
     const dirty = meta?.uid === uid && meta.dirty
     let next = local
-    if (remote && !isBlank(remote) && !olderCurriculum(remote, local)) {
+    const usable = remote && !isBlank(remote) && !olderCurriculum(remote, local) ? remote : null
+    if (usable) {
       const info = { provider: local.auth.provider ?? 'email', email: local.user.email, name: null }
-      const theirs = remoteState(remote, local, local.auth, info)
+      const theirs = remoteState(usable, local, local.auth, info)
       const merged = mergeAccountState(local, theirs, {
         preferMine: dirty,
         base: baseOf(meta, uid),
@@ -436,7 +490,7 @@ export function createSync(supabase: SupabaseClient) {
         markBase(uid, theirs, true)
       }
     }
-    const rows = rowsOf(uid, next)
+    const rows = rowsOf(uid, next, usable?.unknownCloset)
     lastSync = Date.now()
     if (!remote || sentOf(rows) !== remote.sent) {
       try {
@@ -490,18 +544,20 @@ export function createSync(supabase: SupabaseClient) {
     try {
       const remote = await pull(uid, snapshot.auth.admin === true)
       let next = snapshot
-      if (remote && !isBlank(remote) && !olderCurriculum(remote, snapshot) && snapshot.user) {
+      const usable =
+        remote && !isBlank(remote) && !olderCurriculum(remote, snapshot) ? remote : null
+      if (usable && snapshot.user) {
         const info = {
           provider: snapshot.auth.provider ?? 'email',
           email: snapshot.user.email,
           name: null,
         }
-        next = mergeAccountState(snapshot, remoteState(remote, snapshot, snapshot.auth, info), {
+        next = mergeAccountState(snapshot, remoteState(usable, snapshot, snapshot.auth, info), {
           preferMine: true,
           base: baseOf(readMeta(), uid),
         })
       }
-      if (next.user) await push(rowsOf(uid, next))
+      if (next.user) await push(rowsOf(uid, next, usable?.unknownCloset))
       if (readMeta()?.uid === uid) markBase(uid, next, false)
     } catch (err) {
       reportSyncError(err)
@@ -691,7 +747,7 @@ export function createSync(supabase: SupabaseClient) {
     if (stale()) return
     // Progres akun dari kurikulum lama di-reset, lemarinya dimigrasi, atau ada progres dari perangkat ini:
     // kirim supaya akun ikut berganti.
-    const rows = rowsOf(uid, next)
+    const rows = rowsOf(uid, next, usable?.unknownCloset)
     if (usable && sentOf(rows) === usable.sent) {
       markBase(uid, next, false)
       return
