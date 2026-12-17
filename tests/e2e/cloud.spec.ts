@@ -546,6 +546,88 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
   expect((await localState(page)).user.displayName).toBe('Rina')
 })
 
+test('akun: admin ganti ke preset demo saat pull awal masih berjalan tidak menghilangkan progres belum terkirim', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  server.seed('admins', { user_id: RINA.id })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+  await expect
+    .poll(async () => (await localState(page)).auth)
+    .toMatchObject({ uid: RINA.id, admin: true })
+
+  // Simulasikan progres offline yang belum terkirim dan `stripAdminFlags` saat tab baru dibuka.
+  await page.evaluate((uid) => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    delete state.auth.admin
+    state.progress.lessons['paw-01:one'] = {
+      completedAt: Date.now(),
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      sessionsDone: 2,
+    }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+    localStorage.setItem('atum:sync', JSON.stringify({ uid, dirty: true }))
+  }, RINA.id)
+
+  let releasePull!: () => void
+  const pullHeld = new Promise<void>((resolve) => {
+    releasePull = resolve
+  })
+  let heldOnce = false
+  await page.route('**/rest/v1/profiles*', async (route) => {
+    if (!heldOnce && route.request().method() === 'GET') {
+      heldOnce = true
+      await pullHeld
+    }
+    await route.fallback()
+  })
+
+  await page.goto('/pengaturan')
+  // `isAdmin` selesai lebih dulu sehingga Mode demo sudah muncul saat `profiles` GET masih tertahan.
+  await expect(page.getByRole('heading', { name: 'Mode demo' })).toBeVisible()
+  expect(heldOnce).toBe(true)
+
+  await button(page, /^Pelajar aktif/).click()
+  await expect.poll(async () => (await localState(page)).demo.preset).toBe(true)
+
+  // Perangkat lain mengunggah pelajaran baru setelah pembacaan progress awal (sebelum backup).
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {
+      'paw-02:one': {
+        completedAt: Date.now(),
+        bestAccuracy: 1,
+        timesCompleted: 1,
+        sessionsDone: 1,
+      },
+    },
+    units: {},
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+
+  releasePull()
+  await expect
+    .poll(() => {
+      const row = server.tables.progress.get(RINA.id) as
+        { lessons?: Record<string, unknown> } | undefined
+      return Boolean(row?.lessons?.['paw-01:one']) && Boolean(row?.lessons?.['paw-02:one'])
+    })
+    .toBe(true)
+
+  // Mode demo yang baru dipilih tidak ikut tertimpa oleh pull lama, dan akun bisa dipulihkan utuh.
+  expect((await localState(page)).demo.preset).toBe(true)
+  await toMap(page)
+  await page.getByRole('button', { name: 'Kembali ke akunku' }).click()
+  await expect
+    .poll(async () => Boolean((await localState(page)).progress.lessons['paw-01:one']))
+    .toBe(true)
+})
+
 test('akun: admin di data demo yang masuk lagi ke akunnya mendapat progres akunnya kembali', async ({
   page,
 }) => {

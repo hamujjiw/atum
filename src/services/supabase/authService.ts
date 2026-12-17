@@ -1,5 +1,6 @@
 import { safeReturnPath } from '@/domain/returnPath'
 import { localeService } from '@/services/local/localeService'
+import { markAdminCheckSettled } from '../local/adminCheck'
 import { authService as deviceAuth } from '../local/authService'
 import { prefService } from '../local/prefService'
 import { initialState, store } from '../local/store'
@@ -99,6 +100,10 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       clearGoogleReturn()
       prefService.remove('adminAllLearned')
       if (store.getState().auth.status === 'linked') store.replace(initialState())
+      return
+    }
+    if (event === 'INITIAL_SESSION' && !session) {
+      markAdminCheckSettled(null)
       return
     }
     // Panggilan Supabase di dalam callback ini bisa macet, jadi dijalankan sesudahnya.

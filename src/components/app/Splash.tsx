@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react'
 import { Paw } from '@/components/ui'
+import { seasonOverride } from '@/domain/japanSeason'
 import { useAppState } from '@/hooks/useAppState'
 import { SeasonalBackdrop } from './SeasonalBackdrop'
 import { setSplashPlaying } from '@/hooks/useSplashDone'
@@ -10,33 +11,29 @@ import styles from './Splash.module.css'
  * Halaman yang tidak memakai animasi pembuka: sambutan punya pembukanya sendiri, kembali dari login harus langsung
  * lanjut, dan halaman pengembangan.
  */
-const SKIP = [
-  '/mulai',
-  '/masuk/lanjut',
-  '/masuk/sandi-baru',
-  '/_komponen',
-  '/gerak-kucing',
-  '/demo/animasi',
-]
+const SKIP = ['/masuk/lanjut', '/masuk/sandi-baru', '/_komponen', '/gerak-kucing', '/demo/animasi']
 
 let played = false
 
 /** Sekali per pemuatan halaman. Pengujian otomatis (navigator.webdriver) tidak memutarnya supaya tidak tertahan. */
-function wanted(signedIn: boolean): boolean {
+function wanted(redirectsFromRoot: boolean, redirectsFromWelcome: boolean): boolean {
   if (played || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches)
     return false
   const { pathname } = window.location
-  if (SKIP.some((path) => pathname.startsWith(path))) return false
-  // Di `/`, pengunjung yang belum masuk langsung diarahkan ke `/mulai` yang sudah punya animasi sambutan sendiri;
-  // akun yang sudah masuk/tamu diarahkan ke `/belajar` atau `/kana` sehingga animasi pembuka tetap diputar.
-  if (pathname === '/') return signedIn
-  return true
+  // Saat tetap di `/mulai` (belum masuk atau pratinjau musim admin), layar sambutan memutar animasi
+  // pembukanya sendiri; saat akun sudah masuk dan langsung dialihkan ke `/belajar` atau `/kana`, putar Splash.
+  if (pathname === '/') return redirectsFromRoot
+  if (pathname === '/mulai' || pathname.startsWith('/mulai/')) return redirectsFromWelcome
+  return !SKIP.some((path) => pathname.startsWith(path))
 }
 
 /** Animasi pembuka atum setiap kali web dibuka; ketuk untuk melewatinya. */
 export function Splash() {
   const { auth, user } = useAppState()
-  const [show, setShow] = useState(() => wanted(auth.status !== 'signedOut' && Boolean(user)))
+  const redirectsFromRoot = auth.status !== 'signedOut' && Boolean(user)
+  const redirectsFromWelcome =
+    redirectsFromRoot && Boolean(user?.onboarding) && !seasonOverride(window.location.search)
+  const [show, setShow] = useState(() => wanted(redirectsFromRoot, redirectsFromWelcome))
   const hide = () => {
     setShow(false)
     setSplashPlaying(false)
