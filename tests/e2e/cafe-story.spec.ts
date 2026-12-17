@@ -287,3 +287,39 @@ test('ngobrol: pengguna biasa hanya bisa membuka ?unit yang sudah terbuka', asyn
   await page.goto(`/ngobrol?unit=${locked.unit}`)
   await expect(page).toHaveURL(/\/belajar$/)
 })
+
+test('ngobrol: kedua kucing tampil penuh di desktop (>= 1024px) sebelum dan sesudah menjawab', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  state.auth = { ...state.auth, admin: true }
+  await seedAccount(page, state)
+
+  const checkCats = async (label: string) => {
+    const sizes = await page.evaluate(() =>
+      (['them', 'me'] as const).map((side) => {
+        const el = document.querySelector(`[data-side="${side}"] [class*="figure"]`)
+        const rect = el?.getBoundingClientRect()
+        return { side, w: Math.round(rect?.width ?? 0), h: Math.round(rect?.height ?? 0) }
+      }),
+    )
+    for (const cat of sizes) {
+      expect(cat.w, `${label} ${cat.side} width`).toBeGreaterThanOrEqual(80)
+      expect(cat.h, `${label} ${cat.side} height`).toBeGreaterThanOrEqual(80)
+    }
+  }
+
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 1024, height: 640 },
+    { width: 360, height: 640 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/ngobrol?unit=f-u1')
+    await expect(page.getByRole('button', { name: 'Keluar dari obrolan' })).toBeVisible()
+    await checkCats(`${viewport.width}x${viewport.height} before`)
+    await page.getByRole('group', { name: 'Pilih balasanmu' }).getByRole('button').first().click()
+    await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+    await checkCats(`${viewport.width}x${viewport.height} after`)
+  }
+})
