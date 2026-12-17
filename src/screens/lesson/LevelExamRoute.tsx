@@ -4,9 +4,9 @@ import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
 import {
   attemptOf,
-  setFor,
+  nextSimulationRun,
   SIMULATIONS,
-  simulationSections,
+  simulationSectionsForSet,
   simulationState,
   type SimulationLevel,
 } from '@/domain/examMode'
@@ -44,10 +44,16 @@ export function LevelExamRoute() {
   // Dibekukan saat dibuka supaya penyimpanan hasil di akhir tidak mengubah set ujian yang sedang berjalan.
   const [state] = useState(() => simulationState(progress.units[unit], Date.now()))
   const [reward, setReward] = useState<ExamReward | null>(null)
-  const set = content.data ? setFor(content.data.sets, state.attempts.length) : undefined
+  const { set, seed } = useMemo(
+    () =>
+      content.data
+        ? nextSimulationRun(content.data.sets, state.attempts)
+        : { set: undefined, seed: 0 },
+    [content.data, state.attempts],
+  )
   const sections = useMemo(
-    () => (content.data ? simulationSections(content.data, state.attempts.length) : []),
-    [content.data, state.attempts.length],
+    () => (content.data && set ? simulationSectionsForSet(content.data, set, seed) : []),
+    [content.data, set, seed],
   )
 
   if (!simLevel || !checkpoint?.unlocked) return <NotReady />

@@ -13,6 +13,7 @@ setVoiceIndex(JSON.parse(readFileSync('src/assets/voice/index.json', 'utf8')))
 const { voiceSource } = await server.ssrLoadModule('/src/services/local/audioService.ts')
 const { coursePawWords } = await server.ssrLoadModule('/src/domain/pawCourse.ts')
 const { pawCourseFull } = await server.ssrLoadModule('/src/domain/pawCourseFull.ts')
+const { pawExams } = await server.ssrLoadModule('/src/screens/lesson/pawExam.ts')
 const { coursePawQuestions } = await server.ssrLoadModule('/src/screens/lesson/pawQuestions.ts')
 const { speaksChoices } = await server.ssrLoadModule('/src/domain/exerciseAudio.ts')
 await server.close()
@@ -49,6 +50,13 @@ for (const paw of pawCourseFull) {
         for (const example of card.examples)
           add('contoh pola', example.audioText ?? example.jp, paw.id)
     }
+  }
+}
+for (const exam of Object.values(pawExams)) {
+  for (const q of exam.questions) {
+    if (q.type === 'L02') add('ujian L02', q.audioText, exam.id)
+    else if (q.type === 'L03' && !q.sign)
+      add('ujian L03', q.prompt?.audioText ?? q.prompt?.jp, exam.id)
   }
 }
 for (const chat of read('content/chats.json').chats)
