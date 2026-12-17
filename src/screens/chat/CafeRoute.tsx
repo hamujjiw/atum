@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useState, type FormEvent } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
@@ -12,11 +12,14 @@ import {
 } from '@/domain/cafe'
 import { chatFor } from '@/domain/chat'
 import type { CafeScript } from '@/domain/content'
+import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
+import { useKanaInput } from '@/hooks/useKanaInput'
 import { useMascot } from '@/hooks/useMascot'
-import { contentService, progressService } from '@/services'
+import { useSpeaking } from '@/hooks/useSpeaking'
+import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { Loading } from '../lesson/NotReady'
@@ -47,37 +50,90 @@ function CafeSession({ attempt }: { attempt: CafeAttempt }) {
 
 function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }) {
   const navigate = useNavigate()
+  const { user } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
+  const [music, setMusic] = useState(user?.settings.music !== false)
+  const speaking = useSpeaking()
   const partner = chatFor(course, CAFE_UNIT, useMascot())?.partner
   const order = delayed ? script.delayed : script.practice
   const target = itemsById[order.drink]
   const formId = useId()
   const [typed, setTyped] = useState('')
   const [composing, setComposing] = useState(false)
-  const [result, setResult] = useState<{ drink: string | null } | null>(null)
-  const home = () => navigate('/belajar')
+  const kanaInput = useKanaInput(setTyped, false, { preserveKana: true })
+  const [result, setResult] = useState<{ drink: string | null; text: string } | null>(null)
   const title = delayed ? t.cafe.delayedTitle : t.cafe.practiceTitle
-  if (!target) return <Navigate to="/belajar" replace />
 
   const heard = result?.drink ? itemsById[result.drink] : undefined
-  const matched = heard?.id === target.id
+  const matched = Boolean(target && heard?.id === target.id)
+  const spokenLine = heard ? `${heard.jp}、どうぞ。` : order.line
+  const speakerOption = partner ? { speaker: partner } : undefined
+
+  // Musik jazz latar sama seperti obrolan kucing; berhenti saat halaman ditinggalkan.
+  useEffect(() => {
+    audioService.startMusic()
+    return () => audioService.stopMusic()
+  }, [])
+
+  // Muat awal sapaan dan semua kemungkinan balasan minuman supaya langsung berbunyi tanpa jeda.
+  useEffect(() => {
+    const entries = [order.line, order.audioText]
+    for (const id of script.drinks) {
+      const item = itemsById[id]
+      if (item) entries.push(`${item.jp}、どうぞ。`)
+    }
+    audioService.preload(entries.map((text) => (partner ? { text, speaker: partner } : text)))
+  }, [order.line, order.audioText, script.drinks, partner])
+
+  // Putar otomatis sapaan pembuka dan balasan pesanan saat `autoAudio` menyala.
+  useEffect(() => {
+    if (!autoAudio) return
+    if (!result) {
+      audioService.play(order.line, partner ? { speaker: partner } : undefined)
+    } else if (heard) {
+      audioService.play(`${heard.jp}、どうぞ。`, partner ? { speaker: partner } : undefined)
+    }
+    return () => audioService.stop()
+  }, [autoAudio, result, order.line, heard, partner])
+
+  if (!target) return <Navigate to="/belajar" replace />
+
   const model = `${target.jp}をください。`
+
+  const home = () => {
+    audioService.stopMusic()
+    navigate('/belajar')
+  }
+
+  const toggleMusic = () => {
+    const on = !music
+    setMusic(on)
+    void progressService.updateSettings({ music: on }).then(() => {
+      if (on) audioService.startMusic()
+      else audioService.stopMusic()
+    })
+  }
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!typed.trim() || composing) return
+    const finalized = toKana(typed, { final: true, preserveKana: true }).trim()
+    if (!finalized) return
     const drink =
       script.drinks.find((id) => {
         const item = itemsById[id]
-        return item ? isDrinkOrder(typed, item) : false
+        return item ? isDrinkOrder(finalized, item) : false
       }) ?? null
     void progressService.recordCafeAttempt(delayed ? 'delayed' : 'practice', drink === target.id)
-    setResult({ drink })
+    if (!drink) audioService.cue('wrong')
+    setTyped(finalized)
+    setResult({ drink, text: finalized })
   }
 
   return (
     <main className={styles.screen}>
       <ChatStage
-        scene={delayed ? 'stasiun' : 'restoran'}
+        scene={delayed ? 'kios' : 'kafe'}
         label={title}
         className={styles.orderStage}
         controls={
@@ -91,17 +147,26 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
               <Icon name="close" size={22} strokeWidth={2.6} />
             </button>
             <h1 className={styles.orderTitle}>{title}</h1>
+            <button
+              type="button"
+              className={styles.round}
+              aria-pressed={music}
+              aria-label={music ? t.chat.musicOff : t.chat.musicOn}
+              onClick={toggleMusic}
+            >
+              <Icon name={music ? 'music' : 'musicOff'} size={20} strokeWidth={2.2} />
+            </button>
           </>
         }
       >
         <div className={styles.thread}>
           <ChatBubble side="them" role={result ? 'status' : undefined}>
-            {!result && <ListenButton text={order.audioText} />}
-            <Jp className={styles.line}>{heard ? `${heard.jp}、どうぞ。` : order.line}</Jp>
+            <ListenButton text={spokenLine} options={speakerOption} />
+            <Jp className={styles.line}>{spokenLine}</Jp>
           </ChatBubble>
           {result && (
             <ChatBubble side="me">
-              <Jp className={styles.line}>{typed}</Jp>
+              <Jp className={styles.line}>{result.text}</Jp>
             </ChatBubble>
           )}
         </div>
@@ -111,6 +176,8 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
               <Cat
                 mascot={partner}
                 mood={result ? 'happy' : 'idle'}
+                facing="right"
+                talking={speaking}
                 size="var(--cat-fit)"
                 label=""
               />
@@ -119,7 +186,7 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
           </span>
           <span className={styles.cat}>
             <span className={styles.figure}>
-              <Cat mood={matched ? 'cheer' : 'idle'} size="var(--cat-fit)" label="" />
+              <Cat mood={matched ? 'cheer' : 'idle'} facing="left" size="var(--cat-fit)" label="" />
             </span>
           </span>
         </div>
@@ -131,11 +198,18 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
             <ChatTypingField
               label={t.cafe.typeOrder}
               hint={t.cafe.inputHelp}
+              placeholder={t.chat.typePlaceholder}
               maxLength={80}
               value={typed}
-              onChange={(event) => setTyped(event.target.value)}
-              onCompositionStart={() => setComposing(true)}
-              onCompositionEnd={() => setComposing(false)}
+              onChange={kanaInput.onChange}
+              onCompositionStart={() => {
+                setComposing(true)
+                kanaInput.onCompositionStart()
+              }}
+              onCompositionEnd={(event) => {
+                setComposing(false)
+                kanaInput.onCompositionEnd(event)
+              }}
             />
           </form>
           <div className={styles.foot}>
@@ -159,11 +233,9 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
           detail={
             <>
               {!matched && (
-                <>
-                  <Jp as="p" className={styles.example}>
-                    {model}
-                  </Jp>
-                </>
+                <Jp as="p" className={styles.example}>
+                  {model}
+                </Jp>
               )}
               {matched && !delayed && <p>{t.cafe.dueLater}</p>}
             </>

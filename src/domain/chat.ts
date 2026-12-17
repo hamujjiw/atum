@@ -2,8 +2,9 @@ import type { ChoiceQuestionL04, Course, UnitMeta } from './content'
 import type { ProgressDoc } from './progressModel'
 import type { MascotId } from './mascot'
 import type { OutfitId } from './outfit'
+import { cityOfStage, FIRST_CITY } from './city'
 import { pawEvidence } from './paw01'
-import { allMapPaws, isPawId } from './pawMap'
+import { allMapPaws, isPawId, isPawMapCity, pawCityOf, pawMapDone } from './pawMap'
 import { chatPartner, type SceneId } from './scene'
 
 /** Kunci progres obrolan di `progress.lessons`; `timesCompleted` = jumlah seluruh obrolan yang selesai (statistik lama). */
@@ -94,7 +95,27 @@ export function nextChat(
   return unit ? offerOf(course, unit.id, own) : null
 }
 
-/** Obrolan unit tertentu, untuk admin yang memeriksa isinya. Lawan bicaranya sama dengan tawaran unit itu. */
+/** Kota pemilik sebuah obrolan (baik unit lama maupun Paw). */
+export function chatCityOf(course: Course, unitId: string): string {
+  const pawCity = pawCityOf(unitId)
+  if (pawCity) return pawCity
+  const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
+  return stage ? cityOfStage(course, stage) : FIRST_CITY
+}
+
+/** Apakah pengguna boleh membuka atau mengulang obrolan unit/Paw tertentu dari daftar aktivitas. */
+export function isChatUnlocked(course: Course, progress: ProgressDoc, unitId: string): boolean {
+  if (progress.lessons[chatKey(unitId)] !== undefined) return true
+  if (isPawId(unitId)) return Boolean(pawEvidence(progress, 'palm', unitId))
+  const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
+  if (!stage) return false
+  const unit = stage.units.find((entry) => entry.id === unitId)
+  if (unit && talked(progress, unit)) return true
+  const city = cityOfStage(course, stage)
+  return isPawMapCity(city) && pawMapDone(progress, city)
+}
+
+/** Obrolan unit tertentu, untuk admin atau membuka ulang obrolan yang sudah terbuka. */
 export function chatFor(course: Course, unitId: string, own: MascotId): ChatOffer | null {
   const known = isPawId(unitId) || units(course).some((entry) => entry.id === unitId)
   return known ? offerOf(course, unitId, own) : null
