@@ -17,11 +17,11 @@ import { stampBukuPawPdf } from '../../src/services/local/bukuPawPdf.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import type { Course } from '../../src/domain/content.ts'
 
-test('domain buku paw: manifest lengkap Paw 1-168, grup tahap, dan watermark Latin/non-Latin', async () => {
-  expect(BUKU_PAW_MANIFEST).toHaveLength(168)
+test('domain buku paw: manifest lengkap Paw 1-264, grup tahap, dan watermark Latin/non-Latin', async () => {
+  expect(BUKU_PAW_MANIFEST).toHaveLength(264)
   expect(BUKU_PAW_MANIFEST[0]?.pawId).toBe('paw-01')
-  expect(BUKU_PAW_MANIFEST.at(-1)?.pawId).toBe('paw-168')
-  expect(BUKU_PAW_READY.size).toBe(168)
+  expect(BUKU_PAW_MANIFEST.at(-1)?.pawId).toBe('paw-264')
+  expect(BUKU_PAW_READY.size).toBe(264)
   for (const entry of BUKU_PAW_MANIFEST) {
     expect(entry.patterns.length).toBeGreaterThan(0)
     expect(entry.dialog.lines.length).toBeGreaterThan(0)
@@ -172,6 +172,12 @@ test('halaman dengar publik /dengar/:pawId: terbuka tanpa akun dan muat tanpa gu
   await expect(page.getByRole('heading', { name: 'Audio Buku Paw 99', exact: true })).toBeVisible()
   await page.goto('/dengar/paw-999')
   await expect(page.getByRole('heading', { name: 'Audio Buku Paw belum tersedia' })).toBeVisible()
+
+  // Paw N2 (Shizuoka..Sendai) tetap tertutup di /dengar/:pawId selama N2 berada di UPCOMING_LEVELS.
+  for (const lockedPaw of ['paw-169', 'paw-241']) {
+    await page.goto(`/dengar/${lockedPaw}`)
+    await expect(page.getByRole('heading', { name: 'Audio Buku Paw belum tersedia' })).toBeVisible()
+  }
 })
 
 test.describe('bahasa halaman dengar /dengar/:pawId tanpa simpanan bahasa', () => {

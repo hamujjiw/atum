@@ -2,7 +2,11 @@ import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { Button, Icon, IconButton, Jp } from '@/components/ui'
 import { bukuPawManifestById, type BukuPawVocabItem } from '@/domain/bukuPaw'
+import { citiesOf, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
+import { pawCityOf } from '@/domain/pawMap'
+import { useAdmin } from '@/hooks/useAdmin'
 import { audioService } from '@/services'
+import { course } from '@/services/local/contentService'
 import { localeService, type Locale } from '@/services/local/localeService'
 import { t as enStrings } from '@/strings/en'
 import { t as idStrings } from '@/strings/id'
@@ -17,7 +21,13 @@ import styles from './ListenBook.module.css'
 export function ListenBookScreen() {
   const { pawId } = useParams()
   const { hash } = useLocation()
-  const entry = bukuPawManifestById(pawId)
+  const admin = useAdmin()
+  const rawEntry = bukuPawManifestById(pawId)
+  const cityId = rawEntry ? pawCityOf(rawEntry.pawId) : null
+  const level = cityId ? (citiesOf(course).find((c) => c.id === cityId)?.jlptLevel ?? '') : ''
+  const blocked =
+    cityId !== null && (isUpcomingLevel(level) || (!admin && HIDDEN_CITIES.includes(cityId)))
+  const entry = blocked ? null : rawEntry
   const locale: Locale = localeService.explicitLocale === 'en' ? 'en' : 'id'
   const copy = locale === 'en' ? enStrings.bukuPaw : idStrings.bukuPaw
 
