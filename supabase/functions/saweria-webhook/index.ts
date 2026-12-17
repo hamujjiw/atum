@@ -9,7 +9,7 @@ declare const Deno: {
 
 const MAX_BODY_BYTES = 64 * 1024
 const MAX_INT4 = 2_147_483_647
-const MAX_PAST_MS = 24 * 60 * 60 * 1000
+const MIN_DONATION_MS = Date.UTC(2020, 0, 1)
 const MAX_FUTURE_MS = 5 * 60 * 1000
 const FETCH_TIMEOUT_MS = 10_000
 
@@ -223,6 +223,11 @@ async function handleRequest(req: Request): Promise<Response> {
     }
   }
 
+  const saweriaId = idField.trim()
+  if (saweriaId === '00000000-0000-0000-0000-000000000000') {
+    return json({ ok: true, ignored: true }, 200)
+  }
+
   let donatedAt = new Date().toISOString()
   if (payload.created_at !== undefined && payload.created_at !== null) {
     if (typeof payload.created_at !== 'string') {
@@ -230,13 +235,12 @@ async function handleRequest(req: Request): Promise<Response> {
     }
     const ts = Date.parse(payload.created_at)
     const now = Date.now()
-    if (Number.isNaN(ts) || now - ts > MAX_PAST_MS || ts - now > MAX_FUTURE_MS) {
-      return json({ error: 'Invalid or stale timestamp' }, 400)
+    // Pertahankan tanggal asli donasi saat pengiriman webhook tertunda agar laporan bulanan tetap akurat;
+    // perlindungan replay sudah dijamin oleh kunci unik `saweria_id` + verifikasi HMAC.
+    if (Number.isFinite(ts) && ts >= MIN_DONATION_MS && ts - now <= MAX_FUTURE_MS) {
+      donatedAt = new Date(ts).toISOString()
     }
-    donatedAt = new Date(ts).toISOString()
   }
-
-  const saweriaId = idField.trim()
   const rawAmount = parseAmount(payload.amount_raw)
   const rawCut = payload.cut === undefined || payload.cut === null ? 0 : parseAmount(payload.cut)
   if (

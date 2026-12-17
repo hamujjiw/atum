@@ -12,7 +12,7 @@ import { chatUnitIds, course } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { resultStats } from '../lesson/format'
-import { Loading, NotReady } from '../lesson/NotReady'
+import { LoadFailed, Loading } from '../lesson/NotReady'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import { ChatPlayer } from './ChatPlayer'
 
@@ -72,13 +72,7 @@ function ChatSession({ requested }: { requested: string | null }) {
 
   if (!offer) return <Navigate to="/belajar" replace />
   if (scripts.status === 'loading') return <Loading />
-  if (scripts.status === 'failed')
-    return (
-      <NotReady
-        message={t.lesson.loadFailed}
-        action={{ label: t.common.retry, onClick: scripts.retry }}
-      />
-    )
+  if (scripts.status === 'failed') return <LoadFailed onRetry={scripts.retry} back="/belajar" />
   if (turns.length === 0) return <Navigate to="/belajar" replace />
 
   const name = t.mascots[offer.partner].name

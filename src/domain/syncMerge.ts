@@ -97,10 +97,11 @@ export function mergeAttempts(
   a: ExamAttempt[] | undefined,
   b: ExamAttempt[] | undefined,
 ): ExamAttempt[] | undefined {
-  if (!a && !b) return undefined
+  const left = Array.isArray(a) ? a : []
+  const right = Array.isArray(b) ? b : []
+  if (left.length === 0 && right.length === 0) return undefined
   const byKey = new Map<string, ExamAttempt>()
-  for (const attempt of [...(b ?? []), ...(a ?? [])])
-    byKey.set(`${attempt.at}:${attempt.set}`, attempt)
+  for (const attempt of [...right, ...left]) byKey.set(`${attempt.at}:${attempt.set}`, attempt)
   return [...byKey.values()].sort((x, y) => x.at - y.at).slice(-MAX_EXAM_ATTEMPTS)
 }
 

@@ -114,7 +114,9 @@ export function practiceList(progress: ProgressDoc, admin = false) {
     ])
     return [...stageIds].flatMap((stageId) => {
       const target = phaseTarget(stageId)
-      return target ? [{ stageId, target, open: practiceOpen(progress, target, stageId) }] : []
+      return target
+        ? [{ stageId, target, open: practiceOpen(progress, target, stageId, admin) }]
+        : []
     })
   })
 }

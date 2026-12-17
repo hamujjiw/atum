@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import { createHash } from 'node:crypto'
 import { execSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -143,10 +144,24 @@ function swPrecache(): Plugin {
       const precache = [...files].sort().map((file) => `/${file}`)
       const sw = readFileSync(swPath, 'utf8')
       const placeholder = 'const PRECACHE = []'
-      if (!sw.includes(placeholder)) {
-        throw new Error('Placeholder `const PRECACHE = []` tidak ditemukan di dist/sw.js')
+      const cachePlaceholder = "const CACHE = 'atum-v3'"
+      if (!sw.includes(placeholder) || !sw.includes(cachePlaceholder)) {
+        throw new Error('Placeholder cache/PRECACHE tidak ditemukan di dist/sw.js')
       }
-      writeFileSync(swPath, sw.replace(placeholder, `const PRECACHE = ${JSON.stringify(precache)}`))
+      const buildHash = createHash('sha256')
+        .update(JSON.stringify(precache))
+        .update('\0')
+        .update(html)
+        .update('\0')
+        .update(sw)
+        .digest('hex')
+        .slice(0, 8)
+      writeFileSync(
+        swPath,
+        sw
+          .replace(cachePlaceholder, `const CACHE = 'atum-v3-${buildHash}'`)
+          .replace(placeholder, `const PRECACHE = ${JSON.stringify(precache)}`),
+      )
     },
   }
 }

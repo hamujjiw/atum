@@ -535,6 +535,7 @@ export function ExamMode({
     const chosen = typeof answered === 'number' ? answered : null
     const playing = listen.step === null ? null : steps[listen.step]
     const forward = (answer: number | null) => {
+      if (finishedRef.current || closedPartRef.current >= part) return
       const next = { ...run, answers: run.answers.map((a, i) => (i === run.index ? answer : a)) }
       if (last) {
         setRuns((all) => all.map((entry, index) => (index === part ? next : entry)))
@@ -548,13 +549,34 @@ export function ExamMode({
       >
         <span className={styles.chip}>{t.exam.sections[section.id]}</span>
         <p
-          className={cx(styles.listen, playing && styles.listenOn)}
+          className={cx(
+            styles.listen,
+            listen.blocked ? styles.listenBlocked : playing && styles.listenOn,
+          )}
           role="status"
-          data-listen={listen.done ? 'done' : playing ? 'playing' : 'wait'}
+          data-listen={
+            listen.done ? 'done' : listen.blocked ? 'blocked' : playing ? 'playing' : 'wait'
+          }
         >
           <Icon name="volume" size={18} />
-          {listen.done ? t.exam.listenDone : playing ? t.exam.listenPlaying : t.exam.listenWait}
+          {listen.done
+            ? t.exam.listenDone
+            : listen.blocked
+              ? t.exam.listenBlocked
+              : playing
+                ? t.exam.listenPlaying
+                : t.exam.listenWait}
         </p>
+        {listen.blocked && !listen.done && listen.retry && (
+          <Button
+            variant="secondary"
+            className={styles.listenRetry}
+            icon={<Icon name="volume" size={18} />}
+            onClick={listen.retry}
+          >
+            {t.exam.listenRetry}
+          </Button>
+        )}
         <h1 id="exam-prompt" className={styles.prompt}>
           {t.exam.prompts[question.kind]}
         </h1>

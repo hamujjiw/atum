@@ -29,7 +29,7 @@ import { audioService, progressService } from '@/services'
 import { course, storyOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { sceneUrl } from '../chat/scenes'
-import { Loading, NotReady } from '../lesson/NotReady'
+import { LoadFailed, Loading } from '../lesson/NotReady'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import styles from './Story.module.css'
 
@@ -173,13 +173,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   }
 
   if (done) {
-    if (failed)
-      return (
-        <NotReady
-          message={t.lesson.loadFailed}
-          action={{ label: t.common.retry, onClick: submitStory }}
-        />
-      )
+    if (failed) return <LoadFailed onRetry={submitStory} back="/belajar" />
     if (!outcome) return <Loading />
     return (
       <Summary

@@ -23,7 +23,7 @@ import { useSpeaking } from '@/hooks/useSpeaking'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
-import { Loading, NotReady } from '../lesson/NotReady'
+import { LoadFailed, Loading } from '../lesson/NotReady'
 import styles from './Chat.module.css'
 import { ChatBubble, ChatSituation, ChatStage, ChatTypingField } from './ChatPresentation'
 
@@ -45,13 +45,7 @@ function CafeSession({ attempt }: { attempt: CafeAttempt }) {
   const unit = useAsync(() => contentService.getUnit(CAFE_UNIT), [])
   if (!allowed) return <Navigate to="/belajar" replace />
   if (unit.status === 'loading') return <Loading />
-  if (unit.status === 'failed')
-    return (
-      <NotReady
-        message={t.lesson.loadFailed}
-        action={{ label: t.common.retry, onClick: unit.retry }}
-      />
-    )
+  if (unit.status === 'failed') return <LoadFailed onRetry={unit.retry} back="/belajar" />
   if (!unit.data?.cafe) return <Navigate to="/belajar" replace />
   return <CafeOrder script={unit.data.cafe} delayed={attempt === 'delayed'} />
 }

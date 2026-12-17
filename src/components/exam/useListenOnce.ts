@@ -10,7 +10,7 @@ const CHOICE_GAP_MS = 800
 const START_TIMEOUT_MS = 10_000
 /** Batas tunggu gesture saat autoplay tertahan agar soal ujian tidak menggantung tanpa akhir. */
 const BLOCKED_TIMEOUT_MS = 12_000
-const GESTURE_EVENTS = ['touchend', 'click', 'keydown'] as const
+const GESTURE_EVENTS = ['click', 'keydown'] as const
 
 interface CancelHandle {
   cancel(): void
@@ -70,6 +70,12 @@ function playOnce(
     resolvePromise()
   }
 
+  const timeoutFinish = () => {
+    if (settled) return
+    audioService.stop()
+    finish()
+  }
+
   const markStarted = () => {
     if (settled || started) return
     started = true
@@ -77,18 +83,22 @@ function playOnce(
     clearGesture()
     onBlockedChange(false, null)
     const maxDurationMs = Math.max(4000, 2500 + [...step.text].length * 450)
-    limitTimer = window.setTimeout(finish, maxDurationMs)
+    limitTimer = window.setTimeout(timeoutFinish, maxDurationMs)
   }
 
   const startPlayback = () => {
     if (settled || started) return
+    if (!step.text.trim() || !audioService.supported) {
+      finish()
+      return
+    }
     clearTimers()
     clearGesture()
     onBlockedChange(false, null)
     startTimer = window.setTimeout(() => {
       if (settled || started) return
       if (!audioService.supported || retried) {
-        finish()
+        timeoutFinish()
         return
       }
       retried = true
@@ -100,7 +110,7 @@ function playOnce(
         for (const type of GESTURE_EVENTS)
           window.removeEventListener(type, onGesture, { capture: true })
       }
-      blockedTimer = window.setTimeout(finish, BLOCKED_TIMEOUT_MS)
+      blockedTimer = window.setTimeout(timeoutFinish, BLOCKED_TIMEOUT_MS)
       onBlockedChange(true, retry)
     }, START_TIMEOUT_MS)
     audioService.play(step.text, step.speaker ? { speaker: step.speaker } : undefined)

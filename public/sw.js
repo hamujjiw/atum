@@ -2,13 +2,16 @@
 // - Halaman (navigasi): ambil dari jaringan dulu supaya selalu versi terbaru, pakai salinan index.html kalau offline.
 // - Aset masuk (PRECACHE, diisi plugin Vite saat build): di-precache saat install agar muat ulang luring kunjungan
 //   pertama tidak macet di layar pembuka statis (.boot).
-// - Aset berhash di /assets/: ambil dari cache dulu, karena namanya berubah setiap isinya berubah. Respons text/html
-//   (fallback SPA setelah deploy baru) tidak pernah disimpan sebagai aset. Paket suara non-Range > 2 MB tidak
-//   disimpan ke cache shell karena klip satuan sudah disimpan di atum-voice-clips-v1.
+// - Aset berhash di /assets/: ambil dari cache dulu, karena namanya berubah setiap isinya berubah. Aset runtime
+//   di luar PRECACHE disimpan di cache terpisah (atum-runtime-v1, dibatasi MAX_RUNTIME_ENTRIES) agar potongan
+//   aktivitas luring tidak terhapus setiap deploy baru. Respons text/html (fallback SPA setelah deploy baru) tidak
+//   pernah disimpan sebagai aset. Paket suara non-Range > 2 MB tidak disimpan ke cache karena klip satuan sudah
+//   disimpan di atum-voice-clips-v1.
 // - Berkas shell tanpa hash (/manifest.webmanifest, /favicon.svg, /icons/*): stale-while-revalidate agar pembaruan
 //   tetap masuk tanpa menaikkan versi cache.
 // - Permintaan Range dan semua permintaan ke domain lain (Supabase, analitik) tidak disentuh.
 const CACHE = 'atum-v3'
+const RUNTIME_CACHE = 'atum-runtime-v1'
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png']
 // Diisi plugin atum-sw-precache di vite.config.ts saat build produksi; tetap valid JS di mode dev/tes.
 const PRECACHE = []
@@ -42,9 +45,9 @@ function trimCache(cache) {
     .catch(() => undefined)
 }
 
-function safePut(event, key, response, trim = false) {
+function safePut(event, key, response, { cacheName = CACHE, trim = false } = {}) {
   const work = caches
-    .open(CACHE)
+    .open(cacheName)
     .then((cache) => cache.put(key, response).then(() => (trim ? trimCache(cache) : undefined)))
     .catch(() => undefined)
   if (typeof event.waitUntil === 'function') event.waitUntil(work)
@@ -64,13 +67,17 @@ async function cacheRequired(cache, path) {
 self.addEventListener('install', (event) => {
   const entries = [...PINNED]
   const required = entries.filter((path) => !isOptionalAsset(path))
+  const requiredAssets = required.filter((path) => path !== '/')
+  const requiredRoot = required.includes('/')
   const optional = entries.filter((path) => isOptionalAsset(path))
   event.waitUntil(
     caches
       .open(CACHE)
       .then(async (cache) => {
-        // Aset inti (dokumen root + JS/CSS masuk) wajib tersimpan agar pembaruan gagal tidak menghapus fallback lama.
-        await Promise.all(required.map((path) => cacheRequired(cache, path)))
+        // Unduh semua JS/CSS wajib lebih dulu sebelum menulis `'/'` agar kegagalan tengah jalan tidak
+        // meninggalkan HTML baru tanpa potongan kode pasangannya.
+        await Promise.all(requiredAssets.map((path) => cacheRequired(cache, path)))
+        if (requiredRoot) await cacheRequired(cache, '/')
         await Promise.allSettled(
           optional.map((path) =>
             fetch(path)
@@ -82,7 +89,13 @@ self.addEventListener('install', (event) => {
           ),
         )
       })
-      .then(() => self.skipWaiting()),
+      .then(() => self.skipWaiting())
+      .catch(async (error) => {
+        if (CACHE !== 'atum-v3' && typeof caches.delete === 'function') {
+          await caches.delete(CACHE).catch(() => undefined)
+        }
+        throw error
+      }),
   )
 })
 
@@ -93,7 +106,11 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => /^atum-v\d+$/.test(key) && key !== CACHE)
+            .filter(
+              (key) =>
+                (/^atum-v\d+(?:-|$)/.test(key) && key !== CACHE) ||
+                (/^atum-runtime-v\d+$/.test(key) && key !== RUNTIME_CACHE),
+            )
             .map((key) => caches.delete(key)),
         ),
       )
@@ -115,14 +132,16 @@ self.addEventListener('fetch', (event) => {
           if (response.ok && isHtml(response)) safePut(event, '/', response.clone())
           return response
         })
-        .catch(() => caches.match('/').then((cached) => cached ?? Response.error())),
+        .catch(() =>
+          caches.match('/', { cacheName: CACHE }).then((cached) => cached ?? Response.error()),
+        ),
     )
     return
   }
 
   if (STATIC_SHELL.has(url.pathname) || url.pathname.startsWith('/icons/')) {
     event.respondWith(
-      caches.match(request).then((cached) => {
+      caches.match(request, { cacheName: CACHE }).then((cached) => {
         const refresh = fetch(request)
           .then((response) => {
             if (isHtml(response)) return Response.error()
@@ -150,7 +169,13 @@ self.addEventListener('fetch', (event) => {
             const lengthHeader = response.headers.get('content-length')
             const contentLength = lengthHeader ? Number(lengthHeader) : 0
             const skipLargeVoice = isVoicePack(url.pathname) && contentLength > MAX_VOICE_PACK_BYTES
-            if (!skipLargeVoice) safePut(event, request, response.clone(), true)
+            if (!skipLargeVoice) {
+              const pinned = PINNED.has(url.pathname)
+              safePut(event, request, response.clone(), {
+                cacheName: pinned ? CACHE : RUNTIME_CACHE,
+                trim: !pinned,
+              })
+            }
           }
           return response
         })

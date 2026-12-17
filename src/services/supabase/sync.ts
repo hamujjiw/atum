@@ -65,17 +65,34 @@ let memoryMeta: Meta | null = null
 let usingMemoryMeta = false
 
 function readMeta(): Meta | null {
+  if (usingMemoryMeta) return memoryMeta
   try {
     const raw = window.localStorage.getItem(META_KEY)
-    if (!raw) return usingMemoryMeta ? memoryMeta : null
+    if (!raw) return null
     const parsed: unknown = JSON.parse(raw)
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
     const candidate = parsed as Partial<Meta>
     if (typeof candidate.uid !== 'string' || typeof candidate.dirty !== 'boolean') return null
-    return usingMemoryMeta ? memoryMeta : (candidate as Meta)
+    return candidate as Meta
   } catch {
     return memoryMeta
   }
+}
+
+/** Abaikan tulisan housekeeping otomatis saat boot agar tidak dianggap edit preferensi pengguna. */
+function withoutBootHousekeeping(state: AppState): unknown {
+  if (!state.user) return state
+  const { feedPrompt: _fp, feedbackAsk: _fa, ...settings } = state.user.settings
+  void _fp
+  void _fa
+  const closet = state.user.closet
+    ? (() => {
+        const { shopNudged: _sn, ...rest } = state.user.closet
+        void _sn
+        return rest
+      })()
+    : state.user.closet
+  return { ...state, user: { ...state.user, settings, closet } }
 }
 
 function writeMeta(meta: Meta | null) {
@@ -612,7 +629,10 @@ export function createSync(supabase: SupabaseClient) {
       foreign ||
       (local.auth.uid !== uid && (connectedUid === uid || handedOver === uid))
     const own = local.auth.uid === uid && !demo
-    const unsent = own && ((meta?.uid === uid && meta.dirty) || local !== initialLocal)
+    const editedDuringConnect =
+      local !== initialLocal &&
+      stable(withoutBootHousekeeping(local)) !== stable(withoutBootHousekeeping(initialLocal))
+    const unsent = own && ((meta?.uid === uid && meta.dirty) || editedDuringConnect)
     adminVerifiedUid = uid
     // Perangkat lama (aplikasi sebelum rilis N5) bisa mengirim data versi lama ke akun setelah perangkat ini sudah
     // memakai versi sekarang. Data akun itu tidak boleh me-reset progres versi sekarang di perangkat ini: progres

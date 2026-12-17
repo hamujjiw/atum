@@ -101,7 +101,7 @@ function MarkedJp({ text }: { text: string }) {
     const node = root.current
     if (!node || !hasKanji(plain)) return
     return observeJukugoRuby(rubyScopeOf(node))
-  }, [plain, isKanjiLearned])
+  }, [text, plain, isKanjiLearned])
 
   const grouped = useMemo(() => {
     const segments = hasKanji(plain) ? tokenize(plain, displayGlossary) : [{ text: plain }]
@@ -429,7 +429,10 @@ export function PatternBoard() {
 
       <BottomSheet
         open={open !== null}
-        onClose={() => setOpen(null)}
+        onClose={() => {
+          if (loaded?.failed) setLoaded(null)
+          setOpen(null)
+        }}
         title={open ? open.title : ''}
         footer={
           open ? (
@@ -456,7 +459,7 @@ export function PatternBoard() {
             {loading && <p className={page.small}>{t.patterns.loadingExamples}</p>}
             {loadFailed && (
               <p role="alert" className={page.small}>
-                {t.lesson.loadFailed}
+                {t.common.loadFailed}
               </p>
             )}
             {!loading && detail && detail.examples.length > 0 && (

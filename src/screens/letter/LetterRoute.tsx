@@ -7,7 +7,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { contentService, progressService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
-import { Loading, NotReady } from '../lesson/NotReady'
+import { LoadFailed, Loading } from '../lesson/NotReady'
 import { LetterFlow } from './LetterFlow'
 import styles from './Letter.module.css'
 
@@ -27,17 +27,11 @@ export function LetterRoute() {
     if (open) void progressService.openLetter(id)
   }, [open, id])
 
-  if (letters.status === 'loading') return <Loading />
-  if (letters.status === 'failed')
-    return (
-      <NotReady
-        message={t.lesson.loadFailed}
-        action={{ label: t.common.retry, onClick: letters.retry }}
-      />
-    )
-  if (!letter || !open) return <Navigate to="/belajar" replace />
   const toProfile = (location.state as { from?: string } | null)?.from === 'profil'
   const back = toProfile ? '/profil' : '/belajar'
+  if (letters.status === 'loading') return <Loading />
+  if (letters.status === 'failed') return <LoadFailed onRetry={letters.retry} back={back} />
+  if (!letter || !open) return <Navigate to="/belajar" replace />
   return (
     <div className={styles.overlay}>
       <LetterFlow

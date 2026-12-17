@@ -7,6 +7,7 @@ import {
   defaultExpressionOf,
   EXPR_META,
   resolvePalette,
+  withFaceHalo,
   type CatPalette,
 } from './catExpressions'
 import styles from './CatRig.module.css'
@@ -841,13 +842,10 @@ export function CatRig2D({
       setHtml('brow-l', face.browL)
       setHtml('brow-r', face.browR)
       setHtml('mouth', face.mouth)
-      const ink = pal.darkFaceHalo ? '#EDE6EA' : '#4B4146'
-      setHtml(
-        'mouth-open',
-        useCssTalk
-          ? `<ellipse cx="0" cy="2.2" rx="4.8" ry="4.0" fill="#9B4453" stroke="${ink}" stroke-width="2.2" /><path d="M-2.2 4.2 q2.2 1.8 4.4 0" fill="none" stroke="#F08FA0" stroke-width="1.8" stroke-linecap="round" />`
-          : '',
-      )
+      const mouthOpen = useCssTalk
+        ? `<ellipse cx="0" cy="2.2" rx="4.8" ry="4.0" fill="#9B4453" stroke="#4B4146" stroke-width="2.2" /><path d="M-2.2 4.2 q2.2 1.8 4.4 0" fill="none" stroke="#F08FA0" stroke-width="1.8" stroke-linecap="round" />`
+        : ''
+      setHtml('mouth-open', pal.darkFaceHalo && mouthOpen ? withFaceHalo(mouthOpen) : mouthOpen)
 
       q('blush-l-fill')?.setAttribute('opacity', face.blushOp.toFixed(2))
       q('blush-r-fill')?.setAttribute('opacity', face.blushOp.toFixed(2))

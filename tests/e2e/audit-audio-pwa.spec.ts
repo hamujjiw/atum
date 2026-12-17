@@ -201,12 +201,23 @@ test('dist/buku dan public/buku hanya memuat 168 PDF rilis (paw-01..168); 96 PDF
 
 test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/HTML dan voice-*.bin > 2 MB', async () => {
   const swBuilt = readFileSync('dist/sw.js', 'utf8')
-  expect(swBuilt).toContain("const CACHE = 'atum-v3'")
+  const swSource = readFileSync('public/sw.js', 'utf8')
+  const cacheMatch = /const CACHE = 'atum-v3-([0-9a-f]{8})'/.exec(swBuilt)
+  expect(cacheMatch).not.toBeNull()
   const match = /const PRECACHE = (\[[^\n]*\])/.exec(swBuilt)
   expect(match).not.toBeNull()
   const precache = JSON.parse(match![1]!) as string[]
 
   const html = readFileSync('dist/index.html', 'utf8')
+  const expectedHash = createHash('sha256')
+    .update(JSON.stringify(precache))
+    .update('\0')
+    .update(html)
+    .update('\0')
+    .update(swSource)
+    .digest('hex')
+    .slice(0, 8)
+  expect(cacheMatch![1]).toBe(expectedHash)
   const entryJs = /<script[^>]+src="(\/assets\/index-[^"]+\.js)"/.exec(html)?.[1]
   const entryCss = /<link[^>]+href="(\/assets\/index-[^"]+\.css)"/.exec(html)?.[1]
   expect(entryJs).toBeTruthy()
@@ -216,12 +227,14 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
   expect(precache.some((entry) => /^\/assets\/en-[^/]+\.js$/.test(entry))).toBe(true)
   expect(precache.some((entry) => entry.endsWith('.bin'))).toBe(false)
 
-  // Uji handler fetch public/sw.js untuk TEXT/HTML huruf besar dan paket suara > 2 MB.
-  const stored: string[] = []
+  // Uji handler fetch public/sw.js untuk TEXT/HTML huruf besar, paket suara > 2 MB, cache runtime terpisah,
+  // dan fallback navigasi yang terkunci ke cache shell versi aktif.
+  const stored: { cacheName: string; key: string }[] = []
+  const matchCalls: { key: string; options?: { cacheName?: string } }[] = []
   const pending: Promise<unknown>[] = []
   let fetchImpl: (req: { url: string }) => Promise<Response>
   const listeners = new Map<string, (event: unknown) => void>()
-  runInNewContext(readFileSync('public/sw.js', 'utf8'), {
+  runInNewContext(swSource, {
     URL,
     Response,
     self: {
@@ -229,26 +242,36 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
       addEventListener: (type: string, fn: (event: unknown) => void) => listeners.set(type, fn),
     },
     caches: {
-      open: async () => ({
+      open: async (cacheName: string) => ({
         put: async (key: string | { url: string }) => {
-          stored.push(typeof key === 'string' ? key : key.url)
+          stored.push({ cacheName, key: typeof key === 'string' ? key : key.url })
         },
         keys: async () => [],
         delete: async () => true,
       }),
-      match: async () => undefined,
+      match: async (key: string | { url: string }, options?: { cacheName?: string }) => {
+        matchCalls.push({ key: typeof key === 'string' ? key : key.url, options })
+        return undefined
+      },
     },
     fetch: (req: { url: string }) => fetchImpl(req),
   })
-  const dispatchFetch = async (path: string, response: Response) => {
-    fetchImpl = async () => response
+  const dispatchFetch = async (
+    path: string,
+    responseOrReject: Response | Error,
+    mode: 'cors' | 'navigate' = 'cors',
+  ) => {
+    fetchImpl = async () => {
+      if (responseOrReject instanceof Error) throw responseOrReject
+      return responseOrReject
+    }
     let result!: Promise<Response>
     listeners.get('fetch')!({
       request: {
         method: 'GET',
         headers: new Headers(),
         url: `https://atum.test${path}`,
-        mode: 'cors',
+        mode,
       },
       respondWith: (p: Promise<Response>) => {
         result = p
@@ -278,13 +301,33 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
   expect(bigVoice.status).toBe(200)
   expect(stored).toEqual([])
 
+  const lazyChunk = await dispatchFetch(
+    '/assets/chat-lazy-xyz.js',
+    new Response('export default 1', {
+      status: 200,
+      headers: { 'Content-Type': 'application/javascript' },
+    }),
+  )
+  expect(lazyChunk.status).toBe(200)
+  expect(matchCalls.at(-1)).toEqual({
+    key: 'https://atum.test/assets/chat-lazy-xyz.js',
+    options: undefined,
+  })
+  expect(stored).toEqual([
+    { cacheName: 'atum-runtime-v1', key: 'https://atum.test/assets/chat-lazy-xyz.js' },
+  ])
+
+  const offlineNav = await dispatchFetch('/belajar', new Error('offline'), 'navigate')
+  expect(offlineNav.type).toBe('error')
+  expect(matchCalls.at(-1)).toEqual({ key: '/', options: { cacheName: 'atum-v3' } })
+
   // Pembaruan yang gagal mengunduh aset wajib harus menolak install tanpa memanggil skipWaiting().
   const runInstall = async (responder: (path: string) => Promise<Response>) => {
     let skipped = false
     const swListeners = new Map<string, (event: unknown) => void>()
-    const src = readFileSync('public/sw.js', 'utf8').replace(
+    const src = swSource.replace(
       'const PRECACHE = []',
-      'const PRECACHE = ["/assets/app.js", "/assets/font.woff2"]',
+      'const PRECACHE = ["/assets/app.js", "/assets/en-abc.js", "/assets/font.woff2"]',
     )
     runInNewContext(src, {
       URL,
@@ -326,6 +369,22 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
     ),
   ).rejects.toThrow()
 
+  await expect(
+    runInstall(async (path) =>
+      path === '/assets/en-abc.js'
+        ? Promise.reject(new Error('offline'))
+        : path === '/'
+          ? new Response('<html>ok</html>', {
+              status: 200,
+              headers: { 'Content-Type': 'text/html' },
+            })
+          : new Response('ok', {
+              status: 200,
+              headers: { 'Content-Type': 'application/javascript' },
+            }),
+    ),
+  ).rejects.toThrow()
+
   const skippedWhenOptionalFails = await runInstall(async (path) =>
     path === '/assets/font.woff2' || path.startsWith('/icons/')
       ? Promise.reject(new Error('offline'))
@@ -337,6 +396,60 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
           }),
   )
   expect(skippedWhenOptionalFails).toBe(true)
+
+  // Jika aset wajib gagal, '/' tidak boleh ikut tersimpan, dan activate menghapus cache versi/hash lama.
+  const putKeys: string[] = []
+  const deletedCaches: string[] = []
+  const swEvents = new Map<string, (event: unknown) => void>()
+  const versionedSrc = readFileSync('public/sw.js', 'utf8')
+    .replace("const CACHE = 'atum-v3'", "const CACHE = 'atum-v3-cafebabe'")
+    .replace('const PRECACHE = []', 'const PRECACHE = ["/assets/app.js", "/assets/en-abc.js"]')
+  runInNewContext(versionedSrc, {
+    URL,
+    Response,
+    self: {
+      location: { origin: 'https://atum.test' },
+      skipWaiting: () => undefined,
+      clients: { claim: async () => undefined },
+      addEventListener: (type: string, fn: (event: unknown) => void) => swEvents.set(type, fn),
+    },
+    caches: {
+      open: async () => ({
+        put: async (key: string) => {
+          putKeys.push(key)
+        },
+      }),
+      keys: async () => [
+        'atum-v2',
+        'atum-v3',
+        'atum-v3-deadbeef',
+        'atum-v3-cafebabe',
+        'atum-runtime-v1',
+        'atum-voice-clips-v1',
+      ],
+      delete: async (key: string) => {
+        deletedCaches.push(key)
+        return true
+      },
+    },
+    fetch: async (path: string) =>
+      path === '/assets/app.js'
+        ? Promise.reject(new Error('offline'))
+        : new Response('<html>ok</html>', {
+            status: 200,
+            headers: { 'Content-Type': 'text/html' },
+          }),
+  })
+  let installDone!: Promise<unknown>
+  swEvents.get('install')!({ waitUntil: (p: Promise<unknown>) => (installDone = p) })
+  await expect(installDone).rejects.toThrow()
+  expect(putKeys).not.toContain('/')
+  expect(deletedCaches).toContain('atum-v3-cafebabe')
+  deletedCaches.length = 0
+  let activateDone!: Promise<unknown>
+  swEvents.get('activate')!({ waitUntil: (p: Promise<unknown>) => (activateDone = p) })
+  await activateDone
+  expect(deletedCaches.sort()).toEqual(['atum-v2', 'atum-v3', 'atum-v3-deadbeef'])
 })
 
 test('vercel.json, public/_headers, dan public/manifest.webmanifest aman dan CSP selaras dengan index.html', () => {

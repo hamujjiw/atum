@@ -22,6 +22,7 @@ import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
 import { completedFeedLesson } from '@/domain/feedAtum'
 import { isKanjiWordId } from '@/domain/kanjiSession'
+import { MATCH_PAIRS } from '@/domain/matchPairs'
 import {
   allKanaGroupsPassed,
   gradeKanaAttempt,
@@ -284,7 +285,7 @@ export function finishPawStep(
   const state = store.getState()
   const { progress } = state
   if (
-    (review && !pawReviewReady(progress, undefined, pawId)) ||
+    (review && !adminOpen(state) && !pawReviewReady(progress, undefined, pawId)) ||
     !passed ||
     (!replay && pawSessionsDone(progress, step.key, pawId) > session.index)
   )
@@ -296,7 +297,7 @@ export function finishPawStep(
   const before = progress.lessons[lessonId]
   const previous = replay ? before : undefined
   const weights = step.exercises.map((question) =>
-    question.kind === 'match' ? (question.words?.length ?? 1) : 1,
+    question.kind === 'match' ? Math.min(question.words?.length ?? 1, MATCH_PAIRS) : 1,
   )
   const reviewed = weights.reduce((total, count) => total + count, 0)
   const recalled = weights.reduce((total, count, index) => total + (correct[index] ? count : 0), 0)

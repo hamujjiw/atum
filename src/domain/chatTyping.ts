@@ -1,3 +1,4 @@
+import { hasKanji } from './hints'
 import { katakanaToHiragana } from './romaji'
 
 /** Hasil koreksi balasan yang diketik: tidak ada benar atau salah, hanya seberapa dekat. */
@@ -115,7 +116,9 @@ function gradeReply(typed: string, reading: string): ReplyGrade {
  */
 function gradeModel(typed: string, { text, reading }: { text: string; reading: string }) {
   const byReading = gradeReply(typed, reading)
-  if (!text || text === reading) return byReading
+  // Jangan bandingkan ketikan kana murni ke teks berkanji: 1 kanji mewakili 2-4 kana sehingga jarak edit
+  // menyusut palsu dan menaikkan jawaban salah/terpotong dari `far` menjadi `almost`.
+  if (!text || text === reading || !hasKanji(typed)) return byReading
   const byText = gradeReply(typed, text)
   return byText.gap < byReading.gap ? byText : byReading
 }

@@ -279,6 +279,7 @@ export function LetterReader({
     const next = () => {
       window.clearTimeout(startTimer)
       window.clearTimeout(playTimer)
+      if (at + 1 >= sentences.length) audioService.stop()
       setHear((value) => (value === at ? (at + 1 < sentences.length ? at + 1 : null) : value))
     }
     const markStarted = () => {

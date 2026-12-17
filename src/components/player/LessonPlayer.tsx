@@ -777,6 +777,11 @@ export function LessonPlayer({
           <ReportSheet
             open={reportOpen}
             onClose={() => setReportOpen(false)}
+            preview={
+              phase === 'answering' && (question.type === 'L02' || question.type === 'L05')
+                ? undefined
+                : describeQuestion(question)
+            }
             report={{
               questionId: question.id,
               questionText: describeQuestion(question),

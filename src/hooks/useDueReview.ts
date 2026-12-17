@@ -51,7 +51,18 @@ function sharedDue(items: Record<string, SrsItem>, taught: readonly string[], no
     shared.minute !== minute ||
     shared.voiceReady !== ready
   ) {
-    shared = { items, taught, minute, voiceReady: ready, due: loadDue(items, taught, now) }
+    const entry = { items, taught, minute, voiceReady: ready, due: loadDue(items, taught, now) }
+    shared = entry
+    void entry.due.then(
+      () => {
+        if (shared !== entry) return
+        if (isVoiceIndexReady()) entry.voiceReady = true
+        else shared = null
+      },
+      () => {
+        if (shared === entry) shared = null
+      },
+    )
   }
   return shared.due
 }

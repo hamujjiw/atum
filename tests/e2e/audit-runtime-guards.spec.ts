@@ -13,16 +13,18 @@ import {
   type CoursePaw,
   type CoursePawWrite,
 } from '../../src/domain/pawCourse.ts'
+import { kanjiMeaningPrompt } from '../../src/domain/kanjiMeaningAudio.ts'
+import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { kanjiReadingMap } from '../../src/domain/readingLetters.ts'
 import { sanitizeAppState } from '../../src/domain/stateSafety.ts'
-import { mergeAccountState } from '../../src/domain/syncMerge.ts'
+import { mergeAccountState, mergeAttempts } from '../../src/domain/syncMerge.ts'
 import {
   isAdminCheckSettled,
   markAdminCheckSettled,
   resetAdminCheck,
 } from '../../src/services/local/adminCheck.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
-import { initialState } from '../../src/services/local/store.ts'
+import { initialState, migrate } from '../../src/services/local/store.ts'
 import type { AppState } from '../../src/services/types.ts'
 import itemsJson from '../../content/items.json' with { type: 'json' }
 import paw52Json from '../../content/paw-52.json' with { type: 'json' }
@@ -377,6 +379,45 @@ test('adminCheck tracks settled state once per uid and resets cleanly', () => {
   resetAdminCheck()
   expect(isAdminCheckSettled('u1')).toBe(false)
   expect(isAdminCheckSettled('u3')).toBe(false)
+})
+
+test('chatTyping, migrateV13 null version, mergeAttempts, and kanjiMeaningPrompt regressions', () => {
+  // Ketikan kana murni tidak boleh dibandingkan ke teks kanji (mencegah far naik jadi almost).
+  expect(
+    gradeClosest('がえます', [{ text: '港が見えます。', reading: 'みなとがみえます' }]).level,
+  ).toBe('far')
+  expect(
+    gradeClosest('いまはひまです', [{ text: '来週はひまです。', reading: 'らいしゅうはひまです' }])
+      .level,
+  ).toBe('far')
+
+  // contentVersion === null tidak boleh di-remap ulang sebagai v12, dan dinormalisasi ke versi aktif.
+  const table = v13Json as V13MigrationTable
+  const nullVer = makeAccount((state) => {
+    ;(state.user as unknown as { contentVersion: number | null }).contentVersion = null
+    state.progress.lessons['paw-25:one'] = {
+      completedAt: 1000,
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      sessionsDone: 1,
+    }
+  })
+  const skipped = migrateN524Paw(nullVer, table)
+  expect(skipped.progress.lessons['paw-25:one']).toBeDefined()
+  expect(skipped.progress.lessons['paw-34:one']).toBeUndefined()
+  const migratedNull = migrate(nullVer, 2000)
+  expect(migratedNull.user?.contentVersion).toBe(CURRICULUM_VERSION)
+  expect(migratedNull.progress.lessons['paw-25:one']).toBeDefined()
+
+  // mergeAttempts tahan terhadap nilai korup non-array.
+  expect(mergeAttempts({} as never, 'bad' as never)).toBeUndefined()
+
+  // kanji:歯 tetap mempertahankan bacaan kana `は` alih-alih `歯` saat tidak ada rekaman `歯`.
+  const tooth = (itemsJson as Item[]).find((item) => item.id === 'kanji:歯')
+  if (tooth) {
+    const prompt = kanjiMeaningPrompt({ ...tooth, audioText: '歯', kana: 'は' }, 'は', () => false)
+    expect(prompt.kana).toBe('は')
+  }
 })
 
 test.describe('paw-01 EN copy', () => {

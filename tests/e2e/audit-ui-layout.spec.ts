@@ -1,5 +1,5 @@
 import { expect, test } from './base.ts'
-import { resolvePalette } from '../../src/components/ui/catExpressions.ts'
+import { buildFaceParts, resolvePalette } from '../../src/components/ui/catExpressions.ts'
 import { STARTER_LOOK } from '../../src/domain/catLook.ts'
 import { migrate } from '../../src/services/local/store.ts'
 import { accountState, seedAccount } from './accounts.ts'
@@ -274,6 +274,8 @@ test('wardrobe: preview stays sticky on desktop width', async ({ page }) => {
   const preview = page.locator('[class*="preview"]').first()
   await expect(preview).toBeVisible()
   await expect(preview).toHaveCSS('position', 'sticky')
+  const topPx = await preview.evaluate((el) => Number.parseFloat(getComputedStyle(el).top))
+  expect(topPx).toBeGreaterThanOrEqual(72)
 })
 
 for (const locale of ['id', 'en'] as const) {
@@ -310,6 +312,37 @@ test('catExpressions: Siamese coat with default eyes keeps blue eye color', () =
     eyes: 'asli',
   })
   expect(palette.eye).toBe('#3F7BC4')
+
+  const siamFace = buildFaceParts({
+    palette,
+    expr: 'normal',
+    talking: false,
+    t: 0,
+    s: 0,
+    pitch: 0,
+    absS: 0,
+  })
+  expect(siamFace.mouth).toContain('stroke="#4B4146"')
+  expect(siamFace.mouth).toContain('stroke="#EDE6EA"')
+  expect(siamFace.browL).toContain('stroke="#4B4146"')
+
+  const bicolor = resolvePalette('miko', {
+    ...STARTER_LOOK,
+    pattern: 'bicolor',
+    color: 'hitam',
+  })
+  expect(bicolor.lidColor).toBe(bicolor.stripe)
+  const bicolorFace = buildFaceParts({
+    palette: bicolor,
+    expr: 'normal',
+    talking: false,
+    t: 0,
+    s: 0,
+    pitch: 0,
+    absS: 0,
+  })
+  expect(bicolorFace.eyeL).toContain(`fill="${bicolor.lidColor}"`)
+  expect(bicolorFace.mouth).toContain('stroke="#4B4146"')
 })
 
 test('city picker: completing first Paw does not drop a finished legacy city below 100%', async ({
@@ -349,6 +382,7 @@ test('pattern board: 来ればよかった keeps く reading above 来 across hi
   await page.getByRole('button', { name: /Vばよかった/ }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
+  await expect(dialog.locator('dd').filter({ hasText: '来' }).first()).toBeVisible()
   const rubyReading = await dialog.evaluate((el) => {
     const rows = [...el.querySelectorAll('dd')]
     const target = rows.find(
