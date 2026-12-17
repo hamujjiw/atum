@@ -56,7 +56,7 @@ function* fillQuestions(paws) {
 }
 
 function* latsolQuestions() {
-  for (const level of ['n5', 'n4', 'n3'])
+  for (const level of ['n5', 'n4', 'n3', 'n2'])
     for (const question of read(`latsol-${level}.json`).pools.tatabahasa ?? []) {
       const [before, after, ...rest] = question.text.split(BLANK)
       if (question.kind === 'pilih' && after !== undefined && !rest.length)

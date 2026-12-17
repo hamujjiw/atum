@@ -193,7 +193,7 @@
 }
 
 .actions > * {
-  animation: rise 320ms var(--ease-out) calc(var(--delay) + var(--intro, 0ms)) both;
+  animation: rise 320ms var(--ease-out) calc(var(--delay, 390ms) + var(--intro, 0ms)) both;
 }
 
 /*
@@ -321,6 +321,10 @@
  * Saat Mulai belajar: isi halaman naik sedikit sambil memudar, lalu latar biru melebur pelan ke warna
  * latar layar perkenalan.
  */
+.screen[data-leaving] {
+  pointer-events: none;
+}
+
 .screen[data-leaving] .brand,
 .screen[data-leaving] .art,
 .screen[data-leaving] .actions {

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
+import { BootSplash } from '@/app/BootSplash'
 import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
 import {
@@ -14,6 +15,7 @@ import {
 } from '@/domain/examMode'
 import { seededRandom, shuffleIndexedChoices } from '@/domain/shuffle'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { LoadFailed, Loading } from '@/screens/lesson/NotReady'
@@ -30,8 +32,10 @@ const back = '/ujian/jlpt'
 export function SimulationRoute({ level }: { level: SimulationLevel }) {
   const { progress } = useAppState()
   const admin = useAdmin()
-  if (!admin && (!simulationReleased(level) || !simulationPawProgress(progress, level).unlocked))
-    return <Navigate to={back} replace />
+  const blocked =
+    !admin && (!simulationReleased(level) || !simulationPawProgress(progress, level).unlocked)
+  if (useAdminPending(blocked)) return <BootSplash overlay />
+  if (blocked) return <Navigate to={back} replace />
   return <SimulationLoader key={level} level={level} />
 }
 
@@ -85,7 +89,9 @@ function SimulationLoader({ level }: { level: SimulationLevel }) {
 /** Contoh soal: selalu terbuka (level yang sudah rilis), tanpa waktu dan tanpa nilai. */
 export function SampleRoute({ level }: { level: SimulationLevel }) {
   const admin = useAdmin()
-  if (!admin && !simulationReleased(level)) return <Navigate to={back} replace />
+  const blocked = !admin && !simulationReleased(level)
+  if (useAdminPending(blocked)) return <BootSplash overlay />
+  if (blocked) return <Navigate to={back} replace />
   return <SampleLoader key={level} level={level} />
 }
 

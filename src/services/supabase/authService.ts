@@ -99,15 +99,37 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     }
   }
 
+  async function restoreSession(previousUid: string | null) {
+    if (!previousUid) return
+    const currentUid = store.getState().auth.uid ?? null
+    if (currentUid !== previousUid) {
+      if (!currentUid) markAdminCheckSettled(null)
+      return
+    }
+    const { data } = await supabase.auth.getSession()
+    const afterUid = store.getState().auth.uid ?? null
+    if (data.session?.user.id === previousUid && afterUid === previousUid) {
+      void sync.connect(data.session).catch(() => undefined)
+    } else if (!data.session && !afterUid) {
+      markAdminCheckSettled(null)
+    } else if (!data.session && afterUid === previousUid) {
+      markAdminCheckSettled(previousUid)
+    }
+  }
+
   async function finishGoogle(result: GoogleReturn): Promise<AuthResult> {
     if ('error' in result) return { status: 'error', error: result.error }
+    const previousUid = store.getState().auth.uid ?? null
     await sync.handover()
     const { data, error } = await supabase.auth.signInWithIdToken({
       provider: 'google',
       token: result.token,
       nonce: result.nonce,
     })
-    if (error || !data.session) return failure(error)
+    if (error || !data.session) {
+      await restoreSession(previousUid)
+      return failure(error)
+    }
     return connect(data.session)
   }
 
@@ -149,6 +171,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     },
 
     async signUpWithEmail(name, email, password, returnTo) {
+      const previousUid = store.getState().auth.uid ?? null
       await sync.handover()
       const { data, error } = await supabase.auth.signUp({
         email,
@@ -159,17 +182,30 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
           emailRedirectTo: callbackUrl(returnTo),
         },
       })
-      if (error) return failure(error)
+      if (error) {
+        await restoreSession(previousUid)
+        return failure(error)
+      }
       // Email yang sudah terdaftar dibalas konfirmasi yang sama, supaya akun tidak bisa ditebak.
-      if (data.user && data.user.identities?.length === 0) return { status: 'confirmEmail' }
-      if (!data.session) return { status: 'confirmEmail' }
+      if (data.user && data.user.identities?.length === 0) {
+        await restoreSession(previousUid)
+        return { status: 'confirmEmail' }
+      }
+      if (!data.session) {
+        await restoreSession(previousUid)
+        return { status: 'confirmEmail' }
+      }
       return connect(data.session, name)
     },
 
     async signInWithEmail(email, password) {
+      const previousUid = store.getState().auth.uid ?? null
       await sync.handover()
       const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-      if (error) return failure(error)
+      if (error) {
+        await restoreSession(previousUid)
+        return failure(error)
+      }
       return connect(data.session)
     },
 
@@ -197,9 +233,21 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     },
 
     async setNewPassword(password) {
+      const urlError = callbackErrorFromUrl()
+      if (urlError) {
+        return {
+          status: 'error',
+          error:
+            urlError === 'linkUsed' || urlError === 'cancelled' || urlError === 'signInAgain'
+              ? 'linkExpired'
+              : urlError,
+        }
+      }
       // Kode dari tautan email ditukar jadi sesi saat klien dibuat; getSession menunggunya.
-      const { data } = await supabase.auth.getSession()
-      if (!data.session) return { status: 'error', error: 'linkExpired' }
+      // Jika penukaran PKCE gagal, `code` tetap ada di URL dan sesi lama tidak boleh dipakai mengganti sandi.
+      const { data, error: sessionError } = await supabase.auth.getSession()
+      if (sessionError || !data.session || new URLSearchParams(window.location.search).has('code'))
+        return { status: 'error', error: 'linkExpired' }
       const { error } = await supabase.auth.updateUser({ password })
       if (error) return failure(error)
       return connect(data.session)

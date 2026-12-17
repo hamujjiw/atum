@@ -551,9 +551,10 @@ export const progressService: ProgressService = {
   },
 
   async completeUnitTest(result) {
+    const passed = result.score >= result.passScore
+    const skipped = result.skip && passed ? await unitItemIds([result.unitId]) : []
     const now = Date.now()
     const state = store.getState()
-    const passed = result.score >= result.passScore
     const alreadyPassed = isPawId(result.unitId)
       ? Boolean(pawEvidence(state.progress, 'palm', result.unitId))
       : state.progress.units[result.unitId]?.status === 'completed'
@@ -561,12 +562,9 @@ export const progressService: ProgressService = {
       (unit) => unit.testScore !== undefined,
     )
     const answered = applyAnswers(state.srs.items, result.answers, now).items
-    if (result.skip && passed) {
-      const skipped = await unitItemIds([result.unitId])
-      skipped.forEach((id, index) => {
-        answered[id] ??= knownItem(3, now, index)
-      })
-    }
+    skipped.forEach((id, index) => {
+      answered[id] ??= knownItem(3, now, index)
+    })
 
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items: answered } },
@@ -766,10 +764,15 @@ export const progressService: ProgressService = {
     const now = Date.now()
     const state = store.getState()
     // Latihan tab Kata memakai kata Paw yang sudah dikenalkan di peta, jadi dicatat di SRS yang sama.
+    // Bila kata masih punya catatan lama di `srs.words` (dibaca `useActiveSrs`), ikut diperbarui agar tidak basi.
     const items = applyAnswers(state.srs.items, result.answers, now).items
+    const words = state.srs.words
+      ? applyAnswers(state.srs.words, result.answers, now).items
+      : undefined
     for (const id of result.newItemIds) items[id] ??= newSrsItem(now)
+    const srs = words ? { ...state.srs, items, words } : { ...state.srs, items }
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, items } },
+      { ...state, srs },
       { xp: lessonXp(result.perfect), lessons: 1, reviews: 0, newItemIds: [] },
       now,
     )
@@ -1117,12 +1120,12 @@ export const progressService: ProgressService = {
   },
 
   async completeStageSkip(result) {
+    const passed = result.score >= result.passScore
+    const learned = passed ? await unitItemIds(result.unitIds) : []
     const now = Date.now()
     const state = store.getState()
-    const passed = result.score >= result.passScore
     const items = applyAnswers(state.srs.items, result.answers, now).items
     if (passed) {
-      const learned = await unitItemIds(result.unitIds)
       const spread = Math.max(12, Math.ceil(learned.length / MAX_DUE_PER_DAY))
       learned.forEach((id, index) => {
         items[id] ??= knownItem(3, now, index, spread)
@@ -1168,19 +1171,23 @@ export const progressService: ProgressService = {
     const now = Date.now()
     const state = store.getState()
     const passed = result.score >= result.passScore
+    const id = ticketId(result.city)
+    const alreadyPassed = state.progress.units[id]?.status === 'completed'
+    const firstPass = passed && !alreadyPassed
     const items = applyAnswers(state.srs.items, result.answers, now).items
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items } },
       {
-        xp: passed ? XP.stageExam : 0,
-        lessons: 1,
+        xp: firstPass ? XP.stageExam : 0,
+        lessons: alreadyPassed ? 0 : 1,
         reviews: 0,
         newItemIds: [],
-        koban: passed ? [{ key: `tiket:${result.city}`, amount: KOBAN.tiket, daily: false }] : [],
+        koban: firstPass
+          ? [{ key: `tiket:${result.city}`, amount: KOBAN.tiket, daily: false }]
+          : [],
       },
       now,
     )
-    const id = ticketId(result.city)
     const before = nextState.progress.units[id]
     const units = {
       ...nextState.progress.units,

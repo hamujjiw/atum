@@ -25,7 +25,7 @@ const KANA = ['あ', 'い', 'う', 'え', 'お']
 function Scene({ index }: { index: number }) {
   if (index === 0) {
     return (
-      <div className={styles.scene}>
+      <div className={cx(styles.scene, styles.welcomeScene)}>
         <Logo size="lg" className={styles.pop} />
         <CatPile label={t.welcome.catAlt} scale={0.8} />
       </div>
@@ -65,13 +65,13 @@ function Scene({ index }: { index: number }) {
               key={order}
               className={styles.step}
               style={
-                { ...delay(order * 420), '--x': `${(order % 2) * 56 - 28}px` } as CSSProperties
+                { ...delay(order * 180), '--x': `${(order % 2) * 56 - 28}px` } as CSSProperties
               }
             >
               <Icon name="map" size={46} />
             </span>
           ))}
-          <span lang="ja" className={cx(styles.goal, styles.pop)} style={delay(1750)}>
+          <span lang="ja" className={cx(styles.goal, styles.pop)} style={delay(780)}>
             {t.intro.goal}
           </span>
         </div>

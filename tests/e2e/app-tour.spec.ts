@@ -3,20 +3,20 @@ import { accountState, passedKana, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 
 const ID_STEPS = [
-  { target: 'map', title: 'Jejak Paw & Kafe' },
+  { target: 'map', title: 'Jejak Paw' },
   { target: 'city', title: 'Papan Kota' },
-  { target: 'tab-review', title: 'Ulangan, Pola & JLPT' },
+  { target: 'tab-review', title: 'Ulangan & JLPT' },
   { target: 'tab-kana', title: 'Huruf & Kanji' },
   { target: 'tab-words', title: 'Koleksi Kata' },
-  { target: 'tab-profile', title: 'Profil, Buku Paw & Lemari' },
+  { target: 'tab-profile', title: 'Profil & Lemari' },
 ] as const
 
 const KANA_STEPS = [
   { target: 'kana-start', title: 'Gerbang Kana' },
-  { target: 'tab-learn', title: 'Peta Kota & Paw' },
-  { target: 'tab-review', title: 'Ulangan, Pola & JLPT' },
+  { target: 'tab-learn', title: 'Peta Kota' },
+  { target: 'tab-review', title: 'Ulangan & JLPT' },
   { target: 'tab-words', title: 'Koleksi Kata' },
-  { target: 'tab-profile', title: 'Profil, Buku Paw & Lemari' },
+  { target: 'tab-profile', title: 'Profil & Lemari' },
 ] as const
 
 function firstTimeState(withArrival = true, withKana = true) {
@@ -168,7 +168,7 @@ test('tur pengenalan: bisa diputar ulang dari Pengaturan dan mendukung bahasa In
   await page.getByRole('radio', { name: 'English', exact: true }).click()
   await page.getByRole('button', { name: 'App guided tour', exact: true }).click()
   await expect(page).toHaveURL(/\/belajar$/)
-  const enCard = page.getByRole('dialog', { name: 'Paw Trail & Cafe' })
+  const enCard = page.getByRole('dialog', { name: 'Paw Trail' })
   await expect(enCard).toBeVisible()
   await enCard.getByRole('button', { name: 'Skip', exact: true }).click()
   await expect(page.locator('[data-tour-card]')).toHaveCount(0)

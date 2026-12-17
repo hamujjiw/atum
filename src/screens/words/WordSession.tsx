@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { planWordConfusableSession, planWordSession } from '@/domain/wordSession'
-import { useLearnedView } from '@/hooks/useAdmin'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { progressService } from '@/services'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
@@ -16,7 +16,7 @@ import { wordItems, wordOrder } from './words'
  */
 export function WordSession({ mode = 'practice' }: { mode?: 'practice' | 'confusable' }) {
   const navigate = useNavigate()
-  const { srs } = useLearnedView()
+  const srs = useActiveSrs(true)
   const [plan] = useState(() =>
     mode === 'confusable'
       ? planWordConfusableSession(srs.items, Object.values(wordItems))

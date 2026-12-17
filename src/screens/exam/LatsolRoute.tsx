@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { BootSplash } from '@/app/BootSplash'
 import { FeedNote } from '@/components/app/FeedNote'
 import { JpPhrases } from '@/components/exam/JpPhrases'
 import exam from '@/components/exam/ExamMode.module.css'
@@ -25,6 +26,7 @@ import {
   type LatsolType,
 } from '@/domain/latsol'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useViewport } from '@/hooks/useLayoutScale'
@@ -51,6 +53,8 @@ export function LatsolRoute() {
   const admin = useAdmin()
   const level = params.level?.toUpperCase()
   const type = params.type
+  const blocked = isLatsolLevel(level) && isLatsolType(type) && !admin && !simulationReleased(level)
+  if (useAdminPending(blocked)) return <BootSplash overlay />
   if (!isLatsolLevel(level) || !isLatsolType(type)) return <Navigate to="/ujian/jlpt" replace />
   if (!admin && !simulationReleased(level)) return <Navigate to="/ujian/jlpt" replace />
   return <LatsolLoader key={`${level}-${type}`} level={level} type={type} />

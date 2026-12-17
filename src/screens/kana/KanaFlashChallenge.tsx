@@ -22,7 +22,7 @@ import styles from '../review/Flash.module.css'
 import { scriptOf } from './script'
 
 /** Jeda singkat memperlihatkan benar atau salah sebelum soal berikutnya. */
-const REVEAL_MS = 320
+const REVEAL_MS = 420
 
 interface Run {
   deck: ChoiceQuestion[]

@@ -52,10 +52,16 @@ function Option({
         {icon}
       </span>
       <span className={styles.optionText}>
-        <span>{title}</span>
+        {badge ? (
+          <span className={styles.optionHead}>
+            <span>{title}</span>
+            <span className={styles.badge}>{badge}</span>
+          </span>
+        ) : (
+          <span>{title}</span>
+        )}
         {detail && <span className={styles.detail}>{detail}</span>}
       </span>
-      {badge && <span className={styles.badge}>{badge}</span>}
     </button>
   )
 }
@@ -66,21 +72,28 @@ export function Onboarding() {
   const [reason, setReason] = useState<Reason | null>(null)
   const [goal, setGoal] = useState<DailyGoal | null>(2)
   const [kana, setKana] = useState<KanaKnowledge | null>(null)
+  const [busy, setBusy] = useState(false)
   const current = steps[step]
   const ready = [reason, goal, kana, true][step] !== null
 
   const next = async () => {
+    if (busy) return
     if (current !== 'route') {
       if (step === 0 && reason) setGoal(SUGGESTED_GOAL[reason])
       setStep(step + 1)
       return
     }
     if (!reason || !goal || !kana) return
-    await progressService.completeOnboarding({ reason, dailyGoal: goal, kana })
-    navigate(kana === 'both' ? `${KANA_STAGE_PATH}/tes` : KANA_STAGE_PATH, {
-      replace: true,
-      state: kana === 'both' ? { fromOnboarding: true } : undefined,
-    })
+    setBusy(true)
+    try {
+      await progressService.completeOnboarding({ reason, dailyGoal: goal, kana })
+      navigate(kana === 'both' ? `${KANA_STAGE_PATH}/tes` : KANA_STAGE_PATH, {
+        replace: true,
+        state: kana === 'both' ? { fromOnboarding: true } : undefined,
+      })
+    } catch {
+      setBusy(false)
+    }
   }
 
   return (
@@ -171,7 +184,7 @@ export function Onboarding() {
       </div>
 
       <div className={cx(styles.foot, current === 'route' && styles.routeFoot)}>
-        <Button block disabled={!ready} onClick={next}>
+        <Button block disabled={!ready || busy} loading={busy} onClick={() => void next()}>
           {t.common.continue}
         </Button>
       </div>

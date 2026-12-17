@@ -29,7 +29,7 @@ import { FlashResult } from './FlashResult'
 import styles from './Flash.module.css'
 
 /** Jeda singkat memperlihatkan benar atau salah sebelum soal berikutnya. */
-const REVEAL_MS = 320
+const REVEAL_MS = 420
 
 interface Run {
   deck: ChoiceQuestion[]

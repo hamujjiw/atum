@@ -70,6 +70,7 @@ export function contentTranslator(dictionary: Dictionary) {
           },
         }
       case 'L08':
+      case 'L01':
         return q
       case 'L04':
         return {

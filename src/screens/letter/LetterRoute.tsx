@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { BootSplash } from '@/app/BootSplash'
 import { unlockedLetters } from '@/domain/letters'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { contentService, progressService } from '@/services'
@@ -22,6 +24,7 @@ export function LetterRoute() {
   const letter = letters.data?.find((candidate) => candidate.id === id)
   const open =
     letter !== undefined && (admin || unlockedLetters(course, progress, [letter]).length > 0)
+  const waiting = useAdminPending(letter !== undefined && !open)
 
   useEffect(() => {
     if (open) void progressService.openLetter(id)
@@ -31,6 +34,7 @@ export function LetterRoute() {
   const back = toProfile ? '/profil' : '/belajar'
   if (letters.status === 'loading') return <Loading />
   if (letters.status === 'failed') return <LoadFailed onRetry={letters.retry} back={back} />
+  if (waiting) return <BootSplash overlay />
   if (!letter || !open) return <Navigate to="/belajar" replace />
   return (
     <div className={styles.overlay}>

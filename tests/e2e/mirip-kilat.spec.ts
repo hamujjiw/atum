@@ -118,9 +118,10 @@ test('kata mirip dan pintasan kilat kata di tab Kata: pengecoh ketat dari pasang
   page,
 }) => {
   const state = accountState('new')
-  // Tandai unit awal selesai agar activeSrs mengikutkan kosakata yang sudah dipelajari untuk Kilat kata.
-  state.progress.units['f-u1'] = { status: 'completed' }
-  state.progress.units['f-u2'] = { status: 'completed' }
+  // Tandai unit awal selesai agar activeSrs mengikutkan kosakata yang sudah dipelajari untuk latihan & Kilat kata.
+  for (const unitId of ['f-u1', 'f-u2', 'f-u5', 'h-u11', 'h-u15', 'k2-u4']) {
+    state.progress.units[unitId] = { status: 'completed' }
+  }
   for (const key of ['one', 'two', 'three', 'four']) {
     state.progress.lessons[`paw-01:${key}`] = { ...evidence, sessionsDone: 3 }
   }
@@ -193,6 +194,11 @@ test('ukuran huruf pilihan Kata mirip seragam saat mencampur 1 huruf kana dan 2+
 
   const state = accountState('new')
   state.progress.units['f-u1'] = { status: 'completed' }
+  for (const pawId of ['paw-04', 'paw-05']) {
+    for (const key of ['one', 'two', 'three', 'four']) {
+      state.progress.lessons[`${pawId}:${key}`] = { ...evidence, sessionsDone: 9 }
+    }
+  }
   state.srs.items[go!.id] = { ...done }
   state.srs.items[ko!.id] = { ...done }
   await seedAccount(page, state)
@@ -251,7 +257,12 @@ test('ukuran huruf kartu Pasangkan seragam saat mencampur kata 1 huruf kana dan 
 
   const state = accountState('new')
   state.progress.units['f-u1'] = { status: 'completed' }
-  for (const word of picked) state.srs.items[word.id] = { ...done }
+  // Simpan langsung ke `srs.words` (jalur "Pelajari kata") agar `activeSrs` hanya berisi 5 kata uji ini.
+  state.srs.words ??= {}
+  for (const word of picked) {
+    state.srs.items[word.id] = { ...done }
+    state.srs.words[word.id] = { ...done }
+  }
   await seedAccount(page, state)
 
   await page.setViewportSize({ width: 375, height: 660 })

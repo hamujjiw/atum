@@ -1,6 +1,7 @@
 import type { Outcome } from '@/services/types'
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
+import { BootSplash } from '@/app/BootSplash'
 import type { Reward } from '@/components/app/RewardFly'
 import { HintText } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
@@ -21,6 +22,7 @@ import { shuffle } from '@/domain/shuffle'
 import { unitDone } from '@/domain/pawMap'
 import { storyKey, type StoryLine } from '@/domain/story'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
 import { useCatName } from '@/hooks/useMascot'
 import { useSpeaking } from '@/hooks/useSpeaking'
@@ -41,6 +43,7 @@ export function StoryRoute() {
   const admin = useAdmin()
   const story = storyOf(unitId)
   const passed = unitDone(course, progress, unitId)
+  if (useAdminPending(Boolean(story) && !passed && !admin)) return <BootSplash overlay />
   if (!story || (!passed && !admin)) return <Navigate to="/belajar" replace />
   return (
     <StoryReader
