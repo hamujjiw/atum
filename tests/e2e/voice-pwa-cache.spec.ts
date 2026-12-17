@@ -39,11 +39,11 @@ test('buka ulang PWA memakai cache klip dan paket tersimpan tanpa mengunduh ulan
     .toBeGreaterThanOrEqual(1)
   await expect.poll(() => kanaPackUrl, { timeout: 5_000 }).not.toBe('')
 
-  // Simpan paket penuh di cache PWA 'atum-v2', lalu sisakan hanya satu klip di 'atum-voice-clips-v1'
+  // Simpan paket penuh di cache PWA 'atum-v3', lalu sisakan hanya satu klip di 'atum-voice-clips-v1'
   // supaya setelah buka ulang PWA satu klip memakai cache klip dan klip lain memakai cache paket penuh.
   await page.evaluate(async (packUrl) => {
     const res = await fetch(packUrl)
-    const pwaCache = await caches.open('atum-v2')
+    const pwaCache = await caches.open('atum-v3')
     await pwaCache.put(packUrl, res.clone())
     const clipCache = await caches.open('atum-voice-clips-v1')
     const keys = await clipCache.keys()

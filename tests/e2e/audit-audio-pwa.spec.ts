@@ -1,0 +1,359 @@
+import { createHash } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
+import { expect, test } from './base.ts'
+import { contentTranslator } from '../../src/services/local/contentLocale.ts'
+import { newUser } from '../../src/services/local/defaults.ts'
+import { initialState } from '../../src/services/local/store.ts'
+
+test('audioService: sfx/haptics default aktif, wake() mengabaikan pointerdown, dan 歯 tidak dipetakan ke kana|わ', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const log = {
+      unlockStarts: 0,
+      oscStarts: 0,
+      vibrations: [] as unknown[],
+      sessionChanges: [] as string[],
+    }
+    ;(window as unknown as { __audioAudit: typeof log }).__audioAudit = log
+
+    let sessionType = 'auto'
+    Object.defineProperty(navigator, 'audioSession', {
+      configurable: true,
+      value: {
+        get type() {
+          return sessionType
+        },
+        set type(next: string) {
+          sessionType = next
+          log.sessionChanges.push(next)
+        },
+      },
+    })
+    Object.defineProperty(navigator, 'vibrate', {
+      configurable: true,
+      value: (pattern: unknown) => {
+        log.vibrations.push(pattern)
+        return true
+      },
+    })
+
+    const origBufStart = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if ((this.buffer?.length ?? 0) === 1) log.unlockStarts += 1
+      return origBufStart.apply(this, args)
+    }
+    const origOscStart = OscillatorNode.prototype.start
+    OscillatorNode.prototype.start = function (...args) {
+      log.oscStarts += 1
+      return origOscStart.apply(this, args)
+    }
+  })
+
+  // Simpan pengguna tamu dengan sfx/haptics kosong (tidak disetel) untuk menguji default !== false.
+  const state = initialState()
+  state.auth = { status: 'guest', provider: null }
+  state.user = newUser(Date.now())
+  state.user.onboarding = null
+  const legacySettings = { autoAudio: false } as unknown as typeof state.user.settings
+  state.user.settings = legacySettings
+  await page.addInitScript((seeded) => {
+    localStorage.setItem('atum:v1', JSON.stringify(seeded))
+  }, state)
+
+  const indexFetches: string[] = []
+  page.on('request', (request) => {
+    if (request.resourceType() === 'fetch' && /assets\/voice\/index[^/]*\.json/.test(request.url()))
+      indexFetches.push(request.url())
+  })
+
+  await page.goto('/mulai')
+  await expect(page.getByRole('button', { name: 'Mulai belajar', exact: true })).toBeVisible()
+  await page.waitForTimeout(150)
+
+  // Mengimpor voicePack tidak boleh langsung memicu unduhan index.json pada halaman /mulai.
+  expect(indexFetches).toEqual([])
+
+  // pointerdown bukan user activation yang sah di iOS Safari: tidak boleh mengunci unlock atau mengubah audioSession.
+  await page.evaluate(() => {
+    window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+  })
+  const afterPointerDown = await page.evaluate(
+    () =>
+      (window as unknown as { __audioAudit: { unlockStarts: number; sessionChanges: string[] } })
+        .__audioAudit,
+  )
+  expect(afterPointerDown.unlockStarts).toBe(0)
+  expect(afterPointerDown.sessionChanges).toEqual([])
+
+  // Klik sah membuka AudioContext dengan buffer 1 sampel, tetapi belum mengubah audioSession.type sebelum play/music.
+  await page.mouse.click(5, 5)
+  const afterClick = await page.evaluate(
+    () =>
+      (window as unknown as { __audioAudit: { unlockStarts: number; sessionChanges: string[] } })
+        .__audioAudit,
+  )
+  expect(afterClick.unlockStarts).toBeGreaterThanOrEqual(1)
+  expect(afterClick.sessionChanges).toEqual([])
+
+  // Default sfx/haptics yang kosong dianggap aktif (!== false), dan nonaktif bila eksplisit false.
+  const result = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { audioService, resolveVoiceClip } = await import(
+      served('/src/services/local/audioService.ts')
+    )
+    const { setVoiceIndex } = await import(served('/src/services/local/voicePack.ts'))
+    const { itemsById } = await import(served('/src/services/local/contentService.ts'))
+    const { coursePawWordId } = await import(served('/src/domain/pawCourse.ts'))
+    const { store } = await import(served('/src/services/local/store.ts'))
+    const log = (
+      window as unknown as {
+        __audioAudit: { oscStarts: number; vibrations: unknown[]; sessionChanges: string[] }
+      }
+    ).__audioAudit
+
+    audioService.cue('done')
+    const onDefault = {
+      osc: log.oscStarts,
+      vib: log.vibrations.length,
+    }
+
+    store.setState((cur: { user: { settings: Record<string, unknown> } | null }) => ({
+      ...cur,
+      user: cur.user
+        ? { ...cur.user, settings: { ...cur.user.settings, sfx: false, haptics: false } }
+        : null,
+    }))
+    log.oscStarts = 0
+    log.vibrations.length = 0
+    audioService.cue('done')
+    const onExplicitOff = {
+      osc: log.oscStarts,
+      vib: log.vibrations.length,
+    }
+
+    setVoiceIndex({
+      speaker: 'test',
+      clips: {
+        'kana|は': [300, 0, 100],
+        'kana|わ': [300, 100, 100],
+        'kana|へ': [300, 200, 100],
+        'kana|え': [300, 300, 100],
+      },
+    })
+    const kanjiHa = itemsById['kanji:歯']?.audioText ?? ''
+    const pawHa = itemsById[coursePawWordId('ha')]?.audioText ?? ''
+    return {
+      onDefault,
+      onExplicitOff,
+      clips: {
+        toothKanji: resolveVoiceClip('歯'),
+        particleHa: resolveVoiceClip('は'),
+        kanaHa: resolveVoiceClip('は', false, 'kana'),
+        particleHe: resolveVoiceClip('へ'),
+        kanjiItem: resolveVoiceClip(kanjiHa),
+        pawItem: resolveVoiceClip(pawHa),
+      },
+    }
+  })
+
+  expect(result.onDefault.vib).toBeGreaterThanOrEqual(1)
+  expect(result.onDefault.osc).toBeGreaterThanOrEqual(1)
+  expect(result.onExplicitOff).toEqual({ osc: 0, vib: 0 })
+  expect(result.clips.toothKanji).toEqual({ text: 'は', speaker: 'kana' })
+  expect(result.clips.particleHa).toEqual({ text: 'わ', speaker: 'kana' })
+  expect(result.clips.kanaHa).toEqual({ text: 'は', speaker: 'kana' })
+  expect(result.clips.particleHe).toEqual({ text: 'え', speaker: 'kana' })
+  expect(result.clips.kanjiItem).toEqual({ text: 'は', speaker: 'kana' })
+  expect(result.clips.pawItem).toEqual({ text: 'は', speaker: 'kana' })
+})
+
+test('dist/buku dan public/buku hanya memuat 168 PDF rilis (paw-01..168); 96 PDF N2 ada di tools/buku-paw/unreleased-n2', () => {
+  const publicPdfs = readdirSync('public/buku').filter((name) => name.endsWith('.pdf'))
+  expect(publicPdfs).toHaveLength(168)
+  expect(existsSync('public/buku/paw-01.pdf')).toBe(true)
+  expect(existsSync('public/buku/paw-168.pdf')).toBe(true)
+  expect(existsSync('public/buku/paw-169.pdf')).toBe(false)
+  expect(existsSync('public/buku/paw-264.pdf')).toBe(false)
+
+  const unreleasedPdfs = readdirSync('tools/buku-paw/unreleased-n2').filter((name) =>
+    name.endsWith('.pdf'),
+  )
+  expect(unreleasedPdfs).toHaveLength(96)
+  expect(existsSync('tools/buku-paw/unreleased-n2/paw-169.pdf')).toBe(true)
+  expect(existsSync('tools/buku-paw/unreleased-n2/paw-264.pdf')).toBe(true)
+
+  expect(existsSync('dist/buku')).toBe(true)
+  const distPdfs = readdirSync('dist/buku').filter((name) => name.endsWith('.pdf'))
+  expect(distPdfs).toHaveLength(168)
+  expect(existsSync('dist/buku/paw-01.pdf')).toBe(true)
+  expect(existsSync('dist/buku/paw-168.pdf')).toBe(true)
+  expect(existsSync('dist/buku/paw-169.pdf')).toBe(false)
+  expect(existsSync('dist/buku/paw-264.pdf')).toBe(false)
+})
+
+test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/HTML dan voice-*.bin > 2 MB', async () => {
+  const swBuilt = readFileSync('dist/sw.js', 'utf8')
+  expect(swBuilt).toContain("const CACHE = 'atum-v3'")
+  const match = /const PRECACHE = (\[[^\n]*\])/.exec(swBuilt)
+  expect(match).not.toBeNull()
+  const precache = JSON.parse(match![1]!) as string[]
+
+  const html = readFileSync('dist/index.html', 'utf8')
+  const entryJs = /<script[^>]+src="(\/assets\/index-[^"]+\.js)"/.exec(html)?.[1]
+  const entryCss = /<link[^>]+href="(\/assets\/index-[^"]+\.css)"/.exec(html)?.[1]
+  expect(entryJs).toBeTruthy()
+  expect(entryCss).toBeTruthy()
+  expect(precache).toContain(entryJs)
+  expect(precache).toContain(entryCss)
+  expect(precache.some((entry) => entry.endsWith('.bin'))).toBe(false)
+
+  // Uji handler fetch public/sw.js untuk TEXT/HTML huruf besar dan paket suara > 2 MB.
+  const stored: string[] = []
+  const pending: Promise<unknown>[] = []
+  let fetchImpl: (req: { url: string }) => Promise<Response>
+  const listeners = new Map<string, (event: unknown) => void>()
+  runInNewContext(readFileSync('public/sw.js', 'utf8'), {
+    URL,
+    Response,
+    self: {
+      location: { origin: 'https://atum.test' },
+      addEventListener: (type: string, fn: (event: unknown) => void) => listeners.set(type, fn),
+    },
+    caches: {
+      open: async () => ({
+        put: async (key: string | { url: string }) => {
+          stored.push(typeof key === 'string' ? key : key.url)
+        },
+        keys: async () => [],
+        delete: async () => true,
+      }),
+      match: async () => undefined,
+    },
+    fetch: (req: { url: string }) => fetchImpl(req),
+  })
+  const dispatchFetch = async (path: string, response: Response) => {
+    fetchImpl = async () => response
+    let result!: Promise<Response>
+    listeners.get('fetch')!({
+      request: {
+        method: 'GET',
+        headers: new Headers(),
+        url: `https://atum.test${path}`,
+        mode: 'cors',
+      },
+      respondWith: (p: Promise<Response>) => {
+        result = p
+      },
+      waitUntil: (p: Promise<unknown>) => {
+        pending.push(p)
+      },
+    })
+    const res = await result
+    await Promise.all(pending.splice(0))
+    return res
+  }
+
+  const htmlRes = await dispatchFetch(
+    '/assets/chunk-abc.js',
+    new Response('<html>stale</html>', { status: 200, headers: { 'Content-Type': 'TEXT/HTML' } }),
+  )
+  expect(htmlRes.type).toBe('error')
+
+  const bigVoice = await dispatchFetch(
+    '/assets/voice-1-abc.bin',
+    new Response(new Uint8Array(16), {
+      status: 200,
+      headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': '3000000' },
+    }),
+  )
+  expect(bigVoice.status).toBe(200)
+  expect(stored).toEqual([])
+})
+
+test('vercel.json, public/_headers, dan public/manifest.webmanifest aman dan CSP selaras dengan index.html', () => {
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8')) as {
+    redirects: {
+      source: string
+      destination: string
+      has?: { type: string; value: string }[]
+      missing?: { type: string; value: string }[]
+    }[]
+    headers: { source: string; headers: { key: string; value: string }[] }[]
+  }
+  const toApex = vercel.redirects.find((r) => r.destination.includes('https://atum.pet'))
+  expect(toApex).toBeTruthy()
+  const guardedByHas = toApex?.has?.some((c) => c.type === 'host' && c.value !== 'atum.pet')
+  const guardedByMissing = toApex?.missing?.some((c) => c.type === 'host' && c.value === 'atum.pet')
+  expect(Boolean(guardedByHas || guardedByMissing)).toBe(true)
+
+  const headersFile = readFileSync('public/_headers', 'utf8')
+  const cspMatch = /Content-Security-Policy:\s*(.+)/.exec(headersFile)
+  expect(cspMatch).not.toBeNull()
+  const cfCsp = cspMatch![1]!.trim()
+
+  const html = readFileSync('index.html', 'utf8')
+  const inlineScript = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1]
+  expect(inlineScript).toBeTruthy()
+  const digest = createHash('sha256').update(inlineScript!, 'utf8').digest('base64')
+  expect(cfCsp).toContain(`'sha256-${digest}'`)
+
+  const vercelAll = vercel.headers.find((h) => h.source === '/(.*)')?.headers ?? []
+  const byKey = new Map(vercelAll.map((h) => [h.key, h.value]))
+  expect(byKey.get('Content-Security-Policy')).toBe(cfCsp)
+  for (const key of [
+    'Strict-Transport-Security',
+    'X-Content-Type-Options',
+    'X-Frame-Options',
+    'Referrer-Policy',
+    'Permissions-Policy',
+  ]) {
+    expect(byKey.has(key), `vercel.json harus menyertakan ${key}`).toBe(true)
+  }
+
+  expect(headersFile).toMatch(/\/build-info\.json\s+Cache-Control:\s*no-cache/)
+  expect(headersFile).toMatch(/\/assets\/\*\s+Cache-Control:\s*public, max-age=31536000, immutable/)
+
+  const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8')) as {
+    description: string
+  }
+  expect(manifest.description).toContain('JLPT N3')
+  expect(manifest.description).not.toContain('JLPT N4')
+})
+
+test('contentLocale fallback string kosong dan batas lazy loading bukuPaw/voicePack/Admin', () => {
+  const tr = contentTranslator({ Kosong: '', Ada: 'Present' })
+  expect(tr.gloss({ meaning: 'Kosong' }).meaning).toBe('Kosong')
+  expect(tr.gloss({ meaning: 'Ada' }).meaning).toBe('Present')
+
+  const bukuPawSrc = readFileSync('src/domain/bukuPaw.ts', 'utf8')
+  expect(bukuPawSrc).not.toMatch(/^import\s+.*bukuPawManifest\.json/m)
+
+  const voicePackSrc = readFileSync('src/services/local/voicePack.ts', 'utf8')
+  expect(voicePackSrc).not.toMatch(/export\s+const\s+voiceReady[^=]*=\s*ensureVoiceIndex\s*\(/)
+
+  const graph = JSON.parse(readFileSync('node_modules/.cache/atum/chunk-graph.json', 'utf8')) as {
+    chunks: { file: string; entry: boolean; facade: string | null; imports: string[] }[]
+  }
+  const byFile = new Map(graph.chunks.map((c) => [c.file, c]))
+  const adminFiles = new Set<string>()
+  const visit = (file: string) => {
+    if (adminFiles.has(file)) return
+    adminFiles.add(file)
+    for (const next of byFile.get(file)?.imports ?? []) visit(next)
+  }
+  for (const chunk of graph.chunks) {
+    if (
+      chunk.entry ||
+      /AdminDashboardApp\.tsx$|src[\\/]app[\\/]NormalApp\.tsx$/.test(chunk.facade ?? '')
+    )
+      visit(chunk.file)
+  }
+  expect([...adminFiles].some((file) => /voicePack/.test(file))).toBe(false)
+  for (const file of adminFiles) {
+    const code = readFileSync(`dist/${file}`, 'utf8')
+    expect(code, `${file} tidak boleh memuat atum:v1`).not.toContain('atum:v1')
+    expect(code, `${file} tidak boleh memuat bukuPawManifest`).not.toContain('bukuPawManifest')
+  }
+})

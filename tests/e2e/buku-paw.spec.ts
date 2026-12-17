@@ -4,12 +4,12 @@ import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll, settled } from './helpers.ts'
 import {
-  BUKU_PAW_MANIFEST,
   BUKU_PAW_READY,
   bukuPawGroups,
-  bukuPawManifestById,
   formatDownloadDate,
   isLatinWatermarkSafe,
+  loadBukuPawManifest,
+  loadBukuPawManifestById,
   watermarkIdentity,
   watermarkText,
 } from '../../src/domain/bukuPaw.ts'
@@ -17,15 +17,19 @@ import { stampBukuPawPdf } from '../../src/services/local/bukuPawPdf.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import type { Course } from '../../src/domain/content.ts'
 
-test('domain buku paw: manifest lengkap Paw 1-264, grup tahap, dan watermark Latin/non-Latin', async () => {
-  expect(BUKU_PAW_MANIFEST).toHaveLength(264)
-  expect(BUKU_PAW_MANIFEST[0]?.pawId).toBe('paw-01')
-  expect(BUKU_PAW_MANIFEST.at(-1)?.pawId).toBe('paw-264')
-  expect(BUKU_PAW_READY.size).toBe(264)
-  for (const entry of BUKU_PAW_MANIFEST) {
+test('domain buku paw: manifest malas Paw 1-264, 168 PDF rilis, grup tahap, dan watermark Latin/non-Latin', async () => {
+  const manifest = await loadBukuPawManifest()
+  expect(manifest).toHaveLength(264)
+  expect(manifest[0]?.pawId).toBe('paw-01')
+  expect(manifest.at(-1)?.pawId).toBe('paw-264')
+  // Hanya 168 PDF N5-N3 (paw-01..168) yang terbit di public/buku/; 96 PDF N2 (paw-169..264) dipindah ke tools/buku-paw/unreleased-n2/.
+  expect(BUKU_PAW_READY.size).toBe(168)
+  expect(BUKU_PAW_READY.has('paw-168')).toBe(true)
+  expect(BUKU_PAW_READY.has('paw-169')).toBe(false)
+  for (const entry of manifest) {
     expect(entry.patterns.length).toBeGreaterThan(0)
     expect(entry.dialog.lines.length).toBeGreaterThan(0)
-    expect(bukuPawManifestById(entry.pawId)?.number).toBe(entry.number)
+    expect((await loadBukuPawManifestById(entry.pawId))?.number).toBe(entry.number)
   }
 
   expect(isLatinWatermarkSafe('Rina Putri')).toBe(true)

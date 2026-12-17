@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { execSync } from 'node:child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -70,6 +70,85 @@ function emitBuildInfo(mode: string): Plugin {
   }
 }
 
+/**
+ * Sisipkan daftar aset masuk (JS/CSS entry, NormalApp, App, dan font .woff2 terkait) ke dist/sw.js
+ * agar muat ulang luring pada kunjungan pertama tidak macet di layar pembuka statis (.boot).
+ */
+function swPrecache(): Plugin {
+  let outDir = 'dist'
+  return {
+    name: 'atum-sw-precache',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir
+    },
+    closeBundle() {
+      const swPath = `${outDir}/sw.js`
+      const htmlPath = `${outDir}/index.html`
+      const graphPath = fileURLToPath(
+        new URL('./node_modules/.cache/atum/chunk-graph.json', import.meta.url),
+      )
+      if (!existsSync(swPath) || !existsSync(htmlPath) || !existsSync(graphPath)) return
+      const html = readFileSync(htmlPath, 'utf8')
+      const graph = JSON.parse(readFileSync(graphPath, 'utf8')) as {
+        chunks: {
+          file: string
+          entry: boolean
+          facade: string | null
+          imports: string[]
+          css: string[]
+        }[]
+      }
+      const byFile = new Map(graph.chunks.map((chunk) => [chunk.file, chunk]))
+      const files = new Set<string>()
+      const add = (file: string) => {
+        const normalized = file.replace(/^\/+/, '')
+        if (!normalized || normalized.endsWith('.bin')) return
+        files.add(normalized)
+      }
+      const visit = (file: string) => {
+        if (files.has(file) || file.endsWith('.bin')) return
+        add(file)
+        const chunk = byFile.get(file)
+        if (!chunk) return
+        for (const css of chunk.css) add(css)
+        for (const next of chunk.imports) visit(next)
+      }
+      const roots = graph.chunks.filter(
+        (chunk) =>
+          chunk.entry || /src[\\/]app[\\/](?:NormalApp|App)\.tsx$/.test(chunk.facade ?? ''),
+      )
+      for (const root of roots) visit(root.file)
+      for (const [, href] of html.matchAll(
+        /<(?:script[^>]+src|link[^>]+rel="(?:stylesheet|modulepreload)"[^>]+href)="(\/[^"]+)"/g,
+      )) {
+        add(href!)
+      }
+      for (const file of [...files]) {
+        if (!file.endsWith('.css')) continue
+        const cssPath = `${outDir}/${file}`
+        if (!existsSync(cssPath)) continue
+        const css = readFileSync(cssPath, 'utf8')
+        for (const [, font] of css.matchAll(
+          /url\(["']?((?:\/assets\/|\.?\/)[^"')]+\.woff2)["']?\)/g,
+        )) {
+          const resolved = font!.startsWith('/assets/')
+            ? font!
+            : `assets/${font!.replace(/^\.\//, '')}`
+          add(resolved)
+        }
+      }
+      const precache = [...files].sort().map((file) => `/${file}`)
+      const sw = readFileSync(swPath, 'utf8')
+      const placeholder = 'const PRECACHE = []'
+      if (!sw.includes(placeholder)) {
+        throw new Error('Placeholder `const PRECACHE = []` tidak ditemukan di dist/sw.js')
+      }
+      writeFileSync(swPath, sw.replace(placeholder, `const PRECACHE = ${JSON.stringify(precache)}`))
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const modeEnv =
     mode === 'artifact'
@@ -90,7 +169,11 @@ export default defineConfig(({ mode }) => {
         : {}
 
   return {
-    plugins: [react(), emitBuildInfo(mode), ...(mode === 'artifact' ? [] : [chunkGraph()])],
+    plugins: [
+      react(),
+      emitBuildInfo(mode),
+      ...(mode === 'artifact' ? [] : [chunkGraph(), swPrecache()]),
+    ],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
       __MAINTENANCE_LOCK__: JSON.stringify(
@@ -120,7 +203,7 @@ export default defineConfig(({ mode }) => {
               output: {
                 // Bank soal ujian memuat isi lengkap semua Paw; potongannya terpisah supaya hanya dimuat rute ujian
                 // dan tes penempatan, bukan bersama aplikasi.
-                advancedChunks: {
+                codeSplitting: {
                   // Hanya modul yang cocok, bukan dependensinya (konten bersama tetap di potongan aplikasi).
                   includeDependenciesRecursively: false,
                   groups: [
