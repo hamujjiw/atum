@@ -220,18 +220,21 @@ function mergeCloset(
 ): Closet | undefined {
   if (!a || !b) return a ?? b
   const merged = mergeClosets(a, b)
-  // Set yang dibeli di dua perangkat tetap terbayar: belanja tidak kurang dari harga semua set dari toko.
-  const bought = Object.values(merged.owned).reduce(
-    (total, item) => total + (item?.from === 'shop' ? item.price : 0),
-    0,
-  )
+  const shopSum = (closet: Closet) =>
+    Object.values(closet.owned).reduce(
+      (total, item) => total + (item?.from === 'shop' ? item.price : 0),
+      0,
+    )
+  // Set yang dibeli di dua perangkat tetap terbayar, tapi belanja set yang sama tidak dihitung dua kali.
+  const bought = shopSum(merged)
+  const extraSpent = Math.max(0, a.spent - shopSum(a), b.spent - shopSum(b))
   // Pilihan kostum (termasuk melepas kostum saat `wear` kosong) harus mengikuti sisi yang didahulukan (`a`),
   // tidak boleh menarik balik kostum lama dari sisi lain (`b`).
   const wear = a.wear && (merged.owned[a.wear] || allowAnyWear) ? a.wear : undefined
   const next: Closet = {
     ...merged,
     earned: add(a.earned, b.earned, 'earned'),
-    spent: Math.max(add(a.spent, b.spent, 'spent'), bought),
+    spent: Math.max(a.spent, b.spent, bought + extraSpent),
     ...(a.seen || b.seen ? { seen: 1 } : {}),
     ...(a.shopNudged || b.shopNudged ? { shopNudged: 1 } : {}),
     ...(a.shopSeen || b.shopSeen ? { shopSeen: 1 } : {}),
@@ -262,6 +265,20 @@ function mergeUser(
     b.badges as Record<string, number>,
     Math.min,
   ) as UserDoc['badges']
+  const settings: UserDoc['settings'] = {
+    ...b.settings,
+    ...a.settings,
+    ...(arrivals.length ? { arrivals } : {}),
+    ...(Object.keys(ticketFailedAt).length ? { ticketFailedAt } : {}),
+    ...(a.settings.tourSeen || b.settings.tourSeen ? { tourSeen: true } : {}),
+  }
+  // Nama kucing hanya dihapus bila perangkat yang didahulukan mengosongkannya secara eksplisit (`''`);
+  // nilai `undefined` berarti perangkat belum pernah menerima nama dari akun sehingga nama tersimpan tetap dijaga.
+  if (a.settings.catName === undefined && b.settings.catName !== undefined) {
+    settings.catName = b.settings.catName
+  }
+  // Penutupan pemberitahuan reset mengikuti sisi yang didahulukan (`a`), seperti `wear`.
+  if (a.settings.resetNotice === undefined) delete settings.resetNotice
   return {
     ...b,
     ...a,
@@ -271,13 +288,7 @@ function mergeUser(
     contentVersion: Math.max(a.contentVersion, b.contentVersion),
     createdAt: Math.min(a.createdAt, b.createdAt),
     ...optional('closet', mergeCloset(a.closet, b.closet, add, allowAnyWear)),
-    settings: {
-      ...b.settings,
-      ...a.settings,
-      ...(arrivals.length ? { arrivals } : {}),
-      ...(Object.keys(ticketFailedAt).length ? { ticketFailedAt } : {}),
-      ...(a.settings.tourSeen || b.settings.tourSeen ? { tourSeen: true } : {}),
-    },
+    settings,
     stats: mergeStats(a.stats, b.stats, add),
     history: mergeRecords(a.history, b.history, mergeDay),
     badges,

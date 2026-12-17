@@ -1,8 +1,10 @@
 import fukuokaMap from '../../content/migrations/fukuoka-v10.json' with { type: 'json' }
 import hiroshimaMap from '../../content/migrations/hiroshima-v11.json' with { type: 'json' }
+import { cityOfStage, HIDDEN_CITIES } from './city'
 import type { Course, UnitMeta } from './content'
 import { allUnits } from './courseView'
 import { pawSessionsDone } from './paw01'
+import { pawReleased } from './pawMap'
 import { pawTeaching } from './pawSteps'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
@@ -38,13 +40,39 @@ export function taughtBefore(course: Course, lessonId: string): Set<string> | nu
  * pertama yang belum selesai; selesai karena migrasi kurikulum lama ikut dihitung, tapi celah di depan menahan
  * posisi), ditambah pelajaran yang benar-benar dimainkan dan paket fokus.
  */
-export function taughtItems(course: Course, progress: ProgressDoc): Set<string> {
+const HIDDEN_PAW_VOCAB_RE = /^vocab:(paw-\d+):/
+
+let cachedHiddenOnly: Set<string> | null = null
+function hiddenOnlyPawItems(): Set<string> {
+  if (cachedHiddenOnly) return cachedHiddenOnly
+  const released = new Set<string>()
+  const hidden = new Set<string>()
+  for (const { id, items } of pawTeaching) {
+    const target = pawReleased(id, false) ? released : hidden
+    for (const item of items) target.add(item)
+  }
+  for (const item of released) hidden.delete(item)
+  cachedHiddenOnly = hidden
+  return cachedHiddenOnly
+}
+
+export function taughtItems(
+  course: Course,
+  progress: ProgressDoc,
+  includeHidden = false,
+): Set<string> {
   const taught = new Set<string>()
   for (const { id, key, session, items } of pawTeaching) {
+    if (!includeHidden && !pawReleased(id, false)) continue
     if (pawSessionsDone(progress, key, id) > session) items.forEach((item) => taught.add(item))
   }
+  const units = includeHidden
+    ? allUnits(course)
+    : course.stages
+        .filter((stage) => !HIDDEN_CITIES.includes(cityOfStage(course, stage)))
+        .flatMap((stage) => stage.units)
   let beforePosition = true
-  for (const unit of allUnits(course)) {
+  for (const unit of units) {
     const unitDone = progress.units[unit.id]?.status === 'completed'
     for (const lesson of unit.lessons) {
       const entry = progress.lessons[lesson.id]
@@ -56,7 +84,7 @@ export function taughtItems(course: Course, progress: ProgressDoc): Set<string> 
     // Unit yang seluruhnya sebelum posisi: semua butirnya, termasuk kata koleksi di luar tabel kenalan.
     if (beforePosition) for (const id of unit.items) taught.add(id)
   }
-  for (const unit of [...allUnits(course), ...(course.focus ?? [])]) {
+  for (const unit of [...units, ...(course.focus ?? [])]) {
     const unitEntry = progress.units[unit.id]
     const unitDone = unitEntry?.status === 'completed' && unitEntry.fromLegacy !== true
     if (unitDone) for (const id of unit.items) taught.add(id)
@@ -80,16 +108,24 @@ export function activeSrs(
   progress: ProgressDoc,
   srs: Record<string, SrsItem>,
   words: Record<string, SrsItem> = {},
+  includeHidden = false,
 ): Record<string, SrsItem> {
-  const taught = taughtItems(course, progress)
+  const taught = taughtItems(course, progress, includeHidden)
+  const hidden = includeHidden ? null : hiddenOnlyPawItems()
   return Object.fromEntries(
-    Object.entries({ ...srs, ...words }).filter(
-      ([id, item]) =>
+    Object.entries({ ...srs, ...words }).filter(([id, item]) => {
+      if (hidden) {
+        if (hidden.has(id)) return false
+        const match = HIDDEN_PAW_VOCAB_RE.exec(id)
+        if (match && !pawReleased(match[1]!, false)) return false
+      }
+      return (
         taught.has(id) ||
         id.startsWith('kana:') ||
         id.startsWith('kanji:') ||
         item.savedFrom === 'letter' ||
-        words[id] !== undefined,
-    ),
+        words[id] !== undefined
+      )
+    }),
   )
 }

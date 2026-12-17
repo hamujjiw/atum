@@ -24,6 +24,8 @@ export const feedService = {
       store.replace(recovered)
       state = recovered
     }
+    const feedbackAsked = state.user?.settings.feedbackAsk?.askedAt
+    if (feedbackAsked && now - feedbackAsked < FEED_GAP) return false
     if (!feedPromptDue(state.user?.settings.feedPrompt, now)) return false
     store.setState((current) => ({
       ...current,

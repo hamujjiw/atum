@@ -237,20 +237,41 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
   useEffect(() => {
     if (installSheetOpen) return
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.isComposing || event.keyCode === 229) return
+      if (document.querySelector('dialog[open]')) return
+      const target = event.target instanceof HTMLElement ? event.target : null
+      const inField = Boolean(target?.closest('input, textarea, select, [contenteditable="true"]'))
       if (event.key === 'Escape') {
         event.preventDefault()
         onClose()
+      } else if (inField) {
+        return
+      } else if (event.key === 'Tab' && cardRef.current) {
+        const focusable = Array.from(
+          cardRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          ),
+        )
+        if (focusable.length === 0) return
+        const first = focusable[0]!
+        const last = focusable[focusable.length - 1]!
+        if (
+          event.shiftKey &&
+          (document.activeElement === first || document.activeElement === cardRef.current)
+        ) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
       } else if (event.key === 'ArrowRight') {
         event.preventDefault()
         next()
       } else if (event.key === 'ArrowLeft' && safeIndex > 0) {
         event.preventDefault()
         back()
-      } else if (
-        event.key === 'Enter' &&
-        !(event.target instanceof HTMLButtonElement) &&
-        !(event.target instanceof HTMLAnchorElement)
-      ) {
+      } else if (event.key === 'Enter' && !target?.closest('button, a')) {
         event.preventDefault()
         next()
       }
@@ -338,7 +359,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
   const arrow = layout?.card.arrow
 
   return createPortal(
-    <div className={styles.overlay} data-tour-overlay="">
+    <div className={styles.overlay} data-tour-overlay="" data-overlay-open="">
       {layout?.spot && stepConfig.target ? (
         <div
           className={styles.spotlight}

@@ -65,9 +65,10 @@ if (import.meta.env.PROD && !import.meta.env.VITE_MEMORY_ROUTER && 'serviceWorke
 
 // Tab yang masih memuat versi lama meminta potongan kode yang sudah dihapus setelah deploy baru. Muat ulang sekali
 // supaya mendapat versi terbaru; jeda 10 detik mencegah muat ulang berulang kalau berkasnya memang rusak.
-window.addEventListener('vite:preloadError', (event) => {
-  if (!reloadOnceAfterDeploy()) return
-  event.preventDefault()
+// Jangan panggil event.preventDefault(): di Vite 8, mencegah error membuat impor selesai sebagai undefined
+// dan sempat memicu TypeError sebelum halaman sempat dimuat ulang.
+window.addEventListener('vite:preloadError', () => {
+  reloadOnceAfterDeploy()
 })
 
 // Render pertama hanya menunggu kode aplikasi. Indeks suara (sekitar 1,7 MB) mulai diambil setelah render pertama

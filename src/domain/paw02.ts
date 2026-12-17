@@ -2,7 +2,7 @@ import type { PawDrill, PawSession } from './pawDrill'
 import data from '../../content/paw-02.json' with { type: 'json' }
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import type { ProgressDoc } from './progressModel'
-import { katakanaToHiragana } from './romaji'
+import { katakanaToHiragana, toKana } from './romaji'
 
 type Text = { id: string; en: string }
 type Pattern = 'ask' | 'relation' | 'also'
@@ -61,7 +61,7 @@ export const paw02StepItemIds = (step: Paw02Step) =>
 
 const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・]+$/u
 const normalize = (text: string) =>
-  katakanaToHiragana(text.normalize('NFKC')).replace(/[\s、,]/g, '')
+  katakanaToHiragana(toKana(text.normalize('NFKC'), { final: true })).replace(/[\s、,]/g, '')
 const spellings: Readonly<Record<string, readonly string[]>> = {
   self: ['私', '僕', '俺', 'わたくし', 'ぼく', 'おれ', 'あたし'],
   friend: ['友達', '友だち'],

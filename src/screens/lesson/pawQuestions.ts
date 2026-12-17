@@ -8,6 +8,7 @@ import {
   type CoursePawStep,
 } from '@/domain/pawCourse'
 import { DIALOG_BREAK, dialogText } from '@/domain/dialog'
+import { MATCH_PAIRS } from '@/domain/matchPairs'
 import { drillQuestion } from '@/domain/pawDrill'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
@@ -47,11 +48,12 @@ export function paw01Questions(step: PawStep): Question[] {
       }
     }
     if (question.kind === 'match') {
+      const words = question.words.slice(0, MATCH_PAIRS)
       return {
         id,
         type: 'L05',
-        items: question.words.map(pawWordId),
-        pairs: question.words.map((key) => [pawWords[key]!.jp, local(pawWords[key]!.meaning)]),
+        items: words.map(pawWordId),
+        pairs: words.map((key) => [pawWords[key]!.jp, local(pawWords[key]!.meaning)]),
       }
     }
     const choices = question.choices.map((lines) => lines.map(pawMeaning).join(DIALOG_BREAK))
@@ -103,11 +105,12 @@ export function paw02Questions(step: Paw02Step): Question[] {
       }
     }
     if (question.kind === 'match') {
+      const words = question.words.slice(0, MATCH_PAIRS)
       return {
         id,
         type: 'L05',
-        items: question.words.map(paw02WordId),
-        pairs: question.words.map((key) => [paw02Word(key).jp, local(paw02Word(key).meaning)]),
+        items: words.map(paw02WordId),
+        pairs: words.map((key) => [paw02Word(key).jp, local(paw02Word(key).meaning)]),
       }
     }
     if (question.kind === 'carrier') {
@@ -172,11 +175,12 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
       }
     }
     if (question.kind === 'match') {
+      const words = question.words.slice(0, MATCH_PAIRS)
       return {
         id,
         type: 'L05',
-        items: question.words.map(coursePawWordId),
-        pairs: question.words.map((key) => [courseWord(key).jp, local(courseWord(key).meaning)]),
+        items: words.map(coursePawWordId),
+        pairs: words.map((key) => [courseWord(key).jp, local(courseWord(key).meaning)]),
       }
     }
     if (question.kind === 'carrier') {

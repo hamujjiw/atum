@@ -1,5 +1,4 @@
 import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router'
-import { CatLab } from '@/screens/dev/CatLab'
 import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
 import { BukuPawScreen } from '@/screens/buku/BukuPawScreen'
 import { ListenBookScreen } from '@/screens/buku/ListenBookScreen'
@@ -34,9 +33,10 @@ import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
 import { WordBoard } from '@/screens/words/WordBoard'
 import { WordSession } from '@/screens/words/WordSession'
-import { ensureVoiceIndex } from '@/services/local/voicePack'
+import { ensureVoiceIndex, isVoiceIndexReady } from '@/services/local/voicePack'
 import { AppShell } from './AppShell'
 import { BootSplash } from './BootSplash'
+import { RouteError } from './RouteError'
 import {
   KanaLearningEntry,
   RequireAdmin,
@@ -60,13 +60,14 @@ const voiceGate = (children: RouteObject[]): RouteObject => ({
     await ensureVoiceIndex()
     return null
   },
-  shouldRevalidate: () => false,
+  shouldRevalidate: () => !isVoiceIndexReady(),
   children,
 })
 
 const routes: RouteObject[] = [
   {
     element: <AppShell />,
+    errorElement: <RouteError />,
     hydrateFallbackElement: <BootSplash />,
     children: [
       { index: true, element: <RootRedirect /> },
@@ -288,11 +289,16 @@ const routes: RouteObject[] = [
       },
       {
         path: 'gerak-kucing',
-        element: (
-          <RequireDemoTools>
-            <CatLab />
-          </RequireDemoTools>
-        ),
+        lazy: async () => {
+          const { CatLab } = await import('@/screens/dev/CatLab')
+          return {
+            Component: () => (
+              <RequireDemoTools>
+                <CatLab />
+              </RequireDemoTools>
+            ),
+          }
+        },
       },
       { path: '*', element: <Navigate to="/" replace /> },
     ],

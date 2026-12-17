@@ -42,6 +42,23 @@ function failure(error: { code?: string; name?: string } | null | undefined): Au
   return { status: 'error', error: 'unknown' }
 }
 
+/** Hapus sisa token sesi Supabase di localStorage bila signOut gagal saat offline. */
+function clearStoredSupabaseSession() {
+  try {
+    const rawUrl = import.meta.env.VITE_SUPABASE_URL
+    if (typeof rawUrl !== 'string' || !rawUrl) return
+    const ref = new URL(rawUrl).hostname.split('.')[0]
+    if (!ref) return
+    const prefix = `sb-${ref}-auth-token`
+    for (let i = window.localStorage.length - 1; i >= 0; i -= 1) {
+      const key = window.localStorage.key(i)
+      if (key && key.startsWith(prefix)) window.localStorage.removeItem(key)
+    }
+  } catch {
+    // Abaikan bila URL tidak valid atau localStorage diblokir.
+  }
+}
+
 /** Alamat kembali setelah Google atau tautan email. */
 function callbackUrl(returnTo: string) {
   return `${window.location.origin}/masuk/lanjut?dari=${encodeURIComponent(safeReturnPath(returnTo))}`
@@ -182,14 +199,20 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     },
 
     async signOut() {
-      await sync.flush()
+      await sync.flush().catch(() => {})
       sync.disconnect()
       clearGoogleReturn()
       prefService.remove('adminAllLearned')
       try {
-        await supabase.auth.signOut()
+        const { error } = await supabase.auth.signOut()
+        if (error) {
+          await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
+          clearStoredSupabaseSession()
+        }
       } catch {
-        // Offline: sesi di perangkat tetap dihapus oleh Supabase.
+        // Offline: paksa hapus sesi lokal agar refresh_token tidak memicu masuk ulang diam-diam.
+        await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
+        clearStoredSupabaseSession()
       }
       store.replace(initialState())
     },
@@ -200,7 +223,11 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       sync.disconnect()
       clearGoogleReturn()
       prefService.remove('adminAllLearned')
-      await supabase.auth.signOut({ scope: 'local' })
+      try {
+        await supabase.auth.signOut({ scope: 'local' })
+      } catch {
+        clearStoredSupabaseSession()
+      }
       store.replace(initialState())
       return OK
     },

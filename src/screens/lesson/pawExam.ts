@@ -6,6 +6,7 @@ import type {
   TypeQuestion,
 } from '@/domain/content'
 import type { ExamQuestion, ExamSection } from '@/domain/examMode'
+import { isJapaneseChoice } from '@/domain/exerciseAudio'
 import { gradePawWrite, paw01, pawCorrection, pawLine, type Write } from '@/domain/paw01'
 import { gradePaw02Write, paw02, paw02Example, type Paw02Write } from '@/domain/paw02'
 import {
@@ -517,7 +518,9 @@ const writeById = new Map<string, WriteEntry>(
 /** Penilai soal ketik L07 yang berasal dari tes tiket kota berbasis Paw. */
 export function gradePawTicketWrite(question: TypeQuestion, value: string) {
   const entry = writeById.get(question.id)
-  return { correct: entry ? entry.check(value) : false }
+  if (entry?.check(value)) return { correct: true }
+  const model = entry?.model ?? question.accept[0]
+  return { correct: false, ...(model ? { detail: model } : {}) }
 }
 
 /** Jumlah soal tes tiket kota berbasis Paw (Fukuoka -> Hiroshima, Hiroshima -> Okayama): 20 soal tanpa bantuan. */
@@ -613,7 +616,8 @@ const writeQuestion = (entry: WriteEntry): ExamQuestion => {
       items: [],
       instruction: ask,
       prompt: { id: ask },
-      accept: [],
+      speakerLine: entry.context,
+      accept: entry.model ? [entry.model] : [],
     },
   }
 }
@@ -662,11 +666,12 @@ const readOf = (pool: Pool): Question[] => [
 ]
 
 function sentencesOf(pool: Pool, type: 'L02' | 'L03'): Question[] {
-  const usable = (question: Question) =>
-    question.type === type &&
-    isExamSentence(textOf(question)) &&
-    !hasGloss('choices' in question ? (question.choices as string[]) : []) &&
-    !isKanjiCard(question)
+  const usable = (question: Question) => {
+    if (question.type !== type || !isExamSentence(textOf(question)) || isKanjiCard(question))
+      return false
+    const choices = 'choices' in question ? (question.choices as string[]) : []
+    return !hasGloss(choices) && !choices.some(isJapaneseChoice)
+  }
   const first = pool.sentences.map((entry) => entry.question).filter(usable)
   const rest = onceEach(type === 'L02' ? pool.listen : pool.read).filter(
     (question) => usable(question) && !first.includes(question),

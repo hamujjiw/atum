@@ -54,19 +54,24 @@ export function Placement() {
     })
 
   const begin = async () => {
+    if (busy) return
     setBusy(true)
-    progressService.chooseKanaStart()
-    await progressService.applyPlacement({
-      startUnit: outcome.startUnit,
-      skippedUnitIds: outcome.skippedUnitIds,
-      knownScripts: [],
-      knownKanaIds: [],
-    })
-    const [rare] = placementCostumes(course, outcome.startUnit)
-    if (rare) {
-      setGift(rare)
-      setStep('celebrate')
-    } else navigate(outcome.arrivePath, { replace: true })
+    try {
+      await progressService.applyPlacement({
+        startUnit: outcome.startUnit,
+        skippedUnitIds: outcome.skippedUnitIds,
+        knownScripts: [],
+        knownKanaIds: [],
+      })
+      progressService.chooseKanaStart()
+      const [rare] = placementCostumes(course, outcome.startUnit)
+      if (rare) {
+        setGift(rare)
+        setStep('celebrate')
+      } else navigate(outcome.arrivePath, { replace: true })
+    } finally {
+      setBusy(false)
+    }
   }
 
   if (step === 'test') {

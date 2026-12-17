@@ -1,12 +1,29 @@
+import { useSyncExternalStore } from 'react'
 import { Button, Cat, Modal } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
+import { useSplashDone } from '@/hooks/useSplashDone'
 import { progressService } from '@/services'
 import { t } from '@/strings'
+
+function subscribeOverlay(listener: () => void) {
+  const observer = new MutationObserver(listener)
+  observer.observe(document.body, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ['data-overlay-open'],
+  })
+  return () => observer.disconnect()
+}
+
+const hasOverlay = () => document.querySelector('[data-overlay-open]') !== null
 
 /** Pemberitahuan sekali sesudah progres di-reset untuk rilis N5 (`settings.resetNotice`). */
 export function ResetNotice() {
   const { user } = useAppState()
-  const open = Boolean(user?.settings.resetNotice)
+  const splashDone = useSplashDone()
+  const overlayOpen = useSyncExternalStore(subscribeOverlay, hasOverlay, () => false)
+  const open = Boolean(user?.settings.resetNotice) && splashDone && !overlayOpen
   const close = () => void progressService.updateSettings({ resetNotice: undefined })
   return (
     <Modal

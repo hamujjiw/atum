@@ -9,18 +9,29 @@ import { course, itemsById } from '@/services/local/contentService'
 import type { ReviewOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { resultStats } from '../lesson/format'
-import { Loading } from '../lesson/NotReady'
+import { LoadFailed, Loading } from '../lesson/NotReady'
 import { Summary, SummaryButton } from '../lesson/Summary'
 
 export function ReviewSession() {
-  const navigate = useNavigate()
   const [params] = useSearchParams()
   const requested = params.get('jenis')
   const kind = isPracticeKind(requested) ? requested : 'due'
+  const unitParam = params.get('unit') ?? ''
+  return <ReviewSessionInner key={`${kind}:${unitParam}`} kind={kind} unitParam={unitParam} />
+}
+
+function ReviewSessionInner({
+  kind,
+  unitParam,
+}: {
+  kind: Parameters<typeof buildPractice>[0]
+  unitParam: string
+}) {
+  const navigate = useNavigate()
   // Ulang unit yang sudah tamat, dari bantalan paw di peta.
   const unitMeta = course.stages
     .flatMap((stage) => stage.units)
-    .find((unit) => unit.id === params.get('unit'))
+    .find((unit) => unit.id === unitParam)
   // Ulangan terjadwal dan ulang unit memakai hafalan asli, sama dengan tombol Mulai; latihan bebas memakai tampilan
   // admin semua dipelajari.
   const real = useActiveSrs()
@@ -40,18 +51,20 @@ export function ReviewSession() {
     )
   }, [kind, start, unitMeta])
   const questions = useMemo(() => {
-    if (pool.status === 'loading') return null
+    if (pool.status !== 'ready') return null
     const voiced = audioService.hasVoice
     return unitMeta
       ? buildUnitPractice(unitMeta.items, start.srs, itemsById, pool.data ?? [], start.now, voiced)
       : buildPractice(kind, start.srs, itemsById, start.now, voiced, pool.data ?? [], start.taught)
   }, [kind, start, unitMeta, pool.status, pool.data])
-  const back = () => navigate(unitMeta ? '/belajar' : '/ulangan')
+  const backPath = unitMeta ? '/belajar' : '/ulangan'
+  const back = () => navigate(backPath)
   const [outcome, setOutcome] = useState<ReviewOutcome | null>(null)
   const [duration, setDuration] = useState(0)
 
+  if (pool.status === 'failed') return <LoadFailed onRetry={pool.retry} back={backPath} />
   if (!questions) return <Loading />
-  if (questions.length === 0) return <Navigate to={unitMeta ? '/belajar' : '/ulangan'} replace />
+  if (questions.length === 0) return <Navigate to={backPath} replace />
 
   const finish = async (result: PlayerResult) => {
     const next = await progressService.completeReview({

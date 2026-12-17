@@ -4,7 +4,7 @@ import { ticketPassed } from './city'
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
-import { katakanaToHiragana } from './romaji'
+import { katakanaToHiragana, toKana } from './romaji'
 
 type Text = { id: string; en: string }
 export type CoursePawWord = {
@@ -229,8 +229,15 @@ export const coursePawStepItemIds = (step: { cards: readonly (Card | CoursePawCa
   })
 
 const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・0-9]+$/u
+const normalizeRaw = (text: string) =>
+  katakanaToHiragana(text.normalize('NFKC'))
+    .replace(
+      /(?<=[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}])nn?(?=$|[。.!！？?])/gu,
+      'ん',
+    )
+    .replace(/[\s、,]/g, '')
 export const normalizePawAnswer = (text: string) =>
-  katakanaToHiragana(text.normalize('NFKC')).replace(/[\s、,]/g, '')
+  katakanaToHiragana(toKana(text.normalize('NFKC'), { final: true })).replace(/[\s、,]/g, '')
 
 const SENTENCE_SEP = /[。.!！？?]+/gu
 
@@ -238,11 +245,14 @@ export function gradeCoursePawWrite(
   question: CoursePawWrite,
   value: string,
 ): 'correct' | 'particle' | 'pattern' | 'clarify' {
-  const parts = normalizePawAnswer(value).split(SENTENCE_SEP).filter(Boolean)
   const allowed = Math.max(1, (question.example ?? '').split(SENTENCE_SEP).filter(Boolean).length)
+  const rawParts = normalizeRaw(value).split(SENTENCE_SEP).filter(Boolean)
+  const raw = rawParts.length <= allowed ? rawParts.join('') : ''
+  if (raw && fits(question, raw)) return 'correct'
+  const parts = normalizePawAnswer(value).split(SENTENCE_SEP).filter(Boolean)
   const clause = parts.length <= allowed ? parts.join('') : ''
+  if (clause && fits(question, clause)) return 'correct'
   if (!clause || !japanese.test(clause)) return 'clarify'
-  if (fits(question, clause)) return 'correct'
   return particleSlip(question, value) ? 'particle' : 'pattern'
 }
 
@@ -250,13 +260,20 @@ const fits = (question: CoursePawWrite, text: string) =>
   question.accept.some((source) => new RegExp(source, 'u').test(text))
 const SOUNDS: Record<string, string> = { わ: 'は', お: 'を', え: 'へ' }
 
-/** Partikel yang ditulis sesuai bunyinya (わ untuk は): jawaban benar kalau satu huruf itu diganti. */
-export function particleSlip(question: CoursePawWrite, value: string) {
-  const clause = normalizePawAnswer(value).replace(SENTENCE_SEP, '')
-  for (const [at, char] of [...clause].entries()) {
+function findParticleSlip(question: CoursePawWrite, clause: string) {
+  const chars = [...clause]
+  for (const [at, char] of chars.entries()) {
     const right = SOUNDS[char]
-    if (right && fits(question, `${clause.slice(0, at)}${right}${clause.slice(at + 1)}`))
+    if (right && fits(question, [...chars.slice(0, at), right, ...chars.slice(at + 1)].join('')))
       return { wrong: char, right }
   }
   return undefined
+}
+
+/** Partikel yang ditulis sesuai bunyinya (わ untuk は): jawaban benar kalau satu huruf itu diganti. */
+export function particleSlip(question: CoursePawWrite, value: string) {
+  return (
+    findParticleSlip(question, normalizeRaw(value).replace(SENTENCE_SEP, '')) ??
+    findParticleSlip(question, normalizePawAnswer(value).replace(SENTENCE_SEP, ''))
+  )
 }

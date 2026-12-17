@@ -64,6 +64,11 @@ test('tes lompat yang lulus tidak lagi membuka kostum', async ({ page }) => {
     }),
   )
   await applyPreset(page, /^Pelajar aktif/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.progress.units['h-u1'] = { status: 'completed' }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
   await page.goto('/ulangan-unit/h-u2?lompat=1')
   await playUntil(page, /Unit 2 selesai/)
   await expect(page.getByText('Kostum baru!')).toHaveCount(0)

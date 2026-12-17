@@ -1,0 +1,306 @@
+import { expect, test } from './base.ts'
+import { accountState, seedAccount } from './accounts.ts'
+import { orderAnswerText } from '../../src/domain/answers.ts'
+import { gradeClosest } from '../../src/domain/chatTyping.ts'
+import { emptyCloset } from '../../src/domain/closet.ts'
+import type { CitySign, Item, OrderQuestion } from '../../src/domain/content.ts'
+import { visibleCitySigns } from '../../src/domain/kanjiAvailability.ts'
+import { letterAddressee } from '../../src/domain/letters.ts'
+import { migrateN524Paw, type V13MigrationTable } from '../../src/domain/migrateV13.ts'
+import { gradePaw02Write, paw02, type Paw02Write } from '../../src/domain/paw02.ts'
+import {
+  gradeCoursePawWrite,
+  type CoursePaw,
+  type CoursePawWrite,
+} from '../../src/domain/pawCourse.ts'
+import { kanjiReadingMap } from '../../src/domain/readingLetters.ts'
+import { mergeAccountState } from '../../src/domain/syncMerge.ts'
+import { newUser } from '../../src/services/local/defaults.ts'
+import { initialState } from '../../src/services/local/store.ts'
+import type { AppState } from '../../src/services/types.ts'
+import itemsJson from '../../content/items.json' with { type: 'json' }
+import paw52Json from '../../content/paw-52.json' with { type: 'json' }
+import signsJson from '../../content/signs.json' with { type: 'json' }
+import v13Json from '../../content/migrations/n5-24paw-v13.json' with { type: 'json' }
+import { t as enStrings } from '../../src/strings/en.ts'
+
+const makeAccount = (change: (state: AppState) => void): AppState => {
+  const state = initialState()
+  state.user = newUser(1000)
+  state.user.closet = emptyCloset(4)
+  change(state)
+  return state
+}
+
+test('domain: paw write grading handles trailing n/nn and Latin tokens when accepted', () => {
+  const synthetic: CoursePawWrite = {
+    key: 't-nomimasen',
+    kind: 'write',
+    target: 'neg',
+    words: [],
+    prompt: { id: 'tidak minum', en: 'do not drink' },
+    example: 'のみません',
+    accept: ['^(?:のみ|飲)ません$'],
+  }
+  expect(gradeCoursePawWrite(synthetic, 'nomimasen')).toBe('correct')
+  expect(gradeCoursePawWrite(synthetic, 'nomimasenn')).toBe('correct')
+  expect(gradeCoursePawWrite(synthetic, 'のみませn')).toBe('correct')
+  expect(gradeCoursePawWrite(synthetic, 'のみませnn')).toBe('correct')
+
+  const paw52 = paw52Json as unknown as CoursePaw
+  const wifi = paw52.steps
+    .flatMap((step) => step.exercises)
+    .find(
+      (ex): ex is CoursePawWrite =>
+        ex.kind === 'write' && ex.accept.some((pattern) => pattern.includes('Wi-Fi')),
+    )
+  expect(wifi).toBeDefined()
+  expect(gradeCoursePawWrite(wifi!, 'このカフェは静かだしWi-Fiもあるし便利です')).toBe('correct')
+
+  const usj: CoursePawWrite = {
+    key: 't-usj',
+    kind: 'write',
+    target: 'place',
+    words: [],
+    prompt: { id: 'pergi ke USJ', en: 'go to USJ' },
+    example: 'USJにいきます',
+    accept: ['^(?:USJ|ゆーえすじぇー)に(?:いき|行)ます$'],
+  }
+  expect(gradeCoursePawWrite(usj, 'USJにいきます')).toBe('correct')
+
+  const ask = paw02.steps
+    .flatMap((step) => step.exercises)
+    .find((ex): ex is Paw02Write => ex.kind === 'write' && ex.target === 'ask')
+  expect(ask).toBeDefined()
+  expect(ask!.predicate).toBe('teacher')
+  expect(gradePaw02Write(ask!, 'せんせいですか')).toBe('correct')
+  expect(gradePaw02Write(ask!, 'senseidesuka')).toBe('correct')
+})
+
+test('domain: orderAnswerText, kanjiReadingMap, migrateN524Paw, chatTyping, letters, signs, syncMerge', () => {
+  const q = (tokens: string[]): OrderQuestion => ({
+    id: 'o1',
+    type: 'L06',
+    items: [],
+    prompt: { id: '' },
+    tokens,
+  })
+  expect(orderAnswerText(q(['学生', 'ですか？']))).toBe('学生ですか？')
+  expect(orderAnswerText(q(['学生', 'ですか']))).toBe('学生ですか？')
+  expect(orderAnswerText(q(['学生', 'です。']))).toBe('学生です。')
+  expect(orderAnswerText(q(['すごい！']))).toBe('すごい！')
+  expect(orderAnswerText(q(['これ', 'は', '本', 'です']))).toBe('これは本です。')
+  expect(
+    orderAnswerText(q(['息子', 'が', '合格', 'したときは、どんなに', 'うれしかった', 'ことか'])),
+  ).toBe('息子が合格したときは、どんなにうれしかったことか。')
+  expect(orderAnswerText(q(['命', 'は、なんと', '大切', 'なことか']))).toBe(
+    '命は、なんと大切なことか。',
+  )
+  expect(orderAnswerText(q(['明日', 'は', '資料室', 'が', '休み', 'だとか']))).toBe(
+    '明日は資料室が休みだとか。',
+  )
+
+  const readings = kanjiReadingMap([
+    { type: 'kanji', jp: '込', kun: '-こ.む' },
+    { type: 'kanji', jp: '仮', on: '-' },
+  ])
+  expect(readings.get('込')).toEqual(['こ'])
+  expect(readings.get('仮')).toEqual([])
+
+  const table = v13Json as V13MigrationTable
+  const v12 = makeAccount((state) => {
+    state.user!.contentVersion = 12
+    const entry = { completedAt: 500, bestAccuracy: 0.9, timesCompleted: 1, sessionsDone: 1 }
+    state.progress.lessons['ngobrol-paw-40'] = entry
+    state.progress.lessons['cerita-paw-40'] = entry
+    state.progress.units['rumah:paw-40'] = { status: 'completed', testScore: 1 }
+    state.srs.words = { 'vocab:paw-40:testword': { lvl: 2, due: 900, ok: 2, ng: 0, last: 500 } }
+  })
+  const migrated = migrateN524Paw(v12, table)
+  const mappedPaw = table.oldToNew['paw-40']?.[0] ?? 'paw-40'
+  expect(mappedPaw).not.toBe('paw-40')
+  expect(migrated.progress.lessons[`ngobrol-${mappedPaw}`]?.completedAt).toBe(500)
+  expect(migrated.progress.lessons[`cerita-${mappedPaw}`]?.completedAt).toBe(500)
+  expect(migrated.progress.units[`rumah:${mappedPaw}`]?.status).toBe('completed')
+  expect(migrated.srs.words?.[`vocab:${mappedPaw}:testword`]?.lvl).toBe(2)
+
+  expect(
+    gradeClosest('ありがとうございます', [
+      { text: 'ありがとうございます', reading: 'ありがとうございます' },
+    ]).level,
+  ).toBe('exact')
+  expect(
+    gradeClosest('毎日勉強します', [
+      { text: '毎日勉強します', reading: 'まいにちべんきょうします' },
+    ]).level,
+  ).toBe('exact')
+
+  expect(letterAddressee('Atum')).toBe('アトム')
+  expect(letterAddressee('Atum', 'atum', 'Rina')).toBe('リナ')
+  expect(letterAddressee('Atum', 'atum')).toBe('あなた')
+  expect(letterAddressee('constructor')).toBe('あなた')
+
+  const dict = Object.fromEntries((itemsJson as unknown as Item[]).map((item) => [item.id, item]))
+  const allSigns = (signsJson as unknown as { signs: CitySign[] }).signs
+  const publicSigns = visibleCitySigns(allSigns, dict, false)
+  const adminSigns = visibleCitySigns(allSigns, dict, true)
+  expect(adminSigns.length).toBeGreaterThan(publicSigns.length)
+  for (const hidden of ['静岡駅', '東京駅', '青葉城']) {
+    expect(publicSigns.some((sign) => sign.jp === hidden)).toBe(false)
+  }
+
+  const item = { at: 1000, from: 'shop' as const, price: 150 }
+  const mine = makeAccount((state) => {
+    state.user!.closet = { ...emptyCloset(4), owned: { ramen: item }, spent: 150 }
+    delete state.user!.settings.catName
+    delete state.user!.settings.resetNotice
+  })
+  const theirs = makeAccount((state) => {
+    state.user!.closet = { ...emptyCloset(4), owned: { ramen: item }, spent: 150 }
+    state.user!.settings.catName = 'Tama'
+    state.user!.settings.resetNotice = 999
+  })
+  const merged = mergeAccountState(mine, theirs, {
+    preferMine: true,
+    base: { xp: 0, lessons: 0, earned: 0, spent: 0 },
+  })
+  expect(merged.user?.closet?.spent).toBe(150)
+  // Perangkat lama yang belum pernah menerima catName (undefined) tidak menghapus nama tersimpan.
+  expect(merged.user?.settings.catName).toBe('Tama')
+  expect(merged.user?.settings.resetNotice).toBeUndefined()
+
+  const cleared = makeAccount((state) => {
+    state.user!.settings.catName = ''
+  })
+  expect(mergeAccountState(cleared, theirs, { preferMine: true }).user?.settings.catName).toBe('')
+
+  expect(enStrings.paw01.identity('Indonesian person')).toBe('I am an Indonesian person.')
+  expect(enStrings.paw01.deny('Indonesian person')).toBe('I am not an Indonesian person.')
+  expect(enStrings.paw01.identity('student')).toBe('I am a student.')
+})
+
+test('routes: direct URL bypasses blocked for non-admin on locked and N2 routes', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
+
+  for (const url of [
+    '/ujian-tahap/10012',
+    '/lompat-tahap/10002',
+    '/ulangan-unit/paw-169?lompat=1',
+    '/ujian-tahap/1012',
+  ]) {
+    await page.goto(url)
+    await expect(page.getByRole('button', { name: 'Kembali ke peta' }), url).toBeVisible()
+    await expect(page.getByRole('button', { name: /Mulai bagian|Periksa/ }), url).toHaveCount(0)
+  }
+})
+
+test('runtime: RouteError renders cleanly when a lazy route fails to load', async ({ page }) => {
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
+  await page.addInitScript(() => {
+    sessionStorage.setItem('atum:reload-after-deploy', String(Date.now()))
+  })
+  await page.route(/LatsolRoute/, (route) => route.abort())
+
+  await page.goto('/ujian/latsol/n5/kosakata')
+  await expect(page.getByText('Unexpected Application Error!')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Muat ulang|Reload/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Kembali ke beranda|Back to home/ })).toBeVisible()
+})
+
+test('guest quota: KanaStage retry blocked after first lesson', async ({ page }) => {
+  const state = accountState('new')
+  delete state.progress.kana
+  state.progress.guestLessonUsed = false
+  await seedAccount(page, state)
+
+  await page.goto('/persiapan-kana/belajar/hira-basic')
+  await page.getByRole('button', { name: 'Cek bagian ini' }).click()
+  await page.getByRole('button', { name: 'Lanjut' }).click()
+  for (let i = 0; i < 20; i += 1) {
+    const retry = page.getByRole('button', { name: 'Tes ulang bagian ini' })
+    if (await retry.isVisible()) break
+    await page.getByRole('button', { name: 'Aku belum tahu' }).click()
+  }
+  await page.getByRole('button', { name: 'Tes ulang bagian ini' }).click()
+  await expect(page.getByRole('dialog', { name: 'Simpan progresmu' })).toBeVisible()
+})
+
+test('guest quota: LetterOffer prompts login for guest after first lesson', async ({ page }) => {
+  const now = Date.now()
+  const state = accountState('new', now)
+  state.progress.guestLessonUsed = true
+  state.progress.units['tahap-4-ujian'] = { status: 'completed', testScore: 1 }
+  state.progress.lessons['paw-08:palm'] = {
+    completedAt: now,
+    bestAccuracy: 1,
+    timesCompleted: 1,
+    sessionsDone: 1,
+  }
+  await seedAccount(page, state)
+
+  await page.goto('/belajar')
+  await page.getByRole('button', { name: 'Buka surat' }).click()
+  await expect(page.getByRole('dialog', { name: 'Simpan progresmu' })).toBeVisible()
+})
+
+test('storage: corrupt atum:prefs and atum:v1 recover without crash', async ({ page }) => {
+  const errors: Error[] = []
+  page.on('pageerror', (err) => errors.push(err))
+
+  for (const [key, value] of [
+    ['atum:prefs', 'null'],
+    ['atum:prefs', '{"adminAllLearned":{}}'],
+    ['atum:v1', '{"auth":null}'],
+  ] as const) {
+    await page.goto('/')
+    await page.evaluate(
+      ({ key, value }) => {
+        localStorage.clear()
+        localStorage.setItem('atum:lang', 'id')
+        localStorage.setItem(key, value)
+      },
+      { key, value },
+    )
+    await page.goto('/mulai')
+    await expect(page.locator('#root')).not.toBeEmpty()
+    await expect(page.getByText('Unexpected Application Error!')).toHaveCount(0)
+  }
+  expect(errors).toEqual([])
+})
+
+test('splash: does not permanently block AppTour', async ({ page }) => {
+  const state = accountState('new')
+  delete state.user!.settings.tourSeen
+  await seedAccount(page, state)
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'webdriver', { get: () => false })
+  })
+
+  await page.goto('/belajar')
+  await expect(page.locator('[data-tour-overlay]')).toBeVisible({ timeout: 6000 })
+})
+
+test.describe('paw-01 EN copy', () => {
+  test.use({ defaultLang: 'en' })
+
+  test('displays "an Indonesian person"', async ({ page }) => {
+    const state = accountState('new')
+    state.auth = { status: 'linked', provider: 'email' }
+    await seedAccount(page, state)
+
+    await page.goto('/pelajaran/paw-01?langkah=one&sesi=1')
+    await expect(page.locator('#root')).not.toBeEmpty()
+    const rendered = await page.evaluate(async () => {
+      const served = (path: string) => path
+      const { t } = await import(served('/src/strings/index.ts'))
+      return [t.paw01.identity('Indonesian person'), t.paw01.deny('Indonesian person')]
+    })
+    expect(rendered).toEqual(['I am an Indonesian person.', 'I am not an Indonesian person.'])
+  })
+})

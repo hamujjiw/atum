@@ -2,9 +2,9 @@ import type { ChoiceQuestionL04, Course, UnitMeta } from './content'
 import type { ProgressDoc } from './progressModel'
 import type { MascotId } from './mascot'
 import type { OutfitId } from './outfit'
-import { cityOfStage, FIRST_CITY } from './city'
+import { cityOfStage, FIRST_CITY, HIDDEN_CITIES } from './city'
 import { pawEvidence } from './paw01'
-import { allMapPaws, isPawId, isPawMapCity, pawCityOf, pawMapDone } from './pawMap'
+import { allMapPaws, isPawId, isPawMapCity, pawCityOf, pawMapDone, pawReleased } from './pawMap'
 import { chatPartner, type SceneId } from './scene'
 
 /** Kunci progres obrolan di `progress.lessons`; `timesCompleted` = jumlah seluruh obrolan yang selesai (statistik lama). */
@@ -64,8 +64,13 @@ function chatUnits(
  * Paw yang obrolannya bisa dibuka (kota tanpa unit lama, mis. Osaka): punya naskah dengan id Paw itu dan telapaknya
  * sudah lulus.
  */
-const chatPaws = (progress: ProgressDoc, scripts: ReadonlySet<string>) =>
-  allMapPaws.filter((paw) => scripts.has(paw.id) && Boolean(pawEvidence(progress, 'palm', paw.id)))
+const chatPaws = (progress: ProgressDoc, scripts: ReadonlySet<string>, includeHidden = false) =>
+  allMapPaws.filter(
+    (paw) =>
+      pawReleased(paw.id, includeHidden) &&
+      scripts.has(paw.id) &&
+      Boolean(pawEvidence(progress, 'palm', paw.id)),
+  )
 
 interface ChatOffer {
   /** Nomor unit di kursus, mulai 1 (tetap walau urutan tawaran berubah); Paw diberi nomor setelah semua unit. */
@@ -104,7 +109,13 @@ export function chatCityOf(course: Course, unitId: string): string {
 }
 
 /** Apakah pengguna boleh membuka atau mengulang obrolan unit/Paw tertentu dari daftar aktivitas. */
-export function isChatUnlocked(course: Course, progress: ProgressDoc, unitId: string): boolean {
+export function isChatUnlocked(
+  course: Course,
+  progress: ProgressDoc,
+  unitId: string,
+  includeHidden = false,
+): boolean {
+  if (!includeHidden && HIDDEN_CITIES.includes(chatCityOf(course, unitId))) return false
   if (progress.lessons[chatKey(unitId)] !== undefined) return true
   if (isPawId(unitId)) return Boolean(pawEvidence(progress, 'palm', unitId))
   const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
@@ -126,7 +137,8 @@ export function chatFor(course: Course, unitId: string, own: MascotId): ChatOffe
  * sudah punya obrolan selesai. Dicatat ke `ngobrol-<unit>` supaya urutan baru tidak mengulang obrolan.
  */
 export function migrateChatCounter(course: Course, progress: ProgressDoc): ProgressDoc {
-  const count = progress.lessons[CHAT_KEY]?.timesCompleted ?? 0
+  const raw = progress.lessons[CHAT_KEY]?.timesCompleted
+  const count = typeof raw === 'number' && Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0
   if (count === 0) return progress
   const all = units(course)
   if (all.some((unit) => progress.lessons[chatKey(unit.id)] !== undefined)) return progress

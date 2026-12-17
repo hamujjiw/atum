@@ -5,15 +5,26 @@ type AsyncState<T> =
   | { status: 'ready'; data: T }
   | { status: 'failed'; data: null }
 
+const LOADING: { status: 'loading'; data: null } = { status: 'loading', data: null }
+
 export function useAsync<T>(load: () => Promise<T>, deps: unknown[]) {
-  const [state, setState] = useState<AsyncState<T>>({ status: 'loading', data: null })
   const [attempt, setAttempt] = useState(0)
+  const [state, setState] = useState<{ deps: unknown[]; attempt: number; result: AsyncState<T> }>(
+    () => ({ deps, attempt: 0, result: LOADING }),
+  )
 
   useEffect(() => {
     let active = true
+    const snapshot = deps
     load()
-      .then((data) => active && setState({ status: 'ready', data }))
-      .catch(() => active && setState({ status: 'failed', data: null }))
+      .then(
+        (data) =>
+          active && setState({ deps: snapshot, attempt, result: { status: 'ready', data } }),
+      )
+      .catch(
+        () =>
+          active && setState({ deps: snapshot, attempt, result: { status: 'failed', data: null } }),
+      )
     return () => {
       active = false
     }
@@ -21,9 +32,14 @@ export function useAsync<T>(load: () => Promise<T>, deps: unknown[]) {
   }, [...deps, attempt])
 
   const retry = useCallback(() => {
-    setState({ status: 'loading', data: null })
     setAttempt((value) => value + 1)
   }, [])
 
-  return { ...state, retry }
+  const same =
+    state.attempt === attempt &&
+    state.deps.length === deps.length &&
+    deps.every((value, index) => Object.is(value, state.deps[index]))
+  const current: AsyncState<T> = same ? state.result : LOADING
+
+  return { ...current, retry }
 }

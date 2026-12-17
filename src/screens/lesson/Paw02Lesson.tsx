@@ -98,6 +98,7 @@ export function Paw02Lesson() {
       <NotReady
         message={copy.locked}
         action={{ label: t.paw01.title, onClick: () => navigate('/pelajaran/paw-01') }}
+        secondary={{ label: t.summary.backToMap, onClick: () => navigate('/belajar') }}
       />
     )
   }

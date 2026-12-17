@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { planKanaSession } from '@/domain/kanaSession'
@@ -9,7 +9,7 @@ import {
   planKanjiConfusableSession,
   planKanjiSession,
 } from '@/domain/kanjiSession'
-import { availableKanji } from '@/domain/kanjiAvailability'
+import { availableKanji, visibleCitySigns } from '@/domain/kanjiAvailability'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { aidOn } from '@/hooks/useReadingAid'
@@ -25,9 +25,13 @@ import { scriptOf } from './script'
 type Mode = 'learn' | 'practice' | 'confusable'
 
 export function KanaSession({ mode }: { mode: Mode }) {
+  const { script } = useParams()
+  return <KanaSessionInner key={`${mode}:${script ?? ''}`} mode={mode} script={script} />
+}
+
+function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const { script } = useParams()
   const { auth, srs, progress, user } = useLearnedView()
   const view = useCourseView()
   const kanaScript = scriptOf(script)
@@ -46,9 +50,10 @@ export function KanaSession({ mode }: { mode: Mode }) {
         mode === 'learn' ? 'learn' : 'practice',
         srs.items,
         itemsById,
-        citySigns,
+        visibleCitySigns(citySigns, itemsById, admin),
         srs.kanji,
         available,
+        admin,
       )
     }
     return kanaScript
@@ -64,6 +69,10 @@ export function KanaSession({ mode }: { mode: Mode }) {
         )
       : null
   })
+  const playerItems = useMemo(
+    () => (kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : itemsById),
+    [kanaScript],
+  )
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
   const [showLogin, setShowLogin] = useState(false)
 
@@ -99,7 +108,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
         kanaStage={kanaScript !== 'kanji'}
         centerExercises
         questions={plan.questions}
-        items={kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : itemsById}
+        items={playerItems}
         romajiMode={kanaScript !== 'kanji' && aidOn(user?.settings.romaji) ? 'always' : 'never'}
         mode={mode === 'learn' ? 'learn' : 'review'}
         label={

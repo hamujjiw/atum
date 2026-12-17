@@ -17,12 +17,15 @@ import { pickInvite } from '@/domain/hosts'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { FingerDone } from './FingerDone'
-import { LessonSkeleton, Loading, NotReady } from './NotReady'
+import { LoadFailed, LessonSkeleton, Loading, NotReady } from './NotReady'
 import { PawLesson } from './PawLesson'
 import { Paw02Lesson } from './Paw02Lesson'
 import { CoursePawLesson } from './CoursePawLesson'
+import { paw02 } from '@/domain/paw02'
 import { coursePaw } from '@/domain/pawCourse'
 import { loadCoursePaw } from '@/domain/pawCourseLoad'
+import { nextIncompletePawId, pawReleased } from '@/domain/pawMap'
+import { localeService } from '@/services/local/localeService'
 import { newItemsText, resultStats } from './format'
 import { bestCombo } from '@/domain/combo'
 import { Summary, SummaryButton } from './Summary'
@@ -34,14 +37,45 @@ type Phase = 'play' | 'summary' | 'finger' | 'login'
 
 export function LessonRoute() {
   const { lessonId = '' } = useParams()
-  if (lessonId === 'paw-01') return <PawLesson />
-  if (lessonId === 'paw-02') return <Paw02Lesson />
-  if (coursePaw(lessonId)) return <CoursePawRoute key={lessonId} pawId={lessonId} />
-  return <CourseLesson lessonId={lessonId} />
+  const [params] = useSearchParams()
+  const routeKey = `${lessonId}:${params.get('langkah') ?? ''}:${params.get('sesi') ?? ''}`
+  if (lessonId === 'paw-01') return <PawLesson key={routeKey} />
+  if (lessonId === 'paw-02') return <Paw02Lesson key={routeKey} />
+  if (coursePaw(lessonId)) return <CoursePawRoute key={routeKey} pawId={lessonId} />
+  return <CourseLesson key={routeKey} lessonId={lessonId} />
 }
+
+const pawTitleOf = (id: string) =>
+  id === paw02.id || coursePaw(id)
+    ? (coursePaw(id) ?? paw02).title[localeService.locale]
+    : t.paw01.title
 
 /** Isi soal Paw dimuat saat Paw dibuka, bukan bersama aplikasi. */
 function CoursePawRoute({ pawId }: { pawId: string }) {
+  const navigate = useNavigate()
+  const { progress } = useAppState()
+  const admin = useAdmin()
+  if (!pawReleased(pawId, admin)) {
+    const target = nextIncompletePawId(progress)
+    return (
+      <NotReady
+        message={t.pawCourse.unreleased}
+        action={
+          target
+            ? { label: pawTitleOf(target), onClick: () => navigate(`/pelajaran/${target}`) }
+            : undefined
+        }
+        secondary={
+          target ? { label: t.summary.backToMap, onClick: () => navigate('/belajar') } : undefined
+        }
+      />
+    )
+  }
+  return <CoursePawLoader key={pawId} pawId={pawId} />
+}
+
+function CoursePawLoader({ pawId }: { pawId: string }) {
+  const navigate = useNavigate()
   const loaded = useAsync(() => loadCoursePaw(pawId), [pawId])
   if (loaded.status === 'loading') return <LessonSkeleton />
   // Gagal muat (biasanya tanpa internet) dibedakan dari Paw yang memang tidak ada.
@@ -50,6 +84,7 @@ function CoursePawRoute({ pawId }: { pawId: string }) {
       <NotReady
         message={t.lesson.offline}
         action={{ label: t.common.retry, onClick: loaded.retry }}
+        secondary={{ label: t.summary.backToMap, onClick: () => navigate('/belajar') }}
       />
     )
   if (!loaded.data) return <NotReady />
@@ -61,7 +96,10 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
   const { progress, srs } = useAppState()
   const found = findLesson(course, lessonId)
   const unitId = found?.unit.id ?? ''
-  const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
+  const unit = useAsync(
+    () => (unitId ? contentService.getUnit(unitId) : Promise.resolve(null)),
+    [unitId],
+  )
   // Kalimat dari unit sebelumnya ikut dipakai sebagai pengingat konteks saat sesi disusun.
   const previousId = previousUnitId(course, unitId)
   const previous = useAsync(
@@ -142,6 +180,15 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
 
   if (!found) return <NotReady />
   if (unit.status === 'loading' || previous.status === 'loading') return <Loading />
+  if (unit.status === 'failed' || previous.status === 'failed')
+    return (
+      <LoadFailed
+        onRetry={() => {
+          if (unit.status === 'failed') unit.retry()
+          if (previous.status === 'failed') previous.retry()
+        }}
+      />
+    )
   if (!session) return <NotReady />
   const cafePrepared = session.fixedOrder && unit.data?.cafe !== undefined
 

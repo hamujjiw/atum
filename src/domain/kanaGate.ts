@@ -56,9 +56,22 @@ export interface KanaProgress {
 }
 
 export function kanaProgress(progress?: KanaProgress): KanaProgress {
-  return progress?.version === KANA_STAGE_VERSION
-    ? progress
-    : { version: KANA_STAGE_VERSION, passed: {} }
+  if (!progress || typeof progress !== 'object' || Array.isArray(progress))
+    return { version: KANA_STAGE_VERSION, passed: {} }
+  if (progress.version !== KANA_STAGE_VERSION) return { version: KANA_STAGE_VERSION, passed: {} }
+  const passedOk =
+    Boolean(progress.passed) &&
+    typeof progress.passed === 'object' &&
+    !Array.isArray(progress.passed)
+  const attemptsOk =
+    progress.attempts === undefined ||
+    (Boolean(progress.attempts) &&
+      typeof progress.attempts === 'object' &&
+      !Array.isArray(progress.attempts))
+  if (passedOk && attemptsOk) return progress
+  const next: KanaProgress = { ...progress, passed: passedOk ? progress.passed : {} }
+  if (!attemptsOk) delete next.attempts
+  return next
 }
 
 export function kanaPassed(progress?: KanaProgress): boolean {
@@ -289,9 +302,10 @@ export function gradeKanaAttempt(
   current: KanaProgress | undefined,
   groups: readonly KanaGroup[],
   answers: readonly string[],
+  rendered?: readonly KanaQuestion[],
 ): { progress: KanaProgress; missed: KanaGroupId[] } {
   const progress = kanaProgress(current)
-  const questions = kanaQuestions(groups, progress)
+  const questions = rendered ?? kanaQuestions(groups, progress)
   if (!questions.length || questions.length !== answers.length)
     return { progress, missed: groups.map((group) => group.id) }
   const missed = Array.from(

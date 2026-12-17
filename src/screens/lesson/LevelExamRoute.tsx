@@ -18,7 +18,7 @@ import { contentService, progressService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
-import { Loading, NotReady } from './NotReady'
+import { LoadFailed, Loading, NotReady } from './NotReady'
 
 const isSimulationLevel = (value: string): value is SimulationLevel => value in SIMULATIONS
 
@@ -29,17 +29,28 @@ const isSimulationLevel = (value: string): value is SimulationLevel => value in 
  */
 export function LevelExamRoute() {
   const { level = '' } = useParams()
-  const navigate = useNavigate()
-  const { progress, auth } = useAppState()
+  const { progress } = useAppState()
   const admin = useAdmin()
   const normalized = level.toUpperCase()
   const simLevel = isSimulationLevel(normalized) ? normalized : null
   const checkpoint = simLevel ? levelExamOf(course, progress, simLevel, admin) : null
-  const unit = simLevel ? SIMULATIONS[simLevel].unit : ''
-  const badge = simLevel ? SIMULATIONS[simLevel].badge : null
+  if (!simLevel || !checkpoint?.unlocked) return <NotReady />
+  return <LevelExamInner key={simLevel} simLevel={simLevel} />
+}
+
+function LevelExamInner({ simLevel }: { simLevel: SimulationLevel }) {
+  const navigate = useNavigate()
+  const { progress, auth } = useAppState()
+  const admin = useAdmin()
+  // Dibekukan saat dibuka supaya menyelesaikan ujian pertama tamu tidak langsung menutup layar hasilnya.
+  const [guestBlocked] = useState(
+    () => !admin && auth.status === 'guest' && progress.guestLessonUsed,
+  )
+  const blocked = guestBlocked && !admin && auth.status === 'guest' && progress.guestLessonUsed
+  const { unit, badge } = SIMULATIONS[simLevel]
   const content = useAsync(
-    () => (simLevel ? contentService.getSimulation(simLevel) : Promise.resolve(null)),
-    [simLevel],
+    () => (blocked ? Promise.resolve(null) : contentService.getSimulation(simLevel)),
+    [simLevel, blocked],
   )
   // Dibekukan saat dibuka supaya penyimpanan hasil di akhir tidak mengubah set ujian yang sedang berjalan.
   const [state] = useState(() => simulationState(progress.units[unit], Date.now()))
@@ -56,17 +67,17 @@ export function LevelExamRoute() {
     [content.data, set, seed],
   )
 
-  if (!simLevel || !checkpoint?.unlocked) return <NotReady />
-  if (!admin && auth.status === 'guest' && progress.guestLessonUsed)
+  if (blocked)
     return (
       <LoginPrompt
         open
         required
         returnTo={`/ujian-jlpt/${simLevel}`}
-        onClose={() => navigate('/profil')}
+        onClose={() => navigate('/profil', { replace: true })}
       />
     )
   if (content.status === 'loading') return <Loading />
+  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back="/profil" />
   if (!sections.length || !set) return <NotReady />
 
   const title = t.jlpt.exam(simLevel)

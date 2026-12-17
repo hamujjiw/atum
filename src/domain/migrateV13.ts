@@ -5,6 +5,7 @@ import {
   type UnitProgress,
 } from './progressModel'
 import type { SrsItem } from './srs'
+import { mergeAttempts } from './syncMerge'
 import type { AppState } from '@/services/types'
 
 export interface V13MigrationTable {
@@ -13,8 +14,9 @@ export interface V13MigrationTable {
 }
 
 const PAW_LESSON_RE = /^(paw-\d+):(.+)$/
-const PAW_ACTIVITY_RE = /^(chat|story):(paw-\d+)$/
+const PAW_ACTIVITY_RE = /^(?:(chat|story):|(ngobrol|cerita)-)(paw-\d+)$/
 const PAW_ID_RE = /^paw-(\d+)$/
+const PAW_HOME_RE = /^rumah:(paw-\d+)$/
 const PAW_VOCAB_RE = /^vocab:(paw-\d+):(.+)$/
 const FUKUOKA_STAGE_EXAM_RE = /^paw-tahap-(\d+)-ujian$/
 const HIROSHIMA_STAGE_EXAM_RE = /^paw-hiroshima-tahap-(\d+)-ujian$/
@@ -26,6 +28,19 @@ function mergeLesson(
   incoming: LessonProgress,
 ): LessonProgress {
   if (!existing) return incoming
+  const openedAt =
+    existing.openedAt !== undefined && incoming.openedAt !== undefined
+      ? Math.min(existing.openedAt, incoming.openedAt)
+      : (existing.openedAt ?? incoming.openedAt)
+  const readMsBest =
+    existing.readMsBest !== undefined && incoming.readMsBest !== undefined
+      ? Math.min(existing.readMsBest, incoming.readMsBest)
+      : (existing.readMsBest ?? incoming.readMsBest)
+  const cpmBest =
+    existing.cpmBest !== undefined && incoming.cpmBest !== undefined
+      ? Math.max(existing.cpmBest, incoming.cpmBest)
+      : (existing.cpmBest ?? incoming.cpmBest)
+  const cafePrepared = existing.cafePrepared || incoming.cafePrepared
   return {
     ...existing,
     ...incoming,
@@ -36,6 +51,10 @@ function mergeLesson(
     bestAccuracy: Math.max(existing.bestAccuracy ?? 0, incoming.bestAccuracy ?? 0),
     timesCompleted: Math.max(existing.timesCompleted ?? 0, incoming.timesCompleted ?? 0),
     sessionsDone: Math.max(existing.sessionsDone ?? 0, incoming.sessionsDone ?? 0),
+    ...(openedAt !== undefined ? { openedAt } : {}),
+    ...(readMsBest !== undefined ? { readMsBest } : {}),
+    ...(cpmBest !== undefined ? { cpmBest } : {}),
+    ...(cafePrepared ? { cafePrepared: true } : {}),
   }
 }
 
@@ -47,11 +66,16 @@ function mergeUnit(existing: UnitProgress | undefined, incoming: UnitProgress): 
     existing.testScore !== undefined && incoming.testScore !== undefined
       ? Math.max(existing.testScore, incoming.testScore)
       : (existing.testScore ?? incoming.testScore)
+  const attempts =
+    existing.attempts || incoming.attempts
+      ? mergeAttempts(existing.attempts, incoming.attempts)
+      : undefined
   return {
     ...existing,
     ...incoming,
     status,
     ...(testScore !== undefined ? { testScore } : {}),
+    ...(attempts && attempts.length > 0 ? { attempts } : {}),
   }
 }
 
@@ -76,6 +100,7 @@ export function migrateN524Paw(state: AppState, table: V13MigrationTable): AppSt
 
   const nextLessons: Record<string, LessonProgress> = {}
   for (const [id, entry] of Object.entries(state.progress.lessons)) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue
     const pawMatch = PAW_LESSON_RE.exec(id)
     if (pawMatch?.[1] && pawMatch[2]) {
       const oldPaw = pawMatch[1]
@@ -88,11 +113,11 @@ export function migrateN524Paw(state: AppState, table: V13MigrationTable): AppSt
       continue
     }
     const actMatch = PAW_ACTIVITY_RE.exec(id)
-    if (actMatch?.[1] && actMatch[2]) {
-      const kind = actMatch[1]
-      const oldPaw = actMatch[2]
+    if (actMatch?.[3] && (actMatch[1] || actMatch[2])) {
+      const prefix = actMatch[1] ? `${actMatch[1]}:` : `${actMatch[2]}-`
+      const oldPaw = actMatch[3]
       const newPaw = table.oldToNew[oldPaw]?.[0] ?? oldPaw
-      const nextId = `${kind}:${newPaw}`
+      const nextId = `${prefix}${newPaw}`
       nextLessons[nextId] = mergeLesson(nextLessons[nextId], entry)
       continue
     }
@@ -101,10 +126,21 @@ export function migrateN524Paw(state: AppState, table: V13MigrationTable): AppSt
 
   const nextUnits: Record<string, UnitProgress> = {}
   for (const [id, entry] of Object.entries(state.progress.units)) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue
     if (PAW_ID_RE.test(id)) {
       const targets = table.oldToNew[id] ?? [id]
       for (const newPaw of targets) {
         nextUnits[newPaw] = mergeUnit(nextUnits[newPaw], entry)
+      }
+      continue
+    }
+    const homeMatch = PAW_HOME_RE.exec(id)
+    if (homeMatch?.[1]) {
+      const oldPaw = homeMatch[1]
+      const targets = table.oldToNew[oldPaw] ?? [oldPaw]
+      for (const newPaw of targets) {
+        const nextId = `rumah:${newPaw}`
+        nextUnits[nextId] = mergeUnit(nextUnits[nextId], entry)
       }
       continue
     }
@@ -149,23 +185,34 @@ export function migrateN524Paw(state: AppState, table: V13MigrationTable): AppSt
     nextUnits[id] = mergeUnit(nextUnits[id], entry)
   }
 
-  const nextItems: Record<string, SrsItem> = {}
-  for (const [id, item] of Object.entries(state.srs.items)) {
-    const vocabMatch = PAW_VOCAB_RE.exec(id)
-    if (vocabMatch?.[1] && vocabMatch[2]) {
-      const oldPaw = vocabMatch[1]
-      const wordKey = vocabMatch[2]
-      if (oldPaw === 'paw-01' || oldPaw === 'paw-02') {
-        nextItems[id] = mergeSrs(nextItems[id], item)
-      } else {
-        const newPaw = table.wordHome[wordKey] ?? table.oldToNew[oldPaw]?.[0] ?? oldPaw
-        const nextId = `vocab:${newPaw}:${wordKey}`
-        nextItems[nextId] = mergeSrs(nextItems[nextId], item)
+  const remapSrsRecord = (record: Record<string, SrsItem>) => {
+    const out: Record<string, SrsItem> = {}
+    for (const [id, item] of Object.entries(record)) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue
+      const vocabMatch = PAW_VOCAB_RE.exec(id)
+      if (vocabMatch?.[1] && vocabMatch[2]) {
+        const oldPaw = vocabMatch[1]
+        const wordKey = vocabMatch[2]
+        if (oldPaw === 'paw-01' || oldPaw === 'paw-02') {
+          out[id] = mergeSrs(out[id], item)
+        } else {
+          const home = Object.hasOwn(table.wordHome, wordKey) ? table.wordHome[wordKey] : undefined
+          const newPaw = home ?? table.oldToNew[oldPaw]?.[0] ?? oldPaw
+          const nextId = `vocab:${newPaw}:${wordKey}`
+          out[nextId] = mergeSrs(out[nextId], item)
+        }
+        continue
       }
-      continue
+      out[id] = mergeSrs(out[id], item)
     }
-    nextItems[id] = mergeSrs(nextItems[id], item)
+    return out
   }
+  const nextItems = remapSrsRecord(state.srs.items)
+  const rawWords = state.srs.words
+  const nextWords =
+    rawWords && typeof rawWords === 'object' && !Array.isArray(rawWords)
+      ? remapSrsRecord(rawWords)
+      : undefined
 
   const oldStartUnit = user.onboarding?.startUnit
   const nextOnboarding =
@@ -201,6 +248,7 @@ export function migrateN524Paw(state: AppState, table: V13MigrationTable): AppSt
     srs: {
       ...state.srs,
       items: nextItems,
+      ...(nextWords !== undefined ? { words: nextWords } : {}),
     },
   }
 }

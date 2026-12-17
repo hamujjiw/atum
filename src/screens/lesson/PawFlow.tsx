@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
@@ -14,6 +14,7 @@ import { NotReady } from './NotReady'
 import { PawSummary } from './PawSummary'
 
 const copy = t.paw01
+const EMPTY_CARDS: Card[] = []
 
 interface PawFlowProps {
   id: string
@@ -53,14 +54,18 @@ export function PawFlow({
   const [params] = useSearchParams()
   // Dari peta, tiap jari memainkan satu langkah lalu kembali ke peta.
   const single = params.has('langkah')
-  const plays = steps.flatMap((step, stepIndex) =>
-    (sessions[stepIndex] ?? []).map((session, index, all) => ({
-      step,
-      stepIndex,
-      session,
-      index,
-      total: all.length,
-    })),
+  const plays = useMemo(
+    () =>
+      steps.flatMap((step, stepIndex) =>
+        (sessions[stepIndex] ?? []).map((session, index, all) => ({
+          step,
+          stepIndex,
+          session,
+          index,
+          total: all.length,
+        })),
+      ),
+    [steps, sessions],
   )
   // Jari yang sudah lulus dari peta diputar ulang; bukti lulusnya tetap.
   const [replay] = useState(() => {
@@ -106,25 +111,35 @@ export function PawFlow({
       missedPawCards(earlier, planned, (itemId) => Boolean(srs.items[itemId])),
     )
   }
-  const extra = missed.get(section) ?? []
-  const session =
-    planned && extra.length > 0
-      ? {
-          ...planned,
-          cards: [...extra, ...planned.cards],
-          taught: [
-            ...extra.flatMap((card) => (card.kind === 'word' ? [card.itemId] : [])),
-            ...planned.taught,
-          ],
-        }
-      : planned
+  const extra = missed.get(section) ?? EMPTY_CARDS
+  const session = useMemo(
+    () =>
+      planned && extra.length > 0
+        ? {
+            ...planned,
+            cards: [...extra, ...planned.cards],
+            taught: [
+              ...extra.flatMap((card) => (card.kind === 'word' ? [card.itemId] : [])),
+              ...planned.taught,
+            ],
+          }
+        : planned,
+    [planned, extra],
+  )
 
   const passedPlays = plays.filter(
     ({ step, index }) => pawSessionsDone(progress, step.key, id) > index,
   ).length
   const exit = () => navigate('/belajar')
   const guestBlocked = !admin && auth.status === 'guest' && progress.guestLessonUsed
-  if (!current || !step || !session) return <NotReady message={mastered} action={next} />
+  if (!current || !step || !session)
+    return (
+      <NotReady
+        message={mastered}
+        action={next}
+        secondary={next ? { label: t.summary.backToMap, onClick: exit } : undefined}
+      />
+    )
   if (step.key === 'review' && !admin && !pawReviewReady(progress, undefined, id))
     return <NotReady message={copy.wait} />
   if (result) {

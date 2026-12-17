@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Modal } from '@/components/ui'
 import type { LetterScript } from '@/domain/letters'
+import { useGuestGate } from '@/hooks/useGuestGate'
 import { useLetterOffer } from '@/hooks/useLetters'
 import { reducedMotion } from '@/lib/motion'
 import { progressService } from '@/services'
@@ -25,6 +26,7 @@ type Stage = 'offer' | 'opening' | 'reading'
 export function LetterOffer({ ready }: { ready: boolean }) {
   const offer = useLetterOffer()
   const navigate = useNavigate()
+  const { blocked: guestBlocked, go, prompt: guestPrompt } = useGuestGate()
   const [shown, setShown] = useState(false)
   const [stage, setStage] = useState<Stage>('offer')
   // Surat yang sedang dibuka tetap dipegang di sini: begitu `openLetter` dipanggil, tawarannya hilang.
@@ -35,7 +37,7 @@ export function LetterOffer({ ready }: { ready: boolean }) {
   useEffect(() => {
     if (!ready || !pending || current || shown) return
     const offerWhenClear = () => {
-      if (document.querySelector('dialog[open]')) return
+      if (document.querySelector('dialog[open], [data-overlay-open]')) return
       observer.disconnect()
       setShown(true)
     }
@@ -46,7 +48,7 @@ export function LetterOffer({ ready }: { ready: boolean }) {
           subtree: true,
           childList: true,
           attributes: true,
-          attributeFilter: ['open'],
+          attributeFilter: ['open', 'data-overlay-open'],
         })
         offerWhenClear()
       },
@@ -61,7 +63,7 @@ export function LetterOffer({ ready }: { ready: boolean }) {
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const target = current ?? offer
-  if (!target) return null
+  if (!target) return guestPrompt
 
   const name = target.sender === 'bersama' ? t.letters.together : t.mascots[target.sender].name
   const place = t.letters.places[target.place] ?? target.place
@@ -74,6 +76,12 @@ export function LetterOffer({ ready }: { ready: boolean }) {
 
   const open = () => {
     if (!offer || stage !== 'offer') return
+    if (guestBlocked) {
+      postponed.add(offer.id)
+      setShown(false)
+      go(`/surat/${offer.id}`)
+      return
+    }
     setCurrent(offer)
     void progressService.openLetter(offer.id)
     if (reducedMotion()) {
@@ -92,7 +100,7 @@ export function LetterOffer({ ready }: { ready: boolean }) {
 
   if (stage === 'reading' && current) {
     return (
-      <div className={letter.overlay}>
+      <div className={letter.overlay} data-overlay-open="">
         <LetterFlow
           letter={current}
           entrance="unfold"
@@ -107,40 +115,43 @@ export function LetterOffer({ ready }: { ready: boolean }) {
   }
 
   return (
-    <Modal
-      open={shown && ready && (pending || current !== null)}
-      onClose={stage === 'offer' ? later : undefined}
-      showClose={false}
-      className={styles.letterPop}
-      title={t.letters.from(name)}
-      illustration={
-        <button
-          type="button"
-          className={styles.envelopeButton}
-          // Pintasan untuk ketukan; pembaca layar memakai tombol Buka surat di bawahnya.
-          aria-hidden="true"
-          tabIndex={-1}
-          onClick={open}
-        >
-          <Envelope
-            sender={target.sender}
-            opening={stage === 'opening'}
-            float={stage === 'offer'}
-          />
-        </button>
-      }
-      actions={
-        <>
-          <Button block variant="primary" onClick={open} disabled={stage !== 'offer'}>
-            {t.letters.open}
-          </Button>
-          <Button block variant="ghost" onClick={later} disabled={stage !== 'offer'}>
-            {t.letters.later}
-          </Button>
-        </>
-      }
-    >
-      <p className={styles.letterKicker}>{t.letters.sentFrom(place)}</p>
-    </Modal>
+    <>
+      <Modal
+        open={shown && ready && (pending || current !== null)}
+        onClose={stage === 'offer' ? later : undefined}
+        showClose={false}
+        className={styles.letterPop}
+        title={t.letters.from(name)}
+        illustration={
+          <button
+            type="button"
+            className={styles.envelopeButton}
+            // Pintasan untuk ketukan; pembaca layar memakai tombol Buka surat di bawahnya.
+            aria-hidden="true"
+            tabIndex={-1}
+            onClick={open}
+          >
+            <Envelope
+              sender={target.sender}
+              opening={stage === 'opening'}
+              float={stage === 'offer'}
+            />
+          </button>
+        }
+        actions={
+          <>
+            <Button block variant="primary" onClick={open} disabled={stage !== 'offer'}>
+              {t.letters.open}
+            </Button>
+            <Button block variant="ghost" onClick={later} disabled={stage !== 'offer'}>
+              {t.letters.later}
+            </Button>
+          </>
+        }
+      >
+        <p className={styles.letterKicker}>{t.letters.sentFrom(place)}</p>
+      </Modal>
+      {guestPrompt}
+    </>
   )
 }

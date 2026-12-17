@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ComponentProps } from 'react'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Card, Icon, ProgressBar } from '@/components/ui'
 import { assessmentEvidence } from '@/domain/assessment'
@@ -25,6 +25,7 @@ interface AssessmentSummaryProps {
   gold?: boolean
   trophy?: boolean
   nextLabel?: string
+  gradeTyped?: ComponentProps<typeof LessonPlayer>['gradeTyped']
   onRetry: () => void
   onMap: () => void
 }
@@ -43,6 +44,7 @@ export function AssessmentSummary({
   gold = false,
   trophy = false,
   nextLabel,
+  gradeTyped,
   onRetry,
   onMap,
 }: AssessmentSummaryProps) {
@@ -172,6 +174,7 @@ export function AssessmentSummary({
           mode="review"
           centerExercises
           retryMistakes={false}
+          gradeTyped={gradeTyped}
           label={t.assessment.practice}
           onExit={() => setReviewing(false)}
           onFinish={() => {

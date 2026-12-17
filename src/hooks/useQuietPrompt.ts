@@ -23,7 +23,7 @@ export function useQuietPrompt(
     const blocked = () =>
       rewardPresentationActive() ||
       document.visibilityState !== 'visible' ||
-      document.querySelector('dialog[open]') !== null
+      document.querySelector('dialog[open], [data-overlay-open]') !== null
     const delay = rewardPresentationJustEnded() ? 75 : 1000
     let wasBlocked: boolean | undefined
     const reconsider = () => {
@@ -41,7 +41,7 @@ export function useQuietPrompt(
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ['open'],
+      attributeFilter: ['open', 'data-overlay-open'],
     })
     document.addEventListener('visibilitychange', reconsider)
     reconsider()

@@ -100,6 +100,7 @@ function wordFormat(
   available: (format: WordFormat) => boolean,
 ): WordFormat | undefined {
   const katakana = hiraganaToKatakana(item.jp) === item.jp
+  const mixedKana = /[ァ-ヶー]/.test(item.jp) && /[ぁ-ゖ]/.test(item.jp)
   const listen = Boolean(voiced?.(item.audioText)) && !isOneMora(item.audioText)
   const options: WordFormat[] =
     level <= 1
@@ -109,7 +110,7 @@ function wordFormat(
         : [
             'pick',
             ...(listen ? (['listen'] as const) : []),
-            ...(katakana ? [] : (['type'] as const)),
+            ...(katakana || mixedKana ? [] : (['type'] as const)),
           ]
   const usable = options.filter(available)
   return usable[Math.floor(Math.random() * usable.length)]

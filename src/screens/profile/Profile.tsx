@@ -200,10 +200,12 @@ export function Profile() {
     return (!pawCity || cityVisible(pawCity)) && pawEvidence(progress, 'palm', paw.id)
   }).length
   const calendar = calendarDays(stats.today)
-  const active = (day: string) =>
-    (user?.history[day]?.lessons ?? 0) + (user?.history[day]?.reviews ?? 0) > 0
+  const active = (day: string) => user?.history[day] !== undefined
   const activeDays = calendar.filter(active).length
-  const earned = BADGE_IDS.filter((id) => user?.badges[id] !== undefined)
+  const earned = BADGE_IDS.filter(
+    (id) =>
+      user?.badges[id] !== undefined && (id !== 'lulus-simulasi-n2' || simulationReleased('N2')),
+  )
   const isFreshBadge = (id: BadgeId) => {
     const earnedAt = user?.badges[id]
     return earnedAt !== undefined && stats.now - earnedAt < FRESH_BADGE_MS
