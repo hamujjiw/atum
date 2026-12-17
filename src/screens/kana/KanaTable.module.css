@@ -12,13 +12,15 @@
 }
 
 .drillRow {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
 .drillRow > button {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: max-content;
   padding-inline: var(--space-2);
   font-size: var(--type-caption);
   line-height: var(--type-caption-leading);
@@ -256,6 +258,14 @@
   text-align: left;
 }
 
+.exampleText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .exampleJp {
   font-size: var(--jp-base);
   line-height: 1.6;
@@ -399,7 +409,7 @@
 
 /* Kanvas menulis mengecil di layar pendek supaya tombol lanjut tetap terlihat tanpa gulir. */
 .write svg {
-  width: min(100%, 300px, max(180px, 100dvh - 450px));
+  width: min(100%, 300px, max(180px, 100 * var(--dvh) - 450px));
 }
 
 .writePair {

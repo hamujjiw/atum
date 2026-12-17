@@ -170,7 +170,7 @@ function armMarkup(
     mark = `<ellipse cx="${(stripeShift * 0.65).toFixed(1)}" cy="12.4" rx="3.4" ry="2.8" fill="${palette.stripe}" />`
   }
   return `<g transform="${tf}">
-    <path d="${shape}" fill="${palette.fur}" />
+    <path d="${shape}" fill="${palette.armColor ?? palette.fur}" />
     ${mark ? `<g clip-path="url(#${armClipId})">${mark}</g>` : ''}
     ${openStrokeOp > 0.02 ? `<path d="${openEdge}" fill="none" stroke="#4B4146" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="${openStrokeOp.toFixed(2)}" />` : ''}
   </g>`
@@ -237,14 +237,62 @@ function renderMarkings(
         bodyM += `<ellipse cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" rx="${sp.rx}" ry="${sp.ry}" fill="${palette.stripe}" transform="rotate(${sp.rot} ${p.x.toFixed(1)} ${p.y.toFixed(1)})" />`
       }
     }
-  } else if (
-    (palette.pattern === 'asli' && palette.mascot === 'mochi') ||
-    palette.pattern === 'bicolor'
-  ) {
+  } else if (palette.pattern === 'asli' && palette.mascot === 'mochi') {
     const hp = projH(50.3, 63.3, 4)
     headM = `<ellipse cx="${hp.x.toFixed(1)}" cy="${hp.y.toFixed(1)}" rx="37" ry="34.2" fill="${palette.stripe}" />`
     const bp = projB(-35.9, 196.9, 6)
     bodyM = `<ellipse cx="${bp.x.toFixed(1)}" cy="${bp.y.toFixed(1)}" rx="19.5" ry="17.2" fill="${palette.stripe}" />`
+  } else if (palette.pattern === 'bicolor') {
+    const hy = headYOff + pitchPx * 0.45
+    const mid = hCx + s * 42
+    const x0 = hCx - 86
+    const x1 = hCx + 86
+    const cut = 136 + hy
+    const eyeY = 122 + hy
+    const top = 36 + hy
+    const gap = 11 * Math.max(0.45, c)
+    headM = `<path d="M${x0.toFixed(1)} ${top.toFixed(1)} H${x1.toFixed(1)} V${cut.toFixed(1)} Q${(mid + 30).toFixed(1)} ${(cut + 3).toFixed(1)} ${(mid + gap * 1.5).toFixed(1)} ${(eyeY + 6).toFixed(1)} Q${(mid + gap * 0.7).toFixed(1)} ${(top + 60).toFixed(1)} ${mid.toFixed(1)} ${(top + 46).toFixed(1)} Q${(mid - gap * 0.7).toFixed(1)} ${(top + 60).toFixed(1)} ${(mid - gap * 1.5).toFixed(1)} ${(eyeY + 6).toFixed(1)} Q${(mid - 30).toFixed(1)} ${(cut + 3).toFixed(1)} ${x0.toFixed(1)} ${cut.toFixed(1)} Z" fill="${palette.stripe}" />`
+    const bpL = projB(-42, 196, 6)
+    const bpR = projB(44, 200, 6)
+    bodyM =
+      `<ellipse cx="${bpL.x.toFixed(1)}" cy="${bpL.y.toFixed(1)}" rx="24" ry="26" fill="${palette.stripe}" transform="rotate(8 ${bpL.x.toFixed(1)} ${bpL.y.toFixed(1)})" />` +
+      `<ellipse cx="${bpR.x.toFixed(1)}" cy="${bpR.y.toFixed(1)}" rx="22" ry="24" fill="${palette.stripe}" transform="rotate(-8 ${bpR.x.toFixed(1)} ${bpR.y.toFixed(1)})" />`
+  } else if (palette.pattern === 'tuxedo') {
+    const mx = hCx + s * 56
+    const my = 141 + headYOff + pitchPx * 0.85
+    const mrx = Math.max(9, 26 * Math.max(0.45, c))
+    headM =
+      `<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${mrx.toFixed(1)}" ry="15" fill="#FFFDF8" />` +
+      `<ellipse cx="${mx.toFixed(1)}" cy="${(my + 22).toFixed(1)}" rx="${(mrx * 1.15).toFixed(1)}" ry="13" fill="#FFFDF8" />`
+  } else if (palette.pattern === 'tabby') {
+    const mx = hCx + s * 56
+    const mrx = Math.max(8, 22 * Math.max(0.45, c))
+    headM = `<ellipse cx="${mx.toFixed(1)}" cy="${(138 + headYOff + pitchPx * 0.85).toFixed(1)}" rx="${mrx.toFixed(1)}" ry="13" fill="${palette.belly}" />`
+    for (const side of [-1, 1] as const) {
+      const c1 = projH(side * 66, 126, 8)
+      const c1e = projH(side * 48, 129, 24)
+      const c2 = projH(side * 65, 138, 8)
+      const c2e = projH(side * 50, 141, 24)
+      const b1 = projH(side * 40, 74, 24)
+      const b2 = projH(side * 28, 92, 34)
+      if (c1.z > -20) {
+        headM += `<path d="M${c1.x.toFixed(1)} ${c1.y.toFixed(1)} L${c1e.x.toFixed(1)} ${c1e.y.toFixed(1)} M${c2.x.toFixed(1)} ${c2.y.toFixed(1)} L${c2e.x.toFixed(1)} ${c2e.y.toFixed(1)}" fill="none" stroke="${palette.stripe}" stroke-width="3.4" stroke-linecap="round" />`
+      }
+      if (b1.z > -10) {
+        headM += `<path d="M${b1.x.toFixed(1)} ${b1.y.toFixed(1)} L${b2.x.toFixed(1)} ${b2.y.toFixed(1)}" fill="none" stroke="${palette.stripe}" stroke-width="3.4" stroke-linecap="round" />`
+      }
+      for (const [by, len] of [
+        [192, 18],
+        [206, 20],
+        [220, 16],
+      ] as const) {
+        const s1 = projB(side * 48, by, 6)
+        const s2 = projB(side * (48 - len), by + 5, 22)
+        if (s1.z > -18) {
+          bodyM += `<path d="M${s1.x.toFixed(1)} ${s1.y.toFixed(1)} L${s2.x.toFixed(1)} ${s2.y.toFixed(1)}" fill="none" stroke="${palette.stripe}" stroke-width="4.2" stroke-linecap="round" />`
+        }
+      }
+    }
   } else if (palette.pattern === 'calico') {
     const hpL = projH(-44, 70, 8)
     const hpR = projH(50, 66, 6)
@@ -803,6 +851,9 @@ export function CatRig2D({
 
       q('blush-l-fill')?.setAttribute('opacity', face.blushOp.toFixed(2))
       q('blush-r-fill')?.setAttribute('opacity', face.blushOp.toFixed(2))
+      const hashOp = Math.min(1, face.blushOp).toFixed(2)
+      q('blush-l-hash')?.setAttribute('opacity', hashOp)
+      q('blush-r-hash')?.setAttribute('opacity', hashOp)
 
       const placeFace = (slot: string, azDeg: number, yBase: number, R: number, extraScale = 1) => {
         const node = q(slot)
@@ -1219,6 +1270,7 @@ export function CatRig2D({
                         opacity="0.65"
                       />
                       <path
+                        data-s="blush-l-hash"
                         d="M-5.5 -4l-2.5 8M0.5 -4l-2.5 8M6.5 -4l-2.5 8"
                         fill="none"
                         stroke="#E48A99"
@@ -1238,6 +1290,7 @@ export function CatRig2D({
                         opacity="0.65"
                       />
                       <path
+                        data-s="blush-r-hash"
                         d="M-5.5 -4l-2.5 8M0.5 -4l-2.5 8M6.5 -4l-2.5 8"
                         fill="none"
                         stroke="#E48A99"

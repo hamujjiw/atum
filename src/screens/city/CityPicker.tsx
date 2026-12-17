@@ -130,9 +130,7 @@ export function CityPicker() {
           const open = openId === city.meta.id
           const paws = pawsOfCity(city.meta.id)
           const pawsDone = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
-          const usePaws =
-            paws.length > 0 &&
-            pawsDone / paws.length >= city.unitsDone / Math.max(1, city.unitsTotal)
+          const usePaws = paws.length > 0 && (pawsDone > 0 || city.unitsDone === 0)
           const total = usePaws ? paws.length : city.unitsTotal
           const completed = usePaws ? pawsDone : city.unitsDone
           const fraction = completed / Math.max(1, total)

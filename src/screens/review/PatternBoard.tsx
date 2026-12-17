@@ -6,6 +6,7 @@ import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { HintText } from '@/components/exercises/HintText'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
+import { hasKanji } from '@/domain/hints'
 import {
   isPatternLearned,
   loadPatternDetail,
@@ -25,6 +26,78 @@ import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import styles from './PatternBoard.module.css'
 
+const KANA_RUBY = { romaji: false, furigana: true } as const
+const JP_RUN = /([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー〜]+)/u
+
+function withJp(text: string) {
+  return text.split(JP_RUN).map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
+}
+
+function JpPart({ text }: { text: string }) {
+  return hasKanji(text) ? (
+    <HintText text={text} reading={KANA_RUBY} hints={false} />
+  ) : (
+    <Jp>{text}</Jp>
+  )
+}
+
+function marked(text: string) {
+  return text.split(/\[(.+?)\]/).map((part, index) =>
+    index % 2 ? (
+      <mark key={index}>
+        <JpPart text={part} />
+      </mark>
+    ) : (
+      part && <JpPart key={index} text={part} />
+    ),
+  )
+}
+
+function PatternBody({ body }: { body: string }) {
+  const lines = body.split('\n').filter((line) => line.trim().length > 0)
+  if (lines.length === 0) return null
+  return (
+    <div className={styles.rules}>
+      {lines.map((line, index) => {
+        const match = /^([^:]*):\s*(.+)$/.exec(line)
+        const [, label = '', value = ''] = match ?? []
+        const arrow = /^(.+?)\s*→\s*(.+)$/.exec(value)
+        if (!match || (!arrow && /[A-Za-z]/.test(value))) {
+          return (
+            <p key={index} className={styles.detailBody}>
+              {withJp(line.replace(/\[(.+?)\]/g, '$1'))}
+            </p>
+          )
+        }
+        let shown = <span lang="ja">{marked(value)}</span>
+        if (arrow) {
+          const [, from = '', to = ''] = arrow
+          let same = 0
+          while (same < from.length && from[same] === to[same]) same++
+          const tail = to.includes('[')
+            ? to
+            : same < to.length
+              ? `${to.slice(0, same)}[${to.slice(same)}]`
+              : to
+          shown = (
+            <>
+              <JpPart text={from.replace(/[[\]]/g, '')} />
+              <Icon name="chevronRight" size={16} strokeWidth={3} />
+              <span lang="ja">{marked(tail)}</span>
+            </>
+          )
+        }
+        return (
+          <dl key={index} className={styles.ruleRow}>
+            <dt>{withJp(label)}</dt>
+            <dd>{shown}</dd>
+          </dl>
+        )
+      })}
+    </div>
+  )
+}
+
 /**
  * Rangkuman pola tata bahasa yang sudah dipelajari di dalam Tab Ulangan:
  * dikelompokkan per kota dan Paw, dapat dicari, dengan lembar detail berisi rumus, penjelasan,
@@ -40,7 +113,11 @@ export function PatternBoard() {
   const [query, setQuery] = useState('')
   const [showUpcoming, setShowUpcoming] = useState(false)
   const [open, setOpen] = useState<PawPattern | null>(null)
-  const [loaded, setLoaded] = useState<{ id: string; detail: PawPatternDetail | null } | null>(null)
+  const [loaded, setLoaded] = useState<{
+    id: string
+    detail: PawPatternDetail | null
+    failed?: boolean
+  } | null>(null)
 
   const learnedCities = useMemo(() => {
     const cities = new Set<string>()
@@ -69,14 +146,19 @@ export function PatternBoard() {
   useEffect(() => {
     if (!open) return
     let alive = true
-    void loadPatternDetail(open).then((result) => {
-      if (!alive) return
-      setLoaded({ id: open.id, detail: result })
-      if (result?.examples.length) {
-        audioService.preload(result.examples.map((ex) => ex.jp))
-        if (autoAudio) audioService.play(result.examples[0]!.jp)
-      }
-    })
+    void loadPatternDetail(open)
+      .then((result) => {
+        if (!alive) return
+        setLoaded({ id: open.id, detail: result })
+        if (result?.examples.length) {
+          audioService.preload(result.examples.map((ex) => ex.jp))
+          if (autoAudio) audioService.play(result.examples[0]!.jp)
+        }
+      })
+      .catch(() => {
+        if (!alive) return
+        setLoaded({ id: open.id, detail: null, failed: true })
+      })
     return () => {
       alive = false
       audioService.stop()
@@ -84,6 +166,7 @@ export function PatternBoard() {
   }, [open, autoAudio])
 
   const detail = open && loaded?.id === open.id ? loaded.detail : null
+  const loadFailed = open !== null && loaded?.id === open.id && loaded.failed === true
   const loading = open !== null && loaded?.id !== open.id
 
   const needle = query.trim().toLowerCase()
@@ -243,8 +326,17 @@ export function PatternBoard() {
               <Jp className={styles.heroFormula}>{open.title}</Jp>
               {detail?.use?.[locale] && <p className={styles.useNote}>{detail.use[locale]}</p>}
             </div>
-            <p className={styles.detailBody}>{detail?.body?.[locale] || open.reason[locale]}</p>
+            {detail?.body?.[locale] ? (
+              <PatternBody body={detail.body[locale]} />
+            ) : (
+              <p className={styles.detailBody}>{open.reason[locale]}</p>
+            )}
             {loading && <p className={page.small}>{t.patterns.loadingExamples}</p>}
+            {loadFailed && (
+              <p role="alert" className={page.small}>
+                {t.lesson.loadFailed}
+              </p>
+            )}
             {!loading && detail && detail.examples.length > 0 && (
               <div className={styles.examplesBox}>
                 <h3 className={styles.examplesTitle}>{t.patterns.examplesTitle}</h3>
