@@ -621,7 +621,8 @@ export function buildKanaFlashDeck(
   const learned = learnedCells.flatMap((cell) => dictionary[cell.id] ?? [])
   if (learned.length < KANA_FLASH_MIN) return []
   const readable = new Map(learnedCells.map((cell) => [cell.kana, cell.id]))
-  const words = collectReadableWords(readable, dictionary)
+  // Acak kata pendek supaya selipan tiap soal ke-4 tidak selalu mulai dari daftar pemula yang sama.
+  const words = shuffle(collectReadableWords(readable, dictionary))
   const deck: ChoiceQuestion[] = []
   let round = 0
   let wordIndex = 0

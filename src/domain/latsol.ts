@@ -36,6 +36,10 @@ export const isLatsolLevel = (value: string | undefined): value is LatsolLevel =
 export const latsolUnit = (level: LatsolLevel, type: LatsolType) =>
   `latsol-${level.toLowerCase()}-${type}`
 
+/** Benih acak per level, jenis, dan akun agar urutan set antar pengguna berbeda tetapi tetap rolling penuh per akun. */
+export const latsolSeed = (level: LatsolLevel, type: LatsolType, account?: string) =>
+  account ? `${level}-${type}:${account}` : `${level}-${type}`
+
 const SET_PREFIX = 's'
 
 /**

@@ -3,7 +3,7 @@ import { expect, test, type Page } from './base.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
-import { latsolSet, type LatsolContent } from '../../src/domain/latsol.ts'
+import { latsolSeed, latsolSet, type LatsolContent } from '../../src/domain/latsol.ts'
 import latsolN5Json from '../../content/latsol-n5.json' with { type: 'json' }
 import { fakeSupabase } from './fakeSupabase.ts'
 
@@ -208,7 +208,8 @@ test('latsol: skor >= 70% menampilkan kartu dukungan Feed Atum, skor < 70% tidak
   state.auth = { status: 'linked', provider: 'email' }
   await seedAccount(page, state)
   const latsolN5 = latsolN5Json as unknown as LatsolContent
-  const set0 = latsolSet(latsolN5.pools.kosakata, 0, 'N5-kosakata')
+  const seed = latsolSeed('N5', 'kosakata', String(state.user!.createdAt))
+  const set0 = latsolSet(latsolN5.pools.kosakata, 0, seed)
 
   // Skor 8/10 (80% >= 70%): kartu dukungan Feed Atum tampil di bawah tombol utama.
   await page.goto('/ujian/latsol/n5/kosakata')
@@ -227,7 +228,7 @@ test('latsol: skor >= 70% menampilkan kartu dukungan Feed Atum, skor < 70% tidak
   await expect(page).toHaveURL('/feed-atum')
 
   // Skor 3/10 (30% < 70%): kartu dukungan tidak muncul.
-  const set1 = latsolSet(latsolN5.pools.kosakata, 1, 'N5-kosakata')
+  const set1 = latsolSet(latsolN5.pools.kosakata, 1, seed)
   await page.goto('/ujian/latsol/n5/kosakata')
   for (let i = 0; i < set1.length; i += 1) {
     await atQuestion(page, i + 1)
@@ -298,4 +299,20 @@ test.describe('admin', () => {
     await atQuestion(page, 1)
     await answer(page)
   })
+})
+
+test('latsol: dua akun mendapat urutan set pertama berbeda sambil tetap menghabiskan bank tanpa kembar', () => {
+  const pool = (latsolN5Json as unknown as LatsolContent).pools.tatabahasa
+  const a0 = latsolSet(pool, 0, latsolSeed('N5', 'tatabahasa', 'akun-a')).map((q) => q.id)
+  const b0 = latsolSet(pool, 0, latsolSeed('N5', 'tatabahasa', 'akun-b')).map((q) => q.id)
+  expect(a0).not.toEqual(b0)
+
+  const seen = new Set<string>()
+  const totalSets = Math.ceil(pool.length / 10)
+  for (let i = 0; i < totalSets; i += 1) {
+    const ids = latsolSet(pool, i, latsolSeed('N5', 'tatabahasa', 'akun-a')).map((q) => q.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    ids.forEach((id) => seen.add(id))
+  }
+  expect(seen.size).toBe(pool.length)
 })

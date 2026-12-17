@@ -16,6 +16,7 @@ import {
   isLatsolLevel,
   isLatsolType,
   latsolAttempt,
+  latsolSeed,
   latsolSet,
   latsolUnit,
   nextLatsolSet,
@@ -77,13 +78,14 @@ function LatsolPlayer({
   const navigate = useNavigate()
   const location = useLocation()
   const origin = (location.state as { from?: string } | null)?.from ?? '/ujian/jlpt'
-  const { auth, progress } = useAppState()
+  const { auth, user, progress } = useAppState()
   const admin = useAdmin()
   const [askLogin, setAskLogin] = useState(false)
   const [number, setNumber] = useState(() => nextLatsolSet(progress.units[latsolUnit(level, type)]))
+  const account = auth.uid ?? (user?.createdAt ? String(user.createdAt) : '')
   const questions = useMemo(
-    () => latsolSet(pool, number, `${level}-${type}`),
-    [pool, number, level, type],
+    () => latsolSet(pool, number, latsolSeed(level, type, account)),
+    [pool, number, level, type, account],
   )
   const [answers, setAnswers] = useState<number[]>([])
   const [index, setIndex] = useState(0)

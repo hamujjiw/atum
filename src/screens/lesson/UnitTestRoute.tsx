@@ -33,13 +33,15 @@ export function UnitTestRoute() {
   const [search] = useSearchParams()
   const skip = search.get('lompat') === '1'
   const navigate = useNavigate()
-  const paw = isPawId(unitId) ? pawSkipExam(unitId) : null
+  const [attempt, setAttempt] = useState(0)
+  // Ambil sampel baru dari seluruh bank Paw setiap kali pengguna mencoba ulang tes lompat.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const paw = useMemo(() => (isPawId(unitId) ? pawSkipExam(unitId) : null), [unitId, attempt])
   const meta = paw ? pawMeta(unitId) : findUnit(course, unitId)
   const unit = useAsync(
     () => (paw ? Promise.resolve(null) : contentService.getUnit(unitId)),
     [unitId],
   )
-  const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
   const [result, setResult] = useState<PlayerResult | null>(null)

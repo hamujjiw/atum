@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
@@ -25,6 +25,17 @@ import { phaseTarget, practiceOpen, type PhaseExamTarget } from './phaseTarget'
  * menentukan kelulusan dan berjeda 24 jam setelah gagal; yang sudah lulus, sedang berjeda, atau dibuka sebagai
  * latihan tidak mengubah progres.
  */
+const PRACTICE_KEY = (examId: string) => `atum:phase-practice:${examId}`
+
+function readPracticeOffset(examId: string): number {
+  try {
+    const raw = Number(window.localStorage.getItem(PRACTICE_KEY(examId)))
+    return Number.isInteger(raw) && raw >= 0 ? raw : 0
+  } catch {
+    return Math.floor(Math.random() * 1_000_000)
+  }
+}
+
 export function PhaseExam({
   target,
   practice,
@@ -38,6 +49,16 @@ export function PhaseExam({
   const { progress } = useAppState()
   const [state] = useState(() => phaseExamState(progress.units[target.examId], Date.now()))
   const official = !practice && state.official
+  // Mode latihan tidak menambah riwayat resmi, jadi simpan penghitung lokal agar tiap buka latihan mendapat set baru.
+  const [practiceOffset] = useState(() => (official ? 0 : readPracticeOffset(target.examId)))
+  useEffect(() => {
+    if (official) return
+    try {
+      window.localStorage.setItem(PRACTICE_KEY(target.examId), String(practiceOffset + 1))
+    } catch {
+      // Penyimpanan lokal tidak tersedia (mode privat): fallback acak sudah dipakai saat membaca.
+    }
+  }, [official, practiceOffset, target.examId])
   const rule = target.kind === 'city' ? CITY_RULE : STAGE_RULE
   const [reward, setReward] = useState<ExamReward | null>(null)
   const [started] = useState(() => Date.now())
@@ -48,9 +69,14 @@ export function PhaseExam({
     questions: Question[]
   } | null>(null)
   const [celebrating, setCelebrating] = useState(false)
+  const seed = official
+    ? state.attempts.length < 20
+      ? state.attempts.length
+      : (state.attempts.at(-1)?.at ?? state.attempts.length)
+    : state.attempts.length + 1 + practiceOffset
   const sections: ExamSection[] = useMemo(
-    () => phaseExam(target.pawIds, target.kind, state.attempts.length),
-    [target, state.attempts.length],
+    () => phaseExam(target.pawIds, target.kind, seed),
+    [target, seed],
   )
   if (!sections.length) return <Navigate to={back} replace />
   if (celebrating && celebration)
@@ -127,7 +153,7 @@ export function PracticeExamRoute() {
   const { progress } = useAppState()
   if (!target || !practiceOpen(progress, target, Number(stageId)))
     return <Navigate to="/ulangan" replace />
-  return <PhaseExam target={target} practice back="/ulangan" />
+  return <PhaseExam key={target.examId} target={target} practice back="/ulangan" />
 }
 
 /**
@@ -139,6 +165,13 @@ export function StageExamSwitch() {
   const [search] = useSearchParams()
   const target = phaseTarget(Number(stageId))
   if (target?.kind === 'city')
-    return <PhaseExam target={target} practice={search.has('latihan')} back="/belajar" />
+    return (
+      <PhaseExam
+        key={target.examId}
+        target={target}
+        practice={search.has('latihan')}
+        back="/belajar"
+      />
+    )
   return <StageExamRoute />
 }

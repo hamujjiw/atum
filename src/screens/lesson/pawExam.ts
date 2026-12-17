@@ -419,13 +419,26 @@ export const pawExams: Record<string, ExamContent> = Object.fromEntries(
  * Tes lompat satu Paw dari lembar unit (Keputusan bagian 1, Lompat unit): soal dengar dengan bantuan dan soal baca
  * tanpa bantuan, hanya dari langkah Paw itu sendiri.
  */
-export function pawSkipExam(pawId: string): ExamContent | null {
+function pickRandom<T>(list: readonly T[], count: number, random: () => number): T[] {
+  const copy = [...list]
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j]!, copy[i]!]
+  }
+  return copy.slice(0, count)
+}
+
+export function pawSkipExam(pawId: string, random: () => number = Math.random): ExamContent | null {
   const pool = pools.get(pawId)
   if (!pool) return null
+  const listen = pickRandom(pool.listen, 6, random)
+  const seen = new Set(listen.map(sentenceOf))
+  const uniqueRead = pool.read.filter((question) => !seen.has(sentenceOf(question)))
+  const read = pickRandom(uniqueRead, 6, random).map(bare)
   return {
     id: `${pawId}:lompat`,
     passScore: PASS,
-    questions: onceEach([...pool.listen.slice(0, 6), ...pool.read.slice(0, 6).map(bare)]),
+    questions: onceEach([...listen, ...read]),
   }
 }
 
