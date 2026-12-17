@@ -58,7 +58,7 @@ jobs:
           )"
           export PGPASSFILE
           # Saat memulihkan, ikuti docs/Backup_Supabase.md (nonaktifkan sementara 4 trigger rate-limit
-          # dalam satu transaksi psql -v ON_ERROR_STOP=1 --single-transaction agar created_at historis terjaga).
+          # dalam satu transaksi psql -v ON_ERROR_STOP=1 --single-transaction -f - agar created_at historis terjaga).
           /usr/lib/postgresql/17/bin/pg_dump \
             --no-owner --no-privileges --data-only --column-inserts \
             --table=public.profiles \
