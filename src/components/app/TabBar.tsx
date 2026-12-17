@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useMatch } from 'react-router'
 import { Icon } from '@/components/ui'
 import { kanaPassed } from '@/domain/kanaGate'
 import { useKanaLock } from '@/hooks/useKanaLock'
-import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
+import { useLearnedView } from '@/hooks/useAdmin'
 import { useLetters } from '@/hooks/useLetters'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -33,9 +33,8 @@ export function NavItems({
 }) {
   const { due } = useStats()
   const { srs, progress } = useLearnedView()
-  const admin = useAdmin()
   const showKanaLock = useKanaLock()
-  const locked = !admin && !kanaPassed(progress.kana)
+  const locked = !kanaPassed(progress.kana)
   const { pathname, search } = useLocation()
   const onLearn = Boolean(useMatch('/belajar/*'))
   const onProfile = Boolean(useMatch('/profil/*'))
