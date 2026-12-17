@@ -1,4 +1,14 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from './base.ts'
+import { ticketId } from '../../src/domain/city.ts'
+import {
+  coursePawReady,
+  kyotoPawUnlocked,
+  nextPaw,
+  osakaPawCourse,
+  pawCourse,
+} from '../../src/domain/pawCourse.ts'
+import { emptyProgress } from '../../src/domain/progressModel.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 
 const SHOTS = process.env.OSAKA_SHOTS
@@ -158,4 +168,47 @@ test('Osaka: surat Osaka dan surat Okayama masing-masing terbuka dengan id sendi
       page.locator('[data-letter-paper]').getByText(place, { exact: true }),
     ).toBeVisible()
   }
+})
+
+test('Osaka: urutan Paw dan paw-index.json terurut numerik sehingga tiket dan gerbang Kyoto akurat', () => {
+  const rawIndex = JSON.parse(
+    readFileSync(new URL('../../content/paw-index.json', import.meta.url), 'utf8'),
+  ) as { paws: { id: string }[] }
+  const rawNums = rawIndex.paws.map((paw) => Number(paw.id.slice('paw-'.length)))
+  for (let i = 1; i < rawNums.length; i += 1) {
+    expect(rawNums[i]!).toBeGreaterThan(rawNums[i - 1]!)
+  }
+  const nums = pawCourse.map((paw) => Number(paw.id.slice('paw-'.length)))
+  for (let i = 1; i < nums.length; i += 1) {
+    expect(nums[i]!).toBeGreaterThan(nums[i - 1]!)
+  }
+  expect(osakaPawCourse.map((paw) => paw.id)).toEqual(
+    Array.from({ length: 24 }, (_, i) => `paw-${97 + i}`),
+  )
+  expect(nextPaw('paw-96')?.id).toBe('paw-97')
+  expect(nextPaw('paw-99')?.id).toBe('paw-100')
+  expect(nextPaw('paw-120')?.id).toBe('paw-121')
+
+  // Lulus tiket Osaka harus membuka paw-97, bukan paw-100.
+  const viaTicket = emptyProgress()
+  viaTicket.units[ticketId('osaka')] = { status: 'completed' }
+  expect(
+    coursePawReady(
+      osakaPawCourse.find((p) => p.id === 'paw-97')!,
+      viaTicket,
+    ),
+  ).toBe(true)
+  expect(
+    coursePawReady(
+      osakaPawCourse.find((p) => p.id === 'paw-100')!,
+      viaTicket,
+    ),
+  ).toBe(false)
+
+  // Kyoto baru terbuka setelah paw-120 lulus, bukan paw-99.
+  const at99 = emptyProgress()
+  at99.lessons['paw-99:palm'] = { ...PALM_DONE }
+  expect(kyotoPawUnlocked(at99)).toBe(false)
+  at99.lessons['paw-120:palm'] = { ...PALM_DONE }
+  expect(kyotoPawUnlocked(at99)).toBe(true)
 })

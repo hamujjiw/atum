@@ -28,7 +28,10 @@ def summary(paw):
 
 
 def write_index(root):
-    names = sorted(name for name in os.listdir(root) if re.fullmatch(r'paw-\d+\.json', name) and int(name[4:-5]) >= 3)
+    names = sorted(
+        (name for name in os.listdir(root) if re.fullmatch(r'paw-\d+\.json', name) and int(name[4:-5]) >= 3),
+        key=lambda name: int(name[4:-5]),
+    )
     paws = []
     for name in names:
         with open(os.path.join(root, name), encoding='utf-8') as file:
