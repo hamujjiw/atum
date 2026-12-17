@@ -2660,55 +2660,55 @@ export const t = {
     finish: 'Mulai belajar',
     installStep: {
       title: 'Pasang di layar utama',
-      body: 'Buka atum langsung dari layar utama seperti aplikasi, lebih cepat dan lega.',
+      body: 'Buka atum langsung dari layar utama seperti aplikasi.',
       action: 'Pasang sekarang',
     },
     steps: [
       {
-        title: 'Jejak Paw & Kafe',
-        body: 'Ketuk jejak Paw yang menyala untuk mulai belajar, atau buka Kafe & Cerita di atas peta.',
+        title: 'Jejak Paw',
+        body: 'Mulai belajar dari Paw menyala atau mampir ke Kafe.',
       },
       {
         title: 'Papan Kota',
-        body: 'Setiap kota punya 24 Paw. Ketuk papan stasiun untuk lihat rute N5 sampai N3 atau pindah kota.',
+        body: 'Ketuk untuk lihat rute belajar atau pindah kota.',
       },
       {
-        title: 'Ulangan, Pola & JLPT',
-        body: 'Latih hafalan harian, rangkuman pola kalimat, latihan soal, hingga simulasi JLPT di sini.',
+        title: 'Ulangan & JLPT',
+        body: 'Latih hafalan, pola kalimat, dan simulasi JLPT.',
       },
       {
         title: 'Huruf & Kanji',
-        body: 'Kuasai Hiragana, Katakana, urutan goresan Kanji, serta baca papan jalan Jepang.',
+        body: 'Belajar Hiragana, Katakana, Kanji, dan papan jalan.',
       },
       {
         title: 'Koleksi Kata',
-        body: 'Semua kosakata yang sudah kamu pelajari tersimpan per kota lengkap dengan suara asli.',
+        body: 'Semua kosakatamu tersimpan rapi per kota dengan audio.',
       },
       {
         title: 'Profil & Lemari',
-        body: 'Cek kesiapan JLPT, lencana, cap stasiun, dan tukar koban jadi kostum.',
+        body: 'Cek progres JLPT dan tukar koban jadi kostum.',
       },
     ],
     kanaSteps: [
       {
         title: 'Gerbang Kana',
-        body: 'Mulai dari sini untuk kuasai Hiragana dan Katakana agar peta kota dan Paw terbuka.',
+        body: 'Kuasai Hiragana dan Katakana untuk membuka peta kota.',
       },
       {
-        title: 'Peta Kota & Paw',
-        body: 'Setelah Kana tuntas, perjalanan lintas kota Jepang dan jejak Paw aktif di tab Belajar.',
+        title: 'Peta Kota',
+        body: 'Rute kota Jepang terbuka di sini setelah Kana selesai.',
       },
       {
-        title: 'Ulangan, Pola & JLPT',
-        body: 'Latih hafalan harian, rangkuman pola kalimat, latihan soal, hingga simulasi JLPT di sini.',
+        title: 'Ulangan & JLPT',
+        body: 'Latih hafalan, pola kalimat, dan simulasi JLPT.',
       },
       {
         title: 'Koleksi Kata',
-        body: 'Semua kosakata per kota tersimpan rapi lengkap dengan audio asli.',
+        body: 'Semua kosakatamu tersimpan rapi per kota dengan audio.',
       },
       {
         title: 'Profil & Lemari',
-        body: 'Pantau kesiapan JLPT, lencana, cap stasiun, dan tukar koban jadi kostum.',
+        body: 'Cek progres JLPT dan tukar koban jadi kostum.',
       },
     ],
   },

@@ -409,51 +409,37 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
         )}
 
         <div className={styles.top}>
-          <div className={styles.progress} aria-label={t.tour.stepAria(safeIndex + 1, total)}>
-            <span className={styles.counter}>{t.tour.stepCounter(safeIndex + 1, total)}</span>
-            <span className={styles.dots} aria-hidden="true">
-              {steps.map((item, index) => (
-                <span
-                  key={item.target ?? 'install'}
-                  className={cx(
-                    styles.dot,
-                    index < safeIndex && styles.dotDone,
-                    index === safeIndex && styles.dotActive,
-                  )}
-                />
-              ))}
-            </span>
-          </div>
+          <span className={styles.counter} aria-label={t.tour.stepAria(safeIndex + 1, total)}>
+            {t.tour.stepCounter(safeIndex + 1, total)}
+          </span>
           <button type="button" className={styles.skip} onClick={onClose}>
             {t.tour.skip}
           </button>
         </div>
 
-        <div className={styles.head}>
-          <div className={styles.mascotWrap} aria-hidden="true">
-            <div className={styles.mascot}>
+        <div className={styles.content}>
+          <div className={styles.head}>
+            <div className={styles.mascotWrap} aria-hidden="true">
               <Cat
                 key={stepConfig.expression}
                 mascot="atum"
                 expression={stepConfig.expression}
-                size={52}
+                size={40}
                 label=""
               />
+              {isInstallStep && (
+                <span className={styles.installChip}>
+                  <Icon name="download" size={11} />
+                </span>
+              )}
             </div>
-            {isInstallStep && (
-              <span className={styles.installChip}>
-                <Icon name="download" size={13} />
-              </span>
-            )}
-          </div>
-          <div className={styles.copy}>
             <h2 id={titleId} className={styles.title}>
               {stepCopy.title}
             </h2>
-            <p id={bodyId} className={styles.body}>
-              {stepCopy.body}
-            </p>
           </div>
+          <p id={bodyId} className={styles.body}>
+            {stepCopy.body}
+          </p>
         </div>
 
         {isInstallStep ? (
@@ -476,7 +462,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
               >
                 {t.tour.back}
               </Button>
-              <Button variant="secondary" className={styles.actionBtn} onClick={onClose}>
+              <Button variant="ghost" className={styles.actionBtn} onClick={onClose}>
                 {t.tour.finish}
               </Button>
             </div>
@@ -485,7 +471,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
           <div className={styles.actions}>
             {safeIndex > 0 && (
               <Button
-                variant="secondary"
+                variant="ghost"
                 className={cx(styles.actionBtn, styles.backBtn)}
                 onClick={back}
               >
