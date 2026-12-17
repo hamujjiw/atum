@@ -9,7 +9,7 @@ declare const Deno: {
 
 const MAX_BODY_BYTES = 64 * 1024
 const MAX_INT4 = 2_147_483_647
-const MAX_PAST_MS = 24 * 60 * 60 * 1000
+const MIN_DONATION_MS = Date.UTC(2020, 0, 1)
 const MAX_FUTURE_MS = 5 * 60 * 1000
 const FETCH_TIMEOUT_MS = 10_000
 
@@ -229,12 +229,15 @@ async function handleRequest(req: Request): Promise<Response> {
   }
 
   let donatedAt = new Date().toISOString()
-  if (typeof payload.created_at === 'string') {
+  if (payload.created_at !== undefined && payload.created_at !== null) {
+    if (typeof payload.created_at !== 'string') {
+      return json({ error: 'Invalid timestamp' }, 400)
+    }
     const ts = Date.parse(payload.created_at)
     const now = Date.now()
-    // Pengiriman ulang tertunda (> 24 jam) tetap diterima dengan timestamp fallback `now`;
+    // Pertahankan tanggal asli donasi saat pengiriman webhook tertunda agar laporan bulanan tetap akurat;
     // perlindungan replay sudah dijamin oleh kunci unik `saweria_id` + verifikasi HMAC.
-    if (!Number.isNaN(ts) && now - ts <= MAX_PAST_MS && ts - now <= MAX_FUTURE_MS) {
+    if (Number.isFinite(ts) && ts >= MIN_DONATION_MS && ts - now <= MAX_FUTURE_MS) {
       donatedAt = new Date(ts).toISOString()
     }
   }

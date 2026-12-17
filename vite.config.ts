@@ -152,6 +152,8 @@ function swPrecache(): Plugin {
         .update(JSON.stringify(precache))
         .update('\0')
         .update(html)
+        .update('\0')
+        .update(sw)
         .digest('hex')
         .slice(0, 8)
       writeFileSync(
