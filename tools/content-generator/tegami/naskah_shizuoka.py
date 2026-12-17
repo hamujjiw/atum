@@ -115,3 +115,6 @@ dict(id='surat-sz8', limit='paw-192', stage=81, after='Shizuoka tahap peta 12', 
  reply=('モチさんへ', 'Jawab: bagaimana pengalamanmu di Shizuoka?', 'Answer: how was your experience in Shizuoka?',
         '静岡は、たのしかったです。', ['静岡は、とてもよかったです。', 'ありがとうございました。'])),
 ]
+
+from n2.ekstra_shizuoka import EXTRA_LETTERS as _EXTRA_LETTERS
+LETTERS_SHIZUOKA = sorted([*LETTERS_SHIZUOKA, *_EXTRA_LETTERS], key=lambda lt: int(lt['limit'].split('-')[1]))

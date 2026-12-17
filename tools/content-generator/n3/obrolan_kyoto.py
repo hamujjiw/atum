@@ -146,3 +146,6 @@ CHATS = [
           'Saling membantu itu penting.', 'Helping each other matters.', ['v-au']),
      ]),
 ]
+
+from n3.ekstra_kyoto import EXTRA_CHATS as _EXTRA_CHATS
+CHATS = sorted([*CHATS, *_EXTRA_CHATS], key=lambda c: int(c[0].split('-')[1]))

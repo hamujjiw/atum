@@ -11,9 +11,13 @@ import core
 from n3.kegiatan_osaka import Kamus, chat, story
 
 FIRST = 121
-ACTIVITY_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
+_LEGACY_LETTER_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
+ACTIVITY_STAGES = list(range(1, 13))
 # Tahap lama 42..49 (kartu kota Kyoto, n3/kota6.py) dipetakan berurutan ke tahap peta Paw yang punya kegiatan.
-LETTER_STAGE = {42 + i: k for i, k in enumerate(ACTIVITY_STAGES)}
+LETTER_STAGE = {
+    **{42 + i: k for i, k in enumerate(_LEGACY_LETTER_STAGES)},
+    **{6000 + k: k for k in ACTIVITY_STAGES if k not in _LEGACY_LETTER_STAGES},
+}
 CHAT_PAWS = [f'paw-{FIRST + 2 * (k - 1)}' for k in ACTIVITY_STAGES]
 STORY_PAWS = [f'paw-{FIRST + 2 * (k - 1) + 1}' for k in ACTIVITY_STAGES]
 LETTER_LIMIT = {sid: f'paw-{FIRST + 2 * k - 1}' for sid, k in LETTER_STAGE.items()}

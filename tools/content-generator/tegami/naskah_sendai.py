@@ -115,3 +115,6 @@ dict(id='surat-sd8', limit='paw-264', stage=89, after='Sendai tahap peta 12', se
  reply=('モチさんへ', 'Jawab: bagaimana perasaanmu setelah menuntaskan semua kota N2?', 'Answer: how do you feel after finishing all four N2 cities?',
         'とてもうれしいです。', ['達成感で胸がいっぱいです。', 'ありがとうございました。'])),
 ]
+
+from n2.ekstra_sendai import EXTRA_LETTERS as _EXTRA_LETTERS
+LETTERS_SENDAI = sorted([*LETTERS_SENDAI, *_EXTRA_LETTERS], key=lambda lt: int(lt['limit'].split('-')[1]))

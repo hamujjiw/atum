@@ -196,3 +196,6 @@ CHATS = [
           ['mo-kamawazu']),
      ]),
 ]
+
+from n2.ekstra_shizuoka import EXTRA_CHATS as _EXTRA_CHATS
+CHATS = sorted([*CHATS, *_EXTRA_CHATS], key=lambda c: int(c[0].split('-')[1]))

@@ -17,8 +17,12 @@ from ejaan import level_kanji
 
 FIRST = 97
 # Tahap peta Paw Osaka yang punya kegiatan; tahap lama 34..41 (kartu kota) dipetakan berurutan ke tahap ini.
-ACTIVITY_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
-LETTER_STAGE = {34 + i: k for i, k in enumerate(ACTIVITY_STAGES)}
+_LEGACY_LETTER_STAGES = [2, 3, 5, 6, 8, 9, 11, 12]
+ACTIVITY_STAGES = list(range(1, 13))
+LETTER_STAGE = {
+    **{34 + i: k for i, k in enumerate(_LEGACY_LETTER_STAGES)},
+    **{5000 + k: k for k in ACTIVITY_STAGES if k not in _LEGACY_LETTER_STAGES},
+}
 CHAT_PAWS = [f'paw-{FIRST + 2 * (k - 1)}' for k in ACTIVITY_STAGES]
 STORY_PAWS = [f'paw-{FIRST + 2 * (k - 1) + 1}' for k in ACTIVITY_STAGES]
 LETTER_LIMIT = {sid: f'paw-{FIRST + 2 * k - 1}' for sid, k in LETTER_STAGE.items()}

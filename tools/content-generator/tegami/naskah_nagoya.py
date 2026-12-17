@@ -109,3 +109,6 @@ dict(id='surat-ng8', limit='paw-168', stage=57, after='Nagoya tahap peta 12', se
  reply=('アトムさん、ミコさんへ', 'Jawab: Nagoya bagaimana?', 'Answer: how was Nagoya?',
         '名古屋は、たのしかったです。', ['名古屋は、とてもよかったです。', 'たのしかったです。'])),
 ]
+
+from n3.ekstra_nagoya import EXTRA_LETTERS as _EXTRA_LETTERS
+LETTERS_NAGOYA = sorted([*LETTERS_NAGOYA, *_EXTRA_LETTERS], key=lambda lt: int(lt['limit'].split('-')[1]))
