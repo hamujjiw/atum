@@ -305,6 +305,8 @@ export type AuthError =
   | 'signInAgain'
   /** Tautan atur ulang kata sandi sudah kedaluwarsa atau dibuka tanpa sesi. */
   | 'linkExpired'
+  /** Tautan konfirmasi atau ganti email sudah terpakai (mis. terbuka dua kali) atau kedaluwarsa. */
+  | 'linkUsed'
   /** Kata sandi baru sama dengan yang lama. */
   | 'samePassword'
   | 'network'

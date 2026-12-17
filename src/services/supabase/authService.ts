@@ -43,6 +43,23 @@ function failure(error: { code?: string; name?: string } | null | undefined): Au
   return { status: 'error', error: 'unknown' }
 }
 
+/**
+ * Membaca galat callback dari query atau hash. Supabase mengirim `error=access_denied` beserta
+ * `error_code=otp_expired` untuk tautan email yang sudah terpakai/kedaluwarsa, jadi kode dicek dulu
+ * agar tidak salah tampil sebagai pembatalan login Google.
+ */
+function callbackErrorFromUrl(): AuthError | null {
+  const search = new URLSearchParams(window.location.search)
+  const hash = window.location.hash ? new URLSearchParams(window.location.hash.slice(1)) : null
+  const code = search.get('error_code') || hash?.get('error_code') || null
+  const error = search.get('error') || hash?.get('error') || null
+  if (!code && !error) return null
+  if (code === 'otp_expired') return 'linkUsed'
+  if (code && ERRORS[code]) return ERRORS[code]
+  if (error === 'access_denied' && (!code || code === 'access_denied')) return 'cancelled'
+  return 'unknown'
+}
+
 /** Hapus sisa token sesi Supabase di localStorage bila signOut gagal saat offline. */
 function clearStoredSupabaseSession() {
   try {
@@ -158,10 +175,8 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
 
     async completeSignIn() {
       if (googleReturn) return (googleSignIn ??= finishGoogle(googleReturn))
-      const params = new URLSearchParams(window.location.search)
-      const denied = params.get('error')
-      if (denied)
-        return { status: 'error', error: denied === 'access_denied' ? 'cancelled' : 'unknown' }
+      const urlError = callbackErrorFromUrl()
+      if (urlError) return { status: 'error', error: urlError }
       // Kode dari Google atau tautan email ditukar jadi sesi saat klien dibuat; getSession menunggunya.
       const { data, error } = await supabase.auth.getSession()
       if (error || !data.session) return failure(error ?? { code: 'flow_state_not_found' })

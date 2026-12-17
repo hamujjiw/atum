@@ -1186,3 +1186,24 @@ test('akun: tautan konfirmasi daftar lewat email kembali ke halaman asal', async
   await expect(page.getByText('Cek emailmu')).toBeVisible()
   expect(new URL(redirect).searchParams.get('dari')).toBe('/ujian-jlpt/n5')
 })
+
+test('akun: galat callback otp_expired dan error_code lain tidak salah tampil sebagai batal Google', async ({
+  page,
+}) => {
+  await fakeSupabase(page, [])
+  await page.goto(
+    '/masuk/lanjut?dari=%2Fbelajar&error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired',
+  )
+  await expect(page.getByRole('alert')).toHaveText(/sudah terpakai atau kedaluwarsa/)
+  await expect(page.getByRole('alert')).not.toContainText(/Google|dibatalkan/)
+
+  await page.goto('/masuk/lanjut#error=access_denied&error_code=otp_expired')
+  await expect(page.getByRole('alert')).toHaveText(/sudah terpakai atau kedaluwarsa/)
+
+  await page.goto('/masuk/lanjut?error=access_denied&error_code=signup_disabled')
+  await expect(page.getByRole('alert')).toHaveText(/Ada yang tidak beres/)
+  await expect(page.getByRole('alert')).not.toContainText(/Google|dibatalkan/)
+
+  await page.goto('/masuk/lanjut?error=access_denied')
+  await expect(page.getByRole('alert')).toHaveText(/dibatalkan/)
+})
