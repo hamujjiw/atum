@@ -7,6 +7,7 @@ const month = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' 
 export const formatMonth = (time: number) => month.format(time)
 
 const plural = (count: number, one: string, many: string) => (count === 1 ? one : many)
+const indefinite = (word: string) => (/^[aeiou]/i.test(word.trim()) ? 'an' : 'a')
 
 export const t: Strings = {
   feed: {
@@ -43,8 +44,8 @@ export const t: Strings = {
     listen: 'What did you hear?',
     read: 'What does it mean?',
     audioLine: (n: number) => `Listen to speaker ${n}`,
-    identity: (role: string) => `I am a ${role}.`,
-    deny: (role: string) => `I am not a ${role}.`,
+    identity: (role: string) => `I am ${indefinite(role)} ${role}.`,
+    deny: (role: string) => `I am not ${indefinite(role)} ${role}.`,
     correct: 'Correct!',
     wrong: 'Not quite.',
     tryAgain: 'Try again',
@@ -128,6 +129,7 @@ export const t: Strings = {
     later: 'Maybe later',
     or: 'or',
     loading: 'Loading',
+    loadFailed: 'Could not load this. Try again in a moment.',
     listen: 'Listen',
     listenSlow: 'Play slowly',
     minutes: (value: number) => `${value} ${plural(value, 'minute', 'minutes')}`,
@@ -314,7 +316,7 @@ export const t: Strings = {
       doneTitle: 'Marked letters done',
       doneScore: (correct: number, total: number) => `${correct} of ${total} right`,
       toTest: 'Go to the kana test',
-      backToKana: 'Back to Letters',
+      backToKana: 'Back to Characters',
       progress: (n: number, total: number) => `Question ${n} of ${total}`,
     },
     examples: {
@@ -632,8 +634,7 @@ export const t: Strings = {
   },
   ticket: {
     title: (to: string) => `Ticket test to ${to}`,
-    body: (from: string) =>
-      `About 40 questions from every stage of ${from}, half of them without hints.`,
+    body: (from: string) => `20 questions from every stage of ${from}, all without hints.`,
     rule: 'Score 85% to open the next city. Not yet? Try again after 24 hours.',
     start: 'Start the test',
     later: 'Not now',
@@ -1181,9 +1182,7 @@ export const t: Strings = {
     readyNow: 'Ready to review now',
     count: (count: number) => `${count} ${plural(count, 'item', 'items')}`,
     dueMeta: (weak: number) =>
-      weak > 0
-        ? `${weak} weak · ~10 questions per session`
-        : 'Ready now · ~10 questions per session',
+      weak > 0 ? `${weak} weak · 15 questions per session` : 'Ready now · 15 questions per session',
     doneTitle: 'All caught up',
     emptyTitle: 'No reviews yet',
     emptyHint: 'Finish one lesson first.',
@@ -1598,7 +1597,7 @@ export const t: Strings = {
     n5ReadinessTitle: (level: string) => `${level} readiness`,
     n5ReadinessHelp: (level: string) => [
       `Readiness: combined ${level} Paws, memory, and simulation.`,
-      `Memory: ${level} words & kanji mastered in Review.`,
+      `Memory: ${level} words & kanji at level 2 or higher in Review.`,
       `Simulation: your best ${level} simulation score.`,
       'Practice estimate only, not an official exam pass guarantee.',
     ],

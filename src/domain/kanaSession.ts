@@ -21,7 +21,7 @@ import {
 } from './confusable'
 import { KANA_GROUPS, KATA_TYPE_MAX } from './kanaGate'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
-import { kanaToRomaji } from './romaji'
+import { kanaToRomaji, katakanaToHiragana, toKana } from './romaji'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
@@ -224,6 +224,9 @@ function readWord(word: ReadingWord, others: ReadingWord[]): ChoiceQuestionL01 |
   }
 }
 
+const canTypeWord = (word: ReadingWord, script: KanaScript) =>
+  toKana(word.romaji, { final: true, katakana: script === 'kata' }) === word.jp
+
 function typeWord(word: ReadingWord, script: KanaScript): TypeQuestion {
   return {
     id: nextId(),
@@ -250,9 +253,12 @@ function collectReadableWords(
     if (!chars.every((char) => readable.has(char))) return
     if (filter && !filter(chars)) return
     seen.add(jp)
+    const romaji = kanaToRomaji(
+      katakanaToHiragana(jp).replace(/ん(?=[あいうえおやゆよ])/g, "ん'"),
+    ).replace(/tch(?=[aiueo])/g, 'cch')
     out.push({
       jp,
-      romaji: kanaToRomaji(jp),
+      romaji,
       meaning,
       kanaIds: [...new Set(chars.map((char) => readable.get(char) ?? ''))],
     })
@@ -320,7 +326,8 @@ export function kanaLearnQuestions(
       script &&
       third &&
       known.length >= 5 &&
-      (script !== 'kata' || [...third.jp].length <= KATA_TYPE_MAX)
+      (script !== 'kata' || [...third.jp].length <= KATA_TYPE_MAX) &&
+      canTypeWord(third, script)
     ) {
       questions.push(typeWord(third, script))
     }
@@ -363,7 +370,11 @@ function kanaPracticeQuestions(
     if (question) questions.push(question)
   }
   if (second) {
-    if (script && (script !== 'kata' || [...second.jp].length <= KATA_TYPE_MAX)) {
+    if (
+      script &&
+      (script !== 'kata' || [...second.jp].length <= KATA_TYPE_MAX) &&
+      canTypeWord(second, script)
+    ) {
       questions.push(typeWord(second, script))
     } else {
       questions.push(buildWord(second, pool))
@@ -492,7 +503,11 @@ function kanaConfusableQuestions(
     if (question) questions.push(question)
   }
   if (second) {
-    if (Math.random() < 0.5 && (script !== 'kata' || [...second.jp].length <= KATA_TYPE_MAX)) {
+    if (
+      Math.random() < 0.5 &&
+      (script !== 'kata' || [...second.jp].length <= KATA_TYPE_MAX) &&
+      canTypeWord(second, script)
+    ) {
       questions.push(typeWord(second, script))
     } else {
       questions.push(buildWord(second, pool))

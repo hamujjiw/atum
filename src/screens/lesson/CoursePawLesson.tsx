@@ -1,3 +1,4 @@
+import { useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
 import type { Card, Item, TypeQuestion } from '@/domain/content'
@@ -80,7 +81,50 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
   const navigate = useNavigate()
   // Admin membuka Paw mana pun untuk memeriksa soalnya, seperti pelajaran terkunci di peta.
   const admin = useAdmin()
-  if (!pawReleased(paw.id, admin)) {
+  const released = pawReleased(paw.id, admin)
+  const ready = admin || coursePawReady(paw, progress)
+  const canBuild = released && ready
+  const items = useMemo(() => (canBuild ? itemsFor(paw) : itemsById), [canBuild, paw])
+  const sessions = useMemo(
+    () =>
+      canBuild
+        ? paw.steps.map((step) => {
+            const questions = coursePawQuestions(paw, step)
+            return stepSessions(step).map(({ cards, exercises }) => ({
+              cards: cardsFor({ ...step, cards }),
+              questions: sessionQuestions(questions, exercises),
+              exercises: exercises.map((key) =>
+                step.exercises.find((exercise) => exercise.key === key)!,
+              ),
+              taught: coursePawStepItemIds({ ...step, cards }),
+            }))
+          })
+        : [],
+    [canBuild, paw],
+  )
+  const gradeTyped = useCallback(
+    (index: number, question: TypeQuestion, value: string) => {
+      const entry = paw.steps[index]?.exercises.find(({ key }) => key === question.id)
+      if (entry?.kind !== 'write') return { correct: false }
+      const grade = gradeCoursePawWrite(entry, value)
+      if (grade === 'correct') return { correct: true }
+      return {
+        correct: false,
+        detail: (
+          <>
+            {grade === 'clarify'
+              ? copy.clarify
+              : grade === 'particle'
+                ? copy.particle(particleSlip(entry, value)!)
+                : local(paw.patterns[entry.target]!.reason)}
+            {grade !== 'clarify' && <FeedbackAnswer text={entry.example} />}
+          </>
+        ),
+      }
+    },
+    [paw],
+  )
+  if (!released) {
     // Tanpa Paw rilis yang belum lulus, NotReady memakai tombol kembali ke peta.
     const target = nextIncompletePawId(progress)
     return (
@@ -91,10 +135,13 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
             ? { label: titleOf(target), onClick: () => navigate(`/pelajaran/${target}`) }
             : undefined
         }
+        secondary={
+          target ? { label: t.summary.backToMap, onClick: () => navigate('/belajar') } : undefined
+        }
       />
     )
   }
-  if (!admin && !coursePawReady(paw, progress)) {
+  if (!ready) {
     // Langsung ke Paw pertama yang belum lulus, bukan mundur satu Paw demi satu Paw.
     const city = PAW_MAP_CITIES.find((id) => pawCityPaws[id].some((entry) => entry.id === paw.id))
     const inCity = nextIncompletePawId(progress, city)
@@ -104,40 +151,12 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
       <NotReady
         message={copy.locked(titleOf(paw.prev))}
         action={{ label: titleOf(target), onClick: () => navigate(`/pelajaran/${target}`) }}
+        secondary={{ label: t.summary.backToMap, onClick: () => navigate('/belajar') }}
       />
     )
   }
   const next = nextPaw(paw.id)
   const following = next && pawReleased(next.id, admin) ? next : undefined
-  const items = itemsFor(paw)
-  const sessions = paw.steps.map((step) => {
-    const questions = coursePawQuestions(paw, step)
-    return stepSessions(step).map(({ cards, exercises }) => ({
-      cards: cardsFor({ ...step, cards }),
-      questions: sessionQuestions(questions, exercises),
-      exercises: exercises.map((key) => step.exercises.find((exercise) => exercise.key === key)!),
-      taught: coursePawStepItemIds({ ...step, cards }),
-    }))
-  })
-  const gradeTyped = (index: number, question: TypeQuestion, value: string) => {
-    const entry = paw.steps[index]?.exercises.find(({ key }) => key === question.id)
-    if (entry?.kind !== 'write') return { correct: false }
-    const grade = gradeCoursePawWrite(entry, value)
-    if (grade === 'correct') return { correct: true }
-    return {
-      correct: false,
-      detail: (
-        <>
-          {grade === 'clarify'
-            ? copy.clarify
-            : grade === 'particle'
-              ? copy.particle(particleSlip(entry, value)!)
-              : local(paw.patterns[entry.target]!.reason)}
-          {grade !== 'clarify' && <FeedbackAnswer text={entry.example} />}
-        </>
-      ),
-    }
-  }
   return (
     <PawFlow
       key={paw.id}

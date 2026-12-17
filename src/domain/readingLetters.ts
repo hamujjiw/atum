@@ -275,7 +275,14 @@ export function kanjiReadingMap(
     if (item.type !== 'kanji') continue
     const list = [item.on ?? '', item.kun ?? '']
       .flatMap((field) => field.split(/[、,・]/))
-      .map((reading) => katakanaToHiragana(reading.replace(/[（(].*?[）)]|[.．].*$/g, '').trim()))
+      .map((reading) =>
+        katakanaToHiragana(
+          reading
+            .replace(/[（(].*?[）)]|[.．].*$/g, '')
+            .trim()
+            .replace(/^-+|-+$/g, ''),
+        ),
+      )
       .filter(Boolean)
     map.set(item.jp, [...new Set(list)])
   }

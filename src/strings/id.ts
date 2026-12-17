@@ -145,6 +145,7 @@ export const t = {
     later: 'Nanti saja',
     or: 'atau',
     loading: 'Memuat',
+    loadFailed: 'Gagal memuat. Coba lagi sebentar lagi.',
     listen: 'Dengarkan',
     listenSlow: 'Putar pelan',
     minutes: (value: number) => `${value} menit`,
@@ -655,7 +656,7 @@ export const t = {
   },
   ticket: {
     title: (to: string) => `Tes tiket ke ${to}`,
-    body: (from: string) => `Sekitar 40 soal dari semua tahap ${from}, separuhnya tanpa bantuan.`,
+    body: (from: string) => `20 soal dari semua tahap ${from}, semuanya tanpa bantuan.`,
     rule: 'Lulus 85% untuk membuka kota berikutnya. Belum lulus, coba lagi setelah 24 jam.',
     start: 'Mulai tes',
     later: 'Nanti saja',
@@ -1212,7 +1213,7 @@ export const t = {
     readyNow: 'Siap diulang sekarang',
     count: (count: number) => `${count} item`,
     dueMeta: (weak: number) =>
-      weak > 0 ? `${weak} butuh latihan · ~10 soal per sesi` : 'Siap diulang · ~10 soal per sesi',
+      weak > 0 ? `${weak} butuh latihan · 15 soal per sesi` : 'Siap diulang · 15 soal per sesi',
     doneTitle: 'Semua beres',
     emptyTitle: 'Belum ada ulangan',
     emptyHint: 'Selesaikan satu pelajaran dulu.',
@@ -1624,7 +1625,7 @@ export const t = {
     n5ReadinessTitle: (level: string) => `Kesiapan ${level}`,
     n5ReadinessHelp: (level: string) => [
       `Kesiapan: gabungan Paw ${level}, hafalan, dan simulasi.`,
-      `Hafalan: kata & kanji ${level} yang sudah kuat di Ulangan.`,
+      `Hafalan: kata & kanji ${level} yang sudah di level 2 atau lebih di Ulangan.`,
       `Simulasi: nilai terbaik Simulasi ${level}.`,
       'Hanya perkiraan latihan, bukan jaminan lulus ujian resmi.',
     ],

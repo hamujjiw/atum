@@ -299,7 +299,12 @@ export function ExamMode({
   const update = (next: SectionRun) =>
     setRuns((all) => all.map((entry, index) => (index === part ? next : entry)))
 
+  const finishedRef = useRef(false)
+  const closedPartRef = useRef(-1)
+
   const closeSectionWith = (latest: SectionRun | null, fromTimer = false) => {
+    if (finishedRef.current || closedPartRef.current >= part) return
+    closedPartRef.current = part
     setListOpen(false)
     setDeadline(null)
     if (fromTimer) setTimedOut(true)
@@ -307,6 +312,7 @@ export function ExamMode({
       setPhase({ kind: 'break', part: part + 1 })
       return
     }
+    finishedRef.current = true
     const result = sections.map((entry, index) =>
       scoreSection(entry, (index === part && latest ? latest : runs[index]!).answers),
     )
@@ -352,7 +358,10 @@ export function ExamMode({
     const timer = window.setInterval(() => {
       const at = Date.now()
       setNow(at)
-      if (at >= deadline) closeRef.current(true)
+      if (at >= deadline) {
+        window.clearInterval(timer)
+        closeRef.current(true)
+      }
     }, 1000)
     return () => window.clearInterval(timer)
   }, [deadline])

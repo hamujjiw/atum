@@ -113,17 +113,24 @@ function gradeReply(typed: string, reading: string): ReplyGrade {
  * Membandingkan ketikan dengan beberapa balasan yang sama wajarnya (contoh utama lebih dulu) dan memakai yang
  * paling dekat, beserta teks contoh itu untuk ditampilkan.
  */
+function gradeModel(typed: string, { text, reading }: { text: string; reading: string }) {
+  const byReading = gradeReply(typed, reading)
+  if (!text || text === reading) return byReading
+  const byText = gradeReply(typed, text)
+  return byText.gap < byReading.gap ? byText : byReading
+}
+
 export function gradeClosest(
   typed: string,
   models: readonly { text: string; reading: string }[],
 ): ReplyGrade & { model: string } {
   let best: (ReplyGrade & { model: string }) | undefined
-  for (const { text, reading } of models) {
-    const grade = gradeReply(typed, reading)
-    if (!best || grade.gap < best.gap) best = { ...grade, model: text }
+  for (const entry of models) {
+    const grade = gradeModel(typed, entry)
+    if (!best || grade.gap < best.gap) best = { ...grade, model: entry.text }
   }
   const [first] = models
   if (!best || !first) throw new Error('gradeClosest butuh paling tidak satu contoh')
   // Ketikan yang jauh dari semuanya diberi contoh utama.
-  return best.level === 'far' ? { ...gradeReply(typed, first.reading), model: first.text } : best
+  return best.level === 'far' ? { ...gradeModel(typed, first), model: first.text } : best
 }
