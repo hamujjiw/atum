@@ -477,6 +477,20 @@ export function Settings() {
           <button
             type="button"
             className={cx(page.row, page.rowButton)}
+            onClick={() => navigate('/feed-atum', { state: { fromPreview: true } })}
+          >
+            <span className={styles.contactIcon} aria-hidden="true">
+              <Icon name="heart" size={22} />
+            </span>
+            <span className={page.grow}>
+              <span>{t.feed.title}</span>
+              <span className={page.small}>{t.feed.entry}</span>
+            </span>
+            <Icon name="chevronRight" size={20} className={styles.chevron} />
+          </button>
+          <button
+            type="button"
+            className={cx(page.row, page.rowButton)}
             onClick={() => {
               navigate(admin || kanaPassed(progress.kana) ? '/belajar' : '/kana', {
                 state: { startTour: true },

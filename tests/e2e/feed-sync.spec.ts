@@ -91,25 +91,35 @@ test('Feed sync: restored same-account milestones are not newly earned', async (
   await expect(page.getByRole('dialog', { name: 'Suka belajar bareng atum?' })).toBeVisible()
 })
 
-test('Feed sync: a new empty account keeps the guest first-lesson invitation', async ({ page }) => {
+test('Feed sync: a new empty account keeps a pending guest first-lesson invitation', async ({
+  page,
+}) => {
   await fakeSupabase(page, [RINA])
+  const now = Date.now()
   const state = accountState('new')
   state.auth = { status: 'guest', provider: null }
   state.user!.stats.lessonsCompleted = 1
-  state.user!.badges['langkah-pertama'] = Date.now()
+  state.user!.badges['langkah-pertama'] = now
+  state.user!.settings.feedPrompt = {
+    handled: ['first-lesson'],
+    firstLessonDone: true,
+    pendingAt: now,
+  }
   state.progress.lessons['f-u1-l1'] = {
-    completedAt: Date.now(),
+    completedAt: now,
     bestAccuracy: 1,
     sessionsDone: 1,
     timesCompleted: 1,
     xpEarned: 15,
   }
   await seedAccount(page, state)
-  await page.goto('/profil')
+  await page.goto('/pengaturan')
   await connect(page)
   const queued = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   expect(queued.auth.uid).toBe(RINA.id)
   expect(queued.user.settings.feedPrompt.handled).toEqual(['first-lesson'])
+  expect(queued.user.settings.feedPrompt.pendingAt).toBe(now)
   expect(queued.progress.lessons['f-u1-l1'].sessionsDone).toBe(1)
+  await page.goto('/profil')
   await expect(page.getByRole('dialog', { name: 'Suka belajar bareng atum?' })).toBeVisible()
 })

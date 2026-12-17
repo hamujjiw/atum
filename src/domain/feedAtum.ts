@@ -49,7 +49,7 @@ export function feedMilestones(state: AppState, course: Course): string[] {
   // A played lesson has explicit evidence; goal credits and placement/replay records are ambiguous.
   const studiedLesson =
     user.settings.feedPrompt?.firstLessonDone === true || Boolean(user.badges['langkah-pertama'])
-  if (auth.status === 'linked' && studiedLesson) milestones.push('first-lesson')
+  if (auth.status !== 'signedOut' && studiedLesson) milestones.push('first-lesson')
   if (kanaPassed(progress.kana)) milestones.push('kana-passed')
   else if (learnedKanaRows(state).length >= 3) milestones.push('kana-three')
   if (pawEvidence(progress, 'palm', 'paw-05')) milestones.push('paw-five')

@@ -674,3 +674,35 @@ for (const dismiss of ['Escape', 'backdrop'] as const) {
     await expect(dialog).not.toBeVisible()
   })
 }
+
+test('Feed entries: public /feed-atum works signed out, /profil sits above sign-out, /tentang and /pengaturan navigate cleanly', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/feed-atum')
+  await expect(page).toHaveURL('/feed-atum')
+  await expect(page.getByRole('button', { name: 'Feed lewat Saweria' })).toBeVisible()
+
+  await page.goto('/tentang')
+  const aboutNote = page.locator('[data-feed-note="about"]')
+  await expect(aboutNote).toBeVisible()
+  await aboutNote.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/tentang')
+
+  const state = accountState('new')
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  const entryBox = (await page.getByRole('button', { name: profileEntry }).boundingBox())!
+  const signOutBox = (await page
+    .getByRole('button', { name: 'Keluar', exact: true })
+    .boundingBox())!
+  expect(entryBox.y).toBeLessThan(signOutBox.y)
+
+  await page.goto('/pengaturan')
+  await page.getByRole('button', { name: profileEntry }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/pengaturan')
+})

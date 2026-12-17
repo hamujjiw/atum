@@ -36,24 +36,34 @@ function learnedRows(count: number, at = now) {
   return state
 }
 
-test('Feed schedule: first lesson needs an account, in either order; old accounts are not replayed', () => {
+test('Feed schedule: first lesson fires once for guests and accounts; old accounts are not replayed', () => {
   const before = learner()
   const completedLesson = structuredClone(before)
   completedLesson.user!.stats.lessonsCompleted = 1
   completedLesson.user!.settings.feedPrompt = completedFeedLesson()
   const queued = recordFeedMilestones(before, completedLesson, course, now)
+  expect(queued.user!.settings.feedPrompt?.handled).toEqual(['first-lesson'])
   expect(feedPromptDue(queued.user!.settings.feedPrompt, now)).toBe(true)
 
-  const guest = structuredClone(completedLesson)
-  guest.auth = { status: 'guest', provider: null }
-  expect(recordFeedMilestones(before, guest, course, now)).toBe(guest)
-  const linked = recordFeedMilestones(guest, completedLesson, course, now)
-  expect(linked.user!.settings.feedPrompt?.handled).toEqual(['first-lesson'])
+  const guestBefore = structuredClone(before)
+  guestBefore.auth = { status: 'guest', provider: null }
+  const guestDone = structuredClone(completedLesson)
+  guestDone.auth = { status: 'guest', provider: null }
+  const guestQueued = recordFeedMilestones(guestBefore, guestDone, course, now)
+  expect(guestQueued.user!.settings.feedPrompt?.handled).toEqual(['first-lesson'])
+  expect(feedPromptDue(guestQueued.user!.settings.feedPrompt, now)).toBe(true)
+
+  // Linking to a new account after first-lesson was already handled does not re-queue it.
+  const guestShown = structuredClone(guestQueued)
+  guestShown.user!.settings.feedPrompt = shownFeedPrompt(guestShown.user!.settings.feedPrompt, now)
+  const linked = structuredClone(guestShown)
+  linked.auth = { status: 'linked', provider: 'email', uid: 'learner' }
+  expect(recordFeedMilestones(guestShown, linked, course, now)).toBe(linked)
 
   expect(recordFeedMilestones(initialState(), completedLesson, course, now)).toBe(completedLesson)
   const oldAccount = structuredClone(completedLesson)
   oldAccount.user!.createdAt -= day
-  expect(recordFeedMilestones(guest, oldAccount, course, now)).toBe(oldAccount)
+  expect(recordFeedMilestones(guestBefore, oldAccount, course, now)).toBe(oldAccount)
   expect(recordFeedMilestones(queued, queued, course, now + day)).toBe(queued)
 })
 

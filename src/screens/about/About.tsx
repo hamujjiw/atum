@@ -1,6 +1,7 @@
 import { CONTACT_EMAIL, SOCIAL_HANDLE, SOCIAL_LINKS, type SocialKey } from '@/domain/feedback'
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { FeedNote } from '@/components/app/FeedNote'
 import page from '@/components/app/Page.module.css'
 import { SOCIAL_ICONS } from '@/components/app/socialIcons'
 import { Icon, IconButton, Logo, type IconName } from '@/components/ui'
@@ -131,6 +132,8 @@ export function About() {
         </h2>
         <p className={styles.text}>{t.about.freeBody}</p>
       </section>
+
+      <FeedNote source="about" text={t.feed.body} />
 
       <section className={styles.section} aria-labelledby="versi">
         <h2 id="versi" className={styles.heading}>
