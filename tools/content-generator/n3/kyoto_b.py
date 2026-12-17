@@ -54,7 +54,8 @@ def s9(kanji):
           ['rikai', 'shoujiki', 'hantai', 'dekita', 'shitsurei', 'sunao', 'kihonteki'], [
               ('{rikai}{dekita}からといって{hanaseru}わけではありません', 'Hanya karena sudah paham, bukan berarti bisa bicara.', "Just because you understand doesn't mean you can speak."),
               ('{expensive}からといって{delicious}わけではありません', 'Hanya karena mahal, bukan berarti enak.', "Just because it's expensive doesn't mean it's good."),
-              ('{shoujiki}だからといって{what}でも{say-v}わけではありません', 'Jujur bukan berarti semua hal harus diucapkan.', "Just because you're honest doesn't mean you say everything."),
+              ('{shoujiki}だからといって何でも{say-v}わけではありません', 'Jujur bukan berarti semua hal diucapkan.', "Just because you're honest doesn't mean you say everything.",
+               ['{shoujiki}だからといってなんでも{say-v}わけではありません']),
               ('{hantai}だからといって{dislike-na}なわけではありません', 'Hanya karena menentang, bukan berarti benci.', "Just because I disagree doesn't mean I dislike it."),
               ('{station}に{near-a}からといって{convenient}とはかぎりません', 'Hanya karena dekat stasiun, belum tentu praktis.', "Just because it's near the station doesn't mean it's convenient."),
           ])
@@ -102,7 +103,8 @@ def s10(kanji):
           ['uso', 'kowai', 'hi-day', 'touzen', 'hotondo', 'sukunakutomo'], [
               ('{that-n}{story-n}は{uso}にきまっています', 'Cerita itu sudah pasti bohong.', 'That story is obviously a lie.'),
               ('{night}の{mountain}は{kowai}にきまっています', 'Gunung di malam hari sudah pasti seram.', 'Mountains at night are scary, of course.'),
-              ('{matsuri}の{hi-day}は{kondeiru}にきまっています', 'Hari festival sudah pasti ramai.', "It's bound to be crowded on festival day."),
+              ('{matsuri}の{hi-day}は{kondeiru}にきまっています', 'Hari festival sudah pasti ramai.', "It's bound to be crowded on festival day.",
+               ['{matsuri}の日は{kondeiru}にきまっています']),
               ('{matcha}の{wagashi}は{delicious}にきまっています', 'Kue Jepang rasa matcha sudah pasti enak.', 'Matcha sweets are delicious, of course.'),
               ('{shuumatsu}は{kankoukyaku}が{many-a}にきまっています', 'Akhir pekan sudah pasti banyak wisatawan.', 'Weekends are bound to be full of tourists.'),
           ])
@@ -111,9 +113,12 @@ def s10(kanji):
           ('Pakai きがします sesudah kalimat biasa untuk arti "rasanya …"', 'Use きがします after a plain clause to mean "I feel like …"'),
           ('Rasanya begitu', 'I have a feeling'),
           ['sagasu', 'sagashite-iru', 'kanashii', 'aruita', 'osoraku', 'ayashii', 'okashii'], [
-              ('{this-n}{road}は{front}にも{aruita}きがします', 'Rasanya jalan ini pernah saya lewati.', 'I feel like I have walked this road before.'),
-              ('{who}かが{self}を{sagashite-iru}きがします', 'Rasanya ada yang sedang mencari saya.', 'I have a feeling someone is looking for me.'),
-              ('{kanashii}{dream-n}を{see-ta}きがします', 'Rasanya saya mimpi sedih.', 'I feel like I had a sad dream.'),
+              ('{this-n}{road}は{front}にも{aruita}きがします', 'Rasanya jalan ini pernah saya lewati.', 'I feel like I have walked this road before.',
+               ['{this-n}{road}は{front}にも{aruita}気がします']),
+              ('{who}かが{self}を{sagashite-iru}きがします', 'Rasanya ada yang sedang mencari saya.', 'I have a feeling someone is looking for me.',
+               ['{who}かが{self}を{sagashite-iru}気がします']),
+              ('{kanashii}{dream-n}を{see-ta}きがします', 'Rasanya saya mimpi sedih.', 'I feel like I had a sad dream.',
+               ['{kanashii}{dream-n}を{see-ta}気がします']),
               ('{today}は{something}{good}ことがあるきがします', 'Rasanya hari ini akan ada hal baik.', 'I have a feeling something good will happen today.'),
               ('{kagi}を{sagasu}より{new}のを{buy-v}ほうが{fast-a}きがします', 'Rasanya lebih cepat beli baru daripada mencari kunci.', 'I feel like buying a new key is faster than looking for it.'),
           ])
@@ -172,7 +177,8 @@ def s11(kanji):
           ['ozashiki', 'kanshin', 'odoroita', 'hazukashii', 'yorokobi', 'shinjou'], [
               ('{odoroita}ことに{ozashiki}に{maiko}がいました', 'Yang bikin kaget, ada maiko di ruang tatami tamu.', 'To my surprise, there was a maiko in the tatami room.'),
               ('{zannen}なことに{rain}で{matsuri}が{chuushi}になりました', 'Sayang sekali, festivalnya batal karena hujan.', 'Sadly, the festival was canceled because of rain.'),
-              ('{hazukashii}ことに{road}を{machigaeta}んです', 'Yang bikin malu, saya salah jalan.', 'Embarrassingly, I took the wrong road.'),
+              ('{hazukashii}ことに{road}を{machigaeta}んです', 'Yang bikin malu, saya salah jalan.', 'Embarrassingly, I took the wrong road.',
+               ['{hazukashii}ことに{road}をまちがえました', '{hazukashii}ことに{road}を間違えました']),
               ('{kanshin}なことに{kare}は{every-day}{renshuushimasu}', 'Yang bikin kagum, dia berlatih tiap hari.', 'Impressively, he practices every day.'),
               ('{zannen}なことに{that-n}{shop}はしまっていました', 'Sayang sekali, toko itu sudah tutup.', 'Unfortunately, that shop was closed.'),
           ])
@@ -274,7 +280,8 @@ def s13(kanji):
           ('Pakai はもちろん sesudah kata benda untuk arti "… sudah pasti, … pun"', 'Use はもちろん after a noun to mean "… of course, and also …"'),
           ('Sudah pasti', 'Of course'),
           ['kanko', 'hikiteiru', 'chuumoku', 'koufun', 'yutaka', 'muchuu', 'zuibun'], [
-              ('{kanko}はもちろん{benkyou}にもいいです', 'Wisata sudah pasti, belajar pun bagus.', "It's great for sightseeing, of course, and for studying too."),
+              ('{kanko}はもちろん{benkyou}にもいいです', 'Wisata sudah pasti, belajar pun bagus.', "It's great for sightseeing, of course, and for studying too.",
+               ['{kanko}はもちろん{benkyou}にも良いです']),
               ('{adult}はもちろん{child}も{like-na}です', 'Orang dewasa sudah pasti, anak-anak pun suka.', 'Adults love it, of course, and kids too.'),
               ('{yamaboko}を{hikiteiru}{person}はもちろん{watch-v}{person}も{hot-weather}です', 'Yang menarik kereta hias sudah pasti, yang menonton pun kepanasan.', "The people pulling the floats are hot, of course, and the people watching too."),
               ('{kyoto}の{person}はもちろん{foreigner}も{come-masu}', 'Orang Kyoto sudah pasti, orang asing pun datang.', 'Kyoto people come, of course, and foreigners too.'),
@@ -299,7 +306,7 @@ def s14(kanji):
         W('nishikiichiba', 'にしきいちば', 'Pasar Nishiki', 'Nishiki Market', '錦市場'),
         W('ichiba', 'いちば', 'pasar', 'market', '市場'),
         W('gaikokujinmuke', 'がいこくじんむけ', 'untuk orang asing', 'aimed at foreigners', '外国人向け'),
-        W('kodomomuke', 'こどもむけ', 'untuk anak-anak', 'for children', '子ども向け'),
+        W('kodomomuke', 'こどもむけ', 'untuk anak-anak', 'for children', '子ども向け', '子供向け'),
         W('shouhin', 'しょうひん', 'barang dagangan', 'goods', '商品'),
         W('koukoku', 'こうこく', 'iklan', 'advertisement', '広告'),
         W('kekkou', 'けっこう', 'lumayan, cukup', 'quite', '結構'),
@@ -323,7 +330,8 @@ def s14(kanji):
           ['nishikiichiba', 'ichiba', 'gaikokujinmuke', 'kodomomuke', 'shouhin', 'keizaiteki', 'riyou'], [
               ('{nishikiichiba}には{gaikokujinmuke}の{shop}が{many-a}です', 'Di Pasar Nishiki banyak toko khusus orang asing.', 'Nishiki Market has lots of shops aimed at foreigners.'),
               ('{this}は{kodomomuke}の{book}です', 'Ini buku khusus anak-anak.', "This is a book for children."),
-              ('{ichiba}には{kankoukyaku}むけの{shouhin}が{many-a}です', 'Di pasar banyak barang khusus wisatawan.', 'The market has lots of goods aimed at tourists.'),
+              ('{ichiba}には{kankoukyaku}むけの{shouhin}が{many-a}です', 'Di pasar banyak barang khusus wisatawan.', 'The market has lots of goods aimed at tourists.',
+               ['{ichiba}には{kankoukyaku}向けの{shouhin}が{many-a}です']),
               ('{gaikokujinmuke}の{map}を{receive-mashita}', 'Saya dapat peta khusus orang asing.', 'I got a map made for foreigners.'),
               ('{kodomomuke}の{wagashi}は{sweet}です', 'Kue Jepang khusus anak-anak itu manis.', "Sweets made for kids are sweet."),
           ])
@@ -354,8 +362,8 @@ def s14(kanji):
 
 def s15(kanji):
     s = _src(15, ('Kerja sambilan', 'Part-time job'), [
-        F('tsuki-shidai', 'つきしだい', 'begitu tiba', 'as soon as it arrives', '着き次第'),
-        F('owari-shidai', 'おわりしだい', 'begitu selesai', 'as soon as it ends', '終わり次第'),
+        F('tsuki-shidai', 'つきしだい', 'begitu tiba', 'as soon as arriving', '着き次第', '着きしだい'),
+        F('owari-shidai', 'おわりしだい', 'begitu selesai', 'as soon as ending', '終わり次第', '終わりしだい'),
         F('tasuke-au', 'たすけあう', 'saling membantu', 'help each other', '助け合う'),
         F('hanashiau', 'はなしあう', 'saling bicara', 'talk things over', '話し合う'),
         F('mukaiau', 'むかいあう', 'saling berhadapan', 'face each other', '向かい合う'),
@@ -412,9 +420,10 @@ def s15(kanji):
 
 def s16(kanji):
     s = _src(16, ('Sampai jumpa, Kyoto', 'Goodbye, Kyoto'), [
-        F('kimeta-mono', 'きめたものの', 'meski sudah memutuskan', 'though I decided'),
-        F('naratta-mono', 'ならったものの', 'meski sudah belajar', 'though I learned'),
-        F('iku-toshitemo', 'いくとしても', 'kalaupun pergi', 'even if I go'),
+        F('kimeta-mono', 'きめたものの', 'meski sudah memutuskan', 'though I decided', '決めたものの'),
+        F('naratta-mono', 'ならったものの', 'meski sudah belajar', 'though I learned', '習ったものの'),
+        F('iku-toshitemo', 'いくとしても', 'kalaupun pergi', 'even if I go', '行くとしても'),
+        W('jishin-conf', 'じしん', 'percaya diri', 'confidence', '自信', new_sense=True),
         W('kokoro', 'こころ', 'hati', 'heart', '心'),
         W('nikki', 'にっき', 'buku harian', 'diary', '日記'),
         W('shousetsu', 'しょうせつ', 'novel', 'novel', '小説'),
@@ -426,30 +435,32 @@ def s16(kanji):
         W('katsuyou', 'かつよう', 'pemanfaatan optimal', 'practical use', '活用'),
         W('kesshite', 'けっして', 'sama sekali tidak', 'never, by no means', '決して'),
         W('yuuki', 'ゆうき', 'keberanian', 'courage', '勇気'),
-        W('tsuini', 'ついに', 'akhirnya (setelah lama)', 'at last, finally'),
+        W('tsuini', 'ついに', 'sampai akhirnya, akhirnya pun', 'finally, in the end (climax)'),
         W('akogare', 'あこがれ', 'kekaguman, dambaan', 'admiration, longing', '憧れ'),
-        W('youyaku', 'ようやく', 'akhirnya setelah lama', 'finally, gradually'),
+        W('youyaku', 'ようやく', 'akhirnya berhasil (setelah lama)', 'at last, after waiting'),
         W('kagakuteki', 'かがくてき', 'ilmiah', 'scientific', '科学的'),
     ], kanji)
     s.pat('monono', '〜ものの',
           ('Pakai 〜ものの untuk "memang …, tapi" yang hasilnya tidak sesuai harapan.', 'Use 〜ものの for "it is true that …, but" when things did not turn out as hoped.'),
           ('Pakai ものの sesudah bentuk biasa untuk arti "meski sudah …, tapi"', 'Use ものの after a plain form to mean "although …"'),
           ('Memang, tapi', 'Although'),
-          ['kimeta-mono', 'naratta-mono', 'kesshin', 'koukai-regret', 'yatto', 'katsuyou'], [
+          ['kimeta-mono', 'naratta-mono', 'jishin-conf', 'kesshin', 'koukai-regret', 'yatto', 'katsuyou'], [
               ('{return-v}と{kimeta-mono}{lonely-a}です', 'Meski sudah memutuskan pulang, saya sedih.', "Although I decided to go home, I'm sad."),
               ('{kyoukotoba}を{naratta-mono}{wakaranai}ことが{many-a}です', 'Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.', "Although I learned the Kyoto dialect, there's a lot I don't get."),
-              ('{jishin}はないものの{effort-masu}', 'Meski tidak percaya diri, saya akan berusaha.', "Although I'm not confident, I'll do my best."),
+              ('{jishin-conf}はないものの{effort-masu}', 'Meski tidak percaya diri, saya akan berusaha.', "Although I'm not confident, I'll do my best."),
               ('{wagashi}を{make-ta}ものの{pretty}ではありません', 'Meski sudah membuat kue Jepang, hasilnya tidak cantik.', "Although I made the sweets, they don't look pretty."),
-              ('{sadou}を{naratta-mono}{not-yet}{jishin}がありません', 'Meski sudah belajar upacara teh, saya belum percaya diri.', "Although I learned the tea ceremony, I'm not confident yet."),
+              ('{sadou}を{naratta-mono}{not-yet}{jishin-conf}がありません', 'Meski sudah belajar upacara teh, saya belum percaya diri.', "Although I learned the tea ceremony, I'm not confident yet."),
           ])
     s.pat('to-shitemo', '〜としても',
           ('Pakai 〜としても untuk andaian: kalaupun itu terjadi, hasilnya tetap sama.', 'Use 〜としても for a supposition: even if that happens, the result stays the same.'),
           ('Pakai としても sesudah bentuk biasa untuk arti "kalaupun …"', 'Use としても after a plain form to mean "even if …"'),
           ('Kalaupun', 'Even if'),
           ['iku-toshitemo', 'kokoro', 'kesshite', 'yuuki', 'tsuini', 'akogare'], [
-              ('{tokyo}へ{iku-toshitemo}{kyoto}を{wasuremasen}', 'Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.', "Even if I go to Tokyo, I won't forget Kyoto."),
+              ('{tokyo}へ{iku-toshitemo}{kyoto}を{wasuremasen}', 'Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.', "Even if I go to Tokyo, I won't forget Kyoto.",
+               ['{tokyo}に{iku-toshitemo}{kyoto}を{wasuremasen}']),
               ('{rain}だとしても{matsuri}に{go-masu}', 'Kalaupun hujan, saya tetap ke festival.', "Even if it rains, I'm going to the festival."),
-              ('{tooku}にはなれるとしても、{kokoro}は{together}です', 'Kalaupun berpisah jauh, hati kita tetap bersama.', 'Even if we live far apart, our hearts are together.'),
+              ('{tooku}にはなれるとしても、{kokoro}は{together}です', 'Kalaupun berpisah jauh, hati kita tetap bersama.', 'Even if we live far apart, our hearts are together.',
+               ['{tooku}に離れるとしても、{kokoro}は{together}です']),
               ('{expensive}としても{kinen}に{buy-masu}', 'Kalaupun mahal, saya beli untuk kenangan.', "Even if it's pricey, I'll buy it as a keepsake."),
               ('{where}に{iku-toshitemo}{this-n}{memory-n}は{taisetsu}です', 'Ke mana pun pergi, kenangan ini berharga.', 'Wherever I go, this memory is precious.'),
           ])
@@ -460,7 +471,8 @@ def s16(kanji):
           ['nikki', 'shousetsu', 'shujinkou', 'jijitsu', 'youyaku', 'kagakuteki'], [
               ('{nikki}をもとに{shousetsu}を{write-masu}', 'Saya menulis novel berdasarkan buku harian.', "I'm writing a novel based on my diary."),
               ('{jijitsu}をもとに{movie}を{make-mashita}', 'Film dibuat berdasarkan fakta.', 'They made a film based on real events.'),
-              ('{kyoto}の{memory-n}をもとに{picture-n}をかきます', 'Saya menggambar berdasarkan kenangan Kyoto.', "I'm drawing based on my Kyoto memories."),
+              ('{kyoto}の{memory-n}をもとに{picture-n}をかきます', 'Saya menggambar berdasarkan kenangan Kyoto.', "I'm drawing based on my Kyoto memories.",
+               ['{kyoto}の{memory-n}をもとに{picture-n}を描きます']),
               ('{sofu}の{story-n}をもとに{shujinkou}を{write-masu}', 'Saya menulis tokoh utama berdasarkan cerita kakek.', 'I write the main character based on my grandfather\'s stories.'),
               ('{kekka}をもとに{new}{shouhin}を{make-mashita}', 'Barang baru dibuat berdasarkan hasilnya.', 'They made a new product based on the results.'),
           ])

@@ -127,7 +127,7 @@ def s2(kanji):
 
 def s3(kanji):
     s = SrcPaw(3, ('Kota kuliner', 'Food city'), [
-        W('takoyaki', 'たこやき', 'takoyaki', 'takoyaki'),
+        W('takoyaki', 'たこやき', 'takoyaki', 'takoyaki', 'たこ焼き'),
         W('kushikatsu', 'くしかつ', 'kushikatsu (tusuk goreng)', 'kushikatsu (fried skewers)'),
         F('tabereba', 'たべれば', 'kalau makan', 'if you eat', '食べれば'),
         F('mireba', 'みれば', 'kalau melihat', 'if you look', '見れば'),
@@ -251,7 +251,7 @@ def s4(kanji):
 
 def s5(kanji):
     s = SrcPaw(5, ('Ngobrol santai', 'Casual chat'), [
-        W('tsuutenkaku', 'つうてんかく', 'Tsutenkaku (menara)', 'Tsutenkaku (tower)'),
+        W('tsuutenkaku', 'つうてんかく', 'Tsutenkaku (menara)', 'Tsutenkaku (tower)', '通天閣'),
         W('shinsekai', 'しんせかい', 'Shinsekai (kawasan)', 'Shinsekai (district)', '新世界'),
         W('nakama', 'なかま', 'teman dekat, rekan', 'buddy', '仲間'),
         W('mukashi', 'むかし', 'dulu', 'long ago', '昔'),
@@ -440,7 +440,7 @@ def s8(kanji):
         F('ookute', 'おおくて', 'banyak, jadi', 'being many', '多くて'),
         F('motemasen', 'もてません', 'tidak kuat membawa', 'cannot carry', '持てません'),
         F('nakitai', 'なきたい', 'ingin menangis', 'want to cry', '泣きたい'),
-        W('hitogomi', 'ひとごみ', 'kerumunan orang', 'crowd', '人込み'),
+        W('hitogomi', 'ひとごみ', 'kerumunan orang', 'crowd', '人込み', '人混み'),
         W('kandou', 'かんどう', 'terharu', 'being moved', '感動'),
         F('denai', 'でない', 'tidak keluar', 'does not come out', '出ない'),
         W('doro', 'どろ', 'lumpur', 'mud', '泥'),
@@ -460,7 +460,7 @@ def s8(kanji):
           ('Bahkan', 'Even'),
           ['tenjinmatsuri', 'mikoshi', 'kenbutsu', 'bashotori', 'omokute', 'ookute', 'motemasen', 'sanka'], [
               ('{tenjinmatsuri}は{child}さえ{know-te-imasu}', 'Festival Tenjin bahkan anak kecil pun tahu.', 'Even children know the Tenjin Festival.'),
-              ('{kenbutsu}の{person}が{ookute}、{walk-v}ことさえ{cannot-masen}', 'Penontonnya banyak sekali, jalan pun tidak bisa.', 'There were so many spectators that I could not even walk.'),
+              ('{kenbutsu}の{person}が{ookute}、{walk-v}ことさえ{cannot-masen}', 'Penontonnya banyak sekali, jalan pun tidak bisa.', 'There are so many spectators that I cannot even walk.'),
               ('{bashotori}の{hours-time}さえ{arimasen}', 'Waktu untuk ambil tempat pun tidak ada.', 'There is not even time to save a spot.'),
               ('{mikoshi}は{omokute}、{adult}さえ{motemasen}', 'Tandu sucinya berat, orang dewasa pun tidak kuat.', 'The portable shrine is so heavy that even adults cannot carry it.'),
               ('{festival}の{aida}は{water}さえ{drink-masen}', 'Selama festival, minum air pun tidak sempat.', 'During the festival I do not even drink water.'),

@@ -66,11 +66,15 @@ def s1(kanji):
           ('Pakai にかぎって sesudah kata benda untuk arti "justru …"', 'Use にかぎって after a noun to mean "of all …"'),
           ('Justru saat itu', 'Of all times'),
           ['isoideiru', 'teido', 'kokkyou', 'kokuseki', 'zairyuu', 'imin', 'touroku'], [
-              ('{isoideiru}{hi-day}にかぎって{train}が{okuremashita}', 'Justru di hari saya buru-buru, keretanya terlambat.', "Of all days, the train is late when I'm in a hurry."),
-              ('{umbrella}を{wasureta}{hi-day}にかぎって{rain}が{fall-v}', 'Justru di hari saya lupa payung, hujan turun.', 'Of all days, it rains when I forget my umbrella.'),
-              ('{test-n}の{hi-day}にかぎって{neboushite}しまいます', 'Justru di hari ujian, saya kesiangan.', 'Of all days, I oversleep on test day.'),
-              ('{day-off}の{hi-day}にかぎって{tenki}が{bad}です', 'Justru di hari libur, cuacanya buruk.', 'Of all days, the weather is bad on my day off.'),
-              ('{kare}にかぎって{uso}は{iwanai}はずです', 'Dia sih tidak mungkin bohong.', "He of all people wouldn't lie."),
+              ('{isoideiru}{hi-day}にかぎって{train}が{okuremashita}', 'Justru di hari saya buru-buru, keretanya terlambat.', "Of all days, the train is late when I'm in a hurry.",
+               ['{isoideiru}日にかぎって{train}が{okuremashita}']),
+              ('{umbrella}を{wasureta}{hi-day}にかぎって{rain}が{fall-v}', 'Justru di hari saya lupa payung, hujan turun.', 'Of all days, it rains when I forget my umbrella.',
+               ['{umbrella}を{wasureta}日にかぎって{rain}が{fall-v}']),
+              ('{test-n}の{hi-day}にかぎって{neboushite}しまいます', 'Justru di hari ujian, saya kesiangan.', 'Of all days, I oversleep on test day.',
+               ['{test-n}の日にかぎって{neboushite}しまいます']),
+              ('{day-off}の{hi-day}にかぎって{tenki}が{bad}です', 'Justru di hari libur, cuacanya buruk.', 'Of all days, the weather is bad on my day off.',
+               ['{day-off}の日にかぎって{tenki}が{bad}です']),
+              ('{kare}にかぎって{uso}はつかないはずです', 'Dia sih tidak mungkin bohong.', "He of all people wouldn't lie."),
           ])
     return s.build()
 
@@ -80,7 +84,7 @@ def s2(kanji):
         W('shachihoko', 'しゃちほこ', 'shachihoko (hiasan ikan emas)', 'shachihoko (golden fish ornament)'),
         W('nagoyajou', 'なごやじょう', 'Kastil Nagoya', 'Nagoya Castle', '名古屋城'),
         W('mokuzou', 'もくぞう', 'bangunan kayu', 'wooden (building)', '木造'),
-        W('bushou', 'ぶしょう', 'panglima samurai', 'samurai general'),
+        W('bushou', 'ぶしょう', 'panglima samurai', 'samurai general', '武将'),
         W('tatakau', 'たたかう', 'bertarung', 'to fight', '戦う'),
         W('tango', 'たんご', 'kosakata', 'vocabulary word', '単語'),
         W('ishi', 'いし', 'batu', 'stone', '石'),
@@ -116,7 +120,8 @@ def s2(kanji):
           ['mokuzou', 'bushou', 'tatakau', 'tango', 'meieki', 'sensou', 'heiwa'], [
               ('{shachihoko}というのは{castle}の{top}にある{fish}のようなかざりです', 'Shachihoko itu hiasan mirip ikan di atas kastil.', 'A shachihoko is a fish-like ornament on a castle.'),
               ('{mokuzou}というのは{tree}で{make-ta}{building}のことです', 'Mokuzou itu bangunan yang dibuat dari kayu.', 'Mokuzou means a building made of wood.'),
-              ('{bushou}というのは{mukashi}たたかった{person}のことです', 'Bushou itu orang yang bertarung di zaman dulu.', 'A bushou is someone who fought long ago.'),
+              ('{bushou}というのは{mukashi}たたかった{person}のことです', 'Bushou itu orang yang bertarung di zaman dulu.', 'A bushou is someone who fought long ago.',
+               ['{bushou}というのは{mukashi}戦った{person}のことです']),
               ('{tango}というのは{hitotsu}の{word-n}のことです', 'Tango itu maksudnya satu kata.', 'A tango means a single word.'),
               ('{meieki}というのは{nagoya}{station}のことです', 'Meieki itu maksudnya Stasiun Nagoya.', 'Meieki means Nagoya Station.'),
           ])
@@ -258,7 +263,7 @@ def s5(kanji):
         W('shokudou', 'しょくどう', 'kantin', 'cafeteria', '食堂'),
         W('kikou', 'きこう', 'iklim', 'climate', '気候'),
         W('misokatsu', 'みそカツ', 'katsu saus miso', 'miso cutlet'),
-        W('tekitou', 'てきとう', 'asal-asalan', 'careless, random', '適当'),
+        W('tekitou', 'てきとう', 'tepat, sesuai; asal-asalan', 'suitable, appropriate; careless', '適当'),
         W('kansei', 'かんせい', 'selesai dibuat', 'completion', '完成'),
         W('menyuu', 'メニュー', 'menu', 'menu'),
         W('karorii', 'カロリー', 'kalori', 'calories'),
@@ -335,16 +340,19 @@ def s6(kanji):
           ('Daripada', 'Rather than'),
           ['oosu', 'nukemichi', 'aruite', 'shimin', 'shisetsu', 'hanni', 'tonikaku'], [
               ('{train}を{wait-v}くらいなら、{aruite}{go-masu}', 'Daripada nunggu kereta, mending jalan kaki.', "Rather than wait for the train, I'll walk."),
-              ('{expensive}{shop}で{buy-v}くらいなら、{oosu}で{buy-v}ほうがいいです', 'Daripada beli di toko mahal, mending beli di Osu.', "Rather than buy at a pricey shop, it's better to buy in Osu."),
-              ('{road}が{komu-v}くらいなら、{nukemichi}を{use-v}ほうがいいです', 'Daripada jalannya macet, mending lewat jalan pintas.', 'Rather than sit in traffic, better take the shortcut.'),
-              ('{uso}を{say-v}くらいなら、{nanimo}{iwanai}ほうがいいです', 'Daripada bohong, mending tidak bilang apa-apa.', "Rather than lie, it's better to say nothing."),
+              ('{expensive}{shop}で{buy-v}くらいなら、{oosu}で{buy-v}ほうがいいです', 'Daripada beli di toko mahal, mending beli di Osu.', "Rather than buy at a pricey shop, it's better to buy in Osu.",
+               ['{expensive}{shop}で{buy-v}くらいなら、{oosu}で{buy-v}方がいいです']),
+              ('{road}が{komu-v}くらいなら、{nukemichi}を{use-v}ほうがいいです', 'Daripada jalannya macet, mending lewat jalan pintas.', 'Rather than sit in traffic, better take the shortcut.',
+               ['{road}が{komu-v}くらいなら、{nukemichi}を{use-v}方がいいです']),
+              ('{uso}をつくくらいなら、{nanimo}{iwanai}ほうがいいです', 'Daripada bohong, mending tidak bilang apa-apa.', "Rather than lie, it's better to say nothing."),
           ])
     s.pat('ta-tokoro', 'Vたところ',
           ('Pakai Vたところ untuk hasil yang ketahuan setelah mencoba sesuatu.', 'Use Vたところ for a result you find after doing something.'),
           ('Pakai ところ sesudah kata kerja bentuk た untuk arti "setelah …, ternyata"', 'Use ところ after the た form to mean "when I did …, it turned out"'),
           ('Ternyata', 'It turned out'),
           ['sugosu', 'ikutsuka', 'iwaremashita', 'tsukimashita', 'kiita', 'mitsukeru', 'kotaeru'], [
-              ('{nukemichi}をとおったところ、{hayaku}{oosu}に{tsukimashita}', 'Waktu lewat jalan pintas, ternyata cepat sampai di Osu.', 'When I took the shortcut, I reached Osu right away.'),
+              ('{nukemichi}をとおったところ、{hayaku}{oosu}に{tsukimashita}', 'Waktu lewat jalan pintas, ternyata cepat sampai di Osu.', 'When I took the shortcut, I reached Osu right away.',
+               ['{nukemichi}を通ったところ、{hayaku}{oosu}に{tsukimashita}']),
               ('{kami-hair}を{kitta}ところ、{older-brother}に{nite-iru}と{iwaremashita}', 'Waktu potong rambut, ternyata aku dibilang mirip kakak.', 'When I cut my hair, I was told I look like my brother.'),
               ('{shop}の{person}に{kiita}ところ、{ikutsuka}{teach-te}くれました', 'Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa.', 'When I asked the shop staff, they told me several.'),
               ('{oosu}で{one-day}{sugosu}ことにしたところ、{fun-past}', 'Waktu aku memutuskan seharian di Osu, ternyata seru.', 'When I spent a whole day in Osu, it was fun.'),
