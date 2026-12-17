@@ -1,43 +1,3 @@
-.levelExamAction {
-  composes: glass from '../../styles/Jlpt.module.css';
-  --btn-bg: var(--jlpt-glass-background);
-  --btn-fg: var(--color-done-strong);
-  --btn-edge: var(--jlpt-glass-border);
-  --btn-border: var(--jlpt-glass-border);
-
-  -webkit-backdrop-filter: blur(var(--jlpt-glass-blur));
-  backdrop-filter: blur(var(--jlpt-glass-blur));
-  font-weight: var(--font-weight-heavy);
-}
-
-.levelExamAction:disabled {
-  --btn-top: var(--color-locked);
-  --btn-bg: var(--color-locked);
-  --btn-fg: var(--color-locked-ink);
-  --btn-edge: var(--color-locked-dark);
-  --btn-border: transparent;
-
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.examLockedReason {
-  margin: calc(var(--space-2) * -1) 0 var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-  text-align: center;
-}
-
-.levelExamAction:not(:disabled) {
-  box-shadow: var(--shadow-jlpt-glass-raised);
-}
-
-.levelExamAction:active:not(:disabled) {
-  box-shadow: var(--shadow-jlpt-glass);
-}
-
 .cafeCheck {
   width: min(100%, var(--layout-max-width));
   margin-inline: auto;
@@ -64,17 +24,6 @@
 
 .muted {
   color: var(--color-text-muted);
-}
-
-.guest {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-3) var(--space-4) 0;
-  padding: 10px 12px;
-  border: 2px solid var(--color-primary-border);
-  border-radius: var(--radius-card);
-  background: var(--color-primary-faint);
 }
 
 .cards {

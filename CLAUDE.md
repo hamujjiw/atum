@@ -33,9 +33,6 @@ python3 tools/content-generator/audit.py   # audit konten tanpa menulis: kanji t
 python3 tools/content-generator/build.py   # bangun ulang content/ dari spesifikasi kurikulum, lalu npm run format
 python3 tools/content-generator/jembatan.py   # pemeriksa jembatan: beban per sesi dan unit naik paling banyak 30% (akhir kota ke awal kota berikutnya, dan antar-unit)
 python3 tools/scene-generator/scenes.py src/assets/scene   # gambar ulang latar obrolan kucing
-python3 tools/scene-generator/kota.py src/assets/kota   # gambar ulang peron Hakata
-python3 tools/scene-generator/walk.py src/assets/kota   # gambar ulang plaza, yatai, Momochi beserta lapisan depannya, dan kartu kota (Hiroshima dan Okayama dari kartu_kota.py)
-PW_CHROMIUM=/opt/pw-browsers/chromium node tools/scene-generator/raster.mjs src/assets/kota/okayama.svg   # kartu Okayama (ribuan titik bunga) dijadikan JPG ringan; PW_CHROMIUM hanya perlu kalau Chromium Playwright terpasang terpisah
 node tools/scene-generator/shinkansen3d/render.mjs <folder dengan node_modules/three> <keluaran>   # render ulang kereta dan bidikan 3D (three.js lewat Playwright), lalu salin ke src/assets/kota
 node tools/costume-art/build.mjs [folder]   # bangun ulang gambar 16 set di src/components/ui/setArtData.ts (dan folder/sets.json untuk costume-check)
 node tools/costume-check/check.mjs <sets.json> [folder]   # pemeriksaan otomatis sambungan kostum per frame (PRD Kostum Set 4.7), contoh masukan tools/costume-check/contoh-set.json; set `fill: true` dan `hideArms: true`, markup `head`, `body`, `back` seperti di setArtData.ts
@@ -75,7 +72,7 @@ src/components/ui/    komponen dasar: Button, IconButton, Card, ChoiceButton, Pr
                       setArt.ts (applySet) dengan gambar di setArtData.ts, pakaian obrolan dan tuan rumah di costumeArt.ts
 src/assets/cat/rig/   maskot ber-rig: {atum,miko,ace,mochi}-remaja.svg (kucing tidak tumbuh, satu bentuk)
 src/assets/scene/     latar obrolan kucing (11 tempat) dan koper, dibuat tools/scene-generator/scenes.py
-src/assets/kota/      peron Hakata (kota.py), plaza, yatai, Momochi, dan kartu kota fukuoka, hiroshima, dan okayama.jpg (walk.py dan kartu_kota.py), serta render 3D dari layar tiba lama yang disimpan untuk layar penggantinya: tiba-latar.jpg, tiba-kereta.png, tiba-jauh.jpg, tiba-dekat(-buka).jpg (shinkansen3d)
+src/assets/kota/      render 3D dari layar tiba lama yang disimpan untuk layar penggantinya: tiba-latar.jpg, tiba-kereta.png, tiba-jauh.jpg, tiba-dekat(-buka).jpg (shinkansen3d)
 src/components/exercises/  L01 sampai L09 (L08 menulis huruf)
 src/components/player/     pemutar pelajaran, kartu penjelasan, lembar umpan balik, pop kombo (ComboPop)
 src/components/app/        bar statistik, bar tab dan ikonnya (TabIcons), toast, hadiah terbang (RewardFly), Segmented/Switch, BarChart, Page.module.css,
@@ -92,7 +89,7 @@ tests/e2e/            Playwright; cloud.spec.ts memakai Supabase tiruan (fakeSup
 tools/content-generator/  generator konten: core.py (pembangun soal), build.py (menulis content/), merge-en.mjs,
                       spesifikasi Fukuoka di kota1/ (g1.py sampai g8.py, chats1.py, stories1.py, pemeriksa pedoman.py) dan kota lain per tahap di mnn1/ (t1.py sampai t8.py, focus.py, signs.py; nama folder lama, id konten tidak berubah),
                       letters.py (pembangun surat) dan tegami/ (naskah.py: naskah 15 surat; check_naskah.py dan check_cerita.py: pemeriksa naskah)
-tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/scene; kota.py dan walk.py: gambar kota ke src/assets/kota; shinkansen3d/: model Shinkansen dan stasiun 3D (three.js) yang dirender jadi gambar tiba-*
+tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/scene; shinkansen3d/: model Shinkansen dan stasiun 3D (three.js) yang dirender jadi gambar tiba-*
 ```
 
 ## Cara kerja

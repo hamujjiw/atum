@@ -1,5 +1,4 @@
 import type { CatMood } from '@/domain/mascot'
-import type { ComboPage } from '@/domain/combo'
 import type { LessonKind } from '@/domain/content'
 import type { SetId } from '@/domain/costume'
 import type { DayPart } from '@/domain/dates'
@@ -108,7 +107,6 @@ export const t = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Belajar bahasa Jepang dari nol sampai JLPT N3, sedikit tiap hari.',
   },
 
   report: {
@@ -148,8 +146,6 @@ export const t = {
     loadFailed: 'Gagal memuat. Coba lagi sebentar lagi.',
     listen: 'Dengarkan',
     listenSlow: 'Putar pelan',
-    minutes: (value: number) => `${value} menit`,
-    xp: (value: number) => `${formatNumber(value)} XP`,
   },
 
   nav: {
@@ -259,10 +255,7 @@ export const t = {
 
   jlpt: {
     exam: (level: string) => `Simulasi ${level}`,
-    complete: 'Latihan selesai',
-    choose: 'Pilih ujian',
     locked: 'Terbuka setelah semua Paw di level ini selesai.',
-    stageLocked: 'Terbuka setelah semua Paw di tahap ini selesai.',
   },
 
   focus: {
@@ -271,13 +264,10 @@ export const t = {
   },
 
   kanaGate: {
-    title: 'Kana dulu',
     lockedDetail: 'Di kota nggak ada romaji, jadi kuasai kana dulu ya.',
     finish: 'Menuju Fukuoka',
     finishProgress: (done: number, total: number) => `${done} / ${total} bagian kana lulus`,
     nextLesson: 'Lanjut belajar',
-    unlockDetail: 'Baca dan ketik kana untuk buka Paw.',
-    learn: 'Belajar kana',
     test: 'Tes kana',
     testTitle: 'Uji Bebas Romaji',
     testEstimate: (count: number) =>
@@ -359,38 +349,7 @@ export const t = {
     testNextCity: (city: string) => `Lanjut tes ${city}`,
     startLearning: 'Mulai belajar',
     levels: { earlyN5: 'Setara N5 awal', N5: 'Setara N5', earlyN4: 'Setara N4 awal' },
-    label: 'Cek kosakata',
-    parts: { hiragana: 'Hiragana', katakana: 'Katakana', kosakata: 'Kosakata dasar' },
     dontKnow: 'Aku belum tahu',
-    note: 'Jawaban tidak dinilai satu per satu supaya cepat. Hasilnya muncul di akhir.',
-    bridgeTitle: 'Cek kosakata',
-    bridgeDetail: 'Hasilnya menentukan saran Paw awalmu.',
-    cityStagePart: (city: string, stage: number) => `${city} · Kosakata ${stage}`,
-    offerTitle: (city: string) => `Cek kosakata ${city}?`,
-    offerYes: (city: string) => `Coba ${city}`,
-    offerNo: (city: string) => `Mulai dari ${city}`,
-    unitPart: (code: string) => `Kalimat · Unit ${code}`,
-    tierPart: (script: string, tier: string) => `${script} · ${tier}`,
-    tiers: {
-      dasar: 'huruf dasar',
-      lanjut: 'dakuten dan huruf gabungan',
-    },
-    tierScore: (script: string, passed: number, total: number) =>
-      `${script}: lulus ${passed} dari ${total} tingkat`,
-    kanaTierNote: (script: string, passed: string[], next: string) =>
-      `${script}: ${passed.join(', ')} ditandai sudah dipelajari. Lanjutkan dari ${next} di tab Huruf.`,
-    skipVocab: 'Lewati, mulai dari Unit 1',
-    resultStartPaw: (city: string, code: string) => `${city} · Paw ${code}`,
-    resultDetail: (correct: number, total: number, suggested: boolean) =>
-      `${suggested ? 'Saran mulai · ' : ''}${correct} dari ${total} benar`,
-    score: (label: string, correct: number, total: number) =>
-      `${label}: ${correct} dari ${total} benar`,
-    kanaFromStart:
-      'Hurufnya belum lancar, tidak apa-apa. Pelajari pelan-pelan di tab Huruf, sementara itu romaji bantu kamu membaca.',
-    kanaFluent: (script: string) => `${script} ditandai sudah kamu kuasai di tab Huruf.`,
-    kanaPartial: (count: number, script: string) =>
-      `${count} huruf ${script} yang kamu jawab benar ditandai sudah dipelajari, sisanya pelajari di tab Huruf.`,
-    fromStart: 'Mulai dari awal saja',
     exit: 'Tutup tes',
   },
 
@@ -417,7 +376,6 @@ export const t = {
     reviewTitle: 'Ulangan',
     combo: (count: number) => `${count} benar berturut-turut`,
     comboLabel: (count: number) => `Kombo x${count}`,
-    comboBurst: (count: number) => `Kombo x${count}!`,
     retryChip: 'Tadi salah',
     cardProgress: (current: number, total: number) => `Kartu ${current} dari ${total}`,
     newKana: 'Huruf baru',
@@ -441,9 +399,7 @@ export const t = {
 
   comboPop: {
     /** Seruan Jepang & headline beruntun pada perayaan kombo bergaya Duolingo. */
-    word: { 5: 'すごい！', 10: 'さいこう！' } satisfies Record<ComboPage, string>,
     tierWord: { 1: 'いいね！', 2: 'すごい！', 3: 'さいこう！' },
-    tierTag: { 1: 'Langkah hangat', 2: 'Rentetan menyala', 3: 'Kilau koban' },
     inARow: (count: number) => `${count} beruntun!`,
   },
 
@@ -506,8 +462,6 @@ export const t = {
     readAs: 'Dibaca',
     onyomi: 'Bacaan on',
     kunyomi: 'Bacaan kun',
-    example: 'Contoh kata',
-    breakdown: 'Susunan hurufnya',
     remember: 'Cara ingat',
     gotIt: 'Oke, sudah kenal',
     hint: 'Petunjuk',
@@ -550,8 +504,6 @@ export const t = {
     title: 'Pelajaran selesai!',
     reviewTitle: 'Ulangan selesai!',
     testFailed: 'Belum lulus, tinggal sedikit lagi',
-    testFailedBody: (score: number) =>
-      `Skormu ${score}%, minimal 80% untuk lulus. Coba sekali lagi.`,
     perfectTitle: 'Nilai sempurna!',
     perfectBody: 'Tidak ada satu pun yang salah',
     praisePerfect: 'Wow, kamu benar semua!',
@@ -563,7 +515,6 @@ export const t = {
     accuracyPerfect: 'Luar biasa',
     accuracyGood: 'Bagus',
     time: 'Waktu',
-    timeFast: 'Kilat',
     bestAccuracy: 'Akurasi terbaik',
     stepsDone: 'Bagian selesai',
     sessionsDone: 'Sesi selesai',
@@ -577,19 +528,15 @@ export const t = {
     newItems: (parts: string[]) => `${parts.join(' · ')} baru`,
     itemCount: (count: number, label: string) => `${count} ${label}`,
     itemLabel: { kana: 'huruf', kanji: 'kanji', vocab: 'kata', pattern: 'pola' },
-    noNewItems: 'Tidak ada item baru kali ini.',
     leveledUp: (count: number) => `${count} item naik level`,
     goal: (done: number, target: number) =>
       `${Math.min(done, target)} dari ${target} pelajaran hari ini`,
-    goalReached: 'Target hari ini tercapai!',
     streakUp: (days: number) => `${days} hari beruntun`,
     sessionProgress: (done: number, total: number) => `Sesi ${done} dari ${total} selesai`,
     badge: 'Lencana baru',
     retryTest: 'Coba lagi',
     backToMap: 'Kembali ke peta',
     slowNext: 'Ulangi di tab Ulangan.',
-    skipFailedBody: (score: number) =>
-      `Skormu ${score}%, minimal 80% untuk melompat. Tenang, pelajari unitnya dari awal juga seru kok.`,
     skipLabel: (code: string) => `Tes lompat unit ${code}`,
   },
 
@@ -629,8 +576,6 @@ export const t = {
     pickerTitle: 'Kota',
     levelPickerTitle: 'Tingkat JLPT',
     number: (n: number, total: number) => `Kota ${n} dari ${total}`,
-    numberLevel: (n: number, level: string) => `Kota ${n} · ${level}`,
-    canDoTitle: 'Setelah kota ini kamu bisa',
     units: (done: number, total: number) => `${done} dari ${total} unit`,
     paws: (done: number, total: number) => `${done} dari ${total} Paw`,
     here: 'Kamu di sini',
@@ -661,7 +606,6 @@ export const t = {
     start: 'Mulai tes',
     later: 'Nanti saja',
     label: (to: string) => `Tes tiket ke ${to}`,
-    passedLabel: 'Tiket didapat',
     passedTitle: (to: string) => `Tiket ke ${to} sudah di tangan!`,
     board: 'Naik Shinkansen',
     failedBody: (score: number) =>
@@ -699,9 +643,6 @@ export const t = {
     listenWord: 'Dengar kata',
     newWord: 'Kata baru',
     origin: (city: string, unit: string) => `${city} · Unit ${unit}`,
-    tapHint: 'Ketuk kata untuk lihat artinya.',
-    paper: (sender: string) => `Kertas surat dari ${sender}`,
-    notFound: 'Surat ini belum bisa dibuka.',
     quizTitle: 'Paham suratnya?',
     quizStep: (n: number, total: number) => `Soal ${n} dari ${total}`,
     rereadLetter: 'Lihat surat lagi',
@@ -716,9 +657,7 @@ export const t = {
     storedInProfile: 'Tersimpan di Profil',
     savedCount: (n: number) => `${n} kata disimpan`,
     quizScore: (n: number, total: number) => `${n}/${total} benar`,
-    wordsSaved: 'Kata disimpan',
     record: 'Rekor baru!',
-    readIn: (time: string) => `Kamu baca surat ini dalam ${time}.`,
     faster: (time: string) => `${time} lebih cepat dari sebelumnya!`,
     bestTime: (time: string) => `Waktu terbaikmu ${time}.`,
     duration: (ms: number) => {
@@ -772,7 +711,6 @@ export const t = {
     showMeaning: 'Lihat artinya',
     hideMeaning: 'Sembunyikan arti',
     doneTitle: 'Cerita selesai!',
-    score: (correct: number, total: number) => `${correct} dari ${total} pertanyaan benar.`,
     back: 'Kembali ke peta',
   },
   cafe: {
@@ -786,8 +724,6 @@ export const t = {
     served: 'Pesananmu sesuai',
     otherDrink: (drink: string, target: string) => `Pesan ${target}, bukan ${drink}.`,
     exampleTitle: 'Contoh pesanan',
-    exampleBody:
-      'Aku belum bisa memastikan maksud pesananmu. Coba sebut nama minuman, lalu tambahkan ungkapan untuk meminta.',
     dueLater: 'Cek pesanan baru tujuh hari lagi.',
     firstMatched: 'Pesanan kafe sesuai pada percobaan pertama.',
     firstUnconfirmed: 'Pesanan kafe belum terkonfirmasi pada percobaan pertama.',
@@ -801,7 +737,6 @@ export const t = {
     musicOn: 'Nyalakan musik',
     musicOff: 'Matikan musik',
     turn: (index: number, total: number) => `Giliran ${index} dari ${total}`,
-    situation: 'Situasi',
     pick: 'Pilih balasanmu',
     typeLabel: 'Ketik balasanmu',
     typePlaceholder: 'ketik di sini',
@@ -821,7 +756,6 @@ export const t = {
   },
 
   assessment: {
-    passed: 'Tes lulus!',
     cityPassed: (city: string) => `${city} tuntas!`,
     finished: 'Ujian selesai!',
     notYet: 'Belum lulus',
@@ -845,12 +779,9 @@ export const t = {
   },
 
   unitPassed: {
-    label: 'Ulangan unit lulus',
     title: (code: string) => `Unit ${code} selesai!`,
     bonus: 'Bonus XP',
     score: 'Skor',
-    lessons: 'Pelajaran',
-    next: 'Berikutnya',
     nextUnit: 'Lanjut ke unit berikutnya',
     backToMap: 'Kembali ke peta',
     examLabel: 'Ujian tahap lulus',
@@ -879,20 +810,10 @@ export const t = {
     today: (n: number, cap: number) => `${n}/${cap} koban hari ini`,
     /** Baris kecil di Toko. */
     dailyRow: (n: number, cap: number) => `Hari ini: ${n} dari ${cap} koban harian`,
-    /** Satu kalimat di ringkasan sesi saat jatah harian terpotong. */
-    capped:
-      'Koban harian sudah penuh. Besok dapat lagi, ulangan Paw dan ujian tetap memberi koban.',
     fullHead: 'Koban hari ini sudah penuh',
     full: 'Besok dapat lagi. Ulangan Paw dan ujian tetap memberi koban.',
     /** Kartu sekali di Toko untuk pengguna lama. */
     migrateNotice: 'Koban didapat dari pelajaran, ulangan Paw, ujian, dan target harian.',
-  },
-
-  romajiNotice: {
-    title: 'Kamu sudah bisa kana!',
-    body: 'Siap baca materi belajar tanpa romaji? Kamu bisa menyalakannya lagi di Pengaturan.',
-    ready: 'Siap!',
-    keep: 'Tetap pakai romaji',
   },
 
   loginPrompt: {
@@ -973,10 +894,8 @@ export const t = {
   },
 
   home: {
-    guestBody: 'Simpan progres dan kucingmu',
     dailyGoalAria: (done: number, goal: number) =>
       `Target hari ini: ${done} dari ${goal} pelajaran`,
-    reviewStart: 'Mulai',
     reviewEmpty: 'Ulangan beres',
     streakLabel: (days: number) => `${days} hari beruntun`,
     xpLabel: (xp: number) => `${formatNumber(xp)} XP`,
@@ -1141,7 +1060,6 @@ export const t = {
     jumpToCurrent: 'Kembali ke pelajaranmu',
     guide: (code: string) => `Panduan unit ${code}`,
     unitPassed: 'Lulus',
-    locked: 'Terkunci',
     pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
     padTitle: 'Ulangan unit',
     padPassed: 'Lulus',
@@ -1156,7 +1074,6 @@ export const t = {
     nodeLocked: 'Selesaikan unit sebelumnya dulu',
     testLocked: 'Selesaikan keempat pelajaran dulu',
     examLocked: 'Selesaikan semua unit di tahap ini dulu',
-    kanaTitle: 'Belajar hiragana di tab Huruf',
     catOnMap: 'Kucingmu menunggu di samping ulangan Paw',
     loadFailed: 'Ada yang tidak beres. Coba lagi ya.',
     loadingLabel: 'Memuat beranda',
@@ -1169,7 +1086,6 @@ export const t = {
     session: (current: number, total: number) => `Sesi ${current} dari ${total}`,
     pickSession: 'Pilih sesi',
     sessionNumber: (value: number) => `Sesi ${value}`,
-    questions: (count: number) => `${count} soal`,
     minutes: (value: number) => `±${value} menit`,
     start: (xp: number) => `Mulai · +${xp} XP`,
     replay: 'Ulangi · +10 XP',
@@ -1202,7 +1118,6 @@ export const t = {
         : `Istirahat tersisa ${remaining} dari ${max} · terisi lagi setelah ${toEarn} hari belajar`,
     keepLearning: 'Lanjut belajar',
     title: (days: number) => (days > 0 ? `${days} hari beruntun` : 'Belum ada hari belajar'),
-    body: 'Selesaikan satu kegiatan belajar setiap hari supaya jejakmu tidak putus.',
     week: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
     today: 'Hari ini',
     longest: (days: number) => `Rekor terpanjang ${days} hari`,
@@ -1233,13 +1148,11 @@ export const t = {
     next: (count: number, when: string) => `Ulangan berikutnya: ${count} item ${when}`,
     inHours: (hours: number) => (hours <= 1 ? 'dalam 1 jam' : `dalam ${hours} jam`),
     inDays: (days: number) => `dalam ${days} hari`,
-    nothingYet: 'Belum ada yang bisa diulang. Selesaikan satu pelajaran dulu.',
     levels: 'Hafalanmu',
     practiceTitle: 'Latihan pilihan',
     practiceDone: 'Latihan selesai!',
     flash: {
       name: 'Tantangan kilat',
-      body: '60 detik',
       scopeLabel: 'Soalnya dari',
       scopes: { recent: 'Terbaru', all: 'Semua' },
       scopeNote: 'Hanya kata yang sudah kamu pelajari.',
@@ -1316,8 +1229,6 @@ export const t = {
     emptyLearned: 'Belum ada pola yang dipelajari di kota ini.',
     emptySearch: 'Tidak ada pola yang cocok.',
     showAll: (total: number) => `Lihat semua (${total} pola)`,
-    showUpcoming: (count: number) => `Lihat ${count} pola berikutnya`,
-    onlyLearned: 'Tampilkan yang sudah dipelajari saja',
     filterLabel: 'Filter pola',
     filterLearned: 'Sudah dipelajari',
     filterAll: 'Semua',
@@ -1343,7 +1254,6 @@ export const t = {
     attemptKind: { official: 'Resmi', practice: 'Latihan' },
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'lulus' : 'belum lulus'}`,
-    lockedLabel: 'Terkunci',
     jlptTitle: 'JLPT',
     jlptMeta: 'N5 sampai N3',
     jlptOpen: 'Pilih level',
@@ -1467,7 +1377,6 @@ export const t = {
     openList: (current: number, total: number) => `Soal ${current} dari ${total}, buka daftar soal`,
     timeLeft: (time: string) => `Sisa waktu ${time}`,
     savedNote: 'Jawaban tersimpan. Benar atau salahnya muncul di akhir.',
-    flag: 'Tandai',
     flagQuestion: (number: number) => `Tandai soal ${number}`,
     unflagQuestion: (number: number) => `Hapus tanda soal ${number}`,
     prev: 'Sebelumnya',
@@ -1498,7 +1407,6 @@ export const t = {
     sampleResultTitle: 'Hasil contoh soal',
     passed: 'Lulus',
     notPassed: 'Belum lulus',
-    passRule: 'Total ≥ 70% dan tiap bagian ≥ 55%',
     sectionLine: 'Batas bagian 55%',
     weakTitle: 'Perlu diulang',
     weakNone: 'Semua jenis soal aman.',
@@ -1516,7 +1424,6 @@ export const t = {
     right: 'Benar',
     wrong: 'Salah',
     done: 'Selesai',
-    again: 'Coba lagi',
   },
 
   homeCheck: {
@@ -1602,7 +1509,6 @@ export const t = {
     stats: {
       streak: 'Hari beruntun',
       xp: 'Total XP',
-      words: 'Kata dipelajari',
     },
     chartTitle: 'XP 7 hari',
     chartTotal: (xp: number) => `${formatNumber(xp)} XP minggu ini`,
@@ -1611,7 +1517,6 @@ export const t = {
     badgesCount: (got: number, total: number) => `${got} dari ${total}`,
     badgeLocked: 'belum didapat',
     journeyTitle: 'Perjalanan belajar',
-    journeyUnits: (done: number, total: number) => `${done} dari ${total} unit`,
     levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>
       `${level}: ${done} dari ${total} unit selesai`,
@@ -1930,7 +1835,6 @@ export const t = {
     writeSkip: 'Lewati',
     writeDrill: 'Menulis',
     title: 'Huruf',
-    body: 'Ketuk huruf untuk mendengar dan melihat contoh kata.',
     tabs: { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' },
     sections: {
       gojuon: 'Dasar · Gojūon',
@@ -1944,7 +1848,6 @@ export const t = {
     example: 'Contoh kata',
     noExample: 'Contoh kata muncul setelah huruf-hurufnya kamu pelajari.',
     heading: (script: string) => `Ayo belajar ${script.toLowerCase()}!`,
-    subtitle: 'Kenali bentuk dan bunyi hurufnya lewat latihan singkat.',
     learnedCount: (count: number, total: number) => `${count} dari ${total} huruf dipelajari`,
     pawProgress: (count: number, total: number) => `${count} dari ${total} huruf dasar menuju Paw`,
     pawProgressShort: (count: number, total: number) => `Menuju Paw · ${count} / ${total}`,
@@ -1955,9 +1858,6 @@ export const t = {
     kanjiConfusableLocked: 'Belum ada pasangan mirip',
     kanjiFlashLocked: 'Pelajari 4 kanji dulu',
     flashTitle: 'Kilat 1 menit',
-    flashBody: '60 detik',
-    kanjiFlashBody: '60 detik',
-    flashBest: (score: number) => `60 detik · Skor terbaik ${score}`,
     learnLabel: (script: string) => `Pelajari ${script.toLowerCase()}`,
     practiceLabel: (script: string) => `Latihan ${script.toLowerCase()}`,
     confusableLabel: (script: string) => `Huruf mirip ${script.toLowerCase()}`,
@@ -1968,21 +1868,7 @@ export const t = {
     learnKanjiDone: 'Kanji baru dipelajari!',
     kanjiTitle: 'Kanji',
     paw: (paw: number) => `Paw ${String(paw).padStart(2, '0')}`,
-    masteredCount: (count: number) => `${count} dikuasai`,
     stamped: (count: number, total: number) => `${count} / ${total} tercap`,
-    shelves: {
-      angka: 'Angka dan harga',
-      waktu: 'Waktu dan hari',
-      orang: 'Orang dan sekolah',
-      benda: 'Benda dan bahasa',
-      sifat: 'Ukuran dan sifat',
-      arah: 'Arah',
-      kota: 'Tanda di kota',
-      kegiatan: 'Kegiatan sehari-hari',
-      alam: 'Alam dan hewan',
-      jalan: 'Jalan-jalan',
-      lainnya: 'Lainnya',
-    },
     learnNextKanji: (count: number) => `Pelajari ${count} kanji`,
   },
 
@@ -2368,10 +2254,6 @@ export const t = {
     privacyEffective: 'Diperbarui 12 Desember 2026',
   },
 
-  status: {
-    loadFailed: 'Ada yang tidak beres. Coba lagi ya.',
-  },
-
   look: {
     preview: 'Kucingmu',
     nameLabel: 'Nama kucingmu',
@@ -2468,9 +2350,7 @@ export const t = {
     } satisfies Record<MascotId, string[]>,
     streak: (days: number) => `Sudah ${days} hari berturut\u2011turut. Lanjutkan!`,
     kana: (count: number) => `${count} huruf hiragana dan katakana sudah kamu kenal. Teliti terus.`,
-    due: (count: number) => `${count} kata nunggu diulang. Gas!`,
     reviewGreeting: 'Ulang sebentar, aku temani.',
-    nothingDue: 'Belum ada yang perlu diulang. Coba latihan pilihan?',
     words: (count: number) => `${formatNumber(count)} kata sudah kamu kumpulkan.`,
   },
   invite: {
@@ -2719,7 +2599,6 @@ export const t = {
     balance: (koban: number) => `Saldo ${formatNumber(koban)} koban`,
     inUse: 'Dipakai',
     owned: 'Punya',
-    isNew: 'Baru',
     preview: (name: string) => `Coba ${name}`,
     previewing: (name: string) => `${name}, sedang dicoba`,
     trying: (name: string) => `Mencoba: ${name}`,
@@ -2733,8 +2612,6 @@ export const t = {
     confirmAfter: (koban: number) => `Saldo setelah beli: ${formatNumber(koban)} koban`,
     confirmBuy: 'Beli',
     cancel: 'Batal',
-    notice: (koban: number) =>
-      `Barang lama ditukar jadi ${formatNumber(koban)} koban. Sekarang kostumnya satu set.`,
     noticeOk: 'Oke',
     failed: 'Pembelian belum berhasil. Coba lagi.',
   },
@@ -2749,7 +2626,6 @@ export const t = {
     title: 'Set baru!',
     wear: 'Pakai sekarang',
     later: 'Nanti',
-    worn: 'Dipakai',
   },
 
   seasons: {
@@ -2776,7 +2652,6 @@ export const t = {
   },
 
   tour: {
-    label: 'Tur pengenalan aplikasi',
     stepCounter: (current: number, total: number) => `${current} / ${total}`,
     stepAria: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     skip: 'Lewati',
