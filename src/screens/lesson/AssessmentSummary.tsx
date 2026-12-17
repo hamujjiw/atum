@@ -71,6 +71,7 @@ export function AssessmentSummary({
     <>
       <div hidden={reviewing}>
         <Summary
+          paused={reviewing}
           title={outcome.passed ? title : t.assessment.notYet}
           eyebrow={pill}
           outcome={outcome}

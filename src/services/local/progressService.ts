@@ -551,9 +551,10 @@ export const progressService: ProgressService = {
   },
 
   async completeUnitTest(result) {
+    const passed = result.score >= result.passScore
+    const skipped = result.skip && passed ? await unitItemIds([result.unitId]) : []
     const now = Date.now()
     const state = store.getState()
-    const passed = result.score >= result.passScore
     const alreadyPassed = isPawId(result.unitId)
       ? Boolean(pawEvidence(state.progress, 'palm', result.unitId))
       : state.progress.units[result.unitId]?.status === 'completed'
@@ -561,12 +562,9 @@ export const progressService: ProgressService = {
       (unit) => unit.testScore !== undefined,
     )
     const answered = applyAnswers(state.srs.items, result.answers, now).items
-    if (result.skip && passed) {
-      const skipped = await unitItemIds([result.unitId])
-      skipped.forEach((id, index) => {
-        answered[id] ??= knownItem(3, now, index)
-      })
-    }
+    skipped.forEach((id, index) => {
+      answered[id] ??= knownItem(3, now, index)
+    })
 
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items: answered } },
@@ -1117,12 +1115,12 @@ export const progressService: ProgressService = {
   },
 
   async completeStageSkip(result) {
+    const passed = result.score >= result.passScore
+    const learned = passed ? await unitItemIds(result.unitIds) : []
     const now = Date.now()
     const state = store.getState()
-    const passed = result.score >= result.passScore
     const items = applyAnswers(state.srs.items, result.answers, now).items
     if (passed) {
-      const learned = await unitItemIds(result.unitIds)
       const spread = Math.max(12, Math.ceil(learned.length / MAX_DUE_PER_DAY))
       learned.forEach((id, index) => {
         items[id] ??= knownItem(3, now, index, spread)

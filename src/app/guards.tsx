@@ -11,8 +11,9 @@ import { BootSplash } from './BootSplash'
 export function RequireKana({ children }: { children?: ReactNode }) {
   const { progress } = useAppState()
   const admin = useAdmin()
-  if (!admin && !kanaPassed(progress.kana))
-    return <Navigate to="/kana" replace state={{ kanaLocked: true }} />
+  const blocked = !admin && !kanaPassed(progress.kana)
+  if (useAdminPending(blocked)) return <BootSplash overlay />
+  if (blocked) return <Navigate to="/kana" replace state={{ kanaLocked: true }} />
   return children ?? <Outlet />
 }
 
@@ -31,7 +32,9 @@ export function KanaLearningEntry({ children }: { children: ReactNode }) {
  * dan build demo (pengembangan, tes, pratinjau) yang bisa membuka.
  */
 export function RequireHomeLearning({ children }: { children: ReactNode }) {
-  return useHomeLearningOpen() ? children : <Navigate to="/ulangan" replace />
+  const open = useHomeLearningOpen()
+  if (useAdminPending(!open)) return <BootSplash overlay />
+  return open ? children : <Navigate to="/ulangan" replace />
 }
 
 export function RootRedirect() {
@@ -58,14 +61,18 @@ export function RequireSignedOut() {
   const { auth, user } = useAppState()
   const admin = useAdmin()
   const { search } = useLocation()
-  if (auth.status !== 'signedOut' && user?.onboarding && !(admin && seasonOverride(search)))
-    return <Navigate to="/belajar" replace />
+  const hasSeason = Boolean(seasonOverride(search))
+  const blocked = auth.status !== 'signedOut' && Boolean(user?.onboarding) && !(admin && hasSeason)
+  if (useAdminPending(blocked && hasSeason)) return <BootSplash overlay />
+  if (blocked) return <Navigate to="/belajar" replace />
   return <Outlet />
 }
 
 /** Halaman demo (gerak kucing) hanya untuk mode demo dan admin. */
 export function RequireDemoTools({ children }: { children: ReactNode }) {
-  return useDemoTools() ? children : <Navigate to="/" replace />
+  const open = useDemoTools()
+  if (useAdminPending(!open)) return <BootSplash overlay />
+  return open ? children : <Navigate to="/" replace />
 }
 
 /**
@@ -99,5 +106,7 @@ export function RequireGuestQuota() {
 
 /** Halaman khusus admin (tabel public.admins). */
 export function RequireAdmin({ children }: { children: ReactNode }) {
-  return useAdmin() ? children : <Navigate to="/" replace />
+  const admin = useAdmin()
+  if (useAdminPending(!admin)) return <BootSplash overlay />
+  return admin ? children : <Navigate to="/" replace />
 }

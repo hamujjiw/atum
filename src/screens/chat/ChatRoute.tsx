@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
+import { BootSplash } from '@/app/BootSplash'
 import type { Reward } from '@/components/app/RewardFly'
 import type { PlayerResult } from '@/components/player/LessonPlayer'
 import { chatFor, chatTurns, isChatUnlocked, nextChat } from '@/domain/chat'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useMascot } from '@/hooks/useMascot'
@@ -22,6 +24,15 @@ type Phase = 'chat' | 'summary'
 export function ChatRoute() {
   const [params] = useSearchParams()
   const requested = params.get('unit')
+  const { progress } = useAppState()
+  const admin = useAdmin()
+  const blocked = Boolean(
+    requested &&
+    chatUnitIds.has(requested) &&
+    !admin &&
+    !isChatUnlocked(course, progress, requested),
+  )
+  if (useAdminPending(blocked)) return <BootSplash overlay />
   return <ChatSession key={requested ?? ''} requested={requested} />
 }
 

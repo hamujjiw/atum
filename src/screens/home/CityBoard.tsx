@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Button, Icon, Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
-import { ROUTE_KANA, ticketWait } from '@/domain/city'
+import { CITY_IDS, HIDDEN_CITIES, ROUTE_KANA, ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
+import { useAdmin } from '@/hooks/useAdmin'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './CityBoard.module.css'
@@ -733,9 +734,14 @@ export function StationSign({
   compact?: boolean
   showLevel?: boolean
 }) {
+  const admin = useAdmin()
   const index = ROUTE_KANA.indexOf(city.kana as (typeof ROUTE_KANA)[number])
-  const previous = index > 0 ? ROUTE_KANA[index - 1] : undefined
-  const next = index >= 0 ? ROUTE_KANA[index + 1] : undefined
+  const visible = (at: number) => {
+    const id = CITY_IDS[at]
+    return id !== undefined && (admin || !HIDDEN_CITIES.includes(id))
+  }
+  const previous = index > 0 && visible(index - 1) ? ROUTE_KANA[index - 1] : undefined
+  const next = index >= 0 && visible(index + 1) ? ROUTE_KANA[index + 1] : undefined
   return (
     <div
       className={cx(styles.sign, compact && styles.signCompact)}

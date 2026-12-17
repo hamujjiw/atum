@@ -8,7 +8,7 @@ const ID_STEPS = [
   { target: 'tab-review', title: 'Ulangan, Pola & JLPT' },
   { target: 'tab-kana', title: 'Huruf & Kanji' },
   { target: 'tab-words', title: 'Koleksi Kata' },
-  { target: 'tab-profile', title: 'Profil, Buku Paw & Lemari' },
+  { target: 'tab-profile', title: 'Profil & Lemari' },
 ] as const
 
 const KANA_STEPS = [
@@ -16,7 +16,7 @@ const KANA_STEPS = [
   { target: 'tab-learn', title: 'Peta Kota & Paw' },
   { target: 'tab-review', title: 'Ulangan, Pola & JLPT' },
   { target: 'tab-words', title: 'Koleksi Kata' },
-  { target: 'tab-profile', title: 'Profil, Buku Paw & Lemari' },
+  { target: 'tab-profile', title: 'Profil & Lemari' },
 ] as const
 
 function firstTimeState(withArrival = true, withKana = true) {

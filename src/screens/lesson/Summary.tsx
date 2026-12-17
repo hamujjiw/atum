@@ -56,6 +56,8 @@ interface SummaryProps {
   mood?: 'cheer' | 'sad'
   perfect?: boolean
   initialStep?: 'score' | 'progress' | 'streak' | 'goal' | 'rewards'
+  /** Nonaktifkan pintasan Enter global saat ringkasan disembunyikan sementara (mis. latihan ulang salah). */
+  paused?: boolean
   actions: ReactNode
 }
 
@@ -451,6 +453,7 @@ export function Summary({
   mood = 'cheer',
   perfect = false,
   initialStep,
+  paused = false,
   actions,
 }: SummaryProps) {
   useScrollTop()
@@ -500,6 +503,7 @@ export function Summary({
   }, [scoreAt, still])
 
   const canAdvance =
+    !paused &&
     position < steps.length - 1 &&
     !(step === 'score' && cheer && closeup && !welcomed) &&
     !(step === 'score' && welcomed && !trophyDone)

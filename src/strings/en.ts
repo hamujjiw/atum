@@ -2654,8 +2654,8 @@ export const t: Strings = {
         body: 'Every word you learn is saved by city with native Japanese audio.',
       },
       {
-        title: 'Profile, Paw Book & Wardrobe',
-        body: 'Check JLPT readiness, download printable Paw Book PDFs, and trade koban for costumes.',
+        title: 'Profile & Wardrobe',
+        body: 'Check JLPT readiness, badges, station stamps, and trade koban for costumes.',
       },
     ],
     kanaSteps: [
@@ -2676,8 +2676,8 @@ export const t: Strings = {
         body: 'Every word you learn is saved neatly by city with native Japanese audio.',
       },
       {
-        title: 'Profile, Paw Book & Wardrobe',
-        body: 'Track JLPT readiness, download printable Paw Book PDFs, and trade koban for costumes.',
+        title: 'Profile & Wardrobe',
+        body: 'Track JLPT readiness, badges, station stamps, and trade koban for costumes.',
       },
     ],
   },

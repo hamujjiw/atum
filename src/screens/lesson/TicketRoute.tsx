@@ -126,7 +126,7 @@ function TicketInner({
 
   // Penjaga hanya menahan mulai tes: lulus membuka kota tujuan, dan layar hasilnya tetap harus tampil.
   if (!outcome) {
-    if (!admin && (toUnlocked || wait > 0)) return <NotReady />
+    if (!canPlay) return <NotReady />
     if (
       (hasStatic && staticTicket.status === 'loading') ||
       (!hasStatic && !usesPawTicket && exams.status === 'loading')

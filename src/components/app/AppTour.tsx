@@ -191,7 +191,8 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
 
   const baseSteps = mode === 'kana' ? KANA_TOUR_STEPS : HOME_TOUR_STEPS
   const baseCopy = mode === 'kana' ? t.tour.kanaSteps : t.tour.steps
-  const showInstallStep = installMode !== null
+  // Pertahankan langkah pasang selama prompt berjalan agar kartu tidak berkedip balik ke langkah Profil.
+  const showInstallStep = installMode !== null || installing
   const steps = useMemo(
     () => (showInstallStep ? [...baseSteps, INSTALL_TOUR_STEP] : baseSteps),
     [baseSteps, showInstallStep],

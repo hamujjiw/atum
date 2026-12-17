@@ -2685,8 +2685,8 @@ export const t = {
         body: 'Semua kosakata yang sudah kamu pelajari tersimpan per kota lengkap dengan suara asli.',
       },
       {
-        title: 'Profil, Buku Paw & Lemari',
-        body: 'Cek kesiapan JLPT, unduh Buku Paw PDF untuk cetak, dan tukar koban jadi kostum.',
+        title: 'Profil & Lemari',
+        body: 'Cek kesiapan JLPT, lencana, cap stasiun, dan tukar koban jadi kostum.',
       },
     ],
     kanaSteps: [
@@ -2707,8 +2707,8 @@ export const t = {
         body: 'Semua kosakata per kota tersimpan rapi lengkap dengan audio asli.',
       },
       {
-        title: 'Profil, Buku Paw & Lemari',
-        body: 'Pantau kesiapan JLPT, unduh Buku Paw PDF untuk cetak, dan tukar koban jadi kostum.',
+        title: 'Profil & Lemari',
+        body: 'Pantau kesiapan JLPT, lencana, cap stasiun, dan tukar koban jadi kostum.',
       },
     ],
   },

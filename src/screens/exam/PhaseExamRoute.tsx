@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
+import { BootSplash } from '@/app/BootSplash'
 import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
 import type { PlayerResult } from '@/components/player/LessonPlayer'
@@ -16,6 +17,7 @@ import {
 import { citiesOf, cityStages, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { pawMapDone } from '@/domain/pawMap'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
 import { progressService } from '@/services'
 import { course } from '@/services/local/contentService'
@@ -168,7 +170,10 @@ export function PracticeExamRoute() {
   const blocked =
     !admin &&
     target !== null &&
-    (HIDDEN_CITIES.includes(target.city) || isUpcomingLevel(cityMeta?.jlptLevel ?? ''))
+    (HIDDEN_CITIES.includes(target.city) ||
+      isUpcomingLevel(cityMeta?.jlptLevel ?? '') ||
+      !practiceOpen(progress, target, Number(stageId), admin))
+  if (useAdminPending(blocked)) return <BootSplash overlay />
   if (!target || blocked || !practiceOpen(progress, target, Number(stageId), admin))
     return <Navigate to="/ulangan" replace />
   return <PhaseExam key={target.examId} target={target} practice back="/ulangan" />
@@ -184,10 +189,12 @@ export function StageExamSwitch() {
   const { progress } = useAppState()
   const admin = useAdmin()
   const target = phaseTarget(Number(stageId))
-  if (target?.kind === 'city') {
+  const cityBlocked = (() => {
+    if (target?.kind !== 'city' || admin) return false
     const cityMeta = citiesOf(course).find((entry) => entry.id === target.city)
     const released =
       !HIDDEN_CITIES.includes(target.city) && !isUpcomingLevel(cityMeta?.jlptLevel ?? '')
+    if (!released) return true
     const legacyUnits = cityStages(course, target.city).flatMap((stage) => stage.units)
     const legacyCityDone =
       legacyUnits.length > 0 &&
@@ -196,7 +203,11 @@ export function StageExamSwitch() {
       progress.units[target.examId]?.status === 'completed' ||
       pawMapDone(progress, target.city) ||
       legacyCityDone
-    if (!admin && (!released || !unlocked)) return <NotReady />
+    return !unlocked
+  })()
+  if (useAdminPending(cityBlocked)) return <BootSplash overlay />
+  if (target?.kind === 'city') {
+    if (cityBlocked) return <NotReady />
     const practice = search.has('latihan')
     return (
       <PhaseExam
