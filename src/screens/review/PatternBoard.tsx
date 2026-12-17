@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { useNavigate } from 'react-router'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
@@ -6,7 +14,8 @@ import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { HintText } from '@/components/exercises/HintText'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
-import { hasKanji } from '@/domain/hints'
+import jpStyles from '@/components/ui/Jp.module.css'
+import { hasKanji, tokenize } from '@/domain/hints'
 import {
   isPatternLearned,
   loadPatternDetail,
@@ -20,36 +29,149 @@ import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { useDevicePref } from '@/hooks/useDevicePref'
+import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
+import { observeJukugoRuby, rubyScopeOf } from '@/lib/alignJukugoRuby'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
+import { displayGlossary } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import styles from './PatternBoard.module.css'
 
-const KANA_RUBY = { romaji: false, furigana: true } as const
 const JP_RUN = /([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー〜]+)/u
 
 function withJp(text: string) {
   return text.split(JP_RUN).map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
 }
 
-function JpPart({ text }: { text: string }) {
-  return hasKanji(text) ? (
-    <HintText text={text} reading={KANA_RUBY} hints={false} />
-  ) : (
-    <Jp>{text}</Jp>
+function renderRuby(spans: readonly { text: string; reading: string }[]) {
+  return (
+    <ruby
+      className={jpStyles.annotation}
+      data-furigana
+      data-jukugo={spans.length > 1 ? 'true' : undefined}
+    >
+      <span className={jpStyles.rubyBase} data-ruby-base>
+        {spans.map((span, index) => (
+          <span key={index} data-ruby-char>
+            {span.text}
+          </span>
+        ))}
+      </span>
+      <rt>
+        <span className={jpStyles.rtTrack} data-ruby-track>
+          {spans.map((span, index) => (
+            <span key={index} data-ruby-part>
+              {span.reading}
+            </span>
+          ))}
+        </span>
+      </rt>
+    </ruby>
   )
 }
 
-function marked(text: string) {
-  return text.split(/\[(.+?)\]/).map((part, index) =>
-    index % 2 ? (
-      <mark key={index}>
-        <JpPart text={part} />
-      </mark>
-    ) : (
-      part && <JpPart key={index} text={part} />
-    ),
+/**
+ * Tentukan furigana dari teks utuh tanpa tanda `[ ]` terlebih dahulu agar batas sorotan tidak memotong
+ * bentuk konjugasi (mis. `来[ればよかった]` tetap membaca `来` sebagai `く`, bukan `き`).
+ */
+function MarkedJp({ text }: { text: string }) {
+  const isKanjiLearned = useKanjiLearned()
+  const root = useRef<HTMLSpanElement>(null)
+  const { plain, markedAt } = useMemo(() => {
+    const flags: boolean[] = []
+    let out = ''
+    let inMark = false
+    for (const ch of text) {
+      if (ch === '[') {
+        inMark = true
+        continue
+      }
+      if (ch === ']') {
+        inMark = false
+        continue
+      }
+      out += ch
+      flags.push(inMark)
+    }
+    return { plain: out, markedAt: flags }
+  }, [text])
+
+  useLayoutEffect(() => {
+    const node = root.current
+    if (!node || !hasKanji(plain)) return
+    return observeJukugoRuby(rubyScopeOf(node))
+  }, [plain, isKanjiLearned])
+
+  const grouped = useMemo(() => {
+    const segments = hasKanji(plain) ? tokenize(plain, displayGlossary) : [{ text: plain }]
+    const atoms: { key: string; node: ReactNode; hi: boolean }[] = []
+    let pos = 0
+    const pushPlain = (keyPrefix: string, slice: string) => {
+      const chars = [...slice]
+      let start = 0
+      while (start < chars.length) {
+        const hi = Boolean(markedAt[pos + start])
+        let end = start + 1
+        while (end < chars.length && Boolean(markedAt[pos + end]) === hi) end++
+        atoms.push({ key: `${keyPrefix}-${start}`, hi, node: chars.slice(start, end).join('') })
+        start = end
+      }
+      pos += chars.length
+    }
+    segments.forEach((segment, sIdx) => {
+      if (!hasKanji(segment.text)) {
+        pushPlain(String(sIdx), segment.text)
+        return
+      }
+      unreadKanjiParts(segment, isKanjiLearned).forEach((part, pIdx) => {
+        if (!part.reading) {
+          pushPlain(`${sIdx}-${pIdx}`, part.text)
+          return
+        }
+        const spans = part.spans ?? [{ text: part.text, reading: part.reading }]
+        const totalLen = [...part.text].length
+        const flags = markedAt.slice(pos, pos + totalLen)
+        const uniform = flags.every((flag) => flag === flags[0])
+        if (uniform || spans.length === 1) {
+          atoms.push({
+            key: `${sIdx}-${pIdx}`,
+            hi: flags.some(Boolean),
+            node: renderRuby(spans),
+          })
+          pos += totalLen
+          return
+        }
+        spans.forEach((span, spIdx) => {
+          const spanLen = [...span.text].length
+          const hi = markedAt.slice(pos, pos + spanLen).some(Boolean)
+          atoms.push({
+            key: `${sIdx}-${pIdx}-${spIdx}`,
+            hi,
+            node: renderRuby([span]),
+          })
+          pos += spanLen
+        })
+      })
+    })
+    const out: ReactNode[] = []
+    let i = 0
+    while (i < atoms.length) {
+      const hi = atoms[i]!.hi
+      const run: ReactNode[] = []
+      while (i < atoms.length && atoms[i]!.hi === hi) {
+        run.push(<Fragment key={atoms[i]!.key}>{atoms[i]!.node}</Fragment>)
+        i++
+      }
+      out.push(hi ? <mark key={`g-${i}`}>{run}</mark> : <Fragment key={`g-${i}`}>{run}</Fragment>)
+    }
+    return out
+  }, [plain, markedAt, isKanjiLearned])
+
+  return (
+    <span ref={root} lang="ja">
+      <Jp>{grouped}</Jp>
+    </span>
   )
 }
 
@@ -69,7 +191,7 @@ function PatternBody({ body }: { body: string }) {
             </p>
           )
         }
-        let shown = <span lang="ja">{marked(value)}</span>
+        let shown = <MarkedJp text={value} />
         if (arrow) {
           const [, from = '', to = ''] = arrow
           let same = 0
@@ -81,9 +203,9 @@ function PatternBody({ body }: { body: string }) {
               : to
           shown = (
             <>
-              <JpPart text={from.replace(/[[\]]/g, '')} />
+              <MarkedJp text={from.replace(/[[\]]/g, '')} />
               <Icon name="chevronRight" size={16} strokeWidth={3} />
-              <span lang="ja">{marked(tail)}</span>
+              <MarkedJp text={tail} />
             </>
           )
         }

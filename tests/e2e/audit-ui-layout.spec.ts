@@ -1,4 +1,6 @@
 import { expect, test } from './base.ts'
+import { resolvePalette } from '../../src/components/ui/catExpressions.ts'
+import { STARTER_LOOK } from '../../src/domain/catLook.ts'
 import { migrate } from '../../src/services/local/store.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { settled } from './helpers.ts'
@@ -299,3 +301,68 @@ for (const locale of ['id', 'en'] as const) {
     ).toBe(true)
   })
 }
+
+test('catExpressions: Siamese coat with default eyes keeps blue eye color', () => {
+  const palette = resolvePalette('atum', {
+    ...STARTER_LOOK,
+    pattern: 'siam',
+    color: 'cokelat',
+    eyes: 'asli',
+  })
+  expect(palette.eye).toBe('#3F7BC4')
+})
+
+test('city picker: completing first Paw does not drop a finished legacy city below 100%', async ({
+  page,
+}) => {
+  const state = migrate(accountState('new'))
+  for (let i = 1; i <= 16; i += 1) {
+    state.progress.units[`f-u${i}`] = { status: 'completed', testScore: 1 }
+  }
+  state.progress.lessons['paw-01:palm'] = done()
+  await seedAccount(page, state)
+  await page.goto('/kota')
+
+  await expect(page.getByText('Fukuoka', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('1 / 24 Paw')).toHaveCount(0)
+  await expect(page.getByText('1 dari 24 Paw')).toHaveCount(0)
+})
+
+test('pattern board: 来ればよかった keeps く reading above 来 across highlight boundary', async ({
+  page,
+}) => {
+  const state = migrate(accountState('new'))
+  state.progress.lessons['paw-95:palm'] = done()
+  state.demo.admin = true
+  await page.addInitScript(() => {
+    localStorage.setItem('atum:prefs', JSON.stringify({ adminAllLearned: false }))
+  })
+  await seedAccount(page, state)
+  await page.goto('/ulangan')
+  await page
+    .getByRole('radiogroup', { name: 'Ulangan atau ujian' })
+    .getByRole('radio', { name: 'Pola', exact: true })
+    .click()
+  await page.getByRole('radio', { name: 'N4', exact: true }).click()
+  await page.getByRole('radio', { name: /Kobe/ }).click()
+  await page.getByRole('searchbox', { name: 'Cari pola tata bahasa' }).fill('ばよかった')
+  await page.getByRole('button', { name: /Vばよかった/ }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  const rubyReading = await dialog.evaluate((el) => {
+    const rows = [...el.querySelectorAll('dd')]
+    const target = rows.find(
+      (dd) => dd.textContent?.includes('来') && dd.textContent?.includes('ればよかった'),
+    )
+    if (!target) return null
+    const mark = target.querySelector('mark')
+    const rubies = [...target.querySelectorAll('ruby[data-furigana]')].map((r) => ({
+      base: r.querySelector('[data-ruby-base]')?.textContent ?? '',
+      rt: r.querySelector('rt')?.textContent ?? '',
+    }))
+    return { mark: mark?.textContent ?? '', rubies }
+  })
+  expect(rubyReading).not.toBeNull()
+  expect(rubyReading!.mark).toContain('ればよかった')
+  expect(rubyReading!.rubies).toContainEqual({ base: '来', rt: 'く' })
+})

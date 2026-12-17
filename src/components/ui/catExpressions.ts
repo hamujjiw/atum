@@ -267,6 +267,7 @@ export function resolvePalette(mascot: MascotId, look?: CatLook | null): CatPale
     palette.armColor = point
     palette.crownStyle = 'none'
     palette.darkFaceHalo = true
+    if (look.eyes === 'asli') palette.eye = EYE_COLORS.biru
   }
 
   return palette
