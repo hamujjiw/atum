@@ -1,13 +1,13 @@
-name: Full E2E (Chromium 9 Shards)
+name: Full E2E (Chromium 14 Shards)
 
 # Hanya manual (Actions > Full E2E > Run workflow), sekali sebelum rilis kota; menit Actions berbayar.
 on:
   workflow_dispatch:
     inputs:
       shards:
-        description: 'Shard yang dijalankan, contoh [6, 9] (bawaan: semua 9)'
+        description: 'Shard yang dijalankan, contoh [6, 14] (bawaan: semua 14)'
         required: false
-        default: '[1, 2, 3, 4, 5, 6, 7, 8, 9]'
+        default: '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]'
 
 permissions:
   contents: read
@@ -18,13 +18,13 @@ concurrency:
 
 jobs:
   e2e:
-    name: Chromium shard ${{ matrix.shard }}/9
+    name: Chromium shard ${{ matrix.shard }}/14
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(inputs.shards || '[1, 2, 3, 4, 5, 6, 7, 8, 9]') }}
+        shard: ${{ fromJSON(inputs.shards || '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -68,12 +68,12 @@ jobs:
         run: node tools/ci/run-e2e-shard.mjs --verify
 
       - name: Build production preview bundle for E2E
-        if: matrix.shard != 9
+        if: matrix.shard != 14
         env:
           VITE_E2E: '1'
         run: npm run build
 
-      - name: Run Chromium E2E shard ${{ matrix.shard }}/9
+      - name: Run Chromium E2E shard ${{ matrix.shard }}/14
         env:
           SHARD: ${{ matrix.shard }}
         run: node tools/ci/run-e2e-shard.mjs "$SHARD"

@@ -31,14 +31,18 @@ function buildShards() {
     else previewGeneral.push(spec)
   }
 
-  // furigana-sweep paling berat (5 ukuran x 40 bagian): dipecah jadi 4 job paralel, satu rentang 10 bagian
-  // per job, supaya tiap job jauh di bawah 30 menit. reading-fit cukup satu job dengan 4 rentang berurutan.
+  // paw-course (262 Paw, 166 aktif + 96 N2 terkunci) butuh ~0,55 menit/Paw (~144 menit total di runner 2 vCPU):
+  // dipecah jadi 6 shard (~44 Paw, ~24 menit/shard) agar tetap aman di bawah batas 40 menit.
+  // furigana-sweep (5 ukuran x 40 bagian): 4 shard paralel, 10 bagian per job.
+  // reading-fit (3 ukuran x 40 bagian): dipecah jadi 2 shard (20 bagian per job) agar aman walau ada retry.
+  const PAW_SHARDS = 6
   const SWEEP_RANGES = [
     ['0', '10'],
     ['10', '20'],
     ['20', '30'],
     ['30', '40'],
   ]
+  const READING_FIT_GROUPS = [SWEEP_RANGES.slice(0, 2), SWEEP_RANGES.slice(2, 4)]
   const list = [
     {
       name: 'preview-main + bank-gap',
@@ -46,18 +50,12 @@ function buildShards() {
       specs: [...previewGeneral, 'tests/e2e/bank-gap.spec.ts'],
       extraArgs: ['--fully-parallel'],
     },
-    {
-      name: 'preview-paw-course 1/2',
+    ...Array.from({ length: PAW_SHARDS }, (_, i) => ({
+      name: `preview-paw-course ${i + 1}/${PAW_SHARDS}`,
       preview: true,
       specs: ['tests/e2e/paw-course.spec.ts'],
-      extraArgs: ['--fully-parallel', '--shard=1/2'],
-    },
-    {
-      name: 'preview-paw-course 2/2',
-      preview: true,
-      specs: ['tests/e2e/paw-course.spec.ts'],
-      extraArgs: ['--fully-parallel', '--shard=2/2'],
-    },
+      extraArgs: ['--fully-parallel', `--shard=${i + 1}/${PAW_SHARDS}`],
+    })),
     ...SWEEP_RANGES.map((range, i) => ({
       name: `preview-furigana-sweep ${i + 1}/${SWEEP_RANGES.length} (bagian ${range[0]}..${range[1]})`,
       preview: true,
@@ -65,13 +63,13 @@ function buildShards() {
       extraArgs: ['--fully-parallel'],
       ranges: [range],
     })),
-    {
-      name: 'preview-reading-fit',
+    ...READING_FIT_GROUPS.map((ranges, i) => ({
+      name: `preview-reading-fit ${i + 1}/${READING_FIT_GROUPS.length} (bagian ${ranges[0][0]}..${ranges.at(-1)[1]})`,
       preview: true,
       specs: ['tests/e2e/reading-fit.spec.ts'],
       extraArgs: ['--fully-parallel'],
-      ranges: SWEEP_RANGES,
-    },
+      ranges,
+    })),
     {
       name: 'dev-server-specs',
       preview: false,
