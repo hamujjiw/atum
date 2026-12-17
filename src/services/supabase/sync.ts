@@ -469,10 +469,9 @@ export function createSync(supabase: SupabaseClient) {
   }
 
   /** Salinan akun terakhir di perangkat (sebelum diganti preset demo) digabung dengan akun lalu dikirim. */
-  async function saveSnapshot(uid: string, snapshot: AppState, prefetched?: Remote | null) {
+  async function saveSnapshot(uid: string, snapshot: AppState) {
     try {
-      const remote =
-        prefetched !== undefined ? prefetched : await pull(uid, snapshot.auth.admin === true)
+      const remote = await pull(uid, snapshot.auth.admin === true)
       let next = snapshot
       if (remote && !isBlank(remote) && !olderCurriculum(remote, snapshot) && snapshot.user) {
         const info = {
@@ -600,7 +599,6 @@ export function createSync(supabase: SupabaseClient) {
         await saveSnapshot(
           uid,
           switched.auth.admin === isAdminUser ? switched : { ...switched, auth },
-          remote,
         )
       }
       return

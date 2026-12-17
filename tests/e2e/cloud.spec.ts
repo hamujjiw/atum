@@ -594,12 +594,28 @@ test('akun: admin ganti ke preset demo saat pull awal masih berjalan tidak mengh
   await button(page, /^Pelajar aktif/).click()
   await expect.poll(async () => (await localState(page)).demo.preset).toBe(true)
 
+  // Perangkat lain mengunggah pelajaran baru setelah pembacaan progress awal (sebelum backup).
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {
+      'paw-02:one': {
+        completedAt: Date.now(),
+        bestAccuracy: 1,
+        timesCompleted: 1,
+        sessionsDone: 1,
+      },
+    },
+    units: {},
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+
   releasePull()
   await expect
     .poll(() => {
       const row = server.tables.progress.get(RINA.id) as
         { lessons?: Record<string, unknown> } | undefined
-      return Boolean(row?.lessons?.['paw-01:one'])
+      return Boolean(row?.lessons?.['paw-01:one']) && Boolean(row?.lessons?.['paw-02:one'])
     })
     .toBe(true)
 
