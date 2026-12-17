@@ -44,7 +44,7 @@ MIN_POOL = 40
 # Level yang tata bahasanya soal pola (latsol_pola.py, empat pilihan), bukan isian partikel dari latihan Paw.
 POLA_LEVELS = frozenset({'N5', 'N4', 'N3', 'N2'})
 # Bank arti yang kurang diisi kalimat latihan susun sampai sebanyak ini.
-FILL = 48
+FILL = 96
 KANJI_RE = re.compile(r'[一-鿿々]')
 NOUNISH = re.compile(r'[\u4e00-\u9fff\u30a0-\u30ff]')
 PARTICLE_WHY = {

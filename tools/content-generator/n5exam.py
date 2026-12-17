@@ -318,38 +318,76 @@ def _remap_n5_questions(questions, words):
     return out
 
 
+def _question_fp(question):
+    if question['kind'] in LISTEN_KINDS:
+        audio = tuple((who, line) for who, line in question['audio'] or [])
+        return ('listen', audio, question['text'], question['choices'][0])
+    return ('text', question['passage'] or '', question['text'], question['mark'])
+
+
+def build_simulation(sim_id, prefix_root, label, sections, raw_sets, samples, taught, words, first=1, last=LAST_PAW):
+    problems = []
+    seen_fps = {}
+    seen_passages = {}
+    rendered_sets = []
+    for set_id, s1, s2, s3 in raw_sets:
+        set_passages = set()
+        parts = [(sections[0], s1), (sections[1], s2), (sections[2], s3)]
+        for section, questions in parts:
+            counts = {}
+            for i, question in enumerate(questions, 1):
+                where = f'set {set_id} {section["id"]} soal {i}'
+                problems += check(question, where, taught, words, first, last)
+                counts[question['kind']] = counts.get(question['kind'], 0) + 1
+                fp = _question_fp(question)
+                if fp in seen_fps:
+                    problems.append(f'{where}: duplikat dengan {seen_fps[fp]}')
+                else:
+                    seen_fps[fp] = where
+                if question['passage']:
+                    set_passages.add(question['passage'])
+            if counts != section['kinds']:
+                problems.append(f'set {set_id} jumlah jenis soal {section["id"]} {counts}, seharusnya {section["kinds"]}')
+        for passage in set_passages:
+            if passage in seen_passages:
+                problems.append(f'set {set_id}: teks bacaan sama dengan set {seen_passages[passage]}')
+            else:
+                seen_passages[passage] = set_id
+        rendered_sets.append({
+            'id': set_id,
+            'sections': {
+                'kosakata': render(s1, f'{prefix_root}-{set_id}-kosakata'),
+                'tatabahasa': render(s2, f'{prefix_root}-{set_id}-tatabahasa'),
+                'mendengar': render(s3, f'{prefix_root}-{set_id}-mendengar'),
+            },
+        })
+    for i, question in enumerate(samples, 1):
+        where = f'contoh {i}'
+        problems += check(question, where, taught, words, first, last)
+        if _question_fp(question) in seen_fps:
+            problems.append(f'{where}: contoh soal tidak boleh sama dengan {seen_fps[_question_fp(question)]}')
+    if problems:
+        raise SystemExit(f'{label}:\n  ' + '\n  '.join(problems))
+    return {
+        'id': sim_id,
+        'sections': [{'id': s['id'], 'minutes': s['minutes']} for s in sections],
+        'sets': rendered_sets,
+        'samples': [{**entry, 'section': 'kosakata'} for entry in render(samples, f'{prefix_root}-contoh')],
+    }
+
+
 def build():
     taught, words = load_paws()
     set_a = _remap_n5_questions(SET_A, words)
     set_a_2 = _remap_n5_questions(SET_A_2, words)
     set_a_3 = _remap_n5_questions(SET_A_3, words)
     samples = _remap_n5_questions(SAMPLES, words)
-    problems = []
-    parts = [(SECTIONS[0], set_a), (SECTIONS[1], set_a_2), (SECTIONS[2], set_a_3)]
-    for section, questions in parts:
-        counts = {}
-        for i, question in enumerate(questions, 1):
-            problems += check(question, f'set a {section["id"]} soal {i}', taught, words)
-            counts[question['kind']] = counts.get(question['kind'], 0) + 1
-        if counts != section['kinds']:
-            problems.append(f'jumlah jenis soal {section["id"]} {counts}, seharusnya {section["kinds"]}')
-    for i, question in enumerate(samples, 1):
-        problems += check(question, f'contoh {i}', taught, words)
-    used = {(question['text'], question['mark']) for question in set_a + set_a_2}
-    if any((question['text'], question['mark']) in used for question in samples):
-        problems.append('contoh soal tidak boleh sama dengan soal ujian')
-    if problems:
-        raise SystemExit('Simulasi N5:\n  ' + '\n  '.join(problems))
-    return {
-        'id': 'simulasi-n5',
-        'sections': [{'id': s['id'], 'minutes': s['minutes']} for s in SECTIONS],
-        'sets': [{'id': 'a', 'sections': {
-            'kosakata': render(set_a, 'n5-a-kosakata'),
-            'tatabahasa': render(set_a_2, 'n5-a-tatabahasa'),
-            'mendengar': render(set_a_3, 'n5-a-mendengar'),
-        }}],
-        'samples': [{**entry, 'section': 'kosakata'} for entry in render(samples, 'n5-contoh')],
-    }
+    from n5exam_bc import SET_B, SET_B_2, SET_B_3, SET_C, SET_C_2, SET_C_3
+    return build_simulation(
+        'simulasi-n5', 'n5', 'Simulasi N5', SECTIONS,
+        [('a', set_a, set_a_2, set_a_3), ('b', SET_B, SET_B_2, SET_B_3), ('c', SET_C, SET_C_2, SET_C_3)],
+        samples, taught, words, 1, LAST_PAW,
+    )
 
 
 def write(root=ROOT):

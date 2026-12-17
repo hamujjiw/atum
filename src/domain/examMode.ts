@@ -220,27 +220,86 @@ export const clock = (seconds: number) =>
 export const setFor = <T>(sets: T[], attempt: number): T | undefined =>
   sets.length ? sets[attempt % sets.length] : undefined
 
-/** Bagian simulasi yang soalnya sudah ada di set itu, dengan urutan pilihan diacak deterministik per percobaan. */
-export function simulationSections(content: SimulationContent, attempt = 0): ExamSection[] {
-  const set = setFor(content.sets, attempt)
-  if (!set) return []
+/** Pilih set berikutnya dan benih acak yang tetap bergeser walau riwayat melewati batas 20 percobaan. */
+export function nextSimulationRun<T extends { id: string }>(
+  sets: readonly T[],
+  attempts: readonly Pick<ExamAttempt, 'at' | 'set'>[],
+): { set: T | undefined; seed: number | string } {
+  if (!sets.length) return { set: undefined, seed: 0 }
+  if (!attempts.length) return { set: sets[0], seed: 0 }
+  const last = attempts.at(-1)!
+  const lastIndex = sets.findIndex((entry) => entry.id === last.set)
+  const nextIndex = lastIndex >= 0 ? (lastIndex + 1) % sets.length : attempts.length % sets.length
+  const seed = attempts.length < 20 ? attempts.length : `${last.at}:${attempts.length}`
+  return { set: sets[nextIndex], seed }
+}
+
+/** Acak urutan soal di dalam tiap jenis sambil menjaga blok bacaan bersama (`passage`) tetap utuh dan berurutan. */
+function shuffleSectionQuestions(
+  questions: readonly ExamQuestion[],
+  random: () => number,
+): ExamQuestion[] {
+  const out: ExamQuestion[] = []
+  let i = 0
+  while (i < questions.length) {
+    const kind = questions[i]!.kind
+    let end = i + 1
+    while (end < questions.length && questions[end]!.kind === kind) end += 1
+    const blocks: ExamQuestion[][] = []
+    for (let k = i; k < end;) {
+      const passage = questions[k]!.passage
+      if (passage) {
+        let pEnd = k + 1
+        while (pEnd < end && questions[pEnd]!.passage === passage) pEnd += 1
+        blocks.push(questions.slice(k, pEnd))
+        k = pEnd
+      } else {
+        blocks.push([questions[k]!])
+        k += 1
+      }
+    }
+    for (let b = blocks.length - 1; b > 0; b -= 1) {
+      const swap = Math.floor(random() * (b + 1))
+      ;[blocks[b], blocks[swap]] = [blocks[swap]!, blocks[b]!]
+    }
+    for (const block of blocks) out.push(...block)
+    i = end
+  }
+  return out
+}
+
+/** Bagian simulasi untuk set tertentu, dengan urutan soal (per jenis, jaga blok bacaan) dan pilihan diacak deterministik. */
+export function simulationSectionsForSet(
+  content: SimulationContent,
+  set: SimulationContent['sets'][number],
+  seed: number | string = 0,
+): ExamSection[] {
   return content.sections.flatMap(({ id, minutes }) => {
     const questions = set.sections[id]
-    return questions?.length
-      ? [
-          {
-            id,
-            minutes,
-            questions: questions.map((question) =>
-              shuffleIndexedChoices(
-                question,
-                seededRandom(`${content.id}:${set.id}:${attempt}:${question.id}`),
-              ),
-            ),
-          },
-        ]
-      : []
+    if (!questions?.length) return []
+    const ordered = shuffleSectionQuestions(
+      questions,
+      seededRandom(`${content.id}:${set.id}:${seed}:${id}`),
+    )
+    return [
+      {
+        id,
+        minutes,
+        questions: ordered.map((question) =>
+          shuffleIndexedChoices(
+            question,
+            seededRandom(`${content.id}:${set.id}:${seed}:${question.id}`),
+          ),
+        ),
+      },
+    ]
   })
+}
+
+/** Bagian simulasi yang soalnya sudah ada di set itu, dengan urutan soal dan pilihan diacak deterministik per percobaan. */
+export function simulationSections(content: SimulationContent, attempt = 0): ExamSection[] {
+  const set = setFor(content.sets, attempt)
+  return set ? simulationSectionsForSet(content, set, attempt) : []
 }
 
 /** Simulasi JLPT per level: Paw yang diuji, unit progres (riwayat percobaan), dan lencana lulusnya. */

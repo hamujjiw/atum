@@ -4,11 +4,11 @@ import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
 import {
   attemptOf,
-  setFor,
+  nextSimulationRun,
   SIMULATIONS,
   simulationPawProgress,
   simulationReleased,
-  simulationSections,
+  simulationSectionsForSet,
   simulationState,
   type SimulationLevel,
 } from '@/domain/examMode'
@@ -35,10 +35,16 @@ export function SimulationRoute({ level }: { level: SimulationLevel }) {
   // Dibekukan saat dibuka: percobaan yang tersimpan di akhir tidak mengubah ujian yang sedang tampil.
   const [state] = useState(() => simulationState(progress.units[unit], Date.now()))
   const [reward, setReward] = useState<ExamReward | null>(null)
-  const set = content.data ? setFor(content.data.sets, state.attempts.length) : undefined
+  const { set, seed } = useMemo(
+    () =>
+      content.data
+        ? nextSimulationRun(content.data.sets, state.attempts)
+        : { set: undefined, seed: 0 },
+    [content.data, state.attempts],
+  )
   const sections = useMemo(
-    () => (content.data ? simulationSections(content.data, state.attempts.length) : []),
-    [content.data, state.attempts.length],
+    () => (content.data && set ? simulationSectionsForSet(content.data, set, seed) : []),
+    [content.data, set, seed],
   )
   if (!admin && !simulationPawProgress(progress, level).unlocked)
     return <Navigate to={back} replace />

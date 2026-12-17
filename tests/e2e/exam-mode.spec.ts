@@ -2,8 +2,16 @@ import { expect, test, type Page } from './base.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
-import { simulationSections, type SimulationContent } from '../../src/domain/examMode.ts'
+import {
+  nextSimulationRun,
+  simulationSections,
+  simulationSectionsForSet,
+  type SimulationContent,
+} from '../../src/domain/examMode.ts'
 import simN5Json from '../../content/simulasi-n5.json' with { type: 'json' }
+import simN4Json from '../../content/simulasi-n4.json' with { type: 'json' }
+import simN3Json from '../../content/simulasi-n3.json' with { type: 'json' }
+import simN2Json from '../../content/simulasi-n2.json' with { type: 'json' }
 import { fakeSupabase } from './fakeSupabase.ts'
 import { passedKana } from './accounts.ts'
 
@@ -403,4 +411,74 @@ test('ujian: lulus simulasi JLPT N5 menampilkan kartu dukungan Feed Atum yang so
   await expectNoHorizontalScroll(page)
   await supportCard.getByRole('button', { name: 'Feed Atum', exact: true }).click()
   await expect(page).toHaveURL('/feed-atum')
+})
+
+test('simulasi multi-set: 3 set per level, rotasi melewati batas 20, dan acak soal jaga blok bacaan', () => {
+  const sims = [
+    { label: 'N5', data: simN5Json as unknown as SimulationContent, total: 46 },
+    { label: 'N4', data: simN4Json as unknown as SimulationContent, total: 48 },
+    { label: 'N3', data: simN3Json as unknown as SimulationContent, total: 48 },
+    { label: 'N2', data: simN2Json as unknown as SimulationContent, total: 48 },
+  ]
+  for (const { data, total } of sims) {
+    expect(data.sets.map((s) => s.id)).toEqual(['a', 'b', 'c'])
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const sections = simulationSections(data, attempt)
+      const count = sections.reduce((sum, s) => sum + s.questions.length, 0)
+      expect(count).toBe(total)
+      // Setiap jenis tetap kontigu dan setiap blok passage tetap utuh serta berurutan.
+      for (const section of sections) {
+        const seenKinds = new Set<string>()
+        let prevKind = ''
+        for (const q of section.questions) {
+          if (q.kind !== prevKind) {
+            expect(seenKinds.has(q.kind)).toBe(false)
+            seenKinds.add(q.kind)
+            prevKind = q.kind
+          }
+        }
+        const seenPassages = new Set<string>()
+        let prevPassage: string | undefined
+        for (const q of section.questions) {
+          if (q.passage !== prevPassage) {
+            if (q.passage) {
+              expect(seenPassages.has(q.passage)).toBe(false)
+              seenPassages.add(q.passage)
+            }
+            prevPassage = q.passage
+          }
+        }
+        const paragraf = section.questions.filter((q) => q.kind === 'paragraf')
+        if (paragraf.length)
+          expect(paragraf.map((q) => q.text)).toEqual(['（１）', '（２）', '（３）', '（４）'])
+      }
+    }
+    // Deterministik untuk percobaan sama, dan urutan soal bergeser saat kembali ke set A (attempt 0 vs 3).
+    const ids = (attempt: number) =>
+      simulationSections(data, attempt).flatMap((s) => s.questions.map((q) => q.id))
+    expect(ids(0)).toEqual(ids(0))
+    expect(ids(0)).not.toEqual(ids(3))
+  }
+
+  // Rotasi tetap bergerak saat riwayat mencapai batas 20 percobaan.
+  const n5 = sims[0]!.data
+  expect(nextSimulationRun(n5.sets, [])).toMatchObject({ set: { id: 'a' }, seed: 0 })
+  expect(nextSimulationRun(n5.sets, [{ at: 1, set: 'a' }]).set?.id).toBe('b')
+  expect(
+    nextSimulationRun(n5.sets, [
+      { at: 1, set: 'a' },
+      { at: 2, set: 'b' },
+    ]).set?.id,
+  ).toBe('c')
+  const capped = Array.from({ length: 20 }, (_, i) => ({
+    at: 1000 + i,
+    set: ['a', 'b', 'c'][i % 3]!,
+  }))
+  const run1 = nextSimulationRun(n5.sets, capped)
+  expect(run1.set?.id).toBe('c')
+  const cappedNext = [...capped.slice(1), { at: 2000, set: 'c' }]
+  const run2 = nextSimulationRun(n5.sets, cappedNext)
+  expect(run2.set?.id).toBe('a')
+  expect(run1.seed).not.toBe(run2.seed)
+  expect(simulationSectionsForSet(n5, run2.set!, run2.seed).length).toBe(3)
 })

@@ -218,41 +218,16 @@ def _shift12(questions):
 
 
 def build():
+    from n3exam_bc import SET_B, SET_B_2, SET_B_3, SET_C, SET_C_2, SET_C_3
+    from n5exam import build_simulation
     taught, words = load_paws(LAST_PAW)
-    set_a = _shift12(SET_A)
-    set_a_2 = _shift12(SET_A_2)
-    set_a_3 = _shift12(SET_A_3)
-    samples = _shift12(SAMPLES)
-    problems = []
-
-    def run(question, where):
-        return check(question, where, taught, words, FIRST_PAW, LAST_PAW)
-
-    parts = [(SECTIONS[0], set_a), (SECTIONS[1], set_a_2), (SECTIONS[2], set_a_3)]
-    for section, questions in parts:
-        counts = {}
-        for i, question in enumerate(questions, 1):
-            problems += run(question, f'set a {section["id"]} soal {i}')
-            counts[question['kind']] = counts.get(question['kind'], 0) + 1
-        if counts != section['kinds']:
-            problems.append(f'jumlah jenis soal {section["id"]} {counts}, seharusnya {section["kinds"]}')
-    for i, question in enumerate(samples, 1):
-        problems += run(question, f'contoh {i}')
-    used = {(question['text'], question['mark']) for question in set_a + set_a_2}
-    if any((question['text'], question['mark']) in used for question in samples):
-        problems.append('contoh soal tidak boleh sama dengan soal ujian')
-    if problems:
-        raise SystemExit('Simulasi N3:\n  ' + '\n  '.join(problems))
-    return {
-        'id': 'simulasi-n3',
-        'sections': [{'id': s['id'], 'minutes': s['minutes']} for s in SECTIONS],
-        'sets': [{'id': 'a', 'sections': {
-            'kosakata': render(set_a, 'n3-a-kosakata'),
-            'tatabahasa': render(set_a_2, 'n3-a-tatabahasa'),
-            'mendengar': render(set_a_3, 'n3-a-mendengar'),
-        }}],
-        'samples': [{**entry, 'section': 'kosakata'} for entry in render(samples, 'n3-contoh')],
-    }
+    return build_simulation(
+        'simulasi-n3', 'n3', 'Simulasi N3', SECTIONS,
+        [('a', _shift12(SET_A), _shift12(SET_A_2), _shift12(SET_A_3)),
+         ('b', SET_B, SET_B_2, SET_B_3),
+         ('c', SET_C, SET_C_2, SET_C_3)],
+        _shift12(SAMPLES), taught, words, FIRST_PAW, LAST_PAW,
+    )
 
 
 def write(root=ROOT):

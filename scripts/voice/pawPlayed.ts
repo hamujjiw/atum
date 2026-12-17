@@ -7,6 +7,7 @@ import { paw01, pawWords } from '@/domain/paw01'
 import { paw02, paw02Words } from '@/domain/paw02'
 import { coursePawWords } from '@/domain/pawCourse'
 import { pawCourseFull as pawCourse } from '@/domain/pawCourseFull'
+import { pawExams } from '@/screens/lesson/pawExam'
 import { coursePawQuestions, paw01Questions, paw02Questions } from '@/screens/lesson/pawQuestions'
 
 export interface PlayedText {
@@ -75,6 +76,18 @@ export function pawPlayedTexts(): PlayedText[] {
             say(n, coursePawWords[key]?.jp, true)
           }
         if ('examples' in card) for (const example of card.examples) say(n, example.jp)
+      }
+    }
+  }
+  // Soal dengar dan baca di ujian tahap/kota (termasuk fallback L06→L03 di N5/N4) juga butuh klip rekaman.
+  for (const exam of Object.values(pawExams)) {
+    for (const q of exam.questions) {
+      const paw = Number(q.id.split(':')[0]?.replace('paw-', '')) || 1
+      if (q.type === 'L02') {
+        say(paw, q.audioText)
+        say(paw, q.audioText, true)
+      } else if (q.type === 'L03' && !q.sign) {
+        say(paw, q.prompt.audioText ?? q.prompt.jp, false, true)
       }
     }
   }
