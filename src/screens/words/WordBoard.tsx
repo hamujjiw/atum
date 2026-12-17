@@ -82,7 +82,11 @@ export function WordBoard() {
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const collected = pawWordCount(openCities, srs.items).introduced
   const activeSrs = useActiveSrs(true)
-  const canConfusable = useMemo(() => wordConfusableAvailable(srs.items, allWordItems), [srs.items])
+  const canPractice = pawWordCount(openCities, activeSrs.items).introduced > 0
+  const canConfusable = useMemo(
+    () => wordConfusableAvailable(activeSrs.items, allWordItems),
+    [activeSrs.items],
+  )
   const canFlash = useMemo(() => flashAvailable(activeSrs.items, itemsById), [activeSrs.items])
 
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
@@ -125,7 +129,7 @@ export function WordBoard() {
               total={total}
               label={t.words.count(learned, total)}
             />
-            {collected > 0 && (
+            {canPractice && (
               <Button block onClick={() => go('/latihan-kata')}>
                 {t.words.practice}
               </Button>

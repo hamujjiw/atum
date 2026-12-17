@@ -132,8 +132,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          // Hanya halaman aplikasi yang boleh menjadi salinan shell, bukan dokumen lisensi.
-          if (response.ok && isHtml(response)) safePut(event, '/', response.clone())
+          // Hanya rute aplikasi SPA yang boleh menjadi salinan shell, bukan dokumen statis (mis. .html/.txt).
+          const isAppRoute =
+            url.pathname === '/' ||
+            url.pathname === '/index.html' ||
+            !url.pathname.split('/').pop().includes('.')
+          if (response.ok && isHtml(response) && isAppRoute) safePut(event, '/', response.clone())
           return response
         })
         .catch(() =>

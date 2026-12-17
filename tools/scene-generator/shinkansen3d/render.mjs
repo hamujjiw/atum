@@ -1,17 +1,30 @@
 // node render.mjs <folder dengan node_modules/three> <keluaran>
 // Merender kereta 3D ke tiba-kereta.png (pintu tertutup) dan tiba-kereta-buka.png (pintu terbuka).
 import { createServer } from 'node:http'
-import { readFileSync, existsSync, writeFileSync } from 'node:fs'
-import { extname, join } from 'node:path'
+import { readFileSync, statSync } from 'node:fs'
+import { extname, join, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
 
 const [root, out] = process.argv.slice(2)
-const here = new URL('.', import.meta.url).pathname
+if (!root || !out) {
+  console.error('Pemakaian: node render.mjs <folder dengan node_modules/three> <keluaran>')
+  process.exit(1)
+}
+const hereDir = resolve(fileURLToPath(new URL('.', import.meta.url)))
+const rootDir = resolve(root)
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' }
 const server = createServer((request, response) => {
-  const path = decodeURIComponent(request.url.split('?')[0])
-  const file = path.endsWith('.html') ? join(here, path) : join(root, path)
-  if (!existsSync(file)) {
+  let path
+  try {
+    path = decodeURIComponent((request.url ?? '/').split('?')[0])
+  } catch {
+    response.writeHead(400).end()
+    return
+  }
+  const baseDir = path.endsWith('.html') ? hereDir : rootDir
+  const file = resolve(baseDir, path.replace(/^\/+/, ''))
+  if (!file.startsWith(baseDir + sep) || !statSync(file, { throwIfNoEntry: false })?.isFile()) {
     response.writeHead(404).end()
     return
   }
@@ -19,11 +32,12 @@ const server = createServer((request, response) => {
     .writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' })
     .end(readFileSync(file))
 })
-await new Promise((resolve) => server.listen(0, resolve))
-const origin = `http://localhost:${server.address().port}`
+await new Promise((done) => server.listen(0, '127.0.0.1', done))
+const origin = `http://127.0.0.1:${server.address().port}`
 const base = `${origin}/train.html`
+const executablePath = process.env.PW_CHROMIUM ?? process.env.CHROMIUM ?? undefined
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM ?? '/opt/pw-browsers/chromium',
+  executablePath,
   args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 const jobs = process.env.JOB
@@ -35,22 +49,25 @@ const jobs = process.env.JOB
       ['tiba-dekat.jpg', '?mode=close'],
       ['tiba-dekat-buka.jpg', '?mode=close&open=1'],
     ]
-for (const [name, query] of jobs) {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 1848 } })
-  page.on('console', (message) => console.log('[page]', message.text()))
-  page.on('pageerror', (error) => console.log('[error]', error.message))
-  await page.goto(base + query)
-  await page.waitForFunction(() => window.__done === true, null, { timeout: 180000 })
-  const opaque = name.endsWith('.jpg')
-  await page
-    .locator('canvas')
-    .screenshot(
-      opaque
-        ? { path: join(out, name), type: 'jpeg', quality: 90 }
-        : { path: join(out, name), omitBackground: true },
-    )
-  console.log(name, JSON.stringify(await page.evaluate(() => window.__info)))
-  await page.close()
+try {
+  for (const [name, query] of jobs) {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 1848 } })
+    page.on('console', (message) => console.log('[page]', message.text()))
+    page.on('pageerror', (error) => console.log('[error]', error.message))
+    await page.goto(base + query)
+    await page.waitForFunction(() => window.__done === true, null, { timeout: 180000 })
+    const opaque = name.endsWith('.jpg')
+    await page
+      .locator('canvas')
+      .screenshot(
+        opaque
+          ? { path: join(out, name), type: 'jpeg', quality: 90 }
+          : { path: join(out, name), omitBackground: true },
+      )
+    console.log(name, JSON.stringify(await page.evaluate(() => window.__info)))
+    await page.close()
+  }
+} finally {
+  await browser.close()
+  server.close()
 }
-await browser.close()
-server.close()

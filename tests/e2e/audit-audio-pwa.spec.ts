@@ -366,6 +366,19 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
   expect(offlineNav.type).toBe('error')
   expect(matchCalls.at(-1)).toEqual({ key: '/', options: { cacheName: 'atum-v3' } })
 
+  // Navigasi ke berkas .html statis tidak boleh menimpa salinan shell '/'.
+  const storedBeforeHtml = stored.length
+  const staticHtml = await dispatchFetch(
+    '/licenses.html',
+    new Response('<html>license</html>', {
+      status: 200,
+      headers: { 'Content-Type': 'text/html' },
+    }),
+    'navigate',
+  )
+  expect(staticHtml.status).toBe(200)
+  expect(stored.length).toBe(storedBeforeHtml)
+
   // Pembaruan yang gagal mengunduh aset wajib harus menolak install tanpa memanggil skipWaiting().
   const runInstall = async (responder: (path: string) => Promise<Response>) => {
     let skipped = false
@@ -1239,4 +1252,59 @@ test('useDueReview: /kana dengan ulangan kana jatuh tempo hanya memuat ember cor
   await expect.poll(() => fetched.some((url) => url.includes('core'))).toBe(true)
   await page.waitForTimeout(300)
   expect(fetched.some((url) => !url.includes('core'))).toBe(false)
+})
+
+test('adminDashboard: onSessionChange membuang hasil resolveSession lama yang datang terlambat', async ({
+  page,
+}) => {
+  await page.goto('/mulai')
+  const seen = await page.evaluate(async () => {
+    const served = (p: string) => p
+    const { createCloudAdminDashboard } = (await import(
+      served('/src/services/supabase/adminDashboard.ts')
+    )) as typeof import('../../src/services/supabase/adminDashboard.ts')
+    let emit: ((event: string, session: unknown) => void) | null = null
+    let resolveAdmin: ((value: unknown) => void) | null = null
+    const fakeSupabase = {
+      auth: {
+        onAuthStateChange(cb: (event: string, session: unknown) => void) {
+          emit = cb
+          return { data: { subscription: { unsubscribe() {} } } }
+        },
+        async getSession() {
+          return { data: { session: null } }
+        },
+      },
+      from() {
+        return {
+          select() {
+            return {
+              eq() {
+                return {
+                  maybeSingle() {
+                    return new Promise((resolve) => {
+                      resolveAdmin = resolve
+                    })
+                  },
+                }
+              },
+            }
+          },
+        }
+      },
+    }
+    const service = createCloudAdminDashboard(fakeSupabase as never)
+    const states: string[] = []
+    const unsub = service.onSessionChange((s) => states.push(s.status))
+    emit!('SIGNED_IN', { user: { id: 'u1', email: 'a@atum.pet' } })
+    await new Promise((r) => setTimeout(r, 20))
+    // Sign out datang sebelum query admins pertama selesai.
+    emit!('SIGNED_OUT', null)
+    await new Promise((r) => setTimeout(r, 20))
+    resolveAdmin!({ data: { user_id: 'u1' }, error: null })
+    await new Promise((r) => setTimeout(r, 20))
+    unsub()
+    return states
+  })
+  expect(seen).toEqual(['signedOut'])
 })
