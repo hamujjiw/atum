@@ -249,3 +249,74 @@ test('Baca di 360x640: kalimat kana panjang patah di batas frasa, tidak meluber;
       .click()
   }
 })
+
+test('rolling: latihan ujian kota berganti set, tes lompat Paw mengacak bank, dan kata kilat kana diacak', async ({
+  page,
+}) => {
+  await applyPreset(page, /Mulai Hiroshima/)
+  const before = await units(page)
+
+  // Mode latihan ujian kota dibuka dua kali: set soal bergeser tanpa mengubah progress.units.
+  const firstChoices = async () => {
+    await page.goto('/ujian-tahap/2012?latihan=1')
+    await expect(page.getByText('Ujian Hiroshima · Latihan')).toBeVisible()
+    await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
+    await expect(page.getByText('Soal 1/8').first()).toBeVisible()
+    const texts = await page.getByRole('group').getByRole('button').allInnerTexts()
+    await page.goto('/belajar')
+    return texts.join('|')
+  }
+  const run1 = await firstChoices()
+  const run2 = await firstChoices()
+  expect(run1).not.toBe(run2)
+  expect(await units(page)).toEqual(before)
+
+  // pawSkipExam mengambil sampel berbeda dari bank Paw tanpa kalimat ganda antara Dengar dan Baca.
+  const checks = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { pawSkipExam } = await import(served('/src/screens/lesson/pawExam.ts'))
+    const { seededRandom } = await import(served('/src/domain/shuffle.ts'))
+    const { buildKanaFlashDeck } = await import(served('/src/domain/kanaSession.ts'))
+    const { itemsById, kanaTable } = await import(served('/src/services/local/contentService.ts'))
+
+    const s1 = pawSkipExam('paw-05', seededRandom('skip-1'))!
+    const s2 = pawSkipExam('paw-05', seededRandom('skip-2'))!
+    const s3 = pawSkipExam('paw-05', seededRandom('skip-3'))!
+    const ids = (exam: { questions: { id: string }[] }) => exam.questions.map((q) => q.id).join(',')
+    const sentenceOf = (q: { type: string; audioText?: string; prompt?: { jp?: string } }) =>
+      q.type === 'L02' ? q.audioText : q.prompt?.jp
+    const s1Sentences = s1.questions.map(sentenceOf)
+
+    // Semua huruf hiragana dipelajari: kata pendek yang diselipkan tiap 4 soal tidak selalu mulai dari urutan sama.
+    const allHira = [
+      ...kanaTable.hira.gojuon,
+      ...kanaTable.hira.dakuten,
+      ...(kanaTable.hira.yoon ?? []),
+    ]
+      .flat()
+      .filter((cell: { id?: string } | null) => Boolean(cell?.id))
+      .map((cell: { id: string }) => [cell.id, { lvl: 3, due: 0, ok: 3, ng: 0, last: 0 }])
+    const srs = Object.fromEntries(allHira)
+    const wordSeqs = new Set<string>()
+    for (let i = 0; i < 6; i += 1) {
+      const deck = buildKanaFlashDeck(kanaTable, 'hira', srs, itemsById, () => true)
+      const words = deck
+        .filter((q: { prompt?: { jp?: string } }) => [...(q.prompt?.jp ?? '')].length >= 2)
+        .map((q: { prompt?: { jp?: string } }) => q.prompt?.jp)
+        .join(',')
+      if (words) wordSeqs.add(words)
+    }
+
+    return {
+      skipVariants: new Set([ids(s1), ids(s2), ids(s3)]).size,
+      skipUnique: new Set(s1Sentences).size === s1Sentences.length,
+      skipCount: s1.questions.length,
+      wordSeqVariants: wordSeqs.size,
+    }
+  })
+
+  expect(checks.skipCount).toBeGreaterThanOrEqual(4)
+  expect(checks.skipUnique).toBe(true)
+  expect(checks.skipVariants).toBeGreaterThanOrEqual(2)
+  expect(checks.wordSeqVariants).toBeGreaterThanOrEqual(2)
+})
