@@ -22,6 +22,10 @@ const server = createServer((request, response) => {
     response.writeHead(400).end()
     return
   }
+  if (path.includes('\0')) {
+    response.writeHead(400).end()
+    return
+  }
   const baseDir = path.endsWith('.html') ? hereDir : rootDir
   const file = resolve(baseDir, path.replace(/^\/+/, ''))
   if (!file.startsWith(baseDir + sep) || !statSync(file, { throwIfNoEntry: false })?.isFile()) {
@@ -35,7 +39,11 @@ const server = createServer((request, response) => {
 await new Promise((done) => server.listen(0, '127.0.0.1', done))
 const origin = `http://127.0.0.1:${server.address().port}`
 const base = `${origin}/train.html`
-const executablePath = process.env.PW_CHROMIUM ?? process.env.CHROMIUM ?? undefined
+const DEFAULT_CHROMIUM = '/opt/pw-browsers/chromium'
+const executablePath =
+  process.env.PW_CHROMIUM ??
+  process.env.CHROMIUM ??
+  (statSync(DEFAULT_CHROMIUM, { throwIfNoEntry: false })?.isFile() ? DEFAULT_CHROMIUM : undefined)
 const browser = await chromium.launch({
   executablePath,
   args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
