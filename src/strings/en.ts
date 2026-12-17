@@ -919,6 +919,8 @@ export const t: Strings = {
       cancelled: 'Google sign-in was cancelled.',
       signInAgain: 'Your email is confirmed. Now sign in with your email and password.',
       linkExpired: 'That link has expired. Get a new one and open it on this phone or laptop.',
+      linkUsed:
+        'That link was already used or has expired. If your email is already confirmed, sign in with your email and password.',
       samePassword: "That's the same as your old password. Pick a different one.",
       network: 'Your connection dropped. Check your internet, then try again.',
       unknown: 'Something went wrong. Try again in a bit.',

@@ -950,6 +950,8 @@ export const t = {
       signInAgain: 'Emailmu sudah terkonfirmasi. Sekarang masuk pakai email dan kata sandimu.',
       linkExpired:
         'Tautannya sudah kedaluwarsa. Minta tautan baru, lalu buka di HP atau laptop ini.',
+      linkUsed:
+        'Tautannya sudah terpakai atau kedaluwarsa. Kalau emailmu sudah dikonfirmasi, langsung masuk pakai email dan kata sandimu.',
       samePassword: 'Kata sandi barunya sama dengan yang lama. Pakai yang lain.',
       network: 'Koneksinya lagi putus. Cek internetmu, lalu coba lagi.',
       unknown: 'Ada yang tidak beres. Coba lagi sebentar.',
