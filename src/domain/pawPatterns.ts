@@ -133,7 +133,7 @@ const courseSections: PawPatternSection[] = pawCourse.flatMap((paw) => {
   ]
 })
 
-/** Seluruh pola tata bahasa Paw 1 sampai 156, urut sesuai peta. */
+/** Seluruh pola tata bahasa Paw 1 sampai 168 (plus N2 169–264 yang terkunci), urut sesuai peta. */
 export const pawPatternSections: PawPatternSection[] = [
   paw01Section,
   paw02Section,
