@@ -86,8 +86,8 @@ T_EVER_KABUKI = R('Pak Tanaka bertanya. Kamu belum pernah menonton kabuki:', "Mr
 T_FUJI = SC('Ceritakan ke temanmu kamu pernah mendaki Gunung Fuji:',
             'Your friend asks about mountains in Japan. You say you have climbed Mount Fuji ...',
             FUJISAN_NOBOTTA, [FUJISAN_SUGOI, MIYAJIMA_ITTA])
-T_AMAZING = R('Temanmu bercerita bahwa dia pernah memakai kimono di Kyoto. Kamu menanggapi:',
-              'Your friend says they have worn a kimono in Kyoto. You respond:',
+T_AMAZING = R('Temanmu bercerita bahwa dia pernah memakai kimono di Kyoto. Kamu memujinya:',
+              'Your friend says they have worn a kimono in Kyoto. You praise them:',
               KIMONO_KITA, SUGOI_NE, [KIMONO_KITAI, IIE_MADA])
 
 lesson(
@@ -450,7 +450,8 @@ MUZUKASHIKUTEMO = S('かんじはむずかしくても、おもしろいです�
 T_CALL_ARRIVE = SC('Minta temanmu menelepon saat tiba di bandara:',
                    "Your friend is flying back to Indonesia tonight. You ask them to call when they get to the airport ...",
                    KUUKOU_TSUITARA, [EKI_TSUITARA, NANJI_TSUKU])
-T_RAIN_PLAN = R('Mbak Rina khawatir besok hujan. Dia bertanya:', "Rina is worried it'll rain tomorrow. She asks:",
+T_RAIN_PLAN = R('Mbak Rina khawatir besok hujan. Kamu mau nonton film di rumah jika hujan. Dia bertanya:',
+                "Rina is worried it'll rain tomorrow. You want to watch a movie at home if it rains. She asks:",
                 MOSHI_AME, AME_FUTTARA, [AME_FUTTEMO, HIMA_DATTARA])
 T_EVEN_RAIN = R('Pak Tanaka bilang besok mungkin hujan. Kamu tetap mau ke Miyajima:', "Mr. Tanaka says it might rain tomorrow. You'll still go to Miyajima:",
                 S('あしたは雨でしょう。', 'Besok sepertinya hujan.', 'It will probably rain tomorrow.', [DESHOU]),

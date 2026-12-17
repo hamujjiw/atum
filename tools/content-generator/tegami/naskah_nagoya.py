@@ -34,11 +34,11 @@ dict(id='surat-ng3', limit='paw-154', stage=52, after='Nagoya tahap peta 5', sen
  title=('Makanan Nagoya', 'Nagoya food'),
  paras=[
   ('こんにちは。エースです。げんきですか。', 'Halo. Saya Ace. Apakah kamu sehat?', 'Hello. It is Ace. How are you?'),
-  ('名古屋のみそカツは、どうでしたか。みそカツはおいしいはんめん、カロリーが多いです。', 'Miso katsu Nagoya bagaimana? Miso katsu enak, tapi kalorinya banyak.', 'How was the miso katsu in Nagoya? Miso katsu is tasty, but it has lots of calories.'),
+  ('名古屋のみそカツは、どうでしたか。みそカツはおいしいはんめん、カロリーが高いです。', 'Miso katsu Nagoya bagaimana? Miso katsu enak, tapi kalorinya tinggi.', 'How was the miso katsu in Nagoya? Miso katsu is tasty, but it is high in calories.'),
   ('高い店で買うくらいなら、おおすで買うほうがいいです。おおすは安いばかりか、種類も多いです。', 'Daripada beli di toko mahal, mending beli di Osu. Osu bukan cuma murah, pilihannya juga banyak.', 'Better to buy in Osu than at a pricey shop. Osu is not just cheap, it has lots of choice too.'),
  ],
  sign='エースより', new=[],
- ask=[('Kata Ace, miso katsu bagaimana?', 'What does Ace say about miso katsu?', ['Enak tapi kalorinya banyak', 'Pedas sekali', 'Murah sekali'], ['Tasty but high in calories', 'Very spicy', 'Very cheap']),
+ ask=[('Kata Ace, miso katsu bagaimana?', 'What does Ace say about miso katsu?', ['Enak tapi kalorinya tinggi', 'Pedas sekali', 'Murah sekali'], ['Tasty but high in calories', 'Very spicy', 'Very cheap']),
       ('Lebih baik belanja di mana?', 'Where is it better to shop?', ['Osu', 'Toko mahal', 'Bandara'], ['Osu', 'A pricey shop', 'The airport'])],
  reply=('エースさんへ', 'Jawab: miso katsu bagaimana?', 'Answer: how was the miso katsu?',
         'みそカツは、おいしかったです。', ['おいしかったです。', 'とてもおいしかったです。'])),

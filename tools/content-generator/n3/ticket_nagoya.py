@@ -98,8 +98,53 @@ SPEC = [
 ]
 
 
+PROMPTS_EN = {
+    'Kamu baru lihat maiko setelah datang ke Kyoto. Ceritakan:':
+        'You saw a maiko for the first time after coming to Kyoto. Say this:',
+    'Busnya tidak datang. Bilang kamu terpaksa jalan kaki:':
+        'The bus is not coming. Say you have no choice but to walk:',
+    'Tamu mau masuk rumah kayu. Ingatkan harus lepas sepatu dulu:':
+        'A guest is about to enter a wooden house. Remind them to take off their shoes first:',
+    'Pemandu bertanya rute hari ini. Bilang berpusat di Kiyomizudera:':
+        'The guide asks about today\'s route. Say it centers around Kiyomizudera:',
+    'Temanmu tanya rasa matcha. Bilang tidak akan tahu kalau tidak diminum:':
+        'Your friend asks how matcha tastes. Say you will not know unless you drink it:',
+    'Kamu mau ikut kelas upacara teh. Bilang mau cari tahu dulu:':
+        'You want to join a tea ceremony class. Say you will look into it first:',
+    'Daun mulai merah. Bilang makin dingin makin merah:':
+        'The leaves are turning red. Say the colder it gets, the redder they turn:',
+    'Ajak temanmu jalan menyusuri Sungai Kamo:':
+        'Invite your friend to walk along the Kamo River:',
+    'Bus di halte ini datang tiap tiga puluh menit. Jelaskan:':
+        'The bus at this stop comes every thirty minutes. Explain this:',
+    'Ada origami setengah jadi di meja. Ceritakan:':
+        'There is half-finished origami on the table. Say this:',
+    'Kamu tinggal di Kyoto bersama keluarga. Ceritakan:':
+        'You live in Kyoto together with your family. Say this:',
+    'Ada banyak torii. Tebak bahwa ini pasti Fushimi Inari:':
+        'There are many torii gates. Guess that this must be Fushimi Inari:',
+    'Besok ada ujian. Bilang kamu gugup sekali:':
+        'There is an exam tomorrow. Say you cannot help feeling nervous:',
+    'Kepalamu sakit, mungkin karena kurang tidur. Ceritakan:':
+        'Your head hurts, maybe because of lack of sleep. Say this:',
+    'Kamu janji kabari begitu tiba di penginapan:':
+        'You promise to message as soon as you arrive at the inn:',
+    'Kalaupun pindah ke Nagoya, kamu tidak lupa Kyoto. Pamit ke temanmu:':
+        'Even if you move to Nagoya, you will not forget Kyoto. Say goodbye to your friend:',
+    'Lengkapi: asal hafal tata kramanya, siapa pun bisa.':
+        'Complete: as long as you memorize the etiquette, anyone can do it.',
+    'Lengkapi: kamu dapat ongkos transportasi di samping gaji.':
+        'Complete: you receive a transit allowance in addition to your salary.',
+    'Tulis: Berawal dari kuliah di luar negeri, saya jadi suka Jepang.':
+        'Write: Studying abroad was what got me interested in Japan.',
+    'Tulis: Cerita itu pasti bohong.':
+        'Write: That story is bound to be a lie.',
+}
+
+
 def build_ticket_nagoya(kamus):
     return build_ticket(kamus, SPEC, LIMIT, 'tn', TICKET_ID, 'kyoto', 'nagoya', TICKET_PASS_SCORE,
                         text('Tes Tiket Kyoto → Nagoya', 'Kyoto → Nagoya Ticket Test'),
                         text('Hari Terakhir di Kyoto sebelum Pindah ke Nagoya', 'Last Day in Kyoto before Moving to Nagoya'),
-                        names=(('名古屋', 'なごや', 'Nagoya'), ('なごや', 'なごや', 'Nagoya')))
+                        names=(('名古屋', 'なごや', 'Nagoya'), ('なごや', 'なごや', 'Nagoya')),
+                        prompts_en=PROMPTS_EN)

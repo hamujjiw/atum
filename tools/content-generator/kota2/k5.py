@@ -290,7 +290,8 @@ lesson(
 
 @exam_extra
 def _s_shimatte(s):
-    scene(s, 'Lampu toko mati dan pintunya tertutup. Kamu menebak.', "The shop's lights are off and the door is shut. You guess.",
+    scene(s, 'Lampu toko mati dan pintunya tertutup. Kamu menebak tokonya tutup.',
+          "The shop's lights are off and the door is shut. You guess the shop is closed.",
           MISE_SHIMATTE_YOU, [DAREMO_INAI, NETSU_MITAI])
 
 

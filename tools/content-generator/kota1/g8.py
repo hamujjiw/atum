@@ -226,7 +226,7 @@ HOTERU_KOKODE = S('ホテルはあそこです。ここでいいです。', 'Hot
                   "The hotel's over there. Here is fine.", [KOKO])
 why(WHY_KOKO, KOKODE, SUMI_KOKODE, HOTERU_KOKODE)
 
-P_GET_IN = SC('Kamu naik taksi di depan stasiun. Kamu bilang ke sopir ...', 'You get in a taxi in front of the station. You tell the driver ...',
+P_GET_IN = SC('Kamu naik taksi di depan stasiun dan mau ke hotel. Kamu bilang ke sopir ...', 'You get in a taxi in front of the station and want to go to the hotel. You tell the driver ...',
               HOTERU_MADE, [HOTERU_MADE_IKURA, HOTERU_DOKO])
 P_HOW_MUCH = SC('Sebelum taksi berangkat, kamu ingin tahu ongkos ke hotel. Kamu bertanya ...',
                 'Before the taxi leaves, you want to know the fare to the hotel. You ask ...',
@@ -403,7 +403,7 @@ why(WHY_KONO, IIE_EKI_KADO)
 T_KONBINI_CORNER = R('Seorang turis bertanya. Minimarketnya di pojok yang kalian lihat:',
                      'A tourist asks. The konbini is on the corner you can both see:',
                      S('すみません、コンビニはどこですか。', 'Permisi, minimarketnya di mana?', 'Excuse me, where is the konbini?',
-                       [DOKO]), KONBINI_KADO, [KONBINI_ASOKO, HAI_SOU])
+                       [DOKO]), KONBINI_KADO, [EKI_MUKOU, HAI_SOU])
 T_GIVE_WAY = SC('Beri tahu turis: stasiun lurus lalu di pojok sana:',
                 'A tourist asks the way to the station. It is straight ahead, on the corner you can see. You say ...',
                 EKI_MASSUGU_KADO, [EKI_MUKOU, EKI_MASSUGU])
@@ -446,7 +446,7 @@ P_FAST_TALK = SC('Petugas menjawab terlalu cepat. Kamu bilang ...', 'The staff m
                  SUMI_YUKKURI, [WAKARI_ARIGATOU, SUMI_OKAIKEI])
 P_BYE_TANAKA = R('Pak Tanaka datang ke stasiun untuk mengantarmu. Dia bilang:',
                  'Mr. Tanaka comes to the station to see you off. He says:',
-                 T_MATAKONDO, S('たなかさん、ありがとうございます。またこんど。', 'Pak Tanaka, terima kasih. Sampai lain kali.',
+                 SAYOUNARA_MATAKONDO, S('たなかさん、ありがとうございます。またこんど。', 'Pak Tanaka, terima kasih. Sampai lain kali.',
                                 'Thank you, Mr. Tanaka. See you next time.', [SAN]),
                  [OHISASHI, HAJIME])
 P_WHOSE_BAG = R('Petugas menunjuk tas tertinggal (milikmu). Jawab:',

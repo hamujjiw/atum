@@ -111,10 +111,55 @@ SPEC = [
 ]
 
 
+PROMPTS_EN = {
+    'Kamu sudah memutuskan pindah ke Osaka. Beri tahu tetangga sebelahmu:':
+        'You have decided to move to Osaka. Tell your next-door neighbor:',
+    'Kantor memindahkanmu ke Osaka, bukan keputusanmu sendiri. Jelaskan ke pemilik rumah:':
+        'Your office is transferring you to Osaka, not your own choice. Explain to the landlord:',
+    'Besok kamu pergi seharian. Minta tetangga menyimpankan paketmu:':
+        'You are out all day tomorrow. Ask your neighbor to hold your package:',
+    'Petugas bilang paketmu seharusnya sampai hari ini. Sampaikan ke temanmu:':
+        'The courier said your package should arrive today. Tell your friend:',
+    'Pagi ini kamu terburu-buru dan cuma sempat makan roti. Jawab pertanyaan temanmu:':
+        'You were in a rush this morning and only had bread. Answer your friend:',
+    'Manajer menyuruhmu datang lebih awal besok.':
+        'The manager told you to come earlier tomorrow.',
+    'Di klinik, jelaskan bahwa kadang-kadang kepalamu sakit:':
+        'At the clinic, explain that you sometimes get headaches:',
+    'Dari dapur tercium bau enak. Beri tahu temanmu:':
+        'A nice smell is coming from the kitchen. Tell your friend:',
+    'Tadi cerah, lalu tiba-tiba hujan mulai turun:':
+        'It was clear earlier, then suddenly it started raining:',
+    'Di papan balai warga tertulis acara gratis. Jelaskan ke temanmu:':
+        'The community hall board says the event is free. Explain to your friend:',
+    'Temanmu meminjamkan sepeda, jadi kamu sempat naik kereta:':
+        'Your friend lent you a bicycle, so you caught the train:',
+    'Petunjuk siaga bencana: kalau ada gempa, larilah ke tempat tinggi.':
+        'Disaster guide: in case of an earthquake, run to high ground.',
+    'Ketua warga menyuruhmu mencabut rumput, padahal kamu tidak mau. Ceritakan ke temanmu:':
+        'The neighborhood head made you pull weeds even though you did not want to. Tell your friend:',
+    'Kamu baru mau tidur, lalu telepon berbunyi:':
+        'You were just about to go to sleep when the phone rang:',
+    'Temanmu tanya kebiasaanmu. Kamu selalu jalan kaki tiap pagi:':
+        'Your friend asks about your habit. You make a point of walking every morning:',
+    'Nabe sudah matang. Ajak teman makan sebelum dingin:':
+        'The hot pot is ready. Invite your friend to eat before it gets cold:',
+    'Kamu menyesal dulu kurang belajar:':
+        'You regret not studying more earlier:',
+    'Temanmu sudah janji datang ke pesta perpisahan, tapi tidak datang:':
+        'Your friend promised to come to the farewell party, yet did not show up:',
+    'Tulis ke Atum: "Saya memutuskan pindah ke Osaka."':
+        'Write to Atum: "I decided to move to Osaka."',
+    'Di peron, kabari Atum: "Semoga kita bisa bertemu lagi di Osaka."':
+        'On the platform, message Atum: "I hope we can meet again in Osaka."',
+}
+
+
 def build_ticket_osaka(kamus):
     return build_ticket(kamus, SPEC, LIMIT, 'to', TICKET_ID, 'kobe', 'osaka', TICKET_PASS_SCORE,
                         text('Tes Tiket Kobe → Osaka', 'Kobe → Osaka Ticket Test'),
-                        text('Hari Terakhir di Kobe sebelum Pindah ke Osaka', 'Last Day in Kobe before Moving to Osaka'))
+                        text('Hari Terakhir di Kobe sebelum Pindah ke Osaka', 'Last Day in Kobe before Moving to Osaka'),
+                        prompts_en=PROMPTS_EN)
 
 
 def _expand_accept(variants):
@@ -145,7 +190,7 @@ def _clean_items(qid, canonical, pats, items, item_fixes=None):
 
 
 def build_ticket(kamus, spec, limit, prefix, ticket_id, from_city, to_city, pass_score, title, theme,
-                 names=(), item_fixes=None):
+                 names=(), item_fixes=None, prompts_en=None):
     """Tes tiket kota tanpa unit lama: tag butir dihitung dari kalimat jawaban lewat kamus Paw sampai Paw `limit`."""
     questions = []
     with kamus.active():
@@ -158,6 +203,10 @@ def build_ticket(kamus, spec, limit, prefix, ticket_id, from_city, to_city, pass
         try:
             for n, (kind, section, can_do, prompt, choices, answer, pats) in enumerate(spec, 1):
                 qid = f'{prefix}-{n:02d}'
+                if prompts_en is not None:
+                    if prompt not in prompts_en:
+                        raise SystemExit(f'{qid}: terjemahan Inggris petunjuk tiket belum ada: {prompt}')
+                    core.EN.setdefault(prompt, prompts_en[prompt])
                 base = {'id': qid, 'type': kind}
                 if kind == 'L04':
                     for choice in choices:

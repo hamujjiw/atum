@@ -36,7 +36,12 @@ GRAMMAR = {
     'にもかかわらず': 'meskipun', 'ぬきました': 'sampai tuntas', 'っこない': 'mana mungkin', 'わすれました': 'lupa',
     'つもり': 'merasa sudah', 'のことだから': 'karena dia itu', 'ものか': 'mana mungkin', 'としません': 'tidak mau',
     'かねます': 'sulit untuk', 'ながらも': 'meskipun', 'まい': 'tidak akan', 'けど': 'tapi', 'ぬきます': 'sampai tuntas',
+    'いのって': 'berdoa (bentuk te)',
 }
+READINGS = [
+    ('飛び乗りました', 'とびのりました', 'melompat naik', 'jumped onto'),
+    ('通れません', 'とおれません', 'tidak bisa lewat', 'cannot pass'),
+]
 
 
 class NagoyaKamus(KyotoKamus):
@@ -52,7 +57,17 @@ class NagoyaKamus(KyotoKamus):
         four = core.DICT.pop('し', None)
         try:
             with super().active():
-                yield self
+                added_readings = []
+                for jp, kana, meaning, en in READINGS:
+                    if jp not in core.DICT:
+                        core.DICT[jp] = {'kana': kana, 'romaji': core.romaji_of(kana), 'meaning': meaning, 'en': en,
+                                         'item': None, 'pos': 'x', 'form': 'base', 'gloss': False}
+                        added_readings.append(jp)
+                try:
+                    yield self
+                finally:
+                    for jp in added_readings:
+                        del core.DICT[jp]
         finally:
             for jp in added:
                 del core.DICT[jp]
@@ -71,4 +86,5 @@ def build_activities(paws):
         raise SystemExit(f'obrolan Nagoya harus di {CHAT_PAWS}')
     if [s['unit'] for s in stories] != STORY_PAWS:
         raise SystemExit(f'cerita Nagoya harus di {STORY_PAWS}')
+    kamus.gloss.setdefault('むき', {'jp': 'むき', 'romaji': 'muki', 'meaning': 'cocok untuk'})
     return kamus, chats, stories

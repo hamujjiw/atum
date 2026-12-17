@@ -38,6 +38,13 @@ GRAMMAR = {
 
 # Tujuan berikutnya (Nagoya) muncul di surat penutup Kyoto (paw-144), sebelum vocab:paw-145:nagoya dikenalkan.
 NAMES = [('名古屋', 'なごや', 'Nagoya'), ('なごや', 'なごや', 'Nagoya')]
+# Bacaan gabungan khusus bulan agar tokenizer tidak memecah 四+月 -> よんがつ atau 七+月 -> なながつ.
+READINGS = [
+    ('四月', 'しがつ', 'April', 'April'),
+    ('七月', 'しちがつ', 'Juli', 'July'),
+    ('九月', 'くがつ', 'September', 'September'),
+    ('知り合いました', 'しりあいました', 'berkenalan (lampau)', 'got acquainted'),
+]
 
 
 class KyotoKamus(Kamus):
@@ -56,6 +63,11 @@ class KyotoKamus(Kamus):
                     if jp not in core.DICT:
                         core.DICT[jp] = {'kana': kana, 'romaji': romaji.lower(), 'meaning': romaji, 'en': romaji,
                                          'item': None, 'pos': 'name', 'form': 'base', 'gloss': False}
+                        added_names.append(jp)
+                for jp, kana, meaning, en in READINGS:
+                    if jp not in core.DICT:
+                        core.DICT[jp] = {'kana': kana, 'romaji': core.romaji_of(kana), 'meaning': meaning, 'en': en,
+                                         'item': None, 'pos': 'x', 'form': 'base', 'gloss': False}
                         added_names.append(jp)
                 try:
                     yield self
@@ -78,4 +90,6 @@ def build_activities(paws):
         raise SystemExit(f'obrolan Kyoto harus di {CHAT_PAWS}')
     if [s['unit'] for s in stories] != STORY_PAWS:
         raise SystemExit(f'cerita Kyoto harus di {STORY_PAWS}')
+    kamus.gloss.setdefault('何でも', {'jp': '何でも', 'kana': 'なんでも', 'romaji': 'nandemo', 'meaning': 'apa saja', 'form': True})
+    kamus.gloss.setdefault('九月', {'jp': '九月', 'kana': 'くがつ', 'romaji': 'kugatsu', 'meaning': 'September'})
     return kamus, chats, stories

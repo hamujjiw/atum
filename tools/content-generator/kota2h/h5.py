@@ -137,8 +137,8 @@ T_WALLET = R('Teman sekamarmu bertanya. Dompetmu ada di dalam tas:', 'Your roomm
              S('かばんの中です。', 'Di dalam tas.', 'In the bag.', [POS],
                context=('Jawaban untuk "Dompetnya di mana?"', 'Answer to "Where\'s your wallet?"')),
              [HAI_SHITA, NAKA_NANI])
-T_MEET_FRONT = SC('Kamu mau ketemu Mbak Rina di depan toko buku. Kamu bilang ...',
-                  "You want to meet Rina in front of the bookshop. You say ...",
+T_MEET_FRONT = SC('Kamu mau ketemu Mbak Rina di depan toko. Kamu bilang ...',
+                  "You want to meet Rina in front of the shop. You say ...",
                   MISE_MAE, [EKI_MAE_TAXI, KABAN_NAKA])
 T_ON_DESK = R('Temanmu mencari bukunya dan bertanya. Bukunya ada di atas meja:',
               'Your friend is looking for their book and asks. It is on the desk:',
@@ -456,9 +456,9 @@ P_OKONOMI_SEN = S('おこのみやきは一つ千円です。', 'Okonomiyaki sat
 P_OKONOMI_OISHII = S('ひろしまのおこのみやきはおいしいですね。', 'Okonomiyaki Hiroshima enak, ya.',
                      "Hiroshima okonomiyaki is delicious, isn't it.", [NO, NE])
 
-P_PARTY = R('Di kedai bersama 2 dewasa & 1 anak. Pelayan bertanya:',
-            "You come to an okonomiyaki shop with your friend's family: two adults and a child. The server asks:",
-            P_IRASSHAI, P_OTONA_KODOMO, [FUTARI_DESU, SANNIN_DESU])
+P_PARTY = R('Di kedai bersama 2 dewasa & 1 anak. Pelayan bertanya (sebutkan rinciannya):',
+            "You come to an okonomiyaki shop with your friend's family: two adults and a child. The server asks (give the breakdown):",
+            P_IRASSHAI, P_OTONA_KODOMO, [FUTARI_DESU, P_JIKAN_Q])
 P_ORDER_TWO = SC('Kamu memesan okonomiyaki untuk dua orang dewasa ...', 'You order okonomiyaki for the two adults ...',
                  P_OKONOMI_FUTATSU, [HITOTSU_DAKE, P_JIKAN_Q])
 P_WAIT = SC('Kalian lapar sekali. Kamu bertanya ke pelayan berapa lama masaknya ...',

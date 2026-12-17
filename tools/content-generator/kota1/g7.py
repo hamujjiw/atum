@@ -144,8 +144,8 @@ T_HEAT_YES = R('Kamu membeli nasi kepal dingin dan ingin makan yang hangat. Kasi
 T_HEAT_NO = R('Kamu mau makan roti isi nanti di rumah. Kasir bertanya:',
               "You'll eat the sandwich later at home. The cashier asks:",
               SANDO_ATATAME, IIE_DAIJOUBU, [HAI_OKAWARI, FUKURO_ONEGAI])
-T_ASK_HEAT = SC('Kamu bekerja paruh waktu di konbini. Pelanggan membeli nasi kepal. Kamu bertanya ...',
-                "You work part-time at a konbini. A customer buys a rice ball. You ask ...",
+T_ASK_HEAT = SC('Kamu bekerja paruh waktu di konbini. Pelanggan membeli nasi kepal. Tanyakan apakah mau dihangatkan ...',
+                'You work part-time at a konbini. A customer buys a rice ball. Ask if they want it warmed up ...',
                 ONIGIRI_ATATAME, [FUKURO_Q, FUKURO_DAIJOUBU])
 
 lesson(
@@ -231,11 +231,11 @@ P_DRINK_TOO = SC('Kamu mau nasi kepal dan teh hangat. Kamu bilang ...', 'You wan
 P_TOTAL = SC('Kamu meletakkan roti dan jus di meja kasir. Kamu ingin tahu totalnya ...',
              'You put bread and juice on the counter. You want to know the total ...',
              PAN_TO_JUUSU_IKURA, [ZENBU_YONHYAKU, KONO_PAN_IKURA])
-P_PAY = R('Kasir bilang:', 'The cashier says:', ZENBU_YONHYAKU,
+P_PAY = R('Kamu mau bayar pakai kartu. Kasir bilang:', 'You want to pay by card. The cashier says:', ZENBU_YONHYAKU,
           S('じゃ、カード、おねがいします。', 'Kalau begitu, pakai kartu, tolong.', "Then by card, please."),
           [RESHIITO_DAIJOUBU, FUKURO_DAIJOUBU])
-P_COFFEE = SC('Pagi-pagi kamu mampir ke konbini untuk sarapan cepat. Kamu bilang ke kasir ...',
-              'Early in the morning you drop by a konbini for a quick breakfast. You tell the cashier ...',
+P_COFFEE = SC('Pagi-pagi kamu mampir ke konbini untuk beli roti isi dan kopi. Kamu bilang ke kasir ...',
+              'Early in the morning you drop by a konbini for a sandwich and coffee. You tell the cashier ...',
               SANDO_TO_KOOHII, [SANDO_KU, KAADO_II])
 
 lesson(
@@ -349,8 +349,8 @@ why(WHY_KONO, KONO_KESHI_IKURA)
 why(WHY_KOKO, ENPITSU_KOKO)
 why(WHY_KORE, SORE_ENPITSU_Q)
 
-T_SCHOOL = SC('Besok hari pertama kelas bahasa Jepang. Di toko, kamu bilang ...',
-              "Tomorrow is your first Japanese class. At the shop you say ...",
+T_SCHOOL = SC('Besok hari pertama kelas bahasa Jepang. Di toko, kamu mau beli buku catatan dan pulpen. Kamu bilang ...',
+              'Tomorrow is your first Japanese class. At the shop, you want to buy a notebook and a pen. You say ...',
               NOOTO_TO_PEN, [NOOTO_KU, PEN_DOKO])
 T_PEN_PRICE = R('Kamu kasir; pelanggan tanya harga pulpen (100 yen):',
                 'You are a cashier at a stationery shop. A customer points at a pen and asks. It is 100 yen:',

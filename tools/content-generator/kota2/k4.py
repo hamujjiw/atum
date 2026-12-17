@@ -367,8 +367,8 @@ def _r_ganbatte(s):
 
 
 def _r_itsu(s):
-    reply(s, 'Guru tanya soal baca kanji. Bilang sekarang bisa:',
-          'Your teacher asks about kanji. You say you can read them now:', ITSU_KARA, KANJI_YOMERU,
+    scene(s, 'Guru tanya soal baca kanji. Bilang sekarang bisa:',
+          'Your teacher asks about kanji. You say you can read them now:', KANJI_YOMERU,
           [KAU_TAMENI, MIERU])
 
 

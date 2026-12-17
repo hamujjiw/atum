@@ -125,8 +125,8 @@ lesson(
 
 @exam_extra
 def _r_juusho(s):
-    reply(s, 'Petugas kantor kecamatan menyodorkan formulir. Ia bilang:',
-          'The ward office clerk hands you a form. They say:', JUUSHO_KAITE, JUUSHO, [KAGU_KAU, IYOIYO])
+    scene(s, 'Kamu bercerita ke teman bahwa tadi menulis alamat baru di kantor kecamatan:',
+          'You tell a friend that you wrote your new address at the ward office:', JUUSHO, [KAGU_KAU, IYOIYO])
 
 
 # ---------- Pelajaran 3: mulai terbiasa ----------

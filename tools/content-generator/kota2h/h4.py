@@ -186,8 +186,8 @@ RYOURI_HETA_KARA = S('りょうりが下手ですから、毎日ラーメンを�
                      "I'm bad at cooking, so I eat ramen every day.", [GA_JOUZU])
 JOUZU_JA = S('わたしは上手じゃないです。', 'Saya tidak pandai.', "I'm not good at it.", [GA_JOUZU])
 
-T_WHY_JP = R('Pak Tanaka bertanya kenapa kamu belajar bahasa Jepang. Alasannya anime:',
-             'Mr. Tanaka asks why you study Japanese. The reason is anime:',
+T_WHY_JP = R('Pak Tanaka bertanya kenapa kamu suka bahasa Jepang. Alasannya anime:',
+             'Mr. Tanaka asks why you like Japanese. The reason is anime:',
              DOUSHITE_SUKI, ANIME_KARA, [SHIGOTO_KARA, OISHII_KARA])
 T_MODEST = R('Ibu pemilik kedai memuji bahasa Jepangmu. Kamu menjawab dengan rendah hati:',
              'The shop owner praises your Japanese. You answer modestly:',
@@ -227,9 +227,9 @@ P_MANGA_NIHONGO = S('まんがでにほんごをべんきょうします。', 'S
 
 P_HOBBY = R('Di klub kampus, ketua klub bertanya. Hobimu musik:', 'At a campus club, the club leader asks. Your hobby is music:',
             P_SHUMI_Q, P_SHUMI_ONGAKU, [P_SHUMI_RYOURI, NANI_SUKI])
-P_KIND = R('Ketua klub bertanya lebih jauh. Kamu sangat suka anime:',
-           'The club leader asks more. You really love anime:',
-           P_DONNA_Q, P_ANIME_YO, [ANIME_KARA, AMARI_MINAI])
+P_KIND = SC('Ketua klub bertanya soal anime. Kamu bilang sangat suka anime:',
+            'The club leader asks about anime. You say you really love anime:',
+            P_ANIME_YO, [ANIME_KARA, AMARI_MINAI])
 P_ASK_HOBBY = SC('Sekarang giliranmu bertanya hobi ketua klub ...', "Now it's your turn to ask the club leader's hobby ...",
                  P_SHUMI_Q, [P_SHUMI_ONGAKU, DONNA_HITO])
 P_COOK = R('Ditanya kenapa pandai masak (suka & masak tiap hari):',
@@ -424,7 +424,7 @@ OISHII_MISE = S('おいしいラーメンを食べました。', 'Saya makan ram
 OOKII_EKI = S('大きい駅ですね。', 'Stasiunnya besar, ya.', "It's a big station, isn't it.", [I_NOUN, NE])
 
 T_NOT_BUSY = R('Rekanmu mau minta tolong dan bertanya. Hari ini kamu santai:', 'Your coworker wants a favor and asks. You are free today:',
-               SHIGOTO_ISOGASHII, IIE_ISOGASHIKUNAI, [TOTEMO_TAIHEN, AMARI_ISOGASHIKUNAI])
+               SHIGOTO_ISOGASHII, IIE_ISOGASHIKUNAI, [TOTEMO_TAIHEN, EIGA_OMOSHIROKUNAI])
 T_JP_HARD = R('Pak Tanaka bertanya bagaimana belajar bahasa Jepang. Sulit, tapi seru:',
               'Mr. Tanaka asks how learning Japanese is going. Hard, but fun:',
               S('にほんごはむずかしいですか。', 'Apakah bahasa Jepang sulit?', 'Is Japanese hard?'),

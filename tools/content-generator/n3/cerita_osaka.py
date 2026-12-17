@@ -138,7 +138,7 @@ STORIES = [
              'cats': {'atum': 'cheer', 'me': 'idle'},
              'lines': [('atum', 'しごとのあとで、まんざいを見に行きませんか。', 'Habis kerja, mau nonton manzai?',
                         'Want to go see manzai after work?')]},
-            {'scene': 'taman', 'caption': 'Di panggung, seorang pelawak pura-pura bodoh.',
+            {'scene': 'taman', 'caption': 'Di panggung, pelawak pura-pura bodoh.',
              'caption_en': 'On stage, a comedian plays dumb.',
              'cats': {'atum': 'happy', 'me': 'happy'},
              'lines': [('atum', 'あのげいにんは、知らないふりをしています。', 'Pelawak itu pura-pura tidak tahu.',

@@ -325,7 +325,7 @@ def _s_sensei(s):
 # ---------- Pelajaran 3: sudah pulang ----------
 MOU_OKAERI = S('先生はもうお帰りになりました。', 'Bapak Guru sudah pulang.', 'The teacher has already gone home.', [O_NINARU])
 HON_OYOMI = S('この本をお読みになりましたか。', 'Apakah Anda sudah membaca buku ini?', 'Have you read this book?', [O_NINARU])
-SHACHOU = S('てんちょうはお帰りになりました。', 'Manajernya sudah pulang.', 'The manager has gone home.', [O_NINARU])
+SHACHOU = S('たなかさんはお帰りになりました。', 'Pak Tanaka sudah pulang.', 'Mr. Tanaka has gone home.', [O_NINARU])
 SOU_DESUKA2 = S('そうですか。じゃ、あしたもういちど来ます。', 'Begitu, ya. Kalau begitu, besok saya datang lagi.',
                 "I see. I'll come back tomorrow then.")
 

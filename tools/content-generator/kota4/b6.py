@@ -354,8 +354,8 @@ lesson(
 
 @exam_extra
 def _r_kusatori(s):
-    reply(s, 'Temanmu bertanya kenapa kamu kelihatan capek hari Minggu. Kamu menjawab:',
-          'Your friend asks why you look tired on Sunday. You answer:', KUSATORI_TSUKARERU, KUSATORI_SASERARETA,
+    scene(s, 'Temanmu bertanya kenapa kamu kelihatan capek hari Minggu. Kamu menjawab:',
+          'Your friend asks why you look tired on Sunday. You answer:', KUSATORI_SASERARETA,
           [TSUKUE_KATAZUKETE, MINNA_ATOKATAZUKE])
 
 
@@ -472,8 +472,8 @@ lesson(
 
 @exam_extra
 def _s_choudo(s):
-    scene(s, 'Teman menelepon tepat saat kamu mau keluar. Jawab:',
-          'You just put on your shoes and grabbed the doorknob when your friend called. You tell it like this:',
+    scene(s, 'Teman datang tepat saat kamu mau keluar. Jawab:',
+          'You just put on your shoes and grabbed the doorknob when your friend arrived. You tell it like this:',
           CHOUDO_DEYOU, [CHOUDO_JUUJI, KUSATORI_NAKANAKA])
 
 

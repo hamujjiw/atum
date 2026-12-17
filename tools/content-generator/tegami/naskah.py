@@ -85,7 +85,7 @@ dict(id='surat-h7', limit='h-u14', stage=8, after='Hiroshima Tahap 7 (Minta Tolo
       ('Siapa yang juga sudah melihat fotonya?', 'Who else has seen the photos?', ['Miko', 'Ace', 'Mochi', 'Ibu Atum'], ['Miko', 'Ace', 'Mochi', "Atum's mom"]),
       ('Kalau libur, Atum melakukan apa?', 'What does Atum do on days off?', ['Membaca buku di rumah', 'Bersih-bersih', 'Bekerja di stasiun', 'Main ke laut'], ['Reads books at home', 'Cleans', 'Works at the station', 'Goes to the beach'])],
  reply=('アトムさんへ', 'Jawab: apa yang kamu lakukan kalau libur?', 'Answer: what do you do on your days off?',
-        '休みのとき、えいがを見ます。', ['休みのとき、みやじまへ行きました。', '雨のとき、うちでテレビを見ます。'])),
+        '休みのとき、えいがを見ます。', ['休みのとき、みやじまへ行きました。'])),
 
 dict(id='surat-h8', limit='h-u16', stage=20, after='Hiroshima Tahap 8 (Aturan dan Kemampuan)', sender='miko', place='Fukuoka',
  title=('Festival di taman', 'A festival in the park'),
@@ -152,7 +152,7 @@ dict(id='surat-o2', limit='k2-u4', stage=10, after='Okayama Tahap 2 (Sambil dan 
       ('Miko menulis surat sambil melakukan apa?', 'What is Miko doing while writing?', ['Mendengarkan musik', 'Makan kue', 'Menonton film', 'Naik kereta'], ['Listening to music', 'Eating cake', 'Watch a movie', 'Riding a train']),
       ('Apa yang sudah Miko siapkan untuk minggu depan?', 'What has Miko already prepared for next week?', ['Tiket', 'Kue', 'Foto', 'Hotel'], ['Tickets', 'Cake', 'A photo', 'A hotel'])],
  reply=('ミコさんへ', 'Jawab: apa yang kamu lakukan sambil belajar?', 'Answer: what do you do while studying?',
-        'おんがくを聞きながら、べんきょうします。', ['テレビを見ながら、ごはんを食べます。', 'コーヒーを飲みながら、べんきょうします。'])),
+        'おんがくを聞きながら、べんきょうします。', ['コーヒーを飲みながら、べんきょうします。'])),
 
 dict(id='surat-o3', limit='k2-u6', stage=11, after='Okayama Tahap 3 (Rencana)', sender='ace', place='Fukuoka',
  title=('Ayo ke Kurashiki', "Let's go to Kurashiki"),
@@ -328,7 +328,7 @@ dict(id='surat-k5', limit='k4-u10', stage=26, after='Kobe Tahap 5 (Kabar Lingkun
       ('Berkat siapa Atum sempat naik kereta?', 'Thanks to whom did Atum make the train?', ['Kuro', 'Nenek sebelah', 'Petugas stasiun', 'Miko'], ['Kuro', 'The grandma next door', 'The station staff', 'Miko']),
       ('Ada apa di Hiroshima minggu depan?', 'What is happening in Hiroshima next week?', ['Festival', 'Latihan gempa', 'Ujian', 'Pindahan'], ['A festival', 'An earthquake drill', 'An exam', 'Moving In'])],
  reply=('アトムさんへ', 'Jawab: kapan festival di Kobe?', 'Answer: when is the festival in Kobe?',
-        'こうべのおまつりは、来週です。', ['じちかいの人によると、来週おまつりがあるそうです。', 'かさは、あした返します。'])),
+        'こうべのおまつりは、来週です。', ['じちかいの人によると、来週おまつりがあるそうです。'])),
 
 dict(id='surat-k6', limit='k4-u12', stage=27, after='Kobe Tahap 6 (Siaga)', sender='miko', place='Okayama',
  title=('Minggu yang sibuk', 'A busy Sunday'),
@@ -360,7 +360,7 @@ dict(id='surat-k7', limit='k4-u14', stage=28, after='Kobe Tahap 7 (Santai dengan
       ('Ace suka baju seperti apa?', 'What kind of clothes does Ace like?', ['Yang warnanya cerah', 'Yang warnanya khas musim gugur', 'Yang khas anak-anak', 'Yang terkesan dewasa'], ['Bright ones', 'Ones in autumn colors', 'Childlike ones', 'Grown-up ones']),
       ('Ace mengajak Kuro makan apa?', 'What does Ace invite Kuro to eat?', ['Ramen hangat', 'Puding', 'Nabe', 'Kue'], ['Hot ramen', 'Pudding', 'Hot pot', 'Cake'])],
  reply=('エースさんへ', 'Jawab: apakah nenek sebelah suka kue khas Kobe?', 'Answer: does the grandma next door like Kobe sweets?',
-        'おばあさんは、こうべのおかしが好きです。', ['うん、ラーメン、食べに行こう。', 'おばあさんは、おかしが好きだって。'])),
+        'おばあさんは、こうべのおかしが好きです。', ['おばあさんは、おかしが好きだって。'])),
 
 dict(id='surat-k8', limit='k4-u16', stage=29, after='Kobe Tahap 8 (Sampai Jumpa, Kobe)', sender='bersama', place='Okayama',
  title=('Kota berikutnya', 'The next town'),

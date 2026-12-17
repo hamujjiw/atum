@@ -276,7 +276,7 @@ lesson(
                  sents=[SUMI_GINKOU_MADE, GOGO_SANJI_MADE, IMA_GOGO_NIJI_HAN, KONBINI_KARA, P_OTOKO_DARE, P_OTOKO_TANAKA],
                  tasks=[P_BANK_CLOSE, P_BANK_ANSWER, P_NOW, T_ASK_TIME, T_BANK_OPEN, T_EVENING]),
     lambda: sesi(new=[onna],
-                 sents=[DEPAATO_NANJI_MADE, DEPAATO_HACHIJI, P_ONNA_GINKOU, P_ONNA_Q, TOSHOKAN_KARA, MISE_KARA],
+                 sents=[DEPAATO_NANJI_MADE, DEPAATO_HACHIJI, P_ONNA_Q, TOSHOKAN_KARA, MISE_KARA],
                  tasks=[P_AGAIN_TIME, P_DEPT, P_DEPT_A, T_LIB_CLOSE, T_AM_PM, T_HALF]),
 )
 end_unit()

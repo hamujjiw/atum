@@ -385,8 +385,8 @@ P_ASK_RINA = SC('Sudah lama kamu tidak bertemu Mbak Rina. Kamu bertanya kabarnya
 P_THANKS_FINE = R('Bu Yamada bertanya:', 'Ms. Yamada asks:', GENKI_Q, OKAGE, [IIE_CHIGAU, SOU_KA])
 P_FROM_INDO = R('Kamu orang Indonesia. Teman sekelas bertanya:', "You're Indonesian. A classmate asks:",
                 OKUNI_Q, W_INDO, [W_NIHON, KANKOKU_Q])
-P_TEACHER_TOO = SC('Pak Tanaka guru, dan Bu Yamada juga. Kamu bilang tentang Pak Tanaka ...',
-                   'Mr. Tanaka is a teacher, and so is Ms. Yamada. You say about Mr. Tanaka ...',
+P_TEACHER_TOO = SC('Bu Yamada guru, dan Pak Tanaka juga guru. Kamu bilang tentang Pak Tanaka ...',
+                   'Ms. Yamada is a teacher, and Mr. Tanaka is too. You say about Mr. Tanaka ...',
                    T_MO_SENSEI, [T_SENSEI, T_NOT_ISHA])
 
 lesson(

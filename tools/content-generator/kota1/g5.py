@@ -144,7 +144,7 @@ KEITAI_IKURA = S('すみません、このケータイはいくらですか。',
 ARE_KEITAI_Q = S('あれはケータイですか。', 'Apakah yang di sana itu HP?', 'Is that over there a phone?', [KORE, WD, KA])
 IIE_KAGI = S('いいえ、かぎです。', 'Bukan, kunci.', "No, it's a key.",
              context=('Jawaban untuk "Apakah yang di sana itu HP?"', 'Answer to "Is that over there a phone?"'))
-SORE_NOT_KEITAI = S('それはケータイじゃないです。', 'Itu bukan HP.', "That isn't a phone.", [KORE, WD, JA])
+SORE_NOT_KEITAI = S('それはケータイじゃないです。', 'Yang di dekatmu itu bukan HP.', "That one near you isn't a phone.", [KORE, WD, JA])
 KEITAI_DAIJOUBU = S('ケータイはだいじょうぶです。', 'HP-nya tidak apa-apa.', 'The phone is fine.', [WD])
 why(WHY_ARE, KORE_KEITAI_Q, ARE_KEITAI_Q, SORE_NOT_KEITAI)
 why(WHY_KONO, KONO_KEITAI_TAKAI, KEITAI_IKURA)
@@ -283,7 +283,7 @@ P_STILL = R('Petugas menunjuk payung lain di rak belakang dan bertanya. Itu payu
             JA_ARE_Q, HAI_SOU, [W_NO_JA, SOU_KA])
 P_BYE = SC('Urusan payung selesai. Kamu pamit ke temanmu yang menemanimu dengan santai ...',
            "The umbrella is sorted. You say a casual bye to the friend who came with you ...",
-           JA_MATANE, [MATANE, DOUITASHI])
+           JA_MATANE, [W_NO_JA, DOUITASHI])
 
 lesson(
     lambda: sesi(new=[wasuremono],
@@ -406,7 +406,7 @@ ANO_NIHON_Q = S('あのひとはにほんじんですか。', 'Apakah orang itu 
 
 T_INTRO_FRIEND = SC('Kamu mengenalkan Mas Kim, temanmu, ke Pak Tanaka. Kamu bilang ...',
                     'You introduce your friend Kim to Mr. Tanaka. You say ...',
-                    KOCHIRA_TOMO, [K_TOMO, KOCHIRA_K])
+                    KOCHIRA_TOMO, [ANO_DARE, SORE_DARE_Q])
 T_WHO_THERE = SC('Di pesta, ada orang yang belum kamu kenal. Kamu bertanya ke temanmu ...',
                  "At a party, there's someone you don't know yet. You ask your friend ...",
                  ANO_DARE, [ANO_TANAKA, SORE_DARE_Q])

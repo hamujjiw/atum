@@ -338,8 +338,8 @@ lesson(
 
 @exam_extra
 def _r_okage(s):
-    reply(s, 'Temanmu bertanya apakah kamu sempat naik kereta pagi tadi. Kamu menjawab:',
-          'Your friend asks if you caught the train this morning. You answer:', MANIAWANAKATTA, GIRIGIRI_MANIAU,
+    scene(s, 'Temanmu bertanya apakah kamu sempat naik kereta pagi tadi. Kamu menjawab:',
+          'Your friend asks if you caught the train this morning. You answer:', GIRIGIRI_MANIAU,
           [UNTEN_JOUZU, CHIKAI_NODE])
 
 
@@ -482,15 +482,15 @@ MINNA_TASUKARIMASHITA = S('となりの人のおかげで、とてもたすか�
 
 
 def _r_tasukatta(s):
-    reply(s, 'Hujan turun tiba-tiba dan kamu tidak bawa payung. Tetanggamu bilang:',
-          "It suddenly starts raining and you didn't bring an umbrella. Your neighbor says:", KASA_TSUKATTE, TASUKATTA,
+    reply(s, 'Hujan turun tiba-tiba dan kamu tidak bawa payung. Teman akrabmu bilang:',
+          "It suddenly starts raining and you didn't bring an umbrella. Your close friend says:", KASA_TSUKATTE, TASUKATTA,
           [JIKO_ATTA, SUBERI_YASUI])
 
 
 @exam_extra
 def _s_tasukatta(s):
-    scene(s, 'Seseorang mengembalikan dompetmu yang jatuh. Bilang:',
-          'A stranger picks up the wallet you dropped and hands it back. You say:', TASUKATTA,
+    scene(s, 'Teman akrabmu mengembalikan dompetmu yang jatuh. Bilang:',
+          'Your close friend picks up the wallet you dropped and hands it back. You say:', TASUKATTA,
           [NEBOU_SHIMATTA, CHIKOKU_NAIDE])
 
 
