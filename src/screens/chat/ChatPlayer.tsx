@@ -328,60 +328,61 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
           </div>
         </ChatStage>
 
-        {phase === 'answering' && (
-          <div className={styles.panel}>
-            {turn.prompt.id && <ChatSituation key={turn.id}>{turn.prompt.id}</ChatSituation>}
-            {typing ? (
-              <ChatTypingField
-                label={t.chat.typeLabel}
-                hint={t.chat.typeHint}
-                ref={input}
-                value={typed}
-                placeholder={t.chat.typePlaceholder}
-                disabled={entering}
-                {...kanaInput}
-              />
-            ) : (
-              <div className={styles.choices} role="group" aria-label={t.chat.pick}>
-                {choices.map((choice, position) => (
-                  <ChoiceButton
-                    key={choice}
-                    align="center"
-                    lang="ja"
-                    shortcut={position + 1}
-                    state={stateOf(choice)}
-                    disabled={entering}
-                    className={styles.choice}
-                    onClick={() => choose(choice)}
-                  >
-                    <HintText text={choice} hints={false} size={choiceSizeOf(choice)} />
-                  </ChoiceButton>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
+        {/* Panel pilihan/ketik tetap terpasang saat diperiksa supaya panggung tidak loncat dan highlight jawaban terlihat. */}
+        <div className={styles.panel}>
+          {turn.prompt.id && <ChatSituation key={turn.id}>{turn.prompt.id}</ChatSituation>}
+          {typing ? (
+            <ChatTypingField
+              label={t.chat.typeLabel}
+              hint={t.chat.typeHint}
+              ref={input}
+              value={typed}
+              placeholder={t.chat.typePlaceholder}
+              disabled={entering || phase === 'checked'}
+              {...kanaInput}
+            />
+          ) : (
+            <div className={styles.choices} role="group" aria-label={t.chat.pick}>
+              {choices.map((choice, position) => (
+                <ChoiceButton
+                  key={choice}
+                  align="center"
+                  lang="ja"
+                  shortcut={position + 1}
+                  state={stateOf(choice)}
+                  disabled={entering || phase === 'checked'}
+                  className={styles.choice}
+                  onClick={() => choose(choice)}
+                >
+                  <HintText text={choice} hints={false} size={choiceSizeOf(choice)} />
+                </ChoiceButton>
+              ))}
+            </div>
+          )}
+        </div>
 
-        {/* Bar bawah tetap di tempatnya di bawah lembar umpan balik, supaya latar tidak ikut memanjang. */}
-        {phase === 'answering' && (
-          <div className={styles.foot}>
+        {/* Bar bawah tetap memakan tempat di bawah lembar umpan balik, jadi tata letak terkunci seperti di layar soal. */}
+        <div className={styles.dock}>
+          {phase === 'checked' && (
+            <FeedbackPanel
+              compact={!typing}
+              correct={fine}
+              note={typing && grade?.level !== 'exact'}
+              title={feedbackTitle()}
+              detail={feedbackDetail()}
+              peek={false}
+              onContinue={next}
+            />
+          )}
+          <div
+            className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
+            aria-hidden={phase === 'checked' || undefined}
+          >
             <Button block disabled={!canCheck} onClick={check}>
               {typing ? t.chat.send : t.common.check}
             </Button>
           </div>
-        )}
-        {phase === 'checked' && (
-          <FeedbackPanel
-            inline
-            compact={!typing}
-            correct={fine}
-            note={typing && grade?.level !== 'exact'}
-            title={feedbackTitle()}
-            detail={feedbackDetail()}
-            peek={false}
-            onContinue={next}
-          />
-        )}
+        </div>
 
         <Modal
           open={exitOpen}

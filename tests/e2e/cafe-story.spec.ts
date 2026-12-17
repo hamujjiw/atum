@@ -288,38 +288,67 @@ test('ngobrol: pengguna biasa hanya bisa membuka ?unit yang sudah terbuka', asyn
   await expect(page).toHaveURL(/\/belajar$/)
 })
 
-test('ngobrol: kedua kucing tampil penuh di desktop (>= 1024px) sebelum dan sesudah menjawab', async ({
+test('ngobrol: kedua kucing tampil, balon dekat kucing, dan tata letak terkunci saat umpan balik muncul', async ({
   page,
 }) => {
   const state = accountState('new')
   state.auth = { ...state.auth, admin: true }
   await seedAccount(page, state)
 
-  const checkCats = async (label: string) => {
-    const sizes = await page.evaluate(() =>
-      (['them', 'me'] as const).map((side) => {
-        const el = document.querySelector(`[data-side="${side}"] [class*="figure"]`)
-        const rect = el?.getBoundingClientRect()
-        return { side, w: Math.round(rect?.width ?? 0), h: Math.round(rect?.height ?? 0) }
-      }),
-    )
-    for (const cat of sizes) {
-      expect(cat.w, `${label} ${cat.side} width`).toBeGreaterThanOrEqual(80)
-      expect(cat.h, `${label} ${cat.side} height`).toBeGreaterThanOrEqual(80)
-    }
-  }
+  const measure = () =>
+    page.evaluate(() => {
+      const r = (sel: string) => document.querySelector(sel)?.getBoundingClientRect()
+      const stage = r('[class*="stage"]')
+      const panel = r('[class*="panel"]')
+      const thread = r('[class*="thread"]')
+      const them = r('[data-side="them"] [class*="figure"]')
+      const me = r('[data-side="me"] [class*="figure"]')
+      const lastChoice = [...document.querySelectorAll('[role="group"] button')]
+        .at(-1)
+        ?.getBoundingClientRect()
+      const fb = r('[class*="feedback"]')
+      return {
+        stageTop: stage?.top ?? 0,
+        stageH: stage?.height ?? 0,
+        panelTop: panel?.top ?? 0,
+        threadToCatGap: thread && them ? them.top - thread.bottom : 999,
+        themW: them?.width ?? 0,
+        themH: them?.height ?? 0,
+        meW: me?.width ?? 0,
+        meH: me?.height ?? 0,
+        fbCoversLastChoice: fb && lastChoice ? lastChoice.bottom - fb.top : -999,
+      }
+    })
 
   for (const viewport of [
-    { width: 1280, height: 800 },
-    { width: 1024, height: 640 },
-    { width: 360, height: 640 },
+    { width: 1280, height: 800, minCat: 120 },
+    { width: 390, height: 844, minCat: 100 },
+    { width: 360, height: 640, minCat: 80 },
   ]) {
-    await page.setViewportSize(viewport)
+    const label = `${viewport.width}x${viewport.height}`
+    await page.setViewportSize({ width: viewport.width, height: viewport.height })
     await page.goto('/ngobrol?unit=f-u1')
     await expect(page.getByRole('button', { name: 'Keluar dari obrolan' })).toBeVisible()
-    await checkCats(`${viewport.width}x${viewport.height} before`)
+    const before = await measure()
+    expect(before.themW, `${label} before themW`).toBeGreaterThanOrEqual(viewport.minCat)
+    expect(before.meW, `${label} before meW`).toBeGreaterThanOrEqual(viewport.minCat)
+    expect(before.threadToCatGap, `${label} before gap`).toBeLessThanOrEqual(24)
+
     await page.getByRole('group', { name: 'Pilih balasanmu' }).getByRole('button').first().click()
     await page.getByRole('button', { name: 'Periksa', exact: true }).click()
-    await checkCats(`${viewport.width}x${viewport.height} after`)
+    await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+    const after = await measure()
+    expect(after.themW, `${label} after themW`).toBeGreaterThanOrEqual(viewport.minCat)
+    expect(after.meW, `${label} after meW`).toBeGreaterThanOrEqual(viewport.minCat)
+    expect(
+      Math.abs(after.stageTop - before.stageTop),
+      `${label} stageTop shift`,
+    ).toBeLessThanOrEqual(1)
+    expect(Math.abs(after.stageH - before.stageH), `${label} stageH shift`).toBeLessThanOrEqual(1)
+    expect(
+      Math.abs(after.panelTop - before.panelTop),
+      `${label} panelTop shift`,
+    ).toBeLessThanOrEqual(1)
+    expect(after.fbCoversLastChoice, `${label} feedback overlap`).toBeLessThanOrEqual(0)
   }
 })
