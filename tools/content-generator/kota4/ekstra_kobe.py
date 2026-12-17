@@ -318,7 +318,7 @@ EXTRA_LETTERS = [
          reply=('エースさんへ', 'Jawab: apakah kamu akan ikut festival?',
                 'Answer: will you join the festival?',
                 'はい、祭りにさんかします。',
-                ['じゅうみんいがいもさんかできます。', '祭りはむりょうだということです。'])),
+                ['はい、次の祭りにさんかします。', 'いいえ、行きません。'])),
 
     dict(id='surat-k12', limit='paw-92', stage=4010, after='Kobe tahap peta 10', sender='mochi', place='Okayama',
          title=('Pemandangan khas Kitano', 'Sights of Kitano'),
@@ -347,5 +347,5 @@ EXTRA_LETTERS = [
          reply=('モチさんへ', 'Jawab: apa kebiasaan yang kamu lakukan setiap hari?',
                 'Answer: what habit do you keep every day?',
                 '毎日歩くことにしています。',
-                ['夜はコーヒーを飲まないことにしています。', '日曜日は映画を見ることにしています。'])),
+                ['夜はコーヒーを飲まないことにしています。', '夜は早くねるようにしています。'])),
 ]
