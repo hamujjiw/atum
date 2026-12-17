@@ -71,7 +71,7 @@ export function createMusic(context: () => AudioContext | null): Music {
   const random = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)] as T
 
   function noiseBuffer(audio: AudioContext) {
-    if (noise) return noise
+    if (noise && ctx === audio) return noise
     const buffer = audio.createBuffer(1, audio.sampleRate, audio.sampleRate)
     const data = buffer.getChannelData(0)
     for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1
@@ -193,7 +193,7 @@ export function createMusic(context: () => AudioContext | null): Music {
   function schedule() {
     const audio = ctx
     const out = master
-    if (!audio || !out) return
+    if (!audio || !out || audio.state === 'closed') return
     // Setelah halaman sempat tersembunyi, jadwal disusulkan ke waktu sekarang supaya tidak menumpuk.
     if (nextTime < audio.currentTime) nextTime = audio.currentTime + 0.05
     while (nextTime < audio.currentTime + LOOKAHEAD) {
@@ -207,7 +207,8 @@ export function createMusic(context: () => AudioContext | null): Music {
     start() {
       if (timer) return
       const audio = context()
-      if (!audio) return
+      if (!audio || audio.state === 'closed') return
+      if (ctx !== audio) noise = null
       ctx = audio
       const warm = audio.createBiquadFilter()
       warm.type = 'lowpass'
@@ -232,18 +233,32 @@ export function createMusic(context: () => AudioContext | null): Music {
       const audio = ctx
       const out = master
       master = null
-      if (!audio || !out) return
-      out.gain.cancelScheduledValues(audio.currentTime)
-      out.gain.setTargetAtTime(0.0001, audio.currentTime, 0.15)
-      window.setTimeout(() => out.disconnect(), 900)
+      if (!audio || !out || audio.state === 'closed') return
+      try {
+        out.gain.cancelScheduledValues(audio.currentTime)
+        out.gain.setTargetAtTime(0.0001, audio.currentTime, 0.15)
+      } catch {
+        // Konteks sudah ditutup saat berpindah aplikasi.
+      }
+      window.setTimeout(() => {
+        try {
+          out.disconnect()
+        } catch {
+          // Abaikan jika node sudah terlepas.
+        }
+      }, 900)
     },
 
     duck(on) {
       ducked = on
       const audio = ctx
-      if (!audio || !master) return
-      master.gain.cancelScheduledValues(audio.currentTime)
-      master.gain.setTargetAtTime(on ? DUCKED : LEVEL, audio.currentTime, on ? 0.06 : 0.35)
+      if (!audio || !master || audio.state === 'closed') return
+      try {
+        master.gain.cancelScheduledValues(audio.currentTime)
+        master.gain.setTargetAtTime(on ? DUCKED : LEVEL, audio.currentTime, on ? 0.06 : 0.35)
+      } catch {
+        // Abaikan jika konteks baru saja ditutup.
+      }
     },
   }
 }

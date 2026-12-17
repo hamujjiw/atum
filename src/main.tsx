@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { scheduleStaleVoiceReload } from './lib/staleVoiceReload'
 import { isDashboardHost } from './domain/adminDashboardHost'
 import '@fontsource/plus-jakarta-sans/latin-600.css'
 import '@fontsource/plus-jakarta-sans/latin-700.css'
@@ -70,6 +71,23 @@ if (import.meta.env.PROD && !import.meta.env.VITE_MEMORY_ROUTER && 'serviceWorke
 window.addEventListener('vite:preloadError', () => {
   reloadOnceAfterDeploy()
 })
+
+// Berkas suara berhash (index.json / voice-*.bin) yang sudah terhapus setelah deploy baru dibalas fallback
+// HTML oleh Cloudflare Workers; muat ulang sekali di build produksi (ditunda bila sedang di tengah sesi aktif)
+// agar suara tidak bisu diam-diam tanpa membuang jawaban yang belum tersimpan.
+if (import.meta.env.PROD) {
+  const onStaleVoice = () => {
+    scheduleStaleVoiceReload(window.location.pathname, reloadOnceAfterDeploy)
+  }
+  window.addEventListener('atum:stale-voice-asset', onStaleVoice)
+  if (!import.meta.env.VITE_MEMORY_ROUTER && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if ((event.data as { type?: string } | null)?.type === 'atum:stale-voice-asset') {
+        onStaleVoice()
+      }
+    })
+  }
+}
 
 // Render pertama hanya menunggu kode aplikasi. Indeks suara (sekitar 1,7 MB) mulai diambil setelah render pertama
 // supaya tidak berebut jaringan dengan bundel aplikasi saat layar pembuka tampil.
