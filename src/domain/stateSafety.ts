@@ -13,6 +13,8 @@ const VALID_BADGES = new Set<string>(BADGE_IDS)
 const ALL_CITIES = new Set<string>(CITY_IDS)
 const VALID_CITIES = new Set<string>(CITY_IDS.filter((id) => !HIDDEN_CITIES.includes(id)))
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+/** Tantangan kilat (`kilat`, `kilat-hira`, `kilat-kata`, `kilat-kanji`) menyimpan skor integer di `bestAccuracy`. */
+const isFlashScoreKey = (id: string) => id === 'kilat' || id.startsWith('kilat-')
 export const MAX_DISPLAY_NAME = 120
 const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g
 
@@ -163,6 +165,9 @@ export function sanitizeAppState(
     (rawDemo.homeStatus === 'normal' || rawDemo.homeStatus === 'test')
   const demo: DemoState = demoValid ? (rawDemo as DemoState) : { homeStatus: 'normal' }
   const isAdmin = adminOpen({ auth, demo })
+  // Di produksi `stripAdminFlags` menghapus `auth.admin` sampai verifikasi Supabase selesai; jangan
+  // menghapus kota/unit tersembunyi sebelum peran akun `linked` terverifikasi `false`.
+  const allowHidden = isAdmin || (auth.status === 'linked' && auth.admin === undefined)
 
   // 1. Progress: pastikan struktur dasar selalu object valid.
   const rawProgress = state.progress as Partial<ProgressDoc> | null | undefined
@@ -200,7 +205,9 @@ export function sanitizeAppState(
         : null
     const bestAccuracy =
       typeof entry.bestAccuracy === 'number' && Number.isFinite(entry.bestAccuracy)
-        ? Math.min(1, Math.max(0, entry.bestAccuracy))
+        ? isFlashScoreKey(id)
+          ? Math.max(0, Math.floor(entry.bestAccuracy))
+          : Math.min(1, Math.max(0, entry.bestAccuracy))
         : 0
     const timesCompleted =
       typeof entry.timesCompleted === 'number' && Number.isFinite(entry.timesCompleted)
@@ -282,7 +289,7 @@ export function sanitizeAppState(
           lessons,
           units,
         },
-        isAdmin,
+        allowHidden,
       )
       if (safeResult !== placement.result) {
         placement = { ...placement, result: safeResult }
@@ -437,7 +444,7 @@ export function sanitizeAppState(
     } else {
       let settingsChanged = false
       let settings = rawSettings
-      const allowedCities = isAdmin ? ALL_CITIES : VALID_CITIES
+      const allowedCities = allowHidden ? ALL_CITIES : VALID_CITIES
       if (settings.city !== undefined && !allowedCities.has(settings.city)) {
         settings = { ...settings, city: FIRST_CITY }
         settingsChanged = true
@@ -480,7 +487,7 @@ export function sanitizeAppState(
           nextUser.onboarding.startUnit,
           validUnitIds,
           progress,
-          isAdmin,
+          allowHidden,
         )
         const rawGoal = nextUser.onboarding.dailyGoal
         const dailyGoal: DailyGoal =

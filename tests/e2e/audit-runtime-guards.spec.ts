@@ -14,7 +14,13 @@ import {
   type CoursePawWrite,
 } from '../../src/domain/pawCourse.ts'
 import { kanjiReadingMap } from '../../src/domain/readingLetters.ts'
+import { sanitizeAppState } from '../../src/domain/stateSafety.ts'
 import { mergeAccountState } from '../../src/domain/syncMerge.ts'
+import {
+  isAdminCheckSettled,
+  markAdminCheckSettled,
+  resetAdminCheck,
+} from '../../src/services/local/adminCheck.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
 import { initialState } from '../../src/services/local/store.ts'
 import type { AppState } from '../../src/services/types.ts'
@@ -274,7 +280,7 @@ test('storage: corrupt atum:prefs and atum:v1 recover without crash', async ({ p
   expect(errors).toEqual([])
 })
 
-test('splash: plays on / for signed-in users, skips for signed-out, and does not block AppTour', async ({
+test('splash: plays on / and /mulai for signed-in users, skips for signed-out, and does not block AppTour', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -285,6 +291,9 @@ test('splash: plays on / for signed-in users, skips for signed-out, and does not
   await expect(page).toHaveURL(/\/mulai$/)
   await expect(page.locator('[data-splash]')).toHaveCount(0)
 
+  await page.goto('/mulai')
+  await expect(page.locator('[data-splash]')).toHaveCount(0)
+
   const state = accountState('new')
   delete state.user!.settings.tourSeen
   await seedAccount(page, state)
@@ -292,6 +301,82 @@ test('splash: plays on / for signed-in users, skips for signed-out, and does not
   await page.goto('/')
   await expect(page.locator('[data-splash]')).toBeVisible({ timeout: 2000 })
   await expect(page.locator('[data-tour-overlay]')).toBeVisible({ timeout: 6000 })
+
+  // Akun yang sudah masuk dan membuka /mulai langsung dialihkan ke /belajar, jadi Splash tetap diputar.
+  await page.goto('/mulai')
+  await expect(page.locator('[data-splash]')).toBeVisible({ timeout: 2000 })
+  await expect(page).toHaveURL(/\/belajar$/)
+})
+
+test('sanitizeAppState preserves flash high scores and unverified linked hidden city', () => {
+  const validUnits = new Set(['f-u1'])
+  const input = makeAccount((state) => {
+    state.auth = { status: 'linked', provider: 'google', uid: 'admin-1' }
+    state.user!.onboarding = {
+      reason: 'kerja',
+      dailyGoal: 2,
+      kana: 'both',
+      startUnit: 'paw-169',
+      completedAt: 1000,
+    }
+    state.user!.settings.city = 'shizuoka'
+    state.user!.settings.arrivals = ['fukuoka', 'shizuoka']
+    state.progress.placement = { result: 'paw-169', takenAt: 1000 }
+    state.progress.lessons = {
+      kilat: { completedAt: 1000, bestAccuracy: 18, timesCompleted: 2, sessionsDone: 1 },
+      'kilat-hira': { completedAt: 1000, bestAccuracy: 42.9, timesCompleted: 1, sessionsDone: 1 },
+      'kilat-kata': { completedAt: 1000, bestAccuracy: -3, timesCompleted: 1, sessionsDone: 1 },
+      'kilat-kanji': { completedAt: 1000, bestAccuracy: 27, timesCompleted: 3, sessionsDone: 1 },
+      'paw-01:one': { completedAt: 1000, bestAccuracy: 5, timesCompleted: 1, sessionsDone: 1 },
+    }
+  })
+
+  const unverified = sanitizeAppState(input, validUnits, 2000)
+  expect(unverified.progress.lessons.kilat?.bestAccuracy).toBe(18)
+  expect(unverified.progress.lessons['kilat-hira']?.bestAccuracy).toBe(42)
+  expect(unverified.progress.lessons['kilat-kata']?.bestAccuracy).toBe(0)
+  expect(unverified.progress.lessons['kilat-kanji']?.bestAccuracy).toBe(27)
+  expect(unverified.progress.lessons['paw-01:one']?.bestAccuracy).toBe(1)
+  expect(unverified.user!.settings.city).toBe('shizuoka')
+  expect(unverified.user!.settings.arrivals).toEqual(['fukuoka', 'shizuoka'])
+  expect(unverified.user!.onboarding?.startUnit).toBe('paw-169')
+  expect(unverified.progress.placement?.result).toBe('paw-169')
+
+  const nonAdmin = sanitizeAppState(
+    { ...input, auth: { status: 'linked', provider: 'google', uid: 'user-1', admin: false } },
+    validUnits,
+    2000,
+  )
+  expect(nonAdmin.user!.settings.city).toBe('fukuoka')
+  expect(nonAdmin.user!.settings.arrivals).toEqual(['fukuoka'])
+  expect(nonAdmin.user!.onboarding?.startUnit).not.toBe('paw-169')
+  expect(nonAdmin.progress.placement?.result).not.toBe('paw-169')
+  expect(nonAdmin.progress.lessons.kilat?.bestAccuracy).toBe(18)
+
+  const guest = sanitizeAppState(
+    { ...input, auth: { status: 'guest', provider: null } },
+    validUnits,
+    2000,
+  )
+  expect(guest.user!.settings.city).toBe('fukuoka')
+  expect(guest.progress.lessons.kilat?.bestAccuracy).toBe(18)
+})
+
+test('adminCheck tracks settled state once per uid and resets cleanly', () => {
+  resetAdminCheck()
+  expect(isAdminCheckSettled('u1')).toBe(false)
+  expect(isAdminCheckSettled('')).toBe(false)
+  markAdminCheckSettled('u1')
+  expect(isAdminCheckSettled('u1')).toBe(true)
+  expect(isAdminCheckSettled('u2')).toBe(false)
+  markAdminCheckSettled(null)
+  expect(isAdminCheckSettled('u2')).toBe(true)
+  markAdminCheckSettled('u3')
+  expect(isAdminCheckSettled('u3')).toBe(true)
+  expect(isAdminCheckSettled('u2')).toBe(false)
+  resetAdminCheck()
+  expect(isAdminCheckSettled('u1')).toBe(false)
+  expect(isAdminCheckSettled('u3')).toBe(false)
 })
 
 test.describe('paw-01 EN copy', () => {

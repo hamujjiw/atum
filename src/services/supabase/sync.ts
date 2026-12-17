@@ -5,6 +5,7 @@ import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, RESET_BEFORE_VERSION, type ProgressDoc } from '@/domain/progressModel'
 import { clampDisplayName } from '@/domain/stateSafety'
 import { countersOf, mergeAccountState, type Counters } from '@/domain/syncMerge'
+import { markAdminCheckSettled, resetAdminCheck } from '../local/adminCheck'
 import { newUser } from '../local/defaults'
 import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
@@ -380,6 +381,7 @@ export function createSync(supabase: SupabaseClient) {
         if (current.auth.admin !== verifiedAdmin) {
           apply({ ...current, auth: { ...current.auth, admin: verifiedAdmin } }, true)
         }
+        markAdminCheckSettled(uid)
       } catch (err) {
         reportSyncError(err)
         return // Belum bisa verifikasi peran admin (mis. baru pulih offline): tunda agar kostum admin tidak terhapus.
@@ -519,16 +521,30 @@ export function createSync(supabase: SupabaseClient) {
     const uid = session.user.id
     const stale = () => mine !== epoch
     const info = account(session.user, name)
-    const initialLocal = store.getState()
+    let initialLocal = store.getState()
     let isAdminUser = false
     let adminVerified = false
     let remote: Remote | null
     try {
       isAdminUser = await retried(() => isAdmin(uid))
       adminVerified = true
+      if (stale()) return
+      // Terapkan `auth.admin` segera setelah `isAdmin` pulang (tanpa menunggu `pull`) agar peta/rute
+      // admin tidak menunggu seluruh tarikan data atau kedip ke Fukuoka saat start dingin.
+      const current = store.getState()
+      if (
+        current.auth.status === 'linked' &&
+        current.auth.uid === uid &&
+        current.auth.admin !== isAdminUser
+      ) {
+        apply({ ...current, auth: { ...current.auth, admin: isAdminUser } }, true)
+        if (current === initialLocal) initialLocal = store.getState()
+      }
+      markAdminCheckSettled(uid)
       remote = await retried(() => pull(uid, isAdminUser))
     } catch (error) {
       if (stale()) return
+      markAdminCheckSettled(uid)
       // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat (tetap fail-closed di UI).
       if (store.getState().auth.uid !== uid) throw error
       connectedUid = uid
@@ -662,6 +678,7 @@ export function createSync(supabase: SupabaseClient) {
       handedOver = connectedUid
       connectedUid = null
       adminVerifiedUid = null
+      resetAdminCheck()
     },
     flush,
     disconnect() {
@@ -669,6 +686,7 @@ export function createSync(supabase: SupabaseClient) {
       epoch += 1
       connectedUid = null
       adminVerifiedUid = null
+      resetAdminCheck()
       writeMeta(null)
     },
   }

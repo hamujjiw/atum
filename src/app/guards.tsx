@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAdmin, useDemoTools, useHomeLearningOpen } from '@/hooks/useAdmin'
+import { useAdminPending } from '@/hooks/useAdminPending'
 import { seasonOverride } from '@/domain/japanSeason'
 import { useAppState } from '@/hooks/useAppState'
 import { kanaPassed, KANA_STAGE_PATH } from '@/domain/kanaGate'
 import { LoginPrompt } from '@/screens/login/LoginPrompt'
+import { BootSplash } from './BootSplash'
 
 export function RequireKana({ children }: { children?: ReactNode }) {
   const { progress } = useAppState()
@@ -17,6 +19,8 @@ export function RequireKana({ children }: { children?: ReactNode }) {
 export function KanaLearningEntry({ children }: { children: ReactNode }) {
   const { progress } = useAppState()
   const admin = useAdmin()
+  const blocked = !admin && (!kanaPassed(progress.kana) || !progress.kana?.choseStart)
+  if (useAdminPending(blocked)) return <BootSplash overlay />
   if (!admin && !kanaPassed(progress.kana)) return <Navigate to="/kana" replace />
   if (!admin && !progress.kana?.choseStart) return <Navigate to={KANA_STAGE_PATH} replace />
   return <RequireKana>{children}</RequireKana>
