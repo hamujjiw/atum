@@ -116,7 +116,7 @@ def load_isian():
     # Kata yang terbelah rumpang karena jawabannya tampil dalam kana (助け + あう dari 助け合う): ejaan campuran itu masuk
     # kamus tampilan supaya potongan sebelum rumpang dibaca たすけ, bukan 助 じょ (scripts/check-fill-reading.mjs).
     for spelling, kana, meaning in data.get('kamus', []):
-        USED.setdefault(spelling, {}).setdefault(kana, {'jp': kana, 'meaning': {'id': meaning, 'en': meaning}})
+        USED.setdefault(spelling, {}).setdefault(kana, {'jp': kana, 'meaning': {'id': meaning, 'en': ''}})
     rows = {}
     for paw, key, marked, wrong, *flags in data['baris']:
         found = ISIAN_MARK.search(marked)

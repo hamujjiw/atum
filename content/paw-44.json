@@ -348,8 +348,10 @@
             "id": "Bilang kue yang dibuat ibu enak.",
             "en": "Say the sweets your mother made are delicious."
           },
-          "accept": ["^(?:はは)が(?:つくった|作った)(?:おかし|お菓子)は(?:おいしい|美味しい)です$"],
-          "example": "ははが作ったおかしはおいしいです",
+          "accept": [
+            "^(?:はは|母)が(?:つくった|作った)(?:おかし|お菓子)は(?:おいしい|美味しい)です$"
+          ],
+          "example": "母が作ったおかしはおいしいです",
           "words": ["mother", "make-ta", "sweets", "delicious"]
         },
         {
@@ -812,8 +814,8 @@
             "id": "Ramen kemarin enak.",
             "en": "Yesterday’s ramen was delicious."
           },
-          "tokens": ["きのう", "の", "ラーメン", "は", "おいしかった"],
-          "distractors": ["所"],
+          "tokens": ["きのう", "の", "ラーメン", "は", "美味しかった"],
+          "distractors": ["話"],
           "key": "one-75-l06"
         },
         {
@@ -1146,7 +1148,7 @@
             {
               "pattern": "mod-state",
               "words": ["kimono", "wearing-clothes", "person", "younger-sister"],
-              "jp": "着物を着ている人はいもうとです",
+              "jp": "着物を着ている人は妹です",
               "meaning": {
                 "id": "Orang yang memakai kimono adalah adik perempuan saya.",
                 "en": "The person wearing a kimono is my younger sister."
@@ -1273,8 +1275,8 @@
             "id": "Bilang orang yang memakai kimono adalah adik perempuanmu.",
             "en": "Say the person wearing a kimono is your younger sister."
           },
-          "accept": ["^(?:きもの|着物)を(?:きている|着ている)(?:ひと|人)は(?:いもうと)です$"],
-          "example": "着物を着ている人はいもうとです",
+          "accept": ["^(?:きもの|着物)を(?:きている|着ている)(?:ひと|人)は(?:いもうと|妹)です$"],
+          "example": "着物を着ている人は妹です",
           "words": ["kimono", "wearing-clothes", "person", "younger-sister"]
         },
         {
@@ -1286,10 +1288,12 @@
             "en": "Say the house you live in is near the station."
           },
           "accept": [
-            "^(?:わたし|ぼく|僕|私)が(?:すんでいる|住んでいる)(?:いえ|家)は(?:えき|駅)の(?:ちかく|近く)です$"
+            "^(?:わたし|ぼく|僕|私)が(?:すんでいる|住んでいる)(?:いえ|家)は(?:えき|駅)の(?:ちかく|近く)です$",
+            "^(?:わたし|ぼく|僕|私)が(?:すんでいる|住んでいる)(?:いえ|家)は(?:えき|駅)の(?:ちかく|近く)に(?:あります|在ります|有ります)$",
+            "^(?:わたし|ぼく|僕|私)が(?:すんでいる|住んでいる)(?:いえ|家)は(?:えき|駅)に(?:ちかい|近い)です$"
           ],
           "example": "私が住んでいる家は駅の近くです",
-          "words": ["self", "living-plain", "house", "station", "near"]
+          "words": ["self", "living-plain", "house", "station", "near", "aru-masu", "near-a"]
         },
         {
           "key": "clothes-v-words",
@@ -1556,8 +1560,8 @@
             "id": "Adik perempuanmu juga ikut?",
             "en": "Is your younger sister coming too?"
           },
-          "tokens": ["いもうと", "も", "来る？"],
-          "distractors": ["セーター"],
+          "tokens": ["妹", "も", "来る？"],
+          "distractors": ["かぶっている"],
           "key": "two-191-l06"
         },
         {
@@ -2014,7 +2018,7 @@
                 {
                   "pattern": "mod-state",
                   "words": ["kimono", "wearing-clothes", "person", "younger-sister"],
-                  "jp": "着物を着ている人はいもうとです",
+                  "jp": "着物を着ている人は妹です",
                   "meaning": {
                     "id": "Orang yang memakai kimono adalah adik perempuan saya.",
                     "en": "The person wearing a kimono is my younger sister."
@@ -2341,8 +2345,8 @@
             "id": "Orang yang memakai kimono adalah adik perempuan saya.",
             "en": "The person wearing a kimono is my younger sister."
           },
-          "tokens": ["着物", "を", "着ている", "人", "は", "いもうと", "です"],
-          "distractors": ["所"],
+          "tokens": ["着物", "を", "着ている", "人", "は", "妹", "です"],
+          "distractors": ["やくそく"],
           "key": "three-335-l06"
         },
         {
@@ -2563,15 +2567,15 @@
           "type": "L06",
           "words": ["kimono", "wearing-clothes", "person", "younger-sister"],
           "trains": "mod-state",
-          "jp": "着物を着ている人はいもうとです",
+          "jp": "着物を着ている人は妹です",
           "meaning": {
             "id": "Orang yang memakai kimono adalah adik perempuan saya.",
             "en": "The person wearing a kimono is my younger sister."
           },
           "decoys": [
             {
-              "id": "rekan kerja",
-              "en": "colleague, coworker"
+              "id": "benda, barang",
+              "en": "thing, object"
             }
           ],
           "key": "three-374-l06j"
@@ -3326,10 +3330,10 @@
           "type": "L04",
           "words": ["was-tasty"],
           "meaning": {
-            "id": "dulu enak (biasa)",
+            "id": "enak (lampau biasa)",
             "en": "was delicious (plain)"
           },
-          "choices": ["おいしかった", "送った", "会った"],
+          "choices": ["美味しかった", "送った", "会った"],
           "answer": 0,
           "key": "palm-495-l04"
         },
@@ -3464,8 +3468,8 @@
             "id": "Bilang orang yang memakai kimono adalah adik perempuanmu.",
             "en": "Say the person wearing a kimono is your younger sister."
           },
-          "accept": ["^(?:きもの|着物)を(?:きている|着ている)(?:ひと|人)は(?:いもうと)です$"],
-          "example": "着物を着ている人はいもうとです",
+          "accept": ["^(?:きもの|着物)を(?:きている|着ている)(?:ひと|人)は(?:いもうと|妹)です$"],
+          "example": "着物を着ている人は妹です",
           "words": ["kimono", "wearing-clothes", "person", "younger-sister"]
         },
         {
@@ -3539,7 +3543,7 @@
               {
                 "pattern": "mod-past",
                 "words": ["mother", "make-ta", "sweets", "delicious"],
-                "jp": "ははが作ったおかしはおいしいです",
+                "jp": "母が作ったおかしはおいしいです",
                 "meaning": {
                   "id": "Kue yang dibuat ibu enak.",
                   "en": "The sweets my mother made are delicious."
@@ -3550,7 +3554,7 @@
               {
                 "pattern": "mod-past",
                 "words": ["mother", "make-ta", "sweets", "delicious"],
-                "jp": "ははが作ったおかしはおいしいです",
+                "jp": "母が作ったおかしはおいしいです",
                 "meaning": {
                   "id": "Kue yang dibuat ibu enak.",
                   "en": "The sweets my mother made are delicious."
@@ -3620,7 +3624,7 @@
             "id": "melakukan (bentuk た)",
             "en": "did (た-form)"
           },
-          "choices": ["した", "送った", "おいしかった"],
+          "choices": ["した", "送った", "美味しかった"],
           "answer": 0,
           "key": "review-518-l04"
         },

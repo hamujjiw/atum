@@ -21,7 +21,8 @@
       "meaning": {
         "id": "panglima samurai",
         "en": "samurai general"
-      }
+      },
+      "spellings": ["武将"]
     },
     {
       "key": "tatakau",
@@ -237,7 +238,7 @@
           "target": "to-iu-no-wa",
           "prompt": {
             "id": "Katakan: shachihoko itu hiasan mirip ikan di atas kastil.",
-            "en": "Say: A shachihoko is a fish-like ornament on a castle."
+            "en": "Say: a shachihoko is a fish-like ornament on a castle."
           },
           "accept": [
             "^(?:しゃちほこ)というのは(?:おしろ|お城)の(?:うえ|上)にある(?:おさかな|さかな|お魚|魚)のようなかざりです$"
@@ -265,9 +266,12 @@
           "target": "to-iu-no-wa",
           "prompt": {
             "id": "Katakan: bushou itu orang yang bertarung di zaman dulu.",
-            "en": "Say: A bushou is someone who fought long ago."
+            "en": "Say: a bushou is someone who fought long ago."
           },
-          "accept": ["^(?:ぶしょう)というのは(?:むかし|昔)たたかった(?:ひと|人)のことです$"],
+          "accept": [
+            "^(?:ぶしょう|武将)というのは(?:むかし|昔)たたかった(?:ひと|人)のことです$",
+            "^(?:ぶしょう|武将)というのは(?:むかし|昔)戦った(?:ひと|人)のことです$"
+          ],
           "example": "ぶしょうというのは昔たたかった人のことです",
           "words": ["bushou", "mukashi", "person"]
         },
@@ -486,7 +490,7 @@
             "id": "Begitu tiba di penginapan, saya langsung menghubungi.",
             "en": "I'll get in touch as soon as I reach the inn."
           },
-          "before": "旅館につき",
+          "before": "旅館に着き",
           "after": "れんらくします",
           "choices": ["しだい", "ばかり", "かけ"],
           "answer": 0,
@@ -623,14 +627,14 @@
           "tokens": [
             "名古屋城",
             "は",
-            "にほんじん",
+            "日本人",
             "にかぎらず",
             "外国人",
             "にも",
             "人気",
             "があります"
           ],
-          "distractors": ["名駅"],
+          "distractors": ["ぶしょう"],
           "key": "one-61-l06"
         },
         {
@@ -1586,9 +1590,12 @@
           "target": "to-iu-no-wa",
           "prompt": {
             "id": "Katakan: bushou itu orang yang bertarung di zaman dulu.",
-            "en": "Say: A bushou is someone who fought long ago."
+            "en": "Say: a bushou is someone who fought long ago."
           },
-          "accept": ["^(?:ぶしょう)というのは(?:むかし|昔)たたかった(?:ひと|人)のことです$"],
+          "accept": [
+            "^(?:ぶしょう|武将)というのは(?:むかし|昔)たたかった(?:ひと|人)のことです$",
+            "^(?:ぶしょう|武将)というのは(?:むかし|昔)戦った(?:ひと|人)のことです$"
+          ],
           "example": "ぶしょうというのは昔たたかった人のことです",
           "words": ["bushou", "mukashi", "person"]
         },
@@ -1766,7 +1773,7 @@
             "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
             "en": "Even if I go to Tokyo, I won't forget Kyoto."
           },
-          "tokens": ["東京", "へ", "いくとしても", "京都", "を", "忘れません"],
+          "tokens": ["東京", "へ", "行くとしても", "京都", "を", "忘れません"],
           "distractors": ["名駅"],
           "key": "three-229-l06"
         },
@@ -1787,7 +1794,7 @@
           "type": "L06",
           "words": ["work-n", "owari-shidai", "return-masu"],
           "trains": "shidai",
-          "jp": "仕事がおわりしだい帰ります",
+          "jp": "仕事が終わりしだい帰ります",
           "meaning": {
             "id": "Begitu kerja selesai, saya langsung pulang.",
             "en": "I'll head home as soon as work is done."
@@ -2114,7 +2121,7 @@
           "target": "to-iu-no-wa",
           "prompt": {
             "id": "Katakan: shachihoko itu hiasan mirip ikan di atas kastil.",
-            "en": "Say: A shachihoko is a fish-like ornament on a castle."
+            "en": "Say: a shachihoko is a fish-like ornament on a castle."
           },
           "accept": [
             "^(?:しゃちほこ)というのは(?:おしろ|お城)の(?:うえ|上)にある(?:おさかな|さかな|お魚|魚)のようなかざりです$"
@@ -2223,8 +2230,8 @@
             "id": "Berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
             "en": "Studying abroad got me into Japan."
           },
-          "tokens": ["留学", "をきっかけに", "にほん", "が", "好き", "になりました"],
-          "distractors": ["戦う"],
+          "tokens": ["留学", "をきっかけに", "日本", "が", "好き", "になりました"],
+          "distractors": ["木造"],
           "key": "four-322-l06"
         },
         {
@@ -2349,8 +2356,8 @@
             "id": "Meski sudah memutuskan pulang, saya sedih.",
             "en": "Although I decided to go home, I'm sad."
           },
-          "tokens": ["帰る", "と", "きめたものの", "さびしい", "です"],
-          "distractors": ["戦争"],
+          "tokens": ["帰る", "と", "決めたものの", "さびしい", "です"],
+          "distractors": ["戦う"],
           "key": "four-344-l06"
         },
         {
@@ -2405,8 +2412,8 @@
             "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
             "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
           },
-          "tokens": ["京ことば", "を", "ならったものの", "分からない", "ことが", "多い", "です"],
-          "distractors": ["戦争"],
+          "tokens": ["京ことば", "を", "習ったものの", "分からない", "ことが", "多い", "です"],
+          "distractors": ["木造"],
           "key": "four-346-l06"
         },
         {
@@ -2548,8 +2555,8 @@
             "id": "Begitu tiba di penginapan, saya langsung menghubungi.",
             "en": "I'll get in touch as soon as I reach the inn."
           },
-          "tokens": ["旅館", "に", "つきしだい", "れんらくします"],
-          "distractors": ["ぶしょう"],
+          "tokens": ["旅館", "に", "着きしだい", "れんらくします"],
+          "distractors": ["単語"],
           "key": "palm-386-l06"
         },
         {
@@ -2617,7 +2624,7 @@
             "id": "Begitu kerja selesai, saya langsung pulang.",
             "en": "I'll head home as soon as work is done."
           },
-          "tokens": ["仕事", "が", "おわりしだい", "帰ります"],
+          "tokens": ["仕事", "が", "終わりしだい", "帰ります"],
           "distractors": ["戦争"],
           "key": "palm-387-l06"
         },
@@ -2712,9 +2719,12 @@
           "target": "to-iu-no-wa",
           "prompt": {
             "id": "Katakan: bushou itu orang yang bertarung di zaman dulu.",
-            "en": "Say: A bushou is someone who fought long ago."
+            "en": "Say: a bushou is someone who fought long ago."
           },
-          "accept": ["^(?:ぶしょう)というのは(?:むかし|昔)たたかった(?:ひと|人)のことです$"],
+          "accept": [
+            "^(?:ぶしょう|武将)というのは(?:むかし|昔)たたかった(?:ひと|人)のことです$",
+            "^(?:ぶしょう|武将)というのは(?:むかし|昔)戦った(?:ひと|人)のことです$"
+          ],
           "example": "ぶしょうというのは昔たたかった人のことです",
           "words": ["bushou", "mukashi", "person"]
         },
@@ -2738,7 +2748,7 @@
           "target": "to-iu-no-wa",
           "prompt": {
             "id": "Katakan: shachihoko itu hiasan mirip ikan di atas kastil.",
-            "en": "Say: A shachihoko is a fish-like ornament on a castle."
+            "en": "Say: a shachihoko is a fish-like ornament on a castle."
           },
           "accept": [
             "^(?:しゃちほこ)というのは(?:おしろ|お城)の(?:うえ|上)にある(?:おさかな|さかな|お魚|魚)のようなかざりです$"

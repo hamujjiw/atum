@@ -259,7 +259,8 @@
             "en": "Say: I speak politely to customers."
           },
           "accept": [
-            "^(?:おきゃくさん|お客さん)にたいして(?:ていねい|丁寧)に(?:はなします|話します)$"
+            "^(?:おきゃくさん|お客さん)にたいして(?:ていねい|丁寧)に(?:はなします|話します)$",
+            "^(?:おきゃくさん|お客さん)に対して(?:ていねい|丁寧)に(?:はなします|話します)$"
           ],
           "example": "お客さんにたいしてていねいに話します",
           "words": ["customer", "teinei", "speak-masu"]
@@ -273,7 +274,8 @@
             "en": "Say: I use polite words toward my seniors."
           },
           "accept": [
-            "^(?:めうえ|目上)の(?:ひと|人)にたいして(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$"
+            "^(?:めうえ|目上)の(?:ひと|人)にたいして(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$",
+            "^(?:めうえ|目上)の(?:ひと|人)に対して(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$"
           ],
           "example": "目上の人にたいしてていねいな言葉を使います",
           "words": ["meue", "person", "teinei", "word-n", "use-masu"]
@@ -287,7 +289,8 @@
             "en": "Say: you should reply to complaints quickly."
           },
           "accept": [
-            "^(?:くじょう|苦情)にたいして(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$"
+            "^(?:くじょう|苦情)にたいして(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$",
+            "^(?:くじょう|苦情)に対して(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$"
           ],
           "example": "くじょうにたいして早く返事をするべきです",
           "words": ["kujou", "hayaku", "henji", "do-v"]
@@ -947,7 +950,8 @@
             "en": "Say: I sent materials regarding this matter."
           },
           "accept": [
-            "^(?:この)(?:あんけん|案件)にかんして(?:しりょう|資料)を(?:おくりました|送りました)$"
+            "^(?:この)(?:あんけん|案件)にかんして(?:しりょう|資料)を(?:おくりました|送りました)$",
+            "^(?:この)(?:あんけん|案件)に関して(?:しりょう|資料)を(?:おくりました|送りました)$"
           ],
           "example": "このあんけんにかんしてしりょうを送りました",
           "words": ["this-n", "anken", "shiryou", "send-mashita"]
@@ -960,7 +964,10 @@
             "id": "Katakan: saya presentasi mengenai sejarah Osaka.",
             "en": "Say: I will give a presentation on the history of Osaka."
           },
-          "accept": ["^(?:おおさか|大阪)の(?:れきし|歴史)にかんして(?:はっぴょう|発表)をします$"],
+          "accept": [
+            "^(?:おおさか|大阪)の(?:れきし|歴史)にかんして(?:はっぴょう|発表)をします$",
+            "^(?:おおさか|大阪)の(?:れきし|歴史)に関して(?:はっぴょう|発表)をします$"
+          ],
           "example": "おおさかのれきしにかんしてはっぴょうをします",
           "words": ["osaka", "rekishi", "happyou"]
         },
@@ -972,7 +979,10 @@
             "id": "Katakan: saya punya pertanyaan mengenai survei.",
             "en": "Say: I have a question regarding the survey."
           },
-          "accept": ["^(?:ちょうさ|調査)にかんして(?:しつもん|質問)があります$"],
+          "accept": [
+            "^(?:ちょうさ|調査)にかんして(?:しつもん|質問)があります$",
+            "^(?:ちょうさ|調査)に関して(?:しつもん|質問)があります$"
+          ],
           "example": "ちょうさにかんして質問があります",
           "words": ["chousa", "question-n"]
         },
@@ -1169,9 +1179,9 @@
             "id": "Rencananya hari Sabtu saya mau ke Kaiyukan.",
             "en": "I was planning to go to Kaiyukan on Saturday."
           },
-          "tokens": ["土曜日", "に", "かいゆうかん", "へ", "行く", "つもりでした"],
-          "distractors": ["はっぴょう"],
-          "alternatives": [["かいゆうかん", "へ", "土曜日", "に", "行く", "つもりでした"]],
+          "tokens": ["土曜日", "に", "海遊館", "へ", "行く", "つもりでした"],
+          "distractors": ["あんけん"],
+          "alternatives": [["海遊館", "へ", "土曜日", "に", "行く", "つもりでした"]],
           "key": "two-114-l06"
         },
         {
@@ -1448,9 +1458,9 @@
             "id": "Kerumunannya sampai depan tidak kelihatan.",
             "en": "The crowd was so thick I could not see ahead."
           },
-          "tokens": ["人込み", "で", "前", "が", "みえない", "くらいでした"],
-          "distractors": ["しりょう"],
-          "alternatives": [["前", "が", "人込み", "で", "みえない", "くらいでした"]],
+          "tokens": ["人込み", "で", "前", "が", "見えない", "くらいでした"],
+          "distractors": ["ちょうさ"],
+          "alternatives": [["前", "が", "人込み", "で", "見えない", "くらいでした"]],
           "key": "two-168-l06"
         },
         {
@@ -1631,7 +1641,8 @@
             "en": "Say: you should reply to complaints quickly."
           },
           "accept": [
-            "^(?:くじょう|苦情)にたいして(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$"
+            "^(?:くじょう|苦情)にたいして(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$",
+            "^(?:くじょう|苦情)に対して(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$"
           ],
           "example": "くじょうにたいして早く返事をするべきです",
           "words": ["kujou", "hayaku", "henji", "do-v"]
@@ -1644,7 +1655,10 @@
             "id": "Katakan: saya punya pertanyaan mengenai survei.",
             "en": "Say: I have a question regarding the survey."
           },
-          "accept": ["^(?:ちょうさ|調査)にかんして(?:しつもん|質問)があります$"],
+          "accept": [
+            "^(?:ちょうさ|調査)にかんして(?:しつもん|質問)があります$",
+            "^(?:ちょうさ|調査)に関して(?:しつもん|質問)があります$"
+          ],
           "example": "ちょうさにかんして質問があります",
           "words": ["chousa", "question-n"]
         },
@@ -1939,7 +1953,7 @@
           "trains": "sae",
           "meaning": {
             "id": "Penontonnya banyak sekali, jalan pun tidak bisa.",
-            "en": "There were so many spectators that I could not even walk."
+            "en": "There are so many spectators that I cannot even walk."
           },
           "tokens": ["見物", "の", "人", "が", "多くて、", "歩く", "ことさえ", "できません"],
           "distractors": ["ていねい"],
@@ -2170,7 +2184,8 @@
             "en": "Say: I speak politely to customers."
           },
           "accept": [
-            "^(?:おきゃくさん|お客さん)にたいして(?:ていねい|丁寧)に(?:はなします|話します)$"
+            "^(?:おきゃくさん|お客さん)にたいして(?:ていねい|丁寧)に(?:はなします|話します)$",
+            "^(?:おきゃくさん|お客さん)に対して(?:ていねい|丁寧)に(?:はなします|話します)$"
           ],
           "example": "お客さんにたいしてていねいに話します",
           "words": ["customer", "teinei", "speak-masu"]
@@ -2184,7 +2199,8 @@
             "en": "Say: I sent materials regarding this matter."
           },
           "accept": [
-            "^(?:この)(?:あんけん|案件)にかんして(?:しりょう|資料)を(?:おくりました|送りました)$"
+            "^(?:この)(?:あんけん|案件)にかんして(?:しりょう|資料)を(?:おくりました|送りました)$",
+            "^(?:この)(?:あんけん|案件)に関して(?:しりょう|資料)を(?:おくりました|送りました)$"
           ],
           "example": "このあんけんにかんしてしりょうを送りました",
           "words": ["this-n", "anken", "shiryou", "send-mashita"]
@@ -2198,7 +2214,8 @@
             "en": "Say: I use polite words toward my seniors."
           },
           "accept": [
-            "^(?:めうえ|目上)の(?:ひと|人)にたいして(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$"
+            "^(?:めうえ|目上)の(?:ひと|人)にたいして(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$",
+            "^(?:めうえ|目上)の(?:ひと|人)に対して(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$"
           ],
           "example": "目上の人にたいしてていねいな言葉を使います",
           "words": ["meue", "person", "teinei", "word-n", "use-masu"]
@@ -2211,7 +2228,10 @@
             "id": "Katakan: saya presentasi mengenai sejarah Osaka.",
             "en": "Say: I will give a presentation on the history of Osaka."
           },
-          "accept": ["^(?:おおさか|大阪)の(?:れきし|歴史)にかんして(?:はっぴょう|発表)をします$"],
+          "accept": [
+            "^(?:おおさか|大阪)の(?:れきし|歴史)にかんして(?:はっぴょう|発表)をします$",
+            "^(?:おおさか|大阪)の(?:れきし|歴史)に関して(?:はっぴょう|発表)をします$"
+          ],
           "example": "おおさかのれきしにかんしてはっぴょうをします",
           "words": ["osaka", "rekishi", "happyou"]
         },
@@ -2532,7 +2552,8 @@
             "en": "Say: I use polite words toward my seniors."
           },
           "accept": [
-            "^(?:めうえ|目上)の(?:ひと|人)にたいして(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$"
+            "^(?:めうえ|目上)の(?:ひと|人)にたいして(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$",
+            "^(?:めうえ|目上)の(?:ひと|人)に対して(?:ていねい|丁寧)な(?:ことば|言葉)を(?:つかいます|使います)$"
           ],
           "example": "目上の人にたいしてていねいな言葉を使います",
           "words": ["meue", "person", "teinei", "word-n", "use-masu"]
@@ -2545,7 +2566,10 @@
             "id": "Katakan: saya presentasi mengenai sejarah Osaka.",
             "en": "Say: I will give a presentation on the history of Osaka."
           },
-          "accept": ["^(?:おおさか|大阪)の(?:れきし|歴史)にかんして(?:はっぴょう|発表)をします$"],
+          "accept": [
+            "^(?:おおさか|大阪)の(?:れきし|歴史)にかんして(?:はっぴょう|発表)をします$",
+            "^(?:おおさか|大阪)の(?:れきし|歴史)に関して(?:はっぴょう|発表)をします$"
+          ],
           "example": "おおさかのれきしにかんしてはっぴょうをします",
           "words": ["osaka", "rekishi", "happyou"]
         },
@@ -2557,7 +2581,10 @@
             "id": "Katakan: saya punya pertanyaan mengenai survei.",
             "en": "Say: I have a question regarding the survey."
           },
-          "accept": ["^(?:ちょうさ|調査)にかんして(?:しつもん|質問)があります$"],
+          "accept": [
+            "^(?:ちょうさ|調査)にかんして(?:しつもん|質問)があります$",
+            "^(?:ちょうさ|調査)に関して(?:しつもん|質問)があります$"
+          ],
           "example": "ちょうさにかんして質問があります",
           "words": ["chousa", "question-n"]
         },
@@ -2737,7 +2764,8 @@
             "en": "Say: you should reply to complaints quickly."
           },
           "accept": [
-            "^(?:くじょう|苦情)にたいして(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$"
+            "^(?:くじょう|苦情)にたいして(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$",
+            "^(?:くじょう|苦情)に対して(?:はやく|早く)(?:へんじ|返事)を(?:する)べきです$"
           ],
           "example": "くじょうにたいして早く返事をするべきです",
           "words": ["kujou", "hayaku", "henji", "do-v"]
@@ -2750,7 +2778,10 @@
             "id": "Katakan: saya punya pertanyaan mengenai survei.",
             "en": "Say: I have a question regarding the survey."
           },
-          "accept": ["^(?:ちょうさ|調査)にかんして(?:しつもん|質問)があります$"],
+          "accept": [
+            "^(?:ちょうさ|調査)にかんして(?:しつもん|質問)があります$",
+            "^(?:ちょうさ|調査)に関して(?:しつもん|質問)があります$"
+          ],
           "example": "ちょうさにかんして質問があります",
           "words": ["chousa", "question-n"]
         },
@@ -2763,7 +2794,8 @@
             "en": "Say: I speak politely to customers."
           },
           "accept": [
-            "^(?:おきゃくさん|お客さん)にたいして(?:ていねい|丁寧)に(?:はなします|話します)$"
+            "^(?:おきゃくさん|お客さん)にたいして(?:ていねい|丁寧)に(?:はなします|話します)$",
+            "^(?:おきゃくさん|お客さん)に対して(?:ていねい|丁寧)に(?:はなします|話します)$"
           ],
           "example": "お客さんにたいしてていねいに話します",
           "words": ["customer", "teinei", "speak-masu"]
@@ -2777,7 +2809,8 @@
             "en": "Say: I sent materials regarding this matter."
           },
           "accept": [
-            "^(?:この)(?:あんけん|案件)にかんして(?:しりょう|資料)を(?:おくりました|送りました)$"
+            "^(?:この)(?:あんけん|案件)にかんして(?:しりょう|資料)を(?:おくりました|送りました)$",
+            "^(?:この)(?:あんけん|案件)に関して(?:しりょう|資料)を(?:おくりました|送りました)$"
           ],
           "example": "このあんけんにかんしてしりょうを送りました",
           "words": ["this-n", "anken", "shiryou", "send-mashita"]

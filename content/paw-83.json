@@ -13,6 +13,7 @@
         "id": "tingginya",
         "en": "height"
       },
+      "spellings": ["高さ"],
       "form": true
     },
     {
@@ -22,6 +23,7 @@
         "id": "dinginnya",
         "en": "coldness"
       },
+      "spellings": ["寒さ"],
       "form": true
     },
     {
@@ -31,6 +33,7 @@
         "id": "luasnya",
         "en": "width, vastness"
       },
+      "spellings": ["広さ"],
       "form": true
     },
     {
@@ -40,6 +43,7 @@
         "id": "indahnya",
         "en": "beauty"
       },
+      "spellings": ["美しさ"],
       "form": true
     },
     {
@@ -49,6 +53,7 @@
         "id": "mulai turun (hujan)",
         "en": "started to fall"
       },
+      "spellings": ["降り始めました"],
       "form": true
     },
     {
@@ -58,6 +63,7 @@
         "id": "terus turun",
         "en": "keeps falling"
       },
+      "spellings": ["降り続けています"],
       "form": true
     },
     {
@@ -67,6 +73,7 @@
         "id": "selesai makan",
         "en": "finished eating"
       },
+      "spellings": ["食べ終わりました"],
       "form": true
     },
     {
@@ -182,7 +189,7 @@
             {
               "pattern": "sa",
               "words": ["mountain", "takasa", "bikkuri-shimashita"],
-              "jp": "山のたかさにびっくりしました",
+              "jp": "山の高さにびっくりしました",
               "meaning": {
                 "id": "Saya kaget dengan tingginya gunung.",
                 "en": "I was surprised by how high the mountain is."
@@ -213,8 +220,8 @@
             "id": "Katakan: saya kaget dengan dinginnya puncak.",
             "en": "Say: I was surprised by how cold the summit is."
           },
-          "accept": ["^(?:ちょうじょう|頂上)の(?:さむさ)に(?:びっくりしました)$"],
-          "example": "ちょうじょうのさむさにびっくりしました",
+          "accept": ["^(?:ちょうじょう|頂上)の(?:さむさ|寒さ)に(?:びっくりしました)$"],
+          "example": "ちょうじょうの寒さにびっくりしました",
           "words": ["choujou", "samusa", "bikkuri-shimashita"]
         },
         {
@@ -225,8 +232,8 @@
             "id": "Katakan: saya kaget dengan indahnya pemandangan malam.",
             "en": "Say: I was surprised by how beautiful the night view is."
           },
-          "accept": ["^(?:やけい|夜景)の(?:うつくしさ)に(?:びっくりしました)$"],
-          "example": "夜景のうつくしさにびっくりしました",
+          "accept": ["^(?:やけい|夜景)の(?:うつくしさ|美しさ)に(?:びっくりしました)$"],
+          "example": "夜景の美しさにびっくりしました",
           "words": ["yakei", "utsukushisa", "bikkuri-shimashita"]
         },
         {
@@ -321,8 +328,8 @@
             "en": "I came without eating breakfast."
           },
           "choices": [
-            "朝ご飯をたべないで来ました",
-            "冷たい飲み物を飲まないでください",
+            "朝ご飯を食べないで来ました",
+            "しんさつけんを持たないで来ました",
             "朝ご飯を食べないことがあります"
           ],
           "answer": 0,
@@ -375,7 +382,7 @@
             "en": "I was surprised by how wide the sea is."
           },
           "tokens": ["海", "の", "ひろさ", "に", "びっくりしました"],
-          "distractors": ["たかさ"],
+          "distractors": ["高さ"],
           "key": "one-02-l06"
         },
         {
@@ -417,8 +424,8 @@
             "id": "Saya kaget dengan indahnya pemandangan malam.",
             "en": "I was surprised by how beautiful the night view is."
           },
-          "tokens": ["夜景", "の", "うつくしさ", "に", "びっくりしました"],
-          "distractors": ["伝える"],
+          "tokens": ["夜景", "の", "美しさ", "に", "びっくりしました"],
+          "distractors": ["寒さ"],
           "key": "one-36-l06"
         },
         {
@@ -430,7 +437,7 @@
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
-          "before": "ねている",
+          "before": "寝ている",
           "after": "ずっとかしつきをつけています",
           "choices": ["あいだ", "ほど", "まえ"],
           "answer": 0,
@@ -446,7 +453,7 @@
             "en": "You can see the sea from the mountain."
           },
           "tokens": ["山", "から", "海", "が", "見えます"],
-          "distractors": ["たかさ"],
+          "distractors": ["高さ"],
           "alternatives": [["海", "が", "山", "から", "見えます"]],
           "key": "one-37-l06"
         },
@@ -497,15 +504,15 @@
           "words": ["breakfast", "tabenaide", "come-mashita"],
           "trains": "naide",
           "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "朝ご飯をたべないで来ました",
+          "jp": "朝ご飯を食べないで来ました",
           "choices": [
             {
               "id": "Saya datang tanpa sarapan.",
               "en": "I came without eating breakfast."
             },
             {
-              "id": "Tolong jangan minum minuman dingin.",
-              "en": "Please do not drink cold drinks."
+              "id": "Saya datang tanpa membawa kartu periksa.",
+              "en": "I came without my patient card."
             },
             {
               "id": "Kadang saya tidak sarapan.",
@@ -520,15 +527,15 @@
           "type": "L06",
           "words": ["mountain", "takasa", "bikkuri-shimashita"],
           "trains": "sa",
-          "jp": "山のたかさにびっくりしました",
+          "jp": "山の高さにびっくりしました",
           "meaning": {
             "id": "Saya kaget dengan tingginya gunung.",
             "en": "I was surprised by how high the mountain is."
           },
           "decoys": [
             {
-              "id": "pesan titipan",
-              "en": "message (left for someone)"
+              "id": "tidak ada di rumah",
+              "en": "being away from home"
             }
           ],
           "key": "one-71-l06j"
@@ -548,7 +555,7 @@
             "en": "Just looking at the view is fun."
           },
           "tokens": ["景色", "を", "見る", "だけで", "楽しい", "です"],
-          "distractors": ["うつくしさ"],
+          "distractors": ["美しさ"],
           "key": "one-72-l06"
         },
         {
@@ -699,7 +706,7 @@
                 {
                   "pattern": "sa",
                   "words": ["mountain", "takasa", "bikkuri-shimashita"],
-                  "jp": "山のたかさにびっくりしました",
+                  "jp": "山の高さにびっくりしました",
                   "meaning": {
                     "id": "Saya kaget dengan tingginya gunung.",
                     "en": "I was surprised by how high the mountain is."
@@ -798,7 +805,7 @@
             {
               "pattern": "hajimeru",
               "words": ["night", "rain", "furihajimemashita"],
-              "jp": "夜から雨がふりはじめました",
+              "jp": "夜から雨が降り始めました",
               "meaning": {
                 "id": "Hujan mulai turun sejak malam.",
                 "en": "It started raining at night."
@@ -807,7 +814,7 @@
             {
               "pattern": "hajimeru",
               "words": ["zutto", "snow", "furitsuzukete-imasu"],
-              "jp": "ずっと雪がふりつづけています",
+              "jp": "ずっと雪が降り続けています",
               "meaning": {
                 "id": "Salju terus turun tanpa henti.",
                 "en": "The snow keeps on falling."
@@ -829,8 +836,8 @@
             "id": "Katakan: salju terus turun tanpa henti.",
             "en": "Say: the snow keeps on falling."
           },
-          "accept": ["^(?:ずっと)(?:ゆき|雪)が(?:ふりつづけています)$"],
-          "example": "ずっと雪がふりつづけています",
+          "accept": ["^(?:ずっと)(?:ゆき|雪)が(?:ふりつづけています|降り続けています)$"],
+          "example": "ずっと雪が降り続けています",
           "words": ["zutto", "snow", "furitsuzukete-imasu"]
         },
         {
@@ -841,8 +848,8 @@
             "id": "Katakan: hujan terus turun tanpa henti.",
             "en": "Say: the rain keeps on falling."
           },
-          "accept": ["^(?:ずっと)(?:あめ|雨)が(?:ふりつづけています)$"],
-          "example": "ずっと雨がふりつづけています",
+          "accept": ["^(?:ずっと)(?:あめ|雨)が(?:ふりつづけています|降り続けています)$"],
+          "example": "ずっと雨が降り続けています",
           "words": ["zutto", "rain", "furitsuzukete-imasu"]
         },
         {
@@ -858,15 +865,15 @@
             "id": "Katakan: salju mulai turun sejak malam.",
             "en": "Say: it started snowing at night."
           },
-          "accept": ["^(?:よる|夜)から(?:ゆき|雪)が(?:ふりはじめました)$"],
-          "example": "夜から雪がふりはじめました",
+          "accept": ["^(?:よる|夜)から(?:ゆき|雪)が(?:ふりはじめました|降り始めました)$"],
+          "example": "夜から雪が降り始めました",
           "words": ["night", "snow", "furihajimemashita"]
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["furihajimemashita"],
-          "jp": "ふりはじめました",
+          "jp": "降り始めました",
           "choices": [
             {
               "id": "mulai turun (hujan)",
@@ -888,7 +895,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["furitsuzukete-imasu"],
-          "jp": "ふりつづけています",
+          "jp": "降り続けています",
           "choices": [
             {
               "id": "terus turun",
@@ -942,8 +949,8 @@
             "id": "Salju terus turun tanpa henti.",
             "en": "The snow keeps on falling."
           },
-          "tokens": ["ずっと", "雪", "が", "ふりつづけています"],
-          "distractors": ["たかさ"],
+          "tokens": ["ずっと", "雪", "が", "降り続けています"],
+          "distractors": ["降り始めました"],
           "key": "two-129-l06"
         },
         {
@@ -978,14 +985,14 @@
             "en": "Just climbing made me tired."
           },
           "tokens": ["登る", "だけで", "つかれました"],
-          "distractors": ["うつくしさ"],
+          "distractors": ["美しさ"],
           "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["tabeowarimashita"],
-          "jp": "たべおわりました",
+          "jp": "食べ終わりました",
           "choices": [
             {
               "id": "selesai makan",
@@ -1056,8 +1063,8 @@
             "id": "Hujan terus turun tanpa henti.",
             "en": "The rain keeps on falling."
           },
-          "tokens": ["ずっと", "雨", "が", "ふりつづけています"],
-          "distractors": ["ひろさ"],
+          "tokens": ["ずっと", "雨", "が", "降り続けています"],
+          "distractors": ["高さ"],
           "key": "two-149-l06"
         },
         {
@@ -1077,15 +1084,15 @@
           "type": "L06",
           "words": ["night", "rain", "furihajimemashita"],
           "trains": "hajimeru",
-          "jp": "夜から雨がふりはじめました",
+          "jp": "夜から雨が降り始めました",
           "meaning": {
             "id": "Hujan mulai turun sejak malam.",
             "en": "It started raining at night."
           },
           "decoys": [
             {
-              "id": "selesai makan",
-              "en": "finished eating"
+              "id": "badai",
+              "en": "storm"
             }
           ],
           "key": "two-150-l06j"
@@ -1098,7 +1105,7 @@
             "id": "mulai turun (hujan)",
             "en": "started to fall"
           },
-          "choices": ["ふりはじめました", "たべおわりました", "ように言われました"],
+          "choices": ["降り始めました", "食べ終わりました", "ように言われました"],
           "answer": 0,
           "key": "two-162-l04"
         },
@@ -1107,15 +1114,15 @@
           "type": "L06",
           "words": ["zutto", "snow", "furitsuzukete-imasu"],
           "trains": "hajimeru",
-          "jp": "ずっと雪がふりつづけています",
+          "jp": "ずっと雪が降り続けています",
           "meaning": {
             "id": "Salju terus turun tanpa henti.",
             "en": "The snow keeps on falling."
           },
           "decoys": [
             {
-              "id": "hujan rintik",
-              "en": "light rain"
+              "id": "selesai makan",
+              "en": "finished eating"
             }
           ],
           "key": "two-152-l06j"
@@ -1128,7 +1135,7 @@
             "id": "terus turun",
             "en": "keeps falling"
           },
-          "choices": ["ふりつづけています", "ふりはじめました", "つけています"],
+          "choices": ["降り続けています", "降り始めました", "つけています"],
           "answer": 0,
           "key": "two-164-l04"
         },
@@ -1225,9 +1232,9 @@
             "id": "Salju mulai turun sejak malam.",
             "en": "It started snowing at night."
           },
-          "tokens": ["夜", "から", "雪", "が", "ふりはじめました"],
-          "distractors": ["あらし"],
-          "alternatives": [["雪", "が", "夜", "から", "ふりはじめました"]],
+          "tokens": ["夜", "から", "雪", "が", "降り始めました"],
+          "distractors": ["つゆ"],
+          "alternatives": [["雪", "が", "夜", "から", "降り始めました"]],
           "key": "two-181-l06"
         },
         {
@@ -1247,15 +1254,15 @@
           "type": "L06",
           "words": ["zutto", "rain", "furitsuzukete-imasu"],
           "trains": "hajimeru",
-          "jp": "ずっと雨がふりつづけています",
+          "jp": "ずっと雨が降り続けています",
           "meaning": {
             "id": "Hujan terus turun tanpa henti.",
             "en": "The rain keeps on falling."
           },
           "decoys": [
             {
-              "id": "ombak",
-              "en": "wave"
+              "id": "musim hujan",
+              "en": "rainy season"
             }
           ],
           "key": "two-182-l06j"
@@ -1282,7 +1289,7 @@
             "en": "It smells like medicine."
           },
           "tokens": ["薬", "の", "におい", "がします"],
-          "distractors": ["ふりつづけています"],
+          "distractors": ["降り続けています"],
           "key": "two-183-l06"
         },
         {
@@ -1302,15 +1309,15 @@
           "type": "L06",
           "words": ["night", "snow", "furihajimemashita"],
           "trains": "hajimeru",
-          "jp": "夜から雪がふりはじめました",
+          "jp": "夜から雪が降り始めました",
           "meaning": {
             "id": "Salju mulai turun sejak malam.",
             "en": "It started snowing at night."
           },
           "decoys": [
             {
-              "id": "badai",
-              "en": "storm"
+              "id": "musim hujan",
+              "en": "rainy season"
             }
           ],
           "key": "two-184-l06j"
@@ -1355,7 +1362,7 @@
                 {
                   "pattern": "hajimeru",
                   "words": ["night", "rain", "furihajimemashita"],
-                  "jp": "夜から雨がふりはじめました",
+                  "jp": "夜から雨が降り始めました",
                   "meaning": {
                     "id": "Hujan mulai turun sejak malam.",
                     "en": "It started raining at night."
@@ -1364,7 +1371,7 @@
                 {
                   "pattern": "hajimeru",
                   "words": ["zutto", "snow", "furitsuzukete-imasu"],
-                  "jp": "ずっと雪がふりつづけています",
+                  "jp": "ずっと雪が降り続けています",
                   "meaning": {
                     "id": "Salju terus turun tanpa henti.",
                     "en": "The snow keeps on falling."
@@ -1489,7 +1496,7 @@
             {
               "pattern": null,
               "words": ["breakfast", "tabenaide", "come-mashita"],
-              "jp": "朝ご飯をたべないで来ました",
+              "jp": "朝ご飯を食べないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa sarapan.",
                 "en": "I came without eating breakfast."
@@ -1501,7 +1508,7 @@
               {
                 "pattern": null,
                 "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "朝ご飯をたべないで来ました",
+                "jp": "朝ご飯を食べないで来ました",
                 "meaning": {
                   "id": "Saya datang tanpa sarapan.",
                   "en": "I came without eating breakfast."
@@ -1523,7 +1530,7 @@
               {
                 "pattern": null,
                 "words": ["shinsatsuken", "motanaide", "come-mashita"],
-                "jp": "しんさつけんをもたないで来ました",
+                "jp": "しんさつけんを持たないで来ました",
                 "meaning": {
                   "id": "Saya datang tanpa membawa kartu periksa.",
                   "en": "I came without my patient card."
@@ -1540,7 +1547,7 @@
             "id": "Katakan: saya kaget dengan luasnya laut.",
             "en": "Say: I was surprised by how wide the sea is."
           },
-          "accept": ["^(?:うみ|海)の(?:ひろさ)に(?:びっくりしました)$"],
+          "accept": ["^(?:うみ|海)の(?:ひろさ|広さ)に(?:びっくりしました)$"],
           "example": "海のひろさにびっくりしました",
           "words": ["sea", "hirosa", "bikkuri-shimashita"]
         },
@@ -1553,9 +1560,9 @@
             "en": "Say: the child finished breakfast."
           },
           "accept": [
-            "^(?:こども|子ども|子供)が(?:あさごはん|朝ごはん|朝ご飯)を(?:たべおわりました)$"
+            "^(?:こども|子ども|子供)が(?:あさごはん|朝ごはん|朝ご飯)を(?:たべおわりました|食べ終わりました)$"
           ],
-          "example": "子どもが朝ご飯をたべおわりました",
+          "example": "子どもが朝ご飯を食べ終わりました",
           "words": ["child", "breakfast", "tabeowarimashita"]
         },
         {
@@ -1566,8 +1573,8 @@
             "id": "Katakan: saya kaget dengan indahnya pemandangan malam.",
             "en": "Say: I was surprised by how beautiful the night view is."
           },
-          "accept": ["^(?:やけい|夜景)の(?:うつくしさ)に(?:びっくりしました)$"],
-          "example": "夜景のうつくしさにびっくりしました",
+          "accept": ["^(?:やけい|夜景)の(?:うつくしさ|美しさ)に(?:びっくりしました)$"],
+          "example": "夜景の美しさにびっくりしました",
           "words": ["yakei", "utsukushisa", "bikkuri-shimashita"]
         },
         {
@@ -1579,7 +1586,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["furihajimemashita"],
-          "jp": "ふりはじめました",
+          "jp": "降り始めました",
           "choices": [
             {
               "id": "mulai turun (hujan)",
@@ -1601,7 +1608,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["tabeowarimashita"],
-          "jp": "たべおわりました",
+          "jp": "食べ終わりました",
           "choices": [
             {
               "id": "selesai makan",
@@ -1629,7 +1636,7 @@
             "en": "I keep the heater on all night."
           },
           "tokens": ["夜", "の", "間", "ずっと", "だんぼう", "を", "つけています"],
-          "distractors": ["うつくしさ"],
+          "distractors": ["美しさ"],
           "key": "three-233-l06"
         },
         {
@@ -1640,7 +1647,7 @@
             "id": "selesai makan",
             "en": "finished eating"
           },
-          "choices": ["たべおわりました", "ふりはじめました", "ように言われました"],
+          "choices": ["食べ終わりました", "降り始めました", "ように言われました"],
           "answer": 0,
           "key": "three-255-l04"
         },
@@ -1675,8 +1682,8 @@
             "id": "Saya datang tanpa membawa kartu asuransi.",
             "en": "I came without my insurance card."
           },
-          "tokens": ["ほけんしょう", "を", "もたないで", "来ました"],
-          "distractors": ["たかさ"],
+          "tokens": ["ほけんしょう", "を", "持たないで", "来ました"],
+          "distractors": ["美しさ"],
           "key": "three-242-l06"
         },
         {
@@ -1700,8 +1707,8 @@
             "id": "Saya tidur tanpa minum obat.",
             "en": "I slept without taking my medicine."
           },
-          "tokens": ["薬", "を", "のまないで", "ねました"],
-          "distractors": ["ふりはじめました"],
+          "tokens": ["薬", "を", "飲まないで", "寝ました"],
+          "distractors": ["寒さ"],
           "key": "three-244-l06"
         },
         {
@@ -1710,10 +1717,10 @@
           "words": ["breakfast", "tabenaide", "come-mashita"],
           "trains": "naide",
           "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "朝ご飯をたべないで来ました",
+          "jp": "朝ご飯を食べないで来ました",
           "choices": [
-            "朝ご飯をたべないで来ました",
-            "冷たい飲み物を飲まないでください",
+            "朝ご飯を食べないで来ました",
+            "しんさつけんを持たないで来ました",
             "朝ご飯を食べないことがあります"
           ],
           "answer": 0,
@@ -1724,15 +1731,15 @@
           "type": "L06",
           "words": ["yakei", "utsukushisa", "bikkuri-shimashita"],
           "trains": "sa",
-          "jp": "夜景のうつくしさにびっくりしました",
+          "jp": "夜景の美しさにびっくりしました",
           "meaning": {
             "id": "Saya kaget dengan indahnya pemandangan malam.",
             "en": "I was surprised by how beautiful the night view is."
           },
           "decoys": [
             {
-              "id": "terus turun",
-              "en": "keeps falling"
+              "id": "dinginnya",
+              "en": "coldness"
             }
           ],
           "key": "three-243-l06j"
@@ -1753,7 +1760,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["furitsuzukete-imasu"],
-          "jp": "ふりつづけています",
+          "jp": "降り続けています",
           "choices": [
             {
               "id": "terus turun",
@@ -1781,7 +1788,7 @@
             "en": "I keep the air conditioner on all winter."
           },
           "tokens": ["冬", "の", "間", "ずっと", "エアコン", "を", "つけています"],
-          "distractors": ["ふりはじめました"],
+          "distractors": ["降り始めました"],
           "key": "three-277-l06"
         },
         {
@@ -1815,8 +1822,8 @@
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
-          "tokens": ["ねている", "間", "ずっと", "かしつき", "を", "つけています"],
-          "distractors": ["うつくしさ"],
+          "tokens": ["寝ている", "間", "ずっと", "かしつき", "を", "つけています"],
+          "distractors": ["降り続けています"],
           "key": "three-278-l06"
         },
         {
@@ -1841,7 +1848,7 @@
             "en": "Sometimes I get a fever at night."
           },
           "tokens": ["夜", "に", "熱", "が", "出る", "ことがあります"],
-          "distractors": ["ふりつづけています"],
+          "distractors": ["降り続けています"],
           "alternatives": [["熱", "が", "夜", "に", "出る", "ことがあります"]],
           "key": "three-279-l06"
         },
@@ -1877,7 +1884,7 @@
             "en": "Sometimes I skip breakfast."
           },
           "tokens": ["朝ご飯", "を", "食べない", "ことがあります"],
-          "distractors": ["さむさ"],
+          "distractors": ["寒さ"],
           "key": "three-280-l06"
         },
         {
@@ -2052,8 +2059,8 @@
             "id": "Katakan: saya kaget dengan dinginnya puncak.",
             "en": "Say: I was surprised by how cold the summit is."
           },
-          "accept": ["^(?:ちょうじょう|頂上)の(?:さむさ)に(?:びっくりしました)$"],
-          "example": "ちょうじょうのさむさにびっくりしました",
+          "accept": ["^(?:ちょうじょう|頂上)の(?:さむさ|寒さ)に(?:びっくりしました)$"],
+          "example": "ちょうじょうの寒さにびっくりしました",
           "words": ["choujou", "samusa", "bikkuri-shimashita"]
         },
         {
@@ -2064,8 +2071,8 @@
             "id": "Katakan: salju terus turun tanpa henti.",
             "en": "Say: the snow keeps on falling."
           },
-          "accept": ["^(?:ずっと)(?:ゆき|雪)が(?:ふりつづけています)$"],
-          "example": "ずっと雪がふりつづけています",
+          "accept": ["^(?:ずっと)(?:ゆき|雪)が(?:ふりつづけています|降り続けています)$"],
+          "example": "ずっと雪が降り続けています",
           "words": ["zutto", "snow", "furitsuzukete-imasu"]
         },
         {
@@ -2076,8 +2083,8 @@
             "id": "Katakan: saya kaget dengan indahnya pemandangan malam.",
             "en": "Say: I was surprised by how beautiful the night view is."
           },
-          "accept": ["^(?:やけい|夜景)の(?:うつくしさ)に(?:びっくりしました)$"],
-          "example": "夜景のうつくしさにびっくりしました",
+          "accept": ["^(?:やけい|夜景)の(?:うつくしさ|美しさ)に(?:びっくりしました)$"],
+          "example": "夜景の美しさにびっくりしました",
           "words": ["yakei", "utsukushisa", "bikkuri-shimashita"]
         },
         {
@@ -2088,8 +2095,8 @@
             "id": "Katakan: hujan terus turun tanpa henti.",
             "en": "Say: the rain keeps on falling."
           },
-          "accept": ["^(?:ずっと)(?:あめ|雨)が(?:ふりつづけています)$"],
-          "example": "ずっと雨がふりつづけています",
+          "accept": ["^(?:ずっと)(?:あめ|雨)が(?:ふりつづけています|降り続けています)$"],
+          "example": "ずっと雨が降り続けています",
           "words": ["zutto", "rain", "furitsuzukete-imasu"]
         },
         {
@@ -2107,7 +2114,7 @@
             "en": "Sometimes I cannot sleep at night."
           },
           "tokens": ["夜", "に", "ねむれない", "ことがあります"],
-          "distractors": ["さむさ"],
+          "distractors": ["寒さ"],
           "key": "four-333-l06"
         },
         {
@@ -2176,7 +2183,7 @@
             "en": "Sometimes I cough at night."
           },
           "tokens": ["夜", "に", "せき", "が", "出る", "ことがあります"],
-          "distractors": ["たかさ"],
+          "distractors": ["高さ"],
           "alternatives": [["せき", "が", "夜", "に", "出る", "ことがあります"]],
           "key": "four-336-l06"
         },
@@ -2190,7 +2197,7 @@
             "en": "I make the room warm."
           },
           "tokens": ["部屋", "を", "あたたかく", "します"],
-          "distractors": ["うつくしさ"],
+          "distractors": ["美しさ"],
           "key": "four-356-l06"
         },
         {
@@ -2215,7 +2222,7 @@
           "choices": [
             "しんぱいしないでください",
             "冷たい飲み物を飲まないでください",
-            "ほけんしょうをもたないで来ました"
+            "ほけんしょうを持たないで来ました"
           ],
           "answer": 0,
           "key": "four-379-l02j"
@@ -2251,8 +2258,8 @@
             "id": "Malam hari saya membuat kamar tenang.",
             "en": "At night I keep the room quiet."
           },
-          "tokens": ["夜", "は", "部屋", "を", "しずかに", "します"],
-          "distractors": ["うつくしさ"],
+          "tokens": ["夜", "は", "部屋", "を", "静かに", "します"],
+          "distractors": ["美しさ"],
           "key": "four-358-l06"
         },
         {
@@ -2263,7 +2270,7 @@
             "id": "kaget",
             "en": "was surprised"
           },
-          "choices": ["びっくりしました", "たべおわりました", "ねました"],
+          "choices": ["びっくりしました", "食べ終わりました", "寝ました"],
           "answer": 0,
           "key": "four-359-l04"
         },
@@ -2321,7 +2328,7 @@
             "en": "I warm the room with the air conditioner."
           },
           "tokens": ["エアコン", "で", "部屋", "を", "あたたかく", "します"],
-          "distractors": ["たかさ"],
+          "distractors": ["高さ"],
           "alternatives": [["部屋", "を", "エアコン", "で", "あたたかく", "します"]],
           "key": "four-360-l06"
         },
@@ -2341,8 +2348,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["furihajimemashita"],
-          "jp": "ふりはじめました",
-          "choices": ["ふりはじめました", "たべおわりました", "ように言われました"],
+          "jp": "降り始めました",
+          "choices": ["降り始めました", "食べ終わりました", "ように言われました"],
           "answer": 0,
           "key": "four-383-l02j"
         },
@@ -2420,8 +2427,8 @@
             "id": "Katakan: saya kaget dengan indahnya pemandangan malam.",
             "en": "Say: I was surprised by how beautiful the night view is."
           },
-          "accept": ["^(?:やけい|夜景)の(?:うつくしさ)に(?:びっくりしました)$"],
-          "example": "夜景のうつくしさにびっくりしました",
+          "accept": ["^(?:やけい|夜景)の(?:うつくしさ|美しさ)に(?:びっくりしました)$"],
+          "example": "夜景の美しさにびっくりしました",
           "words": ["yakei", "utsukushisa", "bikkuri-shimashita"]
         },
         {
@@ -2432,8 +2439,8 @@
             "id": "Katakan: hujan terus turun tanpa henti.",
             "en": "Say: the rain keeps on falling."
           },
-          "accept": ["^(?:ずっと)(?:あめ|雨)が(?:ふりつづけています)$"],
-          "example": "ずっと雨がふりつづけています",
+          "accept": ["^(?:ずっと)(?:あめ|雨)が(?:ふりつづけています|降り続けています)$"],
+          "example": "ずっと雨が降り続けています",
           "words": ["zutto", "rain", "furitsuzukete-imasu"]
         },
         {
@@ -2444,8 +2451,8 @@
             "id": "Katakan: saya kaget dengan tingginya gunung.",
             "en": "Say: I was surprised by how high the mountain is."
           },
-          "accept": ["^(?:やま|山)の(?:たかさ)に(?:びっくりしました)$"],
-          "example": "山のたかさにびっくりしました",
+          "accept": ["^(?:やま|山)の(?:たかさ|高さ)に(?:びっくりしました)$"],
+          "example": "山の高さにびっくりしました",
           "words": ["mountain", "takasa", "bikkuri-shimashita"]
         },
         {
@@ -2456,8 +2463,8 @@
             "id": "Katakan: salju mulai turun sejak malam.",
             "en": "Say: it started snowing at night."
           },
-          "accept": ["^(?:よる|夜)から(?:ゆき|雪)が(?:ふりはじめました)$"],
-          "example": "夜から雪がふりはじめました",
+          "accept": ["^(?:よる|夜)から(?:ゆき|雪)が(?:ふりはじめました|降り始めました)$"],
+          "example": "夜から雪が降り始めました",
           "words": ["night", "snow", "furihajimemashita"]
         },
         {
@@ -2470,7 +2477,7 @@
             "en": "I warm the room with the heater."
           },
           "tokens": ["だんぼう", "で", "部屋", "を", "あたたかく", "します"],
-          "distractors": ["うつくしさ"],
+          "distractors": ["美しさ"],
           "alternatives": [["部屋", "を", "だんぼう", "で", "あたたかく", "します"]],
           "key": "palm-400-l06"
         },
@@ -2539,16 +2546,16 @@
             "id": "Jendelanya masih dibiarkan terbuka.",
             "en": "The window is still left open."
           },
-          "tokens": ["窓", "を", "あけた", "まま", "です"],
-          "distractors": ["うつくしさ"],
+          "tokens": ["窓", "を", "開けた", "まま", "です"],
+          "distractors": ["高さ"],
           "key": "palm-401-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["furitsuzukete-imasu"],
-          "jp": "ふりつづけています",
-          "choices": ["ふりつづけています", "ふりはじめました", "つけています"],
+          "jp": "降り続けています",
+          "choices": ["降り続けています", "降り始めました", "つけています"],
           "answer": 0,
           "key": "palm-412-l02j"
         },
@@ -2623,7 +2630,7 @@
             "id": "Katakan: saya kaget dengan luasnya laut.",
             "en": "Say: I was surprised by how wide the sea is."
           },
-          "accept": ["^(?:うみ|海)の(?:ひろさ)に(?:びっくりしました)$"],
+          "accept": ["^(?:うみ|海)の(?:ひろさ|広さ)に(?:びっくりしました)$"],
           "example": "海のひろさにびっくりしました",
           "words": ["sea", "hirosa", "bikkuri-shimashita"]
         },
@@ -2636,9 +2643,9 @@
             "en": "Say: the child finished breakfast."
           },
           "accept": [
-            "^(?:こども|子ども|子供)が(?:あさごはん|朝ごはん|朝ご飯)を(?:たべおわりました)$"
+            "^(?:こども|子ども|子供)が(?:あさごはん|朝ごはん|朝ご飯)を(?:たべおわりました|食べ終わりました)$"
           ],
-          "example": "子どもが朝ご飯をたべおわりました",
+          "example": "子どもが朝ご飯を食べ終わりました",
           "words": ["child", "breakfast", "tabeowarimashita"]
         },
         {
@@ -2649,8 +2656,8 @@
             "id": "Katakan: saya kaget dengan dinginnya puncak.",
             "en": "Say: I was surprised by how cold the summit is."
           },
-          "accept": ["^(?:ちょうじょう|頂上)の(?:さむさ)に(?:びっくりしました)$"],
-          "example": "ちょうじょうのさむさにびっくりしました",
+          "accept": ["^(?:ちょうじょう|頂上)の(?:さむさ|寒さ)に(?:びっくりしました)$"],
+          "example": "ちょうじょうの寒さにびっくりしました",
           "words": ["choujou", "samusa", "bikkuri-shimashita"]
         },
         {
@@ -2661,8 +2668,8 @@
             "id": "Katakan: salju terus turun tanpa henti.",
             "en": "Say: the snow keeps on falling."
           },
-          "accept": ["^(?:ずっと)(?:ゆき|雪)が(?:ふりつづけています)$"],
-          "example": "ずっと雪がふりつづけています",
+          "accept": ["^(?:ずっと)(?:ゆき|雪)が(?:ふりつづけています|降り続けています)$"],
+          "example": "ずっと雪が降り続けています",
           "words": ["zutto", "snow", "furitsuzukete-imasu"]
         },
         {
@@ -2690,7 +2697,7 @@
             "en": "I sleep with the light left on."
           },
           "tokens": ["電気", "を", "つけた", "まま", "寝ます"],
-          "distractors": ["さむさ"],
+          "distractors": ["寒さ"],
           "key": "review-432-l06"
         },
         {
@@ -2724,8 +2731,8 @@
             "id": "Jendelanya tetap tertutup.",
             "en": "The window stays closed."
           },
-          "tokens": ["窓", "を", "しめた", "まま", "です"],
-          "distractors": ["たかさ"],
+          "tokens": ["窓", "を", "閉めた", "まま", "です"],
+          "distractors": ["降り始めました"],
           "key": "review-436-l06"
         },
         {

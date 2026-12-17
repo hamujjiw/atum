@@ -2,8 +2,8 @@
   "id": "paw-135",
   "prev": "paw-134",
   "title": {
-    "id": "Belum tentu",
-    "en": "Not necessarily"
+    "id": "Sudah pasti dan firasat",
+    "en": "Of course and hunches"
   },
   "words": [
     {
@@ -254,7 +254,10 @@
             "id": "Katakan: hari festival sudah pasti ramai.",
             "en": "Say: it's bound to be crowded on festival day."
           },
-          "accept": ["^(?:まつり|祭り)の(?:ひ)は(?:こんでいる|混んでいる)にきまっています$"],
+          "accept": [
+            "^(?:まつり|祭り)の(?:ひ)は(?:こんでいる|混んでいる)にきまっています$",
+            "^(?:まつり|祭り)の日は(?:こんでいる|混んでいる)にきまっています$"
+          ],
           "example": "祭りのひはこんでいるにきまっています",
           "words": ["matsuri", "hi-day", "kondeiru"]
         },
@@ -497,7 +500,7 @@
             "id": "hari",
             "en": "day"
           },
-          "choices": ["ひ", "やはり", "三十分"],
+          "choices": ["ひ", "やはり", "30分"],
           "answer": 0,
           "key": "one-30-l04"
         },
@@ -673,12 +676,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoujiki", "what", "say-v"],
-          "trains": "kara-to-itte",
-          "jp": "正直だからといって何でも言うわけではありません",
+          "words": ["road", "machigaeta"],
+          "trains": "ni-chigainai",
+          "jp": "道を間違えたにちがいありません",
           "meaning": {
-            "id": "Jujur bukan berarti semua hal harus diucapkan.",
-            "en": "Just because you're honest doesn't mean you say everything."
+            "id": "Pasti saya salah jalan.",
+            "en": "I must have taken the wrong road."
           },
           "decoys": [
             {
@@ -713,20 +716,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["road", "machigaeta"],
-          "trains": "ni-chigainai",
-          "jp": "道を間違えたにちがいありません",
+          "words": ["shoujiki", "say-v"],
+          "trains": "kara-to-itte",
           "meaning": {
-            "id": "Pasti saya salah jalan.",
-            "en": "I must have taken the wrong road."
+            "id": "Jujur bukan berarti semua hal diucapkan.",
+            "en": "Just because you're honest doesn't mean you say everything."
           },
-          "decoys": [
-            {
-              "id": "hampir semuanya",
-              "en": "almost all"
-            }
-          ],
-          "key": "one-67-l06j"
+          "tokens": ["正直", "だからといって何でも", "言う", "わけではありません"],
+          "distractors": ["ほとんど"],
+          "key": "one-66-l06"
         }
       ],
       "sessions": [
@@ -818,7 +816,7 @@
             "s2-write-3",
             "one-65-l06j",
             "one-78-l03",
-            "one-67-l06j"
+            "one-66-l06"
           ]
         }
       ]
@@ -881,7 +879,10 @@
             "id": "Katakan: rasanya jalan ini pernah saya lewati.",
             "en": "Say: I feel like I have walked this road before."
           },
-          "accept": ["^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)きがします$"],
+          "accept": [
+            "^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)きがします$",
+            "^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)気がします$"
+          ],
           "example": "この道は前にも歩いたきがします",
           "words": ["this-n", "road", "front", "aruita"]
         },
@@ -893,7 +894,10 @@
             "id": "Katakan: rasanya ada yang sedang mencari saya.",
             "en": "Say: I have a feeling someone is looking for me."
           },
-          "accept": ["^(?:だれ)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)きがします$"],
+          "accept": [
+            "^(?:だれ|誰)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)きがします$",
+            "^(?:だれ|誰)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)気がします$"
+          ],
           "example": "だれかが私を探しているきがします",
           "words": ["who", "self", "sagashite-iru"]
         },
@@ -905,7 +909,10 @@
             "id": "Katakan: rasanya saya mimpi sedih.",
             "en": "Say: I feel like I had a sad dream."
           },
-          "accept": ["^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)きがします$"],
+          "accept": [
+            "^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)きがします$",
+            "^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)気がします$"
+          ],
           "example": "悲しい夢を見たきがします",
           "words": ["kanashii", "dream-n", "see-ta"]
         },
@@ -1054,13 +1061,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoujiki", "what", "say-v"],
-          "trains": "kara-to-itte",
+          "words": ["road", "machigaeta"],
+          "trains": "ni-chigainai",
           "meaning": {
-            "id": "Jujur bukan berarti semua hal harus diucapkan.",
-            "en": "Just because you're honest doesn't mean you say everything."
+            "id": "Pasti saya salah jalan.",
+            "en": "I must have taken the wrong road."
           },
-          "tokens": ["正直", "だからといって", "何", "でも", "言う", "わけではありません"],
+          "tokens": ["道", "を", "間違えた", "にちがいありません"],
           "distractors": ["ひ"],
           "key": "two-110-l06"
         },
@@ -1123,19 +1130,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["road", "machigaeta"],
-          "trains": "ni-chigainai",
-          "meaning": {
-            "id": "Pasti saya salah jalan.",
-            "en": "I must have taken the wrong road."
-          },
-          "tokens": ["道", "を", "間違えた", "にちがいありません"],
-          "distractors": ["おそらく"],
-          "key": "two-138-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["kyoto", "person", "minna", "kyoukotoba", "speak-v"],
           "trains": "towa-kagiranai",
           "meaning": {
@@ -1147,6 +1141,19 @@
           "alternatives": [
             ["皆", "京ことば", "を", "京都", "の", "人", "が", "話す", "とはかぎりません"]
           ],
+          "key": "two-138-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["famous", "shop", "delicious"],
+          "trains": "towa-kagiranai",
+          "meaning": {
+            "id": "Toko terkenal belum tentu enak.",
+            "en": "A famous shop isn't necessarily good."
+          },
+          "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
+          "distractors": ["探している"],
           "key": "two-140-l06"
         },
         {
@@ -1164,13 +1171,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["famous", "shop", "delicious"],
-          "trains": "towa-kagiranai",
+          "words": ["kyoukotoba", "hougen", "bunka"],
+          "trains": "to-iu-yori",
           "meaning": {
-            "id": "Toko terkenal belum tentu enak.",
-            "en": "A famous shop isn't necessarily good."
+            "id": "Dialek Kyoto itu lebih tepatnya budaya, bukan sekadar dialek.",
+            "en": "The Kyoto dialect is more a culture than a dialect."
           },
-          "tokens": ["有名", "な", "店", "が", "おいしい", "とはかぎりません"],
+          "tokens": ["京ことば", "は", "方言", "というより", "文化", "です"],
           "distractors": ["探している"],
           "key": "two-142-l06"
         },
@@ -1256,13 +1263,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kyoukotoba", "hougen", "bunka"],
-          "trains": "to-iu-yori",
+          "words": ["erai", "person", "kind-na"],
+          "trains": "towa-kagiranai",
           "meaning": {
-            "id": "Dialek Kyoto itu lebih tepatnya budaya, bukan sekadar dialek.",
-            "en": "The Kyoto dialect is more a culture than a dialect."
+            "id": "Orang berkedudukan tinggi belum tentu baik hati.",
+            "en": "Important people aren't always kind."
           },
-          "tokens": ["京ことば", "は", "方言", "というより", "文化", "です"],
+          "tokens": ["偉い", "人", "が", "親切", "とはかぎりません"],
           "distractors": ["探している"],
           "key": "two-166-l06"
         },
@@ -1321,13 +1328,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["erai", "person", "kind-na"],
-          "trains": "towa-kagiranai",
+          "words": ["kare", "friend", "family"],
+          "trains": "to-iu-yori",
           "meaning": {
-            "id": "Orang berkedudukan tinggi belum tentu baik hati.",
-            "en": "Important people aren't always kind."
+            "id": "Dia lebih tepatnya keluarga, bukan teman.",
+            "en": "He's more family than a friend."
           },
-          "tokens": ["偉い", "人", "が", "親切", "とはかぎりません"],
+          "tokens": ["彼", "は", "友達", "というより", "かぞく", "です"],
           "distractors": ["探している"],
           "key": "two-168-l06"
         },
@@ -1346,14 +1353,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kare", "friend", "family"],
-          "trains": "to-iu-yori",
+          "words": ["family", "kyoto", "live-te-imasu"],
+          "trains": "to-tomo-ni",
           "meaning": {
-            "id": "Dia lebih tepatnya keluarga, bukan teman.",
-            "en": "He's more family than a friend."
+            "id": "Saya tinggal di Kyoto bersama keluarga.",
+            "en": "I live in Kyoto with my family."
           },
-          "tokens": ["彼", "は", "友達", "というより", "かぞく", "です"],
-          "distractors": ["探している"],
+          "tokens": ["かぞく", "とともに", "京都", "に", "住んでいます"],
+          "distractors": ["あやしい"],
           "key": "two-169-l06"
         },
         {
@@ -1540,7 +1547,10 @@
             "id": "Katakan: hari festival sudah pasti ramai.",
             "en": "Say: it's bound to be crowded on festival day."
           },
-          "accept": ["^(?:まつり|祭り)の(?:ひ)は(?:こんでいる|混んでいる)にきまっています$"],
+          "accept": [
+            "^(?:まつり|祭り)の(?:ひ)は(?:こんでいる|混んでいる)にきまっています$",
+            "^(?:まつり|祭り)の日は(?:こんでいる|混んでいる)にきまっています$"
+          ],
           "example": "祭りのひはこんでいるにきまっています",
           "words": ["matsuri", "hi-day", "kondeiru"]
         },
@@ -1552,7 +1562,10 @@
             "id": "Katakan: rasanya saya mimpi sedih.",
             "en": "Say: I feel like I had a sad dream."
           },
-          "accept": ["^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)きがします$"],
+          "accept": [
+            "^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)きがします$",
+            "^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)気がします$"
+          ],
           "example": "悲しい夢を見たきがします",
           "words": ["kanashii", "dream-n", "see-ta"]
         },
@@ -1620,14 +1633,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["jidai", "town", "kawarimasu"],
-          "trains": "to-tomo-ni",
+          "words": ["kyuuryou", "koutsuuhi", "receive-masu"],
+          "trains": "ni-kuwaete",
           "meaning": {
-            "id": "Kota berubah seiring zaman.",
-            "en": "The town changes with the times."
+            "id": "Selain gaji, ongkos transportasi juga dapat.",
+            "en": "On top of the pay, I also get travel costs."
           },
-          "tokens": ["時代", "とともに", "町", "が", "変わります"],
-          "distractors": ["少なくとも"],
+          "tokens": ["給料", "にくわえて", "こうつうひ", "も", "もらいます"],
+          "distractors": ["怖い"],
           "key": "three-213-l06"
         },
         {
@@ -1655,14 +1668,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kyuuryou", "koutsuuhi", "receive-masu"],
-          "trains": "ni-kuwaete",
+          "words": ["kaihatsu", "kankyou", "kawarimasu"],
+          "trains": "to-tomo-ni",
           "meaning": {
-            "id": "Selain gaji, ongkos transportasi juga dapat.",
-            "en": "On top of the pay, I also get travel costs."
+            "id": "Lingkungannya berubah seiring pembangunan.",
+            "en": "The environment changes along with development."
           },
-          "tokens": ["給料", "にくわえて", "こうつうひ", "も", "もらいます"],
-          "distractors": ["怖い"],
+          "tokens": ["開発", "とともに", "かんきょう", "が", "変わります"],
+          "distractors": ["少なくとも"],
           "key": "three-216-l06"
         },
         {
@@ -1697,19 +1710,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-269-l02"
+          "key": "three-268-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaihatsu", "kankyou", "kawarimasu"],
-          "trains": "to-tomo-ni",
+          "words": ["rain", "wind", "strong-a"],
+          "trains": "ni-kuwaete",
           "meaning": {
-            "id": "Lingkungannya berubah seiring pembangunan.",
-            "en": "The environment changes along with development."
+            "id": "Selain hujan, anginnya juga kencang.",
+            "en": "On top of the rain, the wind is strong too."
           },
-          "tokens": ["開発", "とともに", "かんきょう", "が", "変わります"],
-          "distractors": ["少なくとも"],
+          "tokens": ["雨", "にくわえて", "風", "も", "強い", "です"],
+          "distractors": ["ひ"],
           "key": "three-239-l06"
         },
         {
@@ -1727,14 +1740,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rain", "wind", "strong-a"],
-          "trains": "ni-kuwaete",
+          "words": ["dekitate", "wagashi", "eat-mashita"],
+          "trains": "tate",
           "meaning": {
-            "id": "Selain hujan, anginnya juga kencang.",
-            "en": "On top of the rain, the wind is strong too."
+            "id": "Saya makan kue Jepang yang baru jadi.",
+            "en": "I ate a freshly made sweet."
           },
-          "tokens": ["雨", "にくわえて", "風", "も", "強い", "です"],
-          "distractors": ["ひ"],
+          "tokens": ["でき立て", "の", "和菓子", "を", "食べました"],
+          "distractors": ["ほとんど"],
           "key": "three-240-l06"
         },
         {
@@ -1744,19 +1757,19 @@
           "jp": "うそ",
           "choices": ["うそ", "おかしい", "ほとんど"],
           "answer": 0,
-          "key": "three-270-l02j"
+          "key": "three-269-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dekitate", "wagashi", "eat-mashita"],
+          "words": ["yakitate", "bread", "delicious"],
           "trains": "tate",
           "meaning": {
-            "id": "Saya makan kue Jepang yang baru jadi.",
-            "en": "I ate a freshly made sweet."
+            "id": "Roti yang baru dipanggang enak.",
+            "en": "Freshly baked bread is delicious."
           },
-          "tokens": ["でき立て", "の", "和菓子", "を", "食べました"],
-          "distractors": ["ほとんど"],
+          "tokens": ["やきたて", "の", "パン", "は", "おいしい", "です"],
+          "distractors": ["ひ"],
           "key": "three-241-l06"
         },
         {
@@ -1774,14 +1787,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yakitate", "bread", "delicious"],
-          "trains": "tate",
+          "words": ["kyouju", "shiji", "kenkyuu"],
+          "trains": "ni-shitagatte",
           "meaning": {
-            "id": "Roti yang baru dipanggang enak.",
-            "en": "Freshly baked bread is delicious."
+            "id": "Saya meneliti mengikuti arahan profesor.",
+            "en": "I do my research following the professor's instructions."
           },
-          "tokens": ["やきたて", "の", "パン", "は", "おいしい", "です"],
-          "distractors": ["ひ"],
+          "tokens": ["教授", "の", "指示", "にしたがって", "研究", "します"],
+          "distractors": ["ほとんど"],
           "key": "three-242-l06"
         },
         {
@@ -1804,19 +1817,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-267-l03"
+          "key": "three-266-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kyouju", "shiji", "kenkyuu"],
-          "trains": "ni-shitagatte",
+          "words": ["toretate", "vegetable", "buy-mashita"],
+          "trains": "tate",
           "meaning": {
-            "id": "Saya meneliti mengikuti arahan profesor.",
-            "en": "I do my research following the professor's instructions."
+            "id": "Saya membeli sayur yang baru dipetik.",
+            "en": "I bought freshly picked vegetables."
           },
-          "tokens": ["教授", "の", "指示", "にしたがって", "研究", "します"],
-          "distractors": ["ほとんど"],
+          "tokens": ["取れたて", "の", "野菜", "を", "買いました"],
+          "distractors": ["ひ"],
           "key": "three-277-l06"
         },
         {
@@ -1834,14 +1847,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["toretate", "vegetable", "buy-mashita"],
-          "trains": "tate",
+          "words": ["setsumeisho", "houhou", "make-mashita"],
+          "trains": "ni-shitagatte",
           "meaning": {
-            "id": "Saya membeli sayur yang baru dipetik.",
-            "en": "I bought freshly picked vegetables."
+            "id": "Saya membuatnya mengikuti cara di buku petunjuk.",
+            "en": "I made it following the method in the manual."
           },
-          "tokens": ["とれたて", "の", "野菜", "を", "買いました"],
-          "distractors": ["ほとんど"],
+          "tokens": ["説明書", "の", "方法", "にしたがって", "作りました"],
+          "distractors": ["うそ"],
           "key": "three-278-l06"
         },
         {
@@ -1891,14 +1904,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["setsumeisho", "houhou", "make-mashita"],
-          "trains": "ni-shitagatte",
+          "words": ["tsukurikake", "origami", "desk"],
+          "trains": "kake",
           "meaning": {
-            "id": "Saya membuatnya mengikuti cara di buku petunjuk.",
-            "en": "I made it following the method in the manual."
+            "id": "Ada origami setengah jadi di meja.",
+            "en": "There's a half-made origami on the desk."
           },
-          "tokens": ["説明書", "の", "方法", "にしたがって", "作りました"],
-          "distractors": ["うそ"],
+          "tokens": ["作りかけ", "の", "折り紙", "が", "つくえ", "にあります"],
+          "distractors": ["ほとんど"],
           "key": "three-279-l06"
         },
         {
@@ -1911,7 +1924,7 @@
           },
           "choices": ["きほんてき", "おかしい", "おそらく"],
           "answer": 0,
-          "key": "three-295-l04"
+          "key": "three-294-l04"
         },
         {
           "kind": "drill",
@@ -1933,7 +1946,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-294-l03"
+          "key": "three-293-l03"
         },
         {
           "kind": "drill",
@@ -1955,7 +1968,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-296-l02"
+          "key": "three-295-l02"
         }
       ],
       "sessions": [
@@ -1997,16 +2010,16 @@
           "exercises": [
             "s3-carrier-眠",
             "three-252-l04",
-            "three-269-l02",
+            "three-268-l02",
             "s3-carrier-耳",
             "three-239-l06",
             "three-256-l04",
             "three-240-l06",
-            "three-270-l02j",
+            "three-269-l02j",
             "three-241-l06",
             "three-254-l04",
             "three-242-l06",
-            "three-267-l03"
+            "three-266-l03"
           ]
         },
         {
@@ -2019,9 +2032,9 @@
             "three-292-l02",
             "s3-write-a",
             "three-279-l06",
-            "three-295-l04",
-            "three-294-l03",
-            "three-296-l02"
+            "three-294-l04",
+            "three-293-l03",
+            "three-295-l02"
           ]
         }
       ]
@@ -2054,7 +2067,10 @@
             "id": "Katakan: rasanya jalan ini pernah saya lewati.",
             "en": "Say: I feel like I have walked this road before."
           },
-          "accept": ["^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)きがします$"],
+          "accept": [
+            "^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)きがします$",
+            "^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)気がします$"
+          ],
           "example": "この道は前にも歩いたきがします",
           "words": ["this-n", "road", "front", "aruita"]
         },
@@ -2078,7 +2094,10 @@
             "id": "Katakan: rasanya ada yang sedang mencari saya.",
             "en": "Say: I have a feeling someone is looking for me."
           },
-          "accept": ["^(?:だれ)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)きがします$"],
+          "accept": [
+            "^(?:だれ|誰)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)きがします$",
+            "^(?:だれ|誰)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)気がします$"
+          ],
           "example": "だれかが私を探しているきがします",
           "words": ["who", "self", "sagashite-iru"]
         },
@@ -2090,15 +2109,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tsukurikake", "origami", "desk"],
+          "words": ["yomikake", "book", "train", "read-masu"],
           "trains": "kake",
           "meaning": {
-            "id": "Ada origami setengah jadi di meja.",
-            "en": "There's a half-made origami on the desk."
+            "id": "Saya membaca buku yang setengah dibaca di kereta.",
+            "en": "I read my half-finished book on the train."
           },
-          "tokens": ["作りかけ", "の", "折り紙", "が", "つくえ", "にあります"],
-          "distractors": ["ほとんど"],
-          "key": "four-318-l06"
+          "tokens": ["読みかけ", "の", "本", "を", "電車", "で", "読みます"],
+          "distractors": ["少なくとも"],
+          "key": "four-317-l06"
         },
         {
           "kind": "drill",
@@ -2120,7 +2139,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-320-l02"
+          "key": "four-319-l02"
         },
         {
           "kind": "drill",
@@ -2132,20 +2151,20 @@
           },
           "choices": ["ふしみいなり", "おかしい", "おそらく"],
           "answer": 0,
-          "key": "four-338-l04"
+          "key": "four-337-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yomikake", "book", "train", "read-masu"],
-          "trains": "kake",
+          "words": ["shokunin", "paper", "tsukaikiru"],
+          "trains": "kiru",
           "meaning": {
-            "id": "Saya membaca buku yang setengah dibaca di kereta.",
-            "en": "I read my half-finished book on the train."
+            "id": "Katanya perajin memakai kertasnya sampai habis.",
+            "en": "I hear craftspeople use up every bit of the paper."
           },
-          "tokens": ["読みかけ", "の", "本", "を", "電車", "で", "読みます"],
+          "tokens": ["職人", "は", "紙", "を", "使い切る", "そうです"],
           "distractors": ["少なくとも"],
-          "key": "four-321-l06"
+          "key": "four-320-l06"
         },
         {
           "kind": "drill",
@@ -2167,7 +2186,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-323-l02"
+          "key": "four-322-l02"
         },
         {
           "kind": "drill",
@@ -2189,20 +2208,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-319-l03"
+          "key": "four-318-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shokunin", "paper", "tsukaikiru"],
+          "words": ["saigo", "hashirikiru"],
           "trains": "kiru",
           "meaning": {
-            "id": "Katanya perajin memakai kertasnya sampai habis.",
-            "en": "I hear craftspeople use up every bit of the paper."
+            "id": "Saya berniat berlari sampai akhir.",
+            "en": "I plan to run all the way to the end."
           },
-          "tokens": ["職人", "は", "紙", "を", "使い切る", "そうです"],
-          "distractors": ["少なくとも"],
-          "key": "four-341-l06"
+          "tokens": ["最後", "まで", "走り切る", "つもりです"],
+          "distractors": ["当然"],
+          "key": "four-340-l06"
         },
         {
           "kind": "drill",
@@ -2214,7 +2233,7 @@
           },
           "choices": ["鳥居", "おかしい", "ほとんど"],
           "answer": 0,
-          "key": "four-342-l04"
+          "key": "four-341-l04"
         },
         {
           "kind": "drill",
@@ -2236,7 +2255,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-361-l03"
+          "key": "four-359-l03"
         },
         {
           "kind": "drill",
@@ -2245,20 +2264,20 @@
           "jp": "怖い",
           "choices": ["怖い", "おかしい", "少なくとも"],
           "answer": 0,
-          "key": "four-364-l02j"
+          "key": "four-362-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["saigo", "hashirikiru"],
-          "trains": "kiru",
+          "words": ["tabekake", "wagashi", "cat", "eat-mashita"],
+          "trains": "kake",
           "meaning": {
-            "id": "Saya berniat berlari sampai akhir.",
-            "en": "I plan to run all the way to the end."
+            "id": "Kucing memakan kue Jepang yang setengah dimakan.",
+            "en": "The cat ate my half-eaten sweet."
           },
-          "tokens": ["最後", "まで", "走り切る", "つもりです"],
-          "distractors": ["当然"],
-          "key": "four-343-l06"
+          "tokens": ["食べかけ", "の", "和菓子", "を", "ねこ", "が", "食べました"],
+          "distractors": ["少なくとも"],
+          "key": "four-342-l06"
         },
         {
           "kind": "drill",
@@ -2270,7 +2289,7 @@
           },
           "choices": ["きつね", "おかしい", "あやしい"],
           "answer": 0,
-          "key": "four-344-l04"
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
@@ -2292,7 +2311,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-363-l02"
+          "key": "four-361-l02"
         },
         {
           "kind": "drill",
@@ -2314,20 +2333,21 @@
             }
           ],
           "answer": 0,
-          "key": "four-365-l03"
+          "key": "four-363-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tabekake", "wagashi", "cat", "eat-mashita"],
-          "trains": "kake",
+          "words": ["one-day", "book", "yomikiru"],
+          "trains": "kiru",
           "meaning": {
-            "id": "Kucing memakan kue Jepang yang setengah dimakan.",
-            "en": "The cat ate my half-eaten sweet."
+            "id": "Saya berniat membaca buku sampai habis dalam sehari.",
+            "en": "I plan to read the whole book in one day."
           },
-          "tokens": ["食べかけ", "の", "和菓子", "を", "ねこ", "が", "食べました"],
-          "distractors": ["少なくとも"],
-          "key": "four-345-l06"
+          "tokens": ["一日", "で", "本", "を", "読み切る", "つもりです"],
+          "distractors": ["ひ"],
+          "alternatives": [["本", "を", "一日", "で", "読み切る", "つもりです"]],
+          "key": "four-344-l06"
         },
         {
           "kind": "drill",
@@ -2339,7 +2359,7 @@
           },
           "choices": ["間違えた", "歩いた", "できた"],
           "answer": 0,
-          "key": "four-346-l04"
+          "key": "four-345-l04"
         },
         {
           "kind": "drill",
@@ -2361,7 +2381,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-367-l02"
+          "key": "four-365-l02"
         },
         {
           "kind": "drill",
@@ -2383,7 +2403,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-369-l03"
+          "key": "four-367-l03"
         }
       ],
       "sessions": [
@@ -2392,32 +2412,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-318-l06",
-            "four-320-l02",
+            "four-317-l06",
+            "four-319-l02",
             "s4-write-a",
-            "four-338-l04",
+            "four-337-l04",
             "s4-write-a2",
-            "four-321-l06",
-            "four-323-l02",
-            "four-319-l03",
+            "four-320-l06",
+            "four-322-l02",
+            "four-318-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-341-l06",
-            "four-342-l04",
-            "four-361-l03",
-            "four-364-l02j",
-            "four-343-l06",
-            "four-344-l04",
-            "four-363-l02",
-            "four-365-l03",
-            "four-345-l06",
-            "four-346-l04",
-            "four-367-l02",
-            "four-369-l03"
+            "four-340-l06",
+            "four-341-l04",
+            "four-359-l03",
+            "four-362-l02j",
+            "four-342-l06",
+            "four-343-l04",
+            "four-361-l02",
+            "four-363-l03",
+            "four-344-l06",
+            "four-345-l04",
+            "four-365-l02",
+            "four-367-l03"
           ]
         }
       ]
@@ -2450,7 +2470,10 @@
             "id": "Katakan: rasanya ada yang sedang mencari saya.",
             "en": "Say: I have a feeling someone is looking for me."
           },
-          "accept": ["^(?:だれ)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)きがします$"],
+          "accept": [
+            "^(?:だれ|誰)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)きがします$",
+            "^(?:だれ|誰)かが(?:わたし|ぼく|僕|私)を(?:さがしている|探している)気がします$"
+          ],
           "example": "だれかが私を探しているきがします",
           "words": ["who", "self", "sagashite-iru"]
         },
@@ -2462,23 +2485,25 @@
             "id": "Katakan: rasanya saya mimpi sedih.",
             "en": "Say: I feel like I had a sad dream."
           },
-          "accept": ["^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)きがします$"],
+          "accept": [
+            "^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)きがします$",
+            "^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)気がします$"
+          ],
           "example": "悲しい夢を見たきがします",
           "words": ["kanashii", "dream-n", "see-ta"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["one-day", "book", "yomikiru"],
-          "trains": "kiru",
+          "words": ["part-time", "various", "experience"],
+          "trains": "wo-tooshite",
           "meaning": {
-            "id": "Saya berniat membaca buku sampai habis dalam sehari.",
-            "en": "I plan to read the whole book in one day."
+            "id": "Saya dapat banyak pengalaman melalui kerja sambilan.",
+            "en": "I gained all kinds of experience through my part-time job."
           },
-          "tokens": ["一日", "で", "本", "を", "読み切る", "つもりです"],
+          "tokens": ["アルバイト", "をとおして", "いろいろ", "な", "経験", "をしました"],
           "distractors": ["ひ"],
-          "alternatives": [["本", "を", "一日", "で", "読み切る", "つもりです"]],
-          "key": "palm-385-l06"
+          "key": "palm-384-l06"
         },
         {
           "kind": "drill",
@@ -2500,7 +2525,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-391-l03"
+          "key": "palm-389-l03"
         },
         {
           "kind": "drill",
@@ -2512,7 +2537,7 @@
           },
           "choices": ["願い", "おかしい", "悲しい"],
           "answer": 0,
-          "key": "palm-392-l04"
+          "key": "palm-390-l04"
         },
         {
           "kind": "drill",
@@ -2534,20 +2559,20 @@
             }
           ],
           "answer": 0,
-          "key": "palm-393-l02"
+          "key": "palm-391-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["part-time", "various", "experience"],
-          "trains": "wo-tooshite",
+          "words": ["season", "river", "color", "kawarimasu"],
+          "trains": "goto-ni",
           "meaning": {
-            "id": "Saya dapat banyak pengalaman melalui kerja sambilan.",
-            "en": "I gained all kinds of experience through my part-time job."
+            "id": "Setiap musim, warna sungai berganti.",
+            "en": "The color of the river changes every season."
           },
-          "tokens": ["アルバイト", "をとおして", "いろいろ", "な", "経験", "をしました"],
+          "tokens": ["季節", "ごとに", "川", "の", "色", "が", "変わります"],
           "distractors": ["ひ"],
-          "key": "palm-386-l06"
+          "key": "palm-385-l06"
         },
         {
           "kind": "drill",
@@ -2556,7 +2581,7 @@
           "jp": "当然",
           "choices": ["当然", "おかしい", "あやしい"],
           "answer": 0,
-          "key": "palm-394-l02j"
+          "key": "palm-392-l02j"
         },
         {
           "kind": "drill",
@@ -2578,7 +2603,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-395-l03"
+          "key": "palm-393-l03"
         },
         {
           "kind": "drill",
@@ -2590,20 +2615,20 @@
           },
           "choices": ["大体", "おかしい", "ほとんど"],
           "answer": 0,
-          "key": "palm-396-l04"
+          "key": "palm-394-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["season", "river", "color", "kawarimasu"],
+          "words": ["sanjuppun", "bus", "come-masu"],
           "trains": "goto-ni",
           "meaning": {
-            "id": "Setiap musim, warna sungai berganti.",
-            "en": "The color of the river changes every season."
+            "id": "Bus datang setiap tiga puluh menit.",
+            "en": "A bus comes every thirty minutes."
           },
-          "tokens": ["季節", "ごとに", "川", "の", "色", "が", "変わります"],
-          "distractors": ["ひ"],
-          "key": "palm-387-l06"
+          "tokens": ["30分", "ごとに", "バス", "が", "来ます"],
+          "distractors": ["少なくとも"],
+          "key": "palm-386-l06"
         }
       ],
       "sessions": [
@@ -2611,17 +2636,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-385-l06",
-            "palm-391-l03",
-            "palm-392-l04",
-            "palm-393-l02",
+            "palm-384-l06",
+            "palm-389-l03",
+            "palm-390-l04",
+            "palm-391-l02",
             "palm-write-b",
-            "palm-386-l06",
-            "palm-394-l02j",
-            "palm-395-l03",
+            "palm-385-l06",
+            "palm-392-l02j",
+            "palm-393-l03",
             "palm-write-b2",
-            "palm-396-l04",
-            "palm-387-l06"
+            "palm-394-l04",
+            "palm-386-l06"
           ]
         }
       ]
@@ -2642,7 +2667,10 @@
             "id": "Katakan: hari festival sudah pasti ramai.",
             "en": "Say: it's bound to be crowded on festival day."
           },
-          "accept": ["^(?:まつり|祭り)の(?:ひ)は(?:こんでいる|混んでいる)にきまっています$"],
+          "accept": [
+            "^(?:まつり|祭り)の(?:ひ)は(?:こんでいる|混んでいる)にきまっています$",
+            "^(?:まつり|祭り)の日は(?:こんでいる|混んでいる)にきまっています$"
+          ],
           "example": "祭りのひはこんでいるにきまっています",
           "words": ["matsuri", "hi-day", "kondeiru"]
         },
@@ -2654,7 +2682,10 @@
             "id": "Katakan: rasanya saya mimpi sedih.",
             "en": "Say: I feel like I had a sad dream."
           },
-          "accept": ["^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)きがします$"],
+          "accept": [
+            "^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)きがします$",
+            "^(?:かなしい|悲しい)(?:ゆめ|夢)を(?:みた|見た)気がします$"
+          ],
           "example": "悲しい夢を見たきがします",
           "words": ["kanashii", "dream-n", "see-ta"]
         },
@@ -2678,7 +2709,10 @@
             "id": "Katakan: rasanya jalan ini pernah saya lewati.",
             "en": "Say: I feel like I have walked this road before."
           },
-          "accept": ["^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)きがします$"],
+          "accept": [
+            "^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)きがします$",
+            "^(?:この)(?:みち|道)は(?:まえ|前)にも(?:あるいた|歩いた)気がします$"
+          ],
           "example": "この道は前にも歩いたきがします",
           "words": ["this-n", "road", "front", "aruita"]
         },
@@ -2705,9 +2739,9 @@
             "id": "memang, ternyata juga",
             "en": "as expected, after all"
           },
-          "choices": ["やはり", "ひ", "三十分"],
+          "choices": ["やはり", "ひ", "30分"],
           "answer": 0,
-          "key": "review-421-l04"
+          "key": "review-420-l04"
         },
         {
           "kind": "drill",
@@ -2729,20 +2763,20 @@
             }
           ],
           "answer": 0,
-          "key": "review-423-l02"
+          "key": "review-422-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sanjuppun", "bus", "come-masu"],
-          "trains": "goto-ni",
+          "words": ["intaanetto", "word-n", "study-masu"],
+          "trains": "wo-tooshite",
           "meaning": {
-            "id": "Bus datang setiap tiga puluh menit.",
-            "en": "A bus comes every thirty minutes."
+            "id": "Saya belajar bahasa melalui internet.",
+            "en": "I study the language through the internet."
           },
-          "tokens": ["三十分", "ごとに", "バス", "が", "来ます"],
-          "distractors": ["うそ"],
-          "key": "review-424-l06"
+          "tokens": ["インターネット", "をとおして", "言葉", "を", "勉強します"],
+          "distractors": ["ほとんど"],
+          "key": "review-423-l06"
         },
         {
           "kind": "drill",
@@ -2754,7 +2788,7 @@
           },
           "choices": ["京ことば", "おかしい", "ほとんど"],
           "answer": 0,
-          "key": "review-425-l04"
+          "key": "review-424-l04"
         },
         {
           "kind": "drill",
@@ -2776,20 +2810,20 @@
             }
           ],
           "answer": 0,
-          "key": "review-427-l02"
+          "key": "review-426-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["intaanetto", "word-n", "study-masu"],
-          "trains": "wo-tooshite",
+          "words": ["station", "train", "stop-masu"],
+          "trains": "goto-ni",
           "meaning": {
-            "id": "Saya belajar bahasa melalui internet.",
-            "en": "I study the language through the internet."
+            "id": "Keretanya berhenti di setiap stasiun.",
+            "en": "The train stops at every station."
           },
-          "tokens": ["インターネット", "をとおして", "言葉", "を", "勉強します"],
-          "distractors": ["ほとんど"],
-          "key": "review-428-l06"
+          "tokens": ["駅", "ごとに", "電車", "が", "止まります"],
+          "distractors": ["ひ"],
+          "key": "review-427-l06"
         },
         {
           "kind": "drill",
@@ -2811,7 +2845,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-422-l03"
+          "key": "review-421-l03"
         }
       ],
       "sessions": [
@@ -2820,18 +2854,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-421-l04",
-            "review-423-l02",
-            "review-424-l06",
+            "review-420-l04",
+            "review-422-l02",
+            "review-423-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-425-l04",
-            "review-427-l02",
+            "review-424-l04",
+            "review-426-l02",
             "rev-write-a2",
-            "review-428-l06",
+            "review-427-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-422-l03"
+            "review-421-l03"
           ]
         }
       ]

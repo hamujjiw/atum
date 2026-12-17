@@ -66,6 +66,7 @@
         "id": "meski sudah memutuskan",
         "en": "though I decided"
       },
+      "spellings": ["決めたものの"],
       "form": true
     },
     {
@@ -75,7 +76,18 @@
         "id": "meski sudah belajar",
         "en": "though I learned"
       },
+      "spellings": ["習ったものの"],
       "form": true
+    },
+    {
+      "key": "jishin-conf",
+      "jp": "じしん",
+      "meaning": {
+        "id": "percaya diri",
+        "en": "confidence"
+      },
+      "spellings": ["自信"],
+      "newSense": true
     },
     {
       "key": "kesshin",
@@ -189,7 +201,7 @@
             {
               "pattern": "wo-kikkake-ni",
               "words": ["study-abroad", "japan", "like-na"],
-              "jp": "留学をきっかけににほんが好きになりました",
+              "jp": "留学をきっかけに日本が好きになりました",
               "meaning": {
                 "id": "Berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
                 "en": "Studying abroad got me into Japan."
@@ -220,8 +232,10 @@
             "id": "Katakan: berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
             "en": "Say: studying abroad got me into Japan."
           },
-          "accept": ["^(?:りゅうがく|留学)をきっかけに(?:にほん)が(?:すき|好き)になりました$"],
-          "example": "留学をきっかけににほんが好きになりました",
+          "accept": [
+            "^(?:りゅうがく|留学)をきっかけに(?:にっぽん|にほん|日本)が(?:すき|好き)になりました$"
+          ],
+          "example": "留学をきっかけに日本が好きになりました",
           "words": ["study-abroad", "japan", "like-na"]
         },
         {
@@ -450,7 +464,7 @@
             "id": "Begitu kerja selesai, saya langsung pulang.",
             "en": "I'll head home as soon as work is done."
           },
-          "tokens": ["仕事", "が", "おわりしだい", "帰ります"],
+          "tokens": ["仕事", "が", "終わりしだい", "帰ります"],
           "distractors": ["おざしき"],
           "key": "one-34-l06"
         },
@@ -514,15 +528,15 @@
           "type": "L06",
           "words": ["study-abroad", "japan", "like-na"],
           "trains": "wo-kikkake-ni",
-          "jp": "留学をきっかけににほんが好きになりました",
+          "jp": "留学をきっかけに日本が好きになりました",
           "meaning": {
             "id": "Berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
             "en": "Studying abroad got me into Japan."
           },
           "decoys": [
             {
-              "id": "berkunjung",
-              "en": "to visit"
+              "id": "cita-cita",
+              "en": "dream for the future"
             }
           ],
           "key": "one-35-l06j"
@@ -731,7 +745,7 @@
                 {
                   "pattern": "wo-kikkake-ni",
                   "words": ["study-abroad", "japan", "like-na"],
-                  "jp": "留学をきっかけににほんが好きになりました",
+                  "jp": "留学をきっかけに日本が好きになりました",
                   "meaning": {
                     "id": "Berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
                     "en": "Studying abroad got me into Japan."
@@ -820,10 +834,10 @@
           "words": ["kimeta-mono", "naratta-mono"]
         },
         {
-          "words": ["kesshin", "koukai-regret", "yatto"]
+          "words": ["jishin-conf", "kesshin", "koukai-regret"]
         },
         {
-          "words": ["katsuyou"]
+          "words": ["yatto", "katsuyou"]
         },
         {
           "pattern": "monono",
@@ -836,7 +850,7 @@
             {
               "pattern": "monono",
               "words": ["return-v", "kimeta-mono", "lonely-a"],
-              "jp": "帰るときめたもののさびしいです",
+              "jp": "帰ると決めたもののさびしいです",
               "meaning": {
                 "id": "Meski sudah memutuskan pulang, saya sedih.",
                 "en": "Although I decided to go home, I'm sad."
@@ -845,7 +859,7 @@
             {
               "pattern": "monono",
               "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"],
-              "jp": "京ことばをならったものの分からないことが多いです",
+              "jp": "京ことばを習ったものの分からないことが多いです",
               "meaning": {
                 "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
                 "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
@@ -867,8 +881,8 @@
             "id": "Katakan: meski sudah memutuskan pulang, saya sedih.",
             "en": "Say: although I decided to go home, I'm sad."
           },
-          "accept": ["^(?:かえる|帰る)と(?:きめたものの)(?:さびしい|寂しい)です$"],
-          "example": "帰るときめたもののさびしいです",
+          "accept": ["^(?:かえる|帰る)と(?:きめたものの|決めたものの)(?:さびしい|寂しい)です$"],
+          "example": "帰ると決めたもののさびしいです",
           "words": ["return-v", "kimeta-mono", "lonely-a"]
         },
         {
@@ -880,9 +894,9 @@
             "en": "Say: although I learned the Kyoto dialect, there's a lot I don't get."
           },
           "accept": [
-            "^(?:きょうことば|京ことば)を(?:ならったものの)(?:わからない|分からない)ことが(?:おおい|多い)です$"
+            "^(?:きょうことば|京ことば)を(?:ならったものの|習ったものの)(?:わからない|分からない)ことが(?:おおい|多い)です$"
           ],
-          "example": "京ことばをならったものの分からないことが多いです",
+          "example": "京ことばを習ったものの分からないことが多いです",
           "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"]
         },
         {
@@ -893,14 +907,14 @@
             "id": "Katakan: meski tidak percaya diri, saya akan berusaha.",
             "en": "Say: although I'm not confident, I'll do my best."
           },
-          "accept": ["^(?:じしん|地震)はないものの(?:がんばります|頑張ります)$"],
-          "example": "じしんはないもののがんばります",
-          "words": ["jishin", "effort-masu"]
+          "accept": ["^(?:じしん|自信)はないものの(?:がんばります|頑張ります)$"],
+          "example": "自信はないもののがんばります",
+          "words": ["jishin-conf", "effort-masu"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["kimeta-mono", "naratta-mono", "kesshin", "koukai-regret", "yatto", "katsuyou"]
+          "words": ["kimeta-mono", "naratta-mono", "jishin-conf", "kesshin"]
         },
         {
           "kind": "drill",
@@ -982,8 +996,8 @@
             "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
             "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
           },
-          "tokens": ["京ことば", "を", "ならったものの", "分からない", "ことが", "多い", "です"],
-          "distractors": ["真面目"],
+          "tokens": ["京ことば", "を", "習ったものの", "分からない", "ことが", "多い", "です"],
+          "distractors": ["決めたものの"],
           "key": "two-108-l06"
         },
         {
@@ -1055,16 +1069,16 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kesshin"],
-          "jp": "決心",
+          "words": ["jishin-conf"],
+          "jp": "自信",
           "choices": [
             {
-              "id": "tekad bulat",
-              "en": "determination"
+              "id": "percaya diri",
+              "en": "confidence"
             },
             {
-              "id": "akhirnya (lega)",
-              "en": "at last, finally"
+              "id": "penyesalan",
+              "en": "regret"
             },
             {
               "id": "tekun, antusias",
@@ -1077,6 +1091,28 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["kesshin"],
+          "jp": "決心",
+          "choices": [
+            {
+              "id": "tekad bulat",
+              "en": "determination"
+            },
+            {
+              "id": "penyesalan",
+              "en": "regret"
+            },
+            {
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
+            }
+          ],
+          "answer": 0,
+          "key": "two-140-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["koukai-regret"],
           "jp": "こうかい",
           "choices": [
@@ -1085,8 +1121,8 @@
               "en": "regret"
             },
             {
-              "id": "akhirnya (lega)",
-              "en": "at last, finally"
+              "id": "tekad bulat",
+              "en": "determination"
             },
             {
               "id": "di tengah jalan",
@@ -1094,41 +1130,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-141-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yatto"],
-          "jp": "やっと",
-          "choices": [
-            {
-              "id": "akhirnya (lega)",
-              "en": "at last, finally"
-            },
-            {
-              "id": "penyesalan",
-              "en": "regret"
-            },
-            {
-              "id": "pemicu, awal mula",
-              "en": "trigger, start"
-            }
-          ],
-          "answer": 0,
-          "key": "two-143-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuuchuu"],
-          "meaning": {
-            "id": "konsentrasi, fokus",
-            "en": "concentration"
-          },
-          "choices": ["集中", "やっと", "真面目"],
-          "answer": 0,
-          "key": "two-158-l04"
+          "key": "two-141-l03"
         },
         {
           "kind": "drill",
@@ -1141,37 +1143,7 @@
           },
           "tokens": ["祖父", "の", "家", "は", "庭", "も", "あれば", "車", "もあります"],
           "distractors": ["将来の夢"],
-          "key": "two-145-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kesshin"],
-          "meaning": {
-            "id": "tekad bulat",
-            "en": "determination"
-          },
-          "choices": ["決心", "やっと", "熱心"],
-          "answer": 0,
-          "key": "two-140-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["return-v", "kimeta-mono", "lonely-a"],
-          "trains": "monono",
-          "jp": "帰るときめたもののさびしいです",
-          "meaning": {
-            "id": "Meski sudah memutuskan pulang, saya sedih.",
-            "en": "Although I decided to go home, I'm sad."
-          },
-          "decoys": [
-            {
-              "id": "berkunjung",
-              "en": "to visit"
-            }
-          ],
-          "key": "two-146-l06j"
+          "key": "two-143-l06"
         },
         {
           "kind": "drill",
@@ -1181,9 +1153,39 @@
             "id": "penyesalan",
             "en": "regret"
           },
-          "choices": ["こうかい", "やっと", "途中"],
+          "choices": ["こうかい", "決心", "途中"],
           "answer": 0,
           "key": "two-142-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["return-v", "kimeta-mono", "lonely-a"],
+          "trains": "monono",
+          "jp": "帰ると決めたもののさびしいです",
+          "meaning": {
+            "id": "Meski sudah memutuskan pulang, saya sedih.",
+            "en": "Although I decided to go home, I'm sad."
+          },
+          "decoys": [
+            {
+              "id": "tekad bulat",
+              "en": "determination"
+            }
+          ],
+          "key": "two-144-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kesshin"],
+          "meaning": {
+            "id": "tekad bulat",
+            "en": "determination"
+          },
+          "choices": ["決心", "こうかい", "熱心"],
+          "answer": 0,
+          "key": "two-158-l04"
         },
         {
           "kind": "drill",
@@ -1195,47 +1197,34 @@
             "en": "Nishiki Market has lots of shops aimed at foreigners."
           },
           "tokens": ["にしきいちば", "には", "外国人向け", "の", "店", "が", "多い", "です"],
-          "distractors": ["決心"],
-          "key": "two-147-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yatto"],
-          "meaning": {
-            "id": "akhirnya (lega)",
-            "en": "at last, finally"
-          },
-          "choices": ["やっと", "こうかい", "きっかけ"],
-          "answer": 0,
-          "key": "two-144-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"],
-          "trains": "monono",
-          "jp": "京ことばをならったものの分からないことが多いです",
-          "meaning": {
-            "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
-            "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
-          },
-          "decoys": [
-            {
-              "id": "berkunjung",
-              "en": "to visit"
-            }
-          ],
-          "key": "two-148-l06j"
-        },
-        {
-          "key": "two-170-l05",
-          "kind": "match",
-          "words": ["kimeta-mono", "naratta-mono", "kesshin", "koukai-regret"]
+          "distractors": ["自信"],
+          "key": "two-145-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["yatto"],
+          "jp": "やっと",
+          "choices": [
+            {
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "rajin, serius",
+              "en": "diligent, earnest"
+            }
+          ],
+          "answer": 0,
+          "key": "two-165-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["katsuyou"],
           "jp": "活用",
           "choices": [
@@ -1248,58 +1237,29 @@
               "en": "at last, finally"
             },
             {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
-            }
-          ],
-          "answer": 0,
-          "key": "two-171-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sekkyokuteki"],
-          "meaning": {
-            "id": "aktif, proaktif",
-            "en": "proactive, positive"
-          },
-          "choices": ["せっきょくてき", "活用", "こうかい"],
-          "answer": 0,
-          "key": "two-196-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kanzen"],
-          "jp": "かんぜん",
-          "choices": [
-            {
-              "id": "sempurna, sepenuhnya",
-              "en": "complete, perfect"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
               "id": "tekun, antusias",
               "en": "enthusiastic"
             }
           ],
           "answer": 0,
-          "key": "two-188-l02"
+          "key": "two-167-l02"
+        },
+        {
+          "key": "two-181-l05",
+          "kind": "match",
+          "words": ["naratta-mono", "jishin-conf", "kesshin", "koukai-regret"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["katsuyou"],
+          "words": ["jishin-conf"],
           "meaning": {
-            "id": "pemanfaatan optimal",
-            "en": "practical use"
+            "id": "percaya diri",
+            "en": "confidence"
           },
-          "choices": ["活用", "やっと", "真面目"],
+          "choices": ["自信", "活用", "こうかい"],
           "answer": 0,
-          "key": "two-187-l04"
+          "key": "two-184-l04"
         },
         {
           "kind": "drill",
@@ -1311,8 +1271,8 @@
             "en": "This is a book for children."
           },
           "tokens": ["これ", "は", "子ども向け", "の", "本", "です"],
-          "distractors": ["こうかい"],
-          "key": "two-172-l06"
+          "distractors": ["決心"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
@@ -1329,12 +1289,42 @@
               "en": "practical use"
             },
             {
-              "id": "tekun, antusias",
-              "en": "enthusiastic"
+              "id": "percaya diri",
+              "en": "confidence"
             }
           ],
           "answer": 0,
-          "key": "two-186-l03"
+          "key": "two-183-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"],
+          "trains": "monono",
+          "jp": "京ことばを習ったものの分からないことが多いです",
+          "meaning": {
+            "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
+            "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
+          },
+          "decoys": [
+            {
+              "id": "meski sudah memutuskan",
+              "en": "though I decided"
+            }
+          ],
+          "key": "two-170-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yatto"],
+          "meaning": {
+            "id": "akhirnya (lega)",
+            "en": "at last, finally"
+          },
+          "choices": ["やっと", "活用", "真面目"],
+          "answer": 0,
+          "key": "two-166-l04"
         },
         {
           "kind": "drill",
@@ -1346,8 +1336,20 @@
             "en": "The market has lots of goods aimed at tourists."
           },
           "tokens": ["市場", "には", "観光客", "むけの", "商品", "が", "多い", "です"],
-          "distractors": ["きめたものの"],
-          "key": "two-173-l06"
+          "distractors": ["決めたものの"],
+          "key": "two-171-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["katsuyou"],
+          "meaning": {
+            "id": "pemanfaatan optimal",
+            "en": "practical use"
+          },
+          "choices": ["活用", "やっと", "熱心"],
+          "answer": 0,
+          "key": "two-168-l04"
         },
         {
           "kind": "drill",
@@ -1358,18 +1360,31 @@
             "id": "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang.",
             "en": "The Gion Festival is famous not only in Kyoto but across Japan."
           },
-          "tokens": [
-            "ぎおんまつり",
-            "は",
-            "京都",
-            "ばかりでなく",
-            "にほん",
-            "でも",
-            "有名",
-            "です"
+          "tokens": ["ぎおんまつり", "は", "京都", "ばかりでなく", "日本", "でも", "有名", "です"],
+          "distractors": ["こうかい"],
+          "key": "two-172-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kanzen"],
+          "jp": "かんぜん",
+          "choices": [
+            {
+              "id": "sempurna, sepenuhnya",
+              "en": "complete, perfect"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "percaya diri",
+              "en": "confidence"
+            }
           ],
-          "distractors": ["きめたものの"],
-          "key": "two-174-l06"
+          "answer": 0,
+          "key": "two-185-l02"
         }
       ],
       "sessions": [
@@ -1389,7 +1404,7 @@
                 {
                   "pattern": "monono",
                   "words": ["return-v", "kimeta-mono", "lonely-a"],
-                  "jp": "帰るときめたもののさびしいです",
+                  "jp": "帰ると決めたもののさびしいです",
                   "meaning": {
                     "id": "Meski sudah memutuskan pulang, saya sedih.",
                     "en": "Although I decided to go home, I'm sad."
@@ -1398,7 +1413,7 @@
                 {
                   "pattern": "monono",
                   "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"],
-                  "jp": "京ことばをならったものの分からないことが多いです",
+                  "jp": "京ことばを習ったものの分からないことが多いです",
                   "meaning": {
                     "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
                     "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
@@ -1427,41 +1442,41 @@
         {
           "cards": [
             {
-              "words": ["kesshin", "koukai-regret", "yatto"]
+              "words": ["jishin-conf", "kesshin", "koukai-regret"]
             }
           ],
           "exercises": [
             "two-139-l03",
-            "two-141-l02",
-            "two-143-l03",
-            "two-158-l04",
-            "two-145-l06",
-            "two-140-l04",
-            "two-146-l06j",
+            "two-140-l02",
+            "two-141-l03",
+            "s1-match-1",
+            "s1-write-3",
+            "two-143-l06",
             "two-142-l04",
-            "two-147-l06",
-            "two-144-l04",
-            "two-148-l06j",
-            "two-170-l05"
+            "two-144-l06j",
+            "two-158-l04",
+            "two-145-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["katsuyou"]
+              "words": ["yatto", "katsuyou"]
             }
           ],
           "exercises": [
-            "two-171-l03",
-            "two-196-l04",
-            "s1-match-1",
-            "two-188-l02",
-            "two-187-l04",
+            "two-165-l03",
+            "two-167-l02",
+            "two-181-l05",
+            "two-184-l04",
+            "two-169-l06",
+            "two-183-l03",
+            "two-170-l06j",
+            "two-166-l04",
+            "two-171-l06",
+            "two-168-l04",
             "two-172-l06",
-            "two-186-l03",
-            "two-173-l06",
-            "s1-write-3",
-            "two-174-l06"
+            "two-185-l02"
           ]
         }
       ]
@@ -1540,9 +1555,9 @@
             "id": "Katakan: meski tidak percaya diri, saya akan berusaha.",
             "en": "Say: although I'm not confident, I'll do my best."
           },
-          "accept": ["^(?:じしん|地震)はないものの(?:がんばります|頑張ります)$"],
-          "example": "じしんはないもののがんばります",
-          "words": ["jishin", "effort-masu"]
+          "accept": ["^(?:じしん|自信)はないものの(?:がんばります|頑張ります)$"],
+          "example": "自信はないもののがんばります",
+          "words": ["jishin-conf", "effort-masu"]
         },
         {
           "key": "s3-match-1-2",
@@ -1552,12 +1567,12 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kesshin"],
-          "jp": "決心",
+          "words": ["jishin-conf"],
+          "jp": "自信",
           "choices": [
             {
-              "id": "tekad bulat",
-              "en": "determination"
+              "id": "percaya diri",
+              "en": "confidence"
             },
             {
               "id": "pemanfaatan optimal",
@@ -1574,65 +1589,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanzen"],
+          "words": ["shuuchuu"],
           "meaning": {
-            "id": "sempurna, sepenuhnya",
-            "en": "complete, perfect"
+            "id": "konsentrasi, fokus",
+            "en": "concentration"
           },
-          "choices": ["かんぜん", "活用", "熱心"],
+          "choices": ["集中", "活用", "自信"],
           "answer": 0,
           "key": "three-239-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yatto"],
-          "jp": "やっと",
-          "choices": [
-            {
-              "id": "akhirnya (lega)",
-              "en": "at last, finally"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "di tengah jalan",
-              "en": "on the way"
-            }
-          ],
-          "answer": 0,
-          "key": "three-218-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["adult", "child", "like-na"],
-          "trains": "wa-mochiron",
-          "meaning": {
-            "id": "Orang dewasa sudah pasti, anak-anak pun suka.",
-            "en": "Adults love it, of course, and kids too."
-          },
-          "tokens": ["大人", "はもちろん", "子ども", "も", "好き", "です"],
-          "distractors": ["将来の夢"],
-          "key": "three-216-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shoukyokuteki"],
-          "meaning": {
-            "id": "pasif",
-            "en": "passive"
-          },
-          "choices": ["しょうきょくてき", "活用", "こうかい"],
-          "answer": 0,
-          "key": "three-244-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["koukai-regret"],
           "jp": "こうかい",
           "choices": [
@@ -1645,8 +1613,30 @@
               "en": "practical use"
             },
             {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
+            }
+          ],
+          "answer": 0,
+          "key": "three-218-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kesshin"],
+          "jp": "決心",
+          "choices": [
+            {
+              "id": "tekad bulat",
+              "en": "determination"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "penyesalan",
+              "en": "regret"
             }
           ],
           "answer": 0,
@@ -1679,28 +1669,28 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chanto"],
+          "words": ["kanzen"],
           "meaning": {
-            "id": "dengan benar, rapi",
-            "en": "properly"
+            "id": "sempurna, sepenuhnya",
+            "en": "complete, perfect"
           },
-          "choices": ["ちゃんと", "活用", "こうかい"],
+          "choices": ["かんぜん", "活用", "自信"],
           "answer": 0,
-          "key": "three-253-l04"
+          "key": "three-250-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["katsuyou"],
-          "jp": "活用",
+          "words": ["yatto"],
+          "jp": "やっと",
           "choices": [
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
             {
               "id": "akhirnya (lega)",
               "en": "at last, finally"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
             },
             {
               "id": "rajin, serius",
@@ -1708,7 +1698,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-265-l02"
+          "key": "three-262-l02"
         },
         {
           "kind": "drill",
@@ -1721,19 +1711,19 @@
           },
           "tokens": ["仕事", "が", "多くて", "疲れ気味", "です"],
           "distractors": ["きっかけ"],
-          "key": "three-245-l06"
+          "key": "three-242-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinken"],
+          "words": ["sekkyokuteki"],
           "meaning": {
-            "id": "sungguh-sungguh",
-            "en": "earnest, serious"
+            "id": "aktif, proaktif",
+            "en": "proactive, positive"
           },
-          "choices": ["しんけん", "活用", "真面目"],
+          "choices": ["せっきょくてき", "活用", "こうかい"],
           "answer": 0,
-          "key": "three-254-l04"
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1746,16 +1736,16 @@
           },
           "tokens": ["寝不足", "のせいか", "頭", "が", "痛い", "です"],
           "distractors": ["きっかけ"],
-          "key": "three-246-l06"
+          "key": "three-243-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["shourai-yume"],
           "jp": "将来の夢",
-          "choices": ["将来の夢", "活用", "真面目"],
+          "choices": ["将来の夢", "活用", "熱心"],
           "answer": 0,
-          "key": "three-266-l02j"
+          "key": "three-263-l02j"
         },
         {
           "kind": "drill",
@@ -1768,19 +1758,19 @@
           },
           "tokens": ["仕事", "が", "遅れ気味", "です"],
           "distractors": ["きっかけ"],
-          "key": "three-247-l06"
+          "key": "three-244-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["koukoku"],
+          "words": ["shoukyokuteki"],
           "meaning": {
-            "id": "iklan",
-            "en": "advertisement"
+            "id": "pasif",
+            "en": "passive"
           },
-          "choices": ["広告", "活用", "決心"],
+          "choices": ["しょうきょくてき", "活用", "こうかい"],
           "answer": 0,
-          "key": "three-255-l04"
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
@@ -1793,7 +1783,67 @@
           },
           "tokens": ["甘い", "物", "のせいか", "歯", "が", "痛い", "です"],
           "distractors": ["途中"],
-          "key": "three-248-l06"
+          "key": "three-245-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["katsuyou"],
+          "jp": "活用",
+          "choices": [
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
+            },
+            {
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
+            }
+          ],
+          "answer": 0,
+          "key": "three-260-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["odoroita", "ozashiki", "maiko"],
+          "trains": "koto-ni",
+          "meaning": {
+            "id": "Yang bikin kaget, ada maiko di ruang tatami tamu.",
+            "en": "To my surprise, there was a maiko in the tatami room."
+          },
+          "tokens": ["おどろいた", "ことに", "おざしき", "に", "まいこ", "がいました"],
+          "distractors": ["熱心"],
+          "key": "three-280-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chanto"],
+          "meaning": {
+            "id": "dengan benar, rapi",
+            "en": "properly"
+          },
+          "choices": ["ちゃんと", "活用", "こうかい"],
+          "answer": 0,
+          "key": "three-285-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["river", "kouzui"],
+          "trains": "osore-ga-aru",
+          "meaning": {
+            "id": "Dikhawatirkan sungainya banjir.",
+            "en": "There is a risk of the river flooding."
+          },
+          "tokens": ["川", "の", "こうずい", "のおそれがあります"],
+          "distractors": ["将来の夢"],
+          "key": "three-281-l06"
         },
         {
           "kind": "drill",
@@ -1815,49 +1865,50 @@
             }
           ],
           "answer": 0,
-          "key": "three-263-l03"
+          "key": "three-284-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["odoroita", "ozashiki", "maiko"],
+          "words": ["hazukashii", "road", "machigaeta"],
           "trains": "koto-ni",
           "meaning": {
-            "id": "Yang bikin kaget, ada maiko di ruang tatami tamu.",
-            "en": "To my surprise, there was a maiko in the tatami room."
+            "id": "Yang bikin malu, saya salah jalan.",
+            "en": "Embarrassingly, I took the wrong road."
           },
-          "tokens": ["おどろいた", "ことに", "おざしき", "に", "まいこ", "がいました"],
-          "distractors": ["熱心"],
-          "key": "three-283-l06"
+          "tokens": ["恥ずかしい", "ことに", "道", "を", "間違えた", "んです"],
+          "distractors": ["真面目"],
+          "key": "three-282-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kekkou"],
+          "words": ["shinken"],
           "meaning": {
-            "id": "lumayan, cukup",
-            "en": "quite"
+            "id": "sungguh-sungguh",
+            "en": "earnest, serious"
           },
-          "choices": ["けっこう", "活用", "やっと"],
+          "choices": ["しんけん", "活用", "熱心"],
           "answer": 0,
           "key": "three-288-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["river", "kouzui"],
+          "words": ["snow", "train", "stop-v"],
           "trains": "osore-ga-aru",
           "meaning": {
-            "id": "Dikhawatirkan sungainya banjir.",
-            "en": "There is a risk of the river flooding."
+            "id": "Dikhawatirkan kereta berhenti karena salju.",
+            "en": "Trains may stop because of the snow."
           },
-          "tokens": ["川", "の", "こうずい", "のおそれがあります"],
-          "distractors": ["将来の夢"],
-          "key": "three-284-l06"
+          "tokens": ["雪", "で", "電車", "が", "止まる", "おそれがあります"],
+          "distractors": ["途中"],
+          "alternatives": [["電車", "が", "雪", "で", "止まる", "おそれがあります"]],
+          "key": "three-283-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["shoukyokuteki"],
           "jp": "しょうきょくてき",
           "choices": [
@@ -1875,54 +1926,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-287-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sekkyokuteki"],
-          "jp": "せっきょくてき",
-          "choices": [
-            {
-              "id": "aktif, proaktif",
-              "en": "proactive, positive"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "penyesalan",
-              "en": "regret"
-            }
-          ],
-          "answer": 0,
           "key": "three-289-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hazukashii", "road", "machigaeta"],
-          "trains": "koto-ni",
-          "meaning": {
-            "id": "Yang bikin malu, saya salah jalan.",
-            "en": "Embarrassingly, I took the wrong road."
-          },
-          "tokens": ["恥ずかしい", "ことに", "道", "を", "間違えた", "んです"],
-          "distractors": ["真面目"],
-          "key": "three-285-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["setsuyaku"],
-          "meaning": {
-            "id": "penghematan",
-            "en": "saving, thrift"
-          },
-          "choices": ["節約", "活用", "真面目"],
-          "answer": 0,
-          "key": "three-291-l04"
         },
         {
           "kind": "drill",
@@ -1948,25 +1952,15 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shoukyokuteki"],
-          "jp": "しょうきょくてき",
-          "choices": [
-            {
-              "id": "pasif",
-              "en": "passive"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "penyesalan",
-              "en": "regret"
-            }
-          ],
+          "type": "L04",
+          "words": ["koukoku"],
+          "meaning": {
+            "id": "iklan",
+            "en": "advertisement"
+          },
+          "choices": ["広告", "活用", "決心"],
           "answer": 0,
-          "key": "three-292-l02"
+          "key": "three-291-l04"
         }
       ],
       "sessions": [
@@ -1989,9 +1983,8 @@
             "three-239-l04",
             "s3-write-a",
             "s3-carrier-途",
+            "s3-write-b",
             "three-218-l02",
-            "three-216-l06",
-            "three-244-l04",
             "three-214-l03",
             "three-219-l06"
           ]
@@ -2007,32 +2000,32 @@
           ],
           "exercises": [
             "s3-carrier-平",
-            "three-253-l04",
-            "three-265-l02",
+            "three-250-l04",
+            "three-262-l02",
             "s3-carrier-成",
+            "three-242-l06",
+            "three-251-l04",
+            "three-243-l06",
+            "three-263-l02j",
+            "three-244-l06",
+            "three-252-l04",
             "three-245-l06",
-            "three-254-l04",
-            "three-246-l06",
-            "three-266-l02j",
-            "three-247-l06",
-            "three-255-l04",
-            "three-248-l06",
-            "three-263-l03"
+            "three-260-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-283-l06",
+            "three-280-l06",
+            "three-285-l04",
+            "three-281-l06",
+            "three-284-l03",
+            "three-282-l06",
             "three-288-l04",
-            "three-284-l06",
-            "three-287-l03",
+            "three-283-l06",
             "three-289-l02",
-            "s3-write-b",
-            "three-285-l06",
-            "three-291-l04",
             "three-290-l03",
-            "three-292-l02"
+            "three-291-l04"
           ]
         }
       ]
@@ -2053,8 +2046,10 @@
             "id": "Katakan: berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
             "en": "Say: studying abroad got me into Japan."
           },
-          "accept": ["^(?:りゅうがく|留学)をきっかけに(?:にほん)が(?:すき|好き)になりました$"],
-          "example": "留学をきっかけににほんが好きになりました",
+          "accept": [
+            "^(?:りゅうがく|留学)をきっかけに(?:にっぽん|にほん|日本)が(?:すき|好き)になりました$"
+          ],
+          "example": "留学をきっかけに日本が好きになりました",
           "words": ["study-abroad", "japan", "like-na"]
         },
         {
@@ -2065,8 +2060,8 @@
             "id": "Katakan: meski sudah memutuskan pulang, saya sedih.",
             "en": "Say: although I decided to go home, I'm sad."
           },
-          "accept": ["^(?:かえる|帰る)と(?:きめたものの)(?:さびしい|寂しい)です$"],
-          "example": "帰るときめたもののさびしいです",
+          "accept": ["^(?:かえる|帰る)と(?:きめたものの|決めたものの)(?:さびしい|寂しい)です$"],
+          "example": "帰ると決めたもののさびしいです",
           "words": ["return-v", "kimeta-mono", "lonely-a"]
         },
         {
@@ -2090,29 +2085,49 @@
             "en": "Say: although I learned the Kyoto dialect, there's a lot I don't get."
           },
           "accept": [
-            "^(?:きょうことば|京ことば)を(?:ならったものの)(?:わからない|分からない)ことが(?:おおい|多い)です$"
+            "^(?:きょうことば|京ことば)を(?:ならったものの|習ったものの)(?:わからない|分からない)ことが(?:おおい|多い)です$"
           ],
-          "example": "京ことばをならったものの分からないことが多いです",
+          "example": "京ことばを習ったものの分からないことが多いです",
           "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kesshin", "koukai-regret", "yatto", "katsuyou"]
+          "words": ["koukai-regret", "yatto", "katsuyou"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["snow", "train", "stop-v"],
-          "trains": "osore-ga-aru",
+          "type": "L02",
+          "words": ["sekkyokuteki"],
+          "jp": "せっきょくてき",
+          "choices": [
+            {
+              "id": "aktif, proaktif",
+              "en": "proactive, positive"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "penyesalan",
+              "en": "regret"
+            }
+          ],
+          "answer": 0,
+          "key": "four-319-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kekkou"],
           "meaning": {
-            "id": "Dikhawatirkan kereta berhenti karena salju.",
-            "en": "Trains may stop because of the snow."
+            "id": "lumayan, cukup",
+            "en": "quite"
           },
-          "tokens": ["雪", "で", "電車", "が", "止まる", "おそれがあります"],
-          "distractors": ["途中"],
-          "alternatives": [["電車", "が", "雪", "で", "止まる", "おそれがあります"]],
-          "key": "four-318-l06"
+          "choices": ["けっこう", "活用", "やっと"],
+          "answer": 0,
+          "key": "four-331-l04"
         },
         {
           "kind": "drill",
@@ -2134,7 +2149,41 @@
             }
           ],
           "answer": 0,
-          "key": "four-320-l02"
+          "key": "four-321-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["setsuyaku"],
+          "meaning": {
+            "id": "penghematan",
+            "en": "saving, thrift"
+          },
+          "choices": ["節約", "活用", "熱心"],
+          "answer": 0,
+          "key": "four-335-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoukyokuteki"],
+          "jp": "しょうきょくてき",
+          "choices": [
+            {
+              "id": "pasif",
+              "en": "passive"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "penyesalan",
+              "en": "regret"
+            }
+          ],
+          "answer": 0,
+          "key": "four-318-l03"
         },
         {
           "kind": "drill",
@@ -2145,74 +2194,6 @@
             "en": "waste, futile"
           },
           "choices": ["むだ", "活用", "やっと"],
-          "answer": 0,
-          "key": "four-332-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinken"],
-          "jp": "しんけん",
-          "choices": [
-            {
-              "id": "sungguh-sungguh",
-              "en": "earnest, serious"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
-            }
-          ],
-          "answer": 0,
-          "key": "four-322-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shouhi"],
-          "meaning": {
-            "id": "konsumsi",
-            "en": "consumption"
-          },
-          "choices": ["しょうひ", "活用", "熱心"],
-          "answer": 0,
-          "key": "four-336-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["koukoku"],
-          "jp": "広告",
-          "choices": [
-            {
-              "id": "iklan",
-              "en": "advertisement"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "tekad bulat",
-              "en": "determination"
-            }
-          ],
-          "answer": 0,
-          "key": "four-321-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kamisama"],
-          "meaning": {
-            "id": "dewa",
-            "en": "god"
-          },
-          "choices": ["神様", "活用", "やっと"],
           "answer": 0,
           "key": "four-341-l04"
         },
@@ -2231,12 +2212,111 @@
               "en": "practical use"
             },
             {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
             }
           ],
           "answer": 0,
           "key": "four-352-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kikkake"],
+          "jp": "きっかけ",
+          "choices": ["きっかけ", "活用", "熱心"],
+          "answer": 0,
+          "key": "four-355-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shouhi"],
+          "meaning": {
+            "id": "konsumsi",
+            "en": "consumption"
+          },
+          "choices": ["しょうひ", "活用", "自信"],
+          "answer": 0,
+          "key": "four-342-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["koukoku"],
+          "jp": "広告",
+          "choices": [
+            {
+              "id": "iklan",
+              "en": "advertisement"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "tekad bulat",
+              "en": "determination"
+            }
+          ],
+          "answer": 0,
+          "key": "four-356-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinken"],
+          "jp": "しんけん",
+          "choices": [
+            {
+              "id": "sungguh-sungguh",
+              "en": "earnest, serious"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
+            }
+          ],
+          "answer": 0,
+          "key": "four-354-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kamisama"],
+          "meaning": {
+            "id": "dewa",
+            "en": "god"
+          },
+          "choices": ["神様", "活用", "やっと"],
+          "answer": 0,
+          "key": "four-343-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kekkou"],
+          "jp": "けっこう",
+          "choices": [
+            {
+              "id": "lumayan, cukup",
+              "en": "quite"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
+            }
+          ],
+          "answer": 0,
+          "key": "four-360-l03"
         },
         {
           "kind": "drill",
@@ -2258,7 +2338,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-354-l02"
+          "key": "four-358-l02"
         },
         {
           "kind": "drill",
@@ -2268,52 +2348,9 @@
             "id": "sayang sekali, mubazir",
             "en": "wasteful, a shame"
           },
-          "choices": ["もったいない", "活用", "真面目"],
+          "choices": ["もったいない", "活用", "熱心"],
           "answer": 0,
-          "key": "four-342-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kekkou"],
-          "jp": "けっこう",
-          "choices": [
-            {
-              "id": "lumayan, cukup",
-              "en": "quite"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "akhirnya (lega)",
-              "en": "at last, finally"
-            }
-          ],
-          "answer": 0,
-          "key": "four-356-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kikkake"],
-          "jp": "きっかけ",
-          "choices": ["きっかけ", "活用", "真面目"],
-          "answer": 0,
-          "key": "four-355-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tsui"],
-          "meaning": {
-            "id": "tanpa sengaja, kelepasan",
-            "en": "unintentionally"
-          },
-          "choices": ["つい", "活用", "真面目"],
-          "answer": 0,
-          "key": "four-343-l04"
+          "key": "four-344-l04"
         },
         {
           "kind": "drill",
@@ -2330,64 +2367,8 @@
               "en": "practical use"
             },
             {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
-            }
-          ],
-          "answer": 0,
-          "key": "four-360-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kekkou"],
-          "jp": "けっこう",
-          "choices": [
-            {
-              "id": "lumayan, cukup",
-              "en": "quite"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "akhirnya (lega)",
-              "en": "at last, finally"
-            }
-          ],
-          "answer": 0,
-          "key": "four-358-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kakei"],
-          "meaning": {
-            "id": "keuangan rumah tangga",
-            "en": "household budget"
-          },
-          "choices": ["家計", "活用", "熱心"],
-          "answer": 0,
-          "key": "four-344-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["muda"],
-          "jp": "むだ",
-          "choices": [
-            {
-              "id": "sia-sia, boros",
-              "en": "waste, futile"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "akhirnya (lega)",
-              "en": "at last, finally"
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
             }
           ],
           "answer": 0,
@@ -2409,15 +2390,14 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-318-l06",
-            "four-320-l02",
+            "four-319-l02",
+            "four-331-l04",
             "s4-write-a",
-            "four-332-l04",
+            "four-321-l02",
             "s4-write-a2",
-            "four-322-l02",
-            "four-336-l04",
-            "four-321-l03",
-            "s4-write-b2"
+            "four-335-l04",
+            "s4-write-b2",
+            "four-318-l03"
           ]
         },
         {
@@ -2425,10 +2405,10 @@
           "exercises": [
             "four-341-l04",
             "four-352-l03",
-            "four-354-l02",
+            "four-355-l02j",
             "four-342-l04",
             "four-356-l03",
-            "four-355-l02j",
+            "four-354-l02",
             "four-343-l04",
             "four-360-l03",
             "four-358-l02",
@@ -2468,9 +2448,9 @@
             "en": "Say: although I learned the Kyoto dialect, there's a lot I don't get."
           },
           "accept": [
-            "^(?:きょうことば|京ことば)を(?:ならったものの)(?:わからない|分からない)ことが(?:おおい|多い)です$"
+            "^(?:きょうことば|京ことば)を(?:ならったものの|習ったものの)(?:わからない|分からない)ことが(?:おおい|多い)です$"
           ],
-          "example": "京ことばをならったものの分からないことが多いです",
+          "example": "京ことばを習ったものの分からないことが多いです",
           "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"]
         },
         {
@@ -2481,9 +2461,65 @@
             "id": "Katakan: meski tidak percaya diri, saya akan berusaha.",
             "en": "Say: although I'm not confident, I'll do my best."
           },
-          "accept": ["^(?:じしん|地震)はないものの(?:がんばります|頑張ります)$"],
-          "example": "じしんはないもののがんばります",
-          "words": ["jishin", "effort-masu"]
+          "accept": ["^(?:じしん|自信)はないものの(?:がんばります|頑張ります)$"],
+          "example": "自信はないもののがんばります",
+          "words": ["jishin-conf", "effort-masu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["muda"],
+          "jp": "むだ",
+          "choices": [
+            {
+              "id": "sia-sia, boros",
+              "en": "waste, futile"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-385-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsui"],
+          "meaning": {
+            "id": "tanpa sengaja, kelepasan",
+            "en": "unintentionally"
+          },
+          "choices": ["つい", "活用", "熱心"],
+          "answer": 0,
+          "key": "palm-386-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kekkou"],
+          "jp": "けっこう",
+          "choices": [
+            {
+              "id": "lumayan, cukup",
+              "en": "quite"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-387-l02"
         },
         {
           "kind": "drill",
@@ -2500,24 +2536,33 @@
               "en": "practical use"
             },
             {
-              "id": "tekun, antusias",
-              "en": "enthusiastic"
+              "id": "percaya diri",
+              "en": "confidence"
             }
           ],
           "answer": 0,
-          "key": "palm-385-l03"
+          "key": "palm-389-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["majime"],
+          "jp": "真面目",
+          "choices": ["真面目", "活用", "決心"],
+          "answer": 0,
+          "key": "palm-388-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanpeki"],
+          "words": ["kakei"],
           "meaning": {
-            "id": "sempurna tanpa cela",
-            "en": "flawless, perfect"
+            "id": "keuangan rumah tangga",
+            "en": "household budget"
           },
-          "choices": ["かんぺき", "活用", "熱心"],
+          "choices": ["家計", "活用", "自信"],
           "answer": 0,
-          "key": "palm-386-l04"
+          "key": "palm-390-l04"
         },
         {
           "kind": "drill",
@@ -2534,12 +2579,12 @@
               "en": "practical use"
             },
             {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
+              "id": "tekun, antusias",
+              "en": "enthusiastic"
             }
           ],
           "answer": 0,
-          "key": "palm-387-l02"
+          "key": "palm-391-l02"
         },
         {
           "kind": "drill",
@@ -2561,82 +2606,17 @@
             }
           ],
           "answer": 0,
-          "key": "palm-389-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["majime"],
-          "jp": "真面目",
-          "choices": ["真面目", "活用", "決心"],
-          "answer": 0,
-          "key": "palm-388-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sokkuri"],
-          "meaning": {
-            "id": "persis sekali",
-            "en": "just like, identical"
-          },
-          "choices": ["そっくり", "活用", "こうかい"],
-          "answer": 0,
-          "key": "palm-390-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["muda"],
-          "jp": "むだ",
-          "choices": [
-            {
-              "id": "sia-sia, boros",
-              "en": "waste, futile"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "akhirnya (lega)",
-              "en": "at last, finally"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-391-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mottainai"],
-          "jp": "もったいない",
-          "choices": [
-            {
-              "id": "sayang sekali, mubazir",
-              "en": "wasteful, a shame"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
-            }
-          ],
-          "answer": 0,
           "key": "palm-393-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["musume"],
+          "words": ["kanpeki"],
           "meaning": {
-            "id": "anak perempuan",
-            "en": "daughter"
+            "id": "sempurna tanpa cela",
+            "en": "flawless, perfect"
           },
-          "choices": ["娘", "活用", "やっと"],
+          "choices": ["かんぺき", "活用", "自信"],
           "answer": 0,
           "key": "palm-394-l04"
         }
@@ -2691,9 +2671,9 @@
             "id": "Katakan: meski tidak percaya diri, saya akan berusaha.",
             "en": "Say: although I'm not confident, I'll do my best."
           },
-          "accept": ["^(?:じしん|地震)はないものの(?:がんばります|頑張ります)$"],
-          "example": "じしんはないもののがんばります",
-          "words": ["jishin", "effort-masu"]
+          "accept": ["^(?:じしん|自信)はないものの(?:がんばります|頑張ります)$"],
+          "example": "自信はないもののがんばります",
+          "words": ["jishin-conf", "effort-masu"]
         },
         {
           "key": "rev-write-a2",
@@ -2703,8 +2683,10 @@
             "id": "Katakan: berawal dari kuliah di luar negeri, saya jadi suka Jepang.",
             "en": "Say: studying abroad got me into Japan."
           },
-          "accept": ["^(?:りゅうがく|留学)をきっかけに(?:にほん)が(?:すき|好き)になりました$"],
-          "example": "留学をきっかけににほんが好きになりました",
+          "accept": [
+            "^(?:りゅうがく|留学)をきっかけに(?:にっぽん|にほん|日本)が(?:すき|好き)になりました$"
+          ],
+          "example": "留学をきっかけに日本が好きになりました",
           "words": ["study-abroad", "japan", "like-na"]
         },
         {
@@ -2715,8 +2697,8 @@
             "id": "Katakan: meski sudah memutuskan pulang, saya sedih.",
             "en": "Say: although I decided to go home, I'm sad."
           },
-          "accept": ["^(?:かえる|帰る)と(?:きめたものの)(?:さびしい|寂しい)です$"],
-          "example": "帰るときめたもののさびしいです",
+          "accept": ["^(?:かえる|帰る)と(?:きめたものの|決めたものの)(?:さびしい|寂しい)です$"],
+          "example": "帰ると決めたもののさびしいです",
           "words": ["return-v", "kimeta-mono", "lonely-a"]
         },
         {
@@ -2732,19 +2714,53 @@
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["kesshin", "koukai-regret", "yatto", "katsuyou"]
+          "words": ["jishin-conf", "kesshin", "koukai-regret", "yatto", "katsuyou"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sofu"],
+          "words": ["sokkuri"],
           "meaning": {
-            "id": "kakek (sendiri)",
-            "en": "grandfather"
+            "id": "persis sekali",
+            "en": "just like, identical"
           },
-          "choices": ["祖父", "活用", "こうかい"],
+          "choices": ["そっくり", "活用", "こうかい"],
           "answer": 0,
           "key": "review-421-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["muda"],
+          "jp": "むだ",
+          "choices": [
+            {
+              "id": "sia-sia, boros",
+              "en": "waste, futile"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
+              "id": "akhirnya (lega)",
+              "en": "at last, finally"
+            }
+          ],
+          "answer": 0,
+          "key": "review-423-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["musume"],
+          "meaning": {
+            "id": "anak perempuan",
+            "en": "daughter"
+          },
+          "choices": ["娘", "活用", "やっと"],
+          "answer": 0,
+          "key": "review-425-l04"
         },
         {
           "kind": "drill",
@@ -2761,24 +2777,46 @@
               "en": "practical use"
             },
             {
+              "id": "percaya diri",
+              "en": "confidence"
+            }
+          ],
+          "answer": 0,
+          "key": "review-427-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mottainai"],
+          "jp": "もったいない",
+          "choices": [
+            {
+              "id": "sayang sekali, mubazir",
+              "en": "wasteful, a shame"
+            },
+            {
+              "id": "pemanfaatan optimal",
+              "en": "practical use"
+            },
+            {
               "id": "tekun, antusias",
               "en": "enthusiastic"
             }
           ],
           "answer": 0,
-          "key": "review-423-l02"
+          "key": "review-422-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kekkonshiki"],
+          "words": ["sofu"],
           "meaning": {
-            "id": "pesta pernikahan",
-            "en": "wedding"
+            "id": "kakek (sendiri)",
+            "en": "grandfather"
           },
-          "choices": ["けっこんしき", "活用", "決心"],
+          "choices": ["祖父", "活用", "こうかい"],
           "answer": 0,
-          "key": "review-424-l04"
+          "key": "review-428-l04"
         },
         {
           "kind": "drill",
@@ -2800,63 +2838,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-426-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tsui"],
-          "jp": "つい",
-          "choices": [
-            {
-              "id": "tanpa sengaja, kelepasan",
-              "en": "unintentionally"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
-            }
-          ],
-          "answer": 0,
-          "key": "review-422-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shakaiteki"],
-          "meaning": {
-            "id": "sosial",
-            "en": "social"
-          },
-          "choices": ["しゃかいてき", "活用", "熱心"],
-          "answer": 0,
-          "key": "review-427-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mottainai"],
-          "jp": "もったいない",
-          "choices": [
-            {
-              "id": "sayang sekali, mubazir",
-              "en": "wasteful, a shame"
-            },
-            {
-              "id": "pemanfaatan optimal",
-              "en": "practical use"
-            },
-            {
-              "id": "rajin, serius",
-              "en": "diligent, earnest"
-            }
-          ],
-          "answer": 0,
-          "key": "review-429-l02"
+          "key": "review-430-l02"
         }
       ],
       "sessions": [
@@ -2869,14 +2851,14 @@
             "review-423-l02",
             "rev-write-b",
             "rev-match-2",
-            "review-424-l04",
-            "review-426-l02",
+            "review-425-l04",
+            "review-427-l02",
             "rev-write-a2",
             "rev-match-3",
             "review-422-l03",
             "rev-write-b2",
-            "review-427-l04",
-            "review-429-l02"
+            "review-428-l04",
+            "review-430-l02"
           ]
         }
       ]

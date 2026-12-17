@@ -232,7 +232,8 @@
             "en": "Say: of all days, the train is late when I'm in a hurry."
           },
           "accept": [
-            "^(?:いそいでいる|急いでいる)(?:ひ)にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$"
+            "^(?:いそいでいる|急いでいる)(?:ひ)にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$",
+            "^(?:いそいでいる|急いでいる)日にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$"
           ],
           "example": "急いでいるひにかぎって電車が遅れました",
           "words": ["isoideiru", "hi-day", "train", "okuremashita"]
@@ -246,7 +247,8 @@
             "en": "Say: of all days, it rains when I forget my umbrella."
           },
           "accept": [
-            "^(?:かさ|傘)を(?:わすれた|忘れた)(?:ひ)にかぎって(?:あめ|雨)が(?:ふる|降る)$"
+            "^(?:かさ|傘)を(?:わすれた|忘れた)(?:ひ)にかぎって(?:あめ|雨)が(?:ふる|降る)$",
+            "^(?:かさ|傘)を(?:わすれた|忘れた)日にかぎって(?:あめ|雨)が(?:ふる|降る)$"
           ],
           "example": "かさを忘れたひにかぎって雨が降る",
           "words": ["umbrella", "wasureta", "hi-day", "rain", "fall-v"]
@@ -259,7 +261,10 @@
             "id": "Katakan: justru di hari ujian, saya kesiangan.",
             "en": "Say: of all days, I oversleep on test day."
           },
-          "accept": ["^(?:てすと)の(?:ひ)にかぎって(?:ねぼうして|寝坊して)しまいます$"],
+          "accept": [
+            "^(?:てすと)の(?:ひ)にかぎって(?:ねぼうして|寝坊して)しまいます$",
+            "^(?:てすと)の日にかぎって(?:ねぼうして|寝坊して)しまいます$"
+          ],
           "example": "テストのひにかぎってねぼうしてしまいます",
           "words": ["test-n", "hi-day", "neboushite"]
         },
@@ -856,7 +861,7 @@
             {
               "pattern": "ni-kagirazu",
               "words": ["nagoyajou", "japanese", "foreigner", "ninki"],
-              "jp": "名古屋城はにほんじんにかぎらず外国人にも人気があります",
+              "jp": "名古屋城は日本人にかぎらず外国人にも人気があります",
               "meaning": {
                 "id": "Kastil Nagoya populer bukan hanya bagi orang Jepang, tapi juga orang asing.",
                 "en": "Nagoya Castle is popular not only with Japanese people but with foreigners too."
@@ -888,9 +893,9 @@
             "en": "Say: Nagoya Castle is popular not only with Japanese people but with foreigners too."
           },
           "accept": [
-            "^(?:なごやじょう|名古屋城)は(?:にほんじん)にかぎらず(?:がいこくじん|外国人)にも(?:にんき|人気)があります$"
+            "^(?:なごやじょう|名古屋城)は(?:にほんじん|日本人)にかぎらず(?:がいこくじん|外国人)にも(?:にんき|人気)があります$"
           ],
-          "example": "名古屋城はにほんじんにかぎらず外国人にも人気があります",
+          "example": "名古屋城は日本人にかぎらず外国人にも人気があります",
           "words": ["nagoyajou", "japanese", "foreigner", "ninki"]
         },
         {
@@ -995,7 +1000,7 @@
         {
           "key": "two-110-l05",
           "kind": "match",
-          "words": ["naratta-mono", "kesshin", "koukai-regret", "yatto"]
+          "words": ["naratta-mono", "jishin-conf", "kesshin", "koukai-regret"]
         },
         {
           "kind": "drill",
@@ -1172,7 +1177,7 @@
             "id": "Kalaupun pergi ke Tokyo, saya tidak akan lupa Kyoto.",
             "en": "Even if I go to Tokyo, I won't forget Kyoto."
           },
-          "tokens": ["東京", "へ", "いくとしても", "京都", "を", "忘れません"],
+          "tokens": ["東京", "へ", "行くとしても", "京都", "を", "忘れません"],
           "distractors": ["きぼ"],
           "key": "two-133-l06"
         },
@@ -1193,15 +1198,15 @@
           "type": "L06",
           "words": ["nagoyajou", "japanese", "foreigner", "ninki"],
           "trains": "ni-kagirazu",
-          "jp": "名古屋城はにほんじんにかぎらず外国人にも人気があります",
+          "jp": "名古屋城は日本人にかぎらず外国人にも人気があります",
           "meaning": {
             "id": "Kastil Nagoya populer bukan hanya bagi orang Jepang, tapi juga orang asing.",
             "en": "Nagoya Castle is popular not only with Japanese people but with foreigners too."
           },
           "decoys": [
             {
-              "id": "tingkat, kadar",
-              "en": "degree, extent"
+              "id": "warga negara, rakyat",
+              "en": "citizens"
             }
           ],
           "key": "two-134-l06j"
@@ -1475,7 +1480,7 @@
                 {
                   "pattern": "ni-kagirazu",
                   "words": ["nagoyajou", "japanese", "foreigner", "ninki"],
-                  "jp": "名古屋城はにほんじんにかぎらず外国人にも人気があります",
+                  "jp": "名古屋城は日本人にかぎらず外国人にも人気があります",
                   "meaning": {
                     "id": "Kastil Nagoya populer bukan hanya bagi orang Jepang, tapi juga orang asing.",
                     "en": "Nagoya Castle is popular not only with Japanese people but with foreigners too."
@@ -1621,7 +1626,10 @@
             "id": "Katakan: justru di hari ujian, saya kesiangan.",
             "en": "Say: of all days, I oversleep on test day."
           },
-          "accept": ["^(?:てすと)の(?:ひ)にかぎって(?:ねぼうして|寝坊して)しまいます$"],
+          "accept": [
+            "^(?:てすと)の(?:ひ)にかぎって(?:ねぼうして|寝坊して)しまいます$",
+            "^(?:てすと)の日にかぎって(?:ねぼうして|寝坊して)しまいます$"
+          ],
           "example": "テストのひにかぎってねぼうしてしまいます",
           "words": ["test-n", "hi-day", "neboushite"]
         },
@@ -1732,8 +1740,8 @@
             "id": "Meski sudah memutuskan pulang, saya sedih.",
             "en": "Although I decided to go home, I'm sad."
           },
-          "tokens": ["帰る", "と", "きめたものの", "さびしい", "です"],
-          "distractors": ["いみん"],
+          "tokens": ["帰る", "と", "決めたものの", "さびしい", "です"],
+          "distractors": ["国境"],
           "key": "three-217-l06"
         },
         {
@@ -1751,7 +1759,7 @@
         {
           "key": "three-263-l05",
           "kind": "match",
-          "words": ["shujinkou", "youyaku", "kagakuteki", "nagoya"]
+          "words": ["jijitsu", "shujinkou", "youyaku", "kagakuteki"]
         },
         {
           "kind": "drill",
@@ -1771,8 +1779,8 @@
             "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
             "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
           },
-          "tokens": ["京ことば", "を", "ならったものの", "分からない", "ことが", "多い", "です"],
-          "distractors": ["いみん"],
+          "tokens": ["京ことば", "を", "習ったものの", "分からない", "ことが", "多い", "です"],
+          "distractors": ["急いでいる"],
           "key": "three-234-l06"
         },
         {
@@ -1814,8 +1822,8 @@
             "id": "Begitu tiba di penginapan, saya langsung menghubungi.",
             "en": "I'll get in touch as soon as I reach the inn."
           },
-          "tokens": ["旅館", "に", "つきしだい", "れんらくします"],
-          "distractors": ["程度"],
+          "tokens": ["旅館", "に", "着きしだい", "れんらくします"],
+          "distractors": ["こくせき"],
           "key": "three-236-l06"
         },
         {
@@ -1845,15 +1853,15 @@
           "type": "L06",
           "words": ["return-v", "kimeta-mono", "lonely-a"],
           "trains": "monono",
-          "jp": "帰るときめたもののさびしいです",
+          "jp": "帰ると決めたもののさびしいです",
           "meaning": {
             "id": "Meski sudah memutuskan pulang, saya sedih.",
             "en": "Although I decided to go home, I'm sad."
           },
           "decoys": [
             {
-              "id": "imigrasi, imigran",
-              "en": "immigration, immigrant"
+              "id": "perbatasan negara",
+              "en": "national border"
             }
           ],
           "key": "three-237-l06j"
@@ -1879,29 +1887,29 @@
             "id": "Begitu kerja selesai, saya langsung pulang.",
             "en": "I'll head home as soon as work is done."
           },
-          "tokens": ["仕事", "が", "おわりしだい", "帰ります"],
+          "tokens": ["仕事", "が", "終わりしだい", "帰ります"],
           "distractors": ["いみん"],
           "key": "three-272-l06"
         },
         {
           "key": "three-284-l05",
           "kind": "match",
-          "words": ["kagakuteki", "nagoya", "touchaku", "henkou"]
+          "words": ["youyaku", "kagakuteki", "nagoya", "touchaku"]
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kyoukotoba", "naratta-mono", "wakaranai", "many-a"],
           "trains": "monono",
-          "jp": "京ことばをならったものの分からないことが多いです",
+          "jp": "京ことばを習ったものの分からないことが多いです",
           "meaning": {
             "id": "Meski sudah belajar dialek Kyoto, masih banyak yang tidak saya pahami.",
             "en": "Although I learned the Kyoto dialect, there's a lot I don't get."
           },
           "decoys": [
             {
-              "id": "imigrasi, imigran",
-              "en": "immigration, immigrant"
+              "id": "sedang buru-buru",
+              "en": "in a hurry"
             }
           ],
           "key": "three-273-l06j"
@@ -1958,15 +1966,15 @@
           "type": "L06",
           "words": ["ryokan", "tsuki-shidai", "contact-masu"],
           "trains": "shidai",
-          "jp": "旅館につきしだいれんらくします",
+          "jp": "旅館に着きしだいれんらくします",
           "meaning": {
             "id": "Begitu tiba di penginapan, saya langsung menghubungi.",
             "en": "I'll get in touch as soon as I reach the inn."
           },
           "decoys": [
             {
-              "id": "tingkat, kadar",
-              "en": "degree, extent"
+              "id": "kewarganegaraan",
+              "en": "nationality"
             }
           ],
           "key": "three-275-l06j"
@@ -2159,7 +2167,8 @@
             "en": "Say: of all days, the train is late when I'm in a hurry."
           },
           "accept": [
-            "^(?:いそいでいる|急いでいる)(?:ひ)にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$"
+            "^(?:いそいでいる|急いでいる)(?:ひ)にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$",
+            "^(?:いそいでいる|急いでいる)日にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$"
           ],
           "example": "急いでいるひにかぎって電車が遅れました",
           "words": ["isoideiru", "hi-day", "train", "okuremashita"]
@@ -2173,9 +2182,9 @@
             "en": "Say: Nagoya Castle is popular not only with Japanese people but with foreigners too."
           },
           "accept": [
-            "^(?:なごやじょう|名古屋城)は(?:にほんじん)にかぎらず(?:がいこくじん|外国人)にも(?:にんき|人気)があります$"
+            "^(?:なごやじょう|名古屋城)は(?:にほんじん|日本人)にかぎらず(?:がいこくじん|外国人)にも(?:にんき|人気)があります$"
           ],
-          "example": "名古屋城はにほんじんにかぎらず外国人にも人気があります",
+          "example": "名古屋城は日本人にかぎらず外国人にも人気があります",
           "words": ["nagoyajou", "japanese", "foreigner", "ninki"]
         },
         {
@@ -2187,7 +2196,8 @@
             "en": "Say: of all days, it rains when I forget my umbrella."
           },
           "accept": [
-            "^(?:かさ|傘)を(?:わすれた|忘れた)(?:ひ)にかぎって(?:あめ|雨)が(?:ふる|降る)$"
+            "^(?:かさ|傘)を(?:わすれた|忘れた)(?:ひ)にかぎって(?:あめ|雨)が(?:ふる|降る)$",
+            "^(?:かさ|傘)を(?:わすれた|忘れた)日にかぎって(?:あめ|雨)が(?:ふる|降る)$"
           ],
           "example": "かさを忘れたひにかぎって雨が降る",
           "words": ["umbrella", "wasureta", "hi-day", "rain", "fall-v"]
@@ -2331,7 +2341,7 @@
         {
           "key": "four-369-l05",
           "kind": "match",
-          "words": ["kakei", "kanpeki", "sokkuri", "musume"]
+          "words": ["shinken", "koukoku", "kekkou", "setsuyaku"]
         },
         {
           "kind": "drill",
@@ -2533,7 +2543,8 @@
             "en": "Say: of all days, it rains when I forget my umbrella."
           },
           "accept": [
-            "^(?:かさ|傘)を(?:わすれた|忘れた)(?:ひ)にかぎって(?:あめ|雨)が(?:ふる|降る)$"
+            "^(?:かさ|傘)を(?:わすれた|忘れた)(?:ひ)にかぎって(?:あめ|雨)が(?:ふる|降る)$",
+            "^(?:かさ|傘)を(?:わすれた|忘れた)日にかぎって(?:あめ|雨)が(?:ふる|降る)$"
           ],
           "example": "かさを忘れたひにかぎって雨が降る",
           "words": ["umbrella", "wasureta", "hi-day", "rain", "fall-v"]
@@ -2741,7 +2752,10 @@
             "id": "Katakan: justru di hari ujian, saya kesiangan.",
             "en": "Say: of all days, I oversleep on test day."
           },
-          "accept": ["^(?:てすと)の(?:ひ)にかぎって(?:ねぼうして|寝坊して)しまいます$"],
+          "accept": [
+            "^(?:てすと)の(?:ひ)にかぎって(?:ねぼうして|寝坊して)しまいます$",
+            "^(?:てすと)の日にかぎって(?:ねぼうして|寝坊して)しまいます$"
+          ],
           "example": "テストのひにかぎってねぼうしてしまいます",
           "words": ["test-n", "hi-day", "neboushite"]
         },
@@ -2768,7 +2782,8 @@
             "en": "Say: of all days, the train is late when I'm in a hurry."
           },
           "accept": [
-            "^(?:いそいでいる|急いでいる)(?:ひ)にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$"
+            "^(?:いそいでいる|急いでいる)(?:ひ)にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$",
+            "^(?:いそいでいる|急いでいる)日にかぎって(?:でんしゃ|電車)が(?:おくれました|遅れました)$"
           ],
           "example": "急いでいるひにかぎって電車が遅れました",
           "words": ["isoideiru", "hi-day", "train", "okuremashita"]
@@ -2782,9 +2797,9 @@
             "en": "Say: Nagoya Castle is popular not only with Japanese people but with foreigners too."
           },
           "accept": [
-            "^(?:なごやじょう|名古屋城)は(?:にほんじん)にかぎらず(?:がいこくじん|外国人)にも(?:にんき|人気)があります$"
+            "^(?:なごやじょう|名古屋城)は(?:にほんじん|日本人)にかぎらず(?:がいこくじん|外国人)にも(?:にんき|人気)があります$"
           ],
-          "example": "名古屋城はにほんじんにかぎらず外国人にも人気があります",
+          "example": "名古屋城は日本人にかぎらず外国人にも人気があります",
           "words": ["nagoyajou", "japanese", "foreigner", "ninki"]
         },
         {

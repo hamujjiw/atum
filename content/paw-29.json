@@ -343,24 +343,24 @@
           "kind": "write",
           "target": "jouzu",
           "prompt": {
-            "id": "Bilang ayahmu bekerja di perusahaan.",
-            "en": "Say your father works at a company."
+            "id": "Bilang ayahmu pandai memasak.",
+            "en": "Say your father is good at cooking."
           },
-          "accept": ["^(?:ちち)は(?:かいしゃ|会社)で(?:はたらきます|働きます)$"],
-          "example": "ちちはかいしゃで働きます",
-          "words": ["father", "company", "work-masu"]
+          "accept": ["^(?:ちち|父)は(?:りょうり|料理)が(?:じょうず|上手)です$"],
+          "example": "父は料理が上手です",
+          "words": ["father", "cooking", "skilled"]
         },
         {
           "key": "manager-guided",
           "kind": "write",
           "target": "jouzu",
           "prompt": {
-            "id": "Bilang kepala tokonya sibuk setiap hari.",
-            "en": "Say the shop manager is busy every day."
+            "id": "Bilang kepala tokonya pandai bahasa Inggris.",
+            "en": "Say the shop manager is good at English."
           },
-          "accept": ["^(?:てんちょう|店長)は(?:まいにち|毎日)(?:いそがしい|忙しい)です$"],
-          "example": "店長は毎日忙しいです",
-          "words": ["manager", "every-day", "busy"]
+          "accept": ["^(?:てんちょう|店長)は(?:えいご|英語)が(?:じょうず|上手)です$"],
+          "example": "店長はえいごが上手です",
+          "words": ["manager", "english-lang", "skilled"]
         },
         {
           "key": "staff-words",
@@ -446,8 +446,8 @@
             "id": "Ayah saya bekerja di perusahaan.",
             "en": "My father works at a company."
           },
-          "tokens": ["ちち", "は", "かいしゃ", "で", "働きます"],
-          "distractors": ["ふくろ"],
+          "tokens": ["父", "は", "かいしゃ", "で", "働きます"],
+          "distractors": ["店長"],
           "key": "one-02-l06"
         },
         {
@@ -664,15 +664,15 @@
           "kind": "drill",
           "type": "L06",
           "words": ["father", "company", "work-masu"],
-          "jp": "ちちはかいしゃで働きます",
+          "jp": "父はかいしゃで働きます",
           "meaning": {
             "id": "Ayah saya bekerja di perusahaan.",
             "en": "My father works at a company."
           },
           "decoys": [
             {
-              "id": "tamu, pelanggan",
-              "en": "customer, guest"
+              "id": "kepala toko, manajer",
+              "en": "shop manager"
             }
           ],
           "key": "one-38-l06j"
@@ -2648,7 +2648,10 @@
             "en": "Say you are not very good at Japanese yet."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:にほんご|日本語)が(?:あまり)(?:じょうず|上手)じゃないです$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:にほんご|日本語)が(?:まだ)?(?:あまり)(?:じょうず|上手)じゃないです$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:にほんご|日本語)が(?:まだ)?(?:あまり)(?:じょうず|上手)ではないです$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:にほんご|日本語)が(?:まだ)?(?:あまり)(?:じょうず|上手)じゃありません$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:にほんご|日本語)が(?:まだ)?(?:あまり)(?:じょうず|上手)ではありません$"
           ],
           "example": "日本語があまり上手じゃないです",
           "words": ["self", "japanese-lang", "not-much", "skilled"]
@@ -3178,12 +3181,12 @@
           "kind": "write",
           "target": "jouzu",
           "prompt": {
-            "id": "Bilang hobimu adalah musik.",
-            "en": "Say your hobby is music."
+            "id": "Bilang kakak laki-lakimu pandai bermain tenis.",
+            "en": "Say your older brother is good at tennis."
           },
-          "accept": ["^(?:わたし|ぼく|僕|私)の(?:しゅみ|趣味)は(?:おんがく|音楽)です$"],
-          "example": "私のしゅみは音楽です",
-          "words": ["self", "hobby", "music"]
+          "accept": ["^(?:あに|兄)は(?:てにす)が(?:じょうず|上手)です$"],
+          "example": "あにはテニスが上手です",
+          "words": ["older-brother", "tennis", "skilled"]
         },
         {
           "key": "palm-desuga",
@@ -3361,10 +3364,10 @@
           "kind": "drill",
           "type": "L02",
           "words": ["yesterday", "rain"],
-          "trains": "janakatta",
-          "choiceTrains": ["i-past", "deshita"],
-          "jp": "きのうは雨じゃなかったです",
-          "choices": ["きのうは雨じゃなかったです", "きのうは暑かったです", "きのうは雨でしたか"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "deshita"],
+          "jp": "きのうは雨でしたか",
+          "choices": ["きのうは雨でしたか", "きのうは休みでした", "きのうは雨でした"],
           "answer": 0,
           "key": "palm-541-l02j"
         },

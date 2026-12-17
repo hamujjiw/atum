@@ -419,8 +419,10 @@
             "id": "Bilang kalau sudah sampai di Okayama, kamu akan mengabari.",
             "en": "Say once you arrive in Okayama, you will contact them."
           },
-          "accept": ["^(?:おかやま|岡山)に(?:ついたら|着いたら)(?:れんらくします|連絡します)ね$"],
-          "example": "岡山に着いたられんらくしますね",
+          "accept": [
+            "^(?:おかやま|岡山)に(?:ついたら|着いたら)(?:れんらくします|連絡します)(?:ね)?$"
+          ],
+          "example": "岡山に着いたられんらくします",
           "words": ["okayama", "arrive-tara", "contact-masu"]
         },
         {
@@ -614,15 +616,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["tomorrow", "cold-weather", "deshou"],
-          "trains": "deshou-q",
+          "words": ["friend", "kyoto", "go-v", "say-mashita"],
+          "trains": "to-iu",
           "meaning": {
-            "id": "Besok juga dingin, kan?",
-            "en": "It will be cold tomorrow too, right?"
+            "id": "Teman bilang dia akan pergi ke Kyoto.",
+            "en": "My friend said they are going to Kyoto."
           },
-          "before": "明日も寒い",
-          "after": "？",
-          "choices": ["でしょう", "だでしょう", "なでしょう"],
+          "before": "友だちはきょうとへ行く",
+          "after": "",
+          "choices": ["といいました", "だといいました", "なといいました"],
           "answer": 0,
           "key": "one-17-l09"
         },
@@ -862,8 +864,8 @@
               "en": "after eating"
             },
             {
-              "id": "kalau sudah sampai",
-              "en": "when/if arriving"
+              "id": "tidak senggang (biasa)",
+              "en": "not free (plain)"
             }
           ],
           "answer": 0,
@@ -945,7 +947,7 @@
             "id": "kalau senggang",
             "en": "if free"
           },
-          "choices": ["ひまだったら", "食べたら", "着いたら"],
+          "choices": ["ひまだったら", "食べたら", "ひまじゃない"],
           "answer": 0,
           "key": "one-86-l04"
         },
@@ -1360,7 +1362,8 @@
             "en": "Say even if it rains, you will go to Okayama."
           },
           "accept": [
-            "^(?:あめ|雨)が(?:ふっても|降っても)(?:おかやま|岡山)へ(?:いきます|行きます)$"
+            "^(?:あめ|雨)が(?:ふっても|降っても)(?:おかやま|岡山)へ(?:いきます|行きます)$",
+            "^(?:あめ|雨)が(?:ふっても|降っても)(?:おかやま|岡山)に(?:いきます|行きます)$"
           ],
           "example": "雨が降っても岡山へ行きます",
           "words": ["rain", "rain-temo", "okayama", "go-masu"]
@@ -2023,9 +2026,9 @@
             "en": "Say in Okayama you will do your best for a new dream."
           },
           "accept": [
-            "^(?:おかやま|岡山)で(?:あたらしい|新しい)(?:ゆめ|夢)に(?:がんばります|頑張ります)$"
+            "^(?:おかやま|岡山)で(?:あたらしい|新しい)(?:ゆめ|夢)のために(?:がんばります|頑張ります)$"
           ],
-          "example": "岡山で新しいゆめにがんばります",
+          "example": "岡山で新しいゆめのためにがんばります",
           "words": ["okayama", "new", "dream-n", "effort-masu"]
         },
         {
@@ -2305,8 +2308,8 @@
               "en": "after eating"
             },
             {
-              "id": "kalau sudah sampai",
-              "en": "when/if arriving"
+              "id": "tidak senggang (biasa)",
+              "en": "not free (plain)"
             }
           ],
           "answer": 0,
@@ -2346,7 +2349,7 @@
           "words": ["hiroshima", "friend", "various", "teach-te", "thanks-past"],
           "trains": "hiroshima-bye",
           "meaning": {
-            "id": "Teman Hiroshima, makasih sudah ajari banyak hal.",
+            "id": "Teman Hiroshima, terima kasih sudah mengajari banyak hal.",
             "en": "Hiroshima friends, thank you for teaching me so much."
           },
           "tokens": [
@@ -2808,7 +2811,7 @@
             "id": "tidak enak (biasa)",
             "en": "not tasty (plain)"
           },
-          "choices": ["おいしくない", "忙しくない", "おいしかった"],
+          "choices": ["美味しくない", "忙しくない", "美味しかった"],
           "answer": 0,
           "key": "four-393-l04"
         },
@@ -2903,8 +2906,8 @@
             "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
             "en": "My younger sister said she will study abroad in Japan."
           },
-          "tokens": ["いもうと", "は", "にほん", "へ", "りゅうがく", "すると", "言いました"],
-          "distractors": ["火"],
+          "tokens": ["妹", "は", "日本", "へ", "りゅうがく", "すると", "言いました"],
+          "distractors": ["着いたら"],
           "key": "four-417-l06"
         },
         {
@@ -2972,8 +2975,9 @@
             "id": "Saya memberi buket bunga kepada ibu.",
             "en": "I gave a bouquet of flowers to my mother."
           },
-          "tokens": ["私", "は母に", "はなたば", "を", "あげました"],
+          "tokens": ["私", "は", "母", "に", "はなたば", "を", "あげました"],
           "distractors": ["れんらく"],
+          "alternatives": [["私", "は", "はなたば", "を", "母", "に", "あげました"]],
           "key": "four-419-l06"
         },
         {
@@ -3142,8 +3146,10 @@
             "id": "Bilang sesudah makan, ayo berangkat.",
             "en": "Say after eating, let us go."
           },
-          "accept": ["^(?:ごはん|ご飯|御飯)を(?:たべたら|食べたら)(?:いきましょう|行きましょう)$"],
-          "example": "ご飯を食べたら行きましょう",
+          "accept": [
+            "^(?:(?:ごはん|ご飯|御飯)を)?(?:たべたら|食べたら)(?:いきましょう|行きましょう)$"
+          ],
+          "example": "食べたら行きましょう",
           "words": ["meal", "eat-tara", "go-mashou"]
         },
         {
@@ -3154,7 +3160,10 @@
             "id": "Bilang walaupun dingin, kamu ingin pergi ke laut.",
             "en": "Say even if it is cold, you want to go to the sea."
           },
-          "accept": ["^(?:さむくても|寒くても)(?:うみ|海)へ(?:いきたい|行きたい)です$"],
+          "accept": [
+            "^(?:さむくても|寒くても)(?:うみ|海)へ(?:いきたい|行きたい)です$",
+            "^(?:さむくても|寒くても)(?:うみ|海)に(?:いきたい|行きたい)です$"
+          ],
           "example": "寒くても海へ行きたいです",
           "words": ["cold-temo", "sea", "go-tai"]
         },
@@ -3309,13 +3318,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "father", "camera", "receive-mashita"],
+          "words": ["mother", "receive-mashita"],
           "trains": "give-receive",
           "meaning": {
-            "id": "Saya menerima kamera dari ayah.",
-            "en": "I received a camera from my father."
+            "id": "Saya menerimanya dari ibu.",
+            "en": "I received it from my mother."
           },
-          "tokens": ["私", "は父に", "カメラ", "を", "もらいました"],
+          "tokens": ["母", "に", "もらいました"],
           "distractors": ["もし"],
           "key": "palm-462-l06"
         },
@@ -3378,15 +3387,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "chocolate", "give-masu"],
+          "words": ["self", "father", "camera", "receive-mashita"],
           "trains": "give-receive",
           "meaning": {
-            "id": "Saya memberi cokelat kepada teman.",
-            "en": "I give chocolate to my friend."
+            "id": "Saya menerima kamera dari ayah.",
+            "en": "I received a camera from my father."
           },
-          "tokens": ["友だち", "に", "チョコレート", "を", "あげます"],
-          "distractors": ["土"],
-          "alternatives": [["チョコレート", "を", "友だち", "に", "あげます"]],
+          "tokens": ["私", "は", "父", "に", "カメラ", "を", "もらいました"],
+          "distractors": ["もし"],
+          "alternatives": [["私", "は", "カメラ", "を", "父", "に", "もらいました"]],
           "key": "palm-463-l06"
         }
       ],
@@ -3426,8 +3435,10 @@
             "id": "Bilang kalau sudah sampai di Okayama, kamu akan mengabari.",
             "en": "Say once you arrive in Okayama, you will contact them."
           },
-          "accept": ["^(?:おかやま|岡山)に(?:ついたら|着いたら)(?:れんらくします|連絡します)ね$"],
-          "example": "岡山に着いたられんらくしますね",
+          "accept": [
+            "^(?:おかやま|岡山)に(?:ついたら|着いたら)(?:れんらくします|連絡します)(?:ね)?$"
+          ],
+          "example": "岡山に着いたられんらくします",
           "words": ["okayama", "arrive-tara", "contact-masu"]
         },
         {
@@ -3439,7 +3450,8 @@
             "en": "Say even if it rains, you will go to Okayama."
           },
           "accept": [
-            "^(?:あめ|雨)が(?:ふっても|降っても)(?:おかやま|岡山)へ(?:いきます|行きます)$"
+            "^(?:あめ|雨)が(?:ふっても|降っても)(?:おかやま|岡山)へ(?:いきます|行きます)$",
+            "^(?:あめ|雨)が(?:ふっても|降っても)(?:おかやま|岡山)に(?:いきます|行きます)$"
           ],
           "example": "雨が降っても岡山へ行きます",
           "words": ["rain", "rain-temo", "okayama", "go-masu"]
@@ -3453,9 +3465,9 @@
             "en": "Say in Okayama you will do your best for a new dream."
           },
           "accept": [
-            "^(?:おかやま|岡山)で(?:あたらしい|新しい)(?:ゆめ|夢)に(?:がんばります|頑張ります)$"
+            "^(?:おかやま|岡山)で(?:あたらしい|新しい)(?:ゆめ|夢)のために(?:がんばります|頑張ります)$"
           ],
-          "example": "岡山で新しいゆめにがんばります",
+          "example": "岡山で新しいゆめのためにがんばります",
           "words": ["okayama", "new", "dream-n", "effort-masu"]
         },
         {
@@ -3572,15 +3584,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
-          "trains": "te-ageru-morau",
+          "words": ["friend", "chocolate", "give-masu"],
+          "trains": "give-receive",
           "meaning": {
-            "id": "Saya meminjamkan payung kepada teman.",
-            "en": "I lent an umbrella to my friend."
+            "id": "Saya memberi cokelat kepada teman.",
+            "en": "I give chocolate to my friend."
           },
-          "tokens": ["私", "は", "友だち", "に", "かさ", "を", "貸して", "あげました"],
-          "distractors": ["火"],
-          "alternatives": [["私", "は", "かさ", "を", "友だち", "に", "貸して", "あげました"]],
+          "tokens": ["友だち", "に", "チョコレート", "を", "あげます"],
+          "distractors": ["土"],
+          "alternatives": [["チョコレート", "を", "友だち", "に", "あげます"]],
           "key": "review-493-l06"
         },
         {
@@ -3599,7 +3611,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["not-tasty-plain"],
-          "jp": "おいしくない",
+          "jp": "美味しくない",
           "choices": [
             {
               "id": "tidak enak (biasa)",
@@ -3610,7 +3622,7 @@
               "en": "not busy (plain)"
             },
             {
-              "id": "dulu enak (biasa)",
+              "id": "enak (lampau biasa)",
               "en": "was delicious (plain)"
             }
           ],
@@ -3642,15 +3654,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"],
+          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
           "trains": "te-ageru-morau",
           "meaning": {
-            "id": "Saya diajari kanji oleh guru.",
-            "en": "I had the teacher teach me kanji."
+            "id": "Saya meminjamkan payung kepada teman.",
+            "en": "I lent an umbrella to my friend."
           },
-          "tokens": ["私", "は", "先生", "に", "かんじ", "を", "おしえて", "もらいました"],
-          "distractors": ["岡山"],
-          "alternatives": [["私", "は", "かんじ", "を", "先生", "に", "おしえて", "もらいました"]],
+          "tokens": ["私", "は", "友だち", "に", "かさ", "を", "貸して", "あげました"],
+          "distractors": ["火"],
+          "alternatives": [["私", "は", "かさ", "を", "友だち", "に", "貸して", "あげました"]],
           "key": "review-497-l06"
         },
         {

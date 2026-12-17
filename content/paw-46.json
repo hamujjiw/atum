@@ -152,7 +152,8 @@
         "id": "membawa (bentuk て)",
         "en": "carry (て-form)"
       },
-      "spellings": ["持って"]
+      "spellings": ["持って"],
+      "form": true
     },
     {
       "key": "buy-te",
@@ -161,7 +162,8 @@
         "id": "membeli (bentuk て)",
         "en": "buy (て-form)"
       },
-      "spellings": ["買って"]
+      "spellings": ["買って"],
+      "form": true
     },
     {
       "key": "make-te",
@@ -170,7 +172,8 @@
         "id": "membuat (bentuk て)",
         "en": "make (て-form)"
       },
-      "spellings": ["作って"]
+      "spellings": ["作って"],
+      "form": true
     },
     {
       "key": "send-te",
@@ -179,7 +182,8 @@
         "id": "mengirim (bentuk て)",
         "en": "send (て-form)"
       },
-      "spellings": ["送って"]
+      "spellings": ["送って"],
+      "form": true
     },
     {
       "key": "guide-te",
@@ -188,7 +192,8 @@
         "id": "memandu (bentuk て)",
         "en": "guide (て-form)"
       },
-      "spellings": ["案内して"]
+      "spellings": ["案内して"],
+      "form": true
     },
     {
       "key": "thanks-past",
@@ -418,8 +423,10 @@
             "id": "Bilang kamu memberi buket bunga kepada ibu.",
             "en": "Say you gave a bouquet of flowers to your mother."
           },
-          "accept": ["^(?:わたし|ぼく|僕|私)は(?:はは|母)に(?:はなたば|花束)を(?:あげました)$"],
-          "example": "私は母にはなたばをあげました",
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:はは|母)に(?:はなたば|花束)を(?:あげました)$"
+          ],
+          "example": "母にはなたばをあげました",
           "words": ["self", "mother", "flower-bouquet", "give-mashita"]
         },
         {
@@ -1097,16 +1104,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
           "trains": "give-receive",
           "meaning": {
-            "id": "Dari siapa kamu menerima syal ini?",
-            "en": "Who did you receive this scarf from?"
+            "id": "Saya memberi buket bunga kepada ibu.",
+            "en": "I gave a bouquet of flowers to my mother."
           },
-          "tokens": ["だれ", "に", "この", "マフラー", "を", "もらいました", "か"],
-          "distractors": ["あげました"],
-          "alternatives": [["この", "マフラー", "を", "だれ", "に", "もらいました", "か"]],
-          "key": "one-128-l06"
+          "tokens": ["私", "は", "母", "に", "はなたば", "を", "あげました"],
+          "distractors": ["もらいます"],
+          "alternatives": [["私", "は", "はなたば", "を", "母", "に", "あげました"]],
+          "key": "one-126-l06"
         }
       ],
       "sessions": [
@@ -1219,7 +1226,7 @@
             "gr-give-guided",
             "one-122-l06",
             "one-124-l04",
-            "one-128-l06",
+            "one-126-l06",
             "gr-kure-guided",
             "gr-listen"
           ]
@@ -1293,9 +1300,9 @@
             "en": "Say you lent an umbrella to your friend."
           },
           "accept": [
-            "^(?:わたし|ぼく|僕|私)は(?:ともだち|友だち|友達)に(?:かさ|傘)を(?:かして|貸して)(?:あげました)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ともだち|友だち|友達)に(?:かさ|傘)を(?:かして|貸して)(?:あげました)$"
           ],
-          "example": "私は友だちにかさを貸してあげました",
+          "example": "友だちにかさを貸してあげました",
           "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"]
         },
         {
@@ -1307,9 +1314,9 @@
             "en": "Say you had the teacher teach you kanji."
           },
           "accept": [
-            "^(?:わたし|ぼく|僕|私)は(?:せんせい|先生)に(?:かんじ|漢字)を(?:おしえて|教えて)(?:もらいました)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:せんせい|先生)に(?:かんじ|漢字)を(?:おしえて|教えて)(?:もらいました)$"
           ],
-          "example": "私は先生にかんじをおしえてもらいました",
+          "example": "先生にかんじをおしえてもらいました",
           "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"]
         },
         {
@@ -1403,15 +1410,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
-          "trains": "give-receive",
+          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
+          "trains": "te-ageru-morau",
           "meaning": {
-            "id": "Saya memberi buket bunga kepada ibu.",
-            "en": "I gave a bouquet of flowers to my mother."
+            "id": "Saya meminjamkan payung kepada teman.",
+            "en": "I lent an umbrella to my friend."
           },
-          "tokens": ["私", "は母に", "はなたば", "を", "あげました"],
-          "distractors": ["マフラー"],
-          "key": "two-171-l06"
+          "tokens": ["私", "は", "友だち", "に", "かさ", "を", "貸して", "あげました"],
+          "distractors": ["あげる"],
+          "alternatives": [["私", "は", "かさ", "を", "友だち", "に", "貸して", "あげました"]],
+          "key": "two-161-l06"
         },
         {
           "kind": "drill",
@@ -1472,16 +1480,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "chocolate", "give-masu"],
+          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
           "trains": "give-receive",
           "meaning": {
-            "id": "Saya memberi cokelat kepada teman.",
-            "en": "I give chocolate to my friend."
+            "id": "Dari siapa kamu menerima syal ini?",
+            "en": "Who did you receive this scarf from?"
           },
-          "tokens": ["友だち", "に", "チョコレート", "を", "あげます"],
-          "distractors": ["もらう"],
-          "alternatives": [["チョコレート", "を", "友だち", "に", "あげます"]],
-          "key": "two-181-l06"
+          "tokens": ["だれ", "に", "この", "マフラー", "を", "もらいました", "か"],
+          "distractors": ["はなたば"],
+          "alternatives": [["この", "マフラー", "を", "だれ", "に", "もらいました", "か"]],
+          "key": "two-171-l06"
         },
         {
           "kind": "drill",
@@ -1506,31 +1514,9 @@
           "key": "two-182-l02"
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["carry-te"],
-          "jp": "持って",
-          "choices": [
-            {
-              "id": "membawa (bentuk て)",
-              "en": "carry (て-form)"
-            },
-            {
-              "id": "buket bunga",
-              "en": "bouquet of flowers"
-            },
-            {
-              "id": "syal",
-              "en": "scarf"
-            }
-          ],
-          "answer": 0,
-          "key": "two-184-l03"
-        },
-        {
-          "key": "two-186-l05",
+          "key": "two-184-l05",
           "kind": "match",
-          "words": ["glad-v", "various", "chocolate", "scarf-n"]
+          "words": ["glad-v", "carry-te", "various", "chocolate"]
         },
         {
           "kind": "drill",
@@ -1542,33 +1528,7 @@
           },
           "choices": ["くれました", "よろこびました", "なりました"],
           "answer": 0,
-          "key": "two-201-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
-          "trains": "te-ageru-morau",
-          "meaning": {
-            "id": "Saya meminjamkan payung kepada teman.",
-            "en": "I lent an umbrella to my friend."
-          },
-          "tokens": ["私", "は", "友だち", "に", "かさ", "を", "貸して", "あげました"],
-          "distractors": ["あげる"],
-          "alternatives": [["私", "は", "かさ", "を", "友だち", "に", "貸して", "あげました"]],
-          "key": "two-187-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["guide-v"],
-          "meaning": {
-            "id": "memandu, menemani berkeliling",
-            "en": "to guide, to show around"
-          },
-          "choices": ["案内する", "あげる", "なる"],
-          "answer": 0,
-          "key": "two-183-l04"
+          "key": "two-199-l04"
         },
         {
           "kind": "drill",
@@ -1582,19 +1542,19 @@
           "tokens": ["私", "は", "先生", "に", "かんじ", "を", "おしえて", "もらいました"],
           "distractors": ["よろこぶ"],
           "alternatives": [["私", "は", "かんじ", "を", "先生", "に", "おしえて", "もらいました"]],
-          "key": "two-189-l06"
+          "key": "two-185-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["carry-te"],
+          "words": ["guide-v"],
           "meaning": {
-            "id": "membawa (bentuk て)",
-            "en": "carry (て-form)"
+            "id": "memandu, menemani berkeliling",
+            "en": "to guide, to show around"
           },
-          "choices": ["持って", "はなたば", "マフラー"],
+          "choices": ["案内する", "あげる", "なる"],
           "answer": 0,
-          "key": "two-185-l04"
+          "key": "two-183-l04"
         },
         {
           "kind": "drill",
@@ -1612,7 +1572,7 @@
               "en": "to receive"
             }
           ],
-          "key": "two-188-l06j"
+          "key": "two-186-l06j"
         },
         {
           "kind": "drill",
@@ -1622,9 +1582,34 @@
             "id": "rusak (mesin)",
             "en": "breakdown, out of order"
           },
-          "choices": ["こしょう", "持って", "チョコレート"],
+          "choices": ["こしょう", "はなたば", "音"],
           "answer": 0,
-          "key": "two-204-l04"
+          "key": "two-202-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mother", "receive-mashita"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Saya menerimanya dari ibu.",
+            "en": "I received it from my mother."
+          },
+          "tokens": ["母", "に", "もらいました"],
+          "distractors": ["案内する"],
+          "key": "two-187-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["crosswalk"],
+          "meaning": {
+            "id": "penyeberangan jalan",
+            "en": "crosswalk"
+          },
+          "choices": ["おうだんほどう", "はなたば", "チョコレート"],
+          "answer": 0,
+          "key": "two-205-l04"
         },
         {
           "kind": "drill",
@@ -1642,19 +1627,33 @@
               "en": "to guide, to show around"
             }
           ],
-          "key": "two-190-l06j"
+          "key": "two-188-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["crosswalk"],
+          "words": ["bridge-n"],
           "meaning": {
-            "id": "penyeberangan jalan",
-            "en": "crosswalk"
+            "id": "jembatan",
+            "en": "bridge"
           },
-          "choices": ["おうだんほどう", "持って", "マフラー"],
+          "choices": ["橋", "はなたば", "こしょう"],
           "answer": 0,
-          "key": "two-207-l04"
+          "key": "two-208-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "father", "camera", "receive-mashita"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Saya menerima kamera dari ayah.",
+            "en": "I received a camera from my father."
+          },
+          "tokens": ["私", "は", "父", "に", "カメラ", "を", "もらいました"],
+          "distractors": ["案内する"],
+          "alternatives": [["私", "は", "カメラ", "を", "父", "に", "もらいました"]],
+          "key": "two-189-l06"
         },
         {
           "kind": "drill",
@@ -1693,8 +1692,8 @@
               "en": "send (て-form)"
             },
             {
-              "id": "buket bunga",
-              "en": "bouquet of flowers"
+              "id": "membeli (bentuk て)",
+              "en": "buy (て-form)"
             }
           ],
           "answer": 0,
@@ -1715,8 +1714,8 @@
               "en": "make (て-form)"
             },
             {
-              "id": "membawa (bentuk て)",
-              "en": "carry (て-form)"
+              "id": "membeli (bentuk て)",
+              "en": "buy (て-form)"
             }
           ],
           "answer": 0,
@@ -1730,14 +1729,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "father", "camera", "receive-mashita"],
+          "words": ["friend", "chocolate", "give-masu"],
           "trains": "give-receive",
           "meaning": {
-            "id": "Saya menerima kamera dari ayah.",
-            "en": "I received a camera from my father."
+            "id": "Saya memberi cokelat kepada teman.",
+            "en": "I give chocolate to my friend."
           },
-          "tokens": ["私", "は父に", "カメラ", "を", "もらいました"],
-          "distractors": ["案内する"],
+          "tokens": ["友だち", "に", "チョコレート", "を", "あげます"],
+          "distractors": ["もらう"],
+          "alternatives": [["チョコレート", "を", "友だち", "に", "あげます"]],
           "key": "two-228-l06"
         },
         {
@@ -1778,7 +1778,7 @@
             "id": "membuat (bentuk て)",
             "en": "make (て-form)"
           },
-          "choices": ["作って", "送って", "はなたば"],
+          "choices": ["作って", "送って", "買って"],
           "answer": 0,
           "key": "two-225-l04"
         },
@@ -1803,7 +1803,7 @@
             "id": "mengirim (bentuk て)",
             "en": "send (て-form)"
           },
-          "choices": ["送って", "作って", "持って"],
+          "choices": ["送って", "作って", "買って"],
           "answer": 0,
           "key": "two-227-l04"
         },
@@ -1840,8 +1840,8 @@
               "en": "send (て-form)"
             },
             {
-              "id": "syal",
-              "en": "scarf"
+              "id": "membuat (bentuk て)",
+              "en": "make (て-form)"
             }
           ],
           "answer": 0,
@@ -1872,14 +1872,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bridge-n"],
+          "words": ["carry-te"],
           "meaning": {
-            "id": "jembatan",
-            "en": "bridge"
+            "id": "membawa (bentuk て)",
+            "en": "carry (て-form)"
           },
-          "choices": ["橋", "案内して", "はなたば"],
+          "choices": ["持って", "案内して", "作って"],
           "answer": 0,
-          "key": "two-286-l04"
+          "key": "two-281-l04"
         },
         {
           "kind": "drill",
@@ -1890,9 +1890,9 @@
             "id": "Saya memandu teman berkeliling Hiroshima.",
             "en": "I show my friend around Hiroshima."
           },
-          "tokens": ["私", "は", "友だち", "を", "ひろしま", "へ", "案内して", "あげます"],
-          "distractors": ["案内する"],
-          "alternatives": [["私", "は", "ひろしま", "へ", "友だち", "を", "案内して", "あげます"]],
+          "tokens": ["私", "は", "友だち", "に", "ひろしま", "を", "案内して", "あげます"],
+          "distractors": ["よろこぶ"],
+          "alternatives": [["私", "は", "ひろしま", "を", "友だち", "に", "案内して", "あげます"]],
           "key": "two-264-l06"
         },
         {
@@ -1910,15 +1910,25 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["guide-te"],
-          "meaning": {
-            "id": "memandu (bentuk て)",
-            "en": "guide (て-form)"
-          },
-          "choices": ["案内して", "送って", "マフラー"],
+          "type": "L02",
+          "words": ["crosswalk"],
+          "jp": "おうだんほどう",
+          "choices": [
+            {
+              "id": "penyeberangan jalan",
+              "en": "crosswalk"
+            },
+            {
+              "id": "buket bunga",
+              "en": "bouquet of flowers"
+            },
+            {
+              "id": "cokelat",
+              "en": "chocolate"
+            }
+          ],
           "answer": 0,
-          "key": "two-281-l04"
+          "key": "two-282-l02"
         },
         {
           "kind": "drill",
@@ -1935,25 +1945,15 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["crosswalk"],
-          "jp": "おうだんほどう",
-          "choices": [
-            {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
-            },
-            {
-              "id": "memandu (bentuk て)",
-              "en": "guide (て-form)"
-            },
-            {
-              "id": "membuat (bentuk て)",
-              "en": "make (て-form)"
-            }
-          ],
+          "type": "L04",
+          "words": ["put-in-v"],
+          "meaning": {
+            "id": "memasukkan",
+            "en": "to put in, to insert"
+          },
+          "choices": ["入れる", "くれる", "こまる"],
           "answer": 0,
-          "key": "two-282-l02"
+          "key": "two-286-l04"
         },
         {
           "kind": "drill",
@@ -2020,12 +2020,12 @@
             "two-158-l04",
             "tam-lend-guided",
             "two-160-l09",
-            "two-171-l06",
+            "two-161-l06",
+            "tam-teach-guided",
             "two-153-l04",
             "two-156-l03",
-            "tam-teach-guided",
             "two-163-l02",
-            "two-181-l06"
+            "two-171-l06"
           ]
         },
         {
@@ -2036,17 +2036,17 @@
           ],
           "exercises": [
             "two-182-l02",
-            "two-184-l03",
-            "two-186-l05",
-            "two-201-l04",
-            "two-187-l06",
+            "two-184-l05",
+            "two-199-l04",
+            "two-185-l06",
             "two-183-l04",
-            "two-189-l06",
-            "two-185-l04",
+            "two-186-l06j",
+            "two-202-l04",
+            "two-187-l06",
+            "two-205-l04",
             "two-188-l06j",
-            "two-204-l04",
-            "two-190-l06j",
-            "two-207-l04"
+            "two-208-l04",
+            "two-189-l06"
           ]
         },
         {
@@ -2082,13 +2082,13 @@
             "two-263-l03",
             "two-265-l02",
             "gr-base-words",
-            "two-286-l04",
+            "two-281-l04",
             "two-264-l06",
             "carrier-tomo",
             "two-266-l06",
-            "two-281-l04",
-            "two-268-l06",
             "two-282-l02",
+            "two-268-l06",
+            "two-286-l04",
             "two-269-l06j"
           ]
         }
@@ -2322,12 +2322,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["give-me-v"],
+          "words": ["guide-te"],
           "meaning": {
-            "id": "memberi (kepada saya/keluarga)",
-            "en": "to give (to me/my family)"
+            "id": "memandu (bentuk て)",
+            "en": "guide (て-form)"
           },
-          "choices": ["くれる", "案内する", "かぶる"],
+          "choices": ["案内して", "送って", "作って"],
           "answer": 0,
           "key": "three-314-l04"
         },
@@ -2404,12 +2404,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["free-na"],
+          "words": ["give-me-v"],
           "meaning": {
-            "id": "senggang (sebelum とき)",
-            "en": "free (before とき)"
+            "id": "memberi (kepada saya/keluarga)",
+            "en": "to give (to me/my family)"
           },
-          "choices": ["ひまな", "おんせん", "前に"],
+          "choices": ["くれる", "案内する", "かぶる"],
           "answer": 0,
           "key": "three-342-l04"
         },
@@ -2474,12 +2474,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["put-in-v"],
+          "words": ["sound-n"],
           "meaning": {
-            "id": "memasukkan",
-            "en": "to put in, to insert"
+            "id": "suara, bunyi",
+            "en": "sound"
           },
-          "choices": ["入れる", "くれる", "こまる"],
+          "choices": ["音", "はなたば", "こしょう"],
           "answer": 0,
           "key": "three-344-l04"
         },
@@ -2527,12 +2527,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sound-n"],
+          "words": ["move-masu"],
           "meaning": {
-            "id": "suara, bunyi",
-            "en": "sound"
+            "id": "bergerak (sopan)",
+            "en": "moves (polite)"
           },
-          "choices": ["音", "案内して", "はなたば"],
+          "choices": ["動きます", "くれます", "あげます"],
           "answer": 0,
           "key": "three-346-l04"
         },
@@ -2579,12 +2579,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["move-masu"],
+          "words": ["trouble-masu"],
           "meaning": {
-            "id": "bergerak (sopan)",
-            "en": "moves (polite)"
+            "id": "kesulitan (sopan)",
+            "en": "be troubled (polite)"
           },
-          "choices": ["動きます", "くれます", "あげます"],
+          "choices": ["こまります", "くれます", "入れます"],
           "answer": 0,
           "key": "three-384-l04"
         },
@@ -2613,20 +2613,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["make-te"],
-          "jp": "作って",
+          "words": ["carry-te"],
+          "jp": "持って",
           "choices": [
             {
-              "id": "membuat (bentuk て)",
-              "en": "make (て-form)"
+              "id": "membawa (bentuk て)",
+              "en": "carry (て-form)"
             },
             {
               "id": "memandu (bentuk て)",
               "en": "guide (て-form)"
             },
             {
-              "id": "membawa (bentuk て)",
-              "en": "carry (て-form)"
+              "id": "membuat (bentuk て)",
+              "en": "make (て-form)"
             }
           ],
           "answer": 0,
@@ -2651,12 +2651,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["trouble-masu"],
+          "words": ["turn-dial-masu"],
           "meaning": {
-            "id": "kesulitan (sopan)",
-            "en": "be troubled (polite)"
+            "id": "memutar (sopan)",
+            "en": "turns (polite)"
           },
-          "choices": ["こまります", "くれます", "入れます"],
+          "choices": ["まわします", "くれます", "あげます"],
           "answer": 0,
           "key": "three-388-l04"
         },
@@ -2715,20 +2715,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["give-me-v"],
-          "jp": "くれる",
+          "words": ["make-te"],
+          "jp": "作って",
           "choices": [
             {
-              "id": "memberi (kepada saya/keluarga)",
-              "en": "to give (to me/my family)"
+              "id": "membuat (bentuk て)",
+              "en": "make (て-form)"
             },
             {
-              "id": "memandu, menemani berkeliling",
-              "en": "to guide, to show around"
+              "id": "memandu (bentuk て)",
+              "en": "guide (て-form)"
             },
             {
-              "id": "memakai (topi)",
-              "en": "to wear (a hat)"
+              "id": "membawa (bentuk て)",
+              "en": "carry (て-form)"
             }
           ],
           "answer": 0,
@@ -2755,12 +2755,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["turn-dial-masu"],
+          "words": ["put-in-masu"],
           "meaning": {
-            "id": "memutar (sopan)",
-            "en": "turns (polite)"
+            "id": "memasukkan (sopan)",
+            "en": "puts in (polite)"
           },
-          "choices": ["まわします", "くれます", "あげます"],
+          "choices": ["入れます", "くれます", "もらいます"],
           "answer": 0,
           "key": "three-392-l04"
         }
@@ -3014,8 +3014,8 @@
             "id": "Bilang kamu menerima kamera dari ayah.",
             "en": "Say you received a camera from your father."
           },
-          "accept": ["^(?:わたし|ぼく|僕|私)は(?:ちち|父)に(?:かめら)を(?:もらいました)$"],
-          "example": "私は父にカメラをもらいました",
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:ちち|父)に(?:かめら)を(?:もらいました)$"],
+          "example": "父にカメラをもらいました",
           "words": ["self", "father", "camera", "receive-mashita"]
         },
         {
@@ -3026,9 +3026,11 @@
             "id": "Bilang kamu dikirimi foto oleh ayah.",
             "en": "Say you had your father send you photos."
           },
-          "accept": ["^(?:ちち|父)に(?:しゃしん|写真)を(?:おくって|送って)(?:もらいました)$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ちち|父)に(?:しゃしん|写真)を(?:おくって|送って)(?:もらいました)$"
+          ],
           "example": "父に写真を送ってもらいました",
-          "words": ["father", "photo", "send-te", "receive-mashita"]
+          "words": ["self", "father", "photo", "send-te", "receive-mashita"]
         },
         {
           "key": "tk-transfer",
@@ -3057,12 +3059,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["put-in-masu"],
+          "words": ["meeting-n"],
           "meaning": {
-            "id": "memasukkan (sopan)",
-            "en": "puts in (polite)"
+            "id": "rapat",
+            "en": "meeting"
           },
-          "choices": ["入れます", "くれます", "もらいます"],
+          "choices": ["かいぎ", "はなたば", "マフラー"],
           "answer": 0,
           "key": "four-425-l04"
         },
@@ -3082,20 +3084,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["broken-n"],
-          "jp": "こしょう",
+          "words": ["give-me-v"],
+          "jp": "くれる",
           "choices": [
             {
-              "id": "rusak (mesin)",
-              "en": "breakdown, out of order"
+              "id": "memberi (kepada saya/keluarga)",
+              "en": "to give (to me/my family)"
             },
             {
-              "id": "memandu (bentuk て)",
-              "en": "guide (て-form)"
+              "id": "memandu, menemani berkeliling",
+              "en": "to guide, to show around"
             },
             {
-              "id": "membeli (bentuk て)",
-              "en": "buy (て-form)"
+              "id": "memakai (topi)",
+              "en": "to wear (a hat)"
             }
           ],
           "answer": 0,
@@ -3126,12 +3128,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["meeting-n"],
+          "words": ["colleague"],
           "meaning": {
-            "id": "rapat",
-            "en": "meeting"
+            "id": "rekan kerja",
+            "en": "colleague, coworker"
           },
-          "choices": ["かいぎ", "案内して", "送って"],
+          "choices": ["どうりょう", "はなたば", "橋"],
           "answer": 0,
           "key": "four-431-l04"
         },
@@ -3182,20 +3184,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["crosswalk"],
-          "jp": "おうだんほどう",
+          "words": ["broken-n"],
+          "jp": "こしょう",
           "choices": [
             {
-              "id": "penyeberangan jalan",
-              "en": "crosswalk"
+              "id": "rusak (mesin)",
+              "en": "breakdown, out of order"
             },
             {
-              "id": "memandu (bentuk て)",
-              "en": "guide (て-form)"
+              "id": "buket bunga",
+              "en": "bouquet of flowers"
             },
             {
-              "id": "membuat (bentuk て)",
-              "en": "make (て-form)"
+              "id": "suara, bunyi",
+              "en": "sound"
             }
           ],
           "answer": 0,
@@ -3216,8 +3218,8 @@
               "en": "guide (て-form)"
             },
             {
-              "id": "mengirim (bentuk て)",
-              "en": "send (て-form)"
+              "id": "membuat (bentuk て)",
+              "en": "make (て-form)"
             }
           ],
           "answer": 0,
@@ -3226,12 +3228,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["colleague"],
+          "words": ["story-n"],
           "meaning": {
-            "id": "rekan kerja",
-            "en": "colleague, coworker"
+            "id": "cerita, pembicaraan",
+            "en": "story, talk"
           },
-          "choices": ["どうりょう", "案内して", "持って"],
+          "choices": ["話", "はなたば", "橋"],
           "answer": 0,
           "key": "four-451-l04"
         },
@@ -3275,20 +3277,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bridge-n"],
-          "jp": "橋",
+          "words": ["crosswalk"],
+          "jp": "おうだんほどう",
           "choices": [
             {
-              "id": "jembatan",
-              "en": "bridge"
-            },
-            {
-              "id": "memandu (bentuk て)",
-              "en": "guide (て-form)"
+              "id": "penyeberangan jalan",
+              "en": "crosswalk"
             },
             {
               "id": "buket bunga",
               "en": "bouquet of flowers"
+            },
+            {
+              "id": "cokelat",
+              "en": "chocolate"
             }
           ],
           "answer": 0,
@@ -3297,12 +3299,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["story-n"],
+          "words": ["place-n"],
           "meaning": {
-            "id": "cerita, pembicaraan",
-            "en": "story, talk"
+            "id": "tempat",
+            "en": "place"
           },
-          "choices": ["話", "案内して", "持って"],
+          "choices": ["所", "はなたば", "音"],
           "answer": 0,
           "key": "four-453-l04"
         },
@@ -3324,7 +3326,7 @@
           "type": "L02",
           "words": ["chocolate"],
           "jp": "チョコレート",
-          "choices": ["チョコレート", "案内して", "はなたば"],
+          "choices": ["チョコレート", "はなたば", "こしょう"],
           "answer": 0,
           "key": "four-478-l02j"
         }
@@ -3382,9 +3384,11 @@
             "id": "Bilang kamu menerima hadiah dari teman.",
             "en": "Say you received a present from your friend."
           },
-          "accept": ["^(?:ともだち|友だち|友達)に(?:ぷれぜんと)を(?:もらいました)$"],
+          "accept": [
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ともだち|友だち|友達)に(?:ぷれぜんと)を(?:もらいました)$"
+          ],
           "example": "友だちにプレゼントをもらいました",
-          "words": ["friend", "present", "receive-mashita"]
+          "words": ["self", "friend", "present", "receive-mashita"]
         },
         {
           "key": "palm-tam",
@@ -3395,9 +3399,12 @@
             "en": "Say you show your friend around Hiroshima."
           },
           "accept": [
-            "^(?:わたし|ぼく|僕|私)は(?:ともだち|友だち|友達)を(?:ひろしま|広島)へ(?:あんないして|案内して)(?:あげます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ともだち|友だち|友達)に(?:ひろしま|広島)を(?:あんないして|案内して)(?:あげます)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ともだち|友だち|友達)を(?:ひろしま|広島)へ(?:あんないして|案内して)(?:あげます)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ともだち|友だち|友達)を(?:ひろしま|広島)に(?:あんないして|案内して)(?:あげます)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ひろしま|広島)を(?:あんないして|案内して)(?:あげます)$"
           ],
-          "example": "私は友だちをひろしまへ案内してあげます",
+          "example": "友だちにひろしまを案内してあげます",
           "words": ["self", "friend", "hiroshima", "guide-te", "give-masu"]
         },
         {
@@ -3507,27 +3514,27 @@
             "id": "Orang yang memakai kimono adalah adik perempuan saya.",
             "en": "The person wearing a kimono is my younger sister."
           },
-          "tokens": ["着物", "を", "着ている", "人", "は", "いもうと", "です"],
-          "distractors": ["あげました"],
+          "tokens": ["着物", "を", "着ている", "人", "は", "妹", "です"],
+          "distractors": ["いろいろ"],
           "key": "palm-490-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["free-na"],
-          "jp": "ひまな",
+          "words": ["bridge-n"],
+          "jp": "橋",
           "choices": [
             {
-              "id": "senggang (sebelum とき)",
-              "en": "free (before とき)"
+              "id": "jembatan",
+              "en": "bridge"
             },
             {
-              "id": "pemandian air panas, onsen",
-              "en": "hot spring"
+              "id": "buket bunga",
+              "en": "bouquet of flowers"
             },
             {
-              "id": "sebelum",
-              "en": "before"
+              "id": "rusak (mesin)",
+              "en": "breakdown, out of order"
             }
           ],
           "answer": 0,
@@ -3536,12 +3543,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["place-n"],
+          "words": ["took-photo-ta"],
           "meaning": {
-            "id": "tempat",
-            "en": "place"
+            "id": "memotret (bentuk た)",
+            "en": "took (a photo, た-form)"
           },
-          "choices": ["所", "案内して", "買って"],
+          "choices": ["とった", "美味しかった", "おもしろかった"],
           "answer": 0,
           "key": "palm-501-l04"
         },
@@ -3598,12 +3605,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["took-photo-ta"],
+          "words": ["met-ta"],
           "meaning": {
-            "id": "memotret (bentuk た)",
-            "en": "took (a photo, た-form)"
+            "id": "bertemu (bentuk た)",
+            "en": "met (た-form)"
           },
-          "choices": ["とった", "おいしかった", "おもしろかった"],
+          "choices": ["会った", "おもしろかった", "長かった"],
           "answer": 0,
           "key": "palm-506-l04"
         },
@@ -3670,9 +3677,9 @@
             "en": "Say you had the teacher teach you kanji."
           },
           "accept": [
-            "^(?:わたし|ぼく|僕|私)は(?:せんせい|先生)に(?:かんじ|漢字)を(?:おしえて|教えて)(?:もらいました)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:せんせい|先生)に(?:かんじ|漢字)を(?:おしえて|教えて)(?:もらいました)$"
           ],
-          "example": "私は先生にかんじをおしえてもらいました",
+          "example": "先生にかんじをおしえてもらいました",
           "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"]
         },
         {
@@ -3816,12 +3823,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["met-ta"],
+          "words": ["long-katta"],
           "meaning": {
-            "id": "bertemu (bentuk た)",
-            "en": "met (た-form)"
+            "id": "panjang (lampau)",
+            "en": "was long"
           },
-          "choices": ["会った", "おもしろかった", "長かった"],
+          "choices": ["長かった", "した", "美味しかった"],
           "answer": 0,
           "key": "review-523-l04"
         },
@@ -3836,12 +3843,12 @@
               "en": "sound"
             },
             {
-              "id": "memandu (bentuk て)",
-              "en": "guide (て-form)"
-            },
-            {
               "id": "buket bunga",
               "en": "bouquet of flowers"
+            },
+            {
+              "id": "rusak (mesin)",
+              "en": "breakdown, out of order"
             }
           ],
           "answer": 0,
@@ -3885,12 +3892,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["long-katta"],
+          "words": ["coat-n"],
           "meaning": {
-            "id": "panjang (lampau)",
-            "en": "was long"
+            "id": "mantel, jaket panjang",
+            "en": "coat"
           },
-          "choices": ["長かった", "した", "おいしかった"],
+          "choices": ["コート", "はなたば", "マフラー"],
           "answer": 0,
           "key": "review-527-l04"
         },

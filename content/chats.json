@@ -318,7 +318,7 @@
             "id": "Payungmu yang biru ada di rak sana.",
             "jp": "じゃ、あれですか。"
           },
-          "choices": ["あのかさはわたしのです。", "あれはかばんですか。", "わたしのです。"],
+          "choices": ["あのかさはわたしのです。", "あれはかばんですか。", "わたしのじゃないです。"],
           "answer": "あのかさはわたしのです。",
           "items": [
             "pattern:kono",
@@ -329,7 +329,7 @@
             "vocab:watashi"
           ],
           "typed": true,
-          "accept": ["あれです。"]
+          "accept": ["あれです。", "わたしのです。"]
         },
         {
           "id": "t4",
@@ -821,7 +821,7 @@
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Kamu mulai belajar bahasa Jepang karena anime.",
+            "id": "Kamu suka bahasa Jepang karena anime.",
             "jp": "どうして日本語が好きですか。"
           },
           "choices": [
@@ -937,8 +937,7 @@
           ],
           "answer": "みやじまはきれいで、しずかでした。",
           "items": ["pattern:kute-de", "vocab:shizuka"],
-          "typed": true,
-          "accept": ["みやじまは広くて、きれいでした。"]
+          "typed": true
         },
         {
           "id": "t2",
@@ -1255,8 +1254,7 @@
           "choices": ["はい、そうなんです。", "アニメが好きなんです。", "ええ、近いですよ。"],
           "answer": "はい、そうなんです。",
           "items": ["pattern:nandesu", "vocab:hai"],
-          "typed": true,
-          "accept": ["はい、はじめてなんです。"]
+          "typed": true
         },
         {
           "id": "t3",
@@ -1350,8 +1348,7 @@
             "vocab:kikimasu",
             "vocab:benkyoushimasu"
           ],
-          "typed": true,
-          "accept": ["ラジオを聞きながら、べんきょうします。"]
+          "typed": true
         },
         {
           "id": "t3",
@@ -1451,8 +1448,7 @@
           ],
           "answer": "きびだんごを食べてみます。",
           "items": ["pattern:te-mimasu", "vocab:kibidango", "vocab:tabemasu"],
-          "typed": true,
-          "accept": ["日本語で話してみましょう。"]
+          "typed": true
         }
       ]
     },
@@ -1681,9 +1677,6 @@
       "unit": "k2-u13",
       "scene": "museum",
       "intro": "Kamu dan {nama} berkunjung ke museum seni di Okayama.",
-      "outfits": {
-        "them": "petugas"
-      },
       "turns": [
         {
           "id": "t1",
@@ -1735,8 +1728,7 @@
           ],
           "answer": "えいがを見るのが好きです。",
           "items": ["pattern:no-ga-suki", "vocab:eiga", "vocab:mimasu", "vocab:suki"],
-          "typed": true,
-          "accept": ["私はりょうりをするのが好きです。"]
+          "typed": true
         },
         {
           "id": "t4",
@@ -2149,7 +2141,7 @@
     },
     {
       "unit": "k4-u9",
-      "scene": "sekolah",
+      "scene": "taman",
       "intro": "Kamu dan {nama}, sesama warga baru, berdiri di depan papan pengumuman balai warga.",
       "turns": [
         {
@@ -2494,8 +2486,8 @@
           "id": "t1",
           "type": "L04",
           "prompt": {
-            "id": "Kamu memang mau makan ramen.",
-            "jp": "ラーメンを食べますか。"
+            "id": "Kamu memang mau makan siang.",
+            "jp": "ひるごはんを食べますか。"
           },
           "choices": ["はい、食べます。", "はい、飲みます。", "バナナを食べます。"],
           "answer": "はい、食べます。",
@@ -2503,6 +2495,17 @@
         },
         {
           "id": "t2",
+          "type": "L04",
+          "prompt": {
+            "id": "Kamu bilang kamu makan pisang.",
+            "jp": "なにを食べますか。"
+          },
+          "choices": ["バナナを食べます。", "にくを食べます。", "さかなを食べます。"],
+          "answer": "バナナを食べます。",
+          "items": ["pattern:object", "vocab:paw-07:banana", "vocab:tabemasu"]
+        },
+        {
+          "id": "t3",
           "type": "L04",
           "prompt": {
             "id": "Kamu ingin minum teh.",
@@ -2513,26 +2516,15 @@
           "items": ["pattern:object", "vocab:ocha", "vocab:nomimasu"]
         },
         {
-          "id": "t3",
+          "id": "t4",
           "type": "L04",
           "prompt": {
             "id": "Kamu bertanya apakah temanmu minum kopi.",
-            "jp": "わたしは食べます。"
+            "jp": "みずを飲みます。"
           },
           "choices": ["コーヒーを飲みますか。", "おちゃを飲みますか。", "おべんとうを食べますか。"],
           "answer": "コーヒーを飲みますか。",
           "items": ["pattern:ask", "vocab:koohii", "vocab:nomimasu"]
-        },
-        {
-          "id": "t4",
-          "type": "L04",
-          "prompt": {
-            "id": "Kamu bilang kamu makan pisang.",
-            "jp": "なにを食べますか。"
-          },
-          "choices": ["バナナを食べます。", "にくを食べます。", "さかなを食べます。"],
-          "answer": "バナナを食べます。",
-          "items": ["pattern:object", "vocab:paw-07:banana", "vocab:tabemasu"]
         }
       ]
     },
@@ -4868,21 +4860,16 @@
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Kamu kenal pemilik rumah lewat teman.",
+            "id": "Kamu berkenalan dengan pemilik rumah lewat teman.",
             "jp": "大家さんとは、どうやって会いましたか。"
           },
           "choices": [
-            "ともだちをとおして大家さんを知っています。",
+            "ともだちをとおして大家さんと知り合いました。",
             "きのう、駅ではじめて会いました。",
             "いいえ、大家さんはまだ知りません。"
           ],
-          "answer": "ともだちをとおして大家さんを知っています。",
-          "items": [
-            "pattern:wo-tooshite",
-            "vocab:tomodachi",
-            "vocab:paw-73:ooya",
-            "vocab:paw-35:know-te-imasu"
-          ]
+          "answer": "ともだちをとおして大家さんと知り合いました。",
+          "items": ["pattern:wo-tooshite", "vocab:tomodachi", "vocab:paw-73:ooya"]
         }
       ]
     },
@@ -5300,16 +5287,16 @@
             "jp": "いらっしゃいませ。ぎおんまつりの絵はどうですか。"
           },
           "choices": [
-            "ぎおんまつりは京都ばかりでなくにほんでも有名ですね。",
+            "ぎおんまつりは京都ばかりでなく世界でも有名ですね。",
             "いいえ、絵はあまり買いません。",
             "値段はともかくデザインが良いです。"
           ],
-          "answer": "ぎおんまつりは京都ばかりでなくにほんでも有名ですね。",
+          "answer": "ぎおんまつりは京都ばかりでなく世界でも有名ですね。",
           "items": [
             "pattern:bakari-de-naku",
             "vocab:paw-139:gionmatsuri",
             "vocab:paw-36:kyoto",
-            "vocab:nihon",
+            "vocab:paw-37:world-n",
             "vocab:yuumei"
           ]
         },
@@ -5362,12 +5349,17 @@
             "jp": "これ、百円ですよ。"
           },
           "choices": [
-            "これが安いなんてびっくりしました。",
+            "百円なんてびっくりしました。",
             "ちょっと高いですね。",
             "百円なら、また今度買います。"
           ],
-          "answer": "これが安いなんてびっくりしました。",
-          "items": ["pattern:nante", "vocab:kore", "vocab:yasui", "vocab:paw-82:bikkuri-shimashita"]
+          "answer": "百円なんてびっくりしました。",
+          "items": [
+            "pattern:nante",
+            "vocab:paw-05:hundred",
+            "vocab:en",
+            "vocab:paw-82:bikkuri-shimashita"
+          ]
         }
       ]
     },
@@ -5673,17 +5665,16 @@
             "jp": "お守りを買いましたか。"
           },
           "choices": [
-            "はい。かぞくの幸福を望む心をこめてお守りを買いました。",
+            "はい。かぞくの幸福をいのって、心をこめてお守りを買いました。",
             "いいえ、何も買いませんでした。",
             "はい、自分のために買いました。"
           ],
-          "answer": "はい。かぞくの幸福を望む心をこめてお守りを買いました。",
+          "answer": "はい。かぞくの幸福をいのって、心をこめてお守りを買いました。",
           "items": [
             "pattern:wo-komete",
             "vocab:hai",
             "vocab:kazoku",
             "vocab:paw-149:koufuku",
-            "vocab:paw-149:nozomu",
             "vocab:paw-144:kokoro",
             "vocab:paw-149:omamori",
             "vocab:kaimasu"
@@ -5964,20 +5955,21 @@
           "id": "t3",
           "type": "L04",
           "prompt": {
-            "id": "Mau naik pun, tetap perlu tiket.",
+            "id": "Mau naik siang atau malam, tetap perlu tiket.",
             "jp": "テレビとうに、登りますか。"
           },
           "choices": [
-            "はい。テレビとうに登るにしろ、チケットが必要です。",
+            "はい。昼に登るにしろ、夜に登るにしろ、チケットが必要です。",
             "いいえ、高い所はにがてです。",
             "いいえ、今日は下から見るだけです。"
           ],
-          "answer": "はい。テレビとうに登るにしろ、チケットが必要です。",
+          "answer": "はい。昼に登るにしろ、夜に登るにしろ、チケットが必要です。",
           "items": [
             "pattern:ni-shiro",
             "vocab:hai",
-            "vocab:paw-155:terebitou",
+            "vocab:paw-13:noon",
             "vocab:noborimasu",
+            "vocab:yoru",
             "vocab:chiketto",
             "vocab:paw-88:hitsuyou"
           ]
@@ -5990,16 +5982,17 @@
             "jp": "これを、買いますか。"
           },
           "choices": [
-            "買うにしても、値段を確認するほうがいいです。",
+            "買うにしても、値段を確認したほうがいいです。",
             "はい、値段を見ないですぐ買います。",
             "いいえ、もう同じものを持っています。"
           ],
-          "answer": "買うにしても、値段を確認するほうがいいです。",
+          "answer": "買うにしても、値段を確認したほうがいいです。",
           "items": [
             "pattern:ni-shitemo",
             "vocab:kaimasu",
             "vocab:paw-37:price-n",
-            "vocab:paw-78:kakunin-suru"
+            "vocab:paw-99:kakunin",
+            "vocab:shimasu"
           ]
         }
       ]
@@ -6014,7 +6007,7 @@
           "type": "L04",
           "prompt": {
             "id": "Prefektur Aichi nomor satu dalam hal ekspor mobil.",
-            "jp": "愛知県は、何において一番ですか。"
+            "jp": "愛知県は、何で一番ですか。"
           },
           "choices": [
             "愛知県は車の輸出において一番です。",
@@ -6038,14 +6031,15 @@
             "jp": "名古屋は、どんな町ですか。"
           },
           "choices": [
-            "名古屋は経済において大切な町です。",
+            "名古屋は日本の経済において大切な町です。",
             "愛知県は車の輸出において一番です。",
             "工場で働くにあたって、ルールを調べました。"
           ],
-          "answer": "名古屋は経済において大切な町です。",
+          "answer": "名古屋は日本の経済において大切な町です。",
           "items": [
             "pattern:ni-oite",
             "vocab:paw-145:nagoya",
+            "vocab:nihon",
             "vocab:paw-157:keizai",
             "vocab:paw-99:taisetsu",
             "vocab:machi"
@@ -6714,7 +6708,7 @@
           },
           "choices": [
             "しらいとの水は雪であるかのように白いです。",
-            "たきに着くやいなや、写真をとりました。",
+            "たきに着くやいなや、雨がふりだしました。",
             "静岡は町をあげて城をまもります。"
           ],
           "answer": "しらいとの水は雪であるかのように白いです。",
@@ -6751,21 +6745,21 @@
           "id": "t3",
           "type": "L04",
           "prompt": {
-            "id": "Begitu tiba di air terjun, kamu langsung memotret.",
-            "jp": "たきへ行って、何をしましたか。"
+            "id": "Begitu tiba di air terjun, hujan langsung mulai turun.",
+            "jp": "たきに着いたとき、どうでしたか。"
           },
           "choices": [
-            "たきに着くやいなや、写真をとりました。",
+            "たきに着くやいなや、雨がふりだしました。",
             "雲がでたかとおもうと、さわに雨がふりました。",
             "きよい水はこおりであるかのようにつめたいです。"
           ],
-          "answer": "たきに着くやいなや、写真をとりました。",
+          "answer": "たきに着くやいなや、雨がふりだしました。",
           "items": [
             "pattern:ya-ina-ya",
             "vocab:paw-127:taki",
             "vocab:paw-17:arrive-v",
-            "vocab:shashin",
-            "vocab:torimasu"
+            "vocab:ame",
+            "vocab:furimasu"
           ]
         },
         {
@@ -9414,21 +9408,21 @@
           "id": "t2",
           "type": "L04",
           "prompt": {
-            "id": "Esai penulis itu punya daya tarik yang sulit dibayangkan.",
+            "id": "Esai penulis itu punya pesona yang sulit diungkapkan kata.",
             "jp": "銀座で見つけた作家の随筆は、どうでしたか。"
           },
           "choices": [
-            "この作家の随筆は想像しがたい魅力があります。",
+            "この作家の随筆は言葉ではあらわしがたい魅力があります。",
             "学会で発表したので、理論が有名になったというわけです。",
             "物語を朗読する子どもは、とてもたのしげです。"
           ],
-          "answer": "この作家の随筆は想像しがたい魅力があります。",
+          "answer": "この作家の随筆は言葉ではあらわしがたい魅力があります。",
           "items": [
             "pattern:gatai",
             "vocab:kono",
             "vocab:paw-230:sakka",
             "vocab:paw-230:zuihitsu",
-            "vocab:paw-121:souzou",
+            "vocab:paw-28:word-n",
             "vocab:paw-218:miryoku",
             "vocab:arimasu"
           ]
@@ -9898,19 +9892,19 @@
           "id": "t3",
           "type": "L04",
           "prompt": {
-            "id": "Meskipun di Sendai, pagi musim dingin tetap terasa dingin.",
-            "jp": "仙台の冬の朝は、どうですか。"
+            "id": "Meskipun sudah musim semi, pagi di Sendai tetap terasa dingin.",
+            "jp": "仙台の春の朝は、どうですか。"
           },
           "choices": [
-            "仙台といえども、冬の朝は寒いです。",
+            "春といえども、仙台の朝は寒いです。",
             "東北といえども、夏の昼は暑いです。",
             "青葉というものは人の心を穏やかにします。"
           ],
-          "answer": "仙台といえども、冬の朝は寒いです。",
+          "answer": "春といえども、仙台の朝は寒いです。",
           "items": [
             "pattern:to-ie-domo",
+            "vocab:haru",
             "vocab:paw-241:sendai",
-            "vocab:fuyu",
             "vocab:asa",
             "vocab:samui"
           ]
@@ -9919,12 +9913,12 @@
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Sekalipun seorang perajin, latihan setiap hari tetap penting.",
+            "id": "Sekalipun perajin, latihan setiap hari tetap penting.",
             "jp": "職人は、毎日何が大切ですか。"
           },
           "choices": [
             "職人といえども、毎日のれんしゅうが大切です。",
-            "仙台といえども、冬の朝は寒いです。",
+            "春といえども、仙台の朝は寒いです。",
             "古い杉というものは静かな力をもっています。"
           ],
           "answer": "職人といえども、毎日のれんしゅうが大切です。",
@@ -10141,11 +10135,11 @@
             "jp": "けさ、窓をあけてすぐ何が見えましたか。"
           },
           "choices": [
-            "窓をあけたかないかのうちに、霜が見えました。",
-            "雨がやんだかないかのうちに、空に虹がでました。",
+            "窓をあけたかあけないかのうちに、霜が見えました。",
+            "雨がやんだかやまないかのうちに、空に虹がでました。",
             "きゅうれきの言葉はおぼえたそばから、わすれてしまいます。"
           ],
-          "answer": "窓をあけたかないかのうちに、霜が見えました。",
+          "answer": "窓をあけたかあけないかのうちに、霜が見えました。",
           "items": [
             "pattern:ka-nai-ka",
             "vocab:mado",
@@ -10163,7 +10157,7 @@
           },
           "choices": [
             "きゅうれきの言葉はおぼえたそばから、わすれてしまいます。",
-            "窓をあけたかないかのうちに、霜が見えました。",
+            "窓をあけたかあけないかのうちに、霜が見えました。",
             "内海の波は小島とあいまってきれいです。"
           ],
           "answer": "きゅうれきの言葉はおぼえたそばから、わすれてしまいます。",
@@ -10233,11 +10227,11 @@
             "jp": "今朝、雨がやんでから、何か見ましたか。"
           },
           "choices": [
-            "はい、雨がやんだかないかのうちに、空に虹がでました。",
+            "はい、雨がやんだかやまないかのうちに、空に虹がでました。",
             "いいえ、きゅうれきの言葉はおぼえたそばから、わすれてしまいます。",
             "はい、先生は暦を見るなり、西暦の記録をかきました。"
           ],
-          "answer": "はい、雨がやんだかないかのうちに、空に虹がでました。",
+          "answer": "はい、雨がやんだかやまないかのうちに、空に虹がでました。",
           "items": [
             "pattern:ka-nai-ka",
             "vocab:hai",
@@ -10552,7 +10546,7 @@
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Kamu paham benar betapa praktisnya kamus referensi tersebut.",
+            "id": "Kamu paham benar betapa praktisnya kamus referensi itu.",
             "jp": "この辞典をつかってみて、どうでしたか。"
           },
           "choices": [
@@ -10716,7 +10710,7 @@
           "id": "t3",
           "type": "L04",
           "prompt": {
-            "id": "Bukankah pendapat pengarang ini terasa istimewa?",
+            "id": "Dalam gaya tulis: bukankah pendapat pengarang ini terasa istimewa?",
             "jp": "著者の意見について、どう思いますか。"
           },
           "choices": [
@@ -10736,7 +10730,7 @@
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Bukankah cara yang selama ini dipakai menyimpan suatu masalah?",
+            "id": "Dalam gaya tulis: bukankah cara yang selama ini dipakai menyimpan suatu masalah?",
             "jp": "じゅうらいの方法について、どう思いますか。"
           },
           "choices": [
