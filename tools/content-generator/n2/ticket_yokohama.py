@@ -36,11 +36,11 @@ SPEC = [
       'しらいとの水は雪どころか白いです。',
       'しらいとの水は雪にもかかわらず白いです。'],
      'しらいとの水は雪であるかのように白いです。', ['ka-no-you-ni']),
-    ('L04', S2, ['K2'], 'Ceritakan bahwa begitu tiba di air terjun, kamu langsung mengambil foto:',
-     ['滝に着くやいなや、写真をとりました。',
-      '滝に着くまえに、写真をとりました。',
-      '滝に着くまで、写真をとりました。'],
-     '滝に着くやいなや、写真をとりました。', ['ya-ina-ya']),
+    ('L04', S2, ['K2'], 'Ceritakan bahwa begitu tiba di air terjun, hujan langsung mulai turun:',
+     ['滝に着くやいなや、雨がふりだしました。',
+      '滝に着くまえに、雨がふりだしました。',
+      '滝に着くまで、雨がふりだしました。'],
+     '滝に着くやいなや、雨がふりだしました。', ['ya-ina-ya']),
     ('L09', S2, ['K2'], 'Lengkapi: Shizuoka menjaga kastil bersama seluruh kota.',
      ('静岡は町', 'お城を守ります。', ['をあげて', 'をよそに', 'をぬきにして']),
      'をあげて', ['wo-agete']),
@@ -74,11 +74,11 @@ SPEC = [
       '夏にもかかわらず、いずの海辺はにぎやかです。',
       '夏にはんして、いずの海辺はにぎやかです。'],
      '夏ともなると、いずの海辺はにぎやかです。', ['to-mo-naruto']),
-    ('L04', S4, ['K3'], 'Beri tahu teman bahwa onsen ini cenderung agak panas:',
-     ['このおんせんは、すこし熱いところがあります。',
-      'このおんせんは、すこし熱いほどではありません。',
-      'このおんせんは、すこし熱いわけではありません。'],
-     'このおんせんは、すこし熱いところがあります。', ['tokoro-ga-aru']),
+    ('L04', S4, ['K3'], 'Beri tahu teman bahwa onsen ini punya sisi yang agak tidak praktis:',
+     ['このおんせんは、すこし不便なところがあります。',
+      'このおんせんは、すこし不便なほどではありません。',
+      'このおんせんは、すこし不便なわけではありません。'],
+     'このおんせんは、すこし不便なところがあります。', ['tokoro-ga-aru']),
     ('L04', S5, ['K3'], 'Ungkapkan tekad kuat bahwa kamu pasti akan menjadi musisi terkenal:',
      ['きっと有名な音楽家になってみせます。',
       'きっと有名な音楽家になってしまいました。',
@@ -107,6 +107,10 @@ SPEC = [
       '湿気もかまわず窓をあけました',
       '湿気もかまわず、窓を開けました',
       '湿気もかまわず窓を開けました',
+      '湿気も構わず、窓を開けました',
+      '湿気も構わず窓を開けました',
+      '湿気も構わず、窓をあけました',
+      '湿気も構わず窓をあけました',
       '湿気もかまわず、まどをあけました',
       '湿気もかまわずまどをあけました',
       'しっけもかまわず、窓をあけました',
@@ -133,8 +137,53 @@ SPEC = [
 ]
 
 
+PROMPTS_EN = {
+    'Ceritakan bahwa pemandangan ini khas yang hanya ada di Shizuoka:':
+        'Say that this view is unique to Shizuoka:',
+    'Sampaikan dugaan sangat kuat bahwa pemandangan Shizuoka pasti luar biasa:':
+        'Express a strong conviction that the scenery in Shizuoka must be amazing:',
+    'Jelaskan bahwa teh panen baru jadi setelah melewati musim dingin yang panjang:':
+        'Explain that new-harvest tea comes only after a long winter:',
+    'Gambarkan bahwa air Shiraito berwarna putih seakan-akan salju:':
+        'Describe how Shiraito water is white as though it were snow:',
+    'Ceritakan bahwa begitu tiba di air terjun, hujan langsung mulai turun:':
+        'Say that the moment you arrived at the waterfall, it started raining:',
+    'Lengkapi: Shizuoka menjaga kastil bersama seluruh kota.':
+        'Complete: Shizuoka protects the castle with the whole city.',
+    'Jelaskan bahwa tanpa ikan musiman, masakan tidak bisa dibuat:':
+        'Explain that without seasonal fish, the dish cannot be made:',
+    'Beri tahu bahwa tak kenal musim semi maupun gugur, pasar tetap ramai:':
+        'Say that regardless of spring or autumn, the market stays lively:',
+    'Bandingkan: ikan kering lain soal, tetapi untuk ikan segar kesegarannya penting:':
+        'Compare: dried fish aside, for fresh fish freshness matters:',
+    'Jelaskan bahwa Shizuoka tidak hanya menghasilkan teh, tetapi juga beras:':
+        'Explain that Shizuoka produces not only tea, but also rice:',
+    'Ceritakan bahwa wisatawan datang ke Izu melampaui batas negara:':
+        'Say that visitors come to Izu from beyond national borders:',
+    'Ceritakan bahwa begitu masuk musim panas, tepi laut Izu menjadi ramai:':
+        'Say that once summer arrives, the Izu seaside gets lively:',
+    'Beri tahu teman bahwa onsen ini punya sisi yang agak tidak praktis:':
+        'Tell your friend that this hot spring has a slightly inconvenient side:',
+    'Ungkapkan tekad kuat bahwa kamu pasti akan menjadi musisi terkenal:':
+        'Express firm resolve that you will become a famous musician:',
+    'Peringatkan teman bahwa sudah terlambat kalau kereta sudah berangkat:':
+        'Warn your friend that it is too late once the train has left:',
+    'Lengkapi: jangankan Danau Hamana, ke taman pun tidak bisa pergi.':
+        'Complete: let alone Lake Hamana, I cannot even go to the park.',
+    'Jelaskan bahwa tidak ada pilihan lain selain memakai kain katun:':
+        'Explain that there is no choice but to use cotton fabric:',
+    'Peringatkan bahwa sekarang bukan waktunya bermain-main:':
+        'Warn that now is no time to fool around:',
+    'Tulis sebelum berangkat: Tanpa peduli hawa lembap, saya membuka jendela.':
+        'Write before leaving: Regardless of the humidity, I opened the window.',
+    'Tulis sebelum pindah ke Yokohama: Perjalanan tidak selalu mudah.':
+        'Write before moving to Yokohama: The trip is not always easy.',
+}
+
+
 def build_ticket_yokohama(kamus):
     return build_ticket(kamus, SPEC, LIMIT, 'ty', TICKET_ID, 'shizuoka', 'yokohama', TICKET_PASS_SCORE,
                         text('Tes Tiket Shizuoka → Yokohama', 'Shizuoka → Yokohama Ticket Test'),
                         text('Hari Terakhir di Shizuoka sebelum Pindah ke Yokohama',
-                             'Last Day in Shizuoka before Moving to Yokohama'))
+                             'Last Day in Shizuoka before Moving to Yokohama'),
+                        prompts_en=PROMPTS_EN)

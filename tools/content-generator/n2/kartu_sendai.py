@@ -27,7 +27,7 @@ KARTU_SENDAI = {
     (246, 'to-aimatte'): _k('Buat dua hal "berpadu dengan …"', 'For "combined together with …"',
                             ('Cahaya', 'Light', '光[とあいまって]'), ('Rasa', 'Taste', '味[とあいまって]')),
     (247, 'ka-nai-ka'): _k('Buat "belum lagi selesai …, langsung"', 'For "hardly had … when …"',
-                           ('Keluar', 'Left', '出た[かないかのうちに]'), ('Tiba', 'Arrived', '着いた[かないかのうちに]')),
+                           ('Keluar', 'Left', '出た[か出ないかのうちに]'), ('Tiba', 'Arrived', '着いた[か着かないかのうちに]')),
     (247, 'soba-kara'): _k('Buat "baru saja …, langsung … lagi"', 'For "right after …, it happens again"',
                            ('Menghafal', 'Memorized', '覚えた[そばから]'), ('Turun', 'Fell', '降った[そばから]')),
     (248, 'nari-sugu'): _k('Buat "begitu …, seketika itu juga"', 'For "the instant …, immediately"',

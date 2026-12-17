@@ -219,7 +219,7 @@ def s3(kanji):
           ('Begitu langsung', 'The moment'),
           ['keikoku', 'suigen', 'yukidoke', 'shibuki', 'kawazoi', 'toumei'], [
               ('{keikoku}に{arrive-v}やいなや、{shibuki}がみえました', 'Begitu tiba di lembah, percikan air terlihat.', 'The moment I reached the gorge, spray showed.'),
-              ('{taki}に{arrive-v}やいなや、{photo}をとりました', 'Begitu tiba di air terjun, saya langsung memotret.', 'The moment I reached the falls, I took photos.'),
+              ('{taki}に{arrive-v}やいなや、{rain}がふりだしました', 'Begitu tiba di air terjun, hujan langsung mulai turun.', 'The moment I reached the falls, it started raining.'),
               ('{spring}が{come-v}やいなや、{yukidoke}がはじまりました', 'Begitu musim semi tiba, salju mulai mencair.', 'The moment spring came, snowmelt began.'),
               ('{kawazoi}に{leave-v}やいなや、{cool}{wind}がふきました', 'Begitu keluar ke tepi sungai, angin sejuk bertiup.', 'The moment I stepped riverside, cool wind blew.'),
               ('{bridge-n}を{cross-v}やいなや、{seiryuu}がみえました', 'Begitu melintasi jembatan, aliran jernih tampak.', 'The moment I crossed the bridge, I saw the stream.'),
@@ -387,7 +387,7 @@ def s6(kanji):
           ['nouka', 'hatake', 'ine', 'shuukaku', 'nouson', 'nousanbutsu'], [
               ('{shizuoka}は{tea}にとどまらず{rice}もつくります', 'Shizuoka tak hanya menanam teh, juga beras.', 'Shizuoka grows rice, not just tea alone.'),
               ('{shizuoka}は{japan}にとどまらず{world-n}で{famous}です', 'Shizuoka tak hanya dikenal di Jepang, juga dunia.', 'Shizuoka is known worldwide, not just in Japan.'),
-              ('{this-n}{rice}は{chiiki}にとどまらず{town}にもとどきます', 'Beras ini tak hanya ke wilayah, juga ke kota.', 'This rice reaches cities, not just the region.'),
+              ('{this-n}{rice}は{town}にとどまらず{tokyo}にもとどきます', 'Beras ini tak hanya ke kota kecil ini, juga sampai ke Tokyo.', 'This rice reaches Tokyo, not just the local town.'),
               ('{nouka}は{ine}にとどまらず{vegetable}もそだてます', 'Petani tak hanya menanam padi, juga sayuran.', 'Farmers raise vegetables, not just rice plants.'),
               ('{nouson}は{hatake}にとどまらず{tanbo}も{wide-a}です', 'Desa tani tak hanya ladangnya, sawahnya pun luas.', 'The village has wide paddies, not just fields.'),
           ])
@@ -513,7 +513,7 @@ def s8(kanji):
            'Use をこえて after a noun to mean "across / beyond …"'),
           ('Melewati / melampaui', 'Across / beyond'),
           ['izu', 'misaki', 'gake', 'doukutsu', 'hantou', 'iwaba'], [
-              ('{misaki}をこえて{boat}がすすみます', 'Perahu itu melaju melewati tanjung tersebut.', 'The boat moves ahead beyond the cape.'),
+              ('{misaki}をこえて{boat}がすすみます', 'Perahu itu melaju melewati tanjung itu.', 'The boat moves ahead beyond the cape.'),
               ('{iwa}と{gake}をこえて{doukutsu}につきました', 'Melewati batu dan tebing, saya tiba di gua.', 'Crossing rocks and cliffs, I reached the cave.'),
               ('{country}をこえて{izu}へ{kankoukyaku}が{come-masu}', 'Melampaui batas negara, turis datang ke Izu.', 'Beyond borders, tourists come visit Izu.'),
               ('{jidai}をこえて{hantou}の{scenery}がのこります', 'Melampaui zaman, pemandangan semenanjung bertahan.', 'Across the eras, the peninsula view remains.'),

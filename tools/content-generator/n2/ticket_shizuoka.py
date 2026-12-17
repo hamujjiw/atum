@@ -66,11 +66,11 @@ SPEC = [
       '太陽が出るばかりか、雨がふりだしました。',
       '太陽が出るにしても、雨がふりだしました。'],
      '太陽が出るどころか、雨がふりだしました。', ['dokoro-ka']),
-    ('L04', S3, ['K1'], 'Jelaskan bahwa acara TV ini cocok untuk orang dewasa:',
-     ['この番組は大人むきです。',
-      'この番組は大人ばかりです。',
-      'この番組は大人についてです。'],
-     'この番組は大人むきです。', ['muki']),
+    ('L04', S3, ['K1'], 'Jelaskan bahwa toko ini tenang dan cocok untuk belajar:',
+     ['この店は静かで勉強むきです。',
+      'この店は静かで勉強ばかりです。',
+      'この店は静かで勉強についてです。'],
+     'この店は静かで勉強むきです。', ['muki']),
     ('L09', S1, ['K1'], 'Lengkapi: Kastil Nagoya populer bukan hanya bagi orang Jepang, juga orang asing.',
      ('名古屋城はにほんじん', '外国人にも人気があります。', ['にかぎらず', 'にかぎって', 'におうじて']),
      'にかぎらず', ['ni-kagirazu']),
@@ -112,14 +112,65 @@ SPEC = [
      ['名古屋のことは忘れるまい',
       '名古屋のことは忘れまい',
       '名古屋の事は忘れるまい',
+      '名古屋の事は忘れまい',
+      '名古屋のことを忘れるまい',
+      '名古屋のことを忘れまい',
+      '名古屋の事を忘れるまい',
+      '名古屋の事を忘れまい',
       'なごやのことはわすれるまい',
-      'なごやのことはわすれまい'],
+      'なごやのことはわすれまい',
+      'なごやのことをわすれるまい',
+      'なごやのことをわすれまい'],
      None, ['mai']),
 ]
+
+PROMPTS_EN = {
+    'Seiring pembangunan, Stasiun Nagoya makin besar. Ceritakan:':
+        'Along with development, Nagoya Station is getting bigger. Say this:',
+    'Di loket tiket, jelaskan bahwa tarif berubah sesuai umur:':
+        'At the ticket counter, explain that the fare changes depending on age:',
+    'Temanmu tanya ciri khas Nagoya. Sebutkan shachihoko:':
+        'Your friend asks what Nagoya is known for. Mention shachihoko:',
+    'Ceritakan bahwa kamu berdoa sepenuh hati di Kuil Atsuta:':
+        'Say that you prayed with all your heart at Atsuta Shrine:',
+    'Ramalan bilang cerah, tapi malah salju menumpuk. Ceritakan:':
+        'The forecast said sunny, yet snow piled up instead. Say this:',
+    'Badai salju masih berlangsung. Jelaskan selama itu bus tidak jalan:':
+        'The snowstorm is still going on. Explain that buses do not run while it lasts:',
+    'Jelaskan dua sisi miso katsu: enak, tapi kalorinya tinggi:':
+        'Explain both sides of miso katsu: tasty, yet high in calories:',
+    'Kereta lama datangnya. Bilang daripada menunggu, lebih baik jalan kaki:':
+        'The train is taking long. Say you would rather walk than wait:',
+    'Kamu coba lewat jalan pintas, ternyata cepat sampai di Osu:':
+        'You took a shortcut and ended up reaching Osu quickly:',
+    'Bukannya matahari muncul, malah hujan mulai turun. Ceritakan:':
+        'Far from the sun coming out, it started raining instead. Say this:',
+    'Jelaskan bahwa toko ini tenang dan cocok untuk belajar:':
+        'Explain that this shop is quiet and suited for studying:',
+    'Lengkapi: Kastil Nagoya populer bukan hanya bagi orang Jepang, juga orang asing.':
+        'Complete: Nagoya Castle is popular not only with Japanese people, but also with foreigners.',
+    'Jelaskan bahwa Prefektur Aichi nomor satu di Jepang dalam ekspor mobil:':
+        'Explain that Aichi Prefecture ranks first in Japan in car exports:',
+    'Kamu sedang sangat sibuk, bukan saatnya jalan-jalan:':
+        'You are very busy right now; it is no time for a trip:',
+    'Di museum kereta, bilang kereta masa depan sedang menuju selesai:':
+        'At the train museum, say the train of the future is nearing completion:',
+    'Lengkapi pengumuman: museum kereta tutup karena perbaikan.':
+        'Complete the notice: the train museum is closed due to construction.',
+    'Di akuarium, bilang kalau memelihara lumba-lumba harus bertanggung jawab:':
+        'At the aquarium, say that if you raise dolphins, you must take responsibility:',
+    'Meski skornya banyak, tim Dragons tetap kalah. Ceritakan:':
+        'Even though they scored a lot, the Dragons still lost. Say this:',
+    'Tulis untuk menyemangati teman: Kamu sih, pasti lulus.':
+        'Write to cheer up a friend: Knowing you, you will surely pass.',
+    'Tulis sebelum berangkat ke Shizuoka: Saya tidak akan melupakan Nagoya.':
+        'Write before leaving for Shizuoka: I will never forget Nagoya.',
+}
 
 
 def build_ticket_shizuoka(kamus):
     return build_ticket(kamus, SPEC, LIMIT, 'ts', TICKET_ID, 'nagoya', 'shizuoka', TICKET_PASS_SCORE,
                         text('Tes Tiket Nagoya → Shizuoka', 'Nagoya → Shizuoka Ticket Test'),
                         text('Hari Terakhir di Nagoya sebelum Pindah ke Shizuoka',
-                             'Last Day in Nagoya before Moving to Shizuoka'))
+                             'Last Day in Nagoya before Moving to Shizuoka'),
+                        prompts_en=PROMPTS_EN)

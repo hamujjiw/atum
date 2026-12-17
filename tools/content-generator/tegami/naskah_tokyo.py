@@ -60,7 +60,7 @@ dict(id='surat-tk5', limit='paw-232', stage=70, after='Tokyo tahap peta 8', send
  title=('Kampus dan sastra Tokyo', 'Campus and Tokyo literature'),
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
-  ('学会で発表したので、理論が有名になったというわけですね。銀座で見つけた作家の随筆は想像しがたい魅力があります。', 'Karena presentasi di konferensi, jadi teorinya terkenal, ya. Esai penulis di Ginza punya daya tarik luar biasa.', "Presenting at the conference means the theory became famous. That author's essay in Ginza has unimaginable charm."),
+  ('学会で発表したので、理論が有名になったというわけですね。銀座で見つけた作家の随筆は言葉ではあらわしがたい魅力があります。', 'Karena presentasi di konferensi, jadi teorinya terkenal, ya. Esai penulis di Ginza punya pesona yang sulit diungkapkan kata.', "Presenting at the conference means the theory became famous. That author's essay in Ginza has charm hard to put into words."),
   ('美術館の作品が多いので、一日では鑑賞しきれませんね。今日はいいことづくめで、とてもうれしいです。', 'Karya di museum banyak, tak habis dinikmati sehari. Hari ini serba hal baik, saya merasa sangat senang.', 'There are too many artworks to enjoy in one day. Today is full of good things, making me very happy.'),
  ],
  sign='アトムより', new=[],

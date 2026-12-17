@@ -104,23 +104,78 @@ SPEC = [
      '故郷をはなれてこそ、かぞくが大切だと分かります。', ['te-koso']),
     ('L07', S6, ['K2'], 'Tulis saat merayakan penghargaan bersama: Bisa merayakan bersama semua orang, sungguh sangat bahagia.',
      ['受賞を皆で祝うことができてうれしいかぎりです',
+      '受賞を皆で祝うことができて嬉しいかぎりです',
+      '受賞を皆で祝うことができてうれしい限りです',
+      '受賞を皆で祝うことができて嬉しい限りです',
+      '受賞をみんなで祝うことができてうれしいかぎりです',
+      '受賞をみんなで祝うことができて嬉しいかぎりです',
+      '受賞をみんなで祝うことができてうれしい限りです',
+      '受賞をみんなで祝うことができて嬉しい限りです',
       'じゅしょうをみんなでいわうことができてうれしいかぎりです'],
      None, ['kagiri-da']),
     ('L07', S6, ['K3'], 'Tulis sebelum berangkat ke Tokyo: Mulai hari ini sebagai hari terakhir, pekerjaan di Yokohama berakhir.',
      ['今日をかぎりに横浜の仕事は終わりです',
+      '今日を限りに横浜の仕事は終わりです',
       'きょうをかぎりによこはまのしごとはおわりです',
       '今日をかぎりに横浜の仕事を終えます',
+      '今日を限りに横浜の仕事を終えます',
       'きょうをかぎりによこはまのしごとをおえます',
       '今日をかぎりに横浜の仕事をやめます',
+      '今日を限りに横浜の仕事をやめます',
       'きょうをかぎりによこはまのしごとをやめます',
       '今日をかぎりに横浜の仕事が終わります',
+      '今日を限りに横浜の仕事が終わります',
       'きょうをかぎりによこはまのしごとがおわります'],
      None, ['wo-kagiri-ni']),
 ]
+
+PROMPTS_EN = {
+    'Ceritakan bahwa Yokohama berubah besar berawal dari perdagangan:':
+        'Say that Yokohama changed greatly starting with trade:',
+    'Sebelum menandatangani kontrak resmi, jelaskan kamu mempertimbangkan isinya baik-baik:':
+        'Before signing an official contract, explain you consider its contents carefully:',
+    'Beri tahu teman bahwa Pecinan Chukagai selalu ramai tanpa memandang cuaca:':
+        'Tell your friend that Chinatown is always lively regardless of the weather:',
+    'Puji aroma kedai di Pecinan yang memang sesuai reputasi autentiknya:':
+        'Praise the aroma of a Chinatown shop that lives up to its authentic reputation:',
+    'Jelaskan bahwa justru karena Gudang Bata Merah bersejarah, banyak turis datang:':
+        'Explain that precisely because the Red Brick Warehouse is historic, many tourists visit:',
+    'Kagumi Gudang Bata Merah yang dilihat dari bangunannya saja sudah seperti seni:':
+        'Admire the Red Brick Warehouse, whose building alone looks like art:',
+    'Di kantor, jelaskan kamu menyusun rencana baru dengan menimbang pengalaman gagal:':
+        'At the office, explain you build a new plan based on past failed experiences:',
+    'Lengkapi: dukungan kantor dilanjutkan berdasarkan kontrak kerja sama.':
+        'Complete: office support continues based on the partnership contract.',
+    'Ingatkan teman bahwa tidak berarti asal harganya murah pasti bagus:':
+        'Remind your friend that cheap does not necessarily mean good:',
+    'Sampaikan keinginan: kalau memang bisa tinggal dekat Taman Yamashita, ingin mencoba:':
+        'Express a wish: if it were possible to live near Yamashita Park, you would love to:',
+    'Peringatan badai keluar dan kamu sangat mencemaskan keluarga:':
+        'A storm warning came out and you are deeply worried about your family:',
+    'Ceritakan bahwa situs purbakala tua ditemukan setelah survei panjang:':
+        'Say that old ruins were discovered after a long survey:',
+    'Ceritakan bahwa kamu terus merapikan kamar setiap hari tanpa libur:':
+        'Say that you kept tidying your room every day without missing a day:',
+    'Karena kerugiannya terlalu besar, jelaskan rencana terpaksa dicabut:':
+        'Because the losses are too big, explain the plan must be withdrawn:',
+    'Jelaskan bahwa usulan ini menguntungkan tidak hanya perusahaan, melainkan juga daerah:':
+        'Explain that this proposal benefits not only the company, but also the region:',
+    'Lengkapi: dimulai dari Yokohama, jalur kereta wilayah ibu kota meluas.':
+        'Complete: starting from Yokohama, the capital-area rail lines expanded.',
+    'Sampaikan kabar resmi bahwa buku terbitan baru akan keluar tahun depan:':
+        'Share the official word that the new book will be released next year:',
+    'Ungkapkan bahwa justru setelah meninggalkan kampung halaman, kamu paham pentingnya keluarga:':
+        'Express that only after leaving your hometown did you realize how vital family is:',
+    'Tulis saat merayakan penghargaan bersama: Bisa merayakan bersama semua orang, sungguh sangat bahagia.':
+        'Write while celebrating an award together: Being able to celebrate with everyone makes me deeply happy.',
+    'Tulis sebelum berangkat ke Tokyo: Mulai hari ini sebagai hari terakhir, pekerjaan di Yokohama berakhir.':
+        'Write before leaving for Tokyo: Effective today, my work in Yokohama comes to an end.',
+}
 
 
 def build_ticket_tokyo(kamus):
     return build_ticket(kamus, SPEC, LIMIT, 'tt', TICKET_ID, 'yokohama', 'tokyo', TICKET_PASS_SCORE,
                         text('Tes Tiket Yokohama → Tokyo', 'Yokohama → Tokyo Ticket Test'),
                         text('Hari Terakhir di Yokohama sebelum Pindah ke Tokyo',
-                             'Last Day in Yokohama before Moving to Tokyo'))
+                             'Last Day in Yokohama before Moving to Tokyo'),
+                        prompts_en=PROMPTS_EN)

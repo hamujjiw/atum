@@ -59,7 +59,7 @@ def s9(kanji):
           ('Punya sisi tertentu', 'Has a tendency to'),
           ['bihada', 'kounou', 'kikime', 'kaimin', 'soukai', 'sawayaka'], [
               ('{kare}はすこし{shinchou}なところがあります', 'Dia memiliki sisi yang agak berhati-hati.', 'He has a somewhat cautious side to him.'),
-              ('{this-n}{onsen}はすこし{hot}ところがあります', 'Onsen ini cenderung agak panas airnya.', 'This hot spring tends to be a bit hot.'),
+              ('{this-n}{onsen}はすこし{fuben}なところがあります', 'Onsen ini punya sisi yang agak tidak praktis.', 'This hot spring has a slightly inconvenient side.'),
               ('{this-n}{ryokan}はすこし{old}ところがあります', 'Penginapan ini punya bagian yang agak tua.', 'This inn has a slightly old side to it.'),
               ('{kare}はときどき{forget-v}ところがあります', 'Dia punya kebiasaan kadang-kadang pelupa.', 'He has a tendency to forget things sometimes.'),
               ('{this-n}{medicine}は{kikime}がおそいところがあります', 'Obat ini cenderung lambat terasa efeknya.', 'This medicine tends to take effect slowly.'),
@@ -509,7 +509,7 @@ def s16(kanji):
           ('Tidak selalu', 'Not necessarily'),
           ['doufuu', 'houfu', 'megumi', 'megumareru', 'ehagaki', 'sokutatsu', 'tabiji'], [
               ('かならずしも{sou-adv}ではありません', 'Hal itu tidak selalu demikian adanya.', 'That is not necessarily the case.'),
-              ('{that-n}{tabiji}はかならずしもらくではありません', 'Perjalanan itu tidak selalu terasa mudah.', 'That journey is not always easy to take.'),
+              ('{that-n}{tabiji}はかならずしもらくではありません', 'Perjalanan itu tidak selalu terasa mudah.', 'That trip is not always easy to take.'),
               ('かならずしも{new}{ehagaki}だけではありません', 'Tidak selalu hanya kartu pos baru saja.', 'It is not necessarily just new postcards.'),
               ('かならずしも{expensive}とはかぎりません', 'Tidak selalu berarti harganya mahal.', 'It is not necessarily expensive.'),
               ('かならずしも{seikou}するとはかぎりません', 'Tidak selalu dijamin akan berhasil.', 'It is not necessarily guaranteed to succeed.'),

@@ -213,7 +213,7 @@ STORIES = [
     },
     {
         'unit': 'paw-186', 'title': 'Perjalanan kereta uap Oigawa',
-        'title_en': 'Oigawa steam train journey',
+        'title_en': 'Oigawa steam train ride',
         'panels': [
             _panel('taman', 'Sebelum ke stasiun, Miko memandang burung migran di tepi danau.',
                    'Before heading to the station, Miko watches migratory birds by the lake.',
@@ -322,7 +322,7 @@ STORIES = [
                    {'mochi': 'sad', 'me': 'cheer'},
                    [('me', '旅路はかならずしもらくではありません。',
                      'Perjalanan ini tidak selalu terasa mudah.',
-                     'This journey is not always effortless.', ['kanarazushimo'])]),
+                     'This trip is not always effortless.', ['kanarazushimo'])]),
         ],
         'questions': [
             ('Kira-kira berapa ongkos kirim posnya?',
@@ -331,7 +331,7 @@ STORIES = [
              [('Sekitar seratus yen', 'Around one hundred yen'),
               ('Gratis tanpa biaya', 'Free of charge')]),
             ('Ke kota mana perjalanan dilanjutkan dari peron?',
-             'Which city does the journey continue to from the platform?',
+             'Which city does the trip continue to from the platform?',
              ('Yokohama', 'Yokohama'),
              [('Osaka', 'Osaka'),
               ('Sapporo', 'Sapporo')]),

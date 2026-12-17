@@ -27,7 +27,7 @@ STAGES_SENDAI = [
     (88, 'Sastra & Kesehatan', 'Literature & Health', 'Sastra kampus, kesehatan tubuh manusia, klinik, dan kerja lokal.',
      'Campus literature, human body health, clinics, and local work.', 'sehat-sendai'),
     (89, 'Puncak Tanabata', 'Tanabata Finale', 'Ekonomi lokal, perayaan Tanabata, dan penutup perjalanan JLPT N2.',
-     'Local economy, Tanabata festival, and the finale of the JLPT N2 journey.', 'tamat-sendai'),
+     'Local economy, Tanabata festival, and the finale of the JLPT N2 route.', 'tamat-sendai'),
 ]
 for sid, title, english_title, summary, english_summary, badge in STAGES_SENDAI:
     stage(sid, title, english_title, summary, english_summary, badge)

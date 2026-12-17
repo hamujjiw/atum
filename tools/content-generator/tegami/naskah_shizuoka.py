@@ -21,7 +21,7 @@ dict(id='surat-sz2', limit='paw-174', stage=75, after='Shizuoka tahap peta 3', s
  title=('Air Terjun dan Kastil Sunpu', 'Waterfalls and Sunpu Castle'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
-  ('クロさんは滝に着くやいなや、写真をとりましたか。橋を渡るやいなや、清流が見えますね。', 'Kuro, apakah kamu langsung memotret begitu tiba di air terjun? Begitu melintasi jembatan, aliran jernih terlihat, ya.', 'Kuro, did you take photos the moment you reached the falls? The moment you cross the bridge, a clear stream appears.'),
+  ('滝に着くやいなや、雨がふりだしたそうですね。橋を渡るやいなや、清流が見えました。', 'Katanya begitu tiba di air terjun, hujan langsung mulai turun, ya. Begitu melintasi jembatan, aliran jernih tampak.', 'I hear it started raining the moment you reached the falls. The moment I crossed the bridge, a clear stream appeared.'),
   ('静岡は町をあげてお城を守りますね。とくがわのもとで、すんぷはにぎやかになりました。', 'Shizuoka menjaga kastil bersama seluruh kota, ya. Di bawah Tokugawa, Sunpu menjadi ramai.', 'The whole town in Shizuoka guards the castle. Under Tokugawa, Sunpu became lively.'),
   ('すんぷは宿場としての歴史もありますね。私も行ってみたいです。', 'Sunpu juga punya sejarah sebagai kota persinggahan, ya. Saya juga ingin mencoba pergi.', 'Sunpu also has a history as a post town. I want to try visiting too.'),
  ],
@@ -106,12 +106,12 @@ dict(id='surat-sz8', limit='paw-192', stage=81, after='Shizuoka tahap peta 12', 
  paras=[
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
   ('クロさん、静岡はどうでしたか。にわかあめもかまわず、たくさん歩いたそうですね。', 'Kuro, Shizuoka bagaimana? Katanya kamu banyak berjalan tanpa peduli hujan rintik mendadak, ya.', 'Kuro, how was Shizuoka? I hear you walked a lot without caring about the sudden shower.'),
-  ('絵はがきの郵送は三日というところです。旅路はかならずしもらくではありませんね。', 'Pengiriman kartu pos bergambar kira-kira tiga hari. Perjalanan tidak selalu terasa mudah, ya.', 'Mailing the picture postcard takes roughly three days. A journey is not necessarily easy.'),
+  ('絵はがきの郵送は三日というところです。旅路はかならずしもらくではありませんね。', 'Pengiriman kartu pos bergambar kira-kira tiga hari. Perjalanan tidak selalu terasa mudah, ya.', 'Mailing the picture postcard takes roughly three days. A trip is not necessarily easy.'),
   ('よこはまでも、体を大切にがんばってください。', 'Di Yokohama juga, jaga kesehatan dan semangat terus, ya.', 'In Yokohama too, take care of yourself and do your best.'),
  ],
  sign='モチより', new=[],
  ask=[('Berapa lama kira-kira pengiriman kartu pos bergambar?', 'Roughly how long does mailing the picture postcard take?', ['Sekitar tiga hari', 'Sekitar dua minggu', 'Sekitar satu bulan'], ['Roughly three days', 'Roughly two weeks', 'Roughly one month']),
-      ('Menurut Mochi, bagaimana sebuah perjalanan itu?', 'According to Mochi, what is a journey like?', ['Tidak selalu terasa mudah', 'Selalu terasa singkat', 'Selalu berjalan sendiri'], ['Not necessarily easy', 'Always feels short', 'Always done alone'])],
+      ('Menurut Mochi, bagaimana sebuah perjalanan itu?', 'According to Mochi, what is a trip like?', ['Tidak selalu terasa mudah', 'Selalu terasa singkat', 'Selalu berjalan sendiri'], ['Not necessarily easy', 'Always feels short', 'Always done alone'])],
  reply=('モチさんへ', 'Jawab: bagaimana pengalamanmu di Shizuoka?', 'Answer: how was your experience in Shizuoka?',
         '静岡は、たのしかったです。', ['静岡は、とてもよかったです。', 'ありがとうございました。'])),
 ]
