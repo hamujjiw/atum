@@ -233,6 +233,13 @@ export function createSync(supabase: SupabaseClient) {
   let adminVerifiedUid: string | null = null
   let connecting: Promise<void> | null = null
   let connectingUid: string | null = null
+  // Salinan akun yang tergantikan preset demo saat `pull()` awal masih berjalan (belum `connectedUid`).
+  let displaced: { uid: string; state: AppState } | null = null
+  const takeDisplaced = (uid: string) => {
+    const match = displaced?.uid === uid ? displaced.state : null
+    displaced = null
+    return match
+  }
   // Naik setiap kali akun yang disambungkan berganti: sambungan atau sinkron akun lama yang masih berjalan berhenti
   // tanpa menerapkan atau mengirim apa pun (keputusan 3 Desember 2026, ganti akun tanpa keluar).
   let epoch = 0
@@ -462,9 +469,10 @@ export function createSync(supabase: SupabaseClient) {
   }
 
   /** Salinan akun terakhir di perangkat (sebelum diganti preset demo) digabung dengan akun lalu dikirim. */
-  async function saveSnapshot(uid: string, snapshot: AppState) {
+  async function saveSnapshot(uid: string, snapshot: AppState, prefetched?: Remote | null) {
     try {
-      const remote = await pull(uid, snapshot.auth.admin === true)
+      const remote =
+        prefetched !== undefined ? prefetched : await pull(uid, snapshot.auth.admin === true)
       let next = snapshot
       if (remote && !isBlank(remote) && !olderCurriculum(remote, snapshot) && snapshot.user) {
         const info = {
@@ -489,7 +497,18 @@ export function createSync(supabase: SupabaseClient) {
   store.subscribe(() => {
     const before = previous
     previous = store.getState()
-    if (applying || !connectedUid) return
+    if (applying) return
+    if (!connectedUid) {
+      if (
+        connectingUid &&
+        before.auth.uid === connectingUid &&
+        previous.auth.uid !== connectingUid &&
+        previous.demo.preset === true
+      ) {
+        displaced = { uid: connectingUid, state: before }
+      }
+      return
+    }
     if (store.getState().auth.uid !== connectedUid) {
       // Data akun diganti (preset demo admin): perubahan yang belum terkirim dikirim dari salinan terakhirnya.
       if (before.auth.uid === connectedUid && readMeta()?.dirty) {
@@ -522,6 +541,7 @@ export function createSync(supabase: SupabaseClient) {
     const stale = () => mine !== epoch
     const info = account(session.user, name)
     let initialLocal = store.getState()
+    displaced = null
     let isAdminUser = false
     let adminVerified = false
     let remote: Remote | null
@@ -545,6 +565,20 @@ export function createSync(supabase: SupabaseClient) {
     } catch (error) {
       if (stale()) return
       markAdminCheckSettled(uid)
+      const switched = takeDisplaced(uid)
+      const meta = readMeta()
+      if (switched && store.getState().demo.preset === true && store.getState().auth.uid !== uid) {
+        connectedUid = uid
+        adminVerifiedUid = adminVerified ? uid : null
+        if ((meta?.uid === uid && meta.dirty) || switched !== initialLocal) {
+          const snapshot =
+            adminVerified && switched.auth.admin !== isAdminUser
+              ? { ...switched, auth: { ...switched.auth, admin: isAdminUser } }
+              : switched
+          void saveSnapshot(uid, snapshot)
+        }
+        return
+      }
       // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat (tetap fail-closed di UI).
       if (store.getState().auth.uid !== uid) throw error
       connectedUid = uid
@@ -553,9 +587,24 @@ export function createSync(supabase: SupabaseClient) {
     }
     const auth = { status: 'linked', provider: info.provider, uid, admin: isAdminUser } as const
     if (stale()) return
+    const switched = takeDisplaced(uid)
     // Baca ulang state lokal sesudah await agar perubahan pengguna selama hidrasi lambat tidak tertimpa.
     const local = store.getState()
     const meta = readMeta()
+    // Admin berpindah ke preset demo selagi `pull()` awal masih berjalan: cadangkan progres akun tanpa menimpa demo.
+    if (switched && local.demo.preset === true && local.auth.uid !== uid) {
+      adminVerifiedUid = uid
+      connectedUid = uid
+      lastSync = Date.now()
+      if ((meta?.uid === uid && meta.dirty) || switched !== initialLocal) {
+        await saveSnapshot(
+          uid,
+          switched.auth.admin === isAdminUser ? switched : { ...switched, auth },
+          remote,
+        )
+      }
+      return
+    }
     // Tab ini masih tersambung ke akun ini tapi datanya sudah diganti (preset demo): itu bukan progres tamu.
     // Data akun lain di perangkat ini (masuk akun B tanpa keluar dari A) juga tidak pernah dibawa ke akun ini.
     const foreign = local.auth.status === 'linked' && !!local.auth.uid && local.auth.uid !== uid
@@ -678,6 +727,7 @@ export function createSync(supabase: SupabaseClient) {
       handedOver = connectedUid
       connectedUid = null
       adminVerifiedUid = null
+      displaced = null
       resetAdminCheck()
     },
     flush,
@@ -686,6 +736,7 @@ export function createSync(supabase: SupabaseClient) {
       epoch += 1
       connectedUid = null
       adminVerifiedUid = null
+      displaced = null
       resetAdminCheck()
       writeMeta(null)
     },
