@@ -72,8 +72,9 @@ test('domain: paw write grading handles trailing n/nn and Latin tokens when acce
     .flatMap((step) => step.exercises)
     .find((ex): ex is Paw02Write => ex.kind === 'write' && ex.target === 'ask')
   expect(ask).toBeDefined()
-  expect(gradePaw02Write(ask!, 'がくせいですか')).toBe('correct')
-  expect(gradePaw02Write(ask!, 'gakuseidesuka')).toBe('correct')
+  expect(ask!.predicate).toBe('teacher')
+  expect(gradePaw02Write(ask!, 'せんせいですか')).toBe('correct')
+  expect(gradePaw02Write(ask!, 'senseidesuka')).toBe('correct')
 })
 
 test('domain: orderAnswerText, kanjiReadingMap, migrateN524Paw, chatTyping, letters, signs, syncMerge', () => {

@@ -14,7 +14,6 @@ import {
   kanaProgress,
   kanaQuestions,
   marksLessonDone,
-  marksLessonOpen,
   BEGINNER_PAW_PATH,
   KANA_GROUPS,
   KANA_STAGE_PATH,
@@ -28,7 +27,6 @@ import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
 import { cx } from '@/lib/cx'
 import { audioService, localeService, progressService } from '@/services'
-import { kanaTable } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import styles from './KanaStage.module.css'
@@ -59,7 +57,7 @@ function MixedText({ text }: { text: string }) {
 export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' }) {
   const { groupId } = useParams()
   const location = useLocation()
-  const { progress, srs, user } = useAppState()
+  const { progress, user } = useAppState()
   const navigate = useNavigate()
   const evidence = kanaProgress(progress.kana)
   const ready = kanaPassed(evidence)
@@ -87,7 +85,6 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
     if (
       !shortcut &&
       !marksLessonDone(evidence) &&
-      marksLessonOpen(kanaTable, srs.items, evidence) &&
       remaining.some((entry) => entry.family === 'marks')
     )
       return <Navigate to={MARKS_PATH} replace state={location.state} />
