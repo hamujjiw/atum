@@ -384,6 +384,10 @@ def compile_paw_letters(kamus, city='osaka'):
     elif city == 'sendai':
         from n2.kegiatan_sendai import LETTER_LIMIT, LETTER_STAGE
         source = naskah_sendai.LETTERS_SENDAI
+    elif city == 'n5':
+        from kegiatan_n5n4 import EXTRA_LETTERS_N5 as source, LETTER_LIMIT_N5 as LETTER_LIMIT, LETTER_STAGE_N5 as LETTER_STAGE
+    elif city == 'n4':
+        from kegiatan_n5n4 import EXTRA_LETTERS_N4 as source, LETTER_LIMIT_N4 as LETTER_LIMIT, LETTER_STAGE_N4 as LETTER_STAGE
     else:
         from n3.kegiatan_osaka import LETTER_LIMIT, LETTER_STAGE
         source = naskah_osaka.LETTERS_OSAKA

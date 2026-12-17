@@ -518,6 +518,11 @@ def write(root):
         entry['paw'] = sendai_kanji_paw[entry['char']]
         entry['pawId'] = f"paw-{entry['paw']:02d}"
     units, focus, exams, checkpoints, chats, stories = rendered()
+    # Kegiatan tambahan tahap Paw untuk N5/N4 (Fukuoka, Hiroshima, Okayama, Kobe) -> 12/12 obrolan & cerita.
+    from kegiatan_n5n4 import build_activities as build_n5n4_activities
+    n5_kamus, n4_kamus, n5n4_chats, n5n4_stories = build_n5n4_activities([*paws, *okayama_paws, *kobe_paws], root)
+    chats += n5n4_chats
+    stories += n5n4_stories
     # Osaka tidak punya unit lama: obrolan dan ceritanya langsung tersambung ke Paw (n3/kegiatan_osaka.py).
     osaka_kamus, osaka_chats, osaka_stories = build_osaka_activities([*paws, *okayama_paws, *kobe_paws, *osaka_paws])
     chats += osaka_chats
@@ -586,6 +591,8 @@ def write(root):
                           + len(N3_KYOTO_KANJI) + len(N3_NAGOYA_KANJI) + len(N2_SHIZUOKA_KANJI)
                           + len(N2_YOKOHAMA_KANJI) + len(N2_TOKYO_KANJI))
     letters_data = letters.compile_letters(units)
+    letters_data['letters'] += letters.compile_paw_letters(n5_kamus, city='n5')
+    letters_data['letters'] += letters.compile_paw_letters(n4_kamus, city='n4')
     letters_data['letters'] += letters.compile_paw_letters(osaka_kamus)
     letters_data['letters'] += letters.compile_paw_letters(kyoto_kamus, city='kyoto')
     letters_data['letters'] += letters.compile_paw_letters(nagoya_kamus, city='nagoya')
@@ -662,7 +669,7 @@ def write(root):
         read_words.add(spelling)
     # Kata Paw, potongan pola, dan nama di obrolan, cerita, dan surat Osaka (tanpa unit lama, jadi tanpa butir unit).
     shown = read_words | {i['jp'] for i in core.ITEMS.values() if i['type'] == 'kanji'}
-    for kamus in (osaka_kamus, kyoto_kamus, nagoya_kamus, shizuoka_kamus, yokohama_kamus, tokyo_kamus, sendai_kamus):
+    for kamus in (n5_kamus, n4_kamus, osaka_kamus, kyoto_kamus, nagoya_kamus, shizuoka_kamus, yokohama_kamus, tokyo_kamus, sendai_kamus):
         for jp in sorted(kamus.gloss):
             if jp not in shown and not ejaan.DEFAULT_READING.get(jp):
                 glossary.append(kamus.gloss[jp])
