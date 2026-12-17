@@ -1,4 +1,4 @@
-import type { Course, Item } from './content'
+import type { Item } from './content'
 import { PAW_MAP_CITIES, pawCityOf } from './pawMap'
 
 /**
@@ -17,33 +17,6 @@ export const SHELF_THEMES = [
   { id: 'alam', chars: '天気雨山花川海犬' },
   { id: 'jalan', chars: '島乗降近遠' },
 ] as const
-
-type ShelfId = (typeof SHELF_THEMES)[number]['id'] | 'lainnya'
-
-interface KanjiShelf {
-  id: ShelfId
-  kanji: Item[]
-}
-
-/** Rak kanji per tema. Hanya kanji yang dipakai di unit kurikulum (`items` di `stages.json`) yang ditampilkan. */
-export function kanjiShelves(course: Course, kanji: Item[]): KanjiShelf[] {
-  const inCourse = new Set(
-    course.stages.flatMap((stage) => stage.units.flatMap((unit) => unit.items)),
-  )
-  const shelves = new Map<ShelfId, KanjiShelf>()
-  for (const item of kanji) {
-    if (!inCourse.has(item.id)) continue
-    const theme = SHELF_THEMES.find((entry) => entry.chars.includes(item.jp))?.id ?? 'lainnya'
-    const shelf = shelves.get(theme)
-    if (shelf) shelf.kanji.push(item)
-    else shelves.set(theme, { id: theme, kanji: [item] })
-  }
-  const order = (id: ShelfId) => {
-    const index = SHELF_THEMES.findIndex((theme) => theme.id === id)
-    return index < 0 ? SHELF_THEMES.length : index
-  }
-  return [...shelves.values()].sort((a, b) => order(a.id) - order(b.id))
-}
 
 export function kanjiLibrary(kanji: Item[]) {
   const byCity = new Map<string, Item[]>()

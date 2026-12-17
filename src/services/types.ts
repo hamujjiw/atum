@@ -5,7 +5,6 @@ import type {
   Item,
   KanaScript,
   KanaTable,
-  PlacementContent,
   StrokeData,
   UnitContent,
 } from '@/domain/content'
@@ -520,7 +519,6 @@ export interface ContentService {
   getUnit(unitId: string): Promise<UnitContent | null>
   getItems(): Promise<Record<string, Item>>
   getKanaTable(): Promise<KanaTable>
-  getPlacement(): Promise<PlacementContent>
   getExam(examId: string): Promise<ExamContent | null>
   /** Soal simulasi JLPT dan contoh soalnya (mode ujian); bawaannya N5. */
   getSimulation(level?: SimulationLevel): Promise<SimulationContent>

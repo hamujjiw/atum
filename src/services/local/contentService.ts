@@ -4,7 +4,6 @@ import type {
   ExamContent,
   Item,
   KanaTable,
-  PlacementContent,
   StrokeData,
   UnitContent,
 } from '@/domain/content'
@@ -297,11 +296,6 @@ export const contentService: ContentService = {
   },
   async getKanaTable() {
     return kanaTable
-  },
-  async getPlacement() {
-    const placement = (await import('../../../content/placement.json'))
-      .default as unknown as PlacementContent
-    return translator ? translator.placement(placement) : placement
   },
   async getStrokes(kind = 'kana') {
     const data =

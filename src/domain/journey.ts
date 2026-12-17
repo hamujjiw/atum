@@ -219,7 +219,6 @@ export interface LevelReadiness {
   /** Nilai terbaik simulasi level itu (0..100), atau null bila belum pernah dicoba. */
   bestSimPercent: number | null
 }
-export type N5Readiness = LevelReadiness
 
 /** Bobot perkiraan kesiapan materi: Paw selesai 45%, hafalan SRS (level >= 2) 35%, simulasi terbaik 20%. */
 export const N5_READINESS_WEIGHTS = { paws: 0.45, memory: 0.35, sim: 0.2 } as const

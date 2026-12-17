@@ -1,5 +1,5 @@
 import { FIRST_UNIT } from './city'
-import type { KanaScript, Question } from './content'
+import type { Question } from './content'
 import {
   PAW_MAP_CITY,
   PAWS_PER_STAGE,
@@ -29,7 +29,6 @@ export const TIER_PASS = 3
  * melewati MAX_SKIP_STAGE tahap; tahap sesudahnya selalu dijalani dari unit pertamanya, tanpa uji unit.
  */
 export const MAX_SKIP_STAGE = 4
-export const STAGE_SIZE = 6
 export const STAGE_PASS = 5
 /** Putaran hiragana dan katakana yang harus lulus sebelum tes kosakata. */
 const VOCAB_GATE_TIERS = 1
@@ -76,13 +75,6 @@ export function tiersPassed(scores: TierScore[] | null): number {
   return failed === -1 ? scores.length : failed
 }
 
-/** Putaran huruf berikutnya, atau null kalau tes huruf untuk aksara ini selesai. */
-export function nextTier(scores: TierScore[]): KanaTier | null {
-  const last = scores.at(-1)
-  if (last && !tierPassed(last)) return null
-  return KANA_TIERS[scores.length] ?? null
-}
-
 export function kanaLevel(scores: TierScore[] | null): KanaLevel {
   const passed = tiersPassed(scores)
   return passed === KANA_TIERS.length ? 'fluent' : passed > 0 ? 'partial' : 'none'
@@ -95,13 +87,6 @@ export function canTakeVocab(scores: PlacementScores): boolean {
     tiersPassed(scores.hiragana) >= VOCAB_GATE_TIERS &&
     (scores.katakana === null || tiersPassed(scores.katakana) >= VOCAB_GATE_TIERS)
   )
-}
-
-export function knownScripts(scores: PlacementScores): KanaScript[] {
-  const scripts: KanaScript[] = []
-  if (kanaLevel(scores.hiragana) === 'fluent') scripts.push('hira')
-  if (kanaLevel(scores.katakana) === 'fluent') scripts.push('kata')
-  return scripts
 }
 
 /** Tahap tertinggi yang lulus. Tahap yang dilompati di bawahnya dianggap ikut dikuasai. */

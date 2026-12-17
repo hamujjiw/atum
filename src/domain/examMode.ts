@@ -336,13 +336,6 @@ function simulationPaws(level: SimulationLevel) {
 export const simulationReleased = (level: SimulationLevel) =>
   simulationPaws(level).every((paw) => pawReleased(paw.id))
 
-/** Paw yang diuji simulasi N5: Paw 1 sampai 36. */
-export const N5_LAST_PAW = SIMULATIONS.N5.last
-
-export const n5PawProgress = (progress: ProgressDoc) => simulationPawProgress(progress, 'N5')
-
-/** Unit progres simulasi N5; total dan riwayat percobaannya (Rancangan Ujian bagian 2, Skor). */
-export const SIMULATION_UNIT = SIMULATIONS.N5.unit
 /** Percobaan resmi berikutnya setelah gagal (keputusan pemilik 2 Desember 2026). */
 export const RETRY_MS = 24 * 60 * 60 * 1000
 
