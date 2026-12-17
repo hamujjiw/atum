@@ -25,7 +25,7 @@ async function setup(page: Page, config: (typeof CONFIGS)[number]) {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: config.dark ? 'dark' : 'light' })
   await applyPreset(page, /^Mulai Tahap 8/)
   await page.evaluate(
-    ([romaji, ids, stories]) => {
+    ([romaji, ids, stories, allStories]) => {
       const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
       const now = Date.now()
       state.srs.items = {}
@@ -44,11 +44,12 @@ async function setup(page: Page, config: (typeof CONFIGS)[number]) {
           }
         } else state.progress.units[unit] = { status: 'completed' }
       }
+      state.demo.admin = allStories
       state.user.settings.romaji = romaji
       state.user.settings.furigana = true
       localStorage.setItem('atum:v1', JSON.stringify(state))
     },
-    [config.romaji, ITEM_IDS, STORY_UNITS] as const,
+    [config.romaji, ITEM_IDS, STORY_UNITS, config.all] as const,
   )
 }
 

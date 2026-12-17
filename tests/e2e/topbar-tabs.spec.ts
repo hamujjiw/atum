@@ -57,7 +57,13 @@ for (const account of ['new', 'migrated'] satisfies Account[]) {
       }
 
       await expect(page).toHaveURL(/\/profil$/)
-      await expect(page.locator('[data-reward-target="xp"]:visible')).toHaveCount(0)
+      // Profil sengaja tidak menampilkan bar atas; kartu Total XP di dalam <main> menjadi target RewardFly (acec244).
+      await expect(
+        page.getByRole('banner').locator('[data-reward-target="xp"]:visible'),
+      ).toHaveCount(0)
+      await expect(
+        page.getByRole('complementary').locator('[data-reward-target="xp"]:visible'),
+      ).toHaveCount(0)
       await expect(page.getByRole('button', { name: '3 hari beruntun', exact: true })).toHaveCount(
         0,
       )

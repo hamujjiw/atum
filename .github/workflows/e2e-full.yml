@@ -20,7 +20,7 @@ jobs:
   e2e:
     name: Chromium shard ${{ matrix.shard }}/14
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
@@ -67,8 +67,8 @@ jobs:
       - name: Verify shard spec coverage
         run: node tools/ci/run-e2e-shard.mjs --verify
 
+      # Semua shard (termasuk shard 14) butuh dist/ dan chunk-graph.json untuk asersi audit-audio-pwa.spec.ts.
       - name: Build production preview bundle for E2E
-        if: matrix.shard != 14
         env:
           VITE_E2E: '1'
         run: npm run build

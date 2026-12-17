@@ -1,35 +1,54 @@
 import { expect, test, type Page } from './base.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
+import { letterKey } from '../../src/domain/letters.ts'
+import lettersJson from '../../content/letters.json' with { type: 'json' }
+
+const ALL_LETTER_KEYS = lettersJson.letters.map((letter) => letterKey(letter.id))
 
 async function seedAllCities(page: Page, admin: boolean) {
   await applyPreset(page, /^Tamat Okayama/)
-  await page.evaluate((isAdmin) => {
-    const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    const doneLesson = state.progress.lessons['paw-72:palm'] ?? {
-      completedAt: Date.now(),
-      score: 100,
-    }
-    for (let i = 1; i <= 264; i++) {
-      const id = `paw-${String(i).padStart(2, '0')}`
-      state.progress.lessons[`${id}:palm`] = { ...doneLesson }
-    }
-    state.demo.admin = isAdmin
-    state.user.settings.city = isAdmin ? 'osaka' : 'okayama'
-    state.user.settings.arrivals = [
-      'fukuoka',
-      'hiroshima',
-      'okayama',
-      'kobe',
-      'osaka',
-      'kyoto',
-      'nagoya',
-      'shizuoka',
-      'yokohama',
-      'tokyo',
-      'sendai',
-    ]
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  }, admin)
+  await page.evaluate(
+    ([isAdmin, letterKeys]) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1')!)
+      const doneLesson = state.progress.lessons['paw-72:palm'] ?? {
+        completedAt: Date.now(),
+        score: 100,
+      }
+      for (let i = 1; i <= 264; i++) {
+        const id = `paw-${String(i).padStart(2, '0')}`
+        state.progress.lessons[`${id}:palm`] = { ...doneLesson }
+      }
+      // Tandai surat sudah pernah dibuka supaya popup tawaran surat tidak menutupi tombol Kafe & cerita di /belajar.
+      for (const key of letterKeys) {
+        state.progress.lessons[key] = {
+          ...(state.progress.lessons[key] ?? {
+            completedAt: null,
+            bestAccuracy: 0,
+            sessionsDone: 0,
+            timesCompleted: 0,
+          }),
+          openedAt: doneLesson.completedAt,
+        }
+      }
+      state.demo.admin = isAdmin
+      state.user.settings.city = isAdmin ? 'osaka' : 'okayama'
+      state.user.settings.arrivals = [
+        'fukuoka',
+        'hiroshima',
+        'okayama',
+        'kobe',
+        'osaka',
+        'kyoto',
+        'nagoya',
+        'shizuoka',
+        'yokohama',
+        'tokyo',
+        'sendai',
+      ]
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    },
+    [admin, ALL_LETTER_KEYS] as const,
+  )
 }
 
 test('7 kota (admin): 6 layar dikelompokkan per level JLPT tanpa menumpuk di HP & desktop', async ({
