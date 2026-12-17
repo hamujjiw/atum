@@ -305,6 +305,8 @@ function LatsolQuestionView({
   picked: number | null
   onPick: (choice: number) => void
 }) {
+  const { user } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
   const { desktop } = useViewport()
   const native = Boolean(question.native)
   const size = examChoiceSize(question.choices, native, desktop)
@@ -320,8 +322,9 @@ function LatsolQuestionView({
   const short = !native && question.choices.every((choice) => [...choice].length <= SHORT_CHOICE)
 
   useEffect(() => {
-    if (question.kind === 'dengarArti') void audioService.play(spokenOf(question))
-  }, [question])
+    if (question.kind === 'dengarArti' && autoAudio) void audioService.play(spokenOf(question))
+    return () => audioService.stop()
+  }, [question, autoAudio])
 
   const state = (choice: number) =>
     picked === null

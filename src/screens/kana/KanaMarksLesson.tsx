@@ -67,7 +67,8 @@ function RuleRow({ rule }: { rule: readonly [string, string, string, string] }) 
 export function KanaMarksLesson() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { progress } = useAppState()
+  const { user, progress } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
   const [questions] = useState<MarksQuestion[]>(() => marksLessonQuestions(kanaTable))
   const [index, setIndex] = useState(-1)
   const [chosen, setChosen] = useState<string | null>(null)
@@ -76,8 +77,9 @@ export function KanaMarksLesson() {
 
   const question = questions[index]
   useEffect(() => {
-    if (question?.kind === 'listen') play(question.kana)
-  }, [question])
+    if (question?.kind === 'listen' && autoAudio) play(question.kana)
+    return () => audioService.stop()
+  }, [question, autoAudio])
 
   const back = () => navigate('/kana', { state: { script: location.state?.script } })
   const done = index >= questions.length
