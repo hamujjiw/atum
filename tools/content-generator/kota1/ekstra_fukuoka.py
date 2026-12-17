@@ -26,7 +26,7 @@ EXTRA_CHATS = [
      'Kamu makan siang bareng {nama} di kedai kecil dekat sekolah di Fukuoka.',
      'You have lunch with {nama} at a small eatery near the school in Fukuoka.', [
          ('ひるごはんを食べますか。', 'はい、食べます。',
-          ['はい、飲みます。', 'バナナを食べます。'],
+          ['はい、飲みます。', 'みずを飲みます。'],
           'Kamu memang mau makan siang.', 'You do want to eat lunch.', ['masu']),
          ('なにを食べますか。', 'バナナを食べます。',
           ['にくを食べます。', 'さかなを食べます。'],
