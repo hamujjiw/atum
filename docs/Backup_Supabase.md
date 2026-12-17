@@ -21,19 +21,25 @@ Paket gratis Supabase tidak punya backup otomatis. Saat dijalankan manual, workf
 3. Muat data sebagai pemilik tabel (`postgres`) dalam satu transaksi dengan `ON_ERROR_STOP=1`, sambil menonaktifkan sementara keempat trigger pembatas laju agar `created_at` historis tidak ditimpa `now()` dan baris di atas batas per jam tidak ditolak (pemeriksaan kunci asing tetap aktif karena hanya trigger bernama yang dinonaktifkan):
 
    ```bash
-   gzip -dc backup.sql.gz > backup.sql && {
-     printf '%s\n' \
-       'ALTER TABLE public.feedback DISABLE TRIGGER feedback_limit;' \
-       'ALTER TABLE public.content_reports DISABLE TRIGGER content_reports_limit;' \
-       'ALTER TABLE public.buku_paw_downloads DISABLE TRIGGER buku_paw_downloads_limit;' \
-       'ALTER TABLE public.client_errors DISABLE TRIGGER client_errors_limit;'
-     cat backup.sql
-     printf '%s\n' \
-       'ALTER TABLE public.feedback ENABLE TRIGGER feedback_limit;' \
-       'ALTER TABLE public.content_reports ENABLE TRIGGER content_reports_limit;' \
-       'ALTER TABLE public.buku_paw_downloads ENABLE TRIGGER buku_paw_downloads_limit;' \
-       'ALTER TABLE public.client_errors ENABLE TRIGGER client_errors_limit;'
-   } | psql -v ON_ERROR_STOP=1 --single-transaction -f - "ALAMAT_DATABASE" && rm -f backup.sql
+   (
+     set -euo pipefail
+     tmp="$(mktemp)"
+     trap 'rm -f "$tmp"' EXIT
+     gzip -dc backup.sql.gz > "$tmp"
+     {
+       printf '%s\n' \
+         'ALTER TABLE public.feedback DISABLE TRIGGER feedback_limit;' \
+         'ALTER TABLE public.content_reports DISABLE TRIGGER content_reports_limit;' \
+         'ALTER TABLE public.buku_paw_downloads DISABLE TRIGGER buku_paw_downloads_limit;' \
+         'ALTER TABLE public.client_errors DISABLE TRIGGER client_errors_limit;'
+       cat "$tmp"
+       printf '%s\n' \
+         'ALTER TABLE public.feedback ENABLE TRIGGER feedback_limit;' \
+         'ALTER TABLE public.content_reports ENABLE TRIGGER content_reports_limit;' \
+         'ALTER TABLE public.buku_paw_downloads ENABLE TRIGGER buku_paw_downloads_limit;' \
+         'ALTER TABLE public.client_errors ENABLE TRIGGER client_errors_limit;'
+     } | psql -v ON_ERROR_STOP=1 --single-transaction -f - "ALAMAT_DATABASE"
+   )
    ```
 
    Jika ada galat di tengah jalan, seluruh transaksi dibatalkan otomatis sehingga keempat trigger tidak pernah tertinggal mati.
