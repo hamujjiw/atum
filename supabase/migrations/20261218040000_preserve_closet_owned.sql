@@ -1,6 +1,7 @@
--- Menjaga kepemilikan kostum (`closet.owned`) agar tab klien dari build lama yang masih terbuka tidak menghapus
--- set kostum baru saat sinkronisasi berjalan (karena `normalizeCloset` pada build lama membuang id yang belum
--- dikenal katalognya tanpa mengembalikan `spent`).
+-- Menjaga kepemilikan kostum (`closet.owned`) beserta total belanjanya (`closet.spent`) agar tab klien dari
+-- build lama yang masih terbuka tidak menghapus set kostum baru atau menimpa `spent` dengan angka lebih rendah
+-- saat sinkronisasi berjalan (mis. karena `normalizeCloset` pada build lama membuang id yang belum dikenal
+-- katalognya, atau ada pembelian di perangkat lain di antara `pull` dan `push`).
 --
 -- Migrasi lemari lama (`migrated < 4`), migrasi lemari masa depan yang menaikkan versi (`new.migrated > old.migrated`),
 -- reset kurikulum N5 (`content_version` naik melewati `RESET_BEFORE_VERSION = 12`), serta pemeliharaan non-klien
@@ -20,6 +21,10 @@ declare
   old_owned jsonb;
   new_owned jsonb;
   merged_owned jsonb;
+  old_spent numeric;
+  new_spent numeric;
+  added_shop numeric := 0;
+  merged_spent numeric;
   old_wear text;
 begin
   if not is_client then
@@ -62,6 +67,16 @@ begin
 
   old_owned := old.closet -> 'owned';
   new_owned := new.closet -> 'owned';
+  old_spent := case
+    when pg_catalog.jsonb_typeof(old.closet -> 'spent') = 'number'
+      then greatest(0, pg_catalog.floor((old.closet ->> 'spent')::numeric))
+    else 0
+  end;
+  new_spent := case
+    when pg_catalog.jsonb_typeof(new.closet -> 'spent') = 'number'
+      then greatest(0, pg_catalog.floor((new.closet ->> 'spent')::numeric))
+    else 0
+  end;
 
   -- Pulihkan `wear` hanya ketika penulis menghilangkan set yang sedang dipakai dari `owned` (tanda katalog lama),
   -- sehingga melepas kostum secara sengaja di build baru tetap bekerja.
@@ -77,6 +92,32 @@ begin
   merged_owned := old_owned || new_owned;
   if merged_owned is distinct from new_owned then
     new.closet := pg_catalog.jsonb_set(new.closet, '{owned}', merged_owned, true);
+  end if;
+
+  -- Selaraskan `spent` saat ada kepemilikan yang dipulihkan atau `spent` turun akibat snapshot basi.
+  -- Hanya menjumlahkan pembelian toko yang benar-benar baru di `new_owned` (belum ada di `old_owned`)
+  -- agar klien lama yang sudah membawa biaya set tak dikenal di `new_spent` tidak ditagih dua kali.
+  if merged_owned is distinct from new_owned or new_spent < old_spent then
+    select coalesce(
+      pg_catalog.sum(
+        case
+          when pg_catalog.jsonb_typeof(entry.item) = 'object'
+               and entry.item ->> 'from' = 'shop'
+               and pg_catalog.jsonb_typeof(entry.item -> 'price') = 'number'
+            then greatest(0, pg_catalog.floor((entry.item ->> 'price')::numeric))
+          else 0
+        end
+      ),
+      0
+    )
+    into added_shop
+    from pg_catalog.jsonb_each(new_owned) as entry(id, item)
+    where not (old_owned ? entry.id);
+
+    merged_spent := greatest(old_spent + added_shop, new_spent);
+    if merged_spent > new_spent then
+      new.closet := pg_catalog.jsonb_set(new.closet, '{spent}', pg_catalog.to_jsonb(merged_spent), true);
+    end if;
   end if;
 
   return new;
