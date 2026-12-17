@@ -37,7 +37,7 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
 - `CI & Full App Artifact` (`.github/workflows/ci-artifact.yml`: typecheck, lint, format check, check:content,
   build, and the full-app artifact) runs automatically on every pull request to `claude/new-session-2823kr` (the
   repository is public, so Actions minutes are free; decision 2 December 2026). A PR must be green there before merge.
-- The full e2e workflow (`e2e-full.yml`) and `preview-pages.yml` still run ONLY by manual `workflow_dispatch`
+- The full e2e workflow (`e2e-full.yml`) still runs ONLY by manual `workflow_dispatch`
   (Actions > Full E2E > Run workflow; the optional `shards` input picks shards, e.g. `[6, 9]`): before a city release,
   and for large PRs (sync, account, admin, layout) when the reviewer asks. It MUST be green before the owner lifts
   `MAINTENANCE_LOCK` or before releasing a new city. If a full-suite shard goes red later, fix it in a small follow-up
