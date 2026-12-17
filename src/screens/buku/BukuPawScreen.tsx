@@ -37,6 +37,7 @@ export function BukuPawScreen() {
   const admin = useAdmin()
   const homeOpen = useHomeLearningOpen()
   const signedIn = auth.status === 'linked'
+  const canOpenFeed = auth.status !== 'signedOut' && Boolean(user?.onboarding)
   const courseCities = useMemo(() => citiesOf(course), [])
   const levelOf = (id: string) => courseCities.find((entry) => entry.id === id)?.jlptLevel ?? ''
   // Pengguna biasa hanya melihat Buku Paw yang sudah tersedia; admin tetap melihat semua beserta tanda Segera.
@@ -260,7 +261,11 @@ export function BukuPawScreen() {
             </ul>
           </section>
         ))}
-        <FeedSoon text={t.bukuPaw.moreSoon} />
+        {canOpenFeed ? (
+          <FeedSoon text={t.bukuPaw.moreSoon} />
+        ) : (
+          <p className={styles.body}>{t.bukuPaw.moreSoon}</p>
+        )}
       </main>
     </div>
   )

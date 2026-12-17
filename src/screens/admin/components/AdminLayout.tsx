@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import { Segmented } from '@/components/app/Segmented'
-import { Cat, Icon, Logo } from '@/components/ui'
+import { Icon } from '@/components/ui/Icon'
+import { Paw } from '@/components/ui/Paw'
 import { cx } from '@/lib/cx'
 import type { DaysRange } from '@/services/adminDashboardTypes'
 import { ADMIN_NAV_ITEMS, type AdminTone } from '../adminContext'
+import { AdminLogo } from './AdminLogo'
+import { AdminSegmented } from './AdminSegmented'
 import styles from './AdminLayout.module.css'
 
 const DAYS_OPTIONS: readonly DaysRange[] = [7, 30, 90]
@@ -52,12 +54,12 @@ export function AdminLayout({
       <header className={styles.topBar}>
         <div className={styles.topInner}>
           <div className={styles.brandRow}>
-            <Logo size="sm" />
+            <AdminLogo size="sm" />
             <span className={styles.badge}>Admin</span>
           </div>
 
           <div className={styles.desktopUtils}>
-            <Segmented<'light' | 'dark'>
+            <AdminSegmented<'light' | 'dark'>
               label="Tema tampilan"
               value={theme}
               options={[
@@ -68,7 +70,7 @@ export function AdminLayout({
               className={styles.themeSeg}
             />
             <div className={styles.accountChip} title={maskedEmail}>
-              <Cat mascot="atum" mood="happy" face size={24} animated={false} />
+              <Paw size={18} />
               <span className={styles.accountText}>{maskedEmail}</span>
             </div>
             <button
@@ -148,11 +150,11 @@ export function AdminLayout({
 
             <div className={styles.sheetFoot}>
               <div className={styles.accountChip} title={maskedEmail}>
-                <Cat mascot="atum" mood="happy" face size={26} animated={false} />
+                <Paw size={20} />
                 <span className={styles.accountText}>{maskedEmail}</span>
               </div>
               <div className={styles.sheetFootRow}>
-                <Segmented<'light' | 'dark'>
+                <AdminSegmented<'light' | 'dark'>
                   label="Tema tampilan"
                   value={theme}
                   options={[
@@ -180,7 +182,7 @@ export function AdminLayout({
             </span>
             <h1 className={styles.pageTitle}>{activeItem.label}</h1>
           </div>
-          <Segmented<DaysRange>
+          <AdminSegmented<DaysRange>
             label="Rentang waktu"
             value={days}
             options={DAYS_OPTIONS.map((value) => ({ value, label: `${value} hari` }))}

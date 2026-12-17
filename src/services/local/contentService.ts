@@ -18,11 +18,11 @@ import { paw01, pawWordId } from '@/domain/paw01'
 import { paw02, paw02WordId } from '@/domain/paw02'
 import { coursePawWordId, pawCourse } from '@/domain/pawCourse'
 import { kanjiReadingMap } from '@/domain/readingLetters'
+import { isOneMora, moraLetter } from '@/domain/voice'
 import glossaryJson from '../../../content/glossary.json'
 import courseJson from '../../../content/stages.json'
 import itemsJson from '../../../content/items.json'
 import kanaJson from '../../../content/kana.json'
-import placementJson from '../../../content/placement.json'
 import signsJson from '../../../content/signs.json'
 import storiesJson from '../../../content/stories.json'
 import chatUnitsJson from '../../../content/chat-units.json'
@@ -45,9 +45,22 @@ const translator: ContentTranslator | null =
 export const course = (
   translator ? translator.course(courseJson as unknown as Course) : courseJson
 ) as Course
-export const itemList = (itemsJson as unknown as Item[]).map((item) =>
-  translator ? translator.item(item) : item,
-)
+const isParticleHomograph = (reading: string) =>
+  isOneMora(reading) && moraLetter(reading, true) !== reading
+
+export const itemList = (itemsJson as unknown as Item[]).map((raw) => {
+  const item = translator ? translator.item(raw) : raw
+  // Kanji dengan bacaan satu suku kata yang homograf partikel (mis. 歯 → は) diputar lewat kanjinya agar tidak dibaca わ.
+  if (
+    item.type === 'kanji' &&
+    item.audioText &&
+    hasKanji(item.jp) &&
+    isParticleHomograph(item.audioText)
+  ) {
+    return { ...item, audioText: item.jp }
+  }
+  return item
+})
 /** Paw pertama kota N3 (Osaka). */
 const N3_FIRST_PAW = 97
 const pawItems = [
@@ -73,14 +86,18 @@ const pawItems = [
     word: { jp: string; meaning: { id: string; en: string } }
     id: string
     kanji?: string
-  }): Item => ({
-    id,
-    type: 'vocab',
-    jp: word.jp,
-    audioText: word.jp,
-    meaning: word.meaning[localeService.locale],
-    ...(kanji ? { kanji } : {}),
-  }),
+  }): Item => {
+    const disambiguate = Boolean(kanji) && isParticleHomograph(word.jp)
+    return {
+      id,
+      type: 'vocab',
+      jp: word.jp,
+      audioText: disambiguate ? kanji! : word.jp,
+      ...(disambiguate ? { kana: word.jp } : {}),
+      meaning: word.meaning[localeService.locale],
+      ...(kanji ? { kanji } : {}),
+    }
+  },
 )
 export const kanaTable = kanaJson as unknown as KanaTable
 /** Cerita bergambar per unit (tugas 22). */
@@ -279,7 +296,8 @@ export const contentService: ContentService = {
     return kanaTable
   },
   async getPlacement() {
-    const placement = placementJson as unknown as PlacementContent
+    const placement = (await import('../../../content/placement.json'))
+      .default as unknown as PlacementContent
     return translator ? translator.placement(placement) : placement
   },
   async getStrokes(kind = 'kana') {
@@ -316,12 +334,9 @@ export const contentService: ContentService = {
             ? await import('../../../content/latsol-n4.json')
             : await import('../../../content/latsol-n5.json')
     const latsol = content.default as unknown as LatsolContent
-    const english =
-      translator ??
-      contentTranslator(
-        JSON.parse((await import('../../../content/i18n/en.json?raw')).default) as Dictionary,
-      )
-    return english.latsol(latsol, Boolean(translator))
+    // Dalam mode bahasa Indonesia, `whyEn` tidak ditampilkan, jadi jangan memuat kamus `en.json` (~1,55 MB).
+    if (!translator) return latsol
+    return translator.latsol(latsol, true)
   },
   async getChats() {
     const { chats } = (await import('../../../content/chats.json')).default as unknown as {
