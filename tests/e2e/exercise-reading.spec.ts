@@ -89,10 +89,13 @@ test('standalone kanji recording coverage', async ({ page }) => {
   const counts = await page.evaluate(async () => {
     const contentPath = '/src/services/local/contentService.ts'
     const audioPath = '/src/services/local/audioService.ts'
+    const voicePackPath = '/src/services/local/voicePack.ts'
     const promptPath = '/src/domain/kanjiMeaningAudio.ts'
     const { displayGlossary, itemList } = await import(/* @vite-ignore */ contentPath)
     const { hasRecordedVoice } = await import(/* @vite-ignore */ audioPath)
+    const { ensureVoiceIndex } = await import(/* @vite-ignore */ voicePackPath)
     const { kanjiMeaningPrompt } = await import(/* @vite-ignore */ promptPath)
+    await ensureVoiceIndex()
     const counts = { direct: 0, fallback: 0, silent: 0 }
     for (const item of itemList) {
       if (item.type !== 'kanji') continue
@@ -249,7 +252,10 @@ test('learned kanji have no ruby in Review and only untaught Kanji tiles have ru
     localStorage.setItem(key, JSON.stringify(state))
   })
   await page.goto('/ulangan/sesi')
-  await expect(page.getByRole('heading', { name: 'Apa arti kanji ini?' })).toBeVisible()
+  // Kanji lvl >= 3 di reviewQuestions.ts:224-252 diacak 50/50 antara L01 (arti) dan L04 (pilih kanji).
+  await expect(
+    page.getByRole('heading', { name: /^(Apa arti kanji ini\?|Pilih kanjinya)$/ }),
+  ).toBeVisible()
   await expect(page.locator('ruby rt')).toHaveCount(0)
   await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
   if (process.env.ATUM_SHOTS && info.project.name === 'webkit')
