@@ -3,6 +3,7 @@ import { dialogName } from './dialogName.ts'
 import { accountState } from './accounts'
 import type { Card } from '../../src/domain/content'
 import { hasKanji } from '../../src/domain/hints'
+import { MATCH_PAIRS } from '../../src/domain/matchPairs'
 import {
   coursePawWordId,
   coursePawWords,
@@ -246,7 +247,7 @@ for (const paw of only) {
             continue
           }
           if (q.kind === 'match') {
-            for (const key of q.words) {
+            for (const key of q.words.slice(0, MATCH_PAIRS)) {
               const word = coursePawWords[key]!
               await page
                 .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
