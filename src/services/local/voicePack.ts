@@ -69,7 +69,15 @@ export function ensureVoiceIndex(): Promise<void> {
   return indexPromise
 }
 
-export const voiceReady: Promise<void> = ensureVoiceIndex()
+/**
+ * Thenable malas yang baru memuat indeks suara saat ditunggu (dan mencoba ulang bila sebelumnya gagal),
+ * sehingga mengimpor modul ini tidak langsung memicu unduhan index.json sebelum render pertama.
+ */
+export const voiceReady: PromiseLike<void> = {
+  then(onfulfilled, onrejected) {
+    return ensureVoiceIndex().then(onfulfilled, onrejected)
+  },
+}
 
 const packs = new Map<number, Promise<ArrayBuffer | null>>()
 const cachedPacks = new Map<number, Promise<ArrayBuffer | null>>()
@@ -78,9 +86,9 @@ const bytes = new Map<string, Promise<ArrayBuffer | null>>()
 const decoded = new Map<string, Promise<AudioBuffer | null>>()
 /** Klip yang sudah didekode, beserta detik suara pertamanya, supaya ketukan berikutnya langsung diputar. */
 const playable = new Map<string, Clip>()
-// Server produksi (Cloudflare Workers / Vite) mendukung HTTP Range secara paralel; baru turun ke unduh utuh
-// kalau server pernah membalas 200 alih-alih 206.
-let ranges = true
+// Server produksi (Cloudflare Workers / Vite) mendukung HTTP Range secara paralel; paket yang pernah
+// membalas 200 alih-alih 206 dicatat per paket supaya tidak mematikan Range untuk paket lainnya.
+const noRangePacks = new Set<number>()
 
 const RANGE_RETRY_DELAYS_MS = [200, 500]
 const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504])
@@ -91,13 +99,35 @@ export function isVoiceIndexReady(): boolean {
   return index !== undefined
 }
 
+export const isVoiceIndexLoaded = isVoiceIndexReady
+
 /** Cache persisten browser untuk byte klip suara (termasuk request Range yang dilewati Service Worker). */
 const VOICE_CACHE = 'atum-voice-clips-v1'
 let cachePromise: Promise<Cache | null> | null = null
 
+function getCacheStorage(): CacheStorage | null {
+  if (typeof window === 'undefined') return null
+  try {
+    return 'caches' in window ? window.caches : null
+  } catch {
+    // Safari mode privat / iframe terisolasi dapat melempar SecurityError saat membaca window.caches.
+    return null
+  }
+}
+
 function voiceCache(): Promise<Cache | null> {
-  if (typeof window === 'undefined' || !('caches' in window)) return Promise.resolve(null)
-  cachePromise ??= window.caches.open(VOICE_CACHE).catch(() => null)
+  const storage = getCacheStorage()
+  if (!storage) return Promise.resolve(null)
+  if (!cachePromise) {
+    try {
+      cachePromise = storage.open(VOICE_CACHE).catch(() => {
+        cachePromise = null
+        return null
+      })
+    } catch {
+      return Promise.resolve(null)
+    }
+  }
   return cachePromise
 }
 
@@ -135,19 +165,27 @@ async function readCache(
 function writeCache(pack: number, offset: number, length: number, data: ArrayBuffer) {
   void voiceCache().then((cache) => {
     if (!cache) return
-    void cache
-      .put(
-        cacheUrl(pack, offset, length),
-        new Response(data.slice(0), { headers: { 'Content-Type': 'audio/mpeg' } }),
-      )
-      .catch(() => undefined)
+    try {
+      void cache
+        .put(
+          cacheUrl(pack, offset, length),
+          new Response(data.slice(0), { headers: { 'Content-Type': 'audio/mpeg' } }),
+        )
+        .catch(() => undefined)
+    } catch {
+      // QuotaExceededError / SecurityError sinkron: abaikan, klip tetap tersimpan di memori.
+    }
   })
 }
 
 function deleteCache(pack: number, offset: number, length: number) {
   void voiceCache().then((cache) => {
     if (!cache) return
-    void cache.delete(cacheUrl(pack, offset, length)).catch(() => undefined)
+    try {
+      void cache.delete(cacheUrl(pack, offset, length)).catch(() => undefined)
+    } catch {
+      // Abaikan kegagalan penyimpanan.
+    }
   })
 }
 
@@ -159,9 +197,14 @@ function loadPack(pack: number): Promise<ArrayBuffer | null> {
   let data = packs.get(pack)
   if (!data) {
     const url = packUrls.get(pack)
+    const expected = packSize(pack)
     data = url
       ? fetch(url)
-          .then((response) => (response.ok && !isHtml(response) ? response.arrayBuffer() : null))
+          .then(async (response) => {
+            if (!response.ok || isHtml(response)) return null
+            const buffer = await response.arrayBuffer()
+            return Number.isFinite(expected) && buffer.byteLength < expected ? null : buffer
+          })
           .catch(() => null)
       : Promise.resolve(null)
     remember(pack, data)
@@ -180,25 +223,33 @@ function remember(pack: number, data: Promise<ArrayBuffer | null>) {
 
 /** Baca paket lengkap yang sudah tersimpan di Cache Storage (misalnya dari Service Worker PWA). */
 async function readCachedPack(pack: number): Promise<ArrayBuffer | null> {
-  if (typeof window === 'undefined' || !('caches' in window)) return null
+  const storage = getCacheStorage()
+  if (!storage) return null
   const url = packUrls.get(pack)
   if (!url || url.startsWith('data:')) return null
   let pending = cachedPacks.get(pack)
   if (!pending) {
     const fullUrl = new URL(url, window.location.href).href
-    pending = window.caches
-      .match(fullUrl)
-      .then((hit) => {
-        if (!hit || !hit.ok || (hit.headers.get('content-type') ?? '').includes('text/html'))
+    try {
+      pending = storage
+        .match(fullUrl)
+        .then((hit) => {
+          if (!hit || !hit.ok || isHtml(hit)) return null
+          return hit.arrayBuffer()
+        })
+        .then((buffer) => {
+          if (buffer && !ready.has(pack)) remember(pack, Promise.resolve(buffer))
+          else if (!buffer) cachedPacks.delete(pack)
+          return buffer
+        })
+        .catch(() => {
+          cachedPacks.delete(pack)
           return null
-        return hit.arrayBuffer()
-      })
-      .then((buffer) => {
-        if (buffer && !ready.has(pack)) remember(pack, Promise.resolve(buffer))
-        return buffer
-      })
-      .catch(() => null)
-    cachedPacks.set(pack, pending)
+        })
+      cachedPacks.set(pack, pending)
+    } catch {
+      return null
+    }
   }
   return pending
 }
@@ -212,13 +263,18 @@ async function clipBytes(
   const cached = await readCache(pack, offset, length)
   if (cached) return cached
   const url = packUrls.get(pack)
-  const whole = () => loadPack(pack).then((data) => data?.slice(offset, offset + length) ?? null)
-  if (ready.has(pack) || packs.has(pack) || !ranges || !url || url.startsWith('data:'))
-    return whole()
+  const whole = () =>
+    loadPack(pack).then((data) =>
+      data && data.byteLength >= offset + length ? data.slice(offset, offset + length) : null,
+    )
+  if (ready.has(pack) || noRangePacks.has(pack) || !url || url.startsWith('data:')) return whole()
   const cachedPack = await readCachedPack(pack)
-  if (cachedPack) return cachedPack.slice(offset, offset + length)
+  if (cachedPack && cachedPack.byteLength >= offset + length)
+    return cachedPack.slice(offset, offset + length)
+  const expectedRangePrefix = `bytes ${offset}-${offset + length - 1}/`
   for (let attempt = 0; attempt <= RANGE_RETRY_DELAYS_MS.length; attempt += 1) {
     if (attempt > 0) await pause(RANGE_RETRY_DELAYS_MS[attempt - 1]!)
+    if (ready.has(pack) || noRangePacks.has(pack)) return whole()
     try {
       const response = await fetch(url, {
         headers: { Range: `bytes=${offset}-${offset + length - 1}` },
@@ -226,6 +282,8 @@ async function clipBytes(
       // Fallback SPA (text/html) setelah deploy baru tidak boleh mematikan Range atau meracuni cache klip.
       if (isHtml(response)) return null
       if (response.status === 206) {
+        const contentRange = response.headers.get('content-range')
+        if (contentRange && !contentRange.startsWith(expectedRangePrefix)) continue
         const data = await response.arrayBuffer()
         if (data.byteLength === length) {
           writeCache(pack, offset, length, data)
@@ -234,11 +292,26 @@ async function clipBytes(
         continue
       }
       if (response.ok) {
-        const data = await response.arrayBuffer().catch(() => null)
-        if (!data || data.byteLength < offset + length) continue
-        // Server mengabaikan Range dan mengirim seluruh paket utuh: simpan supaya tidak diunduh ulang.
-        ranges = false
-        if (!ready.has(pack)) remember(pack, Promise.resolve(data))
+        // Server mengabaikan Range dan mengirim paket utuh: catat sebelum await agar permintaan paralel lain
+        // berbagi satu unduhan dan tidak mengunduh paket besar berkali-kali.
+        noRangePacks.add(pack)
+        if (packs.has(pack)) {
+          void response.body?.cancel?.().catch(() => undefined)
+          return whole()
+        }
+        const expected = packSize(pack)
+        const pending = response
+          .arrayBuffer()
+          .then((buffer) =>
+            Number.isFinite(expected) && buffer.byteLength < expected ? null : buffer,
+          )
+          .catch(() => null)
+        remember(pack, pending)
+        const data = await pending
+        if (!data || data.byteLength < offset + length) {
+          noRangePacks.delete(pack)
+          continue
+        }
         const slice = data.slice(offset, offset + length)
         writeCache(pack, offset, length, slice)
         return slice
@@ -290,7 +363,12 @@ function decodeKey(context: AudioContext, key: string): Promise<Clip | null> {
         decoded.delete(key)
         bytes.delete(key)
         const range = index?.clips[key]
-        if (range) deleteCache(...range)
+        if (range && context.state !== 'closed') {
+          deleteCache(...range)
+          packs.delete(range[0])
+          ready.delete(range[0])
+          cachedPacks.delete(range[0])
+        }
       }
     })
   }
@@ -359,9 +437,19 @@ export function preloadVoice(clips: Iterable<ClipRef>, prioritize = false) {
     wanted.set(range[0], (wanted.get(range[0]) ?? 0) + range[2])
   }
   // Kalau yang diminta sebagian besar isi satu paket (misalnya semua huruf di tab Huruf), satu unduhan paket lebih
-  // hemat daripada ratusan permintaan kecil.
-  for (const [pack, size] of wanted) if (size >= packSize(pack) * WHOLE_SHARE) void loadPack(pack)
-  const toQueue = keys.filter((key) => !packs.has(index?.clips[key]?.[0] ?? -1))
+  // hemat daripada ratusan permintaan kecil. Cek cache paket dulu agar kunjungan ulang tidak mengunduh ulang.
+  const wholePacks = new Set<number>()
+  for (const [pack, size] of wanted) {
+    if (size < packSize(pack) * WHOLE_SHARE) continue
+    wholePacks.add(pack)
+    if (!ready.has(pack) && !packs.has(pack)) {
+      void readCachedPack(pack).then((hit) => hit ?? loadPack(pack))
+    }
+  }
+  const toQueue = keys.filter((key) => {
+    const pack = index?.clips[key]?.[0] ?? -1
+    return !packs.has(pack) && !wholePacks.has(pack)
+  })
   if (prioritize) waiting.unshift(...toQueue)
   else waiting.push(...toQueue)
   pump()

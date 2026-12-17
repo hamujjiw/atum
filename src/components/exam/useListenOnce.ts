@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ListenStep } from '@/domain/examMode'
 import { audioService } from '@/services'
 
@@ -6,34 +6,122 @@ import { audioService } from '@/services'
 const LEAD_MS = 700
 const LINE_GAP_MS = 450
 const CHOICE_GAP_MS = 800
+/** Batas tunggu sebelum pemutaran benar-benar mulai (cukup untuk jaringan lambat dan coba ulang Range). */
+const START_TIMEOUT_MS = 10_000
+const GESTURE_EVENTS = ['touchend', 'click', 'keydown'] as const
 
-const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
+interface CancelHandle {
+  cancel(): void
+  readonly promise: Promise<void>
+}
 
-/**
- * Satu klip sampai selesai. Kalau suara tidak pernah mulai (dimatikan, atau perangkat tanpa suara), langkah ini
- * selesai sendiri setelah perkiraan lamanya, supaya soal tetap bisa dijawab.
- */
-function playOnce(step: ListenStep): Promise<void> {
-  return new Promise((resolve) => {
-    let started = false
-    const finish = () => {
-      window.clearTimeout(limit)
-      off()
+function cancellableWait(ms: number): CancelHandle {
+  let timer = 0
+  let done = () => {}
+  const promise = new Promise<void>((resolve) => {
+    done = () => {
+      window.clearTimeout(timer)
       resolve()
     }
-    const limit = window.setTimeout(finish, 1500 + [...step.text].length * 300)
-    const off = audioService.onSpeakingChange(() => {
-      if (audioService.isSpeaking()) started = true
+    timer = window.setTimeout(done, ms)
+  })
+  return { promise, cancel: done }
+}
+
+/**
+ * Satu klip sampai selesai. Timer batas durasi baru dijalankan sesudah pemutaran benar-benar mulai (`started`),
+ * bukan sebelum unduh/dekode selesai. Jika autoplay diblokir (mis. Safari setelah jeda hitung mundur), tunggu satu
+ * gesture pengguna untuk memutar ulang sekali agar jatah dengar tunggal tidak hangus diam-diam.
+ */
+function playOnce(
+  step: ListenStep,
+  onBlockedChange: (blocked: boolean, retry: (() => void) | null) => void,
+): CancelHandle {
+  let settled = false
+  let started = false
+  let retried = false
+  let startTimer = 0
+  let limitTimer = 0
+  let gestureOff: (() => void) | null = null
+  let off: () => void = () => {}
+  let resolvePromise: () => void = () => {}
+
+  const clearTimers = () => {
+    window.clearTimeout(startTimer)
+    window.clearTimeout(limitTimer)
+  }
+
+  const clearGesture = () => {
+    gestureOff?.()
+    gestureOff = null
+  }
+
+  const finish = () => {
+    if (settled) return
+    settled = true
+    clearTimers()
+    clearGesture()
+    off()
+    onBlockedChange(false, null)
+    resolvePromise()
+  }
+
+  const markStarted = () => {
+    if (settled || started) return
+    started = true
+    clearTimers()
+    clearGesture()
+    onBlockedChange(false, null)
+    const maxDurationMs = Math.max(4000, 2500 + [...step.text].length * 450)
+    limitTimer = window.setTimeout(finish, maxDurationMs)
+  }
+
+  const startPlayback = () => {
+    if (settled || started) return
+    clearTimers()
+    clearGesture()
+    onBlockedChange(false, null)
+    startTimer = window.setTimeout(() => {
+      if (settled || started) return
+      if (!audioService.supported || retried) {
+        finish()
+        return
+      }
+      retried = true
+      const retry = () => startPlayback()
+      const onGesture = () => retry()
+      for (const type of GESTURE_EVENTS)
+        window.addEventListener(type, onGesture, { capture: true, once: true, passive: true })
+      gestureOff = () => {
+        for (const type of GESTURE_EVENTS)
+          window.removeEventListener(type, onGesture, { capture: true })
+      }
+      onBlockedChange(true, retry)
+    }, START_TIMEOUT_MS)
+    audioService.play(step.text, step.speaker ? { speaker: step.speaker } : undefined)
+    if (audioService.isSpeaking()) markStarted()
+  }
+
+  const promise = new Promise<void>((resolve) => {
+    resolvePromise = resolve
+    off = audioService.onSpeakingChange(() => {
+      if (audioService.isSpeaking()) markStarted()
       else if (started) finish()
     })
-    audioService.play(step.text, step.speaker ? { speaker: step.speaker } : undefined)
+    startPlayback()
   })
+
+  return { promise, cancel: finish }
 }
 
 export interface ListenState {
   /** Langkah yang sedang diputar, atau null sebelum mulai dan sesudah selesai. */
   step: number | null
   done: boolean
+  /** True bila pemutaran tertahan (mis. autoplay diblokir) dan menunggu ketukan/gesture untuk mencoba sekali lagi. */
+  blocked?: boolean
+  /** Picu ulang sekali saat `blocked` aktif. */
+  retry?: () => void
 }
 
 /**
@@ -41,34 +129,54 @@ export interface ListenState {
  * sudah lewat tidak bisa dibuka lagi, jadi tiap rekaman terdengar sekali (Rancangan Ujian bagian 2a).
  */
 export function useListenOnce(key: string | null, steps: ListenStep[]): ListenState {
-  const [state, setState] = useState<ListenState & { key: string | null }>({
+  const [state, setState] = useState<{
+    key: string | null
+    step: number | null
+    done: boolean
+    blocked: boolean
+  }>({
     key: null,
     step: null,
     done: false,
+    blocked: false,
   })
+  const retryRef = useRef<(() => void) | null>(null)
+  const retry = useCallback(() => {
+    retryRef.current?.()
+  }, [])
 
   useEffect(() => {
     if (!key) return
     let cancelled = false
+    let active: CancelHandle | null = null
     const run = async () => {
-      await wait(LEAD_MS)
+      active = cancellableWait(LEAD_MS)
+      await active.promise
       for (const [index, step] of steps.entries()) {
         if (cancelled) return
-        setState({ key, step: index, done: false })
-        await playOnce(step)
+        setState({ key, step: index, done: false, blocked: false })
+        active = playOnce(step, (blocked, nextRetry) => {
+          retryRef.current = nextRetry
+          if (!cancelled) setState({ key, step: index, done: false, blocked })
+        })
+        await active.promise
         if (cancelled) return
-        await wait(step.choice === undefined ? LINE_GAP_MS : CHOICE_GAP_MS)
+        active = cancellableWait(step.choice === undefined ? LINE_GAP_MS : CHOICE_GAP_MS)
+        await active.promise
       }
-      if (!cancelled) setState({ key, step: null, done: true })
+      if (!cancelled) setState({ key, step: null, done: true, blocked: false })
     }
     void run()
     return () => {
       cancelled = true
+      retryRef.current = null
+      active?.cancel()
       audioService.stop()
     }
     // Hanya saat soal berganti: langkahnya ikut soal itu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
 
-  return state.key === key ? state : { step: null, done: false }
+  if (state.key !== key) return { step: null, done: false, blocked: false, retry }
+  return { step: state.step, done: state.done, blocked: state.blocked, retry }
 }

@@ -25,6 +25,7 @@ import { alignJukugoRuby } from '@/lib/alignJukugoRuby'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
 import { course, displayGlossary, itemsById } from '@/services/local/contentService'
+import { localeService } from '@/services/local/localeService'
 import { allUnits } from '@/domain/courseView'
 import { cityOfStage, citiesOf } from '@/domain/city'
 import type { SrsItem } from '@/domain/srs'
@@ -230,7 +231,9 @@ export function LetterReader({
     const probe = text.current?.querySelector<HTMLElement>('[data-probe]')
     const box = text.current
     if (!probe || !box) return
+    let cancelled = false
     const run = () => {
+      if (cancelled) return
       alignJukugoRuby(box)
       const baseline = cssRect(probe).bottom - cssRect(box).top
       setRuleShift(Math.round((baseline - 31) * 10) / 10)
@@ -239,7 +242,10 @@ export function LetterReader({
     const observer = new ResizeObserver(run)
     observer.observe(box)
     void document.fonts.ready.then(run)
-    return () => observer.disconnect()
+    return () => {
+      cancelled = true
+      observer.disconnect()
+    }
   }, [sheetIndex, catName, srs.items])
 
   useEffect(() => {
@@ -269,20 +275,40 @@ export function LetterReader({
     const current = sentences[at]
     if (!current) return
     let started = false
-    const timer = window.setTimeout(next, 1800)
-    function next() {
-      window.clearTimeout(timer)
+    let playTimer = 0
+    const next = () => {
+      window.clearTimeout(startTimer)
+      window.clearTimeout(playTimer)
       setHear((value) => (value === at ? (at + 1 < sentences.length ? at + 1 : null) : value))
     }
+    const markStarted = () => {
+      if (started) return
+      started = true
+      window.clearTimeout(startTimer)
+      // Batas pengaman baru berjalan sesudah suara benar-benar mulai agar kalimat panjang di jaringan lambat tidak terpotong.
+      const maxDurationMs = Math.max(5000, 2500 + [...current.jp].length * 500)
+      playTimer = window.setTimeout(next, maxDurationMs)
+    }
+    // Tunggu unduh/dekode cukup lama; jika kalimat pertama tak kunjung mulai (mis. AudioContext tersuspensi
+    // saat muat langsung tanpa gesture), hentikan rapi supaya tombol Dengar tetap siap diketuk.
+    const startTimer = window.setTimeout(() => {
+      if (started) return
+      if (at === 0) {
+        audioService.stop()
+        setHear((value) => (value === at ? null : value))
+      } else {
+        next()
+      }
+    }, 10_000)
     const off = audioService.onSpeakingChange(() => {
-      if (audioService.isSpeaking()) {
-        started = true
-        window.clearTimeout(timer)
-      } else if (started) next()
+      if (audioService.isSpeaking()) markStarted()
+      else if (started) next()
     })
     audioService.play(spokenSentence(current.jp), { speaker })
+    if (audioService.isSpeaking()) markStarted()
     return () => {
-      window.clearTimeout(timer)
+      window.clearTimeout(startTimer)
+      window.clearTimeout(playTimer)
       off()
     }
   }, [hear, sentences, speaker])
@@ -321,8 +347,11 @@ export function LetterReader({
       return
     }
     if (!wrap.current) return
-    if (autoAudio && segment.gloss) {
+    if (segment.gloss && hear !== null) {
       setHear(null)
+      if (!autoAudio) audioService.stop()
+    }
+    if (autoAudio && segment.gloss) {
       const item = segment.gloss.id ? itemsById[segment.gloss.id] : undefined
       audioService.play(item?.audioText ?? segment.gloss.kana ?? segment.text)
     }
@@ -505,7 +534,7 @@ export function LetterReader({
           <div
             ref={popover}
             role="dialog"
-            lang="id"
+            lang={localeService.locale}
             aria-label={pop.segment.text}
             className={cx(styles.pop, pop.below ? styles.popBelow : styles.popAbove)}
             style={

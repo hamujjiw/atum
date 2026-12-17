@@ -3,10 +3,10 @@ import { paw01, pawEvidence, pawLine, pawSessionsDone } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
 import { nextPaw, type CoursePaw } from '@/domain/pawCourse'
 import { loadCoursePaw } from '@/domain/pawCourseLoad'
-import { isPawMapCity, nextIncompletePawId } from '@/domain/pawMap'
+import { isPawMapCity, nextIncompletePawId, pawReleased } from '@/domain/pawMap'
 import type { ProgressDoc } from '@/domain/progressModel'
 import { audioService } from '@/services'
-import { isVoiceIndexReady, voiceReady } from '@/services/local/voicePack'
+import { ensureVoiceIndex, isVoiceIndexReady } from '@/services/local/voicePack'
 
 const MAX_OPENING_CLIPS = 12
 const HAS_JP = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
@@ -115,7 +115,10 @@ export function usePawPrefetch(progress: ProgressDoc, city: string) {
   useEffect(() => {
     if (!current) return
     let cancelled = false
-    const ids = [current, nextPaw(current)?.id].filter((id): id is string => Boolean(id))
+    const next = nextPaw(current)?.id
+    const ids = [current, next && pawReleased(next) ? next : undefined].filter((id): id is string =>
+      Boolean(id),
+    )
     const preloadOpening = (paw: PrefetchPaw | undefined) => {
       if (cancelled || !paw) return
       const texts = openingVoiceTexts(paw, progress)
@@ -124,7 +127,7 @@ export function usePawPrefetch(progress: ProgressDoc, city: string) {
         audioService.preload(texts)
         return
       }
-      void voiceReady.then(() => {
+      void ensureVoiceIndex().then(() => {
         if (!cancelled && isVoiceIndexReady()) audioService.preload(texts)
       })
     }

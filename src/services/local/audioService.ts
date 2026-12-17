@@ -1,3 +1,4 @@
+import { hasKanji } from '@/domain/hints'
 import { slowSpeechText } from '@/domain/slowSpeech'
 import { isOneMora, isSilent, moraLetter, type VoiceSpeaker } from '@/domain/voice'
 import type { AudioService, CueKind } from '../types'
@@ -6,7 +7,9 @@ import { createMusic, type Music } from './music'
 import { store } from './store'
 import {
   clipBuffer,
+  ensureVoiceIndex,
   hasClip,
+  isVoiceIndexReady,
   predecodeVoice,
   preloadVoice,
   readyClip,
@@ -59,6 +62,7 @@ let speaking = false
 let lastPreloaded: ClipRef[] = []
 const speakingListeners = new Set<() => void>()
 let music: Music | null = null
+let musicWanted = false
 
 function setSpeaking(value: boolean) {
   if (speaking === value) return
@@ -105,19 +109,33 @@ const preferDevice = () =>
 let sfxOut: GainNode | null = null
 let voiceOut: AudioNode | null = null
 
-function audioContext() {
-  if (!context || context.state === 'closed') {
-    // Safari iPhone membisukan Web Audio saat tombol senyap aktif, kecuali sesinya ditandai pemutaran.
+/**
+ * Tandai sesi audio sebagai `playback` tepat sebelum memutar suara atau musik, bukan pada ketukan pertama
+ * di mana saja, supaya Safari iOS 17+ tidak menghentikan musik/podcast pengguna saat semua audio dimatikan.
+ */
+function claimPlaybackSession() {
+  try {
     const session = (navigator as { audioSession?: { type: string } }).audioSession
-    if (session) session.type = 'playback'
-    context = new AudioContext()
-    sfxOut = null
-    voiceOut = null
+    if (session && session.type !== 'playback') session.type = 'playback'
+  } catch {
+    // Safari lama atau browser tanpa AudioSession API.
   }
-  // Selain "suspended", iPhone memakai status "interrupted" setelah pindah aplikasi. Apa pun
-  // selain "running" dicoba dinyalakan lagi supaya suara tidak mati diam-diam.
-  if (context.state !== 'running') void context.resume().catch(() => undefined)
-  return context
+}
+
+function audioContext(): AudioContext | null {
+  try {
+    if (!context || context.state === 'closed') {
+      context = new AudioContext()
+      sfxOut = null
+      voiceOut = null
+    }
+    // Selain "suspended", iPhone memakai status "interrupted" setelah pindah aplikasi. Apa pun
+    // selain "running" dicoba dinyalakan lagi supaya suara tidak mati diam-diam.
+    if (context.state !== 'running') void context.resume().catch(() => undefined)
+    return context
+  } catch {
+    return null
+  }
 }
 
 /** Jalur keluaran: dikeraskan lalu dijaga kompresor supaya tidak pecah. */
@@ -136,6 +154,11 @@ function louder(ctx: AudioContext, level: number, threshold: number) {
 function tone({ notes, step, ring }: { notes: number[]; step: number; ring: number }) {
   try {
     const ctx = audioContext()
+    if (!ctx) return
+    const activated = (navigator as { userActivation?: { hasBeenActive: boolean } }).userActivation
+      ?.hasBeenActive
+    // Jangan menumpuk efek suara yang dipicu saat mount sebelum ada gesture pengguna.
+    if (ctx.state !== 'running' && activated === false) return
     if (!sfxOut) {
       // Kompresor lembut menjaga nada yang saling menyambung supaya tidak pecah.
       const compressor = ctx.createDynamicsCompressor()
@@ -209,17 +232,23 @@ function silence() {
 const webAudio = typeof window !== 'undefined' && 'AudioContext' in window
 if (webAudio) music = createMusic(audioContext)
 
-// Browser baru mengizinkan suara di dalam gesture yang sah. Untuk sentuhan itu pointerup, touchend, dan click, bukan
-// pointerdown, jadi pembuka di pointerdown saja tidak pernah berhasil di HP. Ketukan pertama juga memutar buffer hening
-// supaya iPhone benar-benar menyalakan Web Audio. Setiap ketukan dan setiap kali halaman terlihat lagi, audio yang
-// sempat terputus (iPhone memakai status "interrupted" setelah pindah aplikasi) dinyalakan kembali.
+// Browser baru mengizinkan suara hanya di dalam gesture aktivasi yang sah (touchend, click, keydown), bukan
+// pointerdown. Status `unlocked` baru dipasang setelah buffer hening dijalankan di gesture yang sah dan konteks
+// benar-benar `running`, supaya ketukan pertama di iOS Safari tidak mengunci status sebelum audio terbuka.
+// Saat halaman disembunyikan, musik latar dijeda agar tidak terus menjadwalkan nada di tab latar belakang.
+const VALID_UNLOCK_EVENTS = ['touchend', 'click', 'keydown'] as const
+
 if (webAudio) {
   let unlocked = false
-  const wake = () => {
+  const wake = (event: Event) => {
     if (unlocked && context?.state === 'running') return
+    const settings = store.getState().user?.settings
+    if (settings && !settings.autoAudio && settings.sfx === false && settings.music === false)
+      return
+    if (!(VALID_UNLOCK_EVENTS as readonly string[]).includes(event.type)) return
     const ctx = audioContext()
+    if (!ctx) return
     if (!unlocked) {
-      unlocked = true
       try {
         const source = ctx.createBufferSource()
         source.buffer = ctx.createBuffer(1, 1, ctx.sampleRate)
@@ -228,21 +257,48 @@ if (webAudio) {
       } catch {
         // Tanpa buffer hening resume() tetap dicoba.
       }
-      if (lastPreloaded.length > 0) predecodeVoice(ctx, lastPreloaded, 8)
+      const confirmRunning = () => {
+        if (ctx.state !== 'running') return
+        unlocked = true
+        if (lastPreloaded.length > 0) predecodeVoice(ctx, lastPreloaded, 8)
+      }
+      confirmRunning()
+      if (!unlocked && ctx.state !== 'closed') {
+        void ctx
+          .resume()
+          .then(confirmRunning)
+          .catch(() => undefined)
+      }
     }
   }
-  for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'])
+  for (const type of VALID_UNLOCK_EVENTS)
     window.addEventListener(type, wake, { capture: true, passive: true })
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && context) audioContext()
+    if (document.visibilityState === 'hidden') {
+      if (musicWanted) music?.stop()
+      return
+    }
+    if (context) audioContext()
+    if (musicWanted && store.getState().user?.settings.music !== false) {
+      claimPlaybackSession()
+      try {
+        music?.start()
+      } catch {
+        // Abaikan jika browser menolak memulai ulang musik di luar gesture.
+      }
+    }
   })
 }
 
-// Klip rekaman diputar lewat Web Audio supaya bisa dikeraskan. Klip yang sudah didekode langsung dimulai di dalam
-// ketukan, tanpa menunggu janji apa pun; resume() tidak ditunggu karena start() pada konteks yang belum menyala tetap
-// berbunyi begitu konteksnya jalan (audioContext() sudah memintanya).
+// Klip rekaman diputar lewat Web Audio supaya bisa dikeraskan. Klip yang sudah didekode langsung dimulai saat
+// konteks sudah `running`, tanpa menunggu janji apa pun.
 function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
+  claimPlaybackSession()
   const ctx = audioContext()
+  if (!ctx) {
+    if (speaker !== 'kana') speak(kanaOf(text), slow, false)
+    return
+  }
   const ready = readyClip(text, slow, speaker)
   if (ready) {
     startClip(ctx, ready)
@@ -265,6 +321,7 @@ function startClip(ctx: AudioContext, { buffer, start }: Clip, onDone?: () => vo
     }
     currentSource = null
   }
+  const token = playToken
   voiceOut ??= louder(ctx, 1.4, -8)
   const source = ctx.createBufferSource()
   source.buffer = buffer
@@ -275,11 +332,30 @@ function startClip(ctx: AudioContext, { buffer, start }: Clip, onDone?: () => vo
     if (onDone) onDone()
     else setSpeaking(false)
   }
-  if (ctx.state !== 'running') void ctx.resume().catch(() => undefined)
   const safeStart = Math.min(start, Math.max(0, buffer.duration - 0.01))
-  source.start(0, safeStart)
-  currentSource = source
-  setSpeaking(true)
+  const begin = () => {
+    if (token !== playToken || ctx.state !== 'running') {
+      if (token === playToken) setSpeaking(false)
+      return
+    }
+    try {
+      source.start(0, safeStart)
+      currentSource = source
+      setSpeaking(true)
+    } catch {
+      if (token === playToken) setSpeaking(false)
+    }
+  }
+  if (ctx.state === 'running') {
+    begin()
+    return
+  }
+  void ctx
+    .resume()
+    .then(begin)
+    .catch(() => {
+      if (token === playToken) setSpeaking(false)
+    })
 }
 
 /** Pecah teks multi-kalimat (mis. dialog 2 baris dipisah `。`/`？`/`！`) menjadi potongan berklip. */
@@ -309,7 +385,12 @@ function clipPartsFor(original: string, slow: boolean, own?: VoiceSpeaker): Clip
 const PART_GAP_MS = 220
 
 function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) {
+  claimPlaybackSession()
   const ctx = audioContext()
+  if (!ctx) {
+    if (fallbackText && refs[0]?.speaker !== 'kana') speak(fallbackText, slow, false)
+    return
+  }
   const token = playToken
   const step = (at: number) => {
     if (token !== playToken) return
@@ -362,9 +443,9 @@ function clipFor(
   const letter = own === 'kana'
   const reading = kanaOf(original)
   if (!letter && isOneMora(reading)) {
-    // Kata satu suku kata diputar lewat klip hurufnya, dengan bunyi partikel (は menjadi わ). Klip huruf tidak
-    // punya versi pelan dan tidak pernah jatuh ke suara perangkat.
-    const sound = moraLetter(reading, true)
+    // Kata satu suku kata berkanji (misalnya 歯 → は) dibaca sebagai kata, bukan partikel (は → わ).
+    // Klip huruf tidak punya versi pelan dan tidak pernah jatuh ke suara perangkat.
+    const sound = moraLetter(reading, !hasKanji(original))
     return hasClip(sound, false, 'kana') ? { text: sound, speaker: 'kana' } : 'silent'
   }
   // Huruf tunggal hanya diputar dari klip hurufnya; tanpa klip tetap diam, tidak jatuh ke suara perangkat.
@@ -391,6 +472,39 @@ export function voiceSource(text: string, speaker?: VoiceSpeaker): 'clip' | 'sil
   if (typeof clip === 'object') return 'clip'
   if (clip === 'device' && clipPartsFor(text, false, speaker) !== null) return 'clip'
   return clip
+}
+
+/** Referensi klip yang dipilih untuk teks ini. Dipakai pemeriksaan regresi pelafalan. */
+export function resolveVoiceClip(
+  text: string,
+  slow = false,
+  speaker?: VoiceSpeaker,
+): ClipRef | 'silent' | 'device' {
+  return clipFor(text, slow, speaker)
+}
+
+function playResolved(
+  original: string,
+  options: { slow?: boolean; speaker?: VoiceSpeaker } | undefined,
+  busy: boolean,
+) {
+  const slow = options?.slow ?? false
+  const clip = clipFor(original, slow, options?.speaker)
+  if (clip === 'silent') return
+  const letter = clip !== 'device' && clip.speaker === 'kana'
+  // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat. Klip huruf tidak.
+  if (webAudio && clip !== 'device' && (letter || !preferDevice())) {
+    playClip(clip.text, clip.slow ?? false, clip.speaker)
+    return
+  }
+  if (webAudio && clip === 'device' && !preferDevice()) {
+    const parts = clipPartsFor(original, slow, options?.speaker)
+    if (parts) {
+      playClipSequence(parts, kanaOf(original), slow)
+      return
+    }
+  }
+  if (!letter) speak(kanaOf(original), slow, busy)
 }
 
 export const audioService: AudioService = {
@@ -422,9 +536,17 @@ export const audioService: AudioService = {
 
   preload(entries, options) {
     if (!webAudio) return
+    const list = [...entries]
+    if (list.length === 0) return
+    if (!isVoiceIndexReady()) {
+      void ensureVoiceIndex().then(() => {
+        if (isVoiceIndexReady()) audioService.preload(list, options)
+      })
+      return
+    }
     const device = preferDevice()
     const clips: ClipRef[] = []
-    for (const entry of entries) {
+    for (const entry of list) {
       const { text, slow = false, speaker } = typeof entry === 'string' ? { text: entry } : entry
       const clip = clipFor(text, slow, speaker)
       if (typeof clip === 'object' && (clip.speaker === 'kana' || !device)) {
@@ -442,25 +564,20 @@ export const audioService: AudioService = {
   },
 
   play(original, options) {
-    const slow = options?.slow ?? false
     const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
-    const clip = clipFor(original, slow, options?.speaker)
-    if (clip === 'silent') return
-    const letter = clip !== 'device' && clip.speaker === 'kana'
-    // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat. Klip huruf tidak.
-    if (webAudio && clip !== 'device' && (letter || !preferDevice())) {
-      playClip(clip.text, clip.slow ?? false, clip.speaker)
+    if (!original.trim()) return
+    if (webAudio && !isVoiceIndexReady() && (options?.speaker === 'kana' || !preferDevice())) {
+      claimPlaybackSession()
+      audioContext()
+      const token = playToken
+      void ensureVoiceIndex().then(() => {
+        if (token !== playToken) return
+        playResolved(original, options, false)
+      })
       return
     }
-    if (webAudio && clip === 'device' && !preferDevice()) {
-      const parts = clipPartsFor(original, slow, options?.speaker)
-      if (parts) {
-        playClipSequence(parts, kanaOf(original), slow)
-        return
-      }
-    }
-    if (!letter) speak(kanaOf(original), slow, busy)
+    playResolved(original, options, busy)
   },
 
   stop() {
@@ -472,12 +589,16 @@ export const audioService: AudioService = {
     const sound = SOUND[kind]
     const pattern = VIBRATION[kind]
     // Getar dulu, supaya tidak ikut terlambat kalau audio sedang dinyalakan ulang.
-    if (settings?.haptics && hapticsSupported && pattern) navigator.vibrate(pattern)
-    if (settings?.sfx && sound) tone(sound)
+    // Nilai kosong/lama dianggap menyala, selaras dengan Pengaturan dan `music`.
+    if (settings?.haptics !== false && hapticsSupported && pattern) navigator.vibrate(pattern)
+    if (settings?.sfx !== false && sound) tone(sound)
   },
 
   startMusic() {
     if (store.getState().user?.settings.music === false) return
+    musicWanted = true
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
+    claimPlaybackSession()
     try {
       music?.start()
     } catch {
@@ -486,6 +607,7 @@ export const audioService: AudioService = {
   },
 
   stopMusic() {
+    musicWanted = false
     music?.stop()
   },
 
