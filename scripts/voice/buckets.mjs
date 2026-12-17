@@ -38,3 +38,74 @@ export function classifyVoicePack(pack) {
   if (base >= 650 && base <= 999) return 'n2'
   return 'core'
 }
+
+// Klip bersama yang direkam di paket kota/fitur lebih belakang (mis. `me|おだいじに` di paket 40 Okayama yang juga
+// dipakai pilihan bersuara `simulasi-n5`), dipetakan ke ember kota paling awal yang memakainya. Tetap 1 klip = 1 ember
+// tanpa menduplikasi berkas `.bin`; diverifikasi oleh `scripts/voice/check-played.mjs` saat `npm run check:content`.
+export const VOICE_CLIP_BUCKET_OVERRIDES = Object.freeze({
+  'me|いらっしゃいませ': 'fukuoka',
+  'me|これはなんですか': 'fukuoka',
+  'me|どういたしまして': 'fukuoka',
+  'me|はい、そうです': 'fukuoka',
+  'me|はじめまして': 'fukuoka',
+  'slow:おいしいですか': 'fukuoka',
+  'slow:くらい': 'fukuoka',
+  'slow:このほんはやすいです': 'fukuoka',
+  'slow:これはトイレじゃないです': 'fukuoka',
+  'slow:ごろ': 'fukuoka',
+  'slow:すみません、ここはどこですか': 'fukuoka',
+  'slow:すみません、ゆっくりおねがいします': 'fukuoka',
+  'slow:そうですか': 'fukuoka',
+  'slow:はい、げんきです': 'fukuoka',
+  'slow:はい、すこしわかります': 'fukuoka',
+  'slow:はい、わかりました': 'fukuoka',
+  'slow:ホテルはあそこです': 'fukuoka',
+  'slow:ホテルはどうですか': 'fukuoka',
+  'slow:ホテルはどこですか': 'fukuoka',
+  いっしょにえいがをみませんか: 'fukuoka',
+  これはわたしのノートです: 'fukuoka',
+  そのみせはたかいですか: 'fukuoka',
+  'はい、びょういんです': 'fukuoka',
+  まいあさコーヒーをのみます: 'fukuoka',
+  ケータイはここです: 'fukuoka',
+  ホテルはどうですか: 'fukuoka',
+  水をください: 'fukuoka',
+  'me|いいえ、まだです': 'hiroshima',
+  'me|おだいじに': 'hiroshima',
+  'me|しんぱいしないでください': 'hiroshima',
+  'slow:かぎがありません': 'hiroshima',
+  'slow:じゅうにじにねます': 'hiroshima',
+  'slow:とてもおいしいですよ': 'hiroshima',
+  'slow:はい、がんばります': 'hiroshima',
+  'slow:はなびはなんじからですか': 'hiroshima',
+  'slow:ひろしまのおこのみやきはおいしいですね': 'hiroshima',
+  'slow:またあいましょう': 'hiroshima',
+  'slow:らいしゅう、みやじまへいきましょう': 'hiroshima',
+  この店のケーキはおいしいです: 'hiroshima',
+  じゅうにじにねます: 'hiroshima',
+  たなかさんは十時にねます: 'hiroshima',
+  はこの中にケーキがあります: 'hiroshima',
+  はなびはなんじからですか: 'hiroshima',
+  ひるごはんは何時ですか: 'hiroshima',
+  またあいましょう: 'hiroshima',
+  'らいしゅう、みやじまへいきましょう': 'hiroshima',
+  'me|いいですね。そうしましょう': 'okayama',
+  'slow:じゅんびはもうできましたか': 'okayama',
+  'slow:だし': 'okayama',
+  'slow:のに': 'okayama',
+  'おみやげです。どうぞ': 'okayama',
+  待つ: 'okayama',
+  'slow:いじんかんで、どのいえがいちばんゆうめいですか': 'kobe',
+  'slow:かぐがないので、ふべんです': 'kobe',
+  'slow:となりのひとのおかげで、とてもたすかります': 'kobe',
+  'いじんかんで、どのいえがいちばんゆうめいですか': 'kobe',
+  'となりのひとのおかげで、とてもたすかります': 'kobe',
+  'わたしにとって、おおさかはとくべつなまちです': 'osaka',
+  なごやへいくとしてもきょうとをわすれません: 'kyoto',
+  なごやのことをわすれまい: 'nagoya',
+})
+
+/** Memetakan sebuah kunci klip (dan paket asalnya) ke tepat satu ember indeks suara. */
+export function classifyVoiceClip(key, pack) {
+  return VOICE_CLIP_BUCKET_OVERRIDES[key] ?? classifyVoicePack(pack)
+}

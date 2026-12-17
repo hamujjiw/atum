@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { collectContentBuckets, type EnDictBucketName } from './scripts/i18n/strings.mjs'
 import {
-  classifyVoicePack,
+  classifyVoiceClip,
   VOICE_BUCKET_SET,
   VOICE_BUCKETS,
   type VoiceBucket,
@@ -99,6 +99,8 @@ function enDictSplit(): Plugin {
 
 const VOICE_INDEX_PREFIX = 'virtual:atum-voice-index/'
 const VOICE_INDEX_RESOLVED_PREFIX = `\0${VOICE_INDEX_PREFIX}`
+const VOICE_LOADER_ID = 'virtual:atum-voice-loader'
+const VOICE_LOADER_RESOLVED_ID = `\0${VOICE_LOADER_ID}`
 
 /**
  * Memecah src/assets/voice/index.json menjadi modul virtual per ember rute saat build/dev tanpa menggandakan JSON
@@ -135,7 +137,7 @@ function voiceIndexSplit(mode: string): Plugin {
       for (const key of keys) {
         const range = clips[key]
         if (!range) continue
-        const bucket = classifyVoicePack(range[0])
+        const bucket = classifyVoiceClip(key, range[0])
         const target = buckets.get(bucket)
         if (target) target[key] = range
         packSets.get(bucket)?.add(range[0])
@@ -181,11 +183,44 @@ function voiceIndexSplit(mode: string): Plugin {
       return affected.length ? [...modules, ...affected] : undefined
     },
     resolveId(id) {
+      if (id === VOICE_LOADER_ID) return VOICE_LOADER_RESOLVED_ID
       if (!id.startsWith(VOICE_INDEX_PREFIX)) return null
       const name = id.slice(VOICE_INDEX_PREFIX.length) as VoiceBucket
       return VOICE_BUCKET_SET.has(name) ? `${VOICE_INDEX_RESOLVED_PREFIX}${name}` : null
     },
     load(id) {
+      if (id === VOICE_LOADER_RESOLVED_ID) {
+        if (!isServe && mode !== 'artifact') {
+          // Muat potongan voice-index-*.js lewat `import(/* @vite-ignore */ url)` agar Vite tidak membungkusnya
+          // dengan `__vitePreload` yang memicu `vite:preloadError` global dan memuat ulang halaman di tengah ujian.
+          const entries = VOICE_BUCKETS.map((name) => {
+            const refId = this.emitFile({
+              type: 'chunk',
+              id: `${VOICE_INDEX_PREFIX}${name}`,
+              preserveSignature: 'strict',
+            })
+            return `  ${JSON.stringify(name)}: import.meta.ROLLUP_FILE_URL_${refId},`
+          }).join('\n')
+          return [
+            `export const VOICE_BUCKET_URLS = {\n${entries}\n}`,
+            'export function loadVoiceBucket(bucket) {',
+            '  return import(/* @vite-ignore */ VOICE_BUCKET_URLS[bucket])',
+            '}',
+          ].join('\n')
+        }
+        const cases = VOICE_BUCKETS.map(
+          (name) =>
+            `    case ${JSON.stringify(name)}: return import(${JSON.stringify(`${VOICE_INDEX_PREFIX}${name}`)})`,
+        ).join('\n')
+        return [
+          'export const VOICE_BUCKET_URLS = null',
+          'export function loadVoiceBucket(bucket) {',
+          '  switch (bucket) {',
+          cases,
+          '  }',
+          '}',
+        ].join('\n')
+      }
       if (!id.startsWith(VOICE_INDEX_RESOLVED_PREFIX)) return null
       const name = id.slice(VOICE_INDEX_RESOLVED_PREFIX.length) as VoiceBucket
       if (!VOICE_BUCKET_SET.has(name)) return null
@@ -230,7 +265,11 @@ function chunkGraph(): Plugin {
           ? [
               {
                 file: output.fileName,
-                entry: output.isEntry,
+                // Potongan voice-index-* dipancarkan lewat emitFile agar dimuat malas tanpa __vitePreload;
+                // bukan skrip masuk di index.html dan tidak ikut precache awal SW maupun anggaran muat pertama.
+                entry:
+                  output.isEntry &&
+                  !(output.facadeModuleId ?? '').startsWith(VOICE_INDEX_RESOLVED_PREFIX),
                 facade: output.facadeModuleId,
                 imports: output.imports,
                 css: [...(output.viteMetadata?.importedCss ?? [])],

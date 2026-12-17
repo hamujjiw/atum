@@ -1,3 +1,8 @@
+import {
+  loadVoiceBucket,
+  VOICE_BUCKET_URLS,
+  type VoiceBucketModule,
+} from 'virtual:atum-voice-loader'
 import { speechStart, voiceKey, type VoiceSpeaker } from '@/domain/voice'
 import { VOICE_BUCKETS, type VoiceBucket } from '@/domain/voiceBuckets'
 
@@ -5,12 +10,6 @@ import { VOICE_BUCKETS, type VoiceBucket } from '@/domain/voiceBuckets'
 interface VoiceIndex {
   speaker: string
   clips: Record<string, [number, number, number]>
-}
-
-interface VoiceBucketModule {
-  speaker: string
-  urls: Readonly<Record<string, string>>
-  clips: Readonly<Record<string, readonly [number, number, number]>>
 }
 
 // Paket suara bersifat opsional: kalau belum dibuat, semua suara memakai mesin suara perangkat. Indeksnya dipecah
@@ -28,37 +27,6 @@ const loadedBuckets = new Set<VoiceBucket>()
 const loadingBuckets = new Map<VoiceBucket, Promise<void>>()
 let indexGeneration = 0
 export let voiceSpeaker: string | null = null
-
-function loadBucket(bucket: VoiceBucket): Promise<VoiceBucketModule> {
-  switch (bucket) {
-    case 'core':
-      return import('virtual:atum-voice-index/core')
-    case 'fukuoka':
-      return import('virtual:atum-voice-index/fukuoka')
-    case 'hiroshima':
-      return import('virtual:atum-voice-index/hiroshima')
-    case 'okayama':
-      return import('virtual:atum-voice-index/okayama')
-    case 'kobe':
-      return import('virtual:atum-voice-index/kobe')
-    case 'osaka':
-      return import('virtual:atum-voice-index/osaka')
-    case 'kyoto':
-      return import('virtual:atum-voice-index/kyoto')
-    case 'nagoya':
-      return import('virtual:atum-voice-index/nagoya')
-    case 'n2':
-      return import('virtual:atum-voice-index/n2')
-    case 'exams':
-      return import('virtual:atum-voice-index/exams')
-    case 'simulasi':
-      return import('virtual:atum-voice-index/simulasi')
-    case 'latsol':
-      return import('virtual:atum-voice-index/latsol')
-    case 'focus':
-      return import('virtual:atum-voice-index/focus')
-  }
-}
 
 function mergeBucket(bucket: VoiceBucket, mod: VoiceBucketModule) {
   if (!index) {
@@ -122,13 +90,22 @@ export function ensureVoiceBuckets(buckets: readonly VoiceBucket[]): Promise<voi
     let pending = loadingBuckets.get(bucket)
     if (!pending) {
       const gen = indexGeneration
-      const work = loadBucket(bucket)
+      const work = loadVoiceBucket(bucket)
         .then((mod) => {
           if (gen !== indexGeneration) return
           mergeBucket(bucket, mod)
         })
         .catch(() => {
           // Tanpa indeks semua suara memakai mesin suara perangkat; coba ulang saat diminta lagi.
+          // Bila SW belum aktif dan deploy baru membalas fallback HTML, jadwalkan muat ulang tertunda di luar sesi aktif.
+          const url = VOICE_BUCKET_URLS?.[bucket]
+          if (import.meta.env.PROD && url && navigator.onLine !== false) {
+            void fetch(url, { method: 'HEAD', cache: 'no-store' })
+              .then((response) => {
+                if (isHtml(response)) notifyStaleAsset()
+              })
+              .catch(() => {})
+          }
         })
         .finally(() => {
           if (loadingBuckets.get(bucket) === work) loadingBuckets.delete(bucket)

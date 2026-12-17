@@ -2,7 +2,12 @@ import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { expect, test } from './base.ts'
-import { classifyVoicePack, VOICE_BUCKET_SET } from '../../scripts/voice/buckets.mjs'
+import {
+  classifyVoiceClip,
+  classifyVoicePack,
+  VOICE_BUCKET_SET,
+  VOICE_BUCKETS,
+} from '../../scripts/voice/buckets.mjs'
 import { flushStaleVoiceReload, scheduleStaleVoiceReload } from '../../src/lib/staleVoiceReload.ts'
 import { contentTranslator } from '../../src/services/local/contentLocale.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
@@ -1173,4 +1178,27 @@ test('voicePack: seluruh voice-*.bin <= 520 KB (<= 2 MB SW) dan semua klip index
     if (size > ceiling) problems.push(`voice-${pack}.bin melebihi batas ${ceiling} B (${size})`)
   }
   expect(problems.slice(0, 20)).toEqual([])
+  expect(VOICE_BUCKET_SET.has(classifyVoiceClip('me|おだいじに', 40))).toBe(true)
+  expect(classifyVoiceClip('me|おだいじに', 40)).toBe('hiroshima')
+})
+
+test('voicePack: build produksi memuat voice-index-*.js langsung tanpa pembungkus vite:preloadError', () => {
+  const assetsDir = 'dist/assets'
+  if (!existsSync(assetsDir)) return
+  const files = readdirSync(assetsDir)
+  const indexChunks = files.filter((name) => /^voice-index-[a-z0-9]+-[^.]+\.js$/.test(name))
+  expect(indexChunks.length).toBe(VOICE_BUCKETS.length)
+  const loaderChunk = files.find((name) => {
+    if (!name.endsWith('.js') || name.startsWith('voice-index-')) return false
+    const text = readFileSync(`${assetsDir}/${name}`, 'utf8')
+    return text.includes('voice-index-core-') && text.includes('voice-index-fukuoka-')
+  })
+  expect(loaderChunk).toBeTruthy()
+  const code = readFileSync(`${assetsDir}/${loaderChunk}`, 'utf8')
+  expect(code).not.toMatch(/=>\s*import\([^)]*voice-index-/)
+  const coreChunk = indexChunks.find((name) => name.startsWith('voice-index-core-'))!
+  const coreCode = readFileSync(`${assetsDir}/${coreChunk}`, 'utf8')
+  expect(coreCode).toMatch(/export\s*\{[^}]*\bclips\b[^}]*\}/)
+  expect(coreCode).toMatch(/export\s*\{[^}]*\burls\b[^}]*\}/)
+  expect(coreCode).toMatch(/export\s*\{[^}]*\bspeaker\b[^}]*\}/)
 })
