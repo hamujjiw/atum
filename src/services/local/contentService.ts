@@ -50,7 +50,7 @@ const mergedDict: Record<string, string> | null =
 
 const translator: ContentTranslator | null = mergedDict ? contentTranslator(mergedDict) : null
 const loadedBuckets = new Set<EnDictBucket>()
-const loadingBuckets = new Map<EnDictBucket, Promise<void>>()
+const loadingBuckets = new Map<EnDictBucket, Promise<boolean>>()
 
 function loadEnDictBucket(bucket: EnDictBucket): Promise<{ default: Dictionary }> {
   switch (bucket) {
@@ -75,15 +75,18 @@ function loadEnDictBucket(bucket: EnDictBucket): Promise<{ default: Dictionary }
   }
 }
 
-async function ensureEnDict(bucket: EnDictBucket): Promise<void> {
-  if (!mergedDict || loadedBuckets.has(bucket)) return
+async function ensureEnDict(bucket: EnDictBucket): Promise<boolean> {
+  if (!mergedDict) return false
+  if (loadedBuckets.has(bucket)) return true
   const pending = loadingBuckets.get(bucket)
   if (pending) return pending
   const work = loadEnDictBucket(bucket)
     .then((mod) => {
       Object.assign(mergedDict, mod.default)
       loadedBuckets.add(bucket)
+      return true
     })
+    .catch(() => false)
     .finally(() => {
       loadingBuckets.delete(bucket)
     })
@@ -96,8 +99,7 @@ export async function translateExam(
   bucket: 'tickets' | 'exams' = 'tickets',
 ): Promise<ExamContent> {
   if (!translator) return exam
-  await ensureEnDict(bucket)
-  return translator.exam(exam)
+  return (await ensureEnDict(bucket)) ? translator.exam(exam) : exam
 }
 
 export const course = (
@@ -344,8 +346,8 @@ export const contentService: ContentService = {
   async getUnit(unitId) {
     const loader = unitFiles[`../../../content/units/${unitId}.json`]
     if (!loader) return null
-    const [{ default: unit }] = await Promise.all([loader(), ensureEnDict('units')])
-    return translator ? translator.unit(unit) : unit
+    const [{ default: unit }, dictReady] = await Promise.all([loader(), ensureEnDict('units')])
+    return translator && dictReady ? translator.unit(unit) : unit
   },
   async getItems() {
     return itemsById
@@ -363,8 +365,8 @@ export const contentService: ContentService = {
   async getExam(examId) {
     const loader = examFiles[`../../../content/exams/${examId}.json`]
     if (!loader) return null
-    const [{ default: exam }] = await Promise.all([loader(), ensureEnDict('exams')])
-    return translator ? translator.exam(exam) : exam
+    const [{ default: exam }, dictReady] = await Promise.all([loader(), ensureEnDict('exams')])
+    return translator && dictReady ? translator.exam(exam) : exam
   },
   async getSimulation(level = 'N5') {
     const content =
@@ -395,28 +397,28 @@ export const contentService: ContentService = {
             ? 'latsol-n4'
             : 'latsol-n5'
     // Dalam mode bahasa Indonesia, `whyEn` tidak ditampilkan, jadi kamus bahasa Inggris tidak dimuat.
-    const [content] = await Promise.all([loader, ensureEnDict(bucket)])
+    const [content, dictReady] = await Promise.all([loader, ensureEnDict(bucket)])
     const latsol = content.default as unknown as LatsolContent
-    return translator ? translator.latsol(latsol, true) : latsol
+    return translator && dictReady ? translator.latsol(latsol, true) : latsol
   },
   async getChats() {
-    const [content] = await Promise.all([
+    const [content, dictReady] = await Promise.all([
       import('../../../content/chats.json'),
       ensureEnDict('chats'),
     ])
     const { chats } = content.default as unknown as {
       chats: ChatScript[]
     }
-    return translator ? chats.map(translator.chat) : chats
+    return translator && dictReady ? chats.map(translator.chat) : chats
   },
   async getLetters() {
-    const [content] = await Promise.all([
+    const [content, dictReady] = await Promise.all([
       import('../../../content/letters.json'),
       ensureEnDict('letters'),
     ])
     const { letters } = content.default as unknown as {
       letters: LetterScript[]
     }
-    return translator ? letters.map(translator.letter) : letters
+    return translator && dictReady ? letters.map(translator.letter) : letters
   },
 }

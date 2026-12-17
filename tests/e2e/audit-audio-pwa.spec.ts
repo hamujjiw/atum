@@ -537,3 +537,45 @@ test('contentLocale fallback string kosong dan batas lazy loading bukuPaw/voiceP
     expect(code, `${file} tidak boleh memuat bukuPawManifest`).not.toContain('bukuPawManifest')
   }
 })
+
+test('kamus EN lazy tetap bisa memuat latsol saat ember gagal luring lalu pulih saat daring', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('atum:lang', 'en')
+  })
+  let block = true
+  let hits = 0
+  await page.route(/en-dict(?:-|\/|%2F)latsol-n5/, (route) => {
+    hits += 1
+    if (block) return route.abort('internetdisconnected')
+    return route.continue()
+  })
+  await page.goto('/')
+  const offline = await page.evaluate(async () => {
+    const path = '/src/services/local/contentService.ts'
+    const { contentService } = await import(/* @vite-ignore */ path)
+    const data = await contentService.getLatsol('N5')
+    const sample = data.pools.tatabahasa?.[0]
+    return {
+      count: data.pools.tatabahasa?.length ?? 0,
+      hasWhy: Boolean(sample?.why),
+      whyEn: sample?.whyEn,
+    }
+  })
+  expect(hits).toBeGreaterThanOrEqual(1)
+  expect(offline.count).toBeGreaterThan(0)
+  expect(offline.hasWhy).toBe(true)
+  expect(offline.whyEn).toBeUndefined()
+
+  block = false
+  const online = await page.evaluate(async () => {
+    const path = '/src/services/local/contentService.ts'
+    const { contentService } = await import(/* @vite-ignore */ path)
+    const data = await contentService.getLatsol('N5')
+    const sample = data.pools.tatabahasa?.[0]
+    return { count: data.pools.tatabahasa?.length ?? 0, whyEn: sample?.whyEn }
+  })
+  expect(online.count).toBeGreaterThan(0)
+  expect(Boolean(online.whyEn)).toBe(true)
+})
