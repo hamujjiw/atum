@@ -18,7 +18,8 @@ import { applyAnswers, newSrsItem } from '../../src/domain/srs.ts'
 
 const course = courseJson as Course
 const now = 1_796_000_000_000
-const day = 24 * 60 * 60 * 1000
+const hour = 60 * 60 * 1000
+const day = 24 * hour
 const completed = { completedAt: now, bestAccuracy: 1, sessionsDone: 1, timesCompleted: 1 }
 
 function learner() {
@@ -72,7 +73,7 @@ test('Feed schedule: first lesson fires once for guests and accounts; old accoun
   legacyCooldownGuest.user!.settings.feedPrompt = {
     handled: ['kana-three'],
     firstLessonDone: true,
-    lastShownAt: now - day,
+    lastShownAt: now - 6 * hour,
   }
   const legacyCooldownLinked = structuredClone(legacyCooldownGuest)
   legacyCooldownLinked.auth = { status: 'linked', provider: 'email', uid: 'learner' }
@@ -167,7 +168,7 @@ test('Feed schedule: recover the recent missed guest rows once, never old or rem
   const account = structuredClone(guest)
   account.auth = { status: 'linked', provider: 'email' }
   expect(recoverGuestKanaPrompt(account, now)).toBe(account)
-  guest.user!.settings.feedPrompt = shownFeedPrompt({ handled: [] }, now - day)
+  guest.user!.settings.feedPrompt = shownFeedPrompt({ handled: [] }, now - day / 2 - 60_000)
   const suppressed = recoverGuestKanaPrompt(guest, now)
   expect(suppressed.user!.settings.feedPrompt?.handled).toEqual(['kana-three'])
   expect(suppressed.user!.settings.feedPrompt?.pendingAt).toBeUndefined()
@@ -233,7 +234,8 @@ test('Feed schedule: Paw 5, city exams and the first seven-day streak are separa
   expect(recordFeedMilestones(queued, eight, course, now + day)).toBe(eight)
 })
 
-test('Feed schedule: seven full days between prompts, no backlog, no lifetime opt-out', () => {
+test('Feed schedule: twelve full hours between prompts, no backlog, no lifetime opt-out', () => {
+  expect(FEED_COOLDOWN).toBe(12 * hour)
   const state = learner()
   state.user!.settings.feedPrompt = shownFeedPrompt({ handled: ['first-lesson'] }, now)
   const after = structuredClone(state)
@@ -300,4 +302,137 @@ test('Feed schedule: streak 14 & 30, half-city midpoint Paws, and JLPT simulatio
     const queuedSim = recordFeedMilestones(inProgress, passed, course, now)
     expect(queuedSim.user!.settings.feedPrompt?.handled).toEqual([`sim:${level}`])
   }
+})
+
+test('Feed schedule: streak-three, kana-six, and quarter-city checkpoints fire only when newly earned', () => {
+  const before = learner()
+
+  // Streak 3 hari terpisah dari 7 hari.
+  const s2 = structuredClone(before)
+  s2.user!.stats.streakLongest = 2
+  expect(feedMilestones(s2, course)).not.toContain('streak-three')
+  const s3 = structuredClone(s2)
+  s3.user!.stats.streakLongest = 3
+  const queuedStreak = recordFeedMilestones(s2, s3, course, now)
+  expect(queuedStreak.user!.settings.feedPrompt?.handled).toEqual(['streak-three'])
+  expect(feedPromptDue(queuedStreak.user!.settings.feedPrompt, now)).toBe(true)
+
+  // Enam baris kana saat Paw masih terkunci, untuk tamu maupun akun.
+  const sixthRowCell = kanaJson.hira.gojuon[5]!.find((cell) => cell !== null)!
+  for (const status of ['guest', 'linked'] as const) {
+    const five = learnedRows(5)
+    const six = learnedRows(6)
+    five.auth = six.auth = { status, provider: null }
+    expect(feedMilestones(five, course)).toContain('kana-three')
+    expect(feedMilestones(five, course)).not.toContain('kana-six')
+    const partial = structuredClone(six)
+    delete partial.srs.items[sixthRowCell.id]
+    expect(feedMilestones(partial, course)).not.toContain('kana-six')
+    const unlearned = structuredClone(six)
+    unlearned.srs.items[sixthRowCell.id]!.lvl = 0
+    expect(feedMilestones(unlearned, course)).not.toContain('kana-six')
+    const queuedKana = recordFeedMilestones(five, six, course, now)
+    expect(queuedKana.user!.settings.feedPrompt?.handled).toEqual(['kana-six'])
+    expect(feedPromptDue(queuedKana.user!.settings.feedPrompt, now)).toBe(true)
+  }
+  const passedWithSix = learnedRows(6)
+  passedWithSix.progress.kana!.passed = Object.fromEntries(
+    PAW_KANA_GROUPS.map(({ id }) => [id, true]),
+  )
+  expect(feedMilestones(passedWithSix, course)).toContain('kana-passed')
+  expect(feedMilestones(passedWithSix, course)).not.toContain('kana-three')
+  expect(feedMilestones(passedWithSix, course)).not.toContain('kana-six')
+
+  // Seperempat dan tiga perempat kota aktif (Paw ke-6 dan ke-18): butuh bukti palm.
+  for (const [city, q1PawId, q3PawId] of [
+    ['fukuoka', 'paw-06', 'paw-18'],
+    ['hiroshima', 'paw-30', 'paw-42'],
+    ['okayama', 'paw-54', 'paw-66'],
+    ['kobe', 'paw-78', 'paw-90'],
+    ['osaka', 'paw-102', 'paw-114'],
+    ['kyoto', 'paw-126', 'paw-138'],
+    ['nagoya', 'paw-150', 'paw-162'],
+  ] as const) {
+    for (const [quarter, pawId] of [
+      [1, q1PawId],
+      [3, q3PawId],
+    ] as const) {
+      const id = `quarter-city:${city}:${quarter}`
+      const partial = structuredClone(before)
+      partial.progress.lessons[`${pawId}:one`] = completed
+      expect(feedMilestones(partial, course)).not.toContain(id)
+
+      const done = structuredClone(partial)
+      done.progress.lessons[`${pawId}:palm`] = completed
+      const queuedQuarter = recordFeedMilestones(partial, done, course, now)
+      expect(queuedQuarter.user!.settings.feedPrompt?.handled).toEqual([id])
+    }
+  }
+
+  // Kota tersembunyi tidak memicu checkpoint kota.
+  const hidden = structuredClone(before)
+  hidden.progress.lessons['paw-174:palm'] = completed
+  hidden.progress.lessons['paw-186:palm'] = completed
+  expect(feedMilestones(hidden, course)).not.toContain('quarter-city:shizuoka:1')
+  expect(feedMilestones(hidden, course)).not.toContain('quarter-city:shizuoka:3')
+
+  // Akun lama yang sudah melewati semua titik baru tidak dijadwalkan ulang.
+  const existing = learnedRows(6)
+  existing.user!.stats.streakLongest = 3
+  existing.progress.lessons['paw-06:palm'] = completed
+  existing.progress.lessons['paw-18:palm'] = completed
+  expect(recordFeedMilestones(existing, existing, course, now)).toBe(existing)
+  expect(recordFeedMilestones(initialState(), existing, course, now)).toBe(existing)
+  const existingNext = structuredClone(existing)
+  existingNext.progress.units['jlpt-n5'] = { status: 'completed' }
+  const onlyNew = recordFeedMilestones(existing, existingNext, course, now)
+  expect(onlyNew.user!.settings.feedPrompt?.handled).toEqual(['sim:n5'])
+})
+
+test('Feed schedule: recurring played-lesson trigger obeys 12h cooldown without backlog or login burst', () => {
+  const shownAt = now
+  const afterFirst = shownFeedPrompt({ handled: ['first-lesson'], firstLessonDone: true }, shownAt)
+
+  // Selesai pelajaran saat jeda 12 jam belum habis: dilewati, tidak ditumpuk.
+  const tooSoon = completedFeedLesson(afterFirst, shownAt + FEED_COOLDOWN - 1)
+  expect(tooSoon.pendingAt).toBeUndefined()
+  expect(feedPromptDue(tooSoon, shownAt + FEED_COOLDOWN)).toBe(false)
+
+  // Selesai pelajaran tepat setelah 12 jam: dijadwalkan lagi tanpa perlu tonggak baru.
+  const dueAgain = completedFeedLesson(tooSoon, shownAt + FEED_COOLDOWN)
+  expect(dueAgain.pendingAt).toBe(shownAt + FEED_COOLDOWN)
+  expect(feedPromptDue(dueAgain, shownAt + FEED_COOLDOWN)).toBe(true)
+
+  // Selesai pelajaran kedua saat ajakan masih menunggu: stempel waktu awal dipertahankan.
+  const stillPending = completedFeedLesson(dueAgain, shownAt + FEED_COOLDOWN + hour)
+  expect(stillPending.pendingAt).toBe(shownAt + FEED_COOLDOWN)
+
+  // Setelah tampil, jeda 12 jam dimulai ulang.
+  const shownAgain = shownFeedPrompt(dueAgain, shownAt + FEED_COOLDOWN)
+  expect(feedPromptDue(shownAgain, shownAt + 2 * FEED_COOLDOWN)).toBe(false)
+
+  // Ajakan tertunda yang kedaluwarsa (>= 24 jam) dapat diganti saat pelajaran baru selesai.
+  const expired = {
+    handled: ['first-lesson'],
+    firstLessonDone: true as const,
+    pendingAt: now - day,
+  }
+  expect(feedPromptDue(expired, now)).toBe(false)
+  const refreshed = completedFeedLesson(expired, now)
+  expect(refreshed.pendingAt).toBe(now)
+  expect(feedPromptDue(refreshed, now)).toBe(true)
+
+  // Akun lama tanpa lastShownAt tidak meledak saat login; baru dijadwalkan setelah selesai 1 pelajaran.
+  const restored = learner()
+  restored.user!.settings.feedPrompt = { handled: ['first-lesson'], firstLessonDone: true }
+  expect(feedPromptDue(restored.user!.settings.feedPrompt, now)).toBe(false)
+  expect(recordFeedMilestones(initialState(), restored, course, now)).toBe(restored)
+  const afterLesson = structuredClone(restored)
+  afterLesson.user!.settings.feedPrompt = completedFeedLesson(
+    restored.user!.settings.feedPrompt,
+    now,
+  )
+  const queued = recordFeedMilestones(restored, afterLesson, course, now)
+  expect(queued.user!.settings.feedPrompt?.pendingAt).toBe(now)
+  expect(feedPromptDue(queued.user!.settings.feedPrompt, now)).toBe(true)
 })

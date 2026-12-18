@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Button, Icon, IconButton } from '@/components/ui'
+import { prefetchSupportMilestone } from '@/hooks/useSupportMilestone'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './FeedNote.module.css'
@@ -39,6 +40,8 @@ export function FeedNote({ text, onDismiss, className, source }: FeedNoteProps) 
           variant="secondary"
           className={styles.btn}
           icon={<Icon name="heart" size={15} />}
+          onPointerEnter={() => prefetchSupportMilestone()}
+          onFocus={() => prefetchSupportMilestone()}
           onClick={() => navigate('/feed-atum', { state: { fromPreview: true } })}
         >
           {t.feed.title}

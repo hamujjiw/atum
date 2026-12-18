@@ -4,7 +4,7 @@ import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { SAWERIA_URL } from '@/domain/feedAtum'
 import { useAppState } from '@/hooks/useAppState'
-import { useSupportMilestone } from '@/hooks/useSupportMilestone'
+import { useSupportMilestoneState } from '@/hooks/useSupportMilestone'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './FeedAtum.module.css'
@@ -63,7 +63,7 @@ export function FeedCat({ small = false }: { small?: boolean }) {
 export function FeedAtum() {
   const navigate = useNavigate()
   const { auth, user } = useAppState()
-  const milestone = useSupportMilestone('mobile')
+  const { milestone, loading: milestoneLoading } = useSupportMilestoneState('mobile')
   const sortedStepPositions = milestone
     ? milestone.steps.map((step) => step.positionPct).sort((a, b) => a - b)
     : []
@@ -108,7 +108,7 @@ export function FeedAtum() {
           <h2 className={page.title}>{t.feed.heading}</h2>
           <p className={styles.body}>{t.feed.body}</p>
         </div>
-        {milestone && (
+        {milestone ? (
           <section
             className={cx(styles.milestone, milestone.percent >= 100 && styles.milestoneComplete)}
             aria-labelledby="support-milestone-title"
@@ -222,6 +222,29 @@ export function FeedAtum() {
               })}
             </ul>
           </section>
+        ) : (
+          milestoneLoading && (
+            <div
+              className={styles.milestoneSkeleton}
+              aria-hidden="true"
+              data-support-milestone-loading=""
+            >
+              <div className={styles.milestoneHead}>
+                <div className={styles.milestoneMeta}>
+                  <span className={cx(styles.milestoneBar, styles.milestoneBarTitle)} />
+                  <span className={cx(styles.milestoneBar, styles.milestoneBarCount)} />
+                </div>
+                <span className={cx(styles.milestoneBar, styles.milestoneBarPill)} />
+              </div>
+              <div className={styles.milestoneRail}>
+                <span className={cx(styles.milestoneBar, styles.milestoneBarTrack)} />
+              </div>
+              <div className={styles.milestoneSkeletonSteps}>
+                <span className={cx(styles.milestoneBar, styles.milestoneBarStep)} />
+                <span className={cx(styles.milestoneBar, styles.milestoneBarStep)} />
+              </div>
+            </div>
+          )
         )}
         <div className={styles.actions}>
           <Button

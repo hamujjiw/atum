@@ -29,7 +29,8 @@ async function openMap(page: Page, account: Account, lessons = {}, linked = fals
   const state = accountState(account)
   if (linked) {
     state.auth = { status: 'linked', provider: 'email' }
-    if (state.user) state.user.settings.feedPrompt = { handled: ['first-lesson'] }
+    if (state.user)
+      state.user.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
   }
   Object.assign(state.progress.lessons, lessons)
   await seedAccount(page, state)
@@ -478,7 +479,8 @@ for (const admin of [false, true])
     await page.setViewportSize({ width: 390, height: 844 })
     const state = accountState('new')
     state.auth = { status: 'linked', provider: 'email' }
-    if (state.user) state.user.settings.feedPrompt = { handled: ['first-lesson'] }
+    if (state.user)
+      state.user.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
     if (admin) state.demo.admin = true
     await seedAccount(page, state)
     const toe = toes(page).and(page.locator('[data-current]'))

@@ -4,6 +4,8 @@ import { fakeSupabase } from './fakeSupabase.ts'
 
 test.use({ baseURL: 'http://localhost:5198' })
 
+const promptTitle = 'Mau atum ada di HP kamu?'
+
 const RINA = {
   id: '11111111-1111-4111-8111-111111111111',
   email: 'rina@contoh.com',
@@ -71,7 +73,7 @@ test('Feed sync: restored same-account milestones are not newly earned', async (
       () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt,
     ),
   ).toBeUndefined()
-  await expect(page.getByRole('dialog', { name: 'Suka belajar bareng atum?' })).toHaveCount(0)
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
 
   // A new local achievement still schedules normally after restoring the account.
   const queued = await page.evaluate(async () => {
@@ -88,7 +90,7 @@ test('Feed sync: restored same-account milestones are not newly earned', async (
   })
   expect(queued.handled).toEqual(['city:okayama'])
   expect(queued.pendingAt).toBeGreaterThan(0)
-  await expect(page.getByRole('dialog', { name: 'Suka belajar bareng atum?' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
 })
 
 test('Feed sync: a new empty account keeps a pending guest first-lesson invitation', async ({
@@ -121,7 +123,7 @@ test('Feed sync: a new empty account keeps a pending guest first-lesson invitati
   expect(queued.user.settings.feedPrompt.pendingAt).toBe(now)
   expect(queued.progress.lessons['f-u1-l1'].sessionsDone).toBe(1)
   await page.goto('/profil')
-  await expect(page.getByRole('dialog', { name: 'Suka belajar bareng atum?' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
 })
 
 test('Feed sync: a pre-release guest with unhandled first-lesson evidence gets queued on signup', async ({
@@ -148,5 +150,5 @@ test('Feed sync: a pre-release guest with unhandled first-lesson evidence gets q
   expect(queued.user.settings.feedPrompt.handled).toEqual(['first-lesson'])
   expect(queued.user.settings.feedPrompt.pendingAt).toBeGreaterThanOrEqual(now)
   await page.goto('/profil')
-  await expect(page.getByRole('dialog', { name: 'Suka belajar bareng atum?' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
 })

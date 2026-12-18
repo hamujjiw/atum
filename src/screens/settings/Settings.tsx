@@ -23,6 +23,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { useDeviceVoice } from '@/hooks/useDeviceVoice'
 import { useInstallPrompt } from '@/hooks/useInstallPrompt'
 import { useLetters } from '@/hooks/useLetters'
+import { prefetchSupportMilestone } from '@/hooks/useSupportMilestone'
 import { aidOn } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import {
@@ -477,6 +478,8 @@ export function Settings() {
           <button
             type="button"
             className={cx(page.row, page.rowButton)}
+            onPointerEnter={() => prefetchSupportMilestone()}
+            onFocus={() => prefetchSupportMilestone()}
             onClick={() => navigate('/feed-atum', { state: { fromPreview: true } })}
           >
             <span className={styles.contactIcon} aria-hidden="true">
