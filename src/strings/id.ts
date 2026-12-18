@@ -2089,6 +2089,11 @@ export const t = {
       'Buka menu browser (ikon titik tiga ⋮ atau ikon pasang di bilah alamat).',
       'Pilih "Instal aplikasi" atau "Tambahkan ke layar utama".',
     ],
+    installMacSafariTitle: 'Pasang atum di Mac',
+    installMacSafariSteps: [
+      'Buka menu File di bilah atas Safari.',
+      'Pilih "Tambahkan ke Dock", lalu klik Tambah.',
+    ],
     installIosDone: 'Mengerti',
     on: 'Aktif',
     off: 'Nonaktif',

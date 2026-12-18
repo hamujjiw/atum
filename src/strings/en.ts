@@ -2065,6 +2065,11 @@ export const t: Strings = {
       'Open your browser menu (three dots ⋮ or the install icon in the address bar).',
       'Choose "Install app" or "Add to Home Screen".',
     ],
+    installMacSafariTitle: 'Install atum on Mac',
+    installMacSafariSteps: [
+      'Open the File menu at the top of Safari.',
+      'Choose "Add to Dock", then click Add.',
+    ],
     installIosDone: 'Got it',
     on: 'On',
     off: 'Off',

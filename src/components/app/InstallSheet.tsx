@@ -17,6 +17,8 @@ function copyFor(guide: InstallGuide): { title: string; steps: readonly string[]
       return { title: t.settings.installInAppTitle, steps: t.settings.installInAppSteps }
     case 'iosOther':
       return { title: t.settings.installIosTitle, steps: t.settings.installIosOtherSteps }
+    case 'macSafari':
+      return { title: t.settings.installMacSafariTitle, steps: t.settings.installMacSafariSteps }
     case 'browser':
       return { title: t.settings.installBrowserTitle, steps: t.settings.installBrowserSteps }
     default:

@@ -7,7 +7,7 @@ export interface BeforeInstallPromptEvent extends Event {
 }
 
 export type InstallMode = 'prompt' | 'ios' | null
-export type InstallGuide = 'ios' | 'iosOther' | 'inAppIos' | 'inApp' | 'browser'
+export type InstallGuide = 'ios' | 'iosOther' | 'macSafari' | 'inAppIos' | 'inApp' | 'browser'
 
 type InstallSnapshot = 'installed' | 'prompt' | InstallGuide
 
@@ -39,6 +39,16 @@ function isInAppBrowser(): boolean {
   if (typeof navigator === 'undefined') return false
   return /TikTok|BytedanceWebview|musical_ly|Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp|Barcelona|MicroMessenger|Snapchat/i.test(
     navigator.userAgent,
+  )
+}
+
+function isMacSafari(): boolean {
+  if (typeof navigator === 'undefined' || isIos() || isInAppBrowser()) return false
+  const ua = navigator.userAgent
+  return (
+    /Macintosh/i.test(ua) &&
+    /Safari/i.test(ua) &&
+    !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Vivaldi|YaBrowser/i.test(ua)
   )
 }
 
@@ -92,6 +102,7 @@ function getSnapshot(): InstallSnapshot {
   if (isInAppBrowser()) return isIos() ? 'inAppIos' : 'inApp'
   if (isIosSafari()) return 'ios'
   if (isIos()) return 'iosOther'
+  if (isMacSafari()) return 'macSafari'
   return 'browser'
 }
 

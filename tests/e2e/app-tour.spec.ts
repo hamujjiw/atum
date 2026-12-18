@@ -466,6 +466,12 @@ test('tur pengenalan: browser dalam aplikasi (TikTok/IG) dan browser biasa menam
       expectedText: 'Buka di Chrome',
     },
     {
+      label: 'Safari Mac',
+      ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15',
+      sheetTitle: 'Pasang atum di Mac',
+      expectedText: 'Tambahkan ke Dock',
+    },
+    {
       label: 'Browser biasa',
       ua: undefined,
       sheetTitle: 'Pasang atum dari browser',
