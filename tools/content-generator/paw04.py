@@ -90,6 +90,13 @@ BOX_FOUR = L('{box}は{yottsu}です', 'Kotaknya empat.', 'There are four boxes.
 BOX_FIVE = L('{box}は{itsutsu}です', 'Kotaknya lima.', 'There are five boxes.', 'tsu')
 PLATE_FIVE = L('{plate}は{itsutsu}です', 'Piringnya lima.', 'There are five plates.', 'tsu')
 PLATE_FOUR = L('{plate}は{yottsu}です', 'Piringnya empat.', 'There are four plates.', 'tsu')
+PLATE_HOW = L('{plate}は{how-many}ですか', 'Piringnya berapa?', 'How many plates?', 'tsu')
+BOX_ONE = L('{box}は{hitotsu}です', 'Kotaknya satu.', 'There is one box.', 'tsu')
+BOX_TWO = L('{box}は{futatsu}です', 'Kotaknya dua.', 'There are two boxes.', 'tsu')
+CUP_FOUR = L('{cup}は{yottsu}です', 'Gelasnya empat.', 'There are four glasses.', 'tsu')
+CUP_SIX = L('{cup}は{muttsu}です', 'Gelasnya enam.', 'There are six glasses.', 'tsu')
+PLATE_TWO = L('{plate}は{futatsu}です', 'Piringnya dua.', 'There are two plates.', 'tsu')
+PLATE_SIX = L('{plate}は{muttsu}です', 'Piringnya enam.', 'There are six plates.', 'tsu')
 
 PAPER_TWO = L('{paper}は{two}{mai}です', 'Kertasnya dua lembar.', 'There are two sheets of paper.', 'counter')
 PAPER_THREE = L('{paper}は{three}{mai}です', 'Kertasnya tiga lembar.', 'There are three sheets of paper.', 'counter')
@@ -97,12 +104,19 @@ PEN_ONE = L('{pen}は{ippon}です', 'Penanya satu batang.', 'There is one pen.'
 PEN_TWO = L('{pen}は{two}{hon-counter}です', 'Penanya dua batang.', 'There are two pens.', 'counter')
 PENCIL_THREE = L('{pencil}は{sanbon}です', 'Pensilnya tiga batang.', 'There are three pencils.', 'counter')
 PENCIL_ONE = L('{pencil}は{ippon}です', 'Pensilnya satu batang.', 'There is one pencil.', 'counter')
+PAPER_ONE = L('{paper}は{one}{mai}です', 'Kertasnya satu lembar.', 'There is one sheet of paper.', 'counter')
+PAPER_FOUR = L('{paper}は{four}{mai}です', 'Kertasnya empat lembar.', 'There are four sheets of paper.', 'counter')
+PEN_THREE = L('{pen}は{sanbon}です', 'Penanya tiga batang.', 'There are three pens.', 'counter')
+PENCIL_TWO = L('{pencil}は{two}{hon-counter}です', 'Pensilnya dua batang.', 'There are two pencils.', 'counter')
 
 STUDENTS_TWO = L('{student}は{futari}です', 'Mahasiswanya dua orang.', 'There are two students.', 'people')
 TEACHER_ONE = L('{teacher}は{hitori}です', 'Gurunya satu orang.', 'There is one teacher.', 'people')
 FRIENDS_THREE = L('{friend}は{three}{nin}です', 'Temannya tiga orang.', 'There are three friends.', 'people')
 FRIENDS_TWO = L('{friend}は{futari}です', 'Temannya dua orang.', 'There are two friends.', 'people')
 STUDENTS_THREE = L('{student}は{three}{nin}です', 'Mahasiswanya tiga orang.', 'There are three students.', 'people')
+TEACHER_TWO = L('{teacher}は{futari}です', 'Gurunya dua orang.', 'There are two teachers.', 'people')
+FRIENDS_ONE = L('{friend}は{hitori}です', 'Temannya satu orang.', 'There is one friend.', 'people')
+CHILD_FIVE = L('{child}は{five}{nin}です', 'Anaknya lima orang.', 'There are five children.', 'people')
 
 keys = lambda entries: [e['key'] for e in entries]
 GROUPS = {
@@ -133,6 +147,11 @@ PAW04 = P.build([
     ], [
         understand('tsu-listen', 'listen', [CUP_HOW, CUP_TWO], [CUP_HOW, CUP_THREE], [BOX_HOW, CUP_TWO]),
         understand('tsu-read', 'read', [PLATE_FIVE], [PLATE_FOUR], [BOX_FIVE]),
+        understand('tsu-read-2', 'read', [PLATE_HOW, PLATE_FOUR], [PLATE_HOW, PLATE_FIVE], [BOX_HOW, PLATE_FOUR]),
+        understand('tsu-read-3', 'read', [BOX_HOW, BOX_FIVE], [BOX_HOW, BOX_FOUR], [CUP_HOW, BOX_FIVE]),
+        understand('tsu-read-4', 'read', [CUP_HOW, CUP_THREE], [CUP_HOW, CUP_TWO], [BOX_HOW, CUP_THREE]),
+        understand('tsu-read-5', 'read', [BOX_ONE, PLATE_TWO], [BOX_ONE, PLATE_SIX], [BOX_TWO, PLATE_TWO]),
+        understand('tsu-read-6', 'read', [CUP_FOUR, PLATE_SIX], [CUP_FOUR, PLATE_FIVE], [CUP_SIX, PLATE_SIX]),
         P.write('tsu-guided', 'tsu', '{box}は{mittsu}です',
                 'Ada tiga kotak. Bilang kotaknya tiga.', 'There are three boxes. Say there are three.'),
         match('things-words', GROUPS['things']),
@@ -149,9 +168,15 @@ PAW04 = P.build([
     ], [
         understand('counter-listen', 'listen', [PAPER_TWO], [PAPER_THREE], [PEN_TWO]),
         understand('counter-read', 'read', [PENCIL_THREE], [PENCIL_ONE], [PAPER_THREE]),
+        understand('counter-read-2', 'read', [PAPER_THREE, PEN_TWO], [PAPER_THREE, PEN_THREE], [PAPER_FOUR, PEN_TWO]),
+        understand('counter-read-3', 'read', [PENCIL_ONE, PAPER_FOUR], [PENCIL_ONE, PAPER_ONE], [PENCIL_TWO, PAPER_FOUR]),
         P.write('counter-guided', 'counter', '{paper}は{two}{mai}です',
                 'Ada dua lembar kertas. Bilang jumlahnya.', 'There are two sheets of paper. Say how many.'),
         understand('people-listen', 'listen', [TEACHER_ONE], [STUDENTS_TWO], [FRIENDS_THREE]),
+        understand('people-read-2', 'read', [STUDENTS_THREE, TEACHER_TWO],
+                   [STUDENTS_THREE, TEACHER_ONE], [STUDENTS_TWO, TEACHER_TWO]),
+        understand('people-read-3', 'read', [FRIENDS_TWO, CHILD_FIVE],
+                   [FRIENDS_TWO, FRIENDS_ONE], [FRIENDS_ONE, CHILD_FIVE]),
         P.write('people-guided', 'people', '{friend}は{futari}です',
                 'Temanmu dua orang. Bilang jumlahnya.', 'You have two friends here. Say how many.'),
         match('counter-words', GROUPS['c1']),

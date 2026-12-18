@@ -89,6 +89,7 @@ def carrier_question(target):
 
 ASK_STUDENT = line(None, 'student', 'Apakah kamu mahasiswa?', 'Are you a college student?', pattern='ask')
 ASK_TEACHER = line(None, 'teacher', 'Apakah kamu guru?', 'Are you a teacher?', pattern='ask')
+ASK_WHO = line(None, 'who', 'Siapa orang ini?', 'Who is this?', pattern='ask')
 ASK_WHO_POLITE = line(None, 'who-polite', 'Siapa orangnya? (sopan)', 'Who is it? (polite)', pattern='ask')
 YES_STUDENT = line(None, 'student', 'Ya, saya adalah mahasiswa.', 'Yes, I am a college student.', pattern='ask', answer='yes')
 YES_TEACHER = line(None, 'teacher', 'Ya, saya adalah guru.', 'Yes, I am a teacher.', pattern='ask', answer='yes')
@@ -106,6 +107,7 @@ RINA_FRIENDS_SISTER = line('friend', 'your-older-sister', 'Rina adalah kakak tem
 ME_TOO = line('self', 'student', 'Saya juga mahasiswa.', 'I am a college student too.', pattern='also')
 FRIEND_TOO = line('friend', 'student', 'Teman saya juga mahasiswa.', 'My friend is a college student too.', pattern='also')
 ME_TEACHER_TOO = line('self', 'teacher', 'Saya juga guru.', 'I am a teacher too.', pattern='also')
+FRIEND_TEACHER_TOO = line('friend', 'teacher', 'Teman saya juga guru.', 'My friend is a teacher too.', pattern='also')
 
 GROUPS = [
     ['who', 'who-polite', 'yes', 'no'],
@@ -130,6 +132,9 @@ PAW02 = {
         ], [
             first_utterance('ask-listen', [ASK_STUDENT, YES_STUDENT], ASK_TEACHER, YES_TEACHER),
             understand('ask-read', 'read', [ASK_WHO_POLITE], [ASK_TEACHER], [YES_TEACHER]),
+            understand('ask-read-2', 'read', [ASK_TEACHER, YES_TEACHER],
+                       [ASK_TEACHER, YES_STUDENT], [ASK_STUDENT, YES_TEACHER]),
+            understand('ask-read-who', 'read', [ASK_WHO], [ASK_TEACHER], [ASK_STUDENT]),
             match('ask-words', GROUPS[0]),
         ]),
         step('two', 'Jelaskan hubungan', 'Describe a relationship', [
@@ -138,6 +143,9 @@ PAW02 = {
         ], [
             understand('relation-listen', 'listen', [RINAS_FRIEND], [MY_FRIEND_PLAIN], [RINAS_FAMILY]),
             understand('relation-read', 'read', [MY_SIBLING], [RINAS_FRIEND], [MY_NAME]),
+            understand('relation-read-2', 'read', [MY_FRIEND_PLAIN], [RINAS_FRIEND], [MY_NAME]),
+            understand('relation-read-3', 'read', [MY_FRIEND, RINAS_FAMILY],
+                       [MY_FRIEND, RINAS_FRIEND], [RINA_MY_SISTER, RINAS_FAMILY]),
             write('relation-guided', 'relation', 'self', 'friend',
                   'Kenalkan temanmu.', 'Introduce your friend.',
                   cue=text('Rina itu temanmu.', 'Rina is your friend.')),
@@ -148,6 +156,7 @@ PAW02 = {
             pattern('also', 'も berarti “juga”.', 'も means “too”.', ME_TOO, FRIEND_TOO),
         ], [
             understand('also-listen', 'listen', [FRIEND_TOO], [ME_TOO], [ME_TEACHER_TOO]),
+            understand('also-read', 'read', [ME_TEACHER_TOO], [ME_TOO], [FRIEND_TEACHER_TOO]),
             write('also-guided', 'also', 'self', 'student',
                   'Bilang: “Saya juga mahasiswa.”', 'Say: “I am a college student too.”',
                   context=YES_STUDENT),

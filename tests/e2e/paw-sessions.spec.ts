@@ -42,7 +42,8 @@ test('Paw 01 sampai 18: jari 1 sampai 3 tiga sesi, jari 4 dua sesi, tiap sesi be
       expect(sessions.length, where).toBeGreaterThanOrEqual(minimum[step.key]!)
       const byKey = new Map(step.exercises.map((q) => [q.key, q]))
       for (const session of sessions) {
-        expect(session.exercises.length, where).toBeGreaterThanOrEqual(8)
+        // Batas bawah mengikuti MIN_SESSION = 6 (sessions.py) dan Pedoman G44 (sesi lebih pendek daripada diisi soal lama).
+        expect(session.exercises.length, where).toBeGreaterThanOrEqual(6)
         expect(session.exercises.length, where).toBeLessThanOrEqual(17)
         const types = session.exercises.map((key) => typeOf(byKey.get(key)!))
         types.slice(1).forEach((type, index) => expect(type, where).not.toBe(types[index]))

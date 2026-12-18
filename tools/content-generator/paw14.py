@@ -65,12 +65,17 @@ HOME_SIX = L('{six}{hour-o}に{house}に{return-masu}', 'Saya pulang ke rumah ja
 ARRIVE_NINE = L('{eight}{hour-o}に{station}に{arrive-masu}', 'Saya tiba di stasiun jam delapan.',
                 'I arrive at the station at eight.', 'ni-iku')
 ENTER_BANK = L('{bank}に{enter-masu}', 'Saya masuk ke bank.', 'I go into the bank.', None)
+TOMORROW_PARK = L('{tomorrow}{park}に{go-masu}', 'Besok saya pergi ke taman.', "I'm going to the park tomorrow.", 'ni-iku')
+TOMORROW_LIBRARY = L('{tomorrow}{library}に{go-masu}', 'Besok saya pergi ke perpustakaan.',
+                     "I'm going to the library tomorrow.", 'ni-iku')
 
 HOSPITAL_HE = L('{hospital}へ{go-masu}', 'Saya pergi ke rumah sakit.', "I'm going to the hospital.", 'he-iku')
 TOWN_HE = L('{town}へ{go-masu}', 'Saya pergi ke kota.', "I'm going into town.", 'he-iku')
 EMBASSY_HE = L('{tomorrow}{embassy}へ{go-masu}', 'Besok saya pergi ke kedutaan.', "I'm going to the embassy tomorrow.", 'he-iku')
 VILLAGE_HE = L('{village}へ{return-masu}', 'Saya pulang ke desa.', "I'm going back to the village.", 'he-iku')
 PARK_HE = L('{today}{park}へ{go-masu}', 'Hari ini saya pergi ke taman.', "I'm going to the park today.", 'he-iku')
+TODAY_HOSPITAL_HE = L('{today}{hospital}へ{go-masu}', 'Hari ini saya pergi ke rumah sakit.',
+                      "I'm going to the hospital today.", 'he-iku')
 
 INDO_COME = L('{station}から{come-masu}', 'Saya datang dari stasiun.', "I'm coming from the station.", 'kara-kuru')
 FRIEND_COME = L('{friend}は{station}から{come-masu}', 'Teman saya datang dari stasiun.',
@@ -80,6 +85,18 @@ RINA_COME = L('{teacher}は{village}から{come-masu}', 'Guru datang dari desa.'
 ASK_FROM = L('{where}から{come-masu}か', 'Datang dari mana?', 'Where are you coming from?', 'kara-kuru')
 SAY_JAPAN = L('{school}から{come-masu}', 'Saya datang dari sekolah.', "I'm coming from school.", 'kara-kuru')
 SAY_TOWN = L('{town}から{come-masu}', 'Saya datang dari kota.', 'I come from town.', 'kara-kuru')
+HOUSE_COME = L('{house}から{come-masu}', 'Saya datang dari rumah.', "I'm coming from home.", 'kara-kuru')
+BANK_COME = L('{bank}から{come-masu}', 'Saya datang dari bank.', "I'm coming from the bank.", 'kara-kuru')
+TODAY_TOWN_COME = L('{today}{town}から{come-masu}', 'Hari ini saya datang dari kota.',
+                    'I come from town today.', 'kara-kuru')
+TODAY_HOUSE_COME = L('{today}{house}から{come-masu}', 'Hari ini saya datang dari rumah.',
+                     "I'm coming from home today.", 'kara-kuru')
+TODAY_BANK_COME = L('{today}{bank}から{come-masu}', 'Hari ini saya datang dari bank.',
+                    "I'm coming from the bank today.", 'kara-kuru')
+STUDENT_COME = L('{student}は{school}から{come-masu}', 'Mahasiswa datang dari sekolah.',
+                 'The student comes from school.', 'kara-kuru')
+TEACHER_TOWN_COME = L('{teacher}は{town}から{come-masu}', 'Guru datang dari kota.',
+                      'The teacher comes from town.', 'kara-kuru')
 
 GROUPS = {
     'go': ['go-v', 'come-v', 'return-v'],
@@ -101,6 +118,8 @@ PAW14 = P.build([
     ], [
         understand('ni-listen', 'listen', [LIBRARY_GO], [STATION_GO], [BANK_GO]),
         understand('ni-read', 'read', [SAY_POST], [SAY_PARK], [LIBRARY_GO]),
+        understand('ni-read-2', 'read', [SAY_PARK], [TOMORROW_PARK], [LIBRARY_GO]),
+        understand('ni-read-3', 'read', [TOMORROW_LIBRARY], [STATION_GO], [LIBRARY_GO]),
         P.carrier('carrier-iku', 'go-v', ['go-v', 'station', 'bank']),
         P.write('ni-guided', 'ni-iku', to('station', pre='{tomorrow}'), 'Bilang: “Besok saya pergi ke stasiun.”',
                 "Say: “I'm going to the station tomorrow.”"),
@@ -115,6 +134,7 @@ PAW14 = P.build([
         understand('he-listen', 'listen', [EMBASSY_HE], [HOSPITAL_HE], [TOWN_HE]),
         understand('move-read', 'read', [HOME_SIX], [ARRIVE_NINE], [ENTER_BANK]),
         understand('he-read', 'read', [VILLAGE_HE], [TOWN_HE], [PARK_HE]),
+        understand('he-read-2', 'read', [TODAY_HOSPITAL_HE], [HOSPITAL_HE], [PARK_HE]),
         P.write('he-guided', 'he-iku', to('hospital', first='へ'), 'Bilang: “Saya pergi ke rumah sakit.”',
                 "Say: “I'm going to the hospital.”"),
         match('move-polite-words', GROUPS['polite']),
@@ -128,6 +148,12 @@ PAW14 = P.build([
     ], [
         understand('kara-listen', 'listen', [ASK_FROM, SAY_JAPAN], [ASK_FROM, SAY_TOWN], [ASK_WHERE, SAY_PARK]),
         understand('kara-read', 'read', [BUS_LEAVE], [RINA_COME], [FRIEND_COME]),
+        understand('kara-read-2', 'read', [SAY_TOWN], [TODAY_TOWN_COME], [SAY_JAPAN]),
+        understand('kara-read-3', 'read', [TODAY_HOUSE_COME], [HOUSE_COME], [TODAY_TOWN_COME]),
+        understand('kara-read-4', 'read', [TODAY_BANK_COME], [BANK_COME], [TODAY_HOUSE_COME]),
+        understand('kara-read-5', 'read', [HOUSE_COME], [TODAY_HOUSE_COME], [SAY_JAPAN]),
+        understand('kara-read-6', 'read', [RINA_COME, STUDENT_COME],
+                   [RINA_COME, TEACHER_TOWN_COME], [FRIEND_COME, STUDENT_COME]),
         P.carrier('carrier-kuru', 'come-v', GO),
         P.write('kara-guided', 'kara-kuru', '[{self}は]{station}から{come-masu}', 'Bilang: “Saya datang dari stasiun.”',
                 "Say: “I'm coming from the station.”"),
