@@ -14,7 +14,13 @@ import { useCourseView } from '@/hooks/useCourseView'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { aidOn } from '@/hooks/useReadingAid'
 import { audioService, localeService, progressService } from '@/services'
-import { citySigns, course, itemsById, kanaTable } from '@/services/local/contentService'
+import {
+  citySigns,
+  course,
+  itemsById,
+  kanaItemsById,
+  kanaTable,
+} from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { newItemsText, resultStats } from '../lesson/format'
@@ -62,7 +68,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
           kanaTable,
           kanaScript,
           srs.items,
-          itemsById,
+          kanaItemsById,
           audioService.hasLetter,
           !kanaPassed(progress.kana) && !marksLessonDone(progress.kana),
           localeService.locale,
@@ -70,7 +76,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
       : null
   })
   const playerItems = useMemo(
-    () => (kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : itemsById),
+    () => (kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : kanaItemsById),
     [kanaScript],
   )
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)

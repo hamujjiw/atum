@@ -497,3 +497,66 @@ test('errorReport sanitizes event source and preserves tag within 300 chars; Res
     longEnds: true,
   })
 })
+
+test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items, and kana titles stay concise', async ({
+  page,
+}) => {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/belajar')
+  await expect(page.locator('#root')).not.toBeEmpty()
+
+  const summary = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { itemsById, kanaItemsById } = await import(
+      served('/src/services/local/contentService.ts')
+    )
+    const { coursePawWordId } = await import(served('/src/domain/pawCourse.ts'))
+    const { t: id } = await import(served('/src/strings/id.ts'))
+    const { t: en } = await import(served('/src/strings/en.ts'))
+    const kanaCount = (dict: Record<string, { type: string }>) =>
+      Object.values(dict).filter((item) => item.type === 'kana').length
+    const hasKasai = Object.values(kanaItemsById).some(
+      (item) =>
+        (item as { type: string; jp: string }).type === 'vocab' &&
+        (item as { jp: string }).jp === 'かさい',
+    )
+    return {
+      sameKanaCount: kanaCount(kanaItemsById) === kanaCount(itemsById),
+      hasN5Start: Boolean(kanaItemsById[coursePawWordId('this')]),
+      hasN5End: Boolean(kanaItemsById[coursePawWordId('fire-n')]),
+      hasN4First: Boolean(kanaItemsById[coursePawWordId('suku-v')]),
+      hasN2Kasai: Boolean(kanaItemsById[coursePawWordId('kasai')]),
+      hasLegacyNonN5: Boolean(kanaItemsById['vocab:wakaremasu']),
+      hasKasai,
+      idTitles: [
+        id.questions.L06Kana,
+        id.questions.L06Kata,
+        id.questions.L07Kana,
+        id.questions.L07Kata,
+      ],
+      enTitles: [
+        en.questions.L06Kana,
+        en.questions.L06Kata,
+        en.questions.L07Kana,
+        en.questions.L07Kata,
+      ],
+    }
+  })
+
+  expect(summary).toEqual({
+    sameKanaCount: true,
+    hasN5Start: true,
+    hasN5End: true,
+    hasN4First: false,
+    hasN2Kasai: false,
+    hasLegacyNonN5: false,
+    hasKasai: false,
+    idTitles: ['Susun ke hiragana', 'Susun ke katakana', 'Ubah ke hiragana', 'Ubah ke katakana'],
+    enTitles: [
+      'Build in hiragana',
+      'Build in katakana',
+      'Turn into hiragana',
+      'Turn into katakana',
+    ],
+  })
+})

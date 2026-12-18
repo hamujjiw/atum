@@ -133,7 +133,9 @@ export function TypeExercise({
       ? t.questions.L07Listen
       : katakana
         ? t.questions.L07Kata
-        : t.questions.L07
+        : question.script === 'hira'
+          ? t.questions.L07Kana
+          : t.questions.L07
 
   return (
     <>

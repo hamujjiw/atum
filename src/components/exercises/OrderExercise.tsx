@@ -172,7 +172,9 @@ export function OrderExercise({
           question.kana
             ? question.items.every((id) => id.startsWith('kanji:') || id.startsWith('kanjiword:'))
               ? t.questions.kanjiBuild
-              : t.questions.L06Kana
+              : question.tokens.some((token) => /[\u30a1-\u30fa]/.test(token))
+                ? t.questions.L06Kata
+                : t.questions.L06Kana
             : t.questions.L06
         }
         lead={question.context}

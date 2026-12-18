@@ -121,8 +121,17 @@ export const itemList = (itemsJson as unknown as Item[]).map((raw) => {
   }
   return item
 })
+/** Paw terakhir kota N5 (Hiroshima). */
+const N5_LAST_PAW = 48
 /** Paw pertama kota N3 (Osaka). */
 const N3_FIRST_PAW = 97
+const n5PawWordIds = new Set<string>([
+  ...paw01.words.map((word) => pawWordId(word.key)),
+  ...paw02.words.map((word) => paw02WordId(word.key)),
+  ...pawCourse
+    .filter(({ id: pawId }) => Number(pawId.slice('paw-'.length)) <= N5_LAST_PAW)
+    .flatMap(({ words }) => words.map((word) => coursePawWordId(word.key))),
+])
 const pawItems = [
   ...paw01.words.map((word) => ({ word, id: pawWordId(word.key) })),
   ...paw02.words.map((word) => ({ word, id: paw02WordId(word.key) })),
@@ -179,6 +188,13 @@ export const citySigns: CitySign[] = signsJson.signs.map((sign) =>
 
 export const itemsById: Record<string, Item> = Object.fromEntries(
   [...itemList, ...pawItems].map((item) => [item.id, item]),
+)
+
+/** Kamus khusus sesi dan kilat kana: semua huruf plus kosakata N5 saja (`paw-01` sampai `paw-48`). */
+export const kanaItemsById: Record<string, Item> = Object.fromEntries(
+  [...itemList, ...pawItems]
+    .filter((item) => item.type !== 'vocab' || n5PawWordIds.has(item.id))
+    .map((item) => [item.id, item]),
 )
 
 const glossary = new Map<string, Gloss>([
