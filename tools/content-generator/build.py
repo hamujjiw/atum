@@ -433,12 +433,14 @@ def write(root):
     for paw in nagoya_paws:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
     # Shizuoka (N2) 24 Paw (169–192), disusun seperti Nagoya (docs/Rancangan_N2_atum.md).
+    # Patokan build_share N5 pra-penyeimbangan (paw-24: 43/126) agar Paw N2 terkunci (169-264) tidak bergeser.
+    n2_build_max = 43 / 126
     shizuoka_paws = build_shizuoka24(with_sessions=True, assume_clips=True,
                                      prior=[*[p for p in paws if int(p['id'][4:]) >= 49], *okayama_paws, *kobe_paws,
                                             *osaka_paws, *kyoto_paws, *nagoya_paws])
     shizuoka_ranges = type_ranges('shizuoka')
     for paw in shizuoka_paws:
-        trim_to_ranges(paw, shizuoka_ranges, build_max=build_max)
+        trim_to_ranges(paw, shizuoka_ranges, build_max=n2_build_max)
     bad = [(paw['id'], *item) for paw in shizuoka_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -450,7 +452,7 @@ def write(root):
                                             *osaka_paws, *kyoto_paws, *nagoya_paws, *shizuoka_paws])
     yokohama_ranges = type_ranges('yokohama')
     for paw in yokohama_paws:
-        trim_to_ranges(paw, yokohama_ranges, build_max=build_max)
+        trim_to_ranges(paw, yokohama_ranges, build_max=n2_build_max)
     bad = [(paw['id'], *item) for paw in yokohama_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -462,7 +464,7 @@ def write(root):
                                       *osaka_paws, *kyoto_paws, *nagoya_paws, *shizuoka_paws, *yokohama_paws])
     tokyo_ranges = type_ranges('tokyo')
     for paw in tokyo_paws:
-        trim_to_ranges(paw, tokyo_ranges, build_max=build_max)
+        trim_to_ranges(paw, tokyo_ranges, build_max=n2_build_max)
     bad = [(paw['id'], *item) for paw in tokyo_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -475,7 +477,7 @@ def write(root):
                                         *tokyo_paws])
     sendai_ranges = type_ranges('sendai')
     for paw in sendai_paws:
-        trim_to_ranges(paw, sendai_ranges, build_max=build_max)
+        trim_to_ranges(paw, sendai_ranges, build_max=n2_build_max)
     bad = [(paw['id'], *item) for paw in sendai_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))

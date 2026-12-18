@@ -70,6 +70,16 @@ TENNIS_INVITE = L('{tomorrow}{tennis}を{do-masenka}', 'Apakah besok kamu mau ma
 COFFEE_INVITE = L('{kissaten}で{coffee}を{drink-masenka}', 'Apakah kamu mau minum kopi di kafe?', 'Want to have coffee at a café?', 'masenka')
 POOL_INVITE = L('{pool}で{swim-masenka}', 'Apakah kamu mau berenang di kolam renang?', 'Want to swim at the pool?', 'masenka')
 PLAY_INVITE = L('{together}に{play-masenka}', 'Apakah kamu mau main bareng?', 'Want to hang out?', 'masenka')
+SPORTS_INVITE = L('{tomorrow}{sports}を{do-masenka}', 'Apakah besok kamu mau berolahraga?',
+                  'Want to play sports tomorrow?', 'masenka')
+TOMORROW_MOVIE_INVITE = L('{tomorrow}{movie}を{watch-masenka}', 'Apakah besok kamu mau nonton film?',
+                          'Want to watch a movie tomorrow?', 'masenka')
+TEA_INVITE = L('{kissaten}で{tea}を{drink-masenka}', 'Apakah kamu mau minum teh di kafe?',
+               'Want to have tea at a café?', 'masenka')
+TOMORROW_COFFEE_INVITE = L('{tomorrow}{coffee}を{drink-masenka}', 'Apakah besok kamu mau minum kopi?',
+                           'Want to have coffee tomorrow?', 'masenka')
+TOMORROW_POOL_INVITE = L('{tomorrow}{pool}で{swim-masenka}', 'Apakah besok kamu mau berenang di kolam renang?',
+                         'Want to swim at the pool tomorrow?', 'masenka')
 
 GO_LETS = L('{go-mashou}', 'Ayo pergi.', "Let's go.", 'mashou')
 WATCH_LETS = L('{movie}を{watch-mashou}', 'Ayo nonton film.', "Let's watch a movie.", 'mashou')
@@ -79,6 +89,14 @@ CINEMA_LETS = L('{cinema}に{go-mashou}', 'Ayo pergi ke bioskop.', "Let's go to 
 MEET_LETS = L('{soredewa}{station}で{meet-mashou}', 'Kalau begitu, ayo bertemu di stasiun.', "Well then, let's meet at the station.", 'mashou')
 RUN_LETS = L('{jaa}{park}で{run-mashou}', 'Kalau begitu, ayo lari di taman.', "So let's run in the park.", 'mashou')
 STROLL_LETS = L('{park}で{stroll-mashou}', 'Ayo jalan-jalan di taman.', "Let's take a walk in the park.", 'mashou')
+TEA_LETS = L('{tea}を{drink-mashou}', 'Ayo minum teh.', "Let's have tea.", 'mashou')
+TOGETHER_COFFEE_LETS = L('{together}に{coffee}を{drink-mashou}', 'Ayo minum kopi bersama.',
+                         "Let's have coffee together.", 'mashou')
+TOGETHER_WATCH_LETS = L('{together}に{movie}を{watch-mashou}', 'Ayo nonton film bersama.',
+                        "Let's watch a movie together.", 'mashou')
+RESTAURANT_LETS = L('{restaurant}に{go-mashou}', 'Ayo pergi ke restoran.', "Let's go to the restaurant.", 'mashou')
+TOGETHER_RESTAURANT_LETS = L('{together}に{restaurant}に{go-mashou}', 'Ayo pergi ke restoran bersama.',
+                             "Let's go to the restaurant together.", 'mashou')
 
 MEET_SHALL = L('{station}で{meet-mashouka}', 'Bagaimana kalau bertemu di stasiun?', 'Shall we meet at the station?', 'mashouka')
 ASK_TIME = L('{nanji}に{meet-mashouka}', 'Kita bertemu jam berapa?', 'What time shall we meet?', 'mashouka')
@@ -123,6 +141,13 @@ PAW16 = P.build([
         understand('invite-listen', 'listen', [MOVIE_INVITE], [COFFEE_INVITE], [POOL_INVITE]),
         understand('invite-read', 'read', [PLAY_INVITE], [POOL_INVITE], [TENNIS_INVITE]),
         understand('lets-read', 'read', [CINEMA_LETS], [DRINK_LETS], [WATCH_LETS]),
+        understand('invite-read-2', 'read', [TOMORROW_MOVIE_INVITE], [MOVIE_INVITE], [TENNIS_INVITE]),
+        understand('invite-read-3', 'read', [COFFEE_INVITE], [TEA_INVITE], [TOMORROW_COFFEE_INVITE]),
+        understand('invite-read-4', 'read', [POOL_INVITE], [TOMORROW_POOL_INVITE], [TENNIS_INVITE]),
+        understand('invite-read-5', 'read', [TOMORROW_COFFEE_INVITE], [COFFEE_INVITE], [SPORTS_INVITE]),
+        understand('lets-read-2', 'read', [DRINK_LETS], [TOGETHER_COFFEE_LETS], [TEA_LETS]),
+        understand('lets-read-3', 'read', [TOGETHER_WATCH_LETS, TOGETHER_RESTAURANT_LETS],
+                   [TOGETHER_WATCH_LETS, RESTAURANT_LETS], [WATCH_LETS, TOGETHER_RESTAURANT_LETS]),
         P.carrier('carrier-mi', 'watch-v', ['watch-v', 'movie', 'music']),
         P.write('masenka-guided', 'masenka', '{together}に{movie}を{watch-masenka}', 'Ajak teman nonton film bersama.',
                 'Invite a friend to watch a movie together.'),

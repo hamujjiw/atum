@@ -65,6 +65,8 @@ IT_THREE_HALF = L('{three}{hour-o}{half}です', 'Jam setengah empat.', "It's ha
 IT_TEN_FIVE = L('{ten}{hour-o}{gofun}です', 'Jam sepuluh lewat lima.', "It's five past ten.", 'ji')
 IT_TWO = L('{two}{hour-o}です', 'Jam dua.', "It's two o'clock.", 'ji')
 IT_SIX_HALF = L('{six}{hour-o}{half}です', 'Jam setengah tujuh.', "It's half past six.", 'ji')
+IT_FIVE = L('{five}{hour-o}です', 'Jam lima.', "It's five o'clock.", 'ji')
+IT_EIGHT_HALF = L('{eight}{hour-o}{half}です', 'Jam setengah sembilan.', "It's half past eight.", 'ji')
 
 EAT_SIX = L('{six}{hour-o}に{eat-masu}', 'Saya makan jam enam.', 'I eat at six.', 'when')
 DINNER_EIGHT = L('{eight}{hour-o}に{dinner}を{eat-masu}', 'Saya makan malam jam delapan.', 'I have dinner at eight.', 'when')
@@ -72,6 +74,7 @@ TOMORROW_CURRY = L('{tomorrow}{curry}を{eat-masu}', 'Besok saya makan kari.', "
 TONIGHT_RAMEN = L('{tonight}{ramen}を{eat-masu}', 'Malam ini saya makan ramen.', "I'll eat ramen tonight.", None)
 TODAY_COFFEE = L('{today}{coffee}を{drink-masu}', 'Hari ini saya minum kopi.', "I'll drink coffee today.", None)
 ASK_WHEN = L('{nanji}に{eat-masu}か', 'Jam berapa kamu makan?', 'What time do you eat?', 'when')
+BREAKFAST_SIX = L('{six}{hour-o}に{breakfast}を{eat-masu}', 'Saya sarapan jam enam.', 'I eat breakfast at six.', 'when')
 
 BDAY_MARCH = L('{birthday}は{three}{month-o}です', 'Ulang tahun saya bulan Maret.', 'My birthday is in March.', 'date')
 BDAY_MAY = L('{birthday}は{five}{month-o}です', 'Ulang tahun saya bulan Mei.', 'My birthday is in May.', 'date')
@@ -79,6 +82,7 @@ BDAY_OCT = L('{birthday}は{ten}{month-o}です', 'Ulang tahun saya bulan Oktobe
 ASK_BDAY = L('{birthday}は{nangatsu}ですか', 'Ulang tahunmu bulan apa?', 'Which month is your birthday?', 'date')
 SAY_JUNE = L('{six}{month-o}です', 'Bulan Juni.', "It's in June.", 'date')
 SAY_FEB = L('{two}{month-o}です', 'Bulan Februari.', "It's in February.", 'date')
+SAY_OCT = L('{ten}{month-o}です', 'Bulan Oktober.', "It's in October.", 'date')
 
 ASK_AGE = L('{nansai}ですか', 'Umurnya berapa?', 'How old are you?', 'age')
 SELF_TWENTY = L('{self}は{twenty-age}です', 'Umur saya dua puluh tahun.', "I'm twenty.", 'age')
@@ -86,6 +90,8 @@ CHILD_FIVE = L('{child}は{five}{age-o}です', 'Anak itu umur lima tahun.', 'Th
 SISTER_THREE = L('{younger-sister}は{three}{age-o}です', 'Adik perempuan saya umur tiga tahun.', 'My little sister is three.', 'age')
 SAY_TWENTY = L('{twenty-age}です', 'Dua puluh tahun.', "I'm twenty.", 'age')
 SAY_SIX = L('{six}{age-o}です', 'Enam tahun.', "I'm six.", 'age')
+BROTHER_SIX = L('{younger-brother}は{six}{age-o}です', 'Adik laki-laki saya umur enam tahun.', 'My little brother is six.', 'age')
+CHILD_THREE = L('{child}は{three}{age-o}です', 'Anak itu umur tiga tahun.', 'The child is three.', 'age')
 
 GROUPS = {
     'time': ['hour-o', 'minute', 'clock'],
@@ -112,6 +118,8 @@ PAW10 = P.build([
     ], [
         understand('ji-listen', 'listen', [IT_TEN_FIVE], [IT_THREE_HALF], [IT_TWO]),
         understand('ji-read', 'read', [IT_SIX_HALF], [IT_THREE_HALF], [IT_ONE]),
+        understand('ji-read-2', 'read', [IT_TWO, IT_THREE_HALF], [IT_TWO, IT_EIGHT_HALF], [IT_FIVE, IT_THREE_HALF]),
+        understand('ji-read-3', 'read', [IT_FIVE, IT_EIGHT_HALF], [IT_FIVE, IT_SIX_HALF], [IT_ONE, IT_EIGHT_HALF]),
         P.carrier('carrier-hour', 'ichiji', TIME),
         P.carrier('carrier-minute', 'ippun', TIME),
         P.carrier('carrier-half', 'ichijihan', TIME),
@@ -127,6 +135,8 @@ PAW10 = P.build([
     ], [
         understand('when-listen', 'listen', [DINNER_EIGHT], [EAT_SIX], [TONIGHT_RAMEN]),
         understand('when-read', 'read', [TODAY_COFFEE], [TONIGHT_RAMEN], [TOMORROW_CURRY]),
+        understand('when-read-2', 'read', [TONIGHT_RAMEN, BREAKFAST_SIX],
+                   [TONIGHT_RAMEN, DINNER_EIGHT], [TOMORROW_CURRY, BREAKFAST_SIX]),
         P.write('when-guided', 'when', '[{self}は]{six}{hour-o}に{eat-masu}', 'Bilang: “Saya makan jam enam.”',
                 'Say: “I eat at six.”'),
         match('day-words', GROUPS['days']),
@@ -139,6 +149,7 @@ PAW10 = P.build([
     ], [
         understand('date-listen', 'listen', [ASK_BDAY, SAY_JUNE], [ASK_BDAY, SAY_FEB], [ASK_TIME, SAY_JUNE]),
         understand('date-read', 'read', [BDAY_OCT], [BDAY_MAY], [BDAY_MARCH]),
+        understand('date-read-2', 'read', [BDAY_MAY, SAY_FEB], [BDAY_MAY, SAY_OCT], [BDAY_MARCH, SAY_FEB]),
         P.carrier('carrier-day', 'one-day', DATE),
         P.carrier('carrier-month', 'ichigatsu', DATE),
         P.carrier('carrier-year', 'ichinen', DATE),
@@ -157,6 +168,8 @@ PAW10 = P.build([
     ], [
         understand('age-listen', 'listen', [ASK_AGE, SAY_SIX], [ASK_AGE, SAY_TWENTY], [ASK_TIME, SAY_SIX]),
         understand('age-read', 'read', [CHILD_FIVE], [SISTER_THREE], [SELF_TWENTY]),
+        understand('age-read-2', 'read', [SISTER_THREE, BROTHER_SIX],
+                   [SISTER_THREE, CHILD_FIVE], [CHILD_THREE, BROTHER_SIX]),
         P.write('age-guided', 'age', '[{child}は]{five}{age-o}です', 'Bilang: “Anak itu umur lima tahun.”',
                 'Say: “The child is five.”'),
         P.write('when-transfer', 'when', '[{self}は]{eight}{hour-o}に{dinner}を{eat-masu}',

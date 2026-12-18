@@ -78,6 +78,24 @@ WAIT_STATION = L('{station}で{wait-mashita}', 'Saya menunggu di stasiun.', 'I w
 TOOK_HOUR = L('{one}{hours-time}{take-time-mashita}', 'Butuh satu jam.', 'It took an hour.', 'mashita')
 WENT_OUT = L('{yesterday}{go-out-mashita}', 'Kemarin saya pergi keluar.', 'I went out yesterday.', 'mashita')
 DID_HW = L('{homework}を{do-mashita}か', 'Apakah kamu sudah mengerjakan PR?', 'Did you do your homework?', 'mashita')
+YEST_PHOTO = L('{yesterday}{photo}を{take-mashita}', 'Kemarin saya mengambil foto.',
+               'I took photos yesterday.', 'mashita')
+YEST_SEND_PHOTO = L('{yesterday}{photo}を{send-mashita}', 'Kemarin saya mengirim foto.',
+                    'I sent photos yesterday.', 'mashita')
+YEST_GIFT = L('{yesterday}{souvenir}を{buy-mashita}', 'Kemarin saya membeli oleh-oleh.',
+              'I bought souvenirs yesterday.', 'mashita')
+YEST_CURRY = L('{yesterday}{curry}を{eat-mashita}', 'Kemarin saya makan kari.',
+               'I ate curry yesterday.', 'mashita')
+YEST_HOTEL = L('{yesterday}{hotel}に{stay-mashita}', 'Kemarin saya menginap di hotel.',
+               'I stayed at a hotel yesterday.', 'mashita')
+YEST_STATION = L('{yesterday}{station}に{go-mashita}', 'Kemarin saya pergi ke stasiun.',
+                 'I went to the station yesterday.', 'mashita')
+YEST_MAKE_CURRY = L('{yesterday}{curry}を{make-mashita}', 'Kemarin saya membuat kari.',
+                    'I made curry yesterday.', 'mashita')
+LASTWEEK_FOREIGN = L('{last-week}{foreign}に{go-mashita}', 'Minggu lalu saya pergi ke luar negeri.',
+                     'I went abroad last week.', 'mashita')
+LASTWEEK_STATION = L('{last-week}{station}に{go-mashita}', 'Minggu lalu saya pergi ke stasiun.',
+                     'I went to the station last week.', 'mashita')
 
 NO_HW = L('{yesterday}{homework}を{do-masendeshita}', 'Kemarin saya tidak mengerjakan PR.',
           "I didn't do my homework yesterday.", 'masendeshita')
@@ -118,6 +136,14 @@ PAW17 = P.build([
         understand('past-listen', 'listen', [BUY_GIFT], [TAKE_PHOTO], [STAY_HOTEL]),
         understand('past-read', 'read', [MAKE_CURRY], [SEND_PHOTO], [TRAVEL_JP]),
         understand('trip-read', 'read', [STAY_HOTEL], [GO_AIRPORT], [BUY_GIFT]),
+        understand('past-read-2', 'read', [LASTWEEK_FOREIGN, LASTWEEK_STATION],
+                   [LASTWEEK_FOREIGN, YEST_STATION], [YEST_STATION, LASTWEEK_STATION]),
+        understand('past-read-3', 'read', [YEST_CURRY], [EAT_RAMEN], [YEST_MAKE_CURRY]),
+        understand('past-read-4', 'read', [TAKE_PHOTO, SEND_PHOTO],
+                   [TAKE_PHOTO, YEST_SEND_PHOTO], [YEST_PHOTO, SEND_PHOTO]),
+        understand('past-read-5', 'read', [YEST_PHOTO], [TAKE_PHOTO], [YEST_GIFT]),
+        understand('past-read-6', 'read', [YEST_GIFT], [BUY_GIFT], [YEST_HOTEL]),
+        understand('past-read-7', 'read', [YEST_HOTEL], [STAY_HOTEL], [GO_AIRPORT]),
         P.write('mashita-guided', 'mashita',
                 ['[{self}は]{yesterday}{ramen}を{eat-mashita}', '{yesterday}[{self}は]{ramen}を{eat-mashita}'],
                 'Bilang: “Kemarin saya makan ramen.”', 'Say: “I ate ramen yesterday.”'),

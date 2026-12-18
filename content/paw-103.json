@@ -326,9 +326,56 @@
           "key": "one-05-l04"
         },
         {
-          "key": "one-06-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinsekai"],
+          "meaning": {
+            "id": "Shinsekai (kawasan)",
+            "en": "Shinsekai (district)"
+          },
+          "choices": ["新世界", "つうてんかく", "ねさげ"],
+          "answer": 0,
+          "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsuutenkaku"],
+          "jp": "つうてんかく",
+          "choices": [
+            {
+              "id": "Tsutenkaku (menara)",
+              "en": "Tsutenkaku (tower)"
+            },
+            {
+              "id": "Shinsekai (kawasan)",
+              "en": "Shinsekai (district)"
+            },
+            {
+              "id": "biaya operasional",
+              "en": "expenses"
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsuutenkaku", "shinsekai"],
+          "trains": "kke",
+          "meaning": {
+            "id": "Tsutenkaku ada di Shinsekai, ya?",
+            "en": "Tsutenkaku is in Shinsekai, right?"
+          },
+          "tokens": ["つうてんかく", "は", "新世界", "にあるんだっけ"],
+          "distractors": ["習った"],
+          "key": "one-02-l06"
+        },
+        {
+          "key": "one-10-l05",
           "kind": "match",
-          "words": ["kakaku", "yosan", "shuunyuu", "burando"]
+          "words": ["suwanai", "shain", "seifuku", "shukkin"]
         },
         {
           "kind": "drill",
@@ -343,34 +390,7 @@
           "after": "です",
           "choices": ["わけ", "まい", "しか"],
           "answer": 0,
-          "key": "one-08-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinsekai"],
-          "meaning": {
-            "id": "Shinsekai (kawasan)",
-            "en": "Shinsekai (district)"
-          },
-          "choices": ["新世界", "つうてんかく", "ねさげ"],
-          "answer": 0,
-          "key": "one-04-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["takoyaki", "tabereba", "eat", "delicious"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Takoyaki makin dimakan makin enak.",
-            "en": "The more you eat takoyaki, the tastier it gets."
-          },
-          "before": "たこやきは食べれば食べる",
-          "after": "おいしいです",
-          "choices": ["ほど", "ごと", "ずつ"],
-          "answer": 0,
-          "key": "one-13-l09"
+          "key": "one-12-l09"
         },
         {
           "kind": "drill",
@@ -392,7 +412,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-26-l03"
+          "key": "one-22-l03"
         },
         {
           "kind": "drill",
@@ -414,7 +434,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-27-l02"
+          "key": "one-23-l02"
         },
         {
           "kind": "drill",
@@ -436,7 +456,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-28-l03"
+          "key": "one-24-l03"
         },
         {
           "kind": "drill",
@@ -449,7 +469,7 @@
           },
           "tokens": ["会議", "は", "明日", "だっけ"],
           "distractors": ["せんぱい"],
-          "key": "one-30-l06"
+          "key": "one-26-l06"
         },
         {
           "kind": "drill",
@@ -461,35 +481,47 @@
           },
           "choices": ["せんぱい", "むかし", "新世界"],
           "answer": 0,
-          "key": "one-29-l04"
+          "key": "one-25-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cheap", "shop", "hinshitsu", "bad"],
-          "trains": "wake-dewanai",
+          "words": ["tsuutenkaku", "shinsekai"],
+          "trains": "kke",
+          "jp": "つうてんかくは新世界にあるんだっけ",
           "meaning": {
-            "id": "Bukan berarti kualitas toko murah itu jelek.",
-            "en": "It does not mean cheap shops have bad quality."
+            "id": "Tsutenkaku ada di Shinsekai, ya?",
+            "en": "Tsutenkaku is in Shinsekai, right?"
           },
-          "tokens": ["安い", "店", "の", "品質", "が", "悪い", "わけではありません"],
-          "distractors": ["むかし"],
-          "key": "one-32-l06"
+          "decoys": [
+            {
+              "id": "kehidupan baru",
+              "en": "new life"
+            }
+          ],
+          "key": "one-28-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["breakfast", "tabezuni", "company", "go-mashita"],
-          "trains": "zuni",
-          "meaning": {
-            "id": "Saya pergi ke kantor tanpa sarapan.",
-            "en": "I went to the office without eating breakfast."
-          },
-          "before": "朝ご飯を",
-          "after": "会社へ行きました",
-          "choices": ["食べずに", "食べなければ", "食べないなら"],
+          "type": "L02",
+          "words": ["nakama"],
+          "jp": "なかま",
+          "choices": [
+            {
+              "id": "teman dekat, rekan",
+              "en": "buddy"
+            },
+            {
+              "id": "senior",
+              "en": "senior"
+            },
+            {
+              "id": "Shinsekai (kawasan)",
+              "en": "Shinsekai (district)"
+            }
+          ],
           "answer": 0,
-          "key": "one-43-l09"
+          "key": "one-33-l02"
         },
         {
           "kind": "drill",
@@ -507,19 +539,29 @@
               "en": "joining a company"
             }
           ],
-          "key": "one-31-l06j"
+          "key": "one-27-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tsuutenkaku"],
-          "meaning": {
-            "id": "Tsutenkaku (menara)",
-            "en": "Tsutenkaku (tower)"
-          },
-          "choices": ["つうてんかく", "せんぱい", "なかま"],
+          "type": "L03",
+          "words": ["shinsekai"],
+          "jp": "新世界",
+          "choices": [
+            {
+              "id": "Shinsekai (kawasan)",
+              "en": "Shinsekai (district)"
+            },
+            {
+              "id": "senior",
+              "en": "senior"
+            },
+            {
+              "id": "pembayaran",
+              "en": "payment"
+            }
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-32-l03"
         },
         {
           "kind": "drill",
@@ -541,7 +583,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-56-l03"
+          "key": "one-59-l03"
         },
         {
           "kind": "drill",
@@ -563,77 +605,37 @@
             }
           ],
           "answer": 0,
-          "key": "one-58-l02"
+          "key": "one-61-l02"
         },
         {
-          "key": "one-72-l05",
+          "key": "one-63-l05",
           "kind": "match",
           "words": ["shinsekai", "nakama", "mukashi", "senpai"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nakama"],
+          "words": ["tsuutenkaku"],
           "meaning": {
-            "id": "teman dekat, rekan",
-            "en": "buddy"
+            "id": "Tsutenkaku (menara)",
+            "en": "Tsutenkaku (tower)"
           },
-          "choices": ["なかま", "きげん", "せんぱい"],
+          "choices": ["つうてんかく", "きげん", "せんぱい"],
           "answer": 0,
-          "key": "one-75-l04"
+          "key": "one-65-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "clock", "honmono"],
-          "trains": "wake-ganai",
+          "words": ["burando", "bag", "like-na"],
+          "trains": "wake-dewanai",
           "meaning": {
-            "id": "Jam ini tidak mungkin asli.",
-            "en": "There is no way this watch is real."
+            "id": "Bukan berarti saya suka tas bermerek.",
+            "en": "It is not that I like brand-name bags."
           },
-          "tokens": ["この", "時計", "が", "本物", "のわけがありません"],
-          "distractors": ["せんぱい"],
-          "key": "one-60-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["burando"],
-          "jp": "ブランド",
-          "choices": [
-            {
-              "id": "merek",
-              "en": "brand"
-            },
-            {
-              "id": "batas waktu",
-              "en": "time limit, due date"
-            },
-            {
-              "id": "teman dekat, rekan",
-              "en": "buddy"
-            }
-          ],
-          "answer": 0,
-          "key": "one-74-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tsuutenkaku", "shinsekai"],
-          "trains": "kke",
-          "jp": "つうてんかくは新世界にあるんだっけ",
-          "meaning": {
-            "id": "Tsutenkaku ada di Shinsekai, ya?",
-            "en": "Tsutenkaku is in Shinsekai, right?"
-          },
-          "decoys": [
-            {
-              "id": "junior",
-              "en": "junior"
-            }
-          ],
-          "key": "one-61-l06j"
+          "tokens": ["ブランド", "の", "かばん", "が", "好き", "なわけではありません"],
+          "distractors": ["むかし"],
+          "key": "one-74-l06"
         },
         {
           "kind": "drill",
@@ -645,32 +647,7 @@
           },
           "choices": ["こうはい", "きげん", "つうてんかく"],
           "answer": 0,
-          "key": "one-57-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shoutengai", "clerk", "shiranai"],
-          "trains": "wake-ganai",
-          "meaning": {
-            "id": "Pegawai toko di jalan pertokoan tidak mungkin tidak tahu.",
-            "en": "There is no way the clerk on the shopping street does not know."
-          },
-          "tokens": ["しょうてんがい", "の", "店員", "が", "知らない", "わけがありません"],
-          "distractors": ["むかし"],
-          "key": "one-62-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kigen"],
-          "meaning": {
-            "id": "batas waktu",
-            "en": "time limit, due date"
-          },
-          "choices": ["きげん", "こうはい", "せんぱい"],
-          "answer": 0,
-          "key": "one-59-l04"
+          "key": "one-60-l04"
         },
         {
           "kind": "drill",
@@ -688,29 +665,32 @@
               "en": "junior"
             }
           ],
-          "key": "one-63-l06j"
+          "key": "one-75-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["burando"],
-          "jp": "ブランド",
-          "choices": [
-            {
-              "id": "merek",
-              "en": "brand"
-            },
-            {
-              "id": "batas waktu",
-              "en": "time limit, due date"
-            },
-            {
-              "id": "teman dekat, rekan",
-              "en": "buddy"
-            }
-          ],
+          "type": "L04",
+          "words": ["kigen"],
+          "meaning": {
+            "id": "batas waktu",
+            "en": "time limit, due date"
+          },
+          "choices": ["きげん", "こうはい", "せんぱい"],
           "answer": 0,
-          "key": "one-76-l02"
+          "key": "one-62-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cheap", "shop", "hinshitsu", "bad"],
+          "trains": "wake-dewanai",
+          "meaning": {
+            "id": "Bukan berarti kualitas toko murah itu jelek.",
+            "en": "It does not mean cheap shops have bad quality."
+          },
+          "tokens": ["安い", "店", "の", "品質", "が", "悪い", "わけではありません"],
+          "distractors": ["むかし"],
+          "key": "one-76-l06"
         }
       ],
       "sessions": [
@@ -756,12 +736,13 @@
             "one-01-l03",
             "one-03-l02",
             "one-05-l04",
-            "one-06-l05",
-            "s1-write-1",
-            "one-08-l09",
-            "one-04-l04",
             "s1-write-2",
-            "one-13-l09"
+            "one-04-l04",
+            "one-08-l02",
+            "s1-write-1",
+            "one-02-l06",
+            "one-10-l05",
+            "one-12-l09"
           ]
         },
         {
@@ -771,17 +752,17 @@
             }
           ],
           "exercises": [
-            "one-26-l03",
-            "one-27-l02",
-            "one-28-l03",
+            "one-22-l03",
+            "one-23-l02",
+            "one-24-l03",
             "s1-match-1",
             "s1-write-3",
-            "one-30-l06",
-            "one-29-l04",
-            "one-32-l06",
-            "one-43-l09",
-            "one-31-l06j",
-            "one-44-l04"
+            "one-26-l06",
+            "one-25-l04",
+            "one-28-l06j",
+            "one-33-l02",
+            "one-27-l06j",
+            "one-32-l03"
           ]
         },
         {
@@ -791,18 +772,15 @@
             }
           ],
           "exercises": [
-            "one-56-l03",
-            "one-58-l02",
-            "one-72-l05",
-            "one-75-l04",
-            "one-60-l06",
-            "one-74-l03",
-            "one-61-l06j",
-            "one-57-l04",
-            "one-62-l06",
-            "one-59-l04",
-            "one-63-l06j",
-            "one-76-l02"
+            "one-59-l03",
+            "one-61-l02",
+            "one-63-l05",
+            "one-65-l04",
+            "one-74-l06",
+            "one-60-l04",
+            "one-75-l06j",
+            "one-62-l04",
+            "one-76-l06"
           ]
         }
       ]
@@ -918,7 +896,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-104-l03"
+          "key": "two-98-l03"
         },
         {
           "kind": "drill",
@@ -940,34 +918,24 @@
             }
           ],
           "answer": 0,
-          "key": "two-106-l02"
-        },
-        {
-          "key": "two-109-l05",
-          "kind": "match",
-          "words": ["kouhai", "kigen", "keeki", "kaitenzushi"]
+          "key": "two-100-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["tsuutenkaku"],
-          "jp": "つうてんかく",
-          "choices": [
-            {
-              "id": "Tsutenkaku (menara)",
-              "en": "Tsutenkaku (tower)"
-            },
-            {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
-            },
-            {
-              "id": "batas waktu",
-              "en": "time limit, due date"
-            }
-          ],
+          "type": "L04",
+          "words": ["nakama"],
+          "meaning": {
+            "id": "teman dekat, rekan",
+            "en": "buddy"
+          },
+          "choices": ["なかま", "かいてんずし", "きげん"],
           "answer": 0,
-          "key": "two-108-l02"
+          "key": "two-102-l04"
+        },
+        {
+          "key": "two-103-l05",
+          "kind": "match",
+          "words": ["nakama", "mukashi", "senpai", "kouhai"]
         },
         {
           "kind": "drill",
@@ -979,7 +947,51 @@
           },
           "choices": ["ケーキ", "かいてんずし", "こうはい"],
           "answer": 0,
-          "key": "two-105-l04"
+          "key": "two-99-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["senpai"],
+          "jp": "せんぱい",
+          "choices": [
+            {
+              "id": "senior",
+              "en": "senior"
+            },
+            {
+              "id": "sushi putar",
+              "en": "conveyor-belt sushi"
+            },
+            {
+              "id": "batas waktu",
+              "en": "time limit, due date"
+            }
+          ],
+          "answer": 0,
+          "key": "two-111-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mukashi"],
+          "jp": "むかし",
+          "choices": [
+            {
+              "id": "dulu",
+              "en": "long ago"
+            },
+            {
+              "id": "sushi putar",
+              "en": "conveyor-belt sushi"
+            },
+            {
+              "id": "teman dekat, rekan",
+              "en": "buddy"
+            }
+          ],
+          "answer": 0,
+          "key": "two-110-l03"
         },
         {
           "kind": "drill",
@@ -991,20 +1003,7 @@
           },
           "choices": ["かいてんずし", "ケーキ", "せんぱい"],
           "answer": 0,
-          "key": "two-107-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ninki", "shop", "quiet"],
-          "trains": "wake-ganai",
-          "meaning": {
-            "id": "Toko yang populer tidak mungkin sepi.",
-            "en": "There is no way a popular shop is quiet."
-          },
-          "tokens": ["人気", "の", "店", "が", "静か", "なわけがありません"],
-          "distractors": ["ケーキ"],
-          "key": "two-123-l06"
+          "key": "two-101-l04"
         },
         {
           "kind": "drill",
@@ -1026,7 +1025,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-126-l03"
+          "key": "two-130-l03"
         },
         {
           "kind": "drill",
@@ -1048,7 +1047,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-127-l02"
+          "key": "two-131-l02"
         },
         {
           "kind": "drill",
@@ -1070,7 +1069,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-128-l03"
+          "key": "two-132-l03"
         },
         {
           "kind": "drill",
@@ -1083,7 +1082,7 @@
           },
           "tokens": ["たこやき", "なんか", "どう", "ですか"],
           "distractors": ["つうてんかく"],
-          "key": "two-130-l06"
+          "key": "two-134-l06"
         },
         {
           "kind": "drill",
@@ -1095,7 +1094,7 @@
           },
           "choices": ["ボーナス", "きゅうか", "かいてんずし"],
           "answer": 0,
-          "key": "two-129-l04"
+          "key": "two-133-l04"
         },
         {
           "kind": "drill",
@@ -1108,19 +1107,29 @@
           },
           "tokens": ["おみやげ", "に", "おかし", "なんか", "どう", "ですか"],
           "distractors": ["ボーナス"],
-          "key": "two-132-l06"
+          "key": "two-136-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["gyouza"],
-          "meaning": {
-            "id": "gyoza",
-            "en": "gyoza"
-          },
-          "choices": ["ギョーザ", "ボーナス", "かいてんずし"],
+          "type": "L02",
+          "words": ["keeki"],
+          "jp": "ケーキ",
+          "choices": [
+            {
+              "id": "kue",
+              "en": "cake"
+            },
+            {
+              "id": "bonus gaji",
+              "en": "bonus"
+            },
+            {
+              "id": "gyoza",
+              "en": "gyoza"
+            }
+          ],
           "answer": 0,
-          "key": "two-143-l04"
+          "key": "two-142-l02"
         },
         {
           "kind": "drill",
@@ -1138,37 +1147,41 @@
               "en": "buddy"
             }
           ],
-          "key": "two-131-l06j"
+          "key": "two-135-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyuuka"],
+          "words": ["gyouza"],
           "meaning": {
-            "id": "cuti, liburan",
-            "en": "vacation, leave"
+            "id": "gyoza",
+            "en": "gyoza"
           },
-          "choices": ["きゅうか", "ボーナス", "ケーキ"],
+          "choices": ["ギョーザ", "ボーナス", "かいてんずし"],
           "answer": 0,
-          "key": "two-145-l04"
+          "key": "two-138-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["souvenir", "sweets", "dou"],
-          "trains": "nanka",
-          "jp": "おみやげにおかしなんかどうですか",
-          "meaning": {
-            "id": "Gimana kalau kue manis buat oleh-oleh?",
-            "en": "How about some sweets as a souvenir?"
-          },
-          "decoys": [
+          "type": "L03",
+          "words": ["kaitenzushi"],
+          "jp": "かいてんずし",
+          "choices": [
             {
-              "id": "teman dekat, rekan",
-              "en": "buddy"
+              "id": "sushi putar",
+              "en": "conveyor-belt sushi"
+            },
+            {
+              "id": "bonus gaji",
+              "en": "bonus"
+            },
+            {
+              "id": "kue",
+              "en": "cake"
             }
           ],
-          "key": "two-133-l06j"
+          "answer": 0,
+          "key": "two-141-l03"
         },
         {
           "kind": "drill",
@@ -1190,7 +1203,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-156-l03"
+          "key": "two-174-l03"
         },
         {
           "kind": "drill",
@@ -1212,59 +1225,67 @@
             }
           ],
           "answer": 0,
-          "key": "two-158-l02"
+          "key": "two-176-l02"
         },
         {
-          "key": "two-172-l05",
+          "key": "two-179-l05",
           "kind": "match",
           "words": ["kaitenzushi", "gyouza", "kyuuka", "boonasu"]
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["mukashi"],
-          "meaning": {
-            "id": "dulu",
-            "en": "long ago"
-          },
-          "choices": ["むかし", "リラックス", "かいてんずし"],
-          "answer": 0,
-          "key": "two-175-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["takoyaki", "tabetakute"],
-          "trains": "te-tamaranai",
+          "words": ["souvenir", "sweets", "dou"],
+          "trains": "nanka",
+          "jp": "おみやげにおかしなんかどうですか",
           "meaning": {
-            "id": "Saya pengin banget makan takoyaki.",
-            "en": "I am dying to eat takoyaki."
+            "id": "Gimana kalau kue manis buat oleh-oleh?",
+            "en": "How about some sweets as a souvenir?"
           },
-          "tokens": ["たこやき", "が", "食べたくて", "たまりません"],
-          "distractors": ["ギョーザ"],
-          "key": "two-160-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hinshitsu"],
-          "jp": "品質",
-          "choices": [
-            {
-              "id": "kualitas",
-              "en": "quality"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
+          "decoys": [
             {
               "id": "tunjangan",
               "en": "allowance"
             }
           ],
+          "key": "two-178-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kyuuka"],
+          "meaning": {
+            "id": "cuti, liburan",
+            "en": "vacation, leave"
+          },
+          "choices": ["きゅうか", "リラックス", "ギョーザ"],
           "answer": 0,
-          "key": "two-174-l03"
+          "key": "two-181-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "clock", "honmono"],
+          "trains": "wake-ganai",
+          "meaning": {
+            "id": "Jam ini tidak mungkin asli.",
+            "en": "There is no way this watch is real."
+          },
+          "tokens": ["この", "時計", "が", "本物", "のわけがありません"],
+          "distractors": ["ボーナス"],
+          "key": "two-196-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teate"],
+          "meaning": {
+            "id": "tunjangan",
+            "en": "allowance"
+          },
+          "choices": ["手当", "リラックス", "ケーキ"],
+          "answer": 0,
+          "key": "two-175-l04"
         },
         {
           "kind": "drill",
@@ -1282,32 +1303,7 @@
               "en": "cake"
             }
           ],
-          "key": "two-161-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["teate"],
-          "meaning": {
-            "id": "tunjangan",
-            "en": "allowance"
-          },
-          "choices": ["手当", "リラックス", "ケーキ"],
-          "answer": 0,
-          "key": "two-157-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "nebiki", "cheap"],
-          "trains": "wake-da",
-          "meaning": {
-            "id": "Hari ini ada potongan harga, makanya murah.",
-            "en": "There is a discount today, so that is why it is cheap."
-          },
-          "tokens": ["今日", "は", "ねびき", "だから、", "安い", "わけです"],
-          "distractors": ["きゅうか"],
-          "key": "two-162-l06"
+          "key": "two-197-l06j"
         },
         {
           "kind": "drill",
@@ -1319,42 +1315,7 @@
           },
           "choices": ["リラックス", "手当", "ギョーザ"],
           "answer": 0,
-          "key": "two-159-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "aitakute"],
-          "trains": "te-tamaranai",
-          "meaning": {
-            "id": "Saya kangen banget sama keluarga.",
-            "en": "I miss my family so much."
-          },
-          "tokens": ["かぞく", "に", "会いたくて", "たまりません"],
-          "distractors": ["ケーキ"],
-          "key": "two-163-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hinshitsu"],
-          "jp": "品質",
-          "choices": [
-            {
-              "id": "kualitas",
-              "en": "quality"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "tunjangan",
-              "en": "allowance"
-            }
-          ],
-          "answer": 0,
-          "key": "two-176-l02"
+          "key": "two-177-l04"
         }
       ],
       "sessions": [
@@ -1397,15 +1358,16 @@
             }
           ],
           "exercises": [
-            "two-104-l03",
-            "two-106-l02",
-            "two-109-l05",
-            "two-108-l02",
+            "two-98-l03",
+            "two-100-l02",
+            "two-102-l04",
+            "two-103-l05",
             "s2-write-1",
-            "two-105-l04",
-            "two-123-l06",
-            "two-107-l04",
-            "s2-write-2"
+            "two-99-l04",
+            "two-111-l02",
+            "two-110-l03",
+            "s2-write-2",
+            "two-101-l04"
           ]
         },
         {
@@ -1415,18 +1377,18 @@
             }
           ],
           "exercises": [
-            "two-126-l03",
-            "two-127-l02",
-            "two-128-l03",
+            "two-130-l03",
+            "two-131-l02",
+            "two-132-l03",
             "s2-match-1",
             "s2-write-3",
-            "two-130-l06",
-            "two-129-l04",
-            "two-132-l06",
-            "two-143-l04",
-            "two-131-l06j",
-            "two-145-l04",
-            "two-133-l06j"
+            "two-134-l06",
+            "two-133-l04",
+            "two-136-l06",
+            "two-142-l02",
+            "two-135-l06j",
+            "two-138-l04",
+            "two-141-l03"
           ]
         },
         {
@@ -1436,18 +1398,15 @@
             }
           ],
           "exercises": [
-            "two-156-l03",
-            "two-158-l02",
-            "two-172-l05",
-            "two-175-l04",
-            "two-160-l06",
             "two-174-l03",
-            "two-161-l06j",
-            "two-157-l04",
-            "two-162-l06",
-            "two-159-l04",
-            "two-163-l06",
-            "two-176-l02"
+            "two-176-l02",
+            "two-179-l05",
+            "two-178-l06j",
+            "two-181-l04",
+            "two-196-l06",
+            "two-175-l04",
+            "two-197-l06j",
+            "two-177-l04"
           ]
         }
       ]
@@ -1543,131 +1502,6 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["nakama"],
-          "jp": "なかま",
-          "choices": [
-            {
-              "id": "teman dekat, rekan",
-              "en": "buddy"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "bonus gaji",
-              "en": "bonus"
-            }
-          ],
-          "answer": 0,
-          "key": "three-207-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hinshitsu"],
-          "meaning": {
-            "id": "kualitas",
-            "en": "quality"
-          },
-          "choices": ["品質", "リラックス", "手当"],
-          "answer": 0,
-          "key": "three-231-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["senpai"],
-          "jp": "せんぱい",
-          "choices": [
-            {
-              "id": "senior",
-              "en": "senior"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "bonus gaji",
-              "en": "bonus"
-            }
-          ],
-          "answer": 0,
-          "key": "three-210-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shinsekai"],
-          "jp": "新世界",
-          "choices": [
-            {
-              "id": "Shinsekai (kawasan)",
-              "en": "Shinsekai (district)"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "gyoza",
-              "en": "gyoza"
-            }
-          ],
-          "answer": 0,
-          "key": "three-206-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Kota Osaka makin dilihat makin menarik.",
-            "en": "The more you see of Osaka, the more interesting it is."
-          },
-          "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
-          "distractors": ["こうはい"],
-          "key": "three-211-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanarazushimo"],
-          "meaning": {
-            "id": "belum tentu",
-            "en": "not necessarily"
-          },
-          "choices": ["必ずしも", "リラックス", "ギョーザ"],
-          "answer": 0,
-          "key": "three-246-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mukashi"],
-          "jp": "むかし",
-          "choices": [
-            {
-              "id": "dulu",
-              "en": "long ago"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
-            }
-          ],
-          "answer": 0,
-          "key": "three-262-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["kouhai"],
           "jp": "こうはい",
           "choices": [
@@ -1685,200 +1519,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-264-l02"
+          "key": "three-222-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["waribiki"],
+          "words": ["mukashi"],
           "meaning": {
-            "id": "diskon, potongan harga",
-            "en": "discount"
+            "id": "dulu",
+            "en": "long ago"
           },
-          "choices": ["割引", "リラックス", "手当"],
+          "choices": ["むかし", "リラックス", "かいてんずし"],
           "answer": 0,
-          "key": "three-248-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tokyo", "udon", "osaka", "not-tasty"],
-          "trains": "hodo-nai",
-          "meaning": {
-            "id": "Udon Tokyo tidak seenak udon Osaka.",
-            "en": "Udon in Tokyo is not as tasty as in Osaka."
-          },
-          "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
-          "distractors": ["新世界"],
-          "key": "three-233-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tsuutenkaku"],
-          "jp": "つうてんかく",
-          "choices": ["つうてんかく", "リラックス", "ボーナス"],
-          "answer": 0,
-          "key": "three-265-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kansai", "dashi", "kantou", "kokunai"],
-          "trains": "hodo-nai",
-          "meaning": {
-            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
-            "en": "Soup stock in Kansai is not as strong as in Kanto."
-          },
-          "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
-          "distractors": ["こうはい"],
-          "key": "three-234-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kigen"],
-          "jp": "きげん",
-          "choices": [
-            {
-              "id": "batas waktu",
-              "en": "time limit, due date"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "tunjangan",
-              "en": "allowance"
-            }
-          ],
-          "answer": 0,
-          "key": "three-266-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["japanese-lang", "benkyousureba", "study-v", "fun-a"],
-          "trains": "ba-hodo",
-          "meaning": {
-            "id": "Bahasa Jepang makin dipelajari makin seru.",
-            "en": "The more you study Japanese, the more fun it is."
-          },
-          "tokens": ["日本語", "は", "勉強すれば", "勉強する", "ほど", "楽しい", "です"],
-          "distractors": ["新世界"],
-          "key": "three-235-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hiyou"],
-          "meaning": {
-            "id": "biaya, ongkos",
-            "en": "cost, expense"
-          },
-          "choices": ["ひよう", "リラックス", "かいてんずし"],
-          "answer": 0,
-          "key": "three-250-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-year", "summer", "last-year", "atsukunai"],
-          "trains": "hodo-nai",
-          "meaning": {
-            "id": "Musim panas tahun ini tidak sepanas tahun lalu.",
-            "en": "This summer is not as hot as last year."
-          },
-          "tokens": ["今年", "の", "夏", "は", "去年", "ほど", "暑くないです"],
-          "distractors": ["新世界"],
-          "key": "three-236-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["keeki"],
-          "jp": "ケーキ",
-          "choices": [
-            {
-              "id": "kue",
-              "en": "cake"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "bonus gaji",
-              "en": "bonus"
-            }
-          ],
-          "answer": 0,
-          "key": "three-268-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "osaka", "tokubetsu", "town"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Bagi saya, Osaka adalah kota yang istimewa.",
-            "en": "For me, Osaka is a special city."
-          },
-          "tokens": ["私", "にとって", "おおさか", "は", "とくべつ", "な", "町", "です"],
-          "distractors": ["つうてんかく"],
-          "key": "three-277-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "self", "taisetsu"],
-          "trains": "nitotte",
-          "meaning": {
-            "id": "Keluarga itu berharga bagi saya.",
-            "en": "My family is precious to me."
-          },
-          "tokens": ["かぞく", "は", "私", "にとって", "大切", "です"],
-          "distractors": ["つうてんかく"],
-          "key": "three-278-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinjin", "kisoku", "keep-rule"],
-          "trains": "beki",
-          "meaning": {
-            "id": "Pegawai baru seharusnya menaati peraturan.",
-            "en": "Newcomers should follow the rules."
-          },
-          "tokens": ["新人", "は", "きそく", "を", "守る", "べきです"],
-          "distractors": ["むかし"],
-          "key": "three-279-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["meeting-n", "hayame", "go-v"],
-          "trains": "beki",
-          "meaning": {
-            "id": "Seharusnya datang ke rapat lebih awal.",
-            "en": "You should go to meetings a bit early."
-          },
-          "tokens": ["会議", "には", "早め", "に", "行く", "べきです"],
-          "distractors": ["せんぱい"],
-          "key": "three-280-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yuuryou"],
-          "meaning": {
-            "id": "berbayar",
-            "en": "paid, fee-based"
-          },
-          "choices": ["有料", "リラックス", "きゅうか"],
-          "answer": 0,
-          "key": "three-291-l04"
+          "key": "three-233-l04"
         },
         {
           "kind": "drill",
@@ -1900,19 +1553,249 @@
             }
           ],
           "answer": 0,
-          "key": "three-292-l02"
+          "key": "three-225-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kigen"],
+          "jp": "きげん",
+          "choices": [
+            {
+              "id": "batas waktu",
+              "en": "time limit, due date"
+            },
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "tunjangan",
+              "en": "allowance"
+            }
+          ],
+          "answer": 0,
+          "key": "three-221-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["boonasu"],
+          "jp": "ボーナス",
+          "choices": [
+            {
+              "id": "bonus gaji",
+              "en": "bonus"
+            },
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "cuti, liburan",
+              "en": "vacation, leave"
+            }
+          ],
+          "answer": 0,
+          "key": "three-228-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyuuka"],
+          "jp": "きゅうか",
+          "choices": [
+            {
+              "id": "cuti, liburan",
+              "en": "vacation, leave"
+            },
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "gyoza",
+              "en": "gyoza"
+            }
+          ],
+          "answer": 0,
+          "key": "three-224-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teate"],
+          "jp": "手当",
+          "choices": [
+            {
+              "id": "tunjangan",
+              "en": "allowance"
+            },
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "kue",
+              "en": "cake"
+            }
+          ],
+          "answer": 0,
+          "key": "three-230-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rirakkusu"],
+          "jp": "リラックス",
+          "choices": [
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "tunjangan",
+              "en": "allowance"
+            },
+            {
+              "id": "gyoza",
+              "en": "gyoza"
+            }
+          ],
+          "answer": 0,
+          "key": "three-246-l03"
+        },
+        {
+          "key": "three-247-l05",
+          "kind": "match",
+          "words": ["mukashi", "senpai", "kouhai", "kigen"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoutengai", "clerk", "shiranai"],
+          "trains": "wake-ganai",
+          "meaning": {
+            "id": "Pegawai toko di jalan pertokoan tidak mungkin tidak tahu.",
+            "en": "There is no way the clerk on the shopping street does not know."
+          },
+          "tokens": ["しょうてんがい", "の", "店員", "が", "知らない", "わけがありません"],
+          "distractors": ["むかし"],
+          "key": "three-253-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shishutsu"],
+          "words": ["hinshitsu"],
           "meaning": {
-            "id": "pengeluaran",
-            "en": "expenditure"
+            "id": "kualitas",
+            "en": "quality"
           },
-          "choices": ["ししゅつ", "リラックス", "かいてんずし"],
+          "choices": ["品質", "リラックス", "手当"],
           "answer": 0,
-          "key": "three-295-l04"
+          "key": "three-266-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shoutengai", "vegetable", "kanarazushimo", "shinsen"],
+          "trains": "wake-dewanai",
+          "meaning": {
+            "id": "Sayur di jalan pertokoan belum tentu segar.",
+            "en": "Vegetables on the shopping street are not necessarily fresh."
+          },
+          "tokens": [
+            "しょうてんがい",
+            "の",
+            "野菜",
+            "が",
+            "必ずしも",
+            "しんせん",
+            "なわけではありません"
+          ],
+          "distractors": ["むかし"],
+          "key": "three-254-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kanarazushimo"],
+          "meaning": {
+            "id": "belum tentu",
+            "en": "not necessarily"
+          },
+          "choices": ["必ずしも", "リラックス", "ギョーザ"],
+          "answer": 0,
+          "key": "three-268-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ninki", "shop", "quiet"],
+          "trains": "wake-ganai",
+          "meaning": {
+            "id": "Toko yang populer tidak mungkin sepi.",
+            "en": "There is no way a popular shop is quiet."
+          },
+          "tokens": ["人気", "の", "店", "が", "静か", "なわけがありません"],
+          "distractors": ["つうてんかく"],
+          "key": "three-276-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["takoyaki", "tabetakute"],
+          "trains": "te-tamaranai",
+          "meaning": {
+            "id": "Saya pengin banget makan takoyaki.",
+            "en": "I am dying to eat takoyaki."
+          },
+          "tokens": ["たこやき", "が", "食べたくて", "たまりません"],
+          "distractors": ["なかま"],
+          "key": "three-277-l06"
+        },
+        {
+          "key": "three-271-l05",
+          "kind": "match",
+          "words": ["kouhai", "kigen", "keeki", "kaitenzushi"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "nebiki", "cheap"],
+          "trains": "wake-da",
+          "meaning": {
+            "id": "Hari ini ada potongan harga, makanya murah.",
+            "en": "There is a discount today, so that is why it is cheap."
+          },
+          "tokens": ["今日", "は", "ねびき", "だから、", "安い", "わけです"],
+          "distractors": ["むかし"],
+          "key": "three-278-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["waribiki"],
+          "meaning": {
+            "id": "diskon, potongan harga",
+            "en": "discount"
+          },
+          "choices": ["割引", "リラックス", "手当"],
+          "answer": 0,
+          "key": "three-291-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["family", "aitakute"],
+          "trains": "te-tamaranai",
+          "meaning": {
+            "id": "Saya kangen banget sama keluarga.",
+            "en": "I miss my family so much."
+          },
+          "tokens": ["かぞく", "に", "会いたくて", "たまりません"],
+          "distractors": ["つうてんかく"],
+          "key": "three-279-l06"
         }
       ],
       "sessions": [
@@ -1931,14 +1814,16 @@
           "exercises": [
             "s3-carrier-議",
             "s3-match-1",
-            "three-207-l02",
-            "three-231-l04",
+            "three-222-l02",
+            "three-233-l04",
             "s3-write-a",
             "s3-carrier-民",
+            "three-225-l02",
             "s3-write-b",
-            "three-210-l02",
-            "three-206-l03",
-            "three-211-l06"
+            "three-221-l03",
+            "three-228-l02",
+            "three-224-l03",
+            "three-230-l02"
           ]
         },
         {
@@ -1951,33 +1836,26 @@
             }
           ],
           "exercises": [
-            "three-246-l04",
-            "three-262-l03",
-            "three-264-l02",
-            "three-248-l04",
-            "three-233-l06",
-            "three-265-l02j",
-            "three-234-l06",
-            "three-266-l03",
-            "three-235-l06",
-            "three-250-l04",
-            "three-236-l06",
-            "three-268-l02"
+            "three-246-l03",
+            "three-247-l05",
+            "three-253-l06",
+            "three-266-l04",
+            "three-254-l06",
+            "three-268-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-277-l06",
+            "three-276-l06",
             "s3-carrier-連",
+            "three-277-l06",
+            "three-271-l05",
+            "s3-carrier-回",
             "three-278-l06",
             "s3-carrier-米",
-            "three-279-l06",
-            "s3-carrier-回",
-            "three-280-l06",
             "three-291-l04",
-            "three-292-l02",
-            "three-295-l04"
+            "three-279-l06"
           ]
         }
       ]
@@ -2046,288 +1924,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shain", "day-off", "taisetsu"],
-          "trains": "nitotte",
+          "words": ["ninki", "morning-t", "urikire", "naru-v"],
+          "trains": "wake-da",
           "meaning": {
-            "id": "Bagi karyawan, hari libur itu penting.",
-            "en": "For employees, days off are important."
+            "id": "Karena populer, makanya pagi-pagi sudah habis.",
+            "en": "It is popular, so that is why it sells out in the morning."
           },
-          "tokens": ["社員", "にとって", "休み", "は", "大切", "です"],
-          "distractors": ["つうてんかく"],
-          "key": "four-315-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["boonasu"],
-          "jp": "ボーナス",
-          "choices": [
-            {
-              "id": "bonus gaji",
-              "en": "bonus"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "cuti, liburan",
-              "en": "vacation, leave"
-            }
-          ],
-          "answer": 0,
-          "key": "four-317-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["honmono"],
-          "meaning": {
-            "id": "barang asli",
-            "en": "the real thing"
-          },
-          "choices": ["本物", "リラックス", "きゅうか"],
-          "answer": 0,
-          "key": "four-335-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["breakfast", "tabezuni", "company", "go-mashita"],
-          "trains": "zuni",
-          "meaning": {
-            "id": "Saya pergi ke kantor tanpa sarapan.",
-            "en": "I went to the office without eating breakfast."
-          },
-          "tokens": ["朝ご飯", "を", "食べずに", "会社", "へ", "行きました"],
-          "distractors": ["つうてんかく"],
-          "key": "four-318-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teate"],
-          "jp": "手当",
-          "choices": [
-            {
-              "id": "tunjangan",
-              "en": "allowance"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "kue",
-              "en": "cake"
-            }
-          ],
-          "answer": 0,
-          "key": "four-320-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kaitenzushi"],
-          "jp": "かいてんずし",
-          "choices": [
-            {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "cuti, liburan",
-              "en": "vacation, leave"
-            }
-          ],
-          "answer": 0,
-          "key": "four-316-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["map", "tsukawazuni", "umeda", "go-mashita"],
-          "trains": "zuni",
-          "meaning": {
-            "id": "Saya pergi sampai Umeda tanpa memakai peta.",
-            "en": "I went to Umeda without using a map."
-          },
-          "tokens": ["地図", "を", "使わずに", "うめだ", "まで", "行きました"],
-          "distractors": ["むかし"],
-          "key": "four-338-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yasuuri"],
-          "meaning": {
-            "id": "obral",
-            "en": "bargain sale"
-          },
-          "choices": ["安売り", "リラックス", "ボーナス"],
-          "answer": 0,
-          "key": "four-339-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kyuuka"],
-          "jp": "きゅうか",
-          "choices": [
-            {
-              "id": "cuti, liburan",
-              "en": "vacation, leave"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "gyoza",
-              "en": "gyoza"
-            }
-          ],
-          "answer": 0,
-          "key": "four-357-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kanarazushimo"],
-          "jp": "必ずしも",
-          "choices": [
-            {
-              "id": "belum tentu",
-              "en": "not necessarily"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "gyoza",
-              "en": "gyoza"
-            }
-          ],
-          "answer": 0,
-          "key": "four-359-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tsuuyaku", "osaka", "company", "work-masu"],
-          "trains": "toshite",
-          "meaning": {
-            "id": "Saya bekerja sebagai penerjemah di perusahaan di Osaka.",
-            "en": "I work as an interpreter at a company in Osaka."
-          },
-          "tokens": ["つうやく", "として", "おおさか", "の", "会社", "で", "働きます"],
-          "distractors": ["なかま"],
-          "key": "four-340-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nesage"],
-          "meaning": {
-            "id": "penurunan harga",
-            "en": "price cut"
-          },
-          "choices": ["ねさげ", "リラックス", "手当"],
-          "answer": 0,
-          "key": "four-341-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinsekai"],
-          "jp": "新世界",
-          "choices": ["新世界", "リラックス", "ギョーザ"],
-          "answer": 0,
-          "key": "four-360-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["rirakkusu"],
-          "jp": "リラックス",
-          "choices": [
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "tunjangan",
-              "en": "allowance"
-            },
-            {
-              "id": "gyoza",
-              "en": "gyoza"
-            }
-          ],
-          "answer": 0,
-          "key": "four-361-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kenshuusei", "japan", "come-mashita"],
-          "trains": "toshite",
-          "meaning": {
-            "id": "Saya datang ke Jepang sebagai peserta pelatihan kerja.",
-            "en": "I came to Japan as a trainee."
-          },
-          "tokens": ["けんしゅうせい", "として", "日本", "に", "来ました"],
+          "tokens": ["人気", "だから、", "朝", "に", "売り切れ", "に", "なる", "わけです"],
           "distractors": ["こうはい"],
-          "key": "four-342-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["neage"],
-          "meaning": {
-            "id": "kenaikan harga",
-            "en": "price increase"
-          },
-          "choices": ["ねあげ", "リラックス", "ボーナス"],
-          "answer": 0,
-          "key": "four-343-l04"
+          "key": "four-305-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["waribiki"],
-          "jp": "割引",
+          "words": ["burando"],
+          "jp": "ブランド",
           "choices": [
             {
-              "id": "diskon, potongan harga",
-              "en": "discount"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "tunjangan",
-              "en": "allowance"
-            }
-          ],
-          "answer": 0,
-          "key": "four-363-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kanarazushimo"],
-          "jp": "必ずしも",
-          "choices": [
-            {
-              "id": "belum tentu",
-              "en": "not necessarily"
+              "id": "merek",
+              "en": "brand"
             },
             {
               "id": "santai, rileks",
@@ -2339,7 +1954,94 @@
             }
           ],
           "answer": 0,
-          "key": "four-365-l03"
+          "key": "four-307-l02"
+        },
+        {
+          "key": "four-316-l05",
+          "kind": "match",
+          "words": ["kigen", "keeki", "kaitenzushi", "gyouza"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["takoyaki", "tabereba", "eat", "delicious"],
+          "trains": "ba-hodo",
+          "meaning": {
+            "id": "Takoyaki makin dimakan makin enak.",
+            "en": "The more you eat takoyaki, the tastier it gets."
+          },
+          "tokens": ["たこやき", "は", "食べれば", "食べる", "ほど", "おいしい", "です"],
+          "distractors": ["つうてんかく"],
+          "key": "four-320-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hiyou"],
+          "meaning": {
+            "id": "biaya, ongkos",
+            "en": "cost, expense"
+          },
+          "choices": ["ひよう", "リラックス", "かいてんずし"],
+          "answer": 0,
+          "key": "four-321-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["burando"],
+          "jp": "ブランド",
+          "choices": [
+            {
+              "id": "merek",
+              "en": "brand"
+            },
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "gyoza",
+              "en": "gyoza"
+            }
+          ],
+          "answer": 0,
+          "key": "four-327-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hinshitsu"],
+          "jp": "品質",
+          "choices": [
+            {
+              "id": "kualitas",
+              "en": "quality"
+            },
+            {
+              "id": "santai, rileks",
+              "en": "relaxation"
+            },
+            {
+              "id": "tunjangan",
+              "en": "allowance"
+            }
+          ],
+          "answer": 0,
+          "key": "four-329-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osaka", "town", "mireba", "watch-v", "interesting"],
+          "trains": "ba-hodo",
+          "meaning": {
+            "id": "Kota Osaka makin dilihat makin menarik.",
+            "en": "The more you see of Osaka, the more interesting it is."
+          },
+          "tokens": ["おおさか", "の", "町", "は", "見れば", "見る", "ほど", "面白い", "です"],
+          "distractors": ["こうはい"],
+          "key": "four-322-l06"
         }
       ],
       "sessions": [
@@ -2348,32 +2050,22 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-315-l06",
-            "four-317-l02",
-            "s4-write-a",
-            "four-335-l04",
             "s4-write-a2",
-            "four-318-l06",
-            "four-320-l02",
-            "four-316-l03",
+            "four-305-l06",
+            "s4-write-a",
+            "four-307-l02",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-338-l06",
-            "four-339-l04",
-            "four-357-l03",
-            "four-359-l02",
-            "four-340-l06",
-            "four-341-l04",
-            "four-360-l02j",
-            "four-361-l03",
-            "four-342-l06",
-            "four-343-l04",
-            "four-363-l02",
-            "four-365-l03"
+            "four-316-l05",
+            "four-320-l06",
+            "four-321-l04",
+            "four-327-l03",
+            "four-329-l02",
+            "four-322-l06"
           ]
         }
       ]
@@ -2425,25 +2117,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["daihyou", "meeting-n", "go-masu"],
-          "trains": "toshite",
+          "words": ["tokyo", "udon", "osaka", "not-tasty"],
+          "trains": "hodo-nai",
           "meaning": {
-            "id": "Saya pergi ke rapat sebagai perwakilan.",
-            "en": "I go to the meeting as a representative."
+            "id": "Udon Tokyo tidak seenak udon Osaka.",
+            "en": "Udon in Tokyo is not as tasty as in Osaka."
           },
-          "tokens": ["だいひょう", "として", "会議", "に", "行きます"],
-          "distractors": ["むかし"],
-          "key": "palm-382-l06"
+          "tokens": ["とうきょう", "の", "うどん", "は", "おおさか", "ほど", "おいしくないです"],
+          "distractors": ["新世界"],
+          "key": "palm-332-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["waribiki"],
-          "jp": "割引",
+          "words": ["hinshitsu"],
+          "jp": "品質",
           "choices": [
             {
-              "id": "diskon, potongan harga",
-              "en": "discount"
+              "id": "kualitas",
+              "en": "quality"
             },
             {
               "id": "santai, rileks",
@@ -2455,111 +2147,19 @@
             }
           ],
           "answer": 0,
-          "key": "palm-387-l03"
+          "key": "palm-336-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["keihi"],
+          "words": ["yuuryou"],
           "meaning": {
-            "id": "biaya operasional",
-            "en": "expenses"
+            "id": "berbayar",
+            "en": "paid, fee-based"
           },
-          "choices": ["けいひ", "リラックス", "きゅうか"],
+          "choices": ["有料", "リラックス", "きゅうか"],
           "answer": 0,
-          "key": "palm-388-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hiyou"],
-          "jp": "ひよう",
-          "choices": [
-            {
-              "id": "biaya, ongkos",
-              "en": "cost, expense"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-389-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "hikkoshita"],
-          "trains": "ta-bakari",
-          "meaning": {
-            "id": "Saya baru saja pindah ke Osaka.",
-            "en": "I just moved to Osaka."
-          },
-          "tokens": ["おおさか", "に", "引っ越した", "ばかりです"],
-          "distractors": ["つうてんかく"],
-          "key": "palm-383-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nakama"],
-          "jp": "なかま",
-          "choices": ["なかま", "リラックス", "ボーナス"],
-          "answer": 0,
-          "key": "palm-390-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hiyou"],
-          "jp": "ひよう",
-          "choices": [
-            {
-              "id": "biaya, ongkos",
-              "en": "cost, expense"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-391-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shiharai"],
-          "meaning": {
-            "id": "pembayaran",
-            "en": "payment"
-          },
-          "choices": ["しはらい", "リラックス", "手当"],
-          "answer": 0,
-          "key": "palm-392-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "tabako", "suwanai"],
-          "trains": "koto-ni-natteiru",
-          "meaning": {
-            "id": "Di stasiun tidak boleh merokok.",
-            "en": "You are not supposed to smoke at the station."
-          },
-          "tokens": ["駅", "で", "たばこ", "を", "すわない", "ことになっています"],
-          "distractors": ["せんぱい"],
-          "alternatives": [["たばこ", "を", "駅", "で", "すわない", "ことになっています"]],
-          "key": "palm-384-l06"
+          "key": "palm-337-l04"
         }
       ],
       "sessions": [
@@ -2567,17 +2167,11 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-382-l06",
-            "palm-387-l03",
-            "palm-388-l04",
-            "palm-389-l02",
+            "palm-332-l06",
             "palm-write-b",
-            "palm-383-l06",
-            "palm-390-l02j",
-            "palm-391-l03",
+            "palm-336-l03",
             "palm-write-b2",
-            "palm-392-l04",
-            "palm-384-l06"
+            "palm-337-l04"
           ]
         }
       ]
@@ -2655,119 +2249,28 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tabetakute"],
-          "meaning": {
-            "id": "ingin makan, jadi",
-            "en": "wanting to eat"
-          },
-          "choices": ["食べたくて", "食べれば", "食べずに"],
-          "answer": 0,
-          "key": "review-418-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yuuryou"],
-          "jp": "有料",
-          "choices": [
-            {
-              "id": "berbayar",
-              "en": "paid, fee-based"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "cuti, liburan",
-              "en": "vacation, leave"
-            }
-          ],
-          "answer": 0,
-          "key": "review-420-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["shain", "seifuku", "wear-v"],
-          "trains": "koto-ni-natteiru",
+          "words": ["kansai", "dashi", "kantou", "kokunai"],
+          "trains": "hodo-nai",
           "meaning": {
-            "id": "Karyawan wajib memakai seragam.",
-            "en": "Employees are supposed to wear a uniform."
+            "id": "Kaldu Kansai tidak sepekat kaldu Kanto.",
+            "en": "Soup stock in Kansai is not as strong as in Kanto."
           },
-          "tokens": ["社員", "は", "せいふく", "を", "着る", "ことになっています"],
-          "distractors": ["つうてんかく"],
-          "key": "review-425-l06"
+          "tokens": ["かんさい", "の", "だし", "は", "かんとう", "ほど", "こくないです"],
+          "distractors": ["こうはい"],
+          "key": "review-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nemukute"],
-          "meaning": {
-            "id": "mengantuk, jadi",
-            "en": "being sleepy"
-          },
-          "choices": ["ねむくて", "食べたくて", "うれしくて"],
-          "answer": 0,
-          "key": "review-422-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["shishutsu"],
-          "jp": "ししゅつ",
-          "choices": [
-            {
-              "id": "pengeluaran",
-              "en": "expenditure"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "sushi putar",
-              "en": "conveyor-belt sushi"
-            }
-          ],
-          "answer": 0,
-          "key": "review-424-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gomi", "morning-t", "put-out-v"],
-          "trains": "koto-ni-natteiru",
           "meaning": {
-            "id": "Sampah harus dibuang pagi hari.",
-            "en": "Trash is supposed to go out in the morning."
+            "id": "pengeluaran",
+            "en": "expenditure"
           },
-          "tokens": ["ごみ", "は", "朝", "出す", "ことになっています"],
-          "distractors": ["つうてんかく"],
-          "key": "review-429-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yuuryou"],
-          "jp": "有料",
-          "choices": [
-            {
-              "id": "berbayar",
-              "en": "paid, fee-based"
-            },
-            {
-              "id": "santai, rileks",
-              "en": "relaxation"
-            },
-            {
-              "id": "cuti, liburan",
-              "en": "vacation, leave"
-            }
-          ],
+          "choices": ["ししゅつ", "リラックス", "かいてんずし"],
           "answer": 0,
-          "key": "review-419-l03"
+          "key": "review-347-l04"
         }
       ],
       "sessions": [
@@ -2776,18 +2279,13 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-418-l04",
-            "review-420-l02",
-            "review-425-l06",
-            "rev-write-b",
-            "rev-match-2",
-            "review-422-l04",
-            "review-424-l02",
             "rev-write-a2",
-            "review-429-l06",
+            "rev-match-2",
+            "rev-write-b",
             "rev-match-3",
             "rev-write-b2",
-            "review-419-l03"
+            "review-346-l06",
+            "review-347-l04"
           ]
         }
       ]
