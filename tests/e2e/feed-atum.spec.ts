@@ -674,3 +674,76 @@ for (const dismiss of ['Escape', 'backdrop'] as const) {
     await expect(dialog).not.toBeVisible()
   })
 }
+
+test('Feed entries: public /feed-atum works signed out, /profil sits above sign-out, /tentang and /pengaturan navigate cleanly', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/feed-atum')
+  const feedUrl = page.url()
+  await expect(page).toHaveURL('/feed-atum')
+  await expect(page.getByRole('button', { name: 'Feed lewat Saweria' })).toBeVisible()
+  // Standalone signed-out visit replaces /feed-atum with /mulai so browser Back does not reopen it.
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/mulai')
+  await page.goBack()
+  await expect(page).not.toHaveURL(/\/feed-atum$/)
+
+  // Signed-out visit from an external bio link replaces /feed-atum with /mulai so Back never
+  // traps the visitor on /feed-atum (same-tab) or becomes a dead button after returning from
+  // Saweria in a new tab opened with a referrer (where history.length === 2 is forward-only).
+  await page.route('http://contoh.test/bio', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<title>Bio test</title><a href="${feedUrl}">Bio</a><a href="${feedUrl}" target="_blank">BioNewTab</a>`,
+    }),
+  )
+  await page.goto('http://contoh.test/bio')
+  await page.getByRole('link', { name: 'Bio', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/mulai')
+  await page.goBack()
+  await expect(page).toHaveURL('http://contoh.test/bio')
+
+  const [popup] = await Promise.all([
+    page.context().waitForEvent('page'),
+    page.getByRole('link', { name: 'BioNewTab', exact: true }).click(),
+  ])
+  await popup.setViewportSize({ width: 375, height: 660 })
+  await expect(popup).toHaveURL('/feed-atum')
+  expect(await popup.evaluate(() => document.referrer)).toBe('http://contoh.test/')
+  await popup.route('https://saweria.co/atumpet', (route) =>
+    route.fulfill({ body: '<title>Saweria test</title>' }),
+  )
+  await popup.getByRole('button', { name: 'Feed lewat Saweria' }).click()
+  await expect(popup).toHaveURL('https://saweria.co/atumpet')
+  await popup.goBack()
+  await expect(popup).toHaveURL('/feed-atum')
+  await popup.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(popup).toHaveURL('/mulai')
+  await popup.close()
+
+  await page.goto('/tentang')
+  const aboutNote = page.locator('[data-feed-note="about"]')
+  await expect(aboutNote).toBeVisible()
+  await aboutNote.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/tentang')
+
+  const state = accountState('new')
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  const entryBox = (await page.getByRole('button', { name: profileEntry }).boundingBox())!
+  const signOutBox = (await page
+    .getByRole('button', { name: 'Keluar', exact: true })
+    .boundingBox())!
+  expect(entryBox.y).toBeLessThan(signOutBox.y)
+
+  await page.goto('/pengaturan')
+  await page.getByRole('button', { name: profileEntry }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/pengaturan')
+})

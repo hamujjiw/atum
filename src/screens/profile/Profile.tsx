@@ -470,6 +470,15 @@ export function Profile() {
           </button>
         </section>
 
+        <button type="button" className={feed.entry} onClick={() => navigate('/feed-atum')}>
+          <FeedCat small />
+          <span className={feed.entryText}>
+            <span className={feed.entryTitle}>{t.feed.title}</span>
+            <span className={page.small}>{t.feed.entry}</span>
+          </span>
+          <Icon name="chevronRight" size={20} className={page.muted} />
+        </button>
+
         <section className={page.card} aria-labelledby="aktivitas">
           <div className={page.cardHead}>
             <h2 id="aktivitas" className={page.cardTitle}>
@@ -542,14 +551,6 @@ export function Profile() {
             <span className={page.grow}>{t.settings.signOut}</span>
           </button>
         </div>
-        <button type="button" className={feed.entry} onClick={() => navigate('/feed-atum')}>
-          <FeedCat small />
-          <span className={feed.entryText}>
-            <span className={feed.entryTitle}>{t.feed.title}</span>
-            <span className={page.small}>{t.feed.entry}</span>
-          </span>
-          <Icon name="chevronRight" size={20} className={page.muted} />
-        </button>
         <nav className={page.list} aria-label={t.about.followTitle}>
           {(Object.keys(SOCIAL_LINKS) as SocialKey[]).map((key) => (
             <a

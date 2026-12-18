@@ -104,6 +104,8 @@ const routes: RouteObject[] = [
       { path: 'masuk', element: <Login /> },
       { path: 'masuk/lanjut', element: <AuthCallback /> },
       { path: 'masuk/sandi-baru', element: <NewPassword /> },
+      // Publik agar tombol Feed Atum di /buku-paw, /tentang, atau tautan bio bisa langsung dibuka tanpa login.
+      { path: 'feed-atum', element: <FeedAtum /> },
       voiceGate(
         [
           // Tentang menyebut pengisi suara dari indeks suara.
@@ -128,7 +130,6 @@ const routes: RouteObject[] = [
       {
         element: <RequireUser />,
         children: [
-          { path: 'feed-atum', element: <FeedAtum /> },
           {
             element: <TabLayout />,
             children: [

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { SAWERIA_URL } from '@/domain/feedAtum'
+import { useAppState } from '@/hooks/useAppState'
 import { t } from '@/strings'
 import styles from './FeedAtum.module.css'
 
@@ -61,17 +62,35 @@ const purposeIcons = ['volume', 'book', 'trophy'] as const
 
 export function FeedAtum() {
   const navigate = useNavigate()
+  const { auth, user } = useAppState()
   const fromPreview = Boolean(
     (useLocation().state as { fromPreview?: boolean } | null)?.fromPreview,
   )
+  const canVisitProfile = auth.status !== 'signedOut' && Boolean(user?.onboarding)
+  function handleBack() {
+    if (fromPreview) {
+      navigate(-1)
+      return
+    }
+    if (canVisitProfile) {
+      navigate('/profil')
+      return
+    }
+    // Tanpa bukti entri SPA sebelumnya (`idx > 0`), browser tidak membedakan `history.length > 1`
+    // akibat riwayat mundur vs maju (mis. pulang dari Saweria di tab baru) atau tab `about:blank`.
+    // Ganti entri ini ke `/` agar tombol Kembali selalu bekerja dan tombol Back browser langsung
+    // kembali ke halaman asal tanpa membuka ulang `/feed-atum`.
+    const idx = (window.history.state as { idx?: number } | null)?.idx
+    if (typeof idx === 'number' && idx > 0) {
+      navigate(-1)
+      return
+    }
+    navigate('/', { replace: true })
+  }
   return (
     <main className={styles.screen}>
       <header className={page.topBar}>
-        <IconButton
-          icon="chevronLeft"
-          label={t.common.back}
-          onClick={() => (fromPreview ? navigate(-1) : navigate('/profil'))}
-        />
+        <IconButton icon="chevronLeft" label={t.common.back} onClick={handleBack} />
         <h1 className={page.topTitle}>{t.feed.title}</h1>
         <span aria-hidden="true" />
       </header>
