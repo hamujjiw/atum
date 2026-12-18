@@ -4,8 +4,7 @@ import { KANA_GROUPS } from '@/domain/kanaGate'
 import { course } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
-import { Milestone, MilestoneHandoff } from '../lesson/Milestone'
-import { TicketPassed } from '../lesson/TicketPassed'
+import { Milestone, MilestoneHandoff, TicketPassed } from '../lesson/Milestone'
 import { UnitPassed } from '../lesson/UnitPassed'
 import { KanaMilestoneHandoff } from '../kana/KanaMilestoneHandoff'
 import { PawSummary } from '../lesson/PawSummary'
@@ -69,14 +68,7 @@ export function MilestoneShot({ kind, streak = false }: { kind: string; streak?:
     return (
       <TicketPassed
         title={t.ticket.passedTitle('Hiroshima')}
-        origin="Fukuoka"
-        originJp="福岡"
-        originLevel="N5"
         destination="Hiroshima"
-        destinationJp="広島"
-        destinationLevel="N5"
-        correct={20}
-        total={20}
         perfect
         outcome={outcome}
         stats={[

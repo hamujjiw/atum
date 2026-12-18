@@ -622,8 +622,6 @@ export const t = {
     later: 'Nanti saja',
     label: (to: string) => `Tes tiket ke ${to}`,
     passedTitle: (to: string) => `Tiket ke ${to} sudah di tangan!`,
-    failedTitle: (to: string) => `Sedikit lagi ke ${to}`,
-    retryWait: 'Coba lagi besok (24 jam)',
     board: 'Naik Shinkansen',
     failedBody: (score: number) =>
       `Skormu ${score}%, minimal 85%. Ulangi materi yang masih goyah, lalu coba lagi besok.`,
