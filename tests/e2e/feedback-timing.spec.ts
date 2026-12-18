@@ -170,12 +170,21 @@ test('FlashChallenge: salah bertahan melewati 420ms, bisa ditutup lebih awal set
 
   const recap = page.getByRole('region', { name: 'Perlu dicek lagi' })
   await expect(recap).toBeVisible()
+  await expect(recap).toHaveAttribute('tabindex', '0')
   await expect(recap.getByRole('listitem')).toHaveCount(2)
-  await expect(recap).toContainText(firstItem.jp)
-  await expect(recap).toContainText(firstWrong)
-  await expect(recap).toContainText(firstItem.meaning!)
-  await expect(recap).toContainText(secondItem.meaning!)
-  await expect(recap).toContainText(secondItem.jp)
+  await expect(recap.locator('ruby').first()).toBeVisible()
+  const recapPlain = await recap.evaluate((element) => {
+    const copy = element.cloneNode(true) as HTMLElement
+    copy.querySelectorAll('rt').forEach((node) => node.remove())
+    return (copy.textContent ?? '').replace(/\s+/g, ' ').trim()
+  })
+  expect(recapPlain).toContain(firstItem.jp)
+  expect(recapPlain).toContain(firstWrong)
+  expect(recapPlain).toContain(firstItem.meaning!)
+  expect(recapPlain).toContain(secondItem.meaning!)
+  expect(recapPlain).toContain(secondItem.jp)
+  expect(recapPlain).toContain('Jawabanmu:')
+  expect(recapPlain).toContain('Jawaban yang benar:')
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,

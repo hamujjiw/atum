@@ -302,6 +302,7 @@ function KanaFlashSession({ script }: { script: string | undefined }) {
           score={run.score}
           outcome={outcome}
           missed={run.missed}
+          furigana={parsed !== 'kanji'}
           actions={
             outcome.streak.increased ? (
               <Button block onClick={() => setStreakShown(true)} autoFocus>

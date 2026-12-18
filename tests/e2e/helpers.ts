@@ -58,6 +58,19 @@ async function visible(page: Page, name: string) {
   return (await locator.count()) > 0 && (await locator.isVisible()) && (await locator.isEnabled())
 }
 
+/** Tombol Lanjut yang terlihat dan aktif atau sedang jeda singkat (`aria-disabled` tanpa `disabled`). */
+async function visibleContinue(page: Page, name: string) {
+  const locator = button(page, name).first()
+  if ((await locator.count()) === 0 || !(await locator.isVisible())) return false
+  if (await locator.isEnabled()) return true
+  return locator.evaluate(
+    (element) =>
+      element instanceof HTMLButtonElement &&
+      !element.disabled &&
+      element.getAttribute('aria-disabled') === 'true',
+  )
+}
+
 export type Answerer = (page: Page) => Promise<string | null>
 
 /** Menunggu judul soal yang belum pernah dijawab, supaya Answerer tidak membaca soal sebelumnya. */
@@ -101,7 +114,7 @@ export async function playUntil(
       await button(page, labels.gotIt).click()
       continue
     }
-    if (await visible(page, labels.continue)) {
+    if (await visibleContinue(page, labels.continue)) {
       const next = await button(page, labels.continue).first().elementHandle()
       if (await page.locator('[data-summary-step], [data-milestone-step]').count()) {
         await expect(page.getByRole('heading', { name: done })).toBeVisible({ timeout: 15_000 })
