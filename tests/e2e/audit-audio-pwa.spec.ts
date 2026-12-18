@@ -532,6 +532,9 @@ test('vercel.json, public/_headers, dan public/manifest.webmanifest aman dan CSP
   const cfCsp = cspMatch![1]!.trim()
 
   const html = readFileSync('index.html', 'utf8')
+  expect(html).toMatch(/<html\b[^>]*\btranslate="no"/)
+  expect(html).toMatch(/<html\b[^>]*\bclass="[^"]*\bnotranslate\b/)
+  expect(html).toContain('<meta name="google" content="notranslate" />')
   const inlineScript = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1]
   expect(inlineScript).toBeTruthy()
   const digest = createHash('sha256').update(inlineScript!, 'utf8').digest('base64')
