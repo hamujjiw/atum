@@ -686,9 +686,12 @@ def tokens_of(line):
     cached = _TOKENS_CACHE.get(cache_key)
     if cached is not None:
         return cached
-    forms = sorted({form for k in line['words'] if k in KNOWN
-                    for form in [KNOWN[k]['jp'], *KNOWN[k].get('spellings', []), *KNOWN_SPELLINGS.get(k, [])]},
-                   key=len, reverse=True)
+    form_set = {form for k in line['words'] if k in KNOWN
+                for form in [KNOWN[k]['jp'], *KNOWN[k].get('spellings', []), *KNOWN_SPELLINGS.get(k, [])]}
+    # Satukan 三人 agar ubin 人 tidak berdiri sendiri lalu terbaca/berbunyi ひと alih-alih にん.
+    if 'three' in line['words'] and 'nin' in line['words']:
+        form_set.add('三人')
+    forms = sorted(form_set, key=len, reverse=True)
     jp, out, buffer, index = line['jp'], [], '', 0
     while index < len(jp):
         form = next((f for f in forms if jp.startswith(f, index)), None)
