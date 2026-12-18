@@ -5,6 +5,7 @@ import { CostumeReward } from '@/components/app/CostumeReward'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
+import { HAS_COSTUME_25D } from '@/components/ui/costumes25d/registry'
 import {
   CATALOG,
   catalogEntry,
@@ -20,6 +21,7 @@ import { localDate } from '@/domain/dates'
 import { SETS, type SetId } from '@/domain/costume'
 import { useCloset, useKoban } from '@/hooks/useCloset'
 import { useCourseView } from '@/hooks/useCourseView'
+import { useCatLook } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { t } from '@/strings'
@@ -76,7 +78,13 @@ function Tile({
           <Icon name="lock" size={16} strokeWidth={3} />
         </span>
       )}
-      <Cat wear={wear} animated={false} size={92} label="" className={styles.catBox} />
+      <Cat
+        wear={wear}
+        animated={false}
+        size={92}
+        label=""
+        className={cx(styles.catBox, styles.tileCat)}
+      />
       <span className={styles.name}>{name}</span>
       {sub && <span className={styles.sub}>{sub}</span>}
       {(price || showChip) && (
@@ -125,6 +133,7 @@ export function Wardrobe() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const closet = useCloset()
+  const look = useCatLook()
   const worn = closet.wear ?? null
   const koban = useKoban()
   const [dateNow] = useState(() => localDate(Date.now()))
@@ -188,7 +197,10 @@ export function Wardrobe() {
   const trying = tab === 'shop' && preview !== null
   const stagedWear = trying ? preview : worn
   const stagedEntry = stagedWear ? catalogEntry(stagedWear) : undefined
+  const stagedTier = stagedEntry?.tier ?? 'biasa'
   const stagedName = stagedWear ? t.sets[stagedWear].name : t.wardrobe.nothing
+  const canInteractStage =
+    look?.coat !== 'panjang' && (stagedWear === null || HAS_COSTUME_25D.has(stagedWear))
   // Pengguna lama (yang punya koban lama) membaca kartu ini sekali setelah ekonomi koban baru dipasang.
   const showNotice = closet.migrated === CLOSET_VERSION && !closet.seen && closet.legacy > 0
 
@@ -245,21 +257,31 @@ export function Wardrobe() {
             <section
               className={cx(
                 styles.preview,
-                'mizutama',
+                stagedTier === 'biasa' && 'mizutama',
                 stagedEntry?.tier === 'legendaris' && styles.preview_legendaris,
               )}
+              data-tier={stagedTier}
             >
               <span className={styles.balance} aria-label={t.wardrobe.balance(koban)}>
                 <KobanAmount size={16}>{t.koban.amount(koban)}</KobanAmount>
               </span>
               <span className={styles.daily}>{t.koban.dailyRow(daily, DAILY_CAP)}</span>
-              <Cat
-                wear={stagedWear}
-                mood={cheering ? 'cheer' : 'idle'}
-                size={170}
-                label={stagedName}
-                className={styles.catBox}
-              />
+              <div className={styles.stageFrame}>
+                <Cat
+                  wear={stagedWear}
+                  mood={cheering ? 'cheer' : 'idle'}
+                  size={170}
+                  interactive={canInteractStage}
+                  label={stagedName}
+                  className={cx(styles.catBox, styles.stageCat)}
+                />
+              </div>
+              <span
+                className={cx(styles.stageHint, !canInteractStage && styles.stageHintHidden)}
+                aria-hidden={!canInteractStage || undefined}
+              >
+                {t.wardrobe.stageHint}
+              </span>
               <div className={styles.previewRow}>
                 <span className={styles.chip}>
                   {trying

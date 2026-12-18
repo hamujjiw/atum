@@ -102,6 +102,7 @@ export const SETS = [
   'bulan',
   'hanabi',
   'astronot',
+  'penyelam',
   'sakura',
   'awan',
   'kitsune',

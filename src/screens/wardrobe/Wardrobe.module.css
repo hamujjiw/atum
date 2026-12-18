@@ -16,29 +16,88 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
+  overflow: hidden;
   padding: var(--space-4);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-card);
+  background: var(--color-wardrobe-stage-biasa);
   box-shadow:
     inset 0 2px 0 var(--color-shimmer),
     0 4px 0 var(--color-border);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.preview[data-tier='spesial'] {
+  border-color: var(--color-primary-border);
+  background: var(--color-wardrobe-stage-spesial);
+  box-shadow:
+    inset 0 2px 0 var(--color-shimmer),
+    0 4px 0 var(--color-primary);
+}
+
+.preview[data-tier='langka'] {
+  border-color: var(--color-accent);
+  background: var(--color-wardrobe-stage-langka);
+  box-shadow:
+    inset 0 2px 0 var(--color-shimmer),
+    0 4px 0 var(--tier-langka-bg-end);
+}
+
+.preview[data-tier='eksklusif'] {
+  border-color: var(--color-done);
+  background: var(--color-wardrobe-stage-eksklusif);
+  box-shadow:
+    inset 0 2px 0 var(--color-shimmer),
+    0 4px 0 var(--color-done-edge);
 }
 
 .preview_legendaris {
   border-color: var(--tier-legendaris-border);
-  background: radial-gradient(
-    circle at 50% 44%,
-    var(--color-done-soft) 0%,
-    var(--tier-legendaris-soft) 52%,
-    var(--color-surface) 100%
-  );
+  background: var(--color-wardrobe-stage-legendaris);
   box-shadow:
     inset 0 2px 0 var(--color-shimmer),
     0 4px 0 var(--tier-legendaris-border),
     0 0 24px var(--tier-legendaris-glow);
 }
 
+.stageFrame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 184px;
+  overflow: visible;
+}
+
+.stageCat {
+  height: 170px;
+}
+
+.stageHint {
+  position: relative;
+  z-index: 1;
+  padding: 4px 12px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  pointer-events: none;
+  user-select: none;
+}
+
+.stageHintHidden {
+  visibility: hidden;
+}
+
 .previewRow {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -64,6 +123,10 @@
 /* Kotak kucing tetap persegi saat gambarnya diganti, supaya halaman tidak memendek sesaat dan gulirnya loncat (WebKit). */
 .catBox {
   aspect-ratio: 1;
+}
+
+.tileCat {
+  max-width: 100%;
 }
 
 .grid {
@@ -115,6 +178,7 @@ button.tile:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .preview,
   button.tile {
     transition: none;
   }
@@ -350,6 +414,8 @@ button.tile:active {
 }
 
 .balance {
+  position: relative;
+  z-index: 1;
   align-self: flex-end;
   padding: 6px 12px;
   border: 2px solid var(--color-border);
@@ -363,6 +429,8 @@ button.tile:active {
 }
 
 .daily {
+  position: relative;
+  z-index: 1;
   align-self: flex-end;
   margin-top: calc(var(--space-1) * -1);
   padding: var(--space-1) var(--space-3);

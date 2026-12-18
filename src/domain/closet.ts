@@ -51,7 +51,7 @@ const set = (id: SetId, tier: ItemTier, city?: string): CatalogEntry => ({
   ...(city ? { city } : {}),
 })
 
-/** Katalog kostum set: 33 set dijual (13 Biasa, 12 Spesial, 7 Langka, 1 Legendaris) ditambah 2 set eksklusif prestasi. */
+/** Katalog kostum set: 34 set dijual (13 Biasa, 12 Spesial, 8 Langka, 1 Legendaris) ditambah 2 set eksklusif prestasi. */
 export const CATALOG: readonly CatalogEntry[] = [
   set('kerja', 'biasa'),
   set('kondektur', 'biasa'),
@@ -83,6 +83,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   set('bulan', 'langka'),
   set('hanabi', 'langka'),
   set('astronot', 'langka'),
+  set('penyelam', 'langka'),
   set('sakura', 'langka'),
   set('awan', 'langka'),
   set('kitsune', 'legendaris', 'kyoto'),

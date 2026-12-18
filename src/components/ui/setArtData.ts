@@ -18,7 +18,7 @@ export interface SetArt {
   top: number
 }
 
-export const SET_ART: Record<SetId, SetArt> = {
+export const SET_ART: Record<Exclude<SetId, 'penyelam'>, SetArt> = {
   kerja: {
     top: 31,
     head: '<path d="M98 56 C98 40 108 34 120 34 C132 34 142 40 142 56 Z" fill="#D4B392" stroke="#4B4146" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 49 Q120 54 142 49 L142 55 Q120 60 98 55 Z" fill="#F7B2A5" stroke="#4B4146" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 56 Q120 50 154 56 Q158 63 150 64 Q120 60 90 64 Q82 63 86 56 Z" fill="#D4B392" stroke="#4B4146" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="110" cy="41" rx="4.5" ry="2.4" fill="#FFFFFF" opacity=".55" transform="rotate(-20 110 41)"/>',
