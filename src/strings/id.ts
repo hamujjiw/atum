@@ -448,7 +448,7 @@ export const t = {
     answerArea: 'Area jawaban',
     wordBank: 'Potongan kata',
     typePlaceholder: 'Ketik romaji di sini',
-    typeHint: 'Ketik romaji, otomatis jadi hiragana. Bunyi panjang pakai -.',
+    typeHint: 'Ketik romaji, otomatis jadi hiragana. Pakai - hanya untuk ー.',
     typeHintKata: 'Ketik romaji, otomatis jadi katakana. Bunyi panjang pakai -.',
     playAudio: 'Putar suara',
     pairsDone: (done: number, total: number) => `${done} dari ${total} pasangan cocok`,

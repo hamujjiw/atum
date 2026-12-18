@@ -178,8 +178,8 @@ export function toKana(
     }
 
     if (char === 'n' && next === 'n' && text[i + 2] === 'n') {
-      out += generated('ん')
-      i += 3
+      // Buang n berlebih agar "nnn" tidak menjadi "んn" (atau "んン"), sambil menjaga "nn" + "na" tetap "んな".
+      i += 1
       continue
     }
 

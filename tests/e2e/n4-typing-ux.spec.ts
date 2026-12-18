@@ -2,7 +2,7 @@ import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
 
-const HIRA_HINT = 'Ketik romaji, otomatis jadi hiragana. Bunyi panjang pakai -.'
+const HIRA_HINT = 'Ketik romaji, otomatis jadi hiragana. Pakai - hanya untuk ー.'
 const KATA_HINT = 'Ketik romaji, otomatis jadi katakana. Bunyi panjang pakai -.'
 const PLACEHOLDER = 'Ketik romaji di sini'
 

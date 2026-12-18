@@ -432,7 +432,7 @@ export const t: Strings = {
     answerArea: 'Answer area',
     wordBank: 'Word bank',
     typePlaceholder: 'Type romaji here',
-    typeHint: 'Type romaji, it turns into hiragana. Use - for long vowels.',
+    typeHint: 'Type romaji, it turns into hiragana. Use - only for ー.',
     typeHintKata: 'Type romaji, it turns into katakana. Use - for long vowels.',
     playAudio: 'Play audio',
     pairsDone: (done: number, total: number) => `${done} of ${total} pairs matched`,

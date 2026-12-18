@@ -280,7 +280,18 @@ test('romaji: pending n supports incremental conversion and existing kana', () =
     expect(toKana(raw!, { final: true }), raw).toBe(final)
   }
   expect(toKana('じゃnい', { katakana: true })).toBe('ジャnイ')
-  for (const raw of ['n語', 'ni語', 'nn語', 'pennn', 'nnna', 'nnnn', 'onnanoko', "n'n"]) {
+  for (const raw of [
+    'n語',
+    'ni語',
+    'nn語',
+    'pennn',
+    'nnna',
+    'nnnn',
+    'onnanoko',
+    'onnnanokogaimasu',
+    'nnnwo',
+    "n'n",
+  ]) {
     let incremental = ''
     for (const char of raw) incremental = toKana(incremental + char)
     expect(incremental, raw).toBe(toKana(raw))
@@ -291,10 +302,12 @@ test('romaji: pending n supports incremental conversion and existing kana', () =
     ['ni語', 'に語', 'に語'],
     ['nn語', 'nn語', 'ん語'],
     ['nni語', 'んに語', 'んに語'],
-    ['nnn', 'ん', 'ん'],
-    ['nnna', 'んあ', 'んあ'],
-    ['nnnn', 'んn', 'んん'],
+    ['nnn', 'nn', 'ん'],
+    ['nnna', 'んな', 'んな'],
+    ['nnnn', 'nn', 'ん'],
+    ['nnnwo', 'んを', 'んを'],
     ['onnanoko', 'おんなのこ', 'おんなのこ'],
+    ['onnnanokogaimasu', 'おんなのこがいます', 'おんなのこがいます'],
     ["n'n", 'んn', 'んん'],
   ]) {
     expect(toKana(raw!), raw).toBe(pending)
@@ -302,8 +315,8 @@ test('romaji: pending n supports incremental conversion and existing kana', () =
   }
   let kataIncremental = ''
   for (const char of 'pennn') kataIncremental = toKana(kataIncremental + char, { katakana: true })
-  expect(kataIncremental).toBe('ペン')
-  expect(toKana('pennn', { katakana: true })).toBe('ペン')
+  expect(kataIncremental).toBe('ペnn')
+  expect(toKana('pennn', { katakana: true })).toBe('ペnn')
   expect(toKana('pennn', { katakana: true, final: true })).toBe('ペン')
 })
 
