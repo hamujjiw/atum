@@ -13,6 +13,7 @@ import {
   inShop,
   kobanToday,
   priceOf,
+  TIER_ORDER,
   type ItemTier,
 } from '@/domain/closet'
 import { localDate } from '@/domain/dates'
@@ -173,7 +174,9 @@ export function Wardrobe() {
   const shop = useMemo(
     () =>
       CATALOG.filter((entry) => entry.available && entry.tier !== 'eksklusif').sort(
-        (a, b) => Number(Boolean(a.city)) - Number(Boolean(b.city)),
+        (a, b) =>
+          TIER_ORDER[a.tier] - TIER_ORDER[b.tier] ||
+          Number(Boolean(a.city)) - Number(Boolean(b.city)),
       ),
     [],
   )
