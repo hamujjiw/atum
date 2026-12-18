@@ -8,13 +8,20 @@
 const NOT_FOUND_HEADERS = {
   'Cache-Control': 'no-store',
   'Content-Type': 'text/plain; charset=utf-8',
+  'X-Content-Type-Options': 'nosniff',
 }
+
+const notFound = (request) =>
+  new Response(request.method === 'HEAD' ? null : 'Not found', {
+    status: 404,
+    headers: NOT_FOUND_HEADERS,
+  })
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
     if (url.pathname.startsWith('/assets/')) {
-      return new Response('Not found', { status: 404, headers: NOT_FOUND_HEADERS })
+      return notFound(request)
     }
     const accept = request.headers.get('accept') ?? ''
     const lastSegment = url.pathname.split('/').pop() ?? ''
@@ -23,8 +30,9 @@ export default {
       accept.includes('text/html') &&
       !lastSegment.includes('.')
     ) {
-      return env.ASSETS.fetch(new Request(new URL('/index.html', url), request))
+      // Minta `/` (bukan `/index.html`) karena html_handling bawaan Cloudflare mengalihkan `/index.html` dengan 307 ke `/`.
+      return env.ASSETS.fetch(new Request(new URL('/', url), request))
     }
-    return new Response('Not found', { status: 404, headers: NOT_FOUND_HEADERS })
+    return notFound(request)
   },
 }

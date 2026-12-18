@@ -213,7 +213,7 @@ test('dist/buku dan public/buku hanya memuat 168 PDF rilis (paw-01..168); 96 PDF
   expect(existsSync('dist/buku/paw-264.pdf')).toBe(false)
 })
 
-test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, crawler HTML tetap dapat index.html', async () => {
+test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, deep link HTML dapat / tanpa 307', async () => {
   const { default: worker } = (await import('../../worker.mjs' as string)) as {
     default: {
       fetch: (
@@ -226,7 +226,12 @@ test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, crawler HTML te
   const env = {
     ASSETS: {
       async fetch(req: Request) {
-        fetchedPath = new URL(req.url).pathname
+        const pathname = new URL(req.url).pathname
+        fetchedPath = pathname
+        // Tiru html_handling bawaan Cloudflare Workers (auto-trailing-slash): `/index.html` dialihkan 307 ke `/`.
+        if (pathname === '/index.html') {
+          return new Response(null, { status: 307, headers: { Location: '/' } })
+        }
         return new Response('<html>ok</html>', {
           status: 200,
           headers: { 'Content-Type': 'text/html' },
@@ -237,6 +242,16 @@ test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, crawler HTML te
   const missingJs = await worker.fetch(new Request('https://atum.pet/assets/old-chunk.js'), env)
   expect(missingJs.status).toBe(404)
   expect(missingJs.headers.get('cache-control')).toBe('no-store')
+  expect(missingJs.headers.get('x-content-type-options')).toBe('nosniff')
+  expect(fetchedPath).toBeNull()
+
+  const missingHead = await worker.fetch(
+    new Request('https://atum.pet/assets/old-chunk.js', { method: 'HEAD' }),
+    env,
+  )
+  expect(missingHead.status).toBe(404)
+  expect(await missingHead.text()).toBe('')
+  expect(missingHead.headers.get('cache-control')).toBe('no-store')
   expect(fetchedPath).toBeNull()
 
   const missingAssetHtml = await worker.fetch(
@@ -247,13 +262,14 @@ test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, crawler HTML te
   expect(missingAssetHtml.headers.get('cache-control')).toBe('no-store')
 
   const spaHtml = await worker.fetch(
-    new Request('https://atum.pet/belajar', {
+    new Request('https://atum.pet/dengar/paw-03?ref=share', {
       headers: { Accept: 'text/html,application/xhtml+xml' },
     }),
     env,
   )
   expect(spaHtml.status).toBe(200)
-  expect(fetchedPath).toBe('/index.html')
+  expect(spaHtml.headers.get('location')).toBeNull()
+  expect(fetchedPath).toBe('/')
 
   fetchedPath = null
   const spaNonHtml = await worker.fetch(
