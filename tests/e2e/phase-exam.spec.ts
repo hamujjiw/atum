@@ -232,6 +232,74 @@ test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', 
   await expect(page.getByText('8/8')).toBeVisible()
 })
 
+test('ujian kota lulus: ambang rincian mengikuti batas bagian 60% dan tulis tanpa batas sendiri', async ({
+  page,
+}) => {
+  await applyPreset(page, /Mulai Hiroshima/)
+  await completeCityPaws(page, 25, 48)
+  await page.goto('/ujian-tahap/2012')
+  const key = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { phaseExam } = await import(served('/src/screens/lesson/pawExam.ts'))
+    const { phaseTarget } = await import(served('/src/screens/exam/phaseTarget.ts'))
+    const target = phaseTarget(2012)
+    return phaseExam(target.pawIds, 'city', 0).map(
+      (section: { questions: { choices: string[]; answer: number; model?: string }[] }) =>
+        section.questions.map((question) => ({
+          right: question.model ?? question.choices[question.answer]!,
+          wrong: question.choices.find((_, idx) => idx !== question.answer) ?? '',
+        })),
+    ) as { right: string; wrong: string }[][]
+  })
+  for (const [part, answers] of key.entries()) {
+    await page.getByRole('button', { name: `Mulai bagian ${part + 1}` }).click()
+    for (const [index, entry] of answers.entries()) {
+      await expect(page.getByText(`Soal ${index + 1}/${answers.length}`).first()).toBeVisible()
+      // Sengaja salah 3 dari 8 di Dengar (5/8 = 62,5%): di bawah 80% tapi lulus batas bagian 60%.
+      const pick = part === 0 && index < 3 ? entry.wrong : entry.right
+      if (part === 2) await page.locator('input[lang="ja"]').fill(pick)
+      else await page.getByRole('group').getByRole('button', { name: pick, exact: true }).click()
+      const last = index === answers.length - 1
+      await page
+        .getByRole('button', {
+          name: last ? (part === 0 ? 'Selesaikan bagian' : 'Cek bagian') : 'Berikutnya',
+          exact: true,
+        })
+        .first()
+        .click()
+    }
+    if (part !== 0) await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+    if (part < 2) await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await page.getByRole('button', { name: 'Selesai', exact: true }).click()
+  await expect(page.getByText('21/24 benar')).toBeVisible()
+  await expect(page.getByText('Target 80%')).toBeVisible()
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page.getByText('Target 60%')).toBeVisible()
+  const listening = page.locator('[data-skill="listening"]')
+  const reading = page.locator('[data-skill="reading"]')
+  const sentences = page.locator('[data-skill="sentences"]')
+  await expect(listening).toHaveAttribute('data-skill-cutoff', '60')
+  await expect(listening).toHaveAttribute('data-skill-status', 'ok')
+  await expect(reading).toHaveAttribute('data-skill-cutoff', '60')
+  await expect(reading).toHaveAttribute('data-skill-status', 'ok')
+  await expect(sentences).toHaveAttribute('data-skill-cutoff', 'none')
+  await expect(sentences).toHaveAttribute('data-skill-status', 'neutral')
+  await expect(sentences.locator('[class*="skillTick"]')).toHaveCount(0)
+  await expect(listening.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuetext',
+    /5\/8 benar.*Target 60%/,
+  )
+  await expect(reading.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuetext',
+    /9\/9 benar.*Target 60%/,
+  )
+  await expect(sentences.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuetext',
+    /7\/7 benar.*Tanpa batas terpisah/,
+  )
+})
+
 test('Baca di 360x640: kalimat kana panjang patah di batas frasa, tidak meluber; nomor soal Dengar berbentuk pil', async ({
   page,
 }) => {

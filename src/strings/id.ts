@@ -780,9 +780,11 @@ export const t = {
     finished: 'Ujian selesai!',
     notYet: 'Belum lulus',
     skills: 'Kemampuanmu',
+    breakdown: 'Rincian',
     skill: { listening: 'Menyimak', reading: 'Membaca', sentences: 'Pola & kalimat' },
     correct: (correct: number, total: number) => `${correct}/${total} benar`,
     target: (percent: number) => `Target ${percent}%`,
+    noTarget: 'Tanpa batas terpisah',
     first: 'Catatan pertamamu',
     newBest: (points: number) =>
       points < 0.05
