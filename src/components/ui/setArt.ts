@@ -63,6 +63,11 @@ export function applySet(svg: string, id: SetId, face = false): string {
   }
   if (face) return new XMLSerializer().serializeToString(root)
 
+  if (art.aura)
+    root.insertBefore(
+      fragment(doc, `<g class="set-aura" aria-hidden="true">${art.aura}</g>`)[0]!,
+      whole,
+    )
   if (art.back)
     whole.insertBefore(
       fragment(doc, `<g class="set-back body">${art.back}</g>`)[0]!,
@@ -70,5 +75,7 @@ export function applySet(svg: string, id: SetId, face = false): string {
     )
   body.append(...fragment(doc, `<g class="set-body">${art.body}</g>`))
   copyArms(whole)
+  if (art.front)
+    root.append(...fragment(doc, `<g class="set-front" aria-hidden="true">${art.front}</g>`))
   return new XMLSerializer().serializeToString(root)
 }

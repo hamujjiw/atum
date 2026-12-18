@@ -190,7 +190,7 @@ test('toko: coba set tanpa membeli, beli, saldo berkurang tapi XP tetap, lalu pa
 test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
   // Preset Siap ujian tahap menamatkan seluruh Fukuoka sehingga Hiroshima terbuka (b185874); kosongkan unit
-  // agar Hiroshima tetap terkunci dan set Gugur Daun Momiji tampil sebagai "Buka di kotanya".
+  // agar Hiroshima dan Kyoto tetap terkunci dan tampil sebagai etalase (bisa dicoba, tombol beli nonaktif).
   await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
     state.progress.units = {}
@@ -206,7 +206,21 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
   await expect(button(page, 'Coba Malam Kembang Api')).toContainText(/600.*Langka/)
   await expect(button(page, 'Coba Samurai')).toHaveCount(0)
   await expect(button(page, 'Coba Kaligrafer Kana')).toHaveCount(0)
-  await expect(page.getByRole('img', { name: 'Gugur Daun Momiji, Buka di kotanya' })).toBeVisible()
+  const lockedMomiji = button(page, 'Gugur Daun Momiji, Buka di Hiroshima, 300 koban')
+  await expect(lockedMomiji).toBeVisible()
+  await lockedMomiji.click()
+  await expect(page.locator('footer button')).toBeDisabled()
+  const lockedKitsune = button(page, 'Kitsune Suci, Buka di Kyoto, 1.200 koban')
+  await expect(lockedKitsune).toContainText(/1200.*Legendaris/)
+  await lockedKitsune.click()
+  await expect(
+    button(page, 'Kitsune Suci, sedang dicoba, Buka di Kyoto, 1.200 koban'),
+  ).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('main [data-cat]').first().locator('.set-aura')).toHaveCount(1)
+  await expect(page.locator('footer button')).toBeDisabled()
+  await expect(page.locator('footer button')).toHaveAccessibleName(
+    'Kitsune Suci, Buka di Kyoto, 1.200 koban',
+  )
 })
 
 test('batch 1 kostum: applySet valid untuk semua 7 set dan hanabi memakai lapisan belakang', async ({
@@ -238,6 +252,62 @@ test('batch 1 kostum: applySet valid untuk semua 7 set dan hanabi memakai lapisa
     await expect(cat.locator('parsererror')).toHaveCount(0)
     if (name === 'Malam Kembang Api') await expect(cat.locator('.set-back')).toHaveCount(1)
   }
+})
+
+test('batch 2 kostum: applySet valid untuk semua 12 set termasuk lapisan belakang, aura, dan depan', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await setUser(
+    page,
+    `for (const id of ['roti', 'pos', 'taiyaki', 'bento', 'persik', 'pelabuhan', 'takoyaki', 'shachihoko', 'astronot', 'sakura', 'awan', 'kitsune']) {
+      user.closet.owned[id] = { at: 1, price: 0, from: 'shop' }
+    }`,
+  )
+  await page.reload()
+  await openWardrobe(page)
+  const cat = page.locator('main [data-cat]').first()
+  const backNames = new Set([
+    'Ksatria Persik',
+    'Pelancong Kobe',
+    'Koki Takoyaki',
+    'Kastil Nagoya',
+    'Penjelajah Bintang',
+    'Putri Sakura',
+    'Penjaga Awan',
+    'Kitsune Suci',
+  ])
+  const frontNames = new Set(['Penjelajah Bintang', 'Putri Sakura', 'Penjaga Awan', 'Kitsune Suci'])
+  const names = [
+    'Pembuat Roti',
+    'Kurir Surat',
+    'Kedai Taiyaki',
+    'Koki Bento',
+    'Ksatria Persik',
+    'Pelancong Kobe',
+    'Koki Takoyaki',
+    'Kastil Nagoya',
+    'Penjelajah Bintang',
+    'Putri Sakura',
+    'Penjaga Awan',
+    'Kitsune Suci',
+  ]
+  for (const name of names) {
+    await button(page, `Pakai ${name}`).click()
+    await expect(cat.locator('.set-head')).toHaveCount(1)
+    await expect(cat.locator('.set-body')).toHaveCount(1)
+    await expect(cat.locator('parsererror')).toHaveCount(0)
+    await expect(cat.locator('.set-back')).toHaveCount(backNames.has(name) ? 1 : 0)
+    await expect(cat.locator('.set-front')).toHaveCount(frontNames.has(name) ? 1 : 0)
+    await expect(cat.locator('.set-aura')).toHaveCount(name === 'Kitsune Suci' ? 1 : 0)
+  }
+  // Kitsune Suci (set terakhir di loop) memiliki 8 ekor rubah beranimasi aktif di panggung pratinjau.
+  const tails = cat.locator('[data-kit-tail]')
+  await expect(tails).toHaveCount(8)
+  const tailAnims = await tails.evaluateAll((nodes) =>
+    nodes.map((node) => getComputedStyle(node).animationName),
+  )
+  for (const anim of tailAnims) expect(anim).not.toBe('none')
 })
 
 test('toko: saldo kurang mematikan tombol beli', async ({ page }) => {

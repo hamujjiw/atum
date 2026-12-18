@@ -57,6 +57,8 @@ const rigCss = fs
 const page = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${tokens}
 ${rigCss}
+/* tokens.css menaikkan zoom html pada layar lebar; kunci ke 1 agar koordinat piksel sel tetap 1:1. */
+html { zoom: 1 !important; }
 body { margin: 0; background: #000; }
 #grid { display: grid; grid-template-columns: repeat(6, ${CELL_W}px); gap: 0; }
 .cell { width: ${CELL_W}px; height: ${CELL_H}px; overflow: hidden; background: #000; }

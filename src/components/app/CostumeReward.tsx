@@ -33,13 +33,13 @@ export function CostumeReward({
               wear={item}
               mood="happy"
               expression={
-                tier === 'eksklusif' || tier === 'langka'
+                tier === 'legendaris' || tier === 'eksklusif' || tier === 'langka'
                   ? 'starry'
                   : tier === 'spesial'
                     ? 'smug'
                     : 'happy'
               }
-              animated={false}
+              animated={tier === 'legendaris'}
               size={160}
               label=""
             />

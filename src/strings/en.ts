@@ -2506,6 +2506,22 @@ export const t: Strings = {
       name: 'Retro Kissaten Barista',
       line: 'A mocha cafe cap and a cherry bow tie. Milk coffee ready to pour.',
     },
+    roti: {
+      name: 'Melonpan Baker',
+      line: 'A golden melonpan beret and a cinnamon apron. Fresh out of the oven.',
+    },
+    pos: {
+      name: 'Mail Carrier',
+      line: 'A coral cap with an envelope pin and a sky jacket. Every letter arrives on time.',
+    },
+    taiyaki: {
+      name: 'Taiyaki Stand',
+      line: 'A caramel cap with an azuki band and a cream apron. The filling is still warm.',
+    },
+    bento: {
+      name: 'Bento Chef',
+      line: 'A tall puffy chef toque with an onigiri pin and a neat cream coat. The cutest lunchbox in town.',
+    },
     kimono: {
       name: 'Kimono',
       line: 'Sakura on the fabric, a knotted obi. Elegant and still fluffy.',
@@ -2529,6 +2545,22 @@ export const t: Strings = {
       name: 'Autumn Momiji',
       line: 'A maple beret with a leaf pin and a ginkgo scarf. Autumn in Hiroshima.',
     },
+    persik: {
+      name: 'Peach Traveler',
+      line: 'A wide-leafed peach crown and a flowing jinbei vest. Sweet greetings from Okayama.',
+    },
+    pelabuhan: {
+      name: 'Kobe Harbor',
+      line: 'A wide brimmed hat with a rose bow and a gold-button capelet coat. A breezy stroll in Kobe.',
+    },
+    takoyaki: {
+      name: 'Takoyaki Chef',
+      line: 'A festival cap piled with takoyaki and a wide ribboned happi. Bright Osaka spirit.',
+    },
+    shachihoko: {
+      name: 'Nagoya Castle',
+      line: 'A curved jade pagoda crown with golden crests and a sweeping haori. Royal Nagoya style.',
+    },
     peri: { name: 'Fairy', line: 'A flower crown and round wings. Floats gently, lands softly.' },
     kerajaan: { name: 'Royal', line: 'A round crown and a furry cape. The most honored cat.' },
     bulan: {
@@ -2538,6 +2570,22 @@ export const t: Strings = {
     hanabi: {
       name: 'Summer Hanabi',
       line: 'A night festival boater, gold-spark yukata, and a big obi bow. The summer sky lights up.',
+    },
+    astronot: {
+      name: 'Star Explorer',
+      line: 'A star-antenna visor crest, puffy spacesuit, and twin rocket jetpack. Ready to blast into orbit.',
+    },
+    sakura: {
+      name: 'Sakura Blossom',
+      line: 'A blooming sakura tiara, tiered furisode gown, and giant petal obi bow. Spring blooms everywhere.',
+    },
+    awan: {
+      name: 'Cloud Keeper',
+      line: 'A rainbow cloud crown, scalloped sky tunic, and grand cloud wings. Floating softly above the sky.',
+    },
+    kitsune: {
+      name: 'Sacred Kitsune',
+      line: 'A porcelain kitsune mask, nine snow-white tails, and a softly glowing blue foxfire aura.',
     },
     samurai: {
       name: 'Samurai',
@@ -2571,8 +2619,15 @@ export const t: Strings = {
     preview: (name: string) => `Try ${name}`,
     previewing: (name: string) => `${name}, trying on`,
     trying: (name: string) => `Trying: ${name}`,
-    tier: { biasa: 'Common', spesial: 'Special', langka: 'Rare', eksklusif: 'Exclusive' },
+    tier: {
+      biasa: 'Common',
+      spesial: 'Special',
+      langka: 'Rare',
+      legendaris: 'Legend',
+      eksklusif: 'Exclusive',
+    },
     cityLocked: 'Opens in its city',
+    unlockInCity: (city: string) => `Opens in ${city}`,
     buyAction: 'Buy',
     wearAction: 'Wear',
     short: (koban: number) => `${formatNumber(koban)} koban short`,

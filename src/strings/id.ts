@@ -2534,6 +2534,22 @@ export const t = {
       name: 'Barista Kissaten Retro',
       line: 'Topi kafe moka dan dasi kupu-kupu ceri. Kopi susu siap dituang.',
     },
+    roti: {
+      name: 'Pembuat Roti',
+      line: 'Baret melonpan emas dan celemek kayu manis. Baru keluar dari oven.',
+    },
+    pos: {
+      name: 'Kurir Surat',
+      line: 'Topi merah berpin amplop dan jaket biru langit. Semua surat sampai tepat waktu.',
+    },
+    taiyaki: {
+      name: 'Kedai Taiyaki',
+      line: 'Topi karamel berpita azuki dan celemek krem. Isiannya masih hangat.',
+    },
+    bento: {
+      name: 'Koki Bento',
+      line: 'Topi koki tinggi mengembang berpin onigiri dan baju krem rapi. Bekal siang paling gemes.',
+    },
     kimono: { name: 'Kimono', line: 'Sakura di kain, obi bersimpul. Anggun tapi tetap empuk.' },
     ninja: { name: 'Ninja', line: 'Tudung bulat dan syal berkibar. Diam-diam menggemaskan.' },
     yukata: {
@@ -2557,6 +2573,22 @@ export const t = {
       name: 'Gugur Daun Momiji',
       line: 'Baret maple berpin daun dan syal ginkgo. Musim gugur di Hiroshima.',
     },
+    persik: {
+      name: 'Ksatria Persik',
+      line: 'Mahkota persik berdaun lebar dan rompi jinbei berkibar. Salam manis dari Okayama.',
+    },
+    pelabuhan: {
+      name: 'Pelancong Kobe',
+      line: 'Topi lebar berpita mawar dan mantel capelet kancing emas. Jalan santai di tepi pelabuhan Kobe.',
+    },
+    takoyaki: {
+      name: 'Koki Takoyaki',
+      line: 'Topi festival bertumpuk takoyaki dan happi lebar berpita. Ceria khas jalanan Osaka.',
+    },
+    shachihoko: {
+      name: 'Kastil Nagoya',
+      line: 'Mahkota atap giok melengkung bersirip emas dan haori lebar. Megah ala Nagoya.',
+    },
     peri: { name: 'Peri', line: 'Mahkota bunga dan sayap bulat. Terbang pelan, mendarat empuk.' },
     kerajaan: {
       name: 'Kerajaan',
@@ -2569,6 +2601,22 @@ export const t = {
     hanabi: {
       name: 'Malam Kembang Api',
       line: 'Topi festival malam, yukata percikan emas, dan pita obi besar. Langit musim panas menyala.',
+    },
+    astronot: {
+      name: 'Penjelajah Bintang',
+      line: 'Visor antariksa berantena bintang, baju empuk, dan jetpack roket kembar. Siap melesat ke orbit.',
+    },
+    sakura: {
+      name: 'Putri Sakura',
+      line: 'Tiara sakura mekar, gaun furisode bertingkat, dan pita obi kelopak raksasa. Musim semi ikut mekar.',
+    },
+    awan: {
+      name: 'Penjaga Awan',
+      line: 'Mahkota awan pelangi, tunik langit berenda, dan sayap awan lebar. Melayang empuk di atas langit.',
+    },
+    kitsune: {
+      name: 'Kitsune Suci',
+      line: 'Topeng porselen kitsune, sembilan ekor putih salju, dan aura api rubah biru lembut.',
     },
     samurai: {
       name: 'Samurai',
@@ -2602,8 +2650,15 @@ export const t = {
     preview: (name: string) => `Coba ${name}`,
     previewing: (name: string) => `${name}, sedang dicoba`,
     trying: (name: string) => `Mencoba: ${name}`,
-    tier: { biasa: 'Biasa', spesial: 'Spesial', langka: 'Langka', eksklusif: 'Eksklusif' },
+    tier: {
+      biasa: 'Biasa',
+      spesial: 'Spesial',
+      langka: 'Langka',
+      legendaris: 'Legendaris',
+      eksklusif: 'Eksklusif',
+    },
     cityLocked: 'Buka di kotanya',
+    unlockInCity: (city: string) => `Buka di ${city}`,
     buyAction: 'Beli',
     wearAction: 'Pakai',
     short: (koban: number) => `Kurang ${formatNumber(koban)} koban`,
