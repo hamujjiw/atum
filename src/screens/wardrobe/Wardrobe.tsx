@@ -338,6 +338,8 @@ export function Wardrobe() {
                     const have = Boolean(owned[id])
                     if (!inShop(entry, cities) && !have) {
                       const lockText = lockLabelOf(entry.city)
+                      const entryPrice = priceOf(entry)
+                      const priceText = t.koban.amount(entryPrice)
                       return (
                         <Tile
                           key={id}
@@ -345,13 +347,13 @@ export function Wardrobe() {
                           name={name}
                           label={
                             preview === id
-                              ? `${t.wardrobe.previewing(name)}, ${lockText}`
-                              : `${name}, ${lockText}`
+                              ? `${t.wardrobe.previewing(name)}, ${lockText}, ${priceText}`
+                              : `${name}, ${lockText}, ${priceText}`
                           }
                           active={preview === id}
                           locked
                           tier={entry.tier}
-                          price={String(priceOf(entry))}
+                          price={String(entryPrice)}
                           afford={false}
                           sub={lockText}
                           onClick={() => {
@@ -416,7 +418,7 @@ export function Wardrobe() {
                 disabled={selectedLocked || !canAfford}
                 aria-label={
                   selectedLocked
-                    ? `${t.sets[preview].name}, ${lockLabelOf(selected.city)}`
+                    ? `${t.sets[preview].name}, ${lockLabelOf(selected.city)}, ${t.koban.amount(price)}`
                     : `${t.wardrobe.buyAction} ${t.sets[preview].name}, ${t.koban.amount(price)}`
                 }
                 onClick={() => {

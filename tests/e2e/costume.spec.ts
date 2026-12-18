@@ -206,15 +206,21 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
   await expect(button(page, 'Coba Malam Kembang Api')).toContainText(/600.*Langka/)
   await expect(button(page, 'Coba Samurai')).toHaveCount(0)
   await expect(button(page, 'Coba Kaligrafer Kana')).toHaveCount(0)
-  const lockedMomiji = button(page, 'Gugur Daun Momiji, Buka di Hiroshima')
+  const lockedMomiji = button(page, 'Gugur Daun Momiji, Buka di Hiroshima, 300 koban')
   await expect(lockedMomiji).toBeVisible()
   await lockedMomiji.click()
   await expect(page.locator('footer button')).toBeDisabled()
-  const lockedKitsune = button(page, 'Kitsune Suci, Buka di Kyoto')
+  const lockedKitsune = button(page, 'Kitsune Suci, Buka di Kyoto, 1.200 koban')
   await expect(lockedKitsune).toContainText(/1200.*Legendaris/)
   await lockedKitsune.click()
+  await expect(
+    button(page, 'Kitsune Suci, sedang dicoba, Buka di Kyoto, 1.200 koban'),
+  ).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('main [data-cat]').first().locator('.set-aura')).toHaveCount(1)
   await expect(page.locator('footer button')).toBeDisabled()
+  await expect(page.locator('footer button')).toHaveAccessibleName(
+    'Kitsune Suci, Buka di Kyoto, 1.200 koban',
+  )
 })
 
 test('batch 1 kostum: applySet valid untuk semua 7 set dan hanabi memakai lapisan belakang', async ({
