@@ -13,10 +13,10 @@ import type { ProgressDoc } from './progressModel'
 
 /** Katalog set kostum dan ekonomi koban (docs/PRD_Kostum_Set_atum.md Bagian 2 dan 3). Logika murni tanpa React. */
 
-export type ItemTier = 'biasa' | 'spesial' | 'langka' | 'eksklusif'
+export type ItemTier = 'biasa' | 'spesial' | 'langka' | 'legendaris' | 'eksklusif'
 
 /** Harga per tingkat dalam koban. Tingkat eksklusif tidak dijual. */
-export const PRICES = { biasa: 150, spesial: 300, langka: 600 } as const
+export const PRICES = { biasa: 150, spesial: 300, langka: 600, legendaris: 1200 } as const
 
 /** Pengembalian untuk tiap kostum set lama yang pensiun: harga tingkat Biasa. */
 export const LEGACY_REFUND = PRICES.biasa
@@ -42,7 +42,7 @@ const set = (id: SetId, tier: ItemTier, city?: string): CatalogEntry => ({
   ...(city ? { city } : {}),
 })
 
-/** Katalog kostum set: 33 set dijual (13 Biasa, 13 Spesial, 7 Langka) ditambah 2 set eksklusif prestasi. */
+/** Katalog kostum set: 33 set dijual (13 Biasa, 12 Spesial, 7 Langka, 1 Legendaris) ditambah 2 set eksklusif prestasi. */
 export const CATALOG: readonly CatalogEntry[] = [
   set('kerja', 'biasa'),
   set('kondektur', 'biasa'),
@@ -68,7 +68,6 @@ export const CATALOG: readonly CatalogEntry[] = [
   set('persik', 'spesial', 'okayama'),
   set('pelabuhan', 'spesial', 'kobe'),
   set('takoyaki', 'spesial', 'osaka'),
-  set('kitsune', 'spesial', 'kyoto'),
   set('shachihoko', 'spesial', 'nagoya'),
   set('peri', 'langka'),
   set('kerajaan', 'langka'),
@@ -77,6 +76,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   set('astronot', 'langka'),
   set('sakura', 'langka'),
   set('awan', 'langka'),
+  set('kitsune', 'legendaris', 'kyoto'),
   set('samurai', 'eksklusif'),
   set('kaligrafer-kana', 'eksklusif'),
 ]

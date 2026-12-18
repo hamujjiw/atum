@@ -425,7 +425,7 @@ test('kostum sistem keping lama (dasar migrasi): 3 per tahap, 6 keping, keping d
 })
 
 test('koban: saldo dihitung dari koban lama, koban baru, bonus, dan yang dibelanjakan', () => {
-  expect(PRICES).toEqual({ biasa: 150, spesial: 300, langka: 600 })
+  expect(PRICES).toEqual({ biasa: 150, spesial: 300, langka: 600, legendaris: 1200 })
   expect(LEGACY_REFUND).toBe(150)
   const closet = {
     ...emptyCloset(CLOSET_VERSION),
@@ -459,12 +459,13 @@ test('katalog set: 35 set, tingkat, kota, dan harga', () => {
   expect(priceOf(catalogEntry('peri')!)).toBe(600)
   expect(priceOf(catalogEntry('hanabi')!)).toBe(600)
   expect(priceOf(catalogEntry('astronot')!)).toBe(600)
+  expect(priceOf(catalogEntry('kitsune')!)).toBe(1200)
   expect(priceOf(catalogEntry('samurai')!)).toBe(0)
   expect(priceOf(catalogEntry('kaligrafer-kana')!)).toBe(0)
-  // 33 set dijual dengan total 10.050 koban: 13 Biasa (1.950), 13 Spesial (3.900), 7 Langka (4.200).
+  // 33 set dijual dengan total 10.950 koban: 13 Biasa (1.950), 12 Spesial (3.600), 7 Langka (4.200), 1 Legendaris (1.200).
   const sold = CATALOG.filter((entry) => entry.tier !== 'eksklusif')
   expect(sold).toHaveLength(33)
-  expect(sold.reduce((sum, entry) => sum + priceOf(entry), 0)).toBe(10050)
+  expect(sold.reduce((sum, entry) => sum + priceOf(entry), 0)).toBe(10950)
   // Toko menampilkan set umum + kota yang sudah terbuka, tanpa set eksklusif.
   const shop = (cities: string[]) =>
     CATALOG.filter((entry) => inShop(entry, cities)).map((entry) => entry.id)
@@ -485,19 +486,19 @@ test('katalog set: 35 set, tingkat, kota, dan harga', () => {
   expect(catalogEntry('kaligrafer-kana')).toMatchObject({ tier: 'eksklusif' })
 })
 
-test('batch 2 kostum: 12 set, kunci 5 kota aktif, dan SVG set valid', () => {
+test('batch 2 kostum: 12 set (4 tier), kunci 5 kota aktif, dan SVG set valid', () => {
   const rich = { ...emptyCloset(CLOSET_VERSION), earned: 5000 }
   const citySets = [
-    ['persik', 'okayama'],
-    ['pelabuhan', 'kobe'],
-    ['takoyaki', 'osaka'],
-    ['kitsune', 'kyoto'],
-    ['shachihoko', 'nagoya'],
+    ['persik', 'okayama', 'spesial', 300],
+    ['pelabuhan', 'kobe', 'spesial', 300],
+    ['takoyaki', 'osaka', 'spesial', 300],
+    ['shachihoko', 'nagoya', 'spesial', 300],
+    ['kitsune', 'kyoto', 'legendaris', 1200],
   ] as const
-  for (const [id, city] of citySets) {
-    expect(catalogEntry(id)).toMatchObject({ tier: 'spesial', city })
+  for (const [id, city, tier, price] of citySets) {
+    expect(catalogEntry(id)).toMatchObject({ tier, city })
     expect(canBuy(rich, id, ['fukuoka', 'hiroshima'])).toEqual({ ok: false, reason: 'locked' })
-    expect(canBuy(rich, id, ['fukuoka', city])).toEqual({ ok: true, price: 300 })
+    expect(canBuy(rich, id, ['fukuoka', city])).toEqual({ ok: true, price })
   }
   const batch2 = [
     'roti',
@@ -507,11 +508,11 @@ test('batch 2 kostum: 12 set, kunci 5 kota aktif, dan SVG set valid', () => {
     'persik',
     'pelabuhan',
     'takoyaki',
-    'kitsune',
     'shachihoko',
     'astronot',
     'sakura',
     'awan',
+    'kitsune',
   ] as const
   for (const id of batch2) {
     const art = SET_ART[id]
@@ -525,12 +526,26 @@ test('batch 2 kostum: 12 set, kunci 5 kota aktif, dan SVG set valid', () => {
     // Jangan pernah pakai garis 3,6 di dalam detail badan depan (flagged oleh costume-check).
     expect(art.body).not.toContain('stroke-width="3.6"')
   }
+  for (const backed of [
+    'persik',
+    'pelabuhan',
+    'takoyaki',
+    'shachihoko',
+    'astronot',
+    'sakura',
+    'awan',
+    'kitsune',
+  ] as const) {
+    expect(SET_ART[backed].back).toBeTruthy()
+    expect(SET_ART[backed].back).toContain('#4B4146')
+  }
   for (const rare of ['astronot', 'sakura', 'awan'] as const) {
     expect(catalogEntry(rare)).toMatchObject({ tier: 'langka' })
     expect(canBuy(rich, rare, ['fukuoka'])).toEqual({ ok: true, price: 600 })
-    expect(SET_ART[rare].back).toBeTruthy()
-    expect(SET_ART[rare].back).toContain('#4B4146')
+    expect(SET_ART[rare].front).toBeTruthy()
   }
+  expect(SET_ART.kitsune.aura).toBeTruthy()
+  expect(SET_ART.kitsune.front).toBeTruthy()
 })
 
 test('batch 1 kostum: kunci kota fukuoka/hiroshima, eksklusif kaligrafer-kana, dan SVG set valid', () => {

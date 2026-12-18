@@ -51,7 +51,13 @@ function Tile({
 }) {
   const showChip = tier && tier !== 'biasa'
   const cornerIcon =
-    !locked && tier === 'eksklusif' ? 'crown' : !locked && tier === 'langka' ? 'star' : null
+    tier === 'legendaris'
+      ? 'flame'
+      : tier === 'eksklusif'
+        ? 'crown'
+        : tier === 'langka'
+          ? 'star'
+          : null
   const inner = (
     <>
       {cornerIcon && (
@@ -59,7 +65,7 @@ function Tile({
           <Icon name={cornerIcon} size={13} strokeWidth={2.8} />
         </span>
       )}
-      {active && (
+      {active && !locked && (
         <span className={styles.check} aria-hidden="true">
           <Icon name="check" size={16} strokeWidth={3} />
         </span>
@@ -85,16 +91,15 @@ function Tile({
       )}
     </>
   )
-  if (locked)
-    return (
-      <div className={cx(styles.tile, styles.locked)} role="img" aria-label={label}>
-        {inner}
-      </div>
-    )
   return (
     <button
       type="button"
-      className={cx(styles.tile, tier && styles[`card_${tier}`], active && styles.worn)}
+      className={cx(
+        styles.tile,
+        tier && styles[`card_${tier}`],
+        locked && styles.locked,
+        active && styles.worn,
+      )}
       aria-pressed={active}
       aria-label={label}
       onClick={onClick}
@@ -107,6 +112,7 @@ function Tile({
 function TierChip({ tier }: { tier: ItemTier }) {
   return (
     <span className={cx(styles.tier, styles[tier])}>
+      {tier === 'legendaris' && <Icon name="flame" size={11} strokeWidth={2.8} />}
       {tier === 'eksklusif' && <Icon name="crown" size={11} strokeWidth={2.8} />}
       {tier === 'langka' && <Icon name="star" size={11} strokeWidth={3} />}
       {t.wardrobe.tier[tier]}
@@ -127,6 +133,12 @@ export function Wardrobe() {
     () => view.cities.filter((city) => city.unlocked).map((city) => city.meta.id),
     [view],
   )
+  const cityNames = useMemo(
+    () => Object.fromEntries(view.cities.map((city) => [city.meta.id, city.meta.name])),
+    [view],
+  )
+  const lockLabelOf = (cityId?: string) =>
+    cityId && cityNames[cityId] ? t.wardrobe.unlockInCity(cityNames[cityId]) : t.wardrobe.cityLocked
   const owned = closet.owned
   const paramTab = params.get('tab')
   const tab: Tab = paramTab === 'toko' ? 'shop' : 'mine'
@@ -167,6 +179,7 @@ export function Wardrobe() {
   )
 
   const selected = preview ? CATALOG.find((entry) => entry.id === preview) : undefined
+  const selectedLocked = Boolean(selected && !owned[selected.id] && !inShop(selected, cities))
   const price = selected ? priceOf(selected) : 0
   const canAfford = koban >= price
   const trying = tab === 'shop' && preview !== null
@@ -190,7 +203,7 @@ export function Wardrobe() {
   }
 
   const buy = async () => {
-    if (!preview || buyingRef.current) return
+    if (!preview || buyingRef.current || selectedLocked) return
     buyingRef.current = true
     setBuying(true)
     const item = preview
@@ -226,7 +239,13 @@ export function Wardrobe() {
       <main className={cx(styles.body, trying && styles.withTray)}>
         <div className={styles.shell}>
           <div className={styles.layout}>
-            <section className={cx(styles.preview, 'mizutama')}>
+            <section
+              className={cx(
+                styles.preview,
+                'mizutama',
+                stagedEntry?.tier === 'legendaris' && styles.preview_legendaris,
+              )}
+            >
               <span className={styles.balance} aria-label={t.wardrobe.balance(koban)}>
                 <KobanAmount size={16}>{t.koban.amount(koban)}</KobanAmount>
               </span>
@@ -317,18 +336,31 @@ export function Wardrobe() {
                     const id = entry.id
                     const name = t.sets[id].name
                     const have = Boolean(owned[id])
-                    if (!inShop(entry, cities))
+                    if (!inShop(entry, cities) && !have) {
+                      const lockText = lockLabelOf(entry.city)
                       return (
                         <Tile
                           key={id}
                           wear={id}
                           name={name}
-                          label={`${name}, ${t.wardrobe.cityLocked}`}
-                          active={false}
+                          label={
+                            preview === id
+                              ? `${t.wardrobe.previewing(name)}, ${lockText}`
+                              : `${name}, ${lockText}`
+                          }
+                          active={preview === id}
                           locked
-                          sub={t.wardrobe.cityLocked}
+                          tier={entry.tier}
+                          price={String(priceOf(entry))}
+                          afford={false}
+                          sub={lockText}
+                          onClick={() => {
+                            setFailed(false)
+                            setPreview(preview === id ? null : id)
+                          }}
                         />
                       )
+                    }
                     return (
                       <Tile
                         key={id}
@@ -369,6 +401,8 @@ export function Wardrobe() {
               <span className={styles.barPrice}>
                 {owned[preview] ? (
                   t.wardrobe.owned
+                ) : selectedLocked ? (
+                  lockLabelOf(selected?.city)
                 ) : !canAfford ? (
                   t.wardrobe.short(price - koban)
                 ) : (
@@ -379,8 +413,12 @@ export function Wardrobe() {
             {selected && !owned[preview] ? (
               <Button
                 className={styles.barButton}
-                disabled={!canAfford}
-                aria-label={`${t.wardrobe.buyAction} ${t.sets[preview].name}, ${t.koban.amount(price)}`}
+                disabled={selectedLocked || !canAfford}
+                aria-label={
+                  selectedLocked
+                    ? `${t.sets[preview].name}, ${lockLabelOf(selected.city)}`
+                    : `${t.wardrobe.buyAction} ${t.sets[preview].name}, ${t.koban.amount(price)}`
+                }
                 onClick={() => {
                   setFailed(false)
                   setConfirming(true)
@@ -402,7 +440,14 @@ export function Wardrobe() {
         </footer>
       )}
       <BottomSheet
-        open={confirming && tab === 'shop' && Boolean(selected) && !owned[preview!] && canAfford}
+        open={
+          confirming &&
+          tab === 'shop' &&
+          Boolean(selected) &&
+          !selectedLocked &&
+          !owned[preview!] &&
+          canAfford
+        }
         onClose={() => setConfirming(false)}
         title={preview ? t.wardrobe.confirmTitle(t.sets[preview].name) : ''}
         footer={

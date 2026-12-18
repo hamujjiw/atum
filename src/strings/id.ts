@@ -2548,7 +2548,7 @@ export const t = {
     },
     bento: {
       name: 'Koki Bento',
-      line: 'Topi mint berpin onigiri dan baju krem rapi. Bekal siang paling gemes.',
+      line: 'Topi koki tinggi mengembang berpin onigiri dan baju krem rapi. Bekal siang paling gemes.',
     },
     kimono: { name: 'Kimono', line: 'Sakura di kain, obi bersimpul. Anggun tapi tetap empuk.' },
     ninja: { name: 'Ninja', line: 'Tudung bulat dan syal berkibar. Diam-diam menggemaskan.' },
@@ -2575,23 +2575,19 @@ export const t = {
     },
     persik: {
       name: 'Ksatria Persik',
-      line: 'Baret persik berdaun mint dan jinbei lembut. Salam manis dari Okayama.',
+      line: 'Mahkota persik berdaun lebar dan rompi jinbei berkibar. Salam manis dari Okayama.',
     },
     pelabuhan: {
       name: 'Pelancong Kobe',
-      line: 'Topi krem berpita biru dan mantel kancing emas. Jalan santai di tepi pelabuhan Kobe.',
+      line: 'Topi lebar berpita mawar dan mantel capelet kancing emas. Jalan santai di tepi pelabuhan Kobe.',
     },
     takoyaki: {
       name: 'Koki Takoyaki',
-      line: 'Topi jeruk berhias takoyaki bulat dan happi krem. Ceria khas jalanan Osaka.',
-    },
-    kitsune: {
-      name: 'Penjaga Kuil',
-      line: 'Topi kubah gading berlonceng emas dan hakama merah. Tenang di sudut Kyoto.',
+      line: 'Topi festival bertumpuk takoyaki dan happi lebar berpita. Ceria khas jalanan Osaka.',
     },
     shachihoko: {
       name: 'Kastil Nagoya',
-      line: 'Topi atap giok berpuncak emas dan haori lembut. Megah ala Nagoya.',
+      line: 'Mahkota atap giok melengkung bersirip emas dan haori lebar. Megah ala Nagoya.',
     },
     peri: { name: 'Peri', line: 'Mahkota bunga dan sayap bulat. Terbang pelan, mendarat empuk.' },
     kerajaan: {
@@ -2608,15 +2604,19 @@ export const t = {
     },
     astronot: {
       name: 'Penjelajah Bintang',
-      line: 'Topi visor berantena kembar dan jetpack mungil. Siap meluncur ke langit malam.',
+      line: 'Visor antariksa berantena bintang, baju empuk, dan jetpack roket kembar. Siap melesat ke orbit.',
     },
     sakura: {
       name: 'Putri Sakura',
-      line: 'Baret bunga mekar, furisode berenda, dan pita obi besar. Musim semi ikut ke mana pun.',
+      line: 'Tiara sakura mekar, gaun furisode bertingkat, dan pita obi kelopak raksasa. Musim semi ikut mekar.',
     },
     awan: {
       name: 'Penjaga Awan',
-      line: 'Baret awan empuk, tunik biru langit, dan sayap awan lembut. Nyaman buat melayang pelan.',
+      line: 'Mahkota awan pelangi, tunik langit berenda, dan sayap awan lebar. Melayang empuk di atas langit.',
+    },
+    kitsune: {
+      name: 'Kitsune Suci',
+      line: 'Topeng porselen kitsune, sembilan ekor putih salju, dan aura api rubah biru lembut.',
     },
     samurai: {
       name: 'Samurai',
@@ -2650,8 +2650,15 @@ export const t = {
     preview: (name: string) => `Coba ${name}`,
     previewing: (name: string) => `${name}, sedang dicoba`,
     trying: (name: string) => `Mencoba: ${name}`,
-    tier: { biasa: 'Biasa', spesial: 'Spesial', langka: 'Langka', eksklusif: 'Eksklusif' },
+    tier: {
+      biasa: 'Biasa',
+      spesial: 'Spesial',
+      langka: 'Langka',
+      legendaris: 'Legendaris',
+      eksklusif: 'Eksklusif',
+    },
     cityLocked: 'Buka di kotanya',
+    unlockInCity: (city: string) => `Buka di ${city}`,
     buyAction: 'Beli',
     wearAction: 'Pakai',
     short: (koban: number) => `Kurang ${formatNumber(koban)} koban`,

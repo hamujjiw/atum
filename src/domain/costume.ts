@@ -96,7 +96,6 @@ export const SETS = [
   'persik',
   'pelabuhan',
   'takoyaki',
-  'kitsune',
   'shachihoko',
   'peri',
   'kerajaan',
@@ -105,6 +104,7 @@ export const SETS = [
   'astronot',
   'sakura',
   'awan',
+  'kitsune',
   'samurai',
   'kaligrafer-kana',
 ] as const

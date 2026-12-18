@@ -422,8 +422,166 @@
 .rig[data-face] :global(.shadow),
 .rig[data-face] :global(.sparks),
 .rig[data-face] :global(.zzz),
-.rig[data-face] :global(.mark) {
+.rig[data-face] :global(.mark),
+.rig[data-face] :global(.set-aura),
+.rig[data-face] :global(.set-front) {
   display: none;
+}
+
+/* Animasi aura dan partikel kostum Langka/Legendaris; otomatis berhenti saat `data-still` atau `prefers-reduced-motion`. */
+.rig :global(.aura-spin) {
+  transform-box: view-box;
+  transform-origin: 120px 128px;
+  animation: set-aura-spin 24s linear infinite;
+}
+
+.rig :global(.aura-spin-rev) {
+  transform-box: view-box;
+  transform-origin: 120px 122px;
+  animation: set-aura-spin 34s linear infinite reverse;
+}
+
+.rig :global(.aura-pulse) {
+  transform-box: view-box;
+  transform-origin: 120px 128px;
+  animation: set-aura-pulse 3.8s ease-in-out infinite;
+}
+
+.rig :global(.aura-float) {
+  animation: set-aura-float 3.2s ease-in-out infinite;
+}
+
+.rig :global(.aura-float-b) {
+  animation: set-aura-float 3.8s ease-in-out -1.4s infinite;
+}
+
+.rig :global(.aura-float-c) {
+  animation: set-aura-float 4.2s ease-in-out -2.6s infinite;
+}
+
+.rig :global(.aura-twinkle) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: set-aura-twinkle 2.6s ease-in-out infinite;
+}
+
+.rig :global(.aura-twinkle-b) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: set-aura-twinkle 3.1s ease-in-out -1.1s infinite;
+}
+
+.rig :global(.aura-twinkle-c) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: set-aura-twinkle 3.6s ease-in-out -2.2s infinite;
+}
+
+/* Ayunan lembut per ekor untuk set berekor banyak (poros tepat di pangkal 0,0 grup dalam). */
+.rig :global(.tail-sway) {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.rig :global(.tail-sway-1) {
+  animation: set-tail-sway-soft 3.8s ease-in-out infinite;
+}
+
+.rig :global(.tail-sway-2) {
+  animation: set-tail-sway-wide 4.2s ease-in-out -0.8s infinite;
+}
+
+.rig :global(.tail-sway-3) {
+  animation: set-tail-sway-wide 4.6s ease-in-out -1.7s infinite;
+}
+
+.rig :global(.tail-sway-4) {
+  animation: set-tail-sway-soft 4s ease-in-out -2.4s infinite;
+}
+
+.rig :global(.tail-sway-1r) {
+  animation: set-tail-sway-soft 3.8s ease-in-out -0.5s infinite;
+}
+
+.rig :global(.tail-sway-2r) {
+  animation: set-tail-sway-wide 4.2s ease-in-out -1.4s infinite;
+}
+
+.rig :global(.tail-sway-3r) {
+  animation: set-tail-sway-wide 4.6s ease-in-out -2.3s infinite;
+}
+
+.rig :global(.tail-sway-4r) {
+  animation: set-tail-sway-soft 4s ease-in-out -3.1s infinite;
+}
+
+@keyframes set-tail-sway-soft {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes set-tail-sway-wide {
+  0%,
+  100% {
+    transform: rotate(-3.8deg);
+  }
+
+  50% {
+    transform: rotate(4.2deg);
+  }
+}
+
+@keyframes set-aura-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes set-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes set-aura-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes set-aura-twinkle {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(0.76);
+  }
 }
 
 .rig[data-still] :global(*) {
