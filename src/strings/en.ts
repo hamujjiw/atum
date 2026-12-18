@@ -2068,7 +2068,8 @@ export const t: Strings = {
     installMacSafariTitle: 'Install atum on Mac',
     installMacSafariSteps: [
       'Open the File menu at the top of Safari.',
-      'Choose "Add to Dock", then click Add.',
+      'Choose "Add to Dock" (macOS 14 or later), then click Add.',
+      'If that option is missing, open atum in Chrome to install it.',
     ],
     installIosDone: 'Got it',
     on: 'On',

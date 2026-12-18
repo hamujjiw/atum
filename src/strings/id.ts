@@ -2092,7 +2092,8 @@ export const t = {
     installMacSafariTitle: 'Pasang atum di Mac',
     installMacSafariSteps: [
       'Buka menu File di bilah atas Safari.',
-      'Pilih "Tambahkan ke Dock", lalu klik Tambah.',
+      'Pilih "Tambahkan ke Dock" (macOS 14 atau lebih baru), lalu klik Tambah.',
+      'Kalau opsi itu belum ada, buka atum di Chrome untuk memasangnya.',
     ],
     installIosDone: 'Mengerti',
     on: 'Aktif',
