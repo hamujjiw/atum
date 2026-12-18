@@ -12,7 +12,7 @@ const indefinite = (word: string) => (/^[aeiou]/i.test(word.trim()) ? 'an' : 'a'
 export const t: Strings = {
   feed: {
     title: 'Feed Atum',
-    entry: 'Give atum a little boost',
+    entry: 'Help atum go mobile',
     heading: 'Help atum grow',
     body: 'Your support helps bring new lessons.',
     freeBadge: '100% free · no ads',
@@ -23,8 +23,8 @@ export const t: Strings = {
     ],
     action: 'Feed via Saweria',
     optional: 'Optional. Learning stays free.',
-    promptTitle: 'Enjoy learning with atum?',
-    promptBody: 'Give atum a little boost to keep growing.',
+    promptTitle: 'Want atum on your phone?',
+    promptBody: 'Help bring atum to the Play Store & App Store.',
     later: 'Maybe later',
     soonInvite: 'Want this sooner? Help atum out.',
     examSupport: 'Congrats on passing! If atum helped, help keep it free for everyone.',

@@ -6,8 +6,8 @@ import { PRICES } from '../../src/domain/closet.ts'
 import { newSrsItem } from '../../src/domain/srs.ts'
 import type { AppState } from '../../src/services/types.ts'
 
-const promptTitle = 'Suka belajar bareng atum?'
-const profileEntry = 'Feed Atum Beri atum semangat'
+const promptTitle = 'Mau atum ada di HP kamu?'
+const profileEntry = 'Feed Atum Bantu atum jadi aplikasi mobile'
 
 function kanaGuest(rows: number) {
   const state = accountState('new')
@@ -195,6 +195,7 @@ for (const milestone of [
     }) => {
       const state = accountState('new')
       if (milestone === 'kana-passed') state.progress.kana = { version: 1, passed: {} }
+      if (milestone === 'streak-seven') state.user!.stats.streakLongest = 6
       await seedAccount(page, state)
       await page.goto('/pengaturan')
       const queued = await page.evaluate(
@@ -399,7 +400,7 @@ for (const viewport of [
       await page.goto('/profil')
       await page
         .getByRole('button', {
-          name: lang === 'id' ? profileEntry : 'Feed Atum Give atum a little boost',
+          name: lang === 'id' ? profileEntry : 'Feed Atum Help atum go mobile',
         })
         .click()
       await expect(page).toHaveURL('/feed-atum')
@@ -484,6 +485,9 @@ test('Feed popup: completing a lesson queues it, no interruption until returning
   await page.goto('/profil')
   const dialog = page.getByRole('dialog', { name: promptTitle })
   await expect(dialog).toBeVisible()
+  await expect(
+    dialog.getByText('Yuk, bantu atum hadir di Play Store & App Store.', { exact: true }),
+  ).toBeVisible()
   await expect(dialog.getByRole('button', { name: 'Tutup' })).toHaveCount(0)
   await expect(dialog.locator('[data-initial-focus]')).toBeFocused()
   await page.keyboard.press('Tab')
@@ -499,6 +503,66 @@ test('Feed popup: completing a lesson queues it, no interruption until returning
       () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt.lastShownAt,
     ),
   ).toBe(saved.user.settings.feedPrompt.lastShownAt)
+})
+
+test('Feed popup: recurring lesson triggers again after 12h cooldown, not inside it', async ({
+  page,
+}) => {
+  const hour = 60 * 60 * 1000
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  state.user!.settings.feedPrompt = {
+    handled: ['first-lesson'],
+    firstLessonDone: true,
+    lastShownAt: Date.now() - 11 * hour,
+  }
+  await seedAccount(page, state)
+  await page.goto('/pelajaran/paw-01')
+  await page.evaluate(async () => {
+    // @ts-expect-error Served by the Vite test server.
+    const { progressService } = await import('/src/services/index.ts')
+    await progressService.completeLesson({
+      unitId: 'f-u1',
+      lessonId: 'f-u1-l1',
+      sessionsTotal: 2,
+      accuracy: 1,
+      perfect: true,
+      itemIds: [],
+      answers: [],
+      durationMs: 1000,
+    })
+  })
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt.pendingAt,
+    ),
+  ).toBeUndefined()
+
+  const dueState = accountState('new')
+  dueState.auth = { status: 'linked', provider: 'email' }
+  dueState.user!.settings.feedPrompt = {
+    handled: ['first-lesson'],
+    firstLessonDone: true,
+    lastShownAt: Date.now() - 12 * hour - 1000,
+  }
+  await page.evaluate((next) => localStorage.setItem('atum:v1', JSON.stringify(next)), dueState)
+  await page.goto('/pelajaran/paw-01')
+  await page.evaluate(async () => {
+    // @ts-expect-error Served by the Vite test server.
+    const { progressService } = await import('/src/services/index.ts')
+    await progressService.completeLesson({
+      unitId: 'f-u1',
+      lessonId: 'f-u1-l1',
+      sessionsTotal: 2,
+      accuracy: 1,
+      perfect: true,
+      itemIds: [],
+      answers: [],
+      durationMs: 1000,
+    })
+  })
+  await page.goto('/profil')
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
 })
 
 test('Failed tests do not consume the first-lesson invitation', async ({ page }) => {
@@ -747,4 +811,64 @@ test('Feed entries: public /feed-atum works signed out, /profil sits above sign-
   await expect(page).toHaveURL('/feed-atum')
   await page.getByRole('button', { name: 'Kembali', exact: true }).click()
   await expect(page).toHaveURL('/pengaturan')
+})
+
+test('Feed artwork: matte medallion, classic 2D Atum, and tap-to-pet respect reduced motion', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' })
+  const state = accountState('new')
+  state.user!.settings.theme = 'system'
+  await seedAccount(page, state)
+  await page.goto('/feed-atum')
+
+  const art = page.locator('main [data-feed-art]')
+  await expect(art).toBeVisible()
+  await expect(art.locator('[data-cat="atum"]')).toHaveAttribute('data-engine', '2d')
+  await expect(art.locator('[data-cat="atum"]')).toHaveAttribute('data-expression', 'happy')
+  await expect(art.locator('[data-feed-hearts] svg')).toHaveCount(8)
+  await expect(art.locator('[data-feed-hearts] svg > path[fill="currentColor"]')).toHaveCount(8)
+  await expect(
+    art.locator(
+      '[data-feed-hearts] linearGradient, [data-feed-hearts] radialGradient, [data-feed-hearts] filter',
+    ),
+  ).toHaveCount(0)
+
+  const readSurface = () =>
+    art.evaluate((node) => {
+      const cs = getComputedStyle(node)
+      return {
+        boxShadow: cs.boxShadow,
+        backgroundColor: cs.backgroundColor,
+        backgroundImage: cs.backgroundImage,
+      }
+    })
+
+  const lightStyle = await readSurface()
+  expect(lightStyle.boxShadow).toBe('none')
+  expect(lightStyle.backgroundImage).toContain('radial-gradient')
+
+  await page.emulateMedia({ colorScheme: 'dark' })
+  const systemDarkStyle = await readSurface()
+  expect(systemDarkStyle.backgroundColor).toBe('rgb(35, 48, 59)')
+  expect(systemDarkStyle.backgroundImage).toBe('none')
+
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+  const explicitDarkStyle = await readSurface()
+  expect(explicitDarkStyle.backgroundColor).toBe('rgb(35, 48, 59)')
+  expect(explicitDarkStyle.backgroundImage).toBe('none')
+
+  await art.click()
+  await expect(art).toHaveAttribute('data-pat', /^(a|b)$/)
+  await expect(art.locator('[data-feed-pat-hearts] svg')).toHaveCount(3)
+  await expect(art.locator('[data-feed-hearts] svg')).toHaveCount(8)
+  await expect(art.locator('[data-feed-pat-hearts]')).toHaveCount(0, { timeout: 2500 })
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  await expect(art).toBeVisible()
+  await art.click()
+  await expect(art).not.toHaveAttribute('data-pat')
+  await expect(art.locator('[data-feed-pat-hearts]')).toHaveCount(0)
 })

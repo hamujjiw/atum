@@ -46,7 +46,7 @@ test('akun baru: tab Kata dari Paw, tanpa Pelajari kata, kata tercatat setelah j
   await page.setViewportSize({ width: 375, height: 667 })
   const state = accountState('new')
   state.auth = { status: 'linked', provider: 'email' }
-  state.user!.settings.feedPrompt = { handled: ['first-lesson'] }
+  state.user!.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
   await seedAccount(page, state)
   await page.goto('/kata')
   await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()

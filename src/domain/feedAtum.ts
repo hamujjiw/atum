@@ -7,7 +7,12 @@ import type { AppState } from '@/services/types'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
 
 export const SAWERIA_URL = 'https://saweria.co/atumpet'
-export const FEED_COOLDOWN = 7 * 24 * 60 * 60 * 1000
+export const FEED_COOLDOWN = 12 * 60 * 60 * 1000
+const CITY_PAW_CHECKPOINTS = [
+  [5, (city: string) => `quarter-city:${city}:1`],
+  [11, (city: string) => `half-city:${city}`],
+  [17, (city: string) => `quarter-city:${city}:3`],
+] as const
 const SIMULATION_MILESTONE_LEVELS = ['n5', 'n4', 'n3', 'n2'] as const
 const PENDING_LIFETIME = 24 * 60 * 60 * 1000
 const KANA_ROWS = [kanaJson.hira, kanaJson.kata].flatMap((table) =>
@@ -51,16 +56,23 @@ export function feedMilestones(state: AppState, course: Course): string[] {
     user.settings.feedPrompt?.firstLessonDone === true || Boolean(user.badges['langkah-pertama'])
   if (auth.status !== 'signedOut' && studiedLesson) milestones.push('first-lesson')
   if (kanaPassed(progress.kana)) milestones.push('kana-passed')
-  else if (learnedKanaRows(state).length >= 3) milestones.push('kana-three')
+  else {
+    const kanaRows = learnedKanaRows(state).length
+    if (kanaRows >= 3) milestones.push('kana-three')
+    if (kanaRows >= 6) milestones.push('kana-six')
+  }
   if (pawEvidence(progress, 'palm', 'paw-05')) milestones.push('paw-five')
   for (const city of citiesOf(course)) {
     if (HIDDEN_CITIES.includes(city.id)) continue
     if (isPawMapCity(city.id)) {
-      const midpoint = [...pawsOfCity(city.id)].sort(
+      const paws = [...pawsOfCity(city.id)].sort(
         (a, b) => Number(a.id.slice('paw-'.length)) - Number(b.id.slice('paw-'.length)),
-      )[11]
-      if (midpoint && pawEvidence(progress, 'palm', midpoint.id)) {
-        milestones.push(`half-city:${city.id}`)
+      )
+      for (const [index, milestoneId] of CITY_PAW_CHECKPOINTS) {
+        const checkpoint = paws[index]
+        if (checkpoint && pawEvidence(progress, 'palm', checkpoint.id)) {
+          milestones.push(milestoneId(city.id))
+        }
       }
     }
     const stages = cityStages(course, city.id)
@@ -75,6 +87,7 @@ export function feedMilestones(state: AppState, course: Course): string[] {
       milestones.push(`sim:${level}`)
     }
   }
+  if (user.stats.streakLongest >= 3) milestones.push('streak-three')
   if (user.stats.streakLongest >= 7) milestones.push('streak-seven')
   if (user.stats.streakLongest >= 14) milestones.push('streak-fourteen')
   if (user.stats.streakLongest >= 30) milestones.push('streak-thirty')
@@ -106,6 +119,14 @@ export function recordFeedMilestones(
   return queueMilestones(next, reached, now)
 }
 
+function nextPendingAt(saved: FeedPromptState, now: number): number | undefined {
+  // Triggers inside the cooldown are skipped, not queued as a later backlog.
+  if (saved.lastShownAt !== undefined && now - saved.lastShownAt < FEED_COOLDOWN) {
+    return undefined
+  }
+  return feedPromptDue(saved, now) ? saved.pendingAt : now
+}
+
 function queueMilestones(next: AppState, reached: string[], now: number): AppState {
   if (!next.user || !reached.length) return next
   const saved = promptState(next.user.settings.feedPrompt)
@@ -118,13 +139,7 @@ function queueMilestones(next: AppState, reached: string[], now: number): AppSta
         feedPrompt: {
           ...saved,
           handled: [...saved.handled, ...reached],
-          // Milestones inside the cooldown are skipped, not queued as a later advertisement.
-          pendingAt:
-            saved.lastShownAt === undefined || now - saved.lastShownAt >= FEED_COOLDOWN
-              ? feedPromptDue(saved, now)
-                ? saved.pendingAt
-                : now
-              : undefined,
+          pendingAt: nextPendingAt(saved, now),
         },
       },
     },
@@ -176,6 +191,13 @@ export function shownFeedPrompt(value: FeedPromptState | undefined, now: number)
   return { ...promptState(value), lastShownAt: now, pendingAt: undefined }
 }
 
-export function completedFeedLesson(value?: FeedPromptState): FeedPromptState {
-  return { ...promptState(value), firstLessonDone: true }
+export function completedFeedLesson(value?: FeedPromptState, now?: number): FeedPromptState {
+  const saved = promptState(value)
+  return {
+    ...saved,
+    firstLessonDone: true,
+    ...(now !== undefined && Number.isFinite(now) && now > 0
+      ? { pendingAt: nextPendingAt(saved, now) }
+      : {}),
+  }
 }

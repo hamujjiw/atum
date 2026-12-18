@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { Button, Icon, Modal } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
 import { useSplashDone } from '@/hooks/useSplashDone'
+import { prefetchSupportMilestone } from '@/hooks/useSupportMilestone'
 import { FeedCat } from '@/screens/feed/FeedAtum'
 import styles from '@/screens/feed/FeedAtum.module.css'
 import { feedService } from '@/services'
@@ -30,6 +31,10 @@ function FeedInvitation() {
     () => setOpen(true),
     [pending],
   )
+
+  useEffect(() => {
+    if (auth.status !== 'signedOut' && open) prefetchSupportMilestone()
+  }, [auth.status, open])
 
   return (
     <Modal

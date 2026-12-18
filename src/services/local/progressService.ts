@@ -231,7 +231,10 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
         ? {
             settings: {
               ...user.settings,
-              feedPrompt: completedFeedLesson(user.settings.feedPrompt),
+              feedPrompt: completedFeedLesson(
+                user.settings.feedPrompt,
+                state.auth.status === 'signedOut' ? undefined : now,
+              ),
             },
           }
         : {}),

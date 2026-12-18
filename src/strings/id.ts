@@ -27,7 +27,7 @@ interface IntroSlide {
 export const t = {
   feed: {
     title: 'Feed Atum',
-    entry: 'Beri atum semangat',
+    entry: 'Bantu atum jadi aplikasi mobile',
     heading: 'Temani atum tumbuh',
     body: 'Dukunganmu bantu hadirkan materi baru.',
     freeBadge: '100% gratis · tanpa iklan',
@@ -38,8 +38,8 @@ export const t = {
     ],
     action: 'Feed lewat Saweria',
     optional: 'Sukarela. Belajar tetap gratis.',
-    promptTitle: 'Suka belajar bareng atum?',
-    promptBody: 'Yuk, dukung atum dengan seporsi semangat.',
+    promptTitle: 'Mau atum ada di HP kamu?',
+    promptBody: 'Yuk, bantu atum hadir di Play Store & App Store.',
     later: 'Nanti aja',
     soonInvite: 'Mau ini cepat hadir? Yuk, bantu atum.',
     examSupport: 'Selamat lulus! Kalau terbantu, yuk bantu atum tetap gratis untuk semua.',

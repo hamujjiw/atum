@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Button, Icon } from '@/components/ui'
+import { prefetchSupportMilestone } from '@/hooks/useSupportMilestone'
 import { t } from '@/strings'
 import styles from './FeedSoon.module.css'
 
@@ -13,6 +14,8 @@ export function FeedSoon({ text = t.feed.soonInvite }: { text?: string }) {
         variant="secondary"
         block
         icon={<Icon name="heart" size={20} />}
+        onPointerEnter={() => prefetchSupportMilestone()}
+        onFocus={() => prefetchSupportMilestone()}
         onClick={() => navigate('/feed-atum', { state: { fromPreview: true } })}
       >
         {t.feed.title}

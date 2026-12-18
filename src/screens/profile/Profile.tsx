@@ -38,6 +38,7 @@ import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
+import { prefetchSupportMilestone } from '@/hooks/useSupportMilestone'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { progressService } from '@/services'
@@ -135,6 +136,9 @@ export function Profile() {
     setSeenKey(location.key)
     if (navState?.rewards?.length && !reducedMotion()) setRewards(navState.rewards)
   }
+  useEffect(() => {
+    prefetchSupportMilestone()
+  }, [])
   useEffect(() => {
     const current = location.state as { rewards?: Reward[] } | null
     if (!current?.rewards) return
