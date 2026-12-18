@@ -1,7 +1,7 @@
 import { useState, type ComponentProps } from 'react'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button, Cat, Icon } from '@/components/ui'
-import { assessmentEvidence } from '@/domain/assessment'
+import { assessmentEvidence, type AssessmentSkill } from '@/domain/assessment'
 import type { Question } from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { delay } from '@/lib/motion'
@@ -23,6 +23,8 @@ interface AssessmentSummaryProps {
   result: PlayerResult
   questions: Question[]
   passScore: number
+  /** Batas minimal per keterampilan (null/0 berarti tidak ada syarat terpisah); kosong memakai `passScore`. */
+  skillCutoffs?: Partial<Record<AssessmentSkill, number | null>>
   gold?: boolean
   trophy?: boolean
   nextLabel?: string
@@ -42,6 +44,7 @@ export function AssessmentSummary({
   result,
   questions,
   passScore,
+  skillCutoffs,
   gold = false,
   trophy = false,
   nextLabel,
@@ -74,6 +77,18 @@ export function AssessmentSummary({
     </span>
   )
   const showCoverage = coverage !== label
+  const cutoffFor = (skill: AssessmentSkill): number | null => {
+    const raw = skillCutoffs ? (skillCutoffs[skill] ?? null) : passScore
+    return raw !== null && raw > 0 && raw < 1 ? raw : null
+  }
+  const activeCutoffPercents = [
+    ...new Set(
+      evidence.skills
+        .map(({ skill }) => cutoffFor(skill))
+        .filter((value): value is number => value !== null)
+        .map((value) => Math.round(value * 100)),
+    ),
+  ]
 
   if (guiding)
     return (
@@ -179,18 +194,31 @@ export function AssessmentSummary({
                       <div className={styles.divider} aria-hidden="true" />
                       <div className={styles.breakdownHead}>
                         <span>{t.assessment.breakdown}</span>
-                        <span className={styles.targetLegend}>
-                          <span className={styles.legendTick} aria-hidden="true" />
-                          {t.assessment.target(passPercent)}
-                        </span>
+                        {activeCutoffPercents.length === 1 && (
+                          <span className={styles.targetLegend}>
+                            <span className={styles.legendTick} aria-hidden="true" />
+                            {t.assessment.target(activeCutoffPercents[0]!)}
+                          </span>
+                        )}
                       </div>
                       <div className={styles.skills}>
                         {evidence.skills.map(({ skill, correct, total }, index) => {
                           const ratio = total > 0 ? correct / total : 0
                           const percent = Math.round(ratio * 100)
-                          const ok = ratio >= passScore
+                          const cutoff = cutoffFor(skill)
+                          const cutoffPercent = cutoff === null ? null : Math.round(cutoff * 100)
+                          const status =
+                            cutoff === null ? 'neutral' : ratio >= cutoff ? 'ok' : 'low'
                           return (
-                            <div className={styles.skill} key={skill}>
+                            <div
+                              className={styles.skill}
+                              key={skill}
+                              data-skill={skill}
+                              data-skill-cutoff={
+                                cutoffPercent === null ? 'none' : String(cutoffPercent)
+                              }
+                              data-skill-status={status}
+                            >
                               <div className={styles.skillHeading}>
                                 <span>{t.assessment.skill[skill]}</span>
                                 <div className={styles.skillValues}>
@@ -200,7 +228,11 @@ export function AssessmentSummary({
                                   <span
                                     className={cx(
                                       styles.skillPct,
-                                      ok ? styles.skillPctOk : styles.skillPctLow,
+                                      status === 'ok'
+                                        ? styles.skillPctOk
+                                        : status === 'low'
+                                          ? styles.skillPctLow
+                                          : styles.skillPctNeutral,
                                     )}
                                   >
                                     {percent}%
@@ -219,15 +251,19 @@ export function AssessmentSummary({
                                 <span
                                   className={cx(
                                     styles.skillFill,
-                                    ok ? styles.fillOk : styles.fillLow,
+                                    status === 'ok'
+                                      ? styles.fillOk
+                                      : status === 'low'
+                                        ? styles.fillLow
+                                        : styles.fillNeutral,
                                     percent === 0 && styles.fillEmpty,
                                   )}
                                   style={{ width: `${percent}%`, ...delay(index * 80) }}
                                 />
-                                {passPercent > 0 && passPercent < 100 && (
+                                {cutoffPercent !== null && (
                                   <span
                                     className={styles.skillTick}
-                                    style={{ left: `${passPercent}%` }}
+                                    style={{ left: `${cutoffPercent}%` }}
                                     aria-hidden="true"
                                   />
                                 )}

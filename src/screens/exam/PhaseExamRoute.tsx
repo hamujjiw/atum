@@ -11,6 +11,7 @@ import {
   attemptOf,
   CITY_RULE,
   phaseExamState,
+  sectionLine,
   STAGE_RULE,
   type ExamSection,
 } from '@/domain/examMode'
@@ -100,6 +101,11 @@ export function PhaseExam({
         result={celebration.result}
         questions={celebration.questions}
         passScore={rule.total}
+        skillCutoffs={{
+          listening: sectionLine(rule, 'dengar') || null,
+          reading: sectionLine(rule, 'baca') || null,
+          sentences: sectionLine(rule, 'tulis') || null,
+        }}
         gradeTyped={gradePawTicketWrite}
         onRetry={() => navigate('/belajar')}
         onMap={() => navigate('/belajar')}
