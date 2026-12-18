@@ -221,6 +221,29 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
   await expect(page.locator('footer button')).toHaveAccessibleName(
     'Kitsune Suci, Buka di Kyoto, 1.200 koban',
   )
+
+  // Urutan kartu di Toko selalu Biasa -> Spesial -> Langka -> Legendaris (set kota tetap berada di dalam tier-nya).
+  const tiles = page.locator('main button[aria-pressed]')
+  const labels = await tiles.evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      aria: node.getAttribute('aria-label') ?? '',
+      text: node.textContent ?? '',
+    })),
+  )
+  expect(labels).toHaveLength(33)
+  const rankOf = (text: string) =>
+    text.includes('Legendaris') ? 3 : text.includes('Langka') ? 2 : text.includes('Spesial') ? 1 : 0
+  const ranks = labels.map((entry) => rankOf(entry.text))
+  expect(ranks).toEqual([...ranks].sort((a, b) => a - b))
+  expect(ranks.filter((rank) => rank === 0)).toHaveLength(13)
+  expect(ranks.filter((rank) => rank === 1)).toHaveLength(12)
+  expect(ranks.filter((rank) => rank === 2)).toHaveLength(7)
+  expect(ranks.filter((rank) => rank === 3)).toHaveLength(1)
+  const indexOf = (name: string) => labels.findIndex((entry) => entry.aria.includes(name))
+  expect(indexOf('Penjaga Yatai Hakata')).toBeLessThan(indexOf('Kimono'))
+  expect(indexOf('Gugur Daun Momiji')).toBeGreaterThan(indexOf('Kimono'))
+  expect(indexOf('Kastil Nagoya')).toBeLessThan(indexOf('Peri'))
+  expect(indexOf('Kitsune Suci')).toBe(labels.length - 1)
 })
 
 test('batch 1 kostum: applySet valid untuk semua 7 set dan hanabi memakai lapisan belakang', async ({

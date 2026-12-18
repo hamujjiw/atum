@@ -15,6 +15,15 @@ import type { ProgressDoc } from './progressModel'
 
 export type ItemTier = 'biasa' | 'spesial' | 'langka' | 'legendaris' | 'eksklusif'
 
+/** Urutan tampilan kelangkaan di Toko dari paling rendah ke paling tinggi. */
+export const TIER_ORDER: Readonly<Record<ItemTier, number>> = {
+  biasa: 0,
+  spesial: 1,
+  langka: 2,
+  legendaris: 3,
+  eksklusif: 4,
+}
+
 /** Harga per tingkat dalam koban. Tingkat eksklusif tidak dijual. */
 export const PRICES = { biasa: 150, spesial: 300, langka: 600, legendaris: 1200 } as const
 
