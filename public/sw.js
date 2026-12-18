@@ -22,6 +22,7 @@ const MAX_RUNTIME_ENTRIES = 160
 
 const isHtml = (response) =>
   (response.headers.get('content-type') ?? '').toLowerCase().includes('text/html')
+const isStaleAsset = (response) => response.status === 404 || isHtml(response)
 const isVoicePack = (pathname) => /^\/assets\/voice-\d+[^/]*\.bin$/.test(pathname)
 const isVoiceAsset = (pathname) =>
   isVoicePack(pathname) ||
@@ -211,7 +212,7 @@ self.addEventListener('fetch', (event) => {
       caches.match(request).then((cached) => {
         if (cached && !isHtml(cached)) return cached
         return fetch(request).then((response) => {
-          if (isHtml(response)) {
+          if (isStaleAsset(response)) {
             if (isVoiceAsset(url.pathname) && event.clientId && self.clients?.get) {
               const notify = self.clients
                 .get(event.clientId)
@@ -219,7 +220,7 @@ self.addEventListener('fetch', (event) => {
                 .catch(() => {})
               if (typeof event.waitUntil === 'function') event.waitUntil(notify)
             }
-            return Response.error()
+            return response.status === 404 ? response : Response.error()
           }
           if (response.ok && response.status === 200) {
             const lengthHeader = response.headers.get('content-length')

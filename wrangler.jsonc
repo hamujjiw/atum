@@ -1,9 +1,13 @@
 {
   // Hosting di Cloudflare Workers (static assets). Build: npm run build, hasilnya di dist.
+  // `main` hanya dipanggil untuk permintaan non-navigasi yang tidak cocok berkas fisik di `dist/`
+  // (sehingga aset valid dan navigasi SPA tetap dilayani langsung oleh CDN tanpa invocation Worker).
   "name": "atum",
+  "main": "./worker.mjs",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
   },
 }
