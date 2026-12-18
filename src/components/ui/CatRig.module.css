@@ -1961,8 +1961,43 @@
 /* Mesin 2D anime murni (CatRig2D): terisolasi dari aturan gerak rig lama,
    hanya memakai animasi reaksi satu kali (answer-hop/tilt/celebrate) dan gerak bicara. */
 .rig2d {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
   line-height: 0;
+}
+
+.rig2d :global(.rig-svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rig2d[data-interactive] {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rig2d[data-interactive]:active {
+  cursor: grabbing;
+}
+
+.rig2d :global(.glow-add) {
+  mix-blend-mode: normal;
+}
+
+:global(:root[data-theme='dark']) .rig2d :global(.glow-add) {
+  mix-blend-mode: screen;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) .rig2d :global(.glow-add) {
+    mix-blend-mode: screen;
+  }
 }
 
 .rig2d :global(svg) {

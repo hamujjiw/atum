@@ -478,13 +478,13 @@ test('koban: saldo dihitung dari koban lama, koban baru, bonus, dan yang dibelan
   expect(balance(emptyCloset())).toBe(0)
 })
 
-test('katalog set: 35 set, tingkat, kota, dan harga', () => {
+test('katalog set: 36 set, tingkat, kota, dan harga', () => {
   const ids = CATALOG.map((entry) => entry.id)
-  expect(ids).toHaveLength(35)
-  expect(new Set(ids).size).toBe(35)
+  expect(ids).toHaveLength(36)
+  expect(new Set(ids).size).toBe(36)
   expect([...ids].sort()).toEqual([...SETS].sort())
   for (const entry of CATALOG) expect(isSet(entry.id) && entry.available).toBe(true)
-  expect(availableIds()).toHaveLength(35)
+  expect(availableIds()).toHaveLength(36)
   expect(priceOf(catalogEntry('kerja')!)).toBe(150)
   expect(priceOf(catalogEntry('yatai')!)).toBe(150)
   expect(priceOf(catalogEntry('tsuyu')!)).toBe(150)
@@ -497,29 +497,32 @@ test('katalog set: 35 set, tingkat, kota, dan harga', () => {
   expect(priceOf(catalogEntry('peri')!)).toBe(600)
   expect(priceOf(catalogEntry('hanabi')!)).toBe(600)
   expect(priceOf(catalogEntry('astronot')!)).toBe(600)
+  expect(priceOf(catalogEntry('penyelam')!)).toBe(600)
   expect(priceOf(catalogEntry('kitsune')!)).toBe(1200)
   expect(priceOf(catalogEntry('samurai')!)).toBe(0)
   expect(priceOf(catalogEntry('kaligrafer-kana')!)).toBe(0)
-  // 33 set dijual dengan total 10.950 koban: 13 Biasa (1.950), 12 Spesial (3.600), 7 Langka (4.200), 1 Legendaris (1.200).
+  // 34 set dijual dengan total 11.550 koban: 13 Biasa (1.950), 12 Spesial (3.600), 8 Langka (4.800), 1 Legendaris (1.200).
   const sold = CATALOG.filter((entry) => entry.tier !== 'eksklusif')
-  expect(sold).toHaveLength(33)
-  expect(sold.reduce((sum, entry) => sum + priceOf(entry), 0)).toBe(10950)
+  expect(sold).toHaveLength(34)
+  expect(sold.reduce((sum, entry) => sum + priceOf(entry), 0)).toBe(11550)
   // Toko menampilkan set umum + kota yang sudah terbuka, tanpa set eksklusif.
   const shop = (cities: string[]) =>
     CATALOG.filter((entry) => inShop(entry, cities)).map((entry) => entry.id)
-  expect(shop(['fukuoka'])).toHaveLength(27)
+  expect(shop(['fukuoka'])).toHaveLength(28)
   expect(shop(['fukuoka'])).toContain('yatai')
+  expect(shop(['fukuoka'])).toContain('penyelam')
   expect(shop(['fukuoka'])).not.toContain('momiji')
   expect(shop(['fukuoka'])).not.toContain('persik')
   expect(shop(['fukuoka'])).not.toContain('samurai')
   expect(shop(['fukuoka'])).not.toContain('kaligrafer-kana')
-  expect(shop(['fukuoka', 'hiroshima'])).toHaveLength(28)
+  expect(shop(['fukuoka', 'hiroshima'])).toHaveLength(29)
   expect(shop(['fukuoka', 'hiroshima'])).toContain('momiji')
   expect(
     shop(['fukuoka', 'hiroshima', 'okayama', 'kobe', 'osaka', 'kyoto', 'nagoya']),
-  ).toHaveLength(33)
+  ).toHaveLength(34)
   expect(catalogEntry('yatai')).toMatchObject({ tier: 'biasa', city: 'fukuoka' })
   expect(catalogEntry('momiji')).toMatchObject({ tier: 'spesial', city: 'hiroshima' })
+  expect(catalogEntry('penyelam')).toMatchObject({ tier: 'langka' })
   expect(catalogEntry('samurai')).toMatchObject({ tier: 'eksklusif' })
   expect(catalogEntry('kaligrafer-kana')).toMatchObject({ tier: 'eksklusif' })
 })

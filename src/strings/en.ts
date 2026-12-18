@@ -2567,7 +2567,7 @@ export const t: Strings = {
     },
     tsuyu: {
       name: 'Rainy Tsuyu',
-      line: 'A sunny rain hat and a big-button raincoat. Even drizzle feels cheerful.',
+      line: 'A yellow frog hood, rain poncho, and a tiny teru teru bozu in the pocket. Even drizzle feels cheerful.',
     },
     kissaten: {
       name: 'Retro Kissaten Barista',
@@ -2596,37 +2596,43 @@ export const t: Strings = {
     ninja: { name: 'Ninja', line: 'A round hood and a fluttering scarf. Sneakily adorable.' },
     yukata: {
       name: 'Festival Yukata',
-      line: 'A flowery straw hat and a polka-dot happi. The festival begins.',
+      line: 'A tilted cat mask with morning glory, floral yukata, bunko obi bow, and kinchaku pouch. The festival begins.',
     },
-    dingin: { name: 'Winter', line: 'A knit hat and a puffy coat. Warm down to the tail tip.' },
-    parfait: { name: 'Parfait', line: 'A strawberry beret and cake frills. Sweet in every layer.' },
+    dingin: {
+      name: 'Winter',
+      line: 'A glacier blue shearling parka, amber snow goggles, and a tucked cranberry scarf. Warm down to the tail tip.',
+    },
+    parfait: {
+      name: 'Parfait',
+      line: 'A lace kachusha headband, strawberry cream bustle bow, and macaron pouch. Sweet in every layer.',
+    },
     penyihir: {
       name: 'Tiny Witch',
       line: 'A drooping hat and a starry cape. Still learning the spells.',
     },
     matcha: {
       name: 'Matcha Master',
-      line: 'A tea-leaf beret and a soft green samue. Whisking warm tea gently.',
+      line: 'A golden bamboo kushi comb, white tsubaki blossom, jade tassels, and Uji matcha haori. Whisking warm tea gently.',
     },
     momiji: {
       name: 'Autumn Momiji',
-      line: 'A maple beret with a leaf pin and a ginkgo scarf. Autumn in Hiroshima.',
+      line: 'A plush crimson ribbon bow with a maple pin, chestnut capelet, pleated hakama, and gamaguchi purse. Autumn in Hiroshima.',
     },
     persik: {
       name: 'Peach Traveler',
-      line: 'A wide-leafed peach crown and a flowing jinbei vest. Sweet greetings from Okayama.',
+      line: 'A fluttering peach crest headband and layered jinbei cape. A sweet traveler from Okayama.',
     },
     pelabuhan: {
       name: 'Kobe Harbor',
-      line: 'A wide brimmed hat with a rose bow and a gold-button capelet coat. A breezy stroll in Kobe.',
+      line: 'A boater hat with a fluttering rose ribbon and a gold button capelet coat. Breezy Kobe charm.',
     },
     takoyaki: {
       name: 'Takoyaki Chef',
-      line: 'A festival cap piled with takoyaki and a wide ribboned happi. Bright Osaka spirit.',
+      line: 'A fluttering matsuri headband, gold wave happi, and uchiwa fan. Cheerful Osaka spirit.',
     },
     shachihoko: {
       name: 'Nagoya Castle',
-      line: 'A curved jade pagoda crown with golden crests and a sweeping haori. Royal Nagoya style.',
+      line: 'A golden crescent shachihoko crown and tasseled jade haori. Regal Nagoya style.',
     },
     peri: { name: 'Fairy', line: 'A flower crown and round wings. Floats gently, lands softly.' },
     kerajaan: { name: 'Royal', line: 'A round crown and a furry cape. The most honored cat.' },
@@ -2641,6 +2647,10 @@ export const t: Strings = {
     astronot: {
       name: 'Star Explorer',
       line: 'A star-antenna visor crest, puffy spacesuit, and twin rocket jetpack. Ready to blast into orbit.',
+    },
+    penyelam: {
+      name: 'Deep Sea Diver',
+      line: 'A glass dome helmet, yellow snorkel, and twin air tanks. Ready to explore the ocean.',
     },
     sakura: {
       name: 'Sakura Blossom',
@@ -2705,6 +2715,12 @@ export const t: Strings = {
     cancel: 'Cancel',
     noticeOk: 'Got it',
     failed: 'The purchase didn’t go through. Try again.',
+    stageHint: 'Drag to turn, tap to pet',
+    stageControls: 'Cat stage controls',
+    turnLeft: 'Turn left',
+    turnRight: 'Turn right',
+    pet: 'Pet',
+    petted: (name: string) => `${name} enjoyed being petted.`,
   },
 
   shopButton: {

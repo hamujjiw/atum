@@ -32,6 +32,12 @@ interface CatProps {
   headband?: boolean
   /** Penampilan khas kucing tuan rumah (layar tiba), dengan warna asli karakternya. */
   host?: boolean
+  /** Aktifkan geser sudut -18°..+18° dan ketuk elus di panggung pratinjau. */
+  interactive?: boolean
+  /** Sudut tengok terkendali (derajat) saat memakai mesin 2.5D. */
+  yawDeg?: number
+  /** Sinyal naik untuk memicu 1 reaksi elus saat memakai mesin 2.5D. */
+  petSignal?: number
   label?: string
   className?: string
 }
@@ -51,6 +57,9 @@ export function Cat({
   talking = false,
   headband = false,
   host = false,
+  interactive = false,
+  yawDeg,
+  petSignal,
   label,
   className,
 }: CatProps) {
@@ -76,6 +85,9 @@ export function Cat({
         host={host}
         wear={wear !== undefined ? wear : mascot ? null : worn}
         outfit={outfit}
+        interactive={interactive}
+        yawDeg={yawDeg}
+        petSignal={petSignal}
       />
     </span>
   )

@@ -48,6 +48,7 @@ const ORDER = [
   'bulan',
   'hanabi',
   'astronot',
+  'penyelam',
   'sakura',
   'awan',
   'kitsune',
@@ -1433,6 +1434,64 @@ const NEW = {
       sparkle4(20, 108, 7.2, '#FCE07A', 'aura-twinkle', 1.5) +
       sparkle4(222, 92, 8, '#FCE07A', 'aura-twinkle-b', 1.5) +
       sparkle4(214, 152, 5.2, '#9EC4F6', 'aura-twinkle-c', 1.3),
+  },
+
+  // 9b. Penyelam Laut (Langka · 600): helm kaca selam berlampu kuning & snorkel; baju selam biru + pengukur dada + tabung oksigen kembar kuning.
+  penyelam: {
+    top: -4,
+    head:
+      // Snorkel kuning melengkung dengan ujung koral di sisi kanan helm.
+      line('M160 44 C172 40 174 18 170 4 Q169 -1 161 -1', INK, 8.6) +
+      line('M160 44 C172 40 174 18 170 4 Q169 -1 161 -1', '#FACC15', 4.6) +
+      dot(161, -1, 3.6, '#FB7185', 1.8) +
+      // Kubah helm kaca terbuka di atas telinga (telinga tetap terlihat utuh di avatar wajah).
+      shape('M78 44 C76 18 96 10 120 10 C144 10 164 18 162 44 Q120 55 78 44 Z', '#E0F2FE', 3.6) +
+      // Visor kaca biru laut mengilap berbingkai kuning.
+      shape('M84 36 C85 21 101 16 120 16 C139 16 155 21 156 36 Q120 44 84 36 Z', '#7DD3FC', 2.4) +
+      shape('M91 31 C94 22 108 19 124 20 C112 23 102 28 97 35 Z', '#FFFFFF', 0) +
+      shape('M88 49 Q120 58 152 49 Q150 58 120 64 Q90 58 88 49 Z', '#0EA5E9', 2.6) +
+      line('M90 50 Q120 59 150 50', '#FACC15', 2.4) +
+      // Lampu senter kuning di puncak helm.
+      '<rect x="110" y="5" width="20" height="10" rx="4.5" fill="#FACC15" stroke="#4B4146" stroke-width="2.4"/>' +
+      dot(120, 10, 3.2, '#FEF9C3', 1.4) +
+      // Penutup telinga helm kuning di kiri & kanan.
+      '<ellipse cx="80" cy="40" rx="4.6" ry="7.4" fill="#FACC15" stroke="#4B4146" stroke-width="2.2"/>' +
+      '<ellipse cx="160" cy="40" rx="4.6" ry="7.4" fill="#FACC15" stroke="#4B4146" stroke-width="2.2"/>' +
+      shine(103, 24, 5, 2, -24, '.75'),
+    body: body({
+      base: '#0EA5E9',
+      cuff: '#FACC15',
+      seam: '#0284C7',
+      hem: 'puff',
+      front:
+        // Tali harness biru tua-abu.
+        line('M92 171 Q95 190 97 210', '#1E293B', 5.8) +
+        line('M148 171 Q145 190 143 210', '#1E293B', 5.8) +
+        // Kerah cincin kuning di leher.
+        shape('M84 170 Q120 181 156 170 L153 177 Q120 187 87 177 Z', '#FACC15', 2.2) +
+        // Pengukur tekanan dada dengan jarum merah.
+        dot(120, 193, 9.5, '#F8FAFC', 2.2) +
+        dot(120, 193, 6.4, '#E0F2FE', 0) +
+        line('M120 193 L124 188', '#EF4444', 1.8) +
+        dot(120, 193, 1.5, INK, 0) +
+        // Sabuk pemberat gelap dengan gesper kuning.
+        shape('M54 205 Q120 213 186 205 L187 213 Q120 221 53 213 Z', '#1E293B', 2.2) +
+        '<rect x="113" y="205" width="14" height="9" rx="2.5" fill="#FACC15" stroke="#4B4146" stroke-width="1.8"/>',
+    }),
+    back:
+      // Tabung oksigen kembar kuning di kiri & kanan.
+      '<rect x="34" y="136" width="28" height="62" rx="13" fill="#FACC15" stroke="#4B4146" stroke-width="3.4"/>' +
+      '<rect x="35" y="162" width="26" height="8" fill="#0F172A"/>' +
+      '<rect x="44" y="127" width="8" height="10" rx="3" fill="#94A3B8" stroke="#4B4146" stroke-width="2.2"/>' +
+      '<rect x="178" y="136" width="28" height="62" rx="13" fill="#FACC15" stroke="#4B4146" stroke-width="3.4"/>' +
+      '<rect x="179" y="162" width="26" height="8" fill="#0F172A"/>' +
+      '<rect x="188" y="127" width="8" height="10" rx="3" fill="#94A3B8" stroke="#4B4146" stroke-width="2.2"/>' +
+      shine(42, 148, 3, 6, 0, '.6') +
+      shine(186, 148, 3, 6, 0, '.6'),
+    front:
+      '<circle cx="24" cy="108" r="5" fill="#E0F7FF" stroke="#38BDF8" stroke-width="1.6" class="aura-float"/>' +
+      '<circle cx="218" cy="96" r="6" fill="#E0F7FF" stroke="#38BDF8" stroke-width="1.6" class="aura-float-b"/>' +
+      '<circle cx="210" cy="154" r="3.8" fill="#E0F7FF" stroke="#38BDF8" stroke-width="1.4" class="aura-float-c"/>',
   },
 
   // 10. Putri Sakura (Langka · 600): tiara bunga sakura mekar berdaun & pita; gaun furisode kelopak lebar + pita obi & lengan kipas raksasa.

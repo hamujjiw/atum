@@ -1,5 +1,7 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import type { PointerEvent } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CatLook } from '@/domain/catLook'
+import type { SetId } from '@/domain/costume'
 import type { CatExpression, CatFacing, CatMood, CatReaction, MascotId } from '@/domain/mascot'
 import { reducedMotion } from '@/lib/motion'
 import {
@@ -10,6 +12,21 @@ import {
   withFaceHalo,
   type CatPalette,
 } from './catExpressions'
+import {
+  buildGarmentBody,
+  f,
+  f2,
+  INK,
+  makeBodySilhouette,
+  renderSleevePair,
+  RL,
+  scopeSvgIds,
+} from './costumes25d/helpers'
+import {
+  DEFAULT_COSTUME_VIEWBOX,
+  type Costume25DContext,
+  type Costume25DEntry,
+} from './costumes25d/types'
 import styles from './CatRig.module.css'
 
 export interface CatRig2DProps {
@@ -23,6 +40,63 @@ export interface CatRig2DProps {
   talking?: boolean
   look?: CatLook | null
   headband?: boolean
+  wear?: SetId | null
+  costume?: Costume25DEntry | null
+  interactive?: boolean
+  yawDeg?: number
+  petSignal?: number
+}
+
+const DEFAULT_PAT_COLORS: readonly [string, string, string] = ['#F48C94', '#F5C451', '#F7A8B8']
+
+interface PatParticle {
+  born: number
+  life: number
+  x: number
+  y: number
+  vx: number
+  vy: number
+  kind: 'heart' | 'spark'
+  color: string
+  scale: number
+}
+
+function readNightTheme(): boolean {
+  if (typeof document === 'undefined') return false
+  const theme = document.documentElement.dataset.theme
+  if (theme === 'dark') return true
+  if (theme === 'light') return false
+  return (
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+  )
+}
+
+const COSTUME_SLOTS = [
+  'new-aura-bg',
+  'new-aura-floor',
+  'new-orbit-back',
+  'new-back',
+  'new-arm-ol',
+  'new-body-ol',
+  'slot-hood-back-ol',
+  'new-arm-far',
+  'new-body-under',
+  'new-body',
+  'new-arm-near',
+  'new-head-back',
+  'new-head-band',
+  'new-head-front',
+  'new-collar-front',
+  'new-orbit-front',
+] as const
+
+const SLOT_MARKER_CLASS: Partial<Record<string, string>> = {
+  'new-head-front': 'set-head',
+  'new-body': 'set-body',
+  'new-back': 'set-back',
+  'new-aura-bg': 'set-aura',
+  'new-orbit-front': 'set-front',
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
@@ -133,6 +207,9 @@ function buildEarFlat2D(
   const hasPink = side < 0 ? palette.earInL : palette.earInR
   const innerOp = hasPink ? smoothstep(frontDot, 0.02, 0.28) : 0
 
+  const iInner = folded
+    ? proj(side * lerp(45.5, 49.0, d), lerp(71.2, 74.8, d) + Math.abs(s) * 2.5, lerp(13.0, 12.0, d))
+    : proj(side * lerp(34.1, 36.8, d), lerp(61.6, 64.5, d) + Math.abs(s) * 4.5, lerp(16.5, 16.0, d))
   let innerPath = ''
   if (innerOp > 0.01) {
     const iOuter = folded
@@ -149,17 +226,6 @@ function buildEarFlat2D(
           lerp(51.4, 57.5, d) + perk * 8.5,
           lerp(9.0, 8.5, d),
         )
-    const iInner = folded
-      ? proj(
-          side * lerp(45.5, 49.0, d),
-          lerp(71.2, 74.8, d) + Math.abs(s) * 2.5,
-          lerp(13.0, 12.0, d),
-        )
-      : proj(
-          side * lerp(34.1, 36.8, d),
-          lerp(61.6, 64.5, d) + Math.abs(s) * 4.5,
-          lerp(16.5, 16.0, d),
-        )
     const iRound = folded ? 0.72 : 0.85
     const iTLx = lerp(iOuter.x, iTip.x, iRound)
     const iTLy = lerp(iOuter.y, iTip.y, iRound)
@@ -172,6 +238,10 @@ function buildEarFlat2D(
     outerPath,
     innerPath,
     innerOp,
+    tip: { x: tip.x, y: tip.y },
+    ptL: { x: ptL.x, y: ptL.y },
+    ptR: { x: ptR.x, y: ptR.y },
+    iI: { x: iInner.x, y: iInner.y },
     earFill: side < 0 ? palette.earL : palette.earR,
     earZ: -bc.x * s + bc.z * c,
   }
@@ -363,10 +433,17 @@ export function CatRig2D({
   talking = false,
   look = null,
   headband = false,
+  wear = null,
+  costume = null,
+  interactive = false,
+  yawDeg,
+  petSignal,
 }: CatRig2DProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const uid = `c2d${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const svgRef = useRef<SVGSVGElement>(null)
   const visibleRef = useRef(true)
+  const nightRef = useRef(false)
+  const drawRef = useRef<((dt: number) => void) | null>(null)
   const [motionReduced, setMotionReduced] = useState(reducedMotion)
 
   useEffect(() => {
@@ -382,21 +459,214 @@ export function CatRig2D({
     return () => query.removeListener(onChange)
   }, [])
 
+  useEffect(() => {
+    if (!costume || typeof document === 'undefined') {
+      nightRef.current = false
+      return
+    }
+    const sync = () => {
+      const next = readNightTheme()
+      if (nightRef.current !== next) {
+        nightRef.current = next
+        drawRef.current?.(0)
+      }
+    }
+    nightRef.current = readNightTheme()
+    const observer = typeof MutationObserver !== 'undefined' ? new MutationObserver(sync) : null
+    observer?.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+    const query =
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-color-scheme: dark)')
+        : null
+    query?.addEventListener?.('change', sync)
+    return () => {
+      observer?.disconnect()
+      query?.removeEventListener?.('change', sync)
+    }
+  }, [costume])
+
   const palette = useMemo(() => resolvePalette(mascot, look), [mascot, look])
   const activeExpr = expression ?? defaultExpressionOf(mood, reaction)
+  const scopedDefs = useMemo(
+    () => (costume?.defs ? scopeSvgIds(costume.defs, uid) : ''),
+    [costume, uid],
+  )
 
   const animRef = useRef({
     t: 0,
     smoothYaw: 0,
+    prevYaw: 0,
     smoothPitch: 0,
     smoothDroopL: EXPR_META[activeExpr].earBias,
     smoothDroopR: activeExpr === 'dizzy' ? -0.15 : EXPR_META[activeExpr].earBias,
+    hatLagX: 0,
+    hatVelX: 0,
+    hatLagY: 0,
+    hatVelY: 0,
+    hatLagRot: 0,
+    hatVelRot: 0,
+    propAng: 0,
+    propVel: 0,
+    backLagX: 0,
+    backVelX: 0,
+    patStart: 0,
+    patUntil: 0,
+    patSign: 1,
+    surgeStart: -9999,
+    fxParticles: [] as PatParticle[],
   })
+
+  const interRef = useRef({
+    pointerActive: false,
+    pointerId: -1,
+    pointerType: 'mouse',
+    dragging: false,
+    moved: false,
+    startX: 0,
+    startY: 0,
+    startYaw: 0,
+    dragYaw: 0,
+    dragPitch: 0,
+  })
+
+  const triggerPat = useCallback(() => {
+    if (still || motionReduced) return
+    const now = performance.now()
+    const anim = animRef.current
+    anim.patStart = now
+    anim.patUntil = now + 1150
+    anim.patSign *= -1
+    anim.surgeStart = now
+    anim.hatVelY -= 115
+    anim.hatVelRot += anim.patSign * 74
+    anim.propVel += anim.patSign * 205
+    anim.backVelX -= anim.patSign * 28
+    const colors = costume?.patColors ?? DEFAULT_PAT_COLORS
+    for (let i = 0; i < 3; i++) {
+      anim.fxParticles.push({
+        born: now + i * 72,
+        life: 810,
+        x: 120 + (i - 1) * 46,
+        y: 12 + (i === 1 ? -12 : 8),
+        vx: (i - 1) * 13,
+        vy: -26,
+        kind: i === 1 ? 'spark' : 'heart',
+        color: colors[i] ?? DEFAULT_PAT_COLORS[0],
+        scale: i === 1 ? 0.9 : 0.82,
+      })
+    }
+  }, [still, motionReduced, costume])
+
+  const prevPetSignalRef = useRef<number | undefined>(petSignal)
+  useEffect(() => {
+    if (petSignal !== undefined && petSignal > 0 && petSignal !== prevPetSignalRef.current) {
+      triggerPat()
+    }
+    prevPetSignalRef.current = petSignal
+  }, [petSignal, triggerPat])
+
+  const prevCostumeIdRef = useRef<SetId | null>(null)
+  useEffect(() => {
+    const nextId = costume?.id ?? null
+    if (interactive && !still && !motionReduced && nextId && prevCostumeIdRef.current !== nextId) {
+      if (prevCostumeIdRef.current !== null) {
+        const anim = animRef.current
+        anim.hatLagY = -5
+        anim.hatVelY = 0
+        anim.propVel += 110
+        anim.surgeStart = performance.now()
+      }
+    }
+    prevCostumeIdRef.current = nextId
+  }, [costume, interactive, still, motionReduced])
 
   // Reset fase reaksi saat mood/ekspresi berubah agar hentakan kaget/sorak terasa langsung.
   useEffect(() => {
     animRef.current.t = 0
   }, [mood, activeExpr, reaction])
+
+  const handlePointerDown = useCallback(
+    (e: PointerEvent<HTMLSpanElement>) => {
+      if (!interactive || e.button > 0) return
+      const inter = interRef.current
+      inter.pointerActive = true
+      inter.pointerId = e.pointerId
+      inter.pointerType = e.pointerType
+      inter.dragging = false
+      inter.moved = false
+      inter.startX = e.clientX
+      inter.startY = e.clientY
+      inter.startYaw = animRef.current.smoothYaw
+      if (e.pointerType === 'mouse') {
+        e.currentTarget.setPointerCapture?.(e.pointerId)
+      }
+    },
+    [interactive],
+  )
+
+  const handlePointerMove = useCallback(
+    (e: PointerEvent<HTMLSpanElement>) => {
+      const inter = interRef.current
+      if (!interactive || !inter.pointerActive || e.pointerId !== inter.pointerId) return
+      const dx = e.clientX - inter.startX
+      const dy = e.clientY - inter.startY
+      if (!inter.moved && Math.hypot(dx, dy) >= 6) inter.moved = true
+      if (!inter.dragging) {
+        if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+          inter.dragging = true
+          e.currentTarget.setPointerCapture?.(e.pointerId)
+        } else if (
+          inter.pointerType !== 'mouse' &&
+          Math.abs(dy) > 10 &&
+          Math.abs(dy) > Math.abs(dx) * 1.2
+        ) {
+          inter.pointerActive = false
+          return
+        }
+      }
+      if (!inter.dragging) return
+      inter.dragYaw = clamp(inter.startYaw + dx * 0.3, -18, 18)
+      inter.dragPitch = clamp(dy / 95, -0.45, 0.45)
+      if (still || motionReduced) drawRef.current?.(0)
+    },
+    [interactive, still, motionReduced],
+  )
+
+  const handlePointerUp = useCallback(
+    (e: PointerEvent<HTMLSpanElement>) => {
+      const inter = interRef.current
+      if (!interactive || !inter.pointerActive || e.pointerId !== inter.pointerId) return
+      const wasTap = !inter.moved
+      inter.pointerActive = false
+      inter.dragging = false
+      inter.dragPitch = 0
+      if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId)
+      }
+      if (wasTap) {
+        triggerPat()
+      } else if (still || motionReduced) {
+        inter.dragYaw = 0
+        drawRef.current?.(0)
+      }
+    },
+    [interactive, triggerPat, still, motionReduced],
+  )
+
+  const handlePointerCancel = useCallback((e: PointerEvent<HTMLSpanElement>) => {
+    const inter = interRef.current
+    if (!inter.pointerActive || e.pointerId !== inter.pointerId) return
+    inter.pointerActive = false
+    inter.dragging = false
+    inter.moved = false
+    inter.dragPitch = 0
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId)
+    }
+  }, [])
 
   useEffect(() => {
     const svg = svgRef.current
@@ -406,6 +676,10 @@ export function CatRig2D({
     for (const el of svg.querySelectorAll<SVGElement>('[data-s]')) {
       const key = el.getAttribute('data-s')
       if (key) nodes.set(key, el)
+    }
+    const clipNodes = new Map<string, SVGElement>()
+    for (const el of svg.querySelectorAll<SVGElement>('[data-s="costume-defs"] [id]')) {
+      if (el.id) clipNodes.set(el.id, el)
     }
     const q = (slot: string) => nodes.get(slot) ?? null
     const prevHtml = new Map<string, string>()
@@ -417,17 +691,47 @@ export function CatRig2D({
         prevHtml.set(slot, html)
       }
     }
+    const setScopedHtml = (slot: string, rawHtml: string) => {
+      if (prevHtml.get(slot) === rawHtml) return
+      const el = q(slot)
+      if (el) {
+        el.innerHTML = rawHtml ? scopeSvgIds(rawHtml, uid) : ''
+        const marker = SLOT_MARKER_CLASS[slot]
+        if (marker) el.classList.toggle(marker, Boolean(rawHtml))
+        prevHtml.set(slot, rawHtml)
+      }
+    }
     const armClipId = `${uid}-arm-clip`
     const earClip0 = `${uid}-ear-clip-0`
     const earClip1 = `${uid}-ear-clip-1`
+    const calm = still || motionReduced
+    if (costume) nightRef.current = readNightTheme()
 
     const drawFrame = (dt: number) => {
       const anim = animRef.current
-      anim.t += dt
+      const inter = interRef.current
+      const now = typeof performance !== 'undefined' ? performance.now() : 0
+      if (calm) {
+        anim.t = 0
+      } else {
+        anim.t += dt
+      }
       const t = anim.t
+      const at = calm ? 0 : t
       const pal = palette
-      const eMeta = EXPR_META[activeExpr]
-      const breath = Math.sin(t * 1.85)
+      const patActive = !calm && now < anim.patUntil
+      const patElapsed = patActive ? (now - anim.patStart) / 1000 : 0
+      const patEnv = patActive
+        ? Math.sin(clamp((anim.patUntil - now) / 260, 0, 1) * Math.PI * 0.5)
+        : 0
+      const surgeAge = (now - anim.surgeStart) / 1000
+      const surgeEnv =
+        !calm && surgeAge >= 0 && surgeAge < 1.1
+          ? Math.sin((1 - surgeAge / 1.1) * Math.PI * 0.5)
+          : 0
+      const frameExpr = patActive ? 'happy' : activeExpr
+      const eMeta = EXPR_META[frameExpr]
+      const breath = calm ? 0 : Math.sin(t * 1.85)
 
       let baseYaw = facing === 'right' ? 22 : facing === 'left' ? -22 : 0
       let basePitch = 0
@@ -458,8 +762,14 @@ export function CatRig2D({
       let forceChinLine = 0
 
       if (mood === 'idle') {
-        animYaw = facing === 'front' ? Math.sin(t * 0.72) * 8 : Math.sin(t * 0.72) * 3
-        animPitch = Math.sin(t * 0.52 + 0.8) * 0.08
+        animYaw = calm
+          ? 0
+          : facing === 'front'
+            ? interactive
+              ? 0
+              : Math.sin(t * 0.72) * 8
+            : Math.sin(t * 0.72) * 3
+        animPitch = calm ? 0 : Math.sin(t * 0.52 + 0.8) * 0.08
         wholeSx = 1 + breath * 0.015
         wholeSy = 1 - breath * 0.017
         headYOff = breath * 1.1
@@ -648,14 +958,67 @@ export function CatRig2D({
         tailDroop = -8
       }
 
+      if (patActive) {
+        headTilt += patEnv * anim.patSign * 5.5
+        headYOff -= patEnv * 1.2
+        tailWagSpeed = Math.max(tailWagSpeed, 10)
+        tailWagAmp = Math.max(tailWagAmp, 9)
+        if (patElapsed < 0.56) {
+          const u = patElapsed / 0.56
+          if (u < 0.2) {
+            const k = Math.sin((u / 0.2) * Math.PI * 0.5)
+            wholeSx *= 1 + k * 0.06
+            wholeSy *= 1 - k * 0.06
+          } else {
+            const k = Math.sin(((u - 0.2) / 0.8) * Math.PI)
+            jumpY -= k * 12
+            wholeSx *= 1 - k * 0.04
+            wholeSy *= 1 + k * 0.05
+          }
+        }
+      }
+
       // Batasi sudut yaw murni di rentang ilustrasi 2D anime alami (±34°), tidak pernah terasa seperti 3D!
-      const targetYaw = clamp(baseYaw + animYaw, -34, 34)
-      const targetPitch = clamp(basePitch + animPitch, -0.55, 0.58)
-      const rate = dt === 0 ? 1 : 0.16
+      const targetYaw =
+        interactive && inter.dragging
+          ? inter.dragYaw
+          : yawDeg !== undefined
+            ? clamp(yawDeg, -34, 34)
+            : calm
+              ? baseYaw
+              : clamp(baseYaw + animYaw, -34, 34)
+      const targetPitch = inter.dragging
+        ? inter.dragPitch
+        : calm
+          ? basePitch
+          : clamp(basePitch + animPitch, -0.55, 0.58)
+      const rate = dt === 0 ? 1 : inter.dragging ? 0.45 : 0.16
       anim.smoothYaw = lerp(anim.smoothYaw, targetYaw, rate)
       anim.smoothPitch = lerp(anim.smoothPitch, targetPitch, rate)
       anim.smoothDroopL = lerp(anim.smoothDroopL, targetDroopL, rate)
       anim.smoothDroopR = lerp(anim.smoothDroopR, targetDroopR, rate)
+
+      if (!costume || calm || dt <= 0) {
+        anim.prevYaw = anim.smoothYaw
+        anim.hatLagX = anim.hatVelX = 0
+        anim.hatLagY = anim.hatVelY = 0
+        anim.hatLagRot = anim.hatVelRot = 0
+        anim.propAng = anim.propVel = 0
+        anim.backLagX = anim.backVelX = 0
+      } else {
+        const yawRate = clamp((anim.smoothYaw - anim.prevYaw) / dt, -260, 260)
+        anim.prevYaw = anim.smoothYaw
+        anim.hatVelX += (-yawRate * 0.045 - anim.hatLagX * 145 - anim.hatVelX * 14) * dt
+        anim.hatLagX = clamp(anim.hatLagX + anim.hatVelX * dt, -8, 8)
+        anim.hatVelY += (-anim.hatLagY * 180 - anim.hatVelY * 13) * dt
+        anim.hatLagY = clamp(anim.hatLagY + anim.hatVelY * dt, -14, 7)
+        anim.hatVelRot += (-yawRate * 0.1 - anim.hatLagRot * 150 - anim.hatVelRot * 12) * dt
+        anim.hatLagRot = clamp(anim.hatLagRot + anim.hatVelRot * dt, -14, 14)
+        anim.propVel += (-yawRate * 0.2 - anim.propAng * 95 - anim.propVel * 8) * dt
+        anim.propAng = clamp(anim.propAng + anim.propVel * dt, -26, 26)
+        anim.backVelX += (-yawRate * 0.08 - anim.backLagX * 95 - anim.backVelX * 10) * dt
+        anim.backLagX = clamp(anim.backLagX + anim.backVelX * dt, -14, 14)
+      }
 
       const rad = (anim.smoothYaw * Math.PI) / 180
       const s = Math.sin(rad)
@@ -699,13 +1062,31 @@ export function CatRig2D({
       const fR2 = bR - 13.8 + footRXOff
       const bodyD = `M${bL.toFixed(1)} 160C${(bL - 4).toFixed(1)} 193 ${(bL - 1.6 + footLXOff * 0.5).toFixed(1)} ${(footLY - 2).toFixed(1)} ${fL1.toFixed(1)} ${footLY.toFixed(1)}Q${((fL1 + fL2) * 0.5).toFixed(1)} ${(footLY + (220 - footLY) * 0.18).toFixed(1)} ${fL2.toFixed(1)} ${(footLY - (220 - footLY) * 0.1).toFixed(1)}Q${footArchX.toFixed(1)} ${footArchY.toFixed(1)} ${fR1.toFixed(1)} ${(footRY - (220 - footRY) * 0.1).toFixed(1)}Q${((fR1 + fR2) * 0.5).toFixed(1)} ${(footRY + (220 - footRY) * 0.18).toFixed(1)} ${fR2.toFixed(1)} ${footRY.toFixed(1)}C${(bR + 1.6 + footRXOff * 0.5).toFixed(1)} ${(footRY - 2).toFixed(1)} ${(bR + 4).toFixed(1)} 193 ${bR.toFixed(1)} 160Z`
 
-      q('ol-body')?.setAttribute('d', bodyD)
+      const hideBody = Boolean(costume?.hideBody)
+      const bodyDisplay = hideBody ? 'none' : ''
+      const olBody = q('ol-body')
+      if (olBody) {
+        olBody.setAttribute('d', bodyD)
+        if (hideBody) olBody.setAttribute('display', 'none')
+        else olBody.removeAttribute('display')
+      }
       const fillBody = q('fill-body')
       if (fillBody) {
         fillBody.setAttribute('d', bodyD)
         fillBody.setAttribute('fill', pal.fur)
+        if (hideBody) fillBody.setAttribute('display', 'none')
+        else fillBody.removeAttribute('display')
       }
       q('body-clip-path')?.setAttribute('d', bodyD)
+      if (bodyDisplay) {
+        q('belly')?.setAttribute('display', bodyDisplay)
+        q('body-markings')?.setAttribute('display', bodyDisplay)
+        q('neck-shadow')?.setAttribute('display', bodyDisplay)
+      } else {
+        q('belly')?.removeAttribute('display')
+        q('body-markings')?.removeAttribute('display')
+        q('neck-shadow')?.removeAttribute('display')
+      }
 
       // Bayangan cel datar pemisah kepala dan badan (tanpa gradasi 3D!)
       const neckShadow = q('neck-shadow')
@@ -757,62 +1138,71 @@ export function CatRig2D({
       const { headM, bodyM } = renderMarkings(pal, s, c, hCx, headYOff, pitchPx)
       setHtml('head-markings', headM)
       setHtml('body-markings', bodyM)
+      const hasCoat = pal.pattern !== 'asli' && pal.pattern !== 'polos'
+      q('head-markings')?.classList.toggle('coat', hasCoat && Boolean(headM))
+      q('body-markings')?.classList.toggle('coat', hasCoat && Boolean(bodyM))
 
       // 2. Telinga segitiga datar khas Atum (miring lembut maks ~14° saat nangis!)
-      const ears = [
-        {
-          idx: 0,
-          clipId: earClip0,
-          ...buildEarFlat2D(
-            -1,
-            s,
-            c,
-            cheekShift,
-            pitchPx,
-            headYOff,
-            anim.smoothDroopL,
-            earTwitchL,
-            pal,
-          ),
-        },
-        {
-          idx: 1,
-          clipId: earClip1,
-          ...buildEarFlat2D(
-            1,
-            s,
-            c,
-            cheekShift,
-            pitchPx,
-            headYOff,
-            anim.smoothDroopR,
-            earTwitchR,
-            pal,
-          ),
-        },
-      ]
+      const earsMode = costume?.ears ?? 'show'
+      const sortedEars =
+        earsMode === 'hide'
+          ? []
+          : [
+              {
+                idx: 0 as const,
+                side: -1 as const,
+                clipId: earClip0,
+                ...buildEarFlat2D(
+                  -1,
+                  s,
+                  c,
+                  cheekShift,
+                  pitchPx,
+                  headYOff,
+                  anim.smoothDroopL,
+                  earTwitchL,
+                  pal,
+                ),
+              },
+              {
+                idx: 1 as const,
+                side: 1 as const,
+                clipId: earClip1,
+                ...buildEarFlat2D(
+                  1,
+                  s,
+                  c,
+                  cheekShift,
+                  pitchPx,
+                  headYOff,
+                  anim.smoothDroopR,
+                  earTwitchR,
+                  pal,
+                ),
+              },
+            ].sort((a, b) => a.earZ - b.earZ)
       let olEars = ''
       let backEars = ''
       let frontEars = ''
-      ears
-        .sort((a, b) => a.earZ - b.earZ)
-        .forEach((er) => {
-          q(`ear-clip-path-${er.idx}`)?.setAttribute('d', er.outerPath)
-          olEars += `<path d="${er.outerPath}" fill="none" stroke="#4B4146" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" />`
+      sortedEars.forEach((er) => {
+        q(`ear-clip-path-${er.idx}`)?.setAttribute('d', er.outerPath)
+        olEars += `<path d="${er.outerPath}" fill="none" stroke="#4B4146" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" />`
+        if (earsMode === 'show') {
           const fillG = `<g>
             <path d="${er.outerPath}" fill="${er.earFill}" />
             ${er.innerOp > 0.01 ? `<g clip-path="url(#${er.clipId})"><path d="${er.innerPath}" fill="#F4B5C0" opacity="${er.innerOp.toFixed(2)}" /></g>` : ''}
           </g>`
           if (er.earZ < 4) backEars += fillG
           else frontEars += fillG
-        })
+        }
+      })
       setHtml('ol-ears-slot', olEars)
       setHtml('fill-ears-back-slot', backEars)
       setHtml('fill-ears-front-slot', frontEars)
 
       // Jambul ahoge Miko + hachimaki headband bila dipakai
       let topExtras = ''
-      if (pal.ahoge) {
+      if (pal.ahoge && earsMode !== 'hide' && !costume?.hideAhoge) {
         const ax = hCx + 2 * c + 4 * s
         const ay = hTop + 1
         const sway = Math.sin(t * 2.8) * 3 + wholeTilt * 0.7
@@ -868,9 +1258,9 @@ export function CatRig2D({
       const useCssTalk = talking && !reaction
       const face = buildFaceParts({
         palette: pal,
-        expr: activeExpr,
+        expr: frameExpr,
         talking: false,
-        t,
+        t: at,
         s,
         pitch: anim.smoothPitch,
         absS,
@@ -932,131 +1322,336 @@ export function CatRig2D({
 
       const headTf = Math.abs(headTilt) > 0.05 ? `rotate(${headTilt.toFixed(2)} 120 174)` : ''
       q('layer-head')?.setAttribute('transform', headTf)
-      q('ol-head')?.setAttribute('transform', headTf)
-      q('ol-ears-slot')?.setAttribute('transform', headTf)
+      q('ol-head-wrap')?.setAttribute('transform', headTf)
+      q('head-back-wrap')?.setAttribute('transform', headTf)
 
-      // 4. Lengan (termasuk pompa lari depan-belakang & angkat sorak/sapa jelas di depan tepi pipi!)
-      const armSpecs: Array<{ side: -1 | 1; az: number; lift: number; runPh: number }> = [
-        { side: -1, az: -88, lift: armLiftL, runPh: armRunPhaseL },
-        { side: 1, az: 88, lift: armLiftR, runPh: armRunPhaseR },
-      ]
-      let olFarArm = ''
-      let fillFarArm = ''
-      let olNearArm = ''
-      let frontArm = ''
-      for (const sp of armSpecs) {
-        let ax: number
-        let ay: number
-        let az: number
-        let rot: number
-        let stripeShift: number
-        let raised: boolean
+      const hoverAmp = costume?.hover ?? 0
+      const hoverY = hoverAmp && !calm ? Math.sin(t * 2.0) * hoverAmp - 4 : 0
+      const totalJumpY = jumpY + hoverY
+      const shSc = clamp(1 + totalJumpY * 0.012, 0.72, 1.08)
 
-        if (mood === 'walk') {
-          const lx = sp.side * 43
-          const lz = sp.runPh * 24
-          ax = 120 + lx * c + lz * s
-          az = (-lx * s + lz * c) / 45
-          ay = 180 - Math.abs(sp.runPh) * 5.2 + (sp.runPh > 0 ? -2.2 * sp.runPh : 0)
-          const sidePump = -sp.runPh * 90 * Math.sign(s || 1) * smoothstep(absS, 0.12, 0.55)
-          const frontPump =
-            -sp.side *
-            (Math.max(0, sp.runPh) * 66 - Math.max(0, -sp.runPh) * 16) *
-            (1 - smoothstep(absS, 0.15, 0.65))
-          const aBase = rad + (sp.az * Math.PI) / 180
-          rot = -Math.sin(aBase) * 24 * (1 - absS * 0.6) + sidePump + frontPump
-          stripeShift = Math.sin(aBase) * 4.5
-          raised = true
+      // 4. Lengan & lapisan kostum 2.5D
+      let costumeUsesArms = Boolean(costume?.hideArms || costume?.sleeve)
+      const night = nightRef.current
+
+      if (costume) {
+        const frontShift = s * 28
+        const frontScaleX = Math.max(0.74, Math.pow(Math.max(0, c), 0.72))
+        const headScaleX = 1 - 0.11 * absS
+        const shoulderHalf = (costume.sleeve?.shoulderBase ?? 46) * (1 - 0.11 * absS)
+        const shadeSide: -1 | 1 = s >= 0 ? -1 : 1
+        const rimX1 = shadeSide < 0 ? 40 : 200
+        const rimX2 = shadeSide < 0 ? 84 + absS * 26 : 156 - absS * 26
+        const neckD = makeHeadPath(7.5 + pitchPx * 0.16)
+        const ctx: Costume25DContext = {
+          t,
+          at,
+          dt,
+          s,
+          c,
+          absS,
+          yawRad: rad,
+          hCx,
+          headRx,
+          hTop,
+          hBot,
+          hMid,
+          headYOff,
+          headScaleX,
+          frontShift,
+          frontScaleX,
+          shoulderHalf,
+          bodyD,
+          bodyYOff: 0,
+          cheekShift,
+          pitchPx,
+          breath,
+          shadeSide,
+          rimX1,
+          rimX2,
+          neckD,
+          hatLagX: anim.hatLagX,
+          hatLagY: anim.hatLagY,
+          hatLagRot: anim.hatLagRot,
+          propAng: anim.propAng,
+          backLagX: anim.backLagX,
+          patActive,
+          patElapsed,
+          surgeEnv,
+          surgeAge,
+          shSc,
+          still,
+          night,
+          reducedMotion: motionReduced,
+          prefix: uid,
+          palette: pal,
+          ears: sortedEars,
+          armLiftL,
+          armLiftR,
+          makeHeadPath,
+          makeBodySil: (hemBase, shoulderDelta) =>
+            makeBodySilhouette(shoulderHalf, absS, hemBase, shoulderDelta),
+          buildBody: (sil, inner, shadeCol, opts) =>
+            buildGarmentBody(sil, inner, shadeCol, { neckD, shadeSide, rimX1, rimX2, absS }, opts),
+          f,
+          f2,
+          INK,
+          RL,
+        }
+        const slots = costume.render(ctx)
+
+        if (slots.bodyClip !== undefined) {
+          q('new-garment-clip-path')?.setAttribute('d', slots.bodyClip)
         } else {
-          const a = rad + (sp.az * Math.PI) / 180
-          const sinA = Math.sin(a)
-          az = Math.cos(a)
-          const sideSign = sinA < -0.05 ? -1 : sinA > 0.05 ? 1 : sp.az < 0 ? -1 : 1
-          raised = sp.lift > 30
-          ax = 120 + sinA * 43 + (raised ? sideSign * (5.5 * Math.abs(sinA) + 2.5) : 0)
-          ay = 181 + breath * 1.1 - Math.max(0, sp.lift) * 0.05
-          rot = -sinA * 38 + sinA * breath * 2.4 - sideSign * sp.lift
-          stripeShift = sinA * 4.5
+          q('new-garment-clip-path')?.setAttribute('d', '')
+        }
+        if (slots.clipPaths) {
+          for (const [key, d] of Object.entries(slots.clipPaths)) {
+            const fullId = key.startsWith(`${uid}-`) ? key : `${uid}-${key}`
+            clipNodes.get(fullId)?.setAttribute('d', d)
+          }
         }
 
-        const frontBlend = smoothstep(az, 0.16, 0.5)
-        if (mood === 'walk') {
-          if (az >= -0.08) {
-            olNearArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
-            frontArm += armMarkup(ax, ay, rot, stripeShift, false, 0.95, pal, sp.side, armClipId)
+        const bodyOl =
+          slots.bodyOl ??
+          (slots.bodyClip
+            ? `<path d="${slots.bodyClip}" fill="none" stroke="${INK}" stroke-width="7.2" ${RL}/>`
+            : '')
+        const hasSlotArms =
+          slots.armOl !== undefined || slots.armFar !== undefined || slots.armNear !== undefined
+        if (hasSlotArms) costumeUsesArms = true
+
+        let armOl = slots.armOl ?? ''
+        let armFar = slots.armFar ?? ''
+        let armNear = slots.armNear ?? ''
+        if (!hasSlotArms && !costume.hideArms && costume.sleeve) {
+          const rendered = renderSleevePair(
+            {
+              yawRad: rad,
+              s,
+              absS,
+              shoulderHalf,
+              breath,
+              patActive,
+              patElapsed,
+              armLiftL,
+              armLiftR,
+              palette: pal,
+            },
+            costume.sleeve,
+          )
+          armOl = rendered.armOl ?? ''
+          armFar = rendered.armFar ?? ''
+          armNear = rendered.armNear ?? ''
+        }
+
+        setScopedHtml('new-aura-bg', slots.aura ?? '')
+        setScopedHtml('new-aura-floor', slots.auraFloor ?? '')
+        setScopedHtml('new-orbit-back', slots.orbitBack ?? '')
+        setScopedHtml('new-back', slots.back ?? '')
+        setScopedHtml('new-arm-ol', armOl)
+        setScopedHtml('new-body-ol', bodyOl)
+        setScopedHtml('slot-hood-back-ol', slots.hoodBackOl ?? '')
+        setScopedHtml('new-arm-far', armFar)
+        setScopedHtml('new-body-under', slots.bodyUnder ?? '')
+        setScopedHtml('new-body', slots.bodyFront ?? '')
+        setScopedHtml('new-arm-near', armNear)
+        setScopedHtml('new-head-back', slots.headBack ?? '')
+        setScopedHtml('new-head-band', slots.headBand ?? '')
+        setScopedHtml('new-head-front', slots.headFront ?? '')
+        setScopedHtml('new-collar-front', slots.collarFront ?? '')
+        setScopedHtml('new-orbit-front', `${slots.orbitFront ?? ''}${slots.front ?? ''}`)
+
+        const hatShadow = q('hat-cast-shadow')
+        if (hatShadow) {
+          if (slots.hatCastShadow) {
+            hatShadow.setAttribute('d', slots.hatCastShadow.d)
+            hatShadow.setAttribute('fill', slots.hatCastShadow.fill ?? '#3B3540')
+            hatShadow.setAttribute('opacity', String(slots.hatCastShadow.opacity))
           } else {
+            hatShadow.setAttribute('opacity', '0')
+          }
+        }
+
+        const rimShade = q('head-rim-shade')
+        if (rimShade) {
+          if (absS > 0.08) {
+            const shSide = s > 0 ? hL - 8 : hR + 8
+            const inX = s > 0 ? hL + 22 * absS : hR - 22 * absS
+            rimShade.setAttribute(
+              'd',
+              `M${f(shSide)} 48 L${f(inX)} 48 Q${f(inX + (s > 0 ? -10 : 10))} 120 ${f(inX)} 188 L${f(shSide)} 188 Z`,
+            )
+            rimShade.setAttribute('fill', pal.shade)
+            rimShade.setAttribute('opacity', f2(absS * 0.15))
+          } else {
+            rimShade.setAttribute('opacity', '0')
+          }
+        }
+
+        const rimLight = q('head-rim-light')
+        if (rimLight) {
+          if (slots.headRimLight) {
+            rimLight.setAttribute('d', slots.headRimLight.d ?? headD)
+            rimLight.setAttribute('stroke', slots.headRimLight.stroke)
+            rimLight.setAttribute('stroke-width', String(slots.headRimLight.strokeWidth ?? 3.0))
+            if (slots.headRimLight.transform) {
+              rimLight.setAttribute('transform', slots.headRimLight.transform)
+            } else {
+              rimLight.removeAttribute('transform')
+            }
+            rimLight.setAttribute('opacity', String(slots.headRimLight.opacity))
+          } else {
+            rimLight.setAttribute('opacity', '0')
+          }
+        }
+      } else {
+        for (const slot of COSTUME_SLOTS) setScopedHtml(slot, '')
+        q('new-garment-clip-path')?.setAttribute('d', '')
+        q('hat-cast-shadow')?.setAttribute('opacity', '0')
+        q('head-rim-shade')?.setAttribute('opacity', '0')
+        q('head-rim-light')?.setAttribute('opacity', '0')
+      }
+
+      if (costumeUsesArms) {
+        setHtml('ol-arm-far-slot', '')
+        setHtml('ol-arm-near-slot', '')
+        setHtml('fill-arm-far-slot', '')
+        setHtml('layer-front-arm', '')
+      } else {
+        const armSpecs: Array<{ side: -1 | 1; az: number; lift: number; runPh: number }> = [
+          { side: -1, az: -88, lift: armLiftL, runPh: armRunPhaseL },
+          { side: 1, az: 88, lift: armLiftR, runPh: armRunPhaseR },
+        ]
+        let olFarArm = ''
+        let fillFarArm = ''
+        let olNearArm = ''
+        let frontArm = ''
+        for (const sp of armSpecs) {
+          let ax: number
+          let ay: number
+          let az: number
+          let rot: number
+          let stripeShift: number
+          let raised: boolean
+
+          if (mood === 'walk') {
+            const lx = sp.side * 43
+            const lz = sp.runPh * 24
+            ax = 120 + lx * c + lz * s
+            az = (-lx * s + lz * c) / 45
+            ay = 180 - Math.abs(sp.runPh) * 5.2 + (sp.runPh > 0 ? -2.2 * sp.runPh : 0)
+            const sidePump = -sp.runPh * 90 * Math.sign(s || 1) * smoothstep(absS, 0.12, 0.55)
+            const frontPump =
+              -sp.side *
+              (Math.max(0, sp.runPh) * 66 - Math.max(0, -sp.runPh) * 16) *
+              (1 - smoothstep(absS, 0.15, 0.65))
+            const aBase = rad + (sp.az * Math.PI) / 180
+            rot = -Math.sin(aBase) * 24 * (1 - absS * 0.6) + sidePump + frontPump
+            stripeShift = Math.sin(aBase) * 4.5
+            raised = true
+          } else {
+            const a = rad + (sp.az * Math.PI) / 180
+            const sinA = Math.sin(a)
+            az = Math.cos(a)
+            const sideSign = sinA < -0.05 ? -1 : sinA > 0.05 ? 1 : sp.az < 0 ? -1 : 1
+            raised = sp.lift > 30
+            ax = 120 + sinA * 43 + (raised ? sideSign * (5.5 * Math.abs(sinA) + 2.5) : 0)
+            ay = 181 + breath * 1.1 - Math.max(0, sp.lift) * 0.05
+            const patWave = patActive
+              ? -sp.side * (40 + Math.sin(patElapsed * 17 + (sp.side > 0 ? 0.5 : 0)) * 14)
+              : 0
+            rot = -sinA * 38 + sinA * breath * 2.4 - sideSign * sp.lift + patWave
+            stripeShift = sinA * 4.5
+          }
+
+          const frontBlend = smoothstep(az, 0.16, 0.5)
+          if (mood === 'walk') {
+            if (az >= -0.08) {
+              olNearArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
+              frontArm += armMarkup(ax, ay, rot, stripeShift, false, 0.95, pal, sp.side, armClipId)
+            } else {
+              olFarArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
+              fillFarArm += armMarkup(ax, ay, rot, stripeShift, false, 0, pal, sp.side, armClipId)
+            }
+          } else if (raised && az > -0.25) {
+            olNearArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
+            frontArm += armMarkup(
+              ax,
+              ay,
+              rot,
+              stripeShift,
+              false,
+              Math.max(0.95, frontBlend),
+              pal,
+              sp.side,
+              armClipId,
+            )
+          } else if (frontBlend > 0.02) {
+            if (az < 0.45)
+              olNearArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
+            frontArm += armMarkup(
+              ax,
+              ay,
+              rot,
+              stripeShift,
+              false,
+              frontBlend,
+              pal,
+              sp.side,
+              armClipId,
+            )
+          } else if (az < -0.22) {
             olFarArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
             fillFarArm += armMarkup(ax, ay, rot, stripeShift, false, 0, pal, sp.side, armClipId)
-          }
-        } else if (raised && az > -0.25) {
-          olNearArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
-          frontArm += armMarkup(
-            ax,
-            ay,
-            rot,
-            stripeShift,
-            false,
-            Math.max(0.95, frontBlend),
-            pal,
-            sp.side,
-            armClipId,
-          )
-        } else if (frontBlend > 0.02) {
-          if (az < 0.45)
+          } else {
             olNearArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
-          frontArm += armMarkup(
-            ax,
-            ay,
-            rot,
-            stripeShift,
-            false,
-            frontBlend,
-            pal,
-            sp.side,
-            armClipId,
-          )
-        } else if (az < -0.22) {
-          olFarArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
-          fillFarArm += armMarkup(ax, ay, rot, stripeShift, false, 0, pal, sp.side, armClipId)
-        } else {
-          olNearArm += armMarkup(ax, ay, rot, stripeShift, true, 0, pal, sp.side, armClipId)
-          fillFarArm += armMarkup(ax, ay, rot, stripeShift, false, 0, pal, sp.side, armClipId)
+            fillFarArm += armMarkup(ax, ay, rot, stripeShift, false, 0, pal, sp.side, armClipId)
+          }
         }
+        setHtml('ol-arm-far-slot', olFarArm)
+        setHtml('ol-arm-near-slot', olNearArm)
+        setHtml('fill-arm-far-slot', fillFarArm)
+        setHtml('layer-front-arm', frontArm)
       }
-      setHtml('ol-arm-far-slot', olFarArm)
-      setHtml('ol-arm-near-slot', olNearArm)
-      setHtml('fill-arm-far-slot', fillFarArm)
-      setHtml('layer-front-arm', frontArm)
 
       // 5. Ekor (panjang atau pendek bobtail sesuai CatLook!)
-      const tailWag = Math.sin(t * tailWagSpeed) * tailWagAmp
-      const tailWagY = Math.cos(t * tailWagSpeed) * (tailWagAmp * 0.35)
-      const projT = (lx: number, lz: number) => 120 + lx * c + lz * s
-      const fc = Math.pow(Math.max(0, c), 3)
-      if (pal.shortTail) {
-        const rx = projT(34, -22)
-        const tx = projT(54, -28) + tailWag * 0.35
-        const tailD = `M${rx.toFixed(1)} 208 Q${((rx + tx) * 0.5).toFixed(1)} 202 ${tx.toFixed(1)} ${(196 + tailWagY * 0.5).toFixed(1)}`
-        setHtml('layer-back-tail', tailMarkup(tailD, pal))
+      if (costume?.hideTail) {
+        setHtml('layer-back-tail', '')
       } else {
-        const rX = projT(0, -30)
-        const c1X = projT(48 + 18 * fc, -33) + tailWag * 0.3
-        const c2X = projT(62 + 24 * fc, -50) + tailWag * 0.7
-        const tipX = projT(60 + 26 * fc, -58) + tailWag
-        const tailD = `M${rX.toFixed(1)} 210 C${c1X.toFixed(1)} ${(212 + tailDroop * 0.25).toFixed(1)} ${c2X.toFixed(1)} ${(191 + tailDroop * 0.6).toFixed(1)} ${tipX.toFixed(1)} ${(167 + tailDroop + tailWagY).toFixed(1)}`
-        setHtml('layer-back-tail', tailMarkup(tailD, pal))
+        const tailWag = calm ? 0 : Math.sin(t * tailWagSpeed) * tailWagAmp
+        const tailWagY = calm ? 0 : Math.cos(t * tailWagSpeed) * (tailWagAmp * 0.35)
+        const projT = (lx: number, lz: number) => 120 + lx * c + lz * s
+        const fc = Math.pow(Math.max(0, c), 3)
+        if (pal.shortTail) {
+          const rx = projT(34, -22)
+          const tx = projT(54, -28) + tailWag * 0.35
+          const tailD = `M${rx.toFixed(1)} 208 Q${((rx + tx) * 0.5).toFixed(1)} 202 ${tx.toFixed(1)} ${(196 + tailWagY * 0.5).toFixed(1)}`
+          setHtml('layer-back-tail', tailMarkup(tailD, pal))
+        } else {
+          const rX = projT(0, -30)
+          const c1X = projT(48 + 18 * fc, -33) + tailWag * 0.3
+          const c2X = projT(62 + 24 * fc, -50) + tailWag * 0.7
+          const tipX = projT(60 + 26 * fc, -58) + tailWag
+          const tailD = `M${rX.toFixed(1)} 210 C${c1X.toFixed(1)} ${(212 + tailDroop * 0.25).toFixed(1)} ${c2X.toFixed(1)} ${(191 + tailDroop * 0.6).toFixed(1)} ${tipX.toFixed(1)} ${(167 + tailDroop + tailWagY).toFixed(1)}`
+          setHtml('layer-back-tail', tailMarkup(tailD, pal))
+        }
       }
 
       // 6. Transformasi tubuh & bayangan lantai
       q('whole')?.setAttribute(
         'transform',
-        `translate(120 ${(220 + jumpY).toFixed(1)}) rotate(${wholeTilt.toFixed(2)}) scale(${wholeSx.toFixed(3)} ${wholeSy.toFixed(3)}) translate(-120 -220)`,
+        `translate(120 ${(220 + totalJumpY).toFixed(1)}) rotate(${wholeTilt.toFixed(2)}) scale(${wholeSx.toFixed(3)} ${wholeSy.toFixed(3)}) translate(-120 -220)`,
       )
       const shadow = q('shadow')
       if (shadow) {
-        const shScale = Math.max(0.66, 1 + jumpY * 0.015)
+        const shScale = costume ? shSc : Math.max(0.66, 1 + totalJumpY * 0.015)
         shadow.setAttribute('rx', (55 * (1 - 0.12 * absS) * shScale).toFixed(1))
-        shadow.setAttribute('opacity', (0.12 * shScale).toFixed(2))
+        shadow.setAttribute('fill', costume && night ? '#04040C' : '#1F2430')
+        shadow.setAttribute(
+          'opacity',
+          costume?.hideShadow ? '0' : ((costume && night ? 0.42 : 0.12) * shScale).toFixed(2),
+        )
       }
 
       // 7. Aksen ekspresi anime 2D datar
@@ -1121,8 +1716,29 @@ export function CatRig2D({
 
       setHtml('fx-air', fxAir)
       setHtml('fx-ground', fxGround)
+
+      let fxPatHtml = ''
+      for (let i = anim.fxParticles.length - 1; i >= 0; i--) {
+        const p = anim.fxParticles[i]!
+        const age = now - p.born
+        if (age < 0) continue
+        if (age >= p.life) {
+          anim.fxParticles.splice(i, 1)
+          continue
+        }
+        const u = age / p.life
+        const sec = age / 1000
+        const op = u < 0.18 ? u / 0.18 : 1 - (u - 0.18) / 0.82
+        const sc = p.scale * (0.7 + 0.45 * Math.sin(Math.min(1, u * 1.4) * Math.PI * 0.5))
+        fxPatHtml +=
+          p.kind === 'heart'
+            ? `<path d="M0 4.5S-5.5 1-5.5-2.2A2.9 2.9 0 0 1 0-3.9 2.9 2.9 0 0 1 5.5-2.2C5.5 1 0 4.5 0 4.5Z" fill="${p.color}" opacity="${f2(op)}" transform="translate(${f(p.x + p.vx * sec)} ${f(p.y + p.vy * sec)}) scale(${f2(sc)})"/>`
+            : `<path d="M0-7Q1.8-1.8 7 0Q1.8 1.8 0 7Q-1.8 1.8-7 0Q-1.8-1.8 0-7Z" fill="${p.color}" opacity="${f2(op)}" transform="translate(${f(p.x + p.vx * sec)} ${f(p.y + p.vy * sec)}) scale(${f2(sc)})"/>`
+      }
+      setHtml('fx-pat', fxPatHtml)
     }
 
+    drawRef.current = drawFrame
     // Gambar frame awal segera supaya tidak pernah berkedip kosong!
     drawFrame(0)
 
@@ -1132,8 +1748,11 @@ export function CatRig2D({
       reaction === 'correct' ||
       reaction === 'wrong' ||
       reaction === 'combo'
-    )
-      return
+    ) {
+      return () => {
+        if (drawRef.current === drawFrame) drawRef.current = null
+      }
+    }
 
     let observer: IntersectionObserver | null = null
     if (typeof IntersectionObserver !== 'undefined') {
@@ -1164,6 +1783,7 @@ export function CatRig2D({
     return () => {
       cancelAnimationFrame(raf)
       observer?.disconnect()
+      if (drawRef.current === drawFrame) drawRef.current = null
     }
   }, [
     uid,
@@ -1177,13 +1797,18 @@ export function CatRig2D({
     talking,
     headband,
     palette,
+    costume,
+    interactive,
+    yawDeg,
   ])
 
   const headClipId = `${uid}-head-clip`
   const bodyClipId = `${uid}-body-clip`
+  const garmentClipId = `${uid}-new-garment-clip`
   const armClipId = `${uid}-arm-clip`
   const earClip0 = `${uid}-ear-clip-0`
   const earClip1 = `${uid}-ear-clip-1`
+  const viewBox = costume?.viewBox ?? DEFAULT_COSTUME_VIEWBOX
 
   return (
     <span
@@ -1194,17 +1819,19 @@ export function CatRig2D({
       data-reaction={reaction}
       data-still={still || undefined}
       data-talking={talking || undefined}
+      data-wear={wear ?? undefined}
+      data-costume={costume ? costume.id : undefined}
+      data-interactive={interactive || undefined}
       data-engine="2d"
       role={alt ? 'img' : undefined}
       aria-label={alt || undefined}
       aria-hidden={alt ? undefined : true}
+      onPointerDown={interactive ? handlePointerDown : undefined}
+      onPointerMove={interactive ? handlePointerMove : undefined}
+      onPointerUp={interactive ? handlePointerUp : undefined}
+      onPointerCancel={interactive ? handlePointerCancel : undefined}
     >
-      <svg
-        ref={svgRef}
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="-22.9 -43.4 285.7 285.7"
-        className="rig-svg"
-      >
+      <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} className="rig-svg">
         <defs>
           <clipPath id={headClipId}>
             <path
@@ -1218,6 +1845,9 @@ export function CatRig2D({
               d="M74 160C70 193 72.4 218 87.8 220L112.6 220Q120 208 127.4 220L152.2 220C167.6 218 170 193 166 160Z"
             />
           </clipPath>
+          <clipPath id={garmentClipId}>
+            <path data-s="new-garment-clip-path" d="" />
+          </clipPath>
           <clipPath id={armClipId}>
             <path d="M-8.5 -4C-10 7 -9.5 12 -9 11A9 9 0 0 0 9 11C9.5 12 10 7 8.5 -4A8.5 8.5 0 0 0 -8.5 -4Z" />
           </clipPath>
@@ -1228,16 +1858,27 @@ export function CatRig2D({
             <path data-s="ear-clip-path-1" d="" />
           </clipPath>
         </defs>
+        <defs
+          key={costume?.id ?? 'none'}
+          data-s="costume-defs"
+          dangerouslySetInnerHTML={scopedDefs ? { __html: scopedDefs } : undefined}
+        />
 
+        <g data-s="new-aura-bg" />
+        <g data-s="new-aura-floor" />
+        <g data-s="new-orbit-back" />
         <ellipse data-s="shadow" cx="120" cy="223" rx="55.2" ry="5" fill="#1F2430" opacity="0.12" />
         <g data-s="fx-ground" />
 
         <g className="whole">
           <g data-s="whole">
+            <g data-s="new-back" />
             <g data-s="layer-back-tail" />
 
             <g>
               <g data-s="ol-arm-far-slot" />
+              <g data-s="new-arm-ol" />
+              <g data-s="new-body-ol" />
               <path
                 data-s="ol-body"
                 fill="none"
@@ -1248,20 +1889,24 @@ export function CatRig2D({
               />
               <g data-s="ol-arm-near-slot" />
               <g className="head">
-                <g data-s="ol-ears-slot" />
-                <path
-                  data-s="ol-head"
-                  fill="none"
-                  stroke="#4B4146"
-                  strokeWidth="7.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                <g data-s="ol-head-wrap">
+                  <g data-s="slot-hood-back-ol" />
+                  <g data-s="ol-ears-slot" />
+                  <path
+                    data-s="ol-head"
+                    fill="none"
+                    stroke="#4B4146"
+                    strokeWidth="7.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
               </g>
             </g>
 
             <g>
               <g data-s="fill-arm-far-slot" />
+              <g data-s="new-arm-far" />
               <path data-s="fill-body" fill={palette.fur} />
               <ellipse
                 data-s="belly"
@@ -1279,6 +1924,15 @@ export function CatRig2D({
                 opacity="0.24"
                 clipPath={`url(#${bodyClipId})`}
               />
+              <g data-s="new-body-under" />
+              <g data-s="new-body" />
+              <g data-s="new-arm-near" />
+            </g>
+
+            <g className="head">
+              <g data-s="head-back-wrap">
+                <g data-s="new-head-back" />
+              </g>
             </g>
 
             <g className="head">
@@ -1286,6 +1940,14 @@ export function CatRig2D({
                 <g data-s="fill-ears-back-slot" />
                 <path data-s="fill-head" fill={palette.fur} />
                 <g clipPath={`url(#${headClipId})`}>
+                  <path data-s="head-rim-shade" fill={palette.shade} opacity="0" />
+                  <path
+                    data-s="head-rim-light"
+                    fill="none"
+                    stroke="#F5C75D"
+                    strokeWidth="3.0"
+                    opacity="0"
+                  />
                   <g data-s="head-markings" />
                   <g
                     data-s="crown-stripes"
@@ -1294,6 +1956,8 @@ export function CatRig2D({
                     strokeWidth="3.8"
                     strokeLinecap="round"
                   />
+                  <path data-s="hat-cast-shadow" fill="#3B3540" opacity="0" />
+                  <g data-s="new-head-band" />
                   <g>
                     <g data-s="blush-l">
                       <ellipse
@@ -1354,14 +2018,18 @@ export function CatRig2D({
                 />
                 <g data-s="fill-ears-front-slot" />
                 <g data-s="ahoge-slot" />
+                <g data-s="new-head-front" />
               </g>
             </g>
 
+            <g data-s="new-collar-front" />
             <g data-s="layer-front-arm" />
           </g>
         </g>
 
+        <g data-s="new-orbit-front" />
         <g data-s="fx-air" />
+        <g data-s="fx-pat" />
       </svg>
     </span>
   )

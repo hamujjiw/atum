@@ -2595,7 +2595,7 @@ export const t = {
     },
     tsuyu: {
       name: 'Hari Hujan Tsuyu',
-      line: 'Topi kuning dan jas hujan berkancing bulat. Gerimis pun terasa ceria.',
+      line: 'Tudung katak kuning, ponco hujan, dan boneka teru teru bozu di saku. Gerimis pun terasa ceria.',
     },
     kissaten: {
       name: 'Barista Kissaten Retro',
@@ -2621,40 +2621,43 @@ export const t = {
     ninja: { name: 'Ninja', line: 'Tudung bulat dan syal berkibar. Diam-diam menggemaskan.' },
     yukata: {
       name: 'Yukata Festival',
-      line: 'Topi jerami berbunga dan happi mizutama. Festival dimulai.',
+      line: 'Topeng kucing miring berhias asagao, yukata bunga, pita obi bunko, dan kinchaku. Festival dimulai.',
     },
     dingin: {
       name: 'Musim Dingin',
-      line: 'Topi rajut dan mantel menggembung. Hangat sampai ujung ekor.',
+      line: 'Parka biru gletser bertudung bulu hangat, kacamata salju amber, dan syal cranberry. Hangat sampai ujung ekor.',
     },
-    parfait: { name: 'Parfait', line: 'Baret stroberi dan renda kue. Manisnya berlapis-lapis.' },
+    parfait: {
+      name: 'Parfait',
+      line: 'Bando renda kachusha, gaun pita krim stroberi, dan tas makaron mungil. Manisnya berlapis.',
+    },
     penyihir: {
       name: 'Penyihir Mungil',
       line: 'Topi terkulai dan jubah berbintang. Mantranya masih belajar.',
     },
     matcha: {
       name: 'Peracik Matcha',
-      line: 'Baret daun teh dan samue hijau lembut. Teh hangat dikocok pelan.',
+      line: 'Sisir kushi bambu emas, bunga tsubaki putih, rumbai giok, dan haori hijau Uji. Teh hangat dikocok pelan.',
     },
     momiji: {
       name: 'Gugur Daun Momiji',
-      line: 'Baret maple berpin daun dan syal ginkgo. Musim gugur di Hiroshima.',
+      line: 'Pita ganda merah tua berpin momiji, jubah kastanye, hakama lipit, dan dompet gamaguchi. Musim gugur di Hiroshima.',
     },
     persik: {
       name: 'Ksatria Persik',
-      line: 'Mahkota persik berdaun lebar dan rompi jinbei berkibar. Salam manis dari Okayama.',
+      line: 'Ikat kepala lambang persik berkibar dan jubah jinbei berlapis. Ksatria manis dari Okayama.',
     },
     pelabuhan: {
       name: 'Pelancong Kobe',
-      line: 'Topi lebar berpita mawar dan mantel capelet kancing emas. Jalan santai di tepi pelabuhan Kobe.',
+      line: 'Topi boater berpita mawar berkibar dan mantel capelet kancing emas. Elegan khas Kobe.',
     },
     takoyaki: {
       name: 'Koki Takoyaki',
-      line: 'Topi festival bertumpuk takoyaki dan happi lebar berpita. Ceria khas jalanan Osaka.',
+      line: 'Ikat kepala matsuri berkibar, happi ombak emas, dan kipas uchiwa. Ceria khas Osaka.',
     },
     shachihoko: {
       name: 'Kastil Nagoya',
-      line: 'Mahkota atap giok melengkung bersirip emas dan haori lebar. Megah ala Nagoya.',
+      line: 'Mahkota sabit emas bergaya shachihoko dan haori giok berjumbai. Megah khas Nagoya.',
     },
     peri: { name: 'Peri', line: 'Mahkota bunga dan sayap bulat. Terbang pelan, mendarat empuk.' },
     kerajaan: {
@@ -2672,6 +2675,10 @@ export const t = {
     astronot: {
       name: 'Penjelajah Bintang',
       line: 'Visor antariksa berantena bintang, baju empuk, dan jetpack roket kembar. Siap melesat ke orbit.',
+    },
+    penyelam: {
+      name: 'Penyelam Laut',
+      line: 'Helm kaca, snorkel kuning, dan tabung oksigen kembar. Siap menjelajah dasar laut.',
     },
     sakura: {
       name: 'Putri Sakura',
@@ -2736,6 +2743,12 @@ export const t = {
     cancel: 'Batal',
     noticeOk: 'Oke',
     failed: 'Pembelian belum berhasil. Coba lagi.',
+    stageHint: 'Geser untuk putar, ketuk untuk elus',
+    stageControls: 'Kontrol panggung kucing',
+    turnLeft: 'Putar kiri',
+    turnRight: 'Putar kanan',
+    pet: 'Elus',
+    petted: (name: string) => `${name} senang dielus.`,
   },
 
   shopButton: {

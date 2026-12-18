@@ -1,4 +1,4 @@
-import { useId, useMemo } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import type { CatExpression, CatFacing, CatMood, CatReaction, MascotId } from '@/domain/mascot'
 import { isDefaultLook, type CatLook } from '@/domain/catLook'
 import type { SetId } from '@/domain/costume'
@@ -8,8 +8,32 @@ import { applyLook } from './coatArt'
 import { applySet } from './setArt'
 import { applyHeadband, applyHostLook, applyOutfit } from './costumeArt'
 import { applyExpressionOverlay } from './catExpressions'
+import { getLoadedCostume25D, HAS_COSTUME_25D, loadCostume25D } from './costumes25d/registry'
+import type { Costume25DEntry } from './costumes25d/types'
 import { CatRig2D } from './CatRig2D'
 import styles from './CatRig.module.css'
+
+function useCostume25D(wear: SetId | null, enabled: boolean): Costume25DEntry | null {
+  const target = enabled && wear && HAS_COSTUME_25D.has(wear) ? wear : null
+  const cached = target ? getLoadedCostume25D(target) : null
+  const [loaded, setLoaded] = useState<Costume25DEntry | null>(cached)
+
+  useEffect(() => {
+    if (!target || cached) return
+    let cancelled = false
+    void loadCostume25D(target)
+      .then((entry) => {
+        if (!cancelled && entry) setLoaded(entry)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [target, cached])
+
+  if (!target) return null
+  return cached ?? (loaded?.id === target ? loaded : null)
+}
 
 interface CatRigProps {
   mascot: MascotId
@@ -33,12 +57,18 @@ interface CatRigProps {
   headband?: boolean
   /** Penampilan khas kucing tuan rumah; menggantikan set dan pakaian. */
   host?: boolean
+  /** Aktifkan geser sudut -18°..+18° dan ketuk elus pada `CatRig2D`. */
+  interactive?: boolean
+  /** Sudut tengok terkendali (derajat) pada `CatRig2D`. */
+  yawDeg?: number
+  /** Sinyal naik untuk memicu 1 reaksi elus pada `CatRig2D`. */
+  petSignal?: number
 }
 
 /**
- * Kucing SVG dua tingkat: maskot hero aktif memakai mesin 2D anime murni (`CatRig2D`),
- * sedangkan ikon wajah, pratinjau statis, dan set kostum penuh tetap memakai rig SVG ringan
- * dengan lapisan 16 ekspresi wajah yang sama supaya kostum 100% terjaga tanpa beban CPU berlebih.
+ * Kucing SVG dua tingkat: maskot aktif dan set kostum 2.5D (termasuk pratinjau statis `still`)
+ * memakai mesin `CatRig2D` dengan pemuatan batch malas; ikon wajah, pakaian obrolan/tuan rumah,
+ * bulu panjang, dan set 2D lama tetap memakai rig SVG ringan dengan `applySet`.
  */
 export function CatRig({
   mascot,
@@ -55,8 +85,13 @@ export function CatRig({
   outfit = null,
   headband = false,
   host = false,
+  interactive = false,
+  yawDeg,
+  petSignal,
 }: CatRigProps) {
-  const use2DEngine = !face && !still && !wear && !outfit && !host && look?.coat !== 'panjang'
+  const allow2DEngine = !face && !outfit && !host && look?.coat !== 'panjang'
+  const costume25D = useCostume25D(wear, allow2DEngine)
+  const use2DEngine = allow2DEngine && (Boolean(costume25D) || (!still && !wear))
   const prefix = `c${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const html = useMemo(() => {
     if (use2DEngine) return ''
@@ -96,6 +131,11 @@ export function CatRig({
         talking={talking}
         look={look}
         headband={headband}
+        wear={wear}
+        costume={costume25D}
+        interactive={interactive}
+        yawDeg={yawDeg}
+        petSignal={petSignal}
       />
     )
   }

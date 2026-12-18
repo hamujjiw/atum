@@ -203,6 +203,7 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
   await expect(button(page, 'Coba Penjaga Yatai Hakata')).toBeVisible()
   await expect(button(page, 'Coba Kimono')).toContainText(/300.*Spesial/)
   await expect(button(page, 'Coba Peri')).toContainText(/600.*Langka/)
+  await expect(button(page, 'Coba Penyelam Laut')).toContainText(/600.*Langka/)
   await expect(button(page, 'Coba Malam Kembang Api')).toContainText(/600.*Langka/)
   await expect(button(page, 'Coba Samurai')).toHaveCount(0)
   await expect(button(page, 'Coba Kaligrafer Kana')).toHaveCount(0)
@@ -216,7 +217,9 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
   await expect(
     button(page, 'Kitsune Suci, sedang dicoba, Buka di Kyoto, 1.200 koban'),
   ).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('main [data-cat]').first().locator('.set-aura')).toHaveCount(1)
+  const stageCat = page.locator('main [data-cat]').first()
+  await expect(stageCat).toHaveAttribute('data-costume', 'kitsune')
+  await expect(stageCat.locator('.set-aura')).toHaveCount(1)
   await expect(page.locator('footer button')).toBeDisabled()
   await expect(page.locator('footer button')).toHaveAccessibleName(
     'Kitsune Suci, Buka di Kyoto, 1.200 koban',
@@ -230,23 +233,24 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
       text: node.textContent ?? '',
     })),
   )
-  expect(labels).toHaveLength(33)
+  expect(labels).toHaveLength(34)
   const rankOf = (text: string) =>
     text.includes('Legendaris') ? 3 : text.includes('Langka') ? 2 : text.includes('Spesial') ? 1 : 0
   const ranks = labels.map((entry) => rankOf(entry.text))
   expect(ranks).toEqual([...ranks].sort((a, b) => a - b))
   expect(ranks.filter((rank) => rank === 0)).toHaveLength(13)
   expect(ranks.filter((rank) => rank === 1)).toHaveLength(12)
-  expect(ranks.filter((rank) => rank === 2)).toHaveLength(7)
+  expect(ranks.filter((rank) => rank === 2)).toHaveLength(8)
   expect(ranks.filter((rank) => rank === 3)).toHaveLength(1)
   const indexOf = (name: string) => labels.findIndex((entry) => entry.aria.includes(name))
   expect(indexOf('Penjaga Yatai Hakata')).toBeLessThan(indexOf('Kimono'))
   expect(indexOf('Gugur Daun Momiji')).toBeGreaterThan(indexOf('Kimono'))
   expect(indexOf('Kastil Nagoya')).toBeLessThan(indexOf('Peri'))
+  expect(indexOf('Penyelam Laut')).toBe(indexOf('Penjelajah Bintang') + 1)
   expect(indexOf('Kitsune Suci')).toBe(labels.length - 1)
 })
 
-test('batch 1 kostum: applySet valid untuk semua 7 set dan hanabi memakai lapisan belakang', async ({
+test('batch 1 kostum 2.5D: seluruh 7 set memuat malas dengan lapisan kepala dan badan valid', async ({
   page,
 }) => {
   await applyPreset(page, /^Siap ujian tahap/)
@@ -259,78 +263,80 @@ test('batch 1 kostum: applySet valid untuk semua 7 set dan hanabi memakai lapisa
   await page.reload()
   await openWardrobe(page)
   const cat = page.locator('main [data-cat]').first()
-  const names = [
-    'Penjaga Yatai Hakata',
-    'Hari Hujan Tsuyu',
-    'Barista Kissaten Retro',
-    'Peracik Matcha',
-    'Gugur Daun Momiji',
-    'Malam Kembang Api',
-    'Kaligrafer Kana',
-  ]
-  for (const name of names) {
+  const entries = [
+    ['yatai', 'Penjaga Yatai Hakata'],
+    ['tsuyu', 'Hari Hujan Tsuyu'],
+    ['kissaten', 'Barista Kissaten Retro'],
+    ['matcha', 'Peracik Matcha'],
+    ['momiji', 'Gugur Daun Momiji'],
+    ['hanabi', 'Malam Kembang Api'],
+    ['kaligrafer-kana', 'Kaligrafer Kana'],
+  ] as const
+  for (const [id, name] of entries) {
     await button(page, `Pakai ${name}`).click()
+    await expect(cat).toHaveAttribute('data-costume', id)
     await expect(cat.locator('.set-head')).toHaveCount(1)
     await expect(cat.locator('.set-body')).toHaveCount(1)
     await expect(cat.locator('parsererror')).toHaveCount(0)
-    if (name === 'Malam Kembang Api') await expect(cat.locator('.set-back')).toHaveCount(1)
+    if (id === 'hanabi') await expect(cat.locator('.set-back')).toHaveCount(1)
   }
 })
 
-test('batch 2 kostum: applySet valid untuk semua 12 set termasuk lapisan belakang, aura, dan depan', async ({
+test('batch 2 kostum 2.5D: seluruh 13 set (termasuk penyelam dan kitsune 9 ekor) valid', async ({
   page,
 }) => {
   await applyPreset(page, /^Siap ujian tahap/)
   await setUser(
     page,
-    `for (const id of ['roti', 'pos', 'taiyaki', 'bento', 'persik', 'pelabuhan', 'takoyaki', 'shachihoko', 'astronot', 'sakura', 'awan', 'kitsune']) {
+    `for (const id of ['roti', 'pos', 'taiyaki', 'bento', 'persik', 'pelabuhan', 'takoyaki', 'shachihoko', 'astronot', 'penyelam', 'sakura', 'awan', 'kitsune']) {
       user.closet.owned[id] = { at: 1, price: 0, from: 'shop' }
     }`,
   )
   await page.reload()
   await openWardrobe(page)
   const cat = page.locator('main [data-cat]').first()
-  const backNames = new Set([
-    'Ksatria Persik',
-    'Pelancong Kobe',
-    'Koki Takoyaki',
-    'Kastil Nagoya',
-    'Penjelajah Bintang',
-    'Putri Sakura',
-    'Penjaga Awan',
-    'Kitsune Suci',
+  const backIds = new Set([
+    'roti',
+    'taiyaki',
+    'persik',
+    'pelabuhan',
+    'takoyaki',
+    'shachihoko',
+    'astronot',
+    'penyelam',
+    'sakura',
+    'awan',
+    'kitsune',
   ])
-  const frontNames = new Set(['Penjelajah Bintang', 'Putri Sakura', 'Penjaga Awan', 'Kitsune Suci'])
-  const names = [
-    'Pembuat Roti',
-    'Kurir Surat',
-    'Kedai Taiyaki',
-    'Koki Bento',
-    'Ksatria Persik',
-    'Pelancong Kobe',
-    'Koki Takoyaki',
-    'Kastil Nagoya',
-    'Penjelajah Bintang',
-    'Putri Sakura',
-    'Penjaga Awan',
-    'Kitsune Suci',
-  ]
-  for (const name of names) {
+  const frontIds = new Set(['astronot', 'penyelam', 'sakura', 'awan'])
+  const entries = [
+    ['roti', 'Pembuat Roti'],
+    ['pos', 'Kurir Surat'],
+    ['taiyaki', 'Kedai Taiyaki'],
+    ['bento', 'Koki Bento'],
+    ['persik', 'Ksatria Persik'],
+    ['pelabuhan', 'Pelancong Kobe'],
+    ['takoyaki', 'Koki Takoyaki'],
+    ['shachihoko', 'Kastil Nagoya'],
+    ['astronot', 'Penjelajah Bintang'],
+    ['penyelam', 'Penyelam Laut'],
+    ['sakura', 'Putri Sakura'],
+    ['awan', 'Penjaga Awan'],
+    ['kitsune', 'Kitsune Suci'],
+  ] as const
+  for (const [id, name] of entries) {
     await button(page, `Pakai ${name}`).click()
+    await expect(cat).toHaveAttribute('data-costume', id)
     await expect(cat.locator('.set-head')).toHaveCount(1)
     await expect(cat.locator('.set-body')).toHaveCount(1)
     await expect(cat.locator('parsererror')).toHaveCount(0)
-    await expect(cat.locator('.set-back')).toHaveCount(backNames.has(name) ? 1 : 0)
-    await expect(cat.locator('.set-front')).toHaveCount(frontNames.has(name) ? 1 : 0)
-    await expect(cat.locator('.set-aura')).toHaveCount(name === 'Kitsune Suci' ? 1 : 0)
+    await expect(cat.locator('.set-back')).toHaveCount(backIds.has(id) ? 1 : 0)
+    await expect(cat.locator('.set-front')).toHaveCount(frontIds.has(id) ? 1 : 0)
+    await expect(cat.locator('.set-aura')).toHaveCount(1)
   }
-  // Kitsune Suci (set terakhir di loop) memiliki 8 ekor rubah beranimasi aktif di panggung pratinjau.
+  // Kitsune Suci 2.5D (set terakhir di loop) memiliki 9 ekor rubah yang digerakkan CatRig2D.
   const tails = cat.locator('[data-kit-tail]')
-  await expect(tails).toHaveCount(8)
-  const tailAnims = await tails.evaluateAll((nodes) =>
-    nodes.map((node) => getComputedStyle(node).animationName),
-  )
-  for (const anim of tailAnims) expect(anim).not.toBe('none')
+  await expect(tails).toHaveCount(9)
 })
 
 test('toko: saldo kurang mematikan tombol beli', async ({ page }) => {
@@ -410,4 +416,125 @@ test('pop kombo tampil sebentar lalu tertutup sendiri atau dengan ketukan', asyn
   await expect(page.getByRole('status').filter({ hasText: '5 beruntun!' })).toBeAttached()
   await page.mouse.click(200, 400)
   await expect(page.getByRole('status').filter({ hasText: '5 beruntun!' })).toHaveCount(0)
+})
+
+test('penyelam: tampil di kucing berbulu panjang (coba dan pakai) serta avatar wajah', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await setUser(
+    page,
+    "user.settings.look = { ...(user.settings.look ?? {}), coat: 'panjang' }; user.closet.legacy = 800; user.closet.earned = 0; user.closet.bonus = 0; user.closet.spent = 0; user.closet.owned = {}; delete user.closet.wear",
+  )
+  await page.reload()
+  await openWardrobe(page)
+  await expect(page.getByRole('group', { name: 'Kontrol panggung kucing' })).toHaveCount(0)
+  await tab(page, 'Toko').click()
+  await button(page, 'Coba Penyelam Laut').click()
+  const stageCat = page.locator('main [data-cat]').first()
+  await expect(stageCat).not.toHaveAttribute('data-engine', '2d')
+  await expect(stageCat.locator('.set-head')).toHaveCount(1)
+  await expect(stageCat.locator('.set-body')).toHaveCount(1)
+  await expect(stageCat.locator('.set-back')).toHaveCount(1)
+  await expect(stageCat.locator('.set-front')).toHaveCount(1)
+  await expect(stageCat.locator('parsererror')).toHaveCount(0)
+  const svgBox = (await stageCat.locator('svg').boundingBox())!
+  const chipBox = (await page.getByText('Mencoba: Penyelam Laut').boundingBox())!
+  expect(svgBox.y + svgBox.height).toBeLessThanOrEqual(chipBox.y)
+
+  await button(page, 'Beli Penyelam Laut, 600 koban').click()
+  await button(page, 'Beli').click()
+  await button(page, 'Pakai sekarang').click()
+  expect(await savedWear(page)).toBe('penyelam')
+  await page.reload()
+  const equippedCat = page.locator('main [data-cat]').first()
+  await expect(equippedCat.locator('.set-head')).toHaveCount(1)
+  await expect(equippedCat.locator('.set-body')).toHaveCount(1)
+  await expect(equippedCat.locator('parsererror')).toHaveCount(0)
+
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/belajar')
+  const faceAvatar = page.locator('header [data-cat][data-face]').first()
+  await expect(faceAvatar.locator('.set-head')).toHaveCount(1)
+  await expect(faceAvatar.locator('parsererror')).toHaveCount(0)
+})
+
+test('lemari: kontrol keyboard memutar, mengelus, dan menghormati reduced motion', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await openWardrobe(page)
+  const cat = page.locator('main [data-cat][data-engine="2d"]').first()
+  await expect(cat).toBeVisible()
+
+  const headCenterX = () =>
+    cat.locator('[data-s="head-clip-path"]').evaluate((el) => {
+      const d = el.getAttribute('d') ?? ''
+      const nums = d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? []
+      return nums.length >= 13 ? (nums[0]! + nums[12]!) / 2 : Number.NaN
+    })
+
+  const turnLeft = button(page, 'Putar kiri')
+  const turnRight = button(page, 'Putar kanan')
+  const pet = page.getByRole('button', { name: /^Elus / })
+
+  await turnLeft.focus()
+  await expect(turnLeft).toBeVisible()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Enter')
+  let leftCx = Number.NaN
+  await expect
+    .poll(async () => {
+      leftCx = await headCenterX()
+      return leftCx
+    })
+    .toBeLessThan(119.3)
+
+  await turnRight.focus()
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Enter')
+  let rightCx = Number.NaN
+  await expect
+    .poll(async () => {
+      rightCx = await headCenterX()
+      return rightCx
+    })
+    .toBeGreaterThan(120.7)
+
+  // Melampaui batas +18° tetap tertahan.
+  await page.keyboard.press('Enter')
+  await expect.poll(async () => Math.abs((await headCenterX()) - rightCx)).toBeLessThan(0.25)
+
+  // Home mengembalikan ke posisi tengah.
+  await page.keyboard.press('Home')
+  await expect.poll(async () => Math.abs((await headCenterX()) - 120)).toBeLessThan(1.0)
+  expect(rightCx - leftCx).toBeGreaterThan(1.5)
+
+  // Elus memicu partikel hati/kilau saat gerak normal aktif.
+  await pet.focus()
+  await page.keyboard.press('Enter')
+  await expect.poll(() => cat.locator('[data-s="fx-pat"] path').count()).toBeGreaterThan(0)
+
+  // Saat reduced motion aktif, elus tetap memberi respons statis tanpa partikel animasi, dan putar statis tetap bekerja.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  const calmCat = page.locator('main [data-cat][data-engine="2d"]').first()
+  await expect(calmCat).toBeVisible()
+  await page.getByRole('button', { name: /^Elus / }).focus()
+  await page.keyboard.press('Enter')
+  await expect(calmCat).toHaveAttribute('data-expression', 'happy')
+  await expect(
+    page.locator('[aria-live="polite"]').filter({ hasText: /senang dielus/ }),
+  ).toBeAttached()
+  await page.waitForTimeout(200)
+  await expect(calmCat.locator('[data-s="fx-pat"] path')).toHaveCount(0)
+  await button(page, 'Putar kiri').focus()
+  await page.keyboard.press('Enter')
+  await expect
+    .poll(() =>
+      calmCat.locator('[data-s="head-clip-path"]').evaluate((el) => {
+        const nums = (el.getAttribute('d') ?? '').match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? []
+        return nums.length >= 13 ? (nums[0]! + nums[12]!) / 2 : Number.NaN
+      }),
+    )
+    .toBeLessThan(119.7)
 })
