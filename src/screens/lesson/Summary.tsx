@@ -3,7 +3,6 @@ import { KobanDaily } from '@/components/app/KobanDaily'
 import { DailyGoalRing } from '@/components/app/DailyGoalRing'
 import { StreakFlame } from '@/components/app/StreakFlame'
 import { StreakWeek } from '@/components/app/StreakWeek'
-import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Card, Cat, Icon, ProgressBar, ProgressRing } from '@/components/ui'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useCueOnMount } from '@/hooks/useCue'
@@ -164,16 +163,12 @@ function AwardValue({
   score,
   label,
   tone,
-  combo,
-  comboAt = 0,
 }: {
   value: string
   wait: number
   score: boolean
   label: string
   tone: 'success' | 'primary'
-  combo?: number
-  comboAt?: number
 }) {
   const percent = /^(\d+)%$/.exec(value)
   const fraction = /^(\d+)\/(\d+)$/.exec(value)
@@ -194,15 +189,14 @@ function AwardValue({
       <ProgressRing
         value={target / (fraction ? Math.max(1, Number(fraction[2])) : 100)}
         reveal={{ delay: wait, duration: AWARD_DURATION }}
-        size={160}
-        strokeWidth={12}
+        size={148}
+        strokeWidth={10}
         tone={tone}
         className={styles.scoreRing}
       >
         <div className={cx(styles.scoreNumber, tone === 'primary' && styles.scoreNeutral)}>
           <strong aria-hidden="true">{fraction ? `${shown}/${fraction[2]}` : `${shown}%`}</strong>
           <span aria-hidden="true">{label}</span>
-          {combo !== undefined && <ComboBadge value={combo} wait={comboAt} />}
         </div>
       </ProgressRing>
     )
@@ -222,6 +216,7 @@ function ComboBadge({ value, wait }: { value: number; wait: number }) {
       aria-label={`${t.summary.combo}: ×${value}`}
       data-summary-combo
     >
+      <Icon name="bolt" size={14} className={styles.comboIcon} />
       <span aria-hidden="true">{t.summary.combo}</span>
       <b aria-hidden="true">×{count}</b>
     </span>
@@ -236,8 +231,9 @@ export function Award({
   wait: start,
   score = false,
   tone = 'success',
+  muted = false,
   combo,
-  comboAt,
+  comboAt = 0,
 }: {
   stat: SummaryStat
   index: number
@@ -245,13 +241,22 @@ export function Award({
   wait?: number
   score?: boolean
   tone?: 'success' | 'primary'
+  muted?: boolean
   combo?: number
   comboAt?: number
 }) {
   const wait = start ?? AWARD_START + offset + index * AWARD_STEP
+  const isDuration = stat.tone === 'time' && /^\d+:\d{2}$/.test(stat.value)
   return (
     <div
-      className={cx(styles.award, styles[stat.tone], styles.popIn, score && styles.scoreAward)}
+      className={cx(
+        styles.award,
+        styles[stat.tone],
+        styles.popIn,
+        score && styles.scoreAward,
+        score && tone === 'primary' && styles.scorePrimary,
+        muted && styles.awardMuted,
+      )}
       style={{ ...delay(wait), '--appear': `${220 + index * 70}ms` } as CSSProperties}
       role="group"
       aria-label={`${stat.label}: ${stat.value}`}
@@ -259,20 +264,20 @@ export function Award({
     >
       {!score && (
         <div className={styles.awardHead} aria-hidden="true">
-          {stat.label}
+          {stat.tone === 'xp' && <Icon name="bolt" size={14} className={styles.awardIcon} />}
+          {isDuration && <Icon name="clock" size={14} className={styles.awardIcon} />}
+          <span>{stat.label}</span>
         </div>
       )}
       <div className={styles.awardBody} aria-hidden={score ? undefined : true}>
-        {stat.tone === 'xp' && <XpIcon />}
         <AwardValue
           value={stat.value}
           wait={wait + 100}
           score={score}
           label={stat.label}
           tone={tone}
-          combo={combo}
-          comboAt={comboAt}
         />
+        {score && combo !== undefined && <ComboBadge value={combo} wait={comboAt} />}
       </div>
     </div>
   )
@@ -288,35 +293,73 @@ export function Confetti() {
   )
 }
 
+export type StageTone = 'gold' | 'blue' | 'asagi' | 'neutral'
+
+const SPARK_PATH =
+  'M12 1.5c1.8 6.2 4.3 8.7 10.5 10.5-6.2 1.8-8.7 4.3-10.5 10.5-1.8-6.2-4.3-8.7-10.5-10.5C7.7 10.2 10.2 7.7 12 1.5z'
+
+const STAGE_SPARKS = [
+  { size: 16, cls: 'stageSpark1', alt: false },
+  { size: 13, cls: 'stageSpark2', alt: true },
+  { size: 11, cls: 'stageSpark3', alt: true },
+  { size: 14, cls: 'stageSpark4', alt: false },
+] as const
+
+const STAGE_TONE_CLASS: Record<StageTone, string | undefined> = {
+  gold: styles.stageGold,
+  blue: styles.stageBlue,
+  asagi: styles.stageAsagi,
+  neutral: styles.stageNeutral,
+}
+
+function StageSparkles() {
+  return (
+    <>
+      {STAGE_SPARKS.map((spark) => (
+        <span
+          key={spark.cls}
+          className={cx(styles.stageSpark, styles[spark.cls], spark.alt && styles.stageSparkAlt)}
+          aria-hidden="true"
+        >
+          <svg width={spark.size} height={spark.size} viewBox="0 0 24 24" fill="currentColor">
+            <path d={SPARK_PATH} />
+          </svg>
+        </span>
+      ))}
+    </>
+  )
+}
+
 export function Banner({
   celebrate = false,
   milestone = false,
   title,
+  tone,
 }: {
   celebrate?: boolean
   milestone?: boolean
   title?: string
+  tone?: StageTone
 }) {
+  const resolved: StageTone = tone ?? (milestone ? 'gold' : 'blue')
   return (
     <div
       className={cx(styles.banner, milestone && styles.milestoneBanner)}
       aria-hidden={title ? undefined : true}
     >
-      <div className={styles.bannerTilt}>
-        <span className={styles.bannerLines}>
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className={cx(styles.bannerTail, styles.bannerTailStart)} />
-        <span className={cx(styles.bannerTail, styles.bannerTailEnd)} />
-        <div className={styles.bannerBand}>
-          <span className={styles.bannerShine} />
-          {title && <h1 className={styles.bannerTitle}>{title}</h1>}
-        </div>
-        <span className={styles.bannerStar} />
-        <span className={cx(styles.bannerStar, styles.bannerStarEnd)} />
-        <span className={cx(styles.bannerRider, celebrate && styles.ribbonRider)}>
+      <div
+        className={cx(
+          styles.stage,
+          STAGE_TONE_CLASS[resolved],
+          milestone && styles.stageMilestone,
+          !celebrate && styles.stagePop,
+        )}
+        aria-hidden="true"
+      >
+        <span className={styles.stageHalo} />
+        <span className={styles.stageDisc} />
+        {resolved !== 'neutral' && <StageSparkles />}
+        <span className={cx(styles.stageRider, celebrate && styles.ribbonRider)}>
           {celebrate ? (
             <span className={styles.ribbonReveal} data-cat-ribbon>
               <span className={styles.ribbonCat}>
@@ -325,11 +368,21 @@ export function Banner({
             </span>
           ) : (
             <span className={styles.bannerJump}>
-              <Cat mood="cheer" expression="starry" size="100%" label="" />
+              <Cat
+                mood="cheer"
+                expression={resolved === 'gold' ? 'starry' : 'happy'}
+                size="100%"
+                label=""
+              />
             </span>
           )}
         </span>
       </div>
+      {title && (
+        <div className={styles.bannerBand}>
+          <h1 className={styles.bannerTitle}>{title}</h1>
+        </div>
+      )}
     </div>
   )
 }
@@ -619,18 +672,27 @@ export function Summary({
       data-summary-final="false"
     >
       <div className={cx(styles.summaryBody, styles.scoreBody)}>
-        {cheer && !closeup && <Confetti />}
+        {eyebrow && <div className={styles.eyebrowSlot}>{eyebrow}</div>}
         {cheer ? (
-          <Banner celebrate={closeup} milestone={celebrate} title={celebrate ? title : undefined} />
+          <Banner
+            celebrate={closeup}
+            milestone={celebrate}
+            title={celebrate ? title : undefined}
+            tone={celebrate || perfect ? 'gold' : 'blue'}
+          />
         ) : (
-          <div className={cx(styles.burstWrap, styles.popIn)}>
-            <span className={styles.burst} aria-hidden="true" />
-            <Cat mood={mood} size={170} label="" />
+          <div className={styles.banner} aria-hidden="true">
+            <div className={cx(styles.stage, styles.stageNeutral, styles.stagePop)}>
+              <span className={styles.stageHalo} />
+              <span className={styles.stageDisc} />
+              <span className={styles.stageRider}>
+                <Cat mood={mood} size="100%" label="" />
+              </span>
+            </div>
           </div>
         )}
-        {(!celebrate || eyebrow || subtitle) && (
+        {(!celebrate || (subtitle && (showSubtitle || perfect || !learning))) && (
           <div className={styles.center}>
-            {eyebrow}
             {celebrate ? null : cheer ? (
               <h1
                 className={cx(styles.display, !closeup && perfect && lettersDone && styles.shine)}
@@ -646,13 +708,6 @@ export function Summary({
               <h1 className={cx(styles.display, styles.rise)} style={delay(200)}>
                 {title}
               </h1>
-            )}
-            {perfect && !closeup && (
-              <span className={styles.twinkles} aria-hidden="true">
-                <Icon name="star" size={22} strokeWidth={2.4} />
-                <Icon name="star" size={16} strokeWidth={2.4} />
-                <Icon name="star" size={18} strokeWidth={2.4} />
-              </span>
             )}
             {subtitle && (showSubtitle || perfect || !learning) && (
               <p className={cx(styles.muted, styles.rise)} style={delay(scoreAt - 120)}>
@@ -675,6 +730,9 @@ export function Summary({
               index={index}
               wait={stat.tone === 'acc' ? scoreAt : stat.tone === 'xp' ? xpAt : timeAt}
               score={stat.tone === 'acc'}
+              muted={
+                (!cheer && stat.tone !== 'acc') || (scoreTone === 'primary' && stat.tone === 'xp')
+              }
               combo={stat.tone === 'acc' ? combo : undefined}
               comboAt={xpAt + 450}
               tone={scoreTone}

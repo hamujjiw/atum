@@ -1,3 +1,44 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px solid var(--color-milestone-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-info-soft);
+  color: var(--color-info-strong);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  text-align: center;
+}
+
+.eyebrowIcon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.receiptWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-3);
+  margin-bottom: 2px;
+  border: 1.5px solid var(--color-done-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  box-shadow: 0 2px 0 var(--color-lesson-edge-yama);
+}
+
+.receiptWrap [data-koban-receipt] {
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
 .handoff.handoff {
   justify-content: flex-end;
   gap: var(--space-4);
@@ -91,9 +132,20 @@
 .trophyHero::before {
   position: absolute;
   z-index: -1;
-  inset: 8% -18%;
+  top: 50%;
+  left: 50%;
+  width: 118%;
+  aspect-ratio: 1;
+  border: 2px solid color-mix(in srgb, var(--color-done) 24%, transparent);
   border-radius: 50%;
-  background: radial-gradient(circle, var(--color-done-soft), transparent 68%);
+  background: radial-gradient(
+    circle at 50% 44%,
+    var(--color-lesson-stage-gold) 0%,
+    var(--color-done-soft) 72%,
+    color-mix(in srgb, var(--color-done) 14%, var(--color-done-soft)) 100%
+  );
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-done) 8%, transparent);
+  transform: translate(-50%, -50%);
   content: '';
 }
 
