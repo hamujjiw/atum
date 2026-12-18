@@ -2748,6 +2748,7 @@ export const t = {
     turnLeft: 'Putar kiri',
     turnRight: 'Putar kanan',
     pet: 'Elus',
+    petted: (name: string) => `${name} senang dielus.`,
   },
 
   shopButton: {

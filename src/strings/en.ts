@@ -2720,6 +2720,7 @@ export const t: Strings = {
     turnLeft: 'Turn left',
     turnRight: 'Turn right',
     pet: 'Pet',
+    petted: (name: string) => `${name} enjoyed being petted.`,
   },
 
   shopButton: {

@@ -207,12 +207,19 @@ export function Wardrobe() {
     look?.coat !== 'panjang' && (stagedWear === null || HAS_COSTUME_25D.has(stagedWear))
   const [stageYaw, setStageYaw] = useState<number | undefined>(undefined)
   const [petSignal, setPetSignal] = useState(0)
+  const [petting, setPetting] = useState(false)
   const stagedKey = `${canInteractStage}:${stagedWear ?? ''}`
   const [prevStagedKey, setPrevStagedKey] = useState(stagedKey)
   if (stagedKey !== prevStagedKey) {
     setPrevStagedKey(stagedKey)
     setStageYaw(undefined)
+    setPetting(false)
   }
+  useEffect(() => {
+    if (petSignal === 0) return
+    const timer = window.setTimeout(() => setPetting(false), 1150)
+    return () => window.clearTimeout(timer)
+  }, [petSignal])
   const stepStageYaw = (delta: number) => {
     setStageYaw((current) => {
       const next = Math.max(-STAGE_YAW_MAX, Math.min(STAGE_YAW_MAX, (current ?? 0) + delta))
@@ -308,6 +315,7 @@ export function Wardrobe() {
                 <Cat
                   wear={stagedWear}
                   mood={cheering ? 'cheer' : 'idle'}
+                  expression={canInteractStage && petting && !cheering ? 'happy' : undefined}
                   size="100%"
                   interactive={canInteractStage}
                   yawDeg={canInteractStage ? stageYaw : undefined}
@@ -342,7 +350,10 @@ export function Wardrobe() {
                       type="button"
                       className={styles.stageControlBtn}
                       aria-label={t.welcome.pet(catName)}
-                      onClick={() => setPetSignal((count) => count + 1)}
+                      onClick={() => {
+                        setPetting(true)
+                        setPetSignal((count) => count + 1)
+                      }}
                     >
                       {t.wardrobe.pet}
                     </button>
@@ -356,6 +367,9 @@ export function Wardrobe() {
                     </button>
                   </div>
                 )}
+                <span className="sr-only" aria-live="polite">
+                  {canInteractStage && petting ? t.wardrobe.petted(catName) : ''}
+                </span>
               </div>
               <div className={styles.previewRow}>
                 <span className={styles.chip}>

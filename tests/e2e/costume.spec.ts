@@ -514,13 +514,27 @@ test('lemari: kontrol keyboard memutar, mengelus, dan menghormati reduced motion
   await page.keyboard.press('Enter')
   await expect.poll(() => cat.locator('[data-s="fx-pat"] path').count()).toBeGreaterThan(0)
 
-  // Saat reduced motion aktif, elus tidak memunculkan partikel animasi, sedangkan putar statis tetap bekerja.
+  // Saat reduced motion aktif, elus tetap memberi respons statis tanpa partikel animasi, dan putar statis tetap bekerja.
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
   const calmCat = page.locator('main [data-cat][data-engine="2d"]').first()
   await expect(calmCat).toBeVisible()
   await page.getByRole('button', { name: /^Elus / }).focus()
   await page.keyboard.press('Enter')
+  await expect(calmCat).toHaveAttribute('data-expression', 'happy')
+  await expect(
+    page.locator('[aria-live="polite"]').filter({ hasText: /senang dielus/ }),
+  ).toBeAttached()
   await page.waitForTimeout(200)
   await expect(calmCat.locator('[data-s="fx-pat"] path')).toHaveCount(0)
+  await button(page, 'Putar kiri').focus()
+  await page.keyboard.press('Enter')
+  await expect
+    .poll(() =>
+      calmCat.locator('[data-s="head-clip-path"]').evaluate((el) => {
+        const nums = (el.getAttribute('d') ?? '').match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? []
+        return nums.length >= 13 ? (nums[0]! + nums[12]!) / 2 : Number.NaN
+      }),
+    )
+    .toBeLessThan(119.7)
 })
