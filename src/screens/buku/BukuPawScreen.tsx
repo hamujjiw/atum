@@ -40,7 +40,6 @@ export function BukuPawScreen() {
   const homeOpen = useHomeLearningOpen()
   const { open: openCities } = useOpenCities()
   const signedIn = auth.status === 'linked'
-  const canOpenFeed = auth.status !== 'signedOut' && Boolean(user?.onboarding)
   const courseCities = useMemo(() => citiesOf(course), [])
   const levelOf = useMemo(() => {
     const byId = new Map(courseCities.map((entry) => [entry.id, entry.jlptLevel ?? '']))
@@ -322,11 +321,7 @@ export function BukuPawScreen() {
             </ul>
           </section>
         ))}
-        {canOpenFeed ? (
-          <FeedSoon text={t.bukuPaw.moreSoon} />
-        ) : (
-          <p className={styles.body}>{t.bukuPaw.moreSoon}</p>
-        )}
+        <FeedSoon text={t.bukuPaw.moreSoon} />
       </main>
     </div>
   )
