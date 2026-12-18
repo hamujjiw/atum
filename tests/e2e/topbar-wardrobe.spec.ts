@@ -280,7 +280,11 @@ test.describe('Top bar and wardrobe', () => {
     await page.goto('/lemari')
     const tiles = page.locator('main button[aria-pressed]')
     await expect(tiles).toHaveCount(SETS.length + 1)
-    const names = () => tiles.evaluateAll((els) => els.map((el) => el.textContent))
+    // Normalisasi spasi karena SVG 2.5D yang dimuat malas saat gulir menyisipkan indentasi ke textContent.
+    const names = () =>
+      tiles.evaluateAll((els) =>
+        els.map((el) => (el.textContent ?? '').replace(/\s+/g, ' ').trim()),
+      )
     const before = await names()
     for (const index of [SETS.length, SETS.length - 2]) {
       const tile = tiles.nth(index)
