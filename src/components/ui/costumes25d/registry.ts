@@ -4,19 +4,55 @@ import type { Costume25DBatch, Costume25DEntry } from './types'
 type BatchLoader = () => Promise<Costume25DBatch>
 
 const loadCore: BatchLoader = () => import('./batch-core').then((m) => m.BATCH_CORE)
+const loadShowcase: BatchLoader = () => import('./batch-showcase').then((m) => m.BATCH_SHOWCASE)
+const loadKitsune: BatchLoader = () => import('./batch-kitsune').then((m) => m.BATCH_KITSUNE)
+const loadSpesial1: BatchLoader = () => import('./batch-spesial1').then((m) => m.BATCH_SPESIAL1)
+const loadSpesial2: BatchLoader = () => import('./batch-spesial2').then((m) => m.BATCH_SPESIAL2)
 const loadSpesial3: BatchLoader = () => import('./batch-spesial3').then((m) => m.BATCH_SPESIAL3)
+const loadBiasa1: BatchLoader = () => import('./batch-biasa1').then((m) => m.BATCH_BIASA1)
+const loadBiasa2: BatchLoader = () => import('./batch-biasa2').then((m) => m.BATCH_BIASA2)
 
 /**
- * Peta malas set kostum 2.5D ke pemuat batch dinamisnya.
+ * Peta malas seluruh 36 set kostum 2.5D ke pemuat batch dinamisnya.
  * JANGAN mengimpor berkas batch secara statis agar muatan awal (`check:load`) tetap di bawah batas.
  */
-export const COSTUME_25D_BATCH_MAP: Partial<Record<SetId, BatchLoader>> = {
+export const COSTUME_25D_BATCH_MAP: Record<SetId, BatchLoader> = {
   astronot: loadCore,
   kerja: loadCore,
+  samurai: loadShowcase,
+  tsuyu: loadShowcase,
+  penyihir: loadShowcase,
+  peri: loadShowcase,
+  penyelam: loadShowcase,
+  kitsune: loadKitsune,
+  kerajaan: loadKitsune,
+  bulan: loadKitsune,
+  hanabi: loadKitsune,
+  sakura: loadKitsune,
+  awan: loadSpesial1,
+  'kaligrafer-kana': loadSpesial1,
+  ninja: loadSpesial1,
+  kimono: loadSpesial1,
+  ramen: loadSpesial1,
+  yukata: loadSpesial2,
+  dingin: loadSpesial2,
+  parfait: loadSpesial2,
+  matcha: loadSpesial2,
+  momiji: loadSpesial2,
   persik: loadSpesial3,
   pelabuhan: loadSpesial3,
   takoyaki: loadSpesial3,
   shachihoko: loadSpesial3,
+  kondektur: loadBiasa1,
+  sekolah: loadBiasa1,
+  piyama: loadBiasa1,
+  pelaut: loadBiasa1,
+  yatai: loadBiasa1,
+  kissaten: loadBiasa2,
+  roti: loadBiasa2,
+  pos: loadBiasa2,
+  taiyaki: loadBiasa2,
+  bento: loadBiasa2,
 }
 
 export const HAS_COSTUME_25D: ReadonlySet<SetId> = new Set(

@@ -8,6 +8,29 @@ export const PAW_SHAPE =
 
 export const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+export const cubic = (p0: number, p1: number, p2: number, p3: number, t: number) => {
+  const m = 1 - t
+  return m * m * m * p0 + 3 * m * m * t * p1 + 3 * m * t * t * p2 + t * t * t * p3
+}
+export function crownYAt(
+  x: number,
+  hCx: number,
+  headRx: number,
+  hTop: number,
+  hMid: number,
+): number {
+  const dx = Math.abs(x - hCx)
+  if (dx >= headRx) return hMid
+  let lo = 0
+  let hi = 1
+  for (let i = 0; i < 10; i += 1) {
+    const mid = (lo + hi) * 0.5
+    const sx = cubic(0, headRx * 0.54, headRx, headRx, mid)
+    if (sx < dx) lo = mid
+    else hi = mid
+  }
+  return cubic(hTop, hTop, hTop + 31.7, hMid, (lo + hi) * 0.5)
+}
 export const f = (n: number) => n.toFixed(1)
 export const f2 = (n: number) => n.toFixed(2)
 

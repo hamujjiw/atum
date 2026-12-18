@@ -26,11 +26,20 @@ import type { CatPalette } from '../catExpressions'
 
 export const DEFAULT_COSTUME_VIEWBOX = '-22.9 -43.4 285.7 285.7'
 
+export interface Costume25DPoint {
+  x: number
+  y: number
+}
+
 export interface Costume25DEar {
   idx: 0 | 1
   side: -1 | 1
   outerPath: string
   innerPath: string
+  tip: Costume25DPoint
+  ptL: Costume25DPoint
+  ptR: Costume25DPoint
+  iI: Costume25DPoint
   earZ: number
 }
 
@@ -142,6 +151,7 @@ export interface Costume25DContext {
   headRx: number
   hTop: number
   hBot: number
+  hMid: number
   headYOff: number
   headScaleX: number
   frontShift: number
@@ -197,6 +207,7 @@ export interface Costume25DEntry {
   hideArms?: boolean
   hideTail?: boolean
   hideAhoge?: boolean
+  hideShadow?: boolean
   /** Amplitudo melayang vertikal (px) saat beranimasi (`0` = menapak). */
   hover?: number
   ringLight?: string

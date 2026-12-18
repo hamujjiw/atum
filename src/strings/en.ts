@@ -2596,21 +2596,27 @@ export const t: Strings = {
     ninja: { name: 'Ninja', line: 'A round hood and a fluttering scarf. Sneakily adorable.' },
     yukata: {
       name: 'Festival Yukata',
-      line: 'A flowery straw hat and a polka-dot happi. The festival begins.',
+      line: 'A tilted cat mask with morning glory, floral yukata, bunko obi bow, and kinchaku pouch. The festival begins.',
     },
-    dingin: { name: 'Winter', line: 'A knit hat and a puffy coat. Warm down to the tail tip.' },
-    parfait: { name: 'Parfait', line: 'A strawberry beret and cake frills. Sweet in every layer.' },
+    dingin: {
+      name: 'Winter',
+      line: 'A glacier blue shearling parka, amber snow goggles, and a tucked cranberry scarf. Warm down to the tail tip.',
+    },
+    parfait: {
+      name: 'Parfait',
+      line: 'A lace kachusha headband, strawberry cream bustle bow, and macaron pouch. Sweet in every layer.',
+    },
     penyihir: {
       name: 'Tiny Witch',
       line: 'A drooping hat and a starry cape. Still learning the spells.',
     },
     matcha: {
       name: 'Matcha Master',
-      line: 'A tea-leaf beret and a soft green samue. Whisking warm tea gently.',
+      line: 'A golden bamboo kushi comb, white tsubaki blossom, jade tassels, and Uji matcha haori. Whisking warm tea gently.',
     },
     momiji: {
       name: 'Autumn Momiji',
-      line: 'A maple beret with a leaf pin and a ginkgo scarf. Autumn in Hiroshima.',
+      line: 'A plush crimson ribbon bow with a maple pin, chestnut capelet, pleated hakama, and gamaguchi purse. Autumn in Hiroshima.',
     },
     persik: {
       name: 'Peach Traveler',

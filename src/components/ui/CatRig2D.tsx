@@ -91,6 +91,14 @@ const COSTUME_SLOTS = [
   'new-orbit-front',
 ] as const
 
+const SLOT_MARKER_CLASS: Partial<Record<string, string>> = {
+  'new-head-front': 'set-head',
+  'new-body': 'set-body',
+  'new-back': 'set-back',
+  'new-aura-bg': 'set-aura',
+  'new-orbit-front': 'set-front',
+}
+
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const smoothstep = (x: number, e0: number, e1: number) => {
@@ -199,6 +207,9 @@ function buildEarFlat2D(
   const hasPink = side < 0 ? palette.earInL : palette.earInR
   const innerOp = hasPink ? smoothstep(frontDot, 0.02, 0.28) : 0
 
+  const iInner = folded
+    ? proj(side * lerp(45.5, 49.0, d), lerp(71.2, 74.8, d) + Math.abs(s) * 2.5, lerp(13.0, 12.0, d))
+    : proj(side * lerp(34.1, 36.8, d), lerp(61.6, 64.5, d) + Math.abs(s) * 4.5, lerp(16.5, 16.0, d))
   let innerPath = ''
   if (innerOp > 0.01) {
     const iOuter = folded
@@ -215,17 +226,6 @@ function buildEarFlat2D(
           lerp(51.4, 57.5, d) + perk * 8.5,
           lerp(9.0, 8.5, d),
         )
-    const iInner = folded
-      ? proj(
-          side * lerp(45.5, 49.0, d),
-          lerp(71.2, 74.8, d) + Math.abs(s) * 2.5,
-          lerp(13.0, 12.0, d),
-        )
-      : proj(
-          side * lerp(34.1, 36.8, d),
-          lerp(61.6, 64.5, d) + Math.abs(s) * 4.5,
-          lerp(16.5, 16.0, d),
-        )
     const iRound = folded ? 0.72 : 0.85
     const iTLx = lerp(iOuter.x, iTip.x, iRound)
     const iTLy = lerp(iOuter.y, iTip.y, iRound)
@@ -238,6 +238,10 @@ function buildEarFlat2D(
     outerPath,
     innerPath,
     innerOp,
+    tip: { x: tip.x, y: tip.y },
+    ptL: { x: ptL.x, y: ptL.y },
+    ptR: { x: ptR.x, y: ptR.y },
+    iI: { x: iInner.x, y: iInner.y },
     earFill: side < 0 ? palette.earL : palette.earR,
     earZ: -bc.x * s + bc.z * c,
   }
@@ -692,6 +696,8 @@ export function CatRig2D({
       const el = q(slot)
       if (el) {
         el.innerHTML = rawHtml ? scopeSvgIds(rawHtml, uid) : ''
+        const marker = SLOT_MARKER_CLASS[slot]
+        if (marker) el.classList.toggle(marker, Boolean(rawHtml))
         prevHtml.set(slot, rawHtml)
       }
     }
@@ -1132,6 +1138,9 @@ export function CatRig2D({
       const { headM, bodyM } = renderMarkings(pal, s, c, hCx, headYOff, pitchPx)
       setHtml('head-markings', headM)
       setHtml('body-markings', bodyM)
+      const hasCoat = pal.pattern !== 'asli' && pal.pattern !== 'polos'
+      q('head-markings')?.classList.toggle('coat', hasCoat && Boolean(headM))
+      q('body-markings')?.classList.toggle('coat', hasCoat && Boolean(bodyM))
 
       // 2. Telinga segitiga datar khas Atum (miring lembut maks ~14° saat nangis!)
       const earsMode = costume?.ears ?? 'show'
@@ -1346,6 +1355,7 @@ export function CatRig2D({
           headRx,
           hTop,
           hBot,
+          hMid,
           headYOff,
           headScaleX,
           frontShift,
@@ -1638,7 +1648,10 @@ export function CatRig2D({
         const shScale = costume ? shSc : Math.max(0.66, 1 + totalJumpY * 0.015)
         shadow.setAttribute('rx', (55 * (1 - 0.12 * absS) * shScale).toFixed(1))
         shadow.setAttribute('fill', costume && night ? '#04040C' : '#1F2430')
-        shadow.setAttribute('opacity', ((costume && night ? 0.42 : 0.12) * shScale).toFixed(2))
+        shadow.setAttribute(
+          'opacity',
+          costume?.hideShadow ? '0' : ((costume && night ? 0.42 : 0.12) * shScale).toFixed(2),
+        )
       }
 
       // 7. Aksen ekspresi anime 2D datar

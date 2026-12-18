@@ -127,7 +127,7 @@ test('milestone close-up keeps the adopted cat and costume, then settles above a
   await expect(greeting.locator('[data-cat]')).toHaveAttribute('data-cat', 'miko')
   await expect(greeting.locator('.set-head')).toHaveCount(1)
   await expect(page.getByRole('button')).toHaveCount(0)
-  await page.clock.runFor(3000)
+  await page.clock.runFor(2200)
   await expect(page.locator('[data-summary-step="praise"]')).toHaveAttribute(
     'data-summary-phase',
     'hide',
