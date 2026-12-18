@@ -31,6 +31,7 @@ export type { ProgressDoc } from '@/domain/progressModel'
 export type { Reason } from '@/domain/focus'
 export type { MascotId } from '@/domain/mascot'
 export type { BuyResult, Closet } from '@/domain/closet'
+export type { MilestoneStep, MilestoneStepKey, SupportMilestone } from '@/domain/supportMilestone'
 
 export type KanaKnowledge = 'none' | 'hiragana' | 'both'
 export type Provider = 'google' | 'email'

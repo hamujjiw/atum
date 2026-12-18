@@ -147,6 +147,24 @@ export type Database = {
         Update: Partial<Database['public']['Tables']['saweria_donations']['Insert']>
         Relationships: []
       }
+      support_milestone_public: {
+        Row: {
+          percent: number
+          slug: string
+          steps: Json
+          support_count: number
+          updated_at: string
+        }
+        Insert: {
+          percent?: number
+          slug: string
+          steps?: Json
+          support_count?: number
+          updated_at?: string
+        }
+        Update: Partial<Database['public']['Tables']['support_milestone_public']['Insert']>
+        Relationships: []
+      }
       profiles: {
         Row: {
           badges: Json
@@ -226,6 +244,16 @@ export type Database = {
     }
     Views: { [_ in never]: never }
     Functions: {
+      admin_add_manual_donation: {
+        Args: {
+          p_amount_idr: number
+          p_donated_at?: string
+          p_message?: string
+          p_reference?: string | null
+          p_supporter_label?: string
+        }
+        Returns: number
+      }
       admin_dash_buku_paw: { Args: { p_days?: number }; Returns: Json }
       admin_dash_health: {
         Args: {

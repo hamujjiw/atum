@@ -407,20 +407,21 @@ for (const viewport of [
         name: lang === 'id' ? 'Feed lewat Saweria' : 'Feed via Saweria',
       })
       await expect(action).toBeVisible()
+      await expect(page.locator('[data-feed-purpose]')).toHaveCount(0)
       await expect(
-        page.getByText(lang === 'id' ? '100% gratis · tanpa iklan' : '100% free · no ads', {
+        page.getByRole('heading', {
+          name: lang === 'id' ? 'Temani atum tumbuh' : 'Help atum grow',
           exact: true,
         }),
       ).toBeVisible()
-      for (const item of lang === 'id'
-        ? ['Server & suara asli Jepang', 'Buku Paw PDF cetak gratis', 'Pengembangan JLPT N2 & N1']
-        : [
-            'Servers & native Japanese audio',
-            'Free printable Paw Book PDFs',
-            'JLPT N2 & N1 development',
-          ]) {
-        await expect(page.getByText(item, { exact: true })).toBeVisible()
-      }
+      await expect(
+        page.getByText(
+          lang === 'id'
+            ? 'Dukunganmu bantu hadirkan materi baru.'
+            : 'Your support helps bring new lessons.',
+          { exact: true },
+        ),
+      ).toBeVisible()
       await expect(
         page.getByText(
           lang === 'id' ? 'Sukarela. Belajar tetap gratis.' : 'Optional. Learning stays free.',

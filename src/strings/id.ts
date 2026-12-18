@@ -44,6 +44,18 @@ export const t = {
     soonInvite: 'Mau ini cepat hadir? Yuk, bantu atum.',
     examSupport: 'Selamat lulus! Kalau terbantu, yuk bantu atum tetap gratis untuk semua.',
     latsolSupport: 'Skor mantap! Kalau latihan ini membantu, yuk dukung atum tetap gratis.',
+    milestone: {
+      title: 'atum goes mobile!',
+      percent: (value: number) => `${value}%`,
+      count: (count: number) => `${count} dukungan`,
+      progressLabel: 'Progres atum goes mobile',
+      steps: {
+        android: 'Android',
+        iphone: 'iPhone',
+      },
+      reached: 'Tercapai',
+      upcoming: 'Belum tercapai',
+    },
   },
   feedbackAsk: {
     title: 'Ada saran buat atum?',
@@ -2272,7 +2284,7 @@ export const t = {
       },
       {
         title: 'Tempat penyimpanan',
-        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi).',
+        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi). Halaman Feed Atum membaca ringkasan publik berupa persentase progres dan jumlah dukungan tanpa nama pendukung, pesan, maupun nominal rupiah, dan tidak mengirim data pengunjung.',
       },
       {
         title: 'Penyimpanan perangkat',
@@ -2299,7 +2311,7 @@ export const t = {
         body: 'Kalau cara atum menyimpan atau memakai datamu berubah, halaman ini akan diperbarui lebih dulu beserta tanggal berlakunya.',
       },
     ],
-    privacyEffective: 'Diperbarui 12 Desember 2026',
+    privacyEffective: 'Diperbarui 18 Desember 2026',
   },
 
   look: {

@@ -30,8 +30,17 @@
 }
 
 .cat {
-  width: 196px;
-  height: 196px;
+  width: 184px;
+  height: 184px;
+  background: radial-gradient(
+    circle at 50% 42%,
+    var(--color-surface) 0%,
+    var(--color-done-soft) 68%,
+    color-mix(in srgb, var(--color-done) 28%, var(--color-done-soft)) 100%
+  );
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--color-done-soft) 55%, transparent),
+    inset 0 -4px 0 color-mix(in srgb, var(--color-done-border) 50%, transparent);
 }
 
 .smallCat {
@@ -134,61 +143,226 @@
   text-wrap: balance;
 }
 
-.purpose {
+.milestone {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-3);
   width: 100%;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-5);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: 0 4px 0 var(--color-border);
   text-align: left;
 }
 
-.freeBadge {
-  display: inline-flex;
-  align-self: center;
-  align-items: center;
-  gap: 5px;
-  padding: 3px var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-success-soft);
-  color: var(--color-success-strong);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
+.milestoneComplete {
+  border-color: var(--color-done-border);
+  background: linear-gradient(
+    180deg,
+    var(--color-surface) 0%,
+    color-mix(in srgb, var(--color-done-soft) 34%, var(--color-surface)) 100%
+  );
+  box-shadow: 0 4px 0 var(--color-done-border);
 }
 
-.purposeList {
+.milestoneHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.milestoneMeta {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 2px;
+  min-width: 0;
 }
 
-.purposeItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+.milestoneTitle {
   color: var(--color-text);
+  font-size: var(--type-heading);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--type-heading-leading);
+}
+
+.milestoneCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-muted);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
+  font-variant-numeric: tabular-nums;
 }
 
-.purposeIcon {
+.milestoneHeart {
+  flex: none;
+  color: var(--color-streak-text);
+}
+
+.milestonePercent {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px solid var(--color-primary-soft);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-faint);
+  color: var(--color-primary-ink);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  font-variant-numeric: tabular-nums;
+}
+
+.milestoneComplete .milestonePercent {
+  border-color: var(--color-done-border);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+}
+
+.milestoneRail {
+  position: relative;
+  padding-block: 6px;
+}
+
+.milestoneTrack {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-background-2);
+  box-shadow:
+    inset 0 2px 3px rgb(0 0 0 / 7%),
+    inset 0 0 0 1px var(--color-border);
+}
+
+.milestoneFill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 26%);
+  transition:
+    width var(--duration-slow) var(--ease-out),
+    background-color var(--duration-slow) var(--ease-out);
+}
+
+.milestoneFillActive {
+  min-width: 14px;
+}
+
+.milestoneComplete .milestoneFill {
+  background: var(--color-done);
+}
+
+.milestoneNode {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
   display: grid;
   place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-small);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.milestoneNodeStart {
+  left: -2px;
+  transform: translateY(-50%);
+}
+
+.milestoneNodeEnd {
+  right: -2px;
+  left: auto;
+  transform: translateY(-50%);
+}
+
+.milestoneDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+.milestoneNodeReached {
+  border-color: var(--color-done-border);
+  background: var(--color-done);
+  color: var(--color-done-ink);
+  box-shadow:
+    0 0 0 3px var(--color-surface),
+    0 2px 0 var(--color-done-edge);
+}
+
+.milestoneSteps {
+  min-height: 20px;
+}
+
+.milestoneStepsAligned {
+  position: relative;
+}
+
+.milestoneStepsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.milestoneStep {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  white-space: nowrap;
+}
+
+.milestoneStepsAligned > .milestoneStep {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.milestoneInlineDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+.milestoneInlineDotReached {
+  background: var(--color-done);
+}
+
+.milestoneStepsAligned > .milestoneStepStart {
+  left: 0;
+  transform: none;
+}
+
+.milestoneStepsAligned > .milestoneStepEnd {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.milestoneStepReached {
+  color: var(--color-done-text);
+  font-weight: var(--font-weight-heavy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milestoneFill {
+    transition: none;
+  }
 }
 
 .entry {
@@ -199,9 +373,29 @@
   padding: var(--space-4);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-surface);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-done-soft) 32%, var(--color-surface)) 0%,
+    var(--color-surface) 48%
+  );
+  box-shadow: 0 3px 0 var(--color-border);
   color: var(--color-text);
   text-align: left;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.entry:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+@media (hover: hover) {
+  .entry:hover {
+    border-color: var(--color-done-border);
+  }
 }
 
 .entryText {
@@ -220,7 +414,16 @@
 .popupArt {
   display: flex;
   justify-content: center;
-  padding-block: var(--space-5) var(--space-1);
+  padding: var(--space-6) var(--space-4) var(--space-3);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-done-soft) 72%, var(--color-surface)) 0%,
+    var(--color-surface) 100%
+  );
+}
+
+.promptBody {
+  text-wrap: balance;
 }
 
 .promptTitle:focus {
@@ -234,27 +437,27 @@
 
 @media (max-height: 680px) {
   .content {
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
+    gap: var(--space-4);
+    padding: var(--space-4);
   }
 
   .content > .cat {
+    width: 148px;
+    height: 148px;
+  }
+
+  .milestone {
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .popupArt {
+    padding: var(--space-5) var(--space-4) var(--space-2);
+  }
+
+  .popupArt .cat {
     width: 144px;
     height: 144px;
-  }
-
-  .purpose {
-    gap: var(--space-2);
-    padding: 10px var(--space-3);
-  }
-
-  .purposeList {
-    gap: 6px;
-  }
-
-  .purposeIcon {
-    width: 24px;
-    height: 24px;
   }
 }
 
