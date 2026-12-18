@@ -6,6 +6,7 @@ import {
   type PatternId,
 } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
+import { foldedEarPaths } from './catExpressions'
 
 /**
  * Corak bulu, warna mata, dan bentuk (bulu panjang, telinga lipat, ekor pendek) di atas rig kucing.
@@ -171,19 +172,6 @@ function edgeAt(points: Point[], y: number, side: -1 | 1, mid: number) {
     }
     const len = Math.hypot(nx, ny) || 1
     if (!best || (x - best.p[0]) * side > 0) best = { p: [x, y], n: [nx / len, ny / len] }
-  }
-  return best
-}
-
-/** Titik tertinggi kontur pada posisi x. */
-function topAt(points: Point[], x: number) {
-  let best: number | null = null
-  for (let k = 1; k < points.length; k += 1) {
-    const a = points[k - 1]!
-    const b = points[k]!
-    if ((a[0] - x) * (b[0] - x) > 0 || a[0] === b[0]) continue
-    const y = a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0])
-    if (best === null || y < best) best = y
   }
   return best
 }
@@ -749,25 +737,19 @@ function longFur(rig: Rig, coat: Coat | null) {
       el.setAttribute('stroke-width', String(r(Number(el.getAttribute('stroke-width')) * 1.55)))
 }
 
-/** Telinga lipat: telinga mengecil dan merunduk ke depan, menempel di kepala. */
+/** Telinga lipat: memakai kontur bulat rendah yang sama dengan `CatRig2D` saat diam. */
 function foldEars(rig: Rig) {
-  const { root } = rig
+  const { root, mid } = rig
   for (const [name, side] of [
     ['ear-l-move', -1],
     ['ear-r-move', 1],
   ] as const) {
-    const line = olPart(root, name)?.querySelector('path')?.getAttribute('d')
-    if (!line) continue
-    const box = boxOf(sample(line))
-    // Titik tumpu di tepi atas kepala tepat di bawah telinga, supaya telinga tetap menyembul.
-    const px = box.x0 + box.w * 0.5
-    const py = topAt(rig.headPts, px) ?? box.y1
-    const transform = `translate(${r(px)} ${r(py)}) rotate(${side * 34}) scale(0.72 0.52) translate(${r(-px)} ${r(-py)})`
     for (const group of byClass(root, name)) {
-      const wrap = rig.doc.createElementNS(SVG_NS, 'g')
-      wrap.setAttribute('transform', transform)
-      wrap.append(...group.childNodes)
-      group.append(wrap)
+      for (const el of group.querySelectorAll('path')) {
+        const earSide: -1 | 1 = el.closest('g[transform*="scale(-1"]') ? (-side as -1 | 1) : side
+        const { outer, inner } = foldedEarPaths(earSide, mid)
+        el.setAttribute('d', el.classList.contains('ear-in') ? inner : outer)
+      }
     }
   }
   for (const el of byClass(root, 'ear-base')) el.remove()

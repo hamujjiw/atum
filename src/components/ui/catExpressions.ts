@@ -281,8 +281,8 @@ export function resolvePalette(mascot: MascotId, look?: CatLook | null): CatPale
     palette.shade = '#D4BEA0'
     palette.earL = point
     palette.earR = point
-    palette.earInL = false
-    palette.earInR = false
+    palette.earInL = true
+    palette.earInR = true
     palette.tailBase = point
     palette.tailStripe = null
     palette.tailTip = null
@@ -294,6 +294,18 @@ export function resolvePalette(mascot: MascotId, look?: CatLook | null): CatPale
   }
 
   return palette
+}
+
+/**
+ * Kontur telinga lipat posisi diam (selaras dengan `buildEarFlat2D` di `CatRig2D` pada yaw 0, droop 0 / d = 0.55)
+ * agar pratinjau SVG statis, bulu panjang, dan kostum di `coatArt` seragam dengan hero 2D.
+ */
+export function foldedEarPaths(side: -1 | 1, mid = 120): { outer: string; inner: string } {
+  const x = (lx: number) => (mid + side * lx).toFixed(1)
+  return {
+    outer: `M${x(24.1)} 67.2 L${x(55.9)} 68.5 Q${x(69.6)} 69.1 ${x(69.0)} 77.9 L${x(67.7)} 98.6 Q${x(45.9)} 86.9 ${x(24.1)} 67.2 Z`,
+    inner: `M${x(60.9)} 86.5 L${x(63.0)} 77.9 Q${x(63.8)} 74.5 ${x(59.2)} 74.2 L${x(47.4)} 73.6 Z`,
+  }
 }
 
 /** Memetakan mood + reaction lama ke ekspresi default saat prop `expression` tidak disebut eksplisit. */

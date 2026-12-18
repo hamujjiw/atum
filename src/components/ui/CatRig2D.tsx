@@ -130,26 +130,41 @@ function buildEarFlat2D(
   const nx = side * 0.3
   const nz = 0.954
   const frontDot = -nx * s + nz * c
-  const hasPink = (side < 0 ? palette.earInL : palette.earInR) && !palette.foldedEars
+  const hasPink = side < 0 ? palette.earInL : palette.earInR
   const innerOp = hasPink ? smoothstep(frontDot, 0.02, 0.28) : 0
 
   let innerPath = ''
   if (innerOp > 0.01) {
-    const iOuter = proj(side * lerp(58.8, 61.2, d), lerp(78.7, 82.2, d), 0.5)
-    const iTip = proj(
-      side * (lerp(54.4, 60.5, d) + perk * 5.5),
-      lerp(51.4, 57.5, d) + perk * 8.5,
-      lerp(9.0, 8.5, d),
-    )
-    const iInner = proj(
-      side * lerp(34.1, 36.8, d),
-      lerp(61.6, 64.5, d) + Math.abs(s) * 4.5,
-      lerp(16.5, 16.0, d),
-    )
-    const iTLx = lerp(iOuter.x, iTip.x, 0.85)
-    const iTLy = lerp(iOuter.y, iTip.y, 0.85)
-    const iTRx = lerp(iInner.x, iTip.x, 0.85)
-    const iTRy = lerp(iInner.y, iTip.y, 0.85)
+    const iOuter = folded
+      ? proj(side * lerp(59.0, 62.5, d), lerp(84.5, 88.0, d), 2.5)
+      : proj(side * lerp(58.8, 61.2, d), lerp(78.7, 82.2, d), 0.5)
+    const iTip = folded
+      ? proj(
+          side * (lerp(60.5, 66.5, d) + perk * 2.5 + twitch * 1.5),
+          lerp(71.5, 76.5, d) + perk * 3.0 + Math.abs(twitch),
+          lerp(8.5, 7.5, d),
+        )
+      : proj(
+          side * (lerp(54.4, 60.5, d) + perk * 5.5),
+          lerp(51.4, 57.5, d) + perk * 8.5,
+          lerp(9.0, 8.5, d),
+        )
+    const iInner = folded
+      ? proj(
+          side * lerp(45.5, 49.0, d),
+          lerp(71.2, 74.8, d) + Math.abs(s) * 2.5,
+          lerp(13.0, 12.0, d),
+        )
+      : proj(
+          side * lerp(34.1, 36.8, d),
+          lerp(61.6, 64.5, d) + Math.abs(s) * 4.5,
+          lerp(16.5, 16.0, d),
+        )
+    const iRound = folded ? 0.72 : 0.85
+    const iTLx = lerp(iOuter.x, iTip.x, iRound)
+    const iTLy = lerp(iOuter.y, iTip.y, iRound)
+    const iTRx = lerp(iInner.x, iTip.x, iRound)
+    const iTRy = lerp(iInner.y, iTip.y, iRound)
     innerPath = `M${iOuter.x.toFixed(1)} ${iOuter.y.toFixed(1)} L${iTLx.toFixed(1)} ${iTLy.toFixed(1)} Q${iTip.x.toFixed(1)} ${iTip.y.toFixed(1)} ${iTRx.toFixed(1)} ${iTRy.toFixed(1)} L${iInner.x.toFixed(1)} ${iInner.y.toFixed(1)} Z`
   }
 

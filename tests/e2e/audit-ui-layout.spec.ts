@@ -1,5 +1,9 @@
 import { expect, test } from './base.ts'
-import { buildFaceParts, resolvePalette } from '../../src/components/ui/catExpressions.ts'
+import {
+  buildFaceParts,
+  foldedEarPaths,
+  resolvePalette,
+} from '../../src/components/ui/catExpressions.ts'
 import { eyeOptions, normalizeLook, STARTER_LOOK, withPattern } from '../../src/domain/catLook.ts'
 import { migrate } from '../../src/services/local/store.ts'
 import { accountState, seedAccount } from './accounts.ts'
@@ -312,6 +316,8 @@ test('catExpressions: Siamese coat with default eyes keeps blue eye color', () =
     eyes: 'asli',
   })
   expect(palette.eye).toBe('#3F7BC4')
+  expect(palette.earInL).toBe(true)
+  expect(palette.earInR).toBe(true)
 
   const siamFace = buildFaceParts({
     palette,
@@ -393,6 +399,15 @@ test('cat creator: Siamese shows single blue eye option, blue coatArt iris, and 
   await foldedRadio.click()
   await expect(foldedRadio).toHaveAttribute('aria-checked', 'true')
   await expect.poll(async () => (await earMinY()) - uprightMinY).toBeGreaterThanOrEqual(20)
+  const leftFolded = foldedEarPaths(-1)
+  const rightFolded = foldedEarPaths(1)
+  const heroEarsFill = await hero.locator('[data-s="fill-ears-back-slot"]').innerHTML()
+  expect(heroEarsFill).toContain('fill="#F4B5C0"')
+  const foldedThumbHtml = await foldedRadio.innerHTML()
+  expect(foldedThumbHtml).toContain(leftFolded.outer)
+  expect(foldedThumbHtml).toContain(leftFolded.inner)
+  expect(foldedThumbHtml).toContain(rightFolded.outer)
+  expect(foldedThumbHtml).not.toContain('scale(0.72')
 
   await sheet
     .getByRole('radiogroup', { name: 'Bulu' })
@@ -400,6 +415,9 @@ test('cat creator: Siamese shows single blue eye option, blue coatArt iris, and 
     .click()
   await expect(hero).not.toHaveAttribute('data-engine', '2d')
   await expect.poll(() => hero.innerHTML()).toMatch(/stop-color="#3F7BC4"/i)
+  const longHeroHtml = await hero.innerHTML()
+  expect(longHeroHtml).toContain(leftFolded.outer)
+  expect(longHeroHtml).toContain(rightFolded.outer)
 })
 
 test('city picker: completing first Paw does not drop a finished legacy city below 100%', async ({
