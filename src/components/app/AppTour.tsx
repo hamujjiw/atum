@@ -27,14 +27,16 @@ const INSTALL_TOUR_STEP: TourStepConfig = {
 const HOME_TOUR_STEPS: readonly TourStepConfig[] = [
   { target: 'map', expression: 'happy', radius: 'pill' },
   { target: 'city', expression: 'starry', radius: 'card' },
+  { target: 'shop', expression: 'wink', radius: 'pill' },
   { target: 'tab-review', expression: 'fired', radius: 'tab' },
-  { target: 'tab-kana', expression: 'wink', radius: 'tab' },
+  { target: 'tab-kana', expression: 'happy', radius: 'tab' },
   { target: 'tab-words', expression: 'smug', radius: 'tab' },
   { target: 'tab-profile', expression: 'love', radius: 'tab' },
 ]
 
 const KANA_TOUR_STEPS: readonly TourStepConfig[] = [
   { target: 'kana-start', expression: 'happy', radius: 'card' },
+  { target: 'shop', expression: 'wink', radius: 'pill' },
   { target: 'tab-learn', expression: 'starry', radius: 'tab' },
   { target: 'tab-review', expression: 'fired', radius: 'tab' },
   { target: 'tab-words', expression: 'smug', radius: 'tab' },
@@ -297,7 +299,11 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
     const scrollIntoSpot = () => {
       const behavior: ScrollBehavior = reducedMotion() ? 'auto' : 'smooth'
       const target = stepConfig.target ? findVisibleTarget(stepConfig.target) : null
-      if (stepConfig.target === 'city' || stepConfig.target === 'kana-start') {
+      if (
+        stepConfig.target === 'city' ||
+        stepConfig.target === 'kana-start' ||
+        stepConfig.target === 'shop'
+      ) {
         if (window.scrollY > 8) window.scrollTo({ top: 0, behavior })
       } else if (stepConfig.target === 'map' && target) {
         const zoom = pageZoom()

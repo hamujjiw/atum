@@ -5,6 +5,7 @@ import { expectNoHorizontalScroll } from './helpers.ts'
 const ID_STEPS = [
   { target: 'map', title: 'Jejak Paw' },
   { target: 'city', title: 'Papan Kota' },
+  { target: 'shop', title: 'Toko Koban' },
   { target: 'tab-review', title: 'Ulangan & JLPT' },
   { target: 'tab-kana', title: 'Huruf & Kanji' },
   { target: 'tab-words', title: 'Koleksi Kata' },
@@ -13,6 +14,7 @@ const ID_STEPS = [
 
 const KANA_STEPS = [
   { target: 'kana-start', title: 'Gerbang Kana' },
+  { target: 'shop', title: 'Toko Koban' },
   { target: 'tab-learn', title: 'Peta Kota' },
   { target: 'tab-review', title: 'Ulangan & JLPT' },
   { target: 'tab-words', title: 'Koleksi Kata' },
@@ -54,7 +56,7 @@ for (const [label, width, height] of [
   ['HP 360x640', 360, 640],
   ['Desktop 1280x800', 1280, 800],
 ] as const) {
-  test(`tur pengenalan: 6 langkah pengguna baru di ${label} lalu tidak muncul lagi`, async ({
+  test(`tur pengenalan: ${ID_STEPS.length} langkah pengguna baru di ${label} lalu tidak muncul lagi`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height })
@@ -178,7 +180,7 @@ for (const [label, width, height] of [
   ['HP 375x660', 375, 660],
   ['Desktop 1280x800', 1280, 800],
 ] as const) {
-  test(`tur gerbang kana: 5 langkah di /kana (${label}) lalu tidak muncul lagi di /belajar`, async ({
+  test(`tur gerbang kana: ${KANA_STEPS.length} langkah di /kana (${label}) lalu tidak muncul lagi di /belajar`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height })
@@ -298,13 +300,17 @@ test('tur pengenalan: langkah terakhir Pasang di layar utama muncul saat beforei
     const step = ID_STEPS[index]!
     const card = page.getByRole('dialog', { name: step.title })
     await expect(card).toBeVisible()
-    await expect(card.getByText(`${index + 1} / 7`, { exact: true })).toBeVisible()
+    await expect(
+      card.getByText(`${index + 1} / ${ID_STEPS.length + 1}`, { exact: true }),
+    ).toBeVisible()
     await card.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
 
   const installCard = page.getByRole('dialog', { name: 'Pasang di layar utama' })
   await expect(installCard).toBeVisible()
-  await expect(installCard.getByText('7 / 7', { exact: true })).toBeVisible()
+  await expect(
+    installCard.getByText(`${ID_STEPS.length + 1} / ${ID_STEPS.length + 1}`, { exact: true }),
+  ).toBeVisible()
   await expect(page.locator('[data-tour-spotlight]')).toHaveCount(0)
   await expectCardFitsViewport(page, 375, 660)
   await expect(
@@ -327,7 +333,7 @@ test('tur pengenalan: Safari iOS menampilkan langkah Pasang di layar utama di /b
   const iosUA =
     'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 
-  // 1. Tur /belajar (7 langkah) -> klik Pasang sekarang membuka InstallSheet lalu menutup tur.
+  // 1. Tur /belajar (8 langkah) -> klik Pasang sekarang membuka InstallSheet lalu menutup tur.
   const homeContext = await browser.newContext({
     viewport: { width: 375, height: 660 },
     userAgent: iosUA,
@@ -340,13 +346,17 @@ test('tur pengenalan: Safari iOS menampilkan langkah Pasang di layar utama di /b
   for (let index = 0; index < ID_STEPS.length; index += 1) {
     const card = homePage.getByRole('dialog', { name: ID_STEPS[index]!.title })
     await expect(card).toBeVisible()
-    await expect(card.getByText(`${index + 1} / 7`, { exact: true })).toBeVisible()
+    await expect(
+      card.getByText(`${index + 1} / ${ID_STEPS.length + 1}`, { exact: true }),
+    ).toBeVisible()
     await card.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
 
   const installCard = homePage.getByRole('dialog', { name: 'Pasang di layar utama' })
   await expect(installCard).toBeVisible()
-  await expect(installCard.getByText('7 / 7', { exact: true })).toBeVisible()
+  await expect(
+    installCard.getByText(`${ID_STEPS.length + 1} / ${ID_STEPS.length + 1}`, { exact: true }),
+  ).toBeVisible()
   await expect(homePage.locator('[data-tour-spotlight]')).toHaveCount(0)
   await expectCardFitsViewport(homePage, 375, 660)
 
@@ -360,7 +370,7 @@ test('tur pengenalan: Safari iOS menampilkan langkah Pasang di layar utama di /b
   expect(await tourSeen(homePage)).toBe(true)
   await homeContext.close()
 
-  // 2. Tur /kana (6 langkah) -> Mulai belajar langsung selesai tanpa wajib pasang.
+  // 2. Tur /kana (7 langkah) -> Mulai belajar langsung selesai tanpa wajib pasang.
   const kanaContext = await browser.newContext({
     viewport: { width: 375, height: 660 },
     userAgent: iosUA,
@@ -373,13 +383,17 @@ test('tur pengenalan: Safari iOS menampilkan langkah Pasang di layar utama di /b
   for (let index = 0; index < KANA_STEPS.length; index += 1) {
     const card = kanaPage.getByRole('dialog', { name: KANA_STEPS[index]!.title })
     await expect(card).toBeVisible()
-    await expect(card.getByText(`${index + 1} / 6`, { exact: true })).toBeVisible()
+    await expect(
+      card.getByText(`${index + 1} / ${KANA_STEPS.length + 1}`, { exact: true }),
+    ).toBeVisible()
     await card.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
 
   const kanaInstall = kanaPage.getByRole('dialog', { name: 'Pasang di layar utama' })
   await expect(kanaInstall).toBeVisible()
-  await expect(kanaInstall.getByText('6 / 6', { exact: true })).toBeVisible()
+  await expect(
+    kanaInstall.getByText(`${KANA_STEPS.length + 1} / ${KANA_STEPS.length + 1}`, { exact: true }),
+  ).toBeVisible()
   await expectCardFitsViewport(kanaPage, 375, 660)
   await kanaInstall.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
   await expect(kanaPage.locator('[data-tour-card]')).toHaveCount(0)

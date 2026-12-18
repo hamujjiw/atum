@@ -2697,6 +2697,10 @@ export const t: Strings = {
         body: 'Tap to see your route or switch cities.',
       },
       {
+        title: 'Koban Shop',
+        body: 'Earn koban as you study, then trade them for cat costumes here.',
+      },
+      {
         title: 'Review & JLPT',
         body: 'Practice reviews, grammar patterns, and JLPT mock exams.',
       },
@@ -2710,13 +2714,17 @@ export const t: Strings = {
       },
       {
         title: 'Profile & Wardrobe',
-        body: 'Track JLPT progress and trade koban for costumes.',
+        body: "Track JLPT progress, read letters, and change your cat's costume.",
       },
     ],
     kanaSteps: [
       {
         title: 'Kana Gate',
         body: 'Learn Hiragana and Katakana to unlock the city map.',
+      },
+      {
+        title: 'Koban Shop',
+        body: 'Earn koban as you study, then trade them for cat costumes here.',
       },
       {
         title: 'City Map',
@@ -2732,7 +2740,7 @@ export const t: Strings = {
       },
       {
         title: 'Profile & Wardrobe',
-        body: 'Track JLPT progress and trade koban for costumes.',
+        body: "Track JLPT progress, read letters, and change your cat's costume.",
       },
     ],
   },

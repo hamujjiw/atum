@@ -36,6 +36,7 @@ export function ShopButton({ className }: { className?: string }) {
   return (
     <Link
       to="/lemari?tab=toko"
+      data-tour="shop"
       className={cx(styles.shop, className)}
       aria-label={t.shopButton.label(shownKoban) + (dot ? t.shopButton.ready : '')}
     >
