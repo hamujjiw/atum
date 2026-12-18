@@ -211,6 +211,9 @@ export async function fakeSupabase(
       if (current) for (const table of Object.values(tables)) table.delete(current.id)
       return route.fulfill({ status: 204, headers: CORS })
     }
+    if (path === '/rest/v1/rpc/email_signup_open') {
+      return json(route, 200, true)
+    }
     if (path === '/rest/v1/content_reports' && request.method() === 'POST') {
       // Seperti RLS di server: hanya pengguna yang masuk, dan user_id diisi dari sesinya.
       if (!current) return json(route, 401, { code: '42501', message: 'not authorized' })

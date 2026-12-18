@@ -130,7 +130,7 @@ test('akun Google tidak melihat tombol Ganti email di Pengaturan', async ({ page
   seedAccount(cloud, BAYU)
 
   await page.goto('/masuk?mode=masuk&dari=/pengaturan')
-  await page.getByRole('button', { name: 'Lanjut dengan Google' }).click()
+  await page.getByRole('button', { name: 'Masuk dengan Google' }).click()
   await expect(page).toHaveURL(/\/pengaturan/)
   await expect(page.getByRole('button', { name: 'Ganti email' })).toHaveCount(0)
 })
