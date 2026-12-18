@@ -510,7 +510,9 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
     const { itemsById, kanaItemsById, kanaTable } = await import(
       served('/src/services/local/contentService.ts')
     )
-    const { kanaOrder, planKanaSession } = await import(served('/src/domain/kanaSession.ts'))
+    const { buildKanaFlashDeck, kanaOrder, planKanaSession } = await import(
+      served('/src/domain/kanaSession.ts')
+    )
     const { coursePawWordId } = await import(served('/src/domain/pawCourse.ts'))
     const { t: id } = await import(served('/src/strings/id.ts'))
     const { t: en } = await import(served('/src/strings/en.ts'))
@@ -537,8 +539,35 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
       plan.questions.some(
         (q) => q.type === 'L06' && (q.tokens ?? []).some((token) => chars.includes(token)),
       )
+    const emittedWords = (
+      questions: { type: string; prompt?: { jp?: string }; tokens?: string[]; accept?: string[] }[],
+    ) =>
+      questions.flatMap((q) => {
+        if (q.type === 'L01' && q.prompt?.jp && [...q.prompt.jp].length >= 2) return [q.prompt.jp]
+        if (q.type === 'L06' && q.tokens) return [q.tokens.join('')]
+        if (q.type === 'L07' && q.accept?.[0]) return [q.accept[0]]
+        return []
+      })
     const haPlan = planKanaSession('learn', kanaTable, 'kata', srsBefore('ハ'), kanaItemsById)
     const waPlan = planKanaSession('learn', kanaTable, 'kata', srsBefore('ワ'), kanaItemsById)
+    const allKataSrs = Object.fromEntries(
+      kataCells.map((cell) => [cell.id, { lvl: 1, due: 0, last: 1, ok: 1, ng: 0 }]),
+    )
+    const hiraCells = kanaOrder(kanaTable, 'hira') as { id: string; kana: string }[]
+    const allHiraSrs = Object.fromEntries(
+      hiraCells.map((cell) => [cell.id, { lvl: 1, due: 0, last: 1, ok: 1, ng: 0 }]),
+    )
+    const kataFlash = buildKanaFlashDeck(kanaTable, 'kata', allKataSrs, kanaItemsById)
+    const hiraFlash = buildKanaFlashDeck(kanaTable, 'hira', allHiraSrs, kanaItemsById)
+    const haWords = emittedWords(haPlan.questions)
+    const waWords = emittedWords(waPlan.questions)
+    const forbidden = new Set(['かさい', 'シフト', 'エアコン', 'イヤホン', 'フロント', 'すく'])
+    const allEmitted = [
+      ...haWords,
+      ...waWords,
+      ...emittedWords(kataFlash),
+      ...emittedWords(hiraFlash),
+    ]
     return {
       sameKanaCount: kanaCount(kanaItemsById) === kanaCount(itemsById),
       hasN5Start: Boolean(kanaItemsById[coursePawWordId('this')]),
@@ -549,6 +578,11 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
       hasKasai,
       haHasWordBuild: hasWordBuild(haPlan, 'ハヒフヘホ'),
       waHasWordBuild: hasWordBuild(waPlan, 'ワヲン'),
+      haUsesCurated: haWords.length > 0 && haWords.every((w) => w === 'ナイフ' || w === 'ホチキス'),
+      waUsesCurated:
+        waWords.length > 0 &&
+        waWords.every((w) => w === 'レモン' || w === 'メロン' || w === 'コイン'),
+      leakedForbidden: allEmitted.filter((w) => forbidden.has(w)),
       idTitles: [
         id.questions.L06Kana,
         id.questions.L06Kata,
@@ -574,6 +608,9 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
     hasKasai: false,
     haHasWordBuild: true,
     waHasWordBuild: true,
+    haUsesCurated: true,
+    waUsesCurated: true,
+    leakedForbidden: [],
     idTitles: ['Susun ke hiragana', 'Susun ke katakana', 'Ubah ke hiragana', 'Ubah ke katakana'],
     enTitles: [
       'Build in hiragana',
