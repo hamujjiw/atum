@@ -4,6 +4,8 @@ import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { SAWERIA_URL } from '@/domain/feedAtum'
 import { useAppState } from '@/hooks/useAppState'
+import { useSupportMilestone } from '@/hooks/useSupportMilestone'
+import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './FeedAtum.module.css'
 
@@ -63,6 +65,7 @@ const purposeIcons = ['volume', 'book', 'trophy'] as const
 export function FeedAtum() {
   const navigate = useNavigate()
   const { auth, user } = useAppState()
+  const milestone = useSupportMilestone('mobile')
   const fromPreview = Boolean(
     (useLocation().state as { fromPreview?: boolean } | null)?.fromPreview,
   )
@@ -94,7 +97,7 @@ export function FeedAtum() {
         <h1 className={page.topTitle}>{t.feed.title}</h1>
         <span aria-hidden="true" />
       </header>
-      <div className={styles.content}>
+      <div className={cx(styles.content, milestone && styles.withMilestone)}>
         <FeedCat />
         <div className={styles.copy}>
           <h2 className={page.title}>{t.feed.heading}</h2>
@@ -116,6 +119,69 @@ export function FeedAtum() {
             ))}
           </ul>
         </section>
+        {milestone && (
+          <section
+            className={cx(styles.milestone, milestone.percent >= 100 && styles.milestoneComplete)}
+            aria-labelledby="support-milestone-title"
+            data-support-milestone=""
+            data-complete={String(milestone.percent >= 100)}
+          >
+            <div className={styles.milestoneHead}>
+              <h3 id="support-milestone-title" className={styles.milestoneTitle}>
+                {t.feed.milestone.title}
+              </h3>
+              <span className={styles.milestonePercent}>
+                {t.feed.milestone.percent(milestone.percent)}
+              </span>
+            </div>
+            <div
+              className={styles.milestoneTrack}
+              role="progressbar"
+              aria-label={t.feed.milestone.progressLabel}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={milestone.percent}
+              aria-valuetext={t.feed.milestone.percent(milestone.percent)}
+            >
+              <div className={styles.milestoneFill} style={{ width: `${milestone.percent}%` }} />
+              {milestone.steps.map((step) =>
+                step.positionPct > 0 && step.positionPct < 100 ? (
+                  <span
+                    key={step.key}
+                    className={cx(
+                      styles.milestoneTick,
+                      step.reached && styles.milestoneTickReached,
+                    )}
+                    style={{ left: `clamp(6px, ${step.positionPct}%, calc(100% - 6px))` }}
+                    aria-hidden="true"
+                  />
+                ) : null,
+              )}
+            </div>
+            <p className={styles.milestoneCount}>
+              {t.feed.milestone.count(milestone.supportCount)}
+            </p>
+            <ul className={styles.milestoneSteps}>
+              {milestone.steps.map((step) => (
+                <li
+                  key={step.key}
+                  className={cx(styles.milestoneStep, step.reached && styles.milestoneStepReached)}
+                  data-support-step={step.key}
+                  data-reached={String(step.reached)}
+                >
+                  <span className={styles.milestoneMark} aria-hidden="true">
+                    {step.reached && <Icon name="check" size={11} strokeWidth={3} />}
+                  </span>
+                  <span>{t.feed.milestone.steps[step.key]}</span>
+                  <span className="sr-only">
+                    {', '}
+                    {step.reached ? t.feed.milestone.reached : t.feed.milestone.upcoming}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className={styles.actions}>
           <Button block onClick={() => window.location.assign(SAWERIA_URL)}>
             {t.feed.action}

@@ -191,6 +191,148 @@
   color: var(--color-primary-ink);
 }
 
+.milestone {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: left;
+}
+
+.milestoneComplete {
+  border-color: var(--color-done-border);
+}
+
+.milestoneHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.milestoneTitle {
+  color: var(--color-text);
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+}
+
+.milestonePercent {
+  flex: none;
+  color: var(--color-primary-ink);
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+  font-variant-numeric: tabular-nums;
+}
+
+.milestoneComplete .milestonePercent {
+  color: var(--color-done-text);
+}
+
+.milestoneTrack {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-background-2);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.milestoneFill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  transition:
+    width var(--duration-slow) var(--ease-out),
+    background-color var(--duration-slow) var(--ease-out);
+}
+
+.milestoneComplete .milestoneFill {
+  background: var(--color-done);
+}
+
+.milestoneTick {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.milestoneTickReached {
+  background: var(--color-on-color);
+  opacity: 0.75;
+}
+
+.milestoneComplete .milestoneTickReached {
+  background: var(--color-done-ink);
+  opacity: 0.35;
+}
+
+.milestoneCount {
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  font-variant-numeric: tabular-nums;
+}
+
+.milestoneSteps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.milestoneStep {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.milestoneStepReached {
+  color: var(--color-done-text);
+}
+
+.milestoneMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+}
+
+.milestoneStepReached .milestoneMark {
+  border-color: var(--color-done-border);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milestoneFill {
+    transition: none;
+  }
+}
+
 .entry {
   display: flex;
   align-items: center;
@@ -232,6 +374,28 @@
   height: 160px;
 }
 
+@media (max-height: 820px) {
+  .withMilestone {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .withMilestone > .cat {
+    width: 124px;
+    height: 124px;
+  }
+
+  .withMilestone .purpose {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .withMilestone .milestone {
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
 @media (max-height: 680px) {
   .content {
     gap: var(--space-3);
@@ -255,6 +419,34 @@
   .purposeIcon {
     width: 24px;
     height: 24px;
+  }
+
+  .withMilestone {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .withMilestone > .cat {
+    width: 96px;
+    height: 96px;
+  }
+
+  .withMilestone .purpose {
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .withMilestone .milestone {
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .withMilestone .milestoneTrack {
+    height: 10px;
+  }
+
+  .withMilestone .actions {
+    gap: var(--space-1);
   }
 }
 
