@@ -16,11 +16,14 @@ const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 /** Tantangan kilat (`kilat`, `kilat-hira`, `kilat-kata`, `kilat-kanji`) menyimpan skor integer di `bestAccuracy`. */
 const isFlashScoreKey = (id: string) => id === 'kilat' || id.startsWith('kilat-')
 export const MAX_DISPLAY_NAME = 120
-const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g
+// Pasangkan surrogate valid dulu tanpa lookbehind agar aman di Safari < 16.4, lalu buang surrogate yatim.
+const SURROGATE_OR_LONE = /([\uD800-\uDBFF][\uDC00-\uDFFF])|[\uD800-\uDFFF]/g
 
 /** Potong nama panggilan berdasarkan code point Unicode (selaras `char_length` PostgreSQL) tanpa surrogate yatim. */
 export function clampDisplayName(value: string): string {
-  return Array.from(value.trim().replace(LONE_SURROGATE, '')).slice(0, MAX_DISPLAY_NAME).join('')
+  return Array.from(value.trim().replace(SURROGATE_OR_LONE, (_, pair?: string) => pair ?? ''))
+    .slice(0, MAX_DISPLAY_NAME)
+    .join('')
 }
 
 /**

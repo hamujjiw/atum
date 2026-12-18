@@ -235,8 +235,9 @@ const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー�
 const normalizeRaw = (text: string) =>
   katakanaToHiragana(text.normalize('NFKC'))
     .replace(
-      /(?<=[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}])nn?(?=$|[。.!！？?])/gu,
-      'ん',
+      // Tangkap karakter Jepang sebelumnya tanpa lookbehind agar aman di Safari < 16.4.
+      /([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}])nn?(?=$|[。.!！？?])/gu,
+      '$1ん',
     )
     .replace(/[\s、,]/g, '')
 export const normalizePawAnswer = (text: string) =>

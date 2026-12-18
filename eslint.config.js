@@ -22,4 +22,21 @@ export default tseslint.config(
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Literal[regex.pattern=/\\(\\?<[=!]/]',
+          message:
+            'Regex lookbehind tidak didukung Safari < 16.4 (iOS 15–16.3) dan memicu SyntaxError saat boot.',
+        },
+        {
+          selector: 'Literal[regex.flags=/v/]',
+          message: 'Flag regex /v tidak didukung Safari < 17 dan memicu SyntaxError saat boot.',
+        },
+      ],
+    },
+  },
 )
