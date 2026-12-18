@@ -1,4 +1,4 @@
-import { FeedSoon } from '@/components/app/FeedSoon'
+import { FeedSoonCard } from '@/components/app/FeedSoon'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
@@ -66,11 +66,9 @@ export function JlptRoute() {
             </div>
           </div>
         ) : (
-          <section className={hub.soon}>
-            <Cat mascot="atum" mood="sleep" size={128} label="" />
-            <p className={hub.soonText}>{t.exam.jlptSoon(level)}</p>
-            <FeedSoon />
-          </section>
+          <div className={hub.soon}>
+            <FeedSoonCard size="lg" title={t.exam.jlptSoon(level)} />
+          </div>
         )}
       </main>
     </div>

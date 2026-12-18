@@ -577,6 +577,8 @@ export const t: Strings = {
     enter: (name: string) => `Go to ${name}`,
     locked: 'Locked',
     soon: 'Coming soon',
+    nextLine: 'Next line',
+    levelPreparing: 'is on the way',
     levelSoon: (level: string) => `${level} content is coming soon.`,
     unreleased: 'Not released',
     unlockHow: (from: string) => `Finish every unit in ${from}, or pass the ticket test.`,

@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
-import { FeedSoon } from '@/components/app/FeedSoon'
+import { FeedSoonCard } from '@/components/app/FeedSoon'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Cat, Icon, type IconName } from '@/components/ui'
+import { Button, Icon, type IconName } from '@/components/ui'
 import { citiesOf, isUpcomingLevel, UPCOMING_LEVELS, type UpcomingLevel } from '@/domain/city'
 import {
   SIMULATIONS,
@@ -115,11 +115,7 @@ export function ExamHub() {
             />
           )}
           {latsolUpcoming ? (
-            <div className={styles.latsolSoon}>
-              <Cat mascot="atum" mood="sleep" size={92} label="" />
-              <p className={styles.soonText}>{t.latsol.soon(activeLatsolLevel)}</p>
-              <FeedSoon />
-            </div>
+            <FeedSoonCard as="div" size="sm" nested title={t.latsol.soon(activeLatsolLevel)} />
           ) : (
             <DrillGrid>
               {LATSOL_TYPES.map((type) => (

@@ -598,6 +598,8 @@ export const t = {
     enter: (name: string) => `Masuk ke ${name}`,
     locked: 'Terkunci',
     soon: 'Segera hadir',
+    nextLine: 'Jalur berikutnya',
+    levelPreparing: 'sedang disiapkan',
     levelSoon: (level: string) => `Materi ${level} segera hadir.`,
     unreleased: 'Belum rilis',
     unlockHow: (from: string) => `Tamatkan semua unit ${from}, atau lulus tes tiket.`,

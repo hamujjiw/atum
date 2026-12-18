@@ -321,7 +321,7 @@ export function BukuPawScreen() {
             </ul>
           </section>
         ))}
-        <FeedSoon text={t.bukuPaw.moreSoon} />
+        <FeedSoon variant="banner" text={t.bukuPaw.moreSoon} />
       </main>
     </div>
   )
