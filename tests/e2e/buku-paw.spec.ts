@@ -146,6 +146,28 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await expect(page.getByText('Sudah diunduh', { exact: true }).first()).toBeVisible()
 })
 
+test('halaman Buku Paw publik: pengunjung tanpa akun dan tanpa onboarding bisa membuka Feed Atum lalu kembali', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/buku-paw')
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await settled(page)
+  await expect(page).toHaveURL('/buku-paw')
+  expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBeNull()
+  await expect(page.getByRole('heading', { name: 'Masuk untuk mengunduh Buku Paw' })).toBeVisible()
+
+  const feedButton = page.getByRole('button', { name: 'Feed Atum', exact: true })
+  await expect(feedButton).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  await feedButton.click()
+  await expect(page).toHaveURL('/feed-atum')
+
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/buku-paw')
+})
+
 test('halaman Buku Paw: dikunci per level JLPT terbuka sebagai etalase dan terbuka saat level tercapai', async ({
   page,
 }) => {
