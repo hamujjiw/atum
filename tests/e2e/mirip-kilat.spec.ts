@@ -425,3 +425,114 @@ test('kilat 1 menit: layar mulai terpusat di desktop 1440x900 dan audio suara ti
     ).toBeLessThanOrEqual(1)
   }
 })
+
+test('WordCard: L10 menampilkan emoji Paw, teks panjang tidak menimpa tombol audio, dan homograf tidak meminjam emoji salah', async ({
+  page,
+}) => {
+  const allWords = pawWordSections.flatMap((section) => section.words)
+  const byKey = (key: string) => {
+    const found = allWords.find((word) => word.key === key)
+    expect(found, `kata ${key} harus ada`).toBeTruthy()
+    return found!
+  }
+  const emojiKeys = ['student', 'self', 'teacher']
+  const longWord = byKey('tetsudatte-itadakemasenka')
+  const state = accountState('new')
+  state.progress.units['f-u1'] = { status: 'completed' }
+  state.srs.words ??= {}
+  // Tepat 3 kata ber-emoji + 1 kata terpanjang (13 huruf, tanpa emoji) agar keempatnya selalu
+  // muncul sebelum soal L05 di indeks 4, dengan minimal 1 L10Emoji dan longWord selalu teruji.
+  for (const word of [...emojiKeys.map(byKey), longWord]) {
+    state.srs.items[word.id] = { ...done }
+    state.srs.words[word.id] = { ...done }
+  }
+  await seedAccount(page, state)
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/latihan-kata')
+
+  let emojiSeen = 0
+  let wordSeen = 0
+  let longSeen = false
+  for (let i = 0; i < 4; i += 1) {
+    // Tunggu transisi keluar soal sebelumnya selesai sehingga sisi depan kartu baru benar-benar aktif.
+    await expect(page.getByRole('button', { name: 'Periksa', exact: true })).toBeVisible()
+    const front = page
+      .locator('[class*="wordFront"]:not([class*="wordBack"])[aria-hidden="false"]')
+      .first()
+    await expect(front).toBeVisible()
+    const heading = (await page.locator('h1').first().textContent())?.trim() ?? ''
+    await expectNoHorizontalScroll(page)
+    if (heading === 'Bahasa Jepangnya yang mana?') {
+      emojiSeen += 1
+      const emojiText = (await front.locator('[class*="wordEmoji"]').textContent())?.trim() ?? ''
+      expect(emojiText.length, `soal ${i} L10Emoji tidak boleh kosong`).toBeGreaterThan(0)
+    } else if (heading === 'Apa artinya?') {
+      wordSeen += 1
+      const jpText = (await front.locator('[class*="wordJp"]').textContent())?.trim() ?? ''
+      expect(jpText.length, `soal ${i} L10 word tidak boleh kosong`).toBeGreaterThan(0)
+      if (jpText.includes('てつだって')) longSeen = true
+      const jpBox = await front.locator('[class*="wordJp"]').boundingBox()
+      const sayBox = await front.locator('[class*="wordSay"]').boundingBox()
+      expect(jpBox && sayBox).toBeTruthy()
+      const overlaps =
+        jpBox!.x < sayBox!.x + sayBox!.width &&
+        jpBox!.x + jpBox!.width > sayBox!.x &&
+        jpBox!.y < sayBox!.y + sayBox!.height &&
+        jpBox!.y + jpBox!.height > sayBox!.y
+      expect(
+        overlaps,
+        `teks "${jpText}" menimpa tombol audio (jp=${JSON.stringify(jpBox)} say=${JSON.stringify(sayBox)})`,
+      ).toBe(false)
+    }
+    const choices = page.getByRole('group', { name: 'Jawabanmu', exact: true }).getByRole('button')
+    await choices.first().click()
+    await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+    const back = page.locator('[class*="wordBack"][aria-hidden="false"]').first()
+    const backMeaning = (await back.locator('[class*="wordMeaning"]').textContent())?.trim() ?? ''
+    expect(backMeaning.length).toBeGreaterThan(0)
+    await expectNoHorizontalScroll(page)
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  expect(emojiSeen).toBeGreaterThanOrEqual(1)
+  expect(wordSeen).toBeGreaterThanOrEqual(2)
+  expect(longSeen).toBe(true)
+
+  // Pastikan 8 homograf tidak meminjam emoji arti lain, sementara pasangan aslinya tetap punya emoji.
+  const homographCheck = await page.evaluate(async () => {
+    // @ts-expect-error Served by the Vite test server.
+    const { wordItem } = await import('/src/screens/words/words.ts')
+    // @ts-expect-error Served by the Vite test server.
+    const { pawWordSections: sections } = await import('/src/domain/pawWords.ts')
+    const list = sections.flatMap((s: { words: Array<{ key: string }> }) => s.words)
+    const emojiOf = (key: string) =>
+      wordItem(list.find((w: { key: string }) => w.key === key)).emoji
+    return {
+      noEmoji: [
+        'title',
+        'hon-counter',
+        'hai-counter',
+        'get-off-masu',
+        'wind',
+        'bridge-n',
+        'seki-seat',
+        'shika-only',
+      ].map((k) => [k, emojiOf(k) ?? null]),
+      keepEmoji: [
+        ['three', emojiOf('three') ?? null],
+        ['book', emojiOf('book') ?? null],
+        ['yes', emojiOf('yes') ?? null],
+        ['orimasu', emojiOf('orimasu') ?? null],
+        ['kaze-cold', emojiOf('kaze-cold') ?? null],
+        ['chopsticks', emojiOf('chopsticks') ?? null],
+        ['seki', emojiOf('seki') ?? null],
+        ['deer', emojiOf('deer') ?? null],
+      ],
+    }
+  })
+  for (const [key, emoji] of homographCheck.noEmoji) {
+    expect(emoji, `homograf ${key} tidak boleh meminjam emoji`).toBeNull()
+  }
+  for (const [key, emoji] of homographCheck.keepEmoji) {
+    expect(emoji, `kata asli ${key} harus tetap punya emoji`).toBeTruthy()
+  }
+})

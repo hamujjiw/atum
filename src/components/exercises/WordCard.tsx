@@ -27,17 +27,23 @@ export function WordCard({ item, face, fresh, revealed }: WordCardProps) {
   return (
     <div className={styles.wordWrap}>
       <div className={cx(styles.wordCard, flipped && styles.wordFlipped)}>
-        <div className={styles.wordFront} aria-hidden={flipped}>
+        <div
+          className={cx(styles.wordFront, (fresh || face !== 'emoji') && styles.wordFrontPadded)}
+          aria-hidden={flipped}
+        >
           {fresh && (
             <span className={styles.wordNew}>
               <Icon name="star" size={14} strokeWidth={2.6} />
               {t.questions.newWord}
             </span>
           )}
-          {face !== 'word' && (
+          {face !== 'word' && item.emoji && (
             <span className={styles.wordEmoji} aria-hidden="true">
               {item.emoji}
             </span>
+          )}
+          {face === 'emoji' && !item.emoji && item.meaning && (
+            <span className={styles.wordMeaning}>{item.meaning}</span>
           )}
           {face !== 'emoji' && word}
           {face !== 'emoji' && (
@@ -47,9 +53,11 @@ export function WordCard({ item, face, fresh, revealed }: WordCardProps) {
           )}
         </div>
         <div className={cx(styles.wordFront, styles.wordBack)} aria-hidden={!flipped}>
-          <span className={styles.wordEmojiSmall} aria-hidden="true">
-            {item.emoji}
-          </span>
+          {item.emoji && (
+            <span className={styles.wordEmojiSmall} aria-hidden="true">
+              {item.emoji}
+            </span>
+          )}
           {word}
           <span className={styles.wordMeaning}>{item.meaning}</span>
         </div>
