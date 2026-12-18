@@ -167,6 +167,7 @@ export const t: Strings = {
         ? `${count} ${plural(count, 'item', 'items')} ready to review`
         : 'Nothing to review yet',
     reviewStart: 'Start review',
+    catGreeting: 'Ready for today’s lesson?',
   },
 
   language: {

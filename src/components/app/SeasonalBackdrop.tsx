@@ -455,11 +455,12 @@ export function SeasonalMeadow({
   compact?: boolean
 }) {
   const season = useJapanSeason()
+  const snowDrift = season === 'winter' && !compact
   const maskId = useId()
   const gradId = `${maskId}-grad`
   return (
     <div
-      className={cx(styles.vars, styles.meadow, className)}
+      className={cx(styles.vars, styles.meadow, snowDrift && styles.snowDrift, className)}
       data-tone={season}
       aria-hidden="true"
     >
@@ -528,10 +529,16 @@ export function SeasonalMeadow({
         </g>
         {/* Pohon kecil jauh di kiri, berdiri utuh di atas garis cakrawala. */}
         <g className={styles.meadowTree}>
-          <MeadowTree season={season} />
+          {snowDrift ? (
+            <g transform="translate(0 -12)">
+              <MeadowTree season={season} />
+            </g>
+          ) : (
+            <MeadowTree season={season} />
+          )}
         </g>
         {/* Semak kecil (di Profil digeser ke kanan supaya mengapit kucing di tengah). */}
-        <g transform={compact ? 'translate(132 0)' : undefined}>
+        <g transform={compact ? 'translate(132 0)' : snowDrift ? 'translate(0 -18)' : undefined}>
           <path
             d="M174 96C174 86 184 80 194 83C200 75 214 76 218 85C224 85 229 90 229 96Z"
             fill="var(--season-bush)"
@@ -540,6 +547,18 @@ export function SeasonalMeadow({
             strokeLinejoin="round"
           />
         </g>
+        {/* Musim dingin di Sambutan: gundukan salju melengkung lembut agar garis cakrawala tidak memotong kepala kucing. */}
+        {snowDrift && (
+          <>
+            <path d="M-4 98V88Q200 66 404 88V98Z" fill="var(--season-grass)" />
+            <path
+              d="M-4 88Q200 66 404 88"
+              stroke="var(--season-horizon)"
+              strokeWidth="2.2"
+              vectorEffect="non-scaling-stroke"
+            />
+          </>
+        )}
       </svg>
 
       <div className={styles.meadowGround}>

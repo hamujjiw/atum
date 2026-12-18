@@ -140,7 +140,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   return (
     <AidContext value={PLACEMENT_AID}>
       <section className={styles.hero}>
-        <h1 className="sr-only">{t.kana.kanjiTitle}</h1>
+        <h2 className="sr-only">{t.kana.kanjiTitle}</h2>
         <CollectionPicker {...picker} />
         {!upcomingLevel && (
           <>

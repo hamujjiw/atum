@@ -180,6 +180,7 @@ export const t = {
     reviewBody: (count: number) =>
       count > 0 ? `${count} item siap diulang` : 'Belum ada yang perlu diulang',
     reviewStart: 'Mulai ulangan',
+    catGreeting: 'Siap lanjut ke pelajaran hari ini?',
   },
 
   language: {

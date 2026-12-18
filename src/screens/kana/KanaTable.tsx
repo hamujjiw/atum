@@ -99,6 +99,7 @@ export function KanaTable() {
 
   return (
     <main className={page.page}>
+      <h1 className={page.title}>{t.kana.title}</h1>
       <Segmented<Script>
         label={t.kana.title}
         value={script}
@@ -160,7 +161,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   return (
     <>
       <section className={styles.hero} data-tour="kana-start">
-        <h1 className="sr-only">{t.kana.heading(t.kana.tabs[script])}</h1>
+        <h2 className="sr-only">{t.kana.heading(t.kana.tabs[script])}</h2>
         <div className={styles.heroProgress}>
           {pawOpen ? (
             <>

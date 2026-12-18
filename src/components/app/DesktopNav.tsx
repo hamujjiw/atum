@@ -147,12 +147,16 @@ export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
         )}
         {!onProfile && (
           <section className={cx(styles.card, styles.column, styles.catCard)}>
-            <Cat size={120} label={t.cat.mood.idle} />
-            <span className={styles.cardTitle}>{catName}</span>
+            <span className={styles.catHalo}>
+              <Cat size={112} className={styles.catFigure} label={t.cat.mood.idle} />
+            </span>
+            <span className={cx(styles.cardTitle, styles.catName)}>{catName}</span>
+            <p className={cx(styles.muted, styles.catGreeting)}>{t.desktop.catGreeting}</p>
           </section>
         )}
         {auth.status !== 'linked' && !onProfile && (
-          <section className={cx(styles.card, styles.column)}>
+          <section className={cx(styles.card, styles.column, styles.accountCard)}>
+            <p className={cx(styles.muted, styles.accountHint)}>{t.login.subtitle}</p>
             <Button onClick={() => navigate('/masuk?mode=daftar&dari=%2Fbelajar')}>
               {t.profile.createAccount}
             </Button>

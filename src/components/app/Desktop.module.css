@@ -164,6 +164,71 @@
 
 .catCard {
   align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+}
+
+.catHalo {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  margin-block: var(--space-1);
+  border: 2px solid var(--color-feed-medallion-ring);
+  border-radius: var(--radius-pill);
+  background: var(--color-feed-medallion);
+  box-shadow: 0 0 0 4px var(--color-background-2);
+}
+
+@supports (border-color: color-mix(in srgb, currentColor 50%, transparent)) {
+  .catHalo {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-feed-medallion-ring) 38%, transparent);
+  }
+}
+
+.catHalo::before {
+  position: absolute;
+  top: 84%;
+  left: 50%;
+  width: 40%;
+  height: 4.5%;
+  border-radius: var(--radius-pill);
+  background: var(--color-feed-shadow);
+  content: '';
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Sembunyikan bayangan bawaan SVG agar hanya bayangan lantai datar bertema di ::before yang tampil. */
+.catHalo :global(.shadow),
+.catHalo :global([data-s='shadow']) {
+  display: none;
+}
+
+.catFigure {
+  position: relative;
+  top: -8%;
+  z-index: 1;
+  flex: none;
+}
+
+.catName {
+  font-weight: var(--font-weight-strong);
+}
+
+.catGreeting,
+.accountHint {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.accountCard {
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
   text-align: center;
 }
 

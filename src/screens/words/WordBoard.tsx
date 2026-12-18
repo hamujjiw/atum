@@ -178,18 +178,17 @@ export function WordBoard() {
                         aria-label={t.words.cellLabel(text, meaning(word), status(word))}
                         onClick={() => tap(word)}
                       >
-                        {emoji ? (
+                        {emoji && (
                           <span className={styles.emoji} aria-hidden="true">
                             {emoji}
-                          </span>
-                        ) : (
-                          <span className={styles.meaning} aria-hidden="true">
-                            {meaning(word)}
                           </span>
                         )}
                         <Jp className={cx(styles.word, text.length > 6 && styles.wordLong)}>
                           <ReadingWord text={text} kana={word.jp} />
                         </Jp>
+                        <span className={styles.meaning} aria-hidden="true">
+                          {meaning(word)}
+                        </span>
                         {level > 0 && <Level level={level} />}
                       </button>
                     )
