@@ -45,6 +45,7 @@ export interface CatRig2DProps {
   interactive?: boolean
   yawDeg?: number
   petSignal?: number
+  viewBox?: string
 }
 
 const DEFAULT_PAT_COLORS: readonly [string, string, string] = ['#F48C94', '#F5C451', '#F7A8B8']
@@ -438,6 +439,7 @@ export function CatRig2D({
   interactive = false,
   yawDeg,
   petSignal,
+  viewBox: customViewBox,
 }: CatRig2DProps) {
   const uid = `c2d${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const svgRef = useRef<SVGSVGElement>(null)
@@ -1808,7 +1810,7 @@ export function CatRig2D({
   const armClipId = `${uid}-arm-clip`
   const earClip0 = `${uid}-ear-clip-0`
   const earClip1 = `${uid}-ear-clip-1`
-  const viewBox = costume?.viewBox ?? DEFAULT_COSTUME_VIEWBOX
+  const viewBox = costume?.viewBox ?? customViewBox ?? DEFAULT_COSTUME_VIEWBOX
 
   return (
     <span

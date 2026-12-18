@@ -63,7 +63,11 @@ interface CatRigProps {
   yawDeg?: number
   /** Sinyal naik untuk memicu 1 reaksi elus pada `CatRig2D`. */
   petSignal?: number
+  /** Potong ruang topi kosong saat menampilkan kucing polos tanpa kostum. */
+  tight?: boolean
 }
+
+const TIGHT_VIEWBOX = '6 24 228 212'
 
 /**
  * Kucing SVG dua tingkat: maskot aktif dan set kostum 2.5D (termasuk pratinjau statis `still`)
@@ -88,6 +92,7 @@ export function CatRig({
   interactive = false,
   yawDeg,
   petSignal,
+  tight = false,
 }: CatRigProps) {
   const allow2DEngine = !face && !outfit && !host && look?.coat !== 'panjang'
   const costume25D = useCostume25D(wear, allow2DEngine)
@@ -114,9 +119,24 @@ export function CatRig({
     if (face) {
       const box = /data-face-box="([^"]+)"/.exec(svg)?.[1]
       if (box) svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${box}"`)
+    } else if (tight && !wear && !outfit && !host) {
+      svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${TIGHT_VIEWBOX}"`)
     }
     return svg
-  }, [use2DEngine, mascot, face, prefix, wear, outfit, headband, host, look, expression, talking])
+  }, [
+    use2DEngine,
+    mascot,
+    face,
+    tight,
+    prefix,
+    wear,
+    outfit,
+    headband,
+    host,
+    look,
+    expression,
+    talking,
+  ])
 
   if (use2DEngine) {
     return (
@@ -136,6 +156,7 @@ export function CatRig({
         interactive={interactive}
         yawDeg={yawDeg}
         petSignal={petSignal}
+        viewBox={tight && !costume25D && !headband ? TIGHT_VIEWBOX : undefined}
       />
     )
   }
