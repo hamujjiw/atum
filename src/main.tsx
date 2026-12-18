@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { scheduleStaleVoiceReload } from './lib/staleVoiceReload'
 import { isDashboardHost } from './domain/adminDashboardHost'
+import { initInstallPrompt } from './hooks/useInstallPrompt'
 import '@fontsource/plus-jakarta-sans/latin-600.css'
 import '@fontsource/plus-jakarta-sans/latin-700.css'
 import '@fontsource/plus-jakarta-sans/latin-800.css'
@@ -11,6 +12,7 @@ import './styles/global.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemen #root tidak ditemukan')
+if (!isDashboardHost()) initInstallPrompt()
 
 const RELOAD_KEY = 'atum:reload-after-deploy'
 

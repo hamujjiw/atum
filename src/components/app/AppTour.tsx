@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import { createPortal } from 'react-dom'
 import { Button, Cat, Icon } from '@/components/ui'
 import type { CatExpression } from '@/domain/mascot'
-import { useInstallPrompt } from '@/hooks/useInstallPrompt'
+import { useInstallPrompt, type InstallGuide } from '@/hooks/useInstallPrompt'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
@@ -27,8 +27,9 @@ const INSTALL_TOUR_STEP: TourStepConfig = {
 const HOME_TOUR_STEPS: readonly TourStepConfig[] = [
   { target: 'map', expression: 'happy', radius: 'pill' },
   { target: 'city', expression: 'starry', radius: 'card' },
-  { target: 'shop', expression: 'wink', radius: 'pill' },
-  { target: 'tab-review', expression: 'fired', radius: 'tab' },
+  { target: 'buku-paw', expression: 'wink', radius: 'card' },
+  { target: 'shop', expression: 'fired', radius: 'pill' },
+  { target: 'tab-review', expression: 'starry', radius: 'tab' },
   { target: 'tab-kana', expression: 'happy', radius: 'tab' },
   { target: 'tab-words', expression: 'smug', radius: 'tab' },
   { target: 'tab-profile', expression: 'love', radius: 'tab' },
@@ -185,21 +186,32 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
   const [stepIndex, setStepIndex] = useState(0)
   const [layout, setLayout] = useState<Layout | null>(null)
   const [installSheetOpen, setInstallSheetOpen] = useState(false)
+  const [sheetGuide, setSheetGuide] = useState<InstallGuide>('ios')
   const [installing, setInstalling] = useState(false)
-  const { mode: installMode, install: installApp } = useInstallPrompt()
+  const {
+    mode: installMode,
+    installed: appInstalled,
+    guide: installGuide,
+    install: installApp,
+  } = useInstallPrompt()
   const cardRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const bodyId = useId()
 
   const baseSteps = mode === 'kana' ? KANA_TOUR_STEPS : HOME_TOUR_STEPS
   const baseCopy = mode === 'kana' ? t.tour.kanaSteps : t.tour.steps
-  // Pertahankan langkah pasang selama prompt berjalan agar kartu tidak berkedip balik ke langkah Profil.
-  const showInstallStep = installMode !== null || installing
+  // Tampilkan langkah pasang di akhir tur bagi semua browser yang belum terpasang; pertahankan saat prompt berjalan.
+  const showInstallStep = !appInstalled || installing
   const steps = useMemo(
     () => (showInstallStep ? [...baseSteps, INSTALL_TOUR_STEP] : baseSteps),
     [baseSteps, showInstallStep],
   )
-  const copyList = showInstallStep ? [...baseCopy, t.tour.installStep] : baseCopy
+  const isInApp = installGuide === 'inAppIos' || installGuide === 'inApp'
+  const installCopy = {
+    title: t.tour.installStep.title,
+    body: isInApp ? t.tour.installStep.inAppBody : t.tour.installStep.body,
+  }
+  const copyList = showInstallStep ? [...baseCopy, installCopy] : baseCopy
   const safeIndex = Math.min(stepIndex, steps.length - 1)
   const stepConfig = steps[safeIndex]!
   const stepCopy = copyList[safeIndex]!
@@ -218,7 +230,8 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
 
   const handleInstall = useCallback(async () => {
     if (installing) return
-    if (installMode === 'ios') {
+    if (installMode !== 'prompt') {
+      setSheetGuide(installGuide)
       setInstallSheetOpen(true)
       return
     }
@@ -229,7 +242,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
       setInstalling(false)
       onClose()
     }
-  }, [installApp, installMode, installing, onClose])
+  }, [installApp, installGuide, installMode, installing, onClose])
 
   // Focus card on open so screen readers announce the dialog and Escape / ArrowRight work immediately.
   useEffect(() => {
@@ -301,6 +314,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
       const target = stepConfig.target ? findVisibleTarget(stepConfig.target) : null
       if (
         stepConfig.target === 'city' ||
+        stepConfig.target === 'buku-paw' ||
         stepConfig.target === 'kana-start' ||
         stepConfig.target === 'shop'
       ) {
@@ -351,6 +365,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
     return (
       <InstallSheet
         open
+        guide={sheetGuide}
         onClose={() => {
           setInstallSheetOpen(false)
           onClose()
@@ -458,7 +473,9 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
               className={styles.actionBtn}
               onClick={() => void handleInstall()}
             >
-              {t.tour.installStep.action}
+              {installMode === 'prompt'
+                ? t.tour.installStep.action
+                : t.tour.installStep.guideAction}
             </Button>
             <div className={styles.installSubActions}>
               <Button
