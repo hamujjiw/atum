@@ -1477,6 +1477,12 @@ export const t = {
     redownload: 'Unduh lagi',
     downloaded: 'Sudah diunduh',
     soon: 'Segera',
+    levelLockedBadge: (level: string) => `Buka di ${level}`,
+    levelLockedTitle: (level: string) => `Buku Paw ${level} terkunci`,
+    levelLockedBody: (level: string) =>
+      `Buka ${level} di peta belajar untuk mengunduh Buku Paw level ini.`,
+    levelLockedAction: (paw: number, level: string) =>
+      `Buku Paw ${paw}, buka ${level} untuk mengunduh`,
     listenLink: 'Dengar audio',
     downloadError: 'Gagal menyiapkan PDF. Coba lagi sebentar.',
     downloadFeed: 'Buku Paw gratis untuk semua. Kalau terbantu, traktir atum lewat Feed Atum.',

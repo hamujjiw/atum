@@ -1450,6 +1450,12 @@ export const t: Strings = {
     redownload: 'Download again',
     downloaded: 'Downloaded',
     soon: 'Soon',
+    levelLockedBadge: (level: string) => `Unlock at ${level}`,
+    levelLockedTitle: (level: string) => `${level} Paw Books are locked`,
+    levelLockedBody: (level: string) =>
+      `Unlock ${level} on the learning map to download Paw Books for this level.`,
+    levelLockedAction: (paw: number, level: string) =>
+      `Paw Book ${paw}, unlock ${level} to download`,
     listenLink: 'Listen',
     downloadError: 'Could not prepare the PDF. Please try again.',
     downloadFeed: 'Paw Books are free for everyone. If they help, treat atum via Feed Atum.',

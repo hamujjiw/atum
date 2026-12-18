@@ -13,9 +13,10 @@ import {
   watermarkText,
 } from '@/domain/bukuPaw'
 import { citiesOf, isUpcomingLevel } from '@/domain/city'
-import { nextIncompletePawId, type PawMapCity } from '@/domain/pawMap'
+import { nextIncompletePawId, pawCityOf, type PawMapCity } from '@/domain/pawMap'
 import { useAdmin, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
+import { useOpenCities } from '@/hooks/useOpenCities'
 import { cx } from '@/lib/cx'
 import { downloadBukuPawPdf } from '@/services/local/bukuPawPdf'
 import { reportService } from '@/services'
@@ -26,7 +27,8 @@ import styles from './BukuPaw.module.css'
 
 /**
  * Daftar Buku Paw PDF per tahap dengan warna tahap (Keputusan bagian 9 "Premium dan Buku Paw"):
- * hanya untuk pengguna yang masuk akun (tamu melihat ajakan masuk). PDF dasar disimpan statis di
+ * hanya untuk pengguna yang masuk akun (tamu melihat ajakan masuk) dan dikunci per level JLPT yang
+ * sudah terbuka (level berikutnya tetap tampil sebagai etalase). PDF dasar disimpan statis di
  * public/buku/ dan watermark ditempel di browser lewat dynamic import('pdf-lib') saat diunduh.
  */
 export function BukuPawScreen() {
@@ -36,10 +38,19 @@ export function BukuPawScreen() {
   const { auth, user, progress } = useAppState()
   const admin = useAdmin()
   const homeOpen = useHomeLearningOpen()
+  const { open: openCities } = useOpenCities()
   const signedIn = auth.status === 'linked'
   const canOpenFeed = auth.status !== 'signedOut' && Boolean(user?.onboarding)
   const courseCities = useMemo(() => citiesOf(course), [])
-  const levelOf = (id: string) => courseCities.find((entry) => entry.id === id)?.jlptLevel ?? ''
+  const levelOf = useMemo(() => {
+    const byId = new Map(courseCities.map((entry) => [entry.id, entry.jlptLevel ?? '']))
+    return (id: string) => byId.get(id) ?? ''
+  }, [courseCities])
+  const unlockedLevels = useMemo(
+    () => new Set([...openCities].map(levelOf).filter(Boolean)),
+    [openCities, levelOf],
+  )
+  const isLevelLocked = (level: string) => !admin && (!level || !unlockedLevels.has(level))
   // Pengguna biasa hanya melihat Buku Paw yang sudah tersedia; admin tetap melihat semua beserta tanda Segera.
   const allGroups = useMemo(
     () =>
@@ -72,13 +83,21 @@ export function BukuPawScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [cities],
   )
-  // Bawaannya kota yang sedang dibuka atau kota pertama yang masih punya Paw belum lulus.
+  // Bawaannya kota yang sedang dibuka (bila levelnya sudah terbuka) atau kota terbuka pertama yang masih punya Paw belum lulus.
   const [city, setCity] = useState<PawMapCity>(() => {
     const currentCity = user?.settings.city as PawMapCity | undefined
-    if (currentCity && cities.some((entry) => entry.value === currentCity)) return currentCity
+    if (
+      currentCity &&
+      cities.some((entry) => entry.value === currentCity) &&
+      !isLevelLocked(levelOf(currentCity))
+    ) {
+      return currentCity
+    }
+    const unlockedCities = cities.filter((entry) => !isLevelLocked(levelOf(entry.value)))
+    const pool = unlockedCities.length > 0 ? unlockedCities : cities
     return (
-      cities.find(({ value }) => nextIncompletePawId(progress, value))?.value ??
-      cities.at(-1)?.value ??
+      pool.find(({ value }) => nextIncompletePawId(progress, value))?.value ??
+      pool.at(-1)?.value ??
       'fukuoka'
     )
   })
@@ -86,6 +105,7 @@ export function BukuPawScreen() {
     ? city
     : (cities[0]?.value ?? 'fukuoka')
   const activeLevel = levelOf(activeCity)
+  const activeLevelLocked = isLevelLocked(activeLevel)
   const levelCities = activeLevel
     ? cities.filter((entry) => levelOf(entry.value) === activeLevel)
     : cities
@@ -104,7 +124,8 @@ export function BukuPawScreen() {
   const locale = localeService.locale
 
   const handleDownload = async (pawId: string) => {
-    if (!signedIn || busyId) return
+    const pawLevel = levelOf(pawCityOf(pawId) ?? '')
+    if (!signedIn || busyId || isLevelLocked(pawLevel)) return
     setBusyId(pawId)
     setError(null)
     try {
@@ -170,7 +191,13 @@ export function BukuPawScreen() {
               <Segmented
                 label={t.city.levelPickerTitle}
                 value={activeLevel}
-                options={levels.map((label) => ({ value: label, label }))}
+                options={levels.map((label) => ({
+                  value: label,
+                  label,
+                  ...(isLevelLocked(label) && {
+                    previewDescription: t.bukuPaw.levelLockedBadge(label),
+                  }),
+                }))}
                 onChange={selectLevel}
               />
             )}
@@ -183,6 +210,19 @@ export function BukuPawScreen() {
               />
             )}
           </div>
+        )}
+
+        {activeLevelLocked && activeLevel && (
+          <section
+            className={styles.lockedCard}
+            aria-label={t.bukuPaw.levelLockedTitle(activeLevel)}
+          >
+            <Icon name="lock" size={18} className={styles.lockedIcon} />
+            <div className={styles.lockedText}>
+              <h2 className={styles.lockedTitle}>{t.bukuPaw.levelLockedTitle(activeLevel)}</h2>
+              <p className={styles.lockedBody}>{t.bukuPaw.levelLockedBody(activeLevel)}</p>
+            </div>
+          </section>
         )}
 
         {error && (
@@ -200,7 +240,11 @@ export function BukuPawScreen() {
         )}
 
         {groups.map((group) => (
-          <section key={group.key} className={styles.stage} data-tahap={group.tahapColor}>
+          <section
+            key={group.key}
+            className={cx(styles.stage, activeLevelLocked && styles.stageLocked)}
+            data-tahap={group.tahapColor}
+          >
             <div className={styles.stageHead}>
               <span className={styles.stageDot} aria-hidden="true" />
               <h2 className={styles.stageTitle}>{t.bukuPaw.stageGroup(group.stage)}</h2>
@@ -210,12 +254,15 @@ export function BukuPawScreen() {
                 const isDone = downloaded.has(paw.pawId)
                 const isBusy = busyId === paw.pawId
                 return (
-                  <li key={paw.pawId} className={cx(styles.row, !paw.ready && styles.rowSoon)}>
+                  <li
+                    key={paw.pawId}
+                    className={cx(styles.row, (!paw.ready || activeLevelLocked) && styles.rowSoon)}
+                  >
                     <div className={styles.rowInfo}>
                       <span className={styles.pawName}>
                         {t.bukuPaw.pawLabel(paw.number, paw.title[locale])}
                       </span>
-                      {paw.ready && (
+                      {paw.ready && (isDone || !activeLevelLocked) && (
                         <div className={styles.rowMeta}>
                           {isDone && (
                             <span className={styles.doneBadge}>
@@ -223,33 +270,47 @@ export function BukuPawScreen() {
                               {t.bukuPaw.downloaded}
                             </span>
                           )}
-                          <Link to={`/dengar/${paw.pawId}`} className={styles.listenLink}>
-                            <Icon name="headphones" size={14} />
-                            {t.bukuPaw.listenLink}
-                          </Link>
+                          {!activeLevelLocked && (
+                            <Link to={`/dengar/${paw.pawId}`} className={styles.listenLink}>
+                              <Icon name="headphones" size={14} />
+                              {t.bukuPaw.listenLink}
+                            </Link>
+                          )}
                         </div>
                       )}
                     </div>
                     <div className={styles.rowAction}>
                       {paw.ready ? (
                         signedIn ? (
-                          <Button
-                            variant="ghost"
-                            className={styles.pdfBtn}
-                            loading={isBusy}
-                            disabled={busyId !== null && !isBusy}
-                            icon={<Icon name="download" size={16} />}
-                            aria-label={
-                              isBusy
-                                ? t.bukuPaw.downloading
-                                : isDone
-                                  ? `${t.bukuPaw.download}, ${t.bukuPaw.redownload}`
-                                  : t.bukuPaw.download
-                            }
-                            onClick={() => void handleDownload(paw.pawId)}
-                          >
-                            {isBusy ? '…' : 'PDF'}
-                          </Button>
+                          activeLevelLocked ? (
+                            <Button
+                              variant="ghost"
+                              disabled
+                              className={styles.pdfBtn}
+                              icon={<Icon name="lock" size={16} />}
+                              aria-label={t.bukuPaw.levelLockedAction(paw.number, activeLevel)}
+                            >
+                              PDF
+                            </Button>
+                          ) : (
+                            <Button
+                              variant="ghost"
+                              className={styles.pdfBtn}
+                              loading={isBusy}
+                              disabled={busyId !== null && !isBusy}
+                              icon={<Icon name="download" size={16} />}
+                              aria-label={
+                                isBusy
+                                  ? t.bukuPaw.downloading
+                                  : isDone
+                                    ? `${t.bukuPaw.download}, ${t.bukuPaw.redownload}`
+                                    : t.bukuPaw.download
+                              }
+                              onClick={() => void handleDownload(paw.pawId)}
+                            >
+                              {isBusy ? '…' : 'PDF'}
+                            </Button>
+                          )
                         ) : null
                       ) : (
                         <span className={styles.soonTag}>{t.bukuPaw.soon}</span>
