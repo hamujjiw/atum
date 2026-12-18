@@ -31,10 +31,19 @@ def _prompt(sentence):
     return sentence[0].lower() + sentence[1:]
 
 
+def _quoted(sentence):
+    body = sentence.strip()
+    assert body and body[0].isupper(), f'prompt tidak diawali huruf kapital: {sentence!r}'
+    assert body[-1] in '.!?', f'prompt tidak diakhiri tanda baca: {sentence!r}'
+    assert '"' not in body and '“' not in body and '”' not in body, f'prompt memuat tanda kutip ganda: {sentence!r}'
+    return f'“{body}”'
+
+
 class SrcPaw:
     def __init__(self, number, title, words, kanji, first=FIRST):
         clash = [w['key'] for w in words if w['key'] in N4_KNOWN]
         assert not clash, f'paw sumber {number}: kunci kata sudah dipakai: {clash}'
+        self.quote_prompts = first < 169
         # Nomor Paw sumber 1–16 dipetakan ke Paw kota (Osaka 85–100, Kyoto 109–124) supaya ejaan kanji mengikuti
         # Paw N3 (`ejaan.display`).
         number += first - 1
@@ -55,8 +64,9 @@ class SrcPaw:
         example = p.render(lines[0][0], kana=True)
         n = len(self.steps)
         k = f's{n + 1}'
+        fmt = _quoted if self.quote_prompts else _prompt
         writes = [p.write(f'{k}-write-{j + 1}', key, [spec[0], *spec[3]] if len(spec) > 3 else spec[0],
-                          f'Katakan: {_prompt(spec[1])}', f'Say: {_prompt(spec[2])}')
+                          f'Katakan: {fmt(spec[1])}', f'Say: {fmt(spec[2])}')
                   for j, spec in enumerate(lines[:writes])]
         exercises = [
             understand(f'{k}-listen', 'listen', [L[0]], [L[1]], [L[2]]),

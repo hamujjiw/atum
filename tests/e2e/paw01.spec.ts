@@ -465,7 +465,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     .poll(() => paw01.words.every(({ key }) => Object.hasOwn(pawSrs(), `vocab:paw-01:${key}`)))
     .toBe(true)
 
-  await expect(heading(page, 'Bilang “Saya adalah guru.”')).toBeVisible()
+  await expect(heading(page, 'Bilang: “Saya adalah guru.”')).toBeVisible()
   await capture('palm-write')
   await expect(input(page)).not.toHaveAccessibleName(/は|です/)
   await input(page).fill('リナです')
