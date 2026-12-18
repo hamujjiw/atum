@@ -12,12 +12,26 @@ import './styles/global.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemen #root tidak ditemukan')
+if (!import.meta.env.VITE_MEMORY_ROUTER) {
+  try {
+    const current = new URL(location.href)
+    if (current.searchParams.has('_r')) {
+      current.searchParams.delete('_r')
+      history.replaceState(history.state, '', current.pathname + current.search + current.hash)
+    }
+  } catch {
+    // Abaikan bila history.replaceState diblokir browser.
+  }
+}
 if (!isDashboardHost()) initInstallPrompt()
 
 const RELOAD_KEY = 'atum:reload-after-deploy'
+const APP_CACHE_RE = /^atum-v\d+(?:-|$)|^atum-runtime-v\d+$/
+let reloading = false
 
 /** Muat ulang sekali setelah deploy baru mengganti potongan kode; pertahankan cache aplikasi saat offline. */
 function reloadOnceAfterDeploy(): boolean {
+  if (reloading) return true
   if (navigator.onLine === false) return false
   try {
     const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? 0)
@@ -26,12 +40,119 @@ function reloadOnceAfterDeploy(): boolean {
   } catch {
     return false
   }
+  reloading = true
   location.reload()
   return true
 }
 
-function showBootRetry(container: HTMLElement) {
-  const en = document.documentElement.lang === 'en'
+function isEnglishBoot(): boolean {
+  try {
+    const saved = localStorage.getItem('atum:lang')
+    if (saved === 'id') return false
+    if (saved === 'en') return true
+    if (localStorage.getItem('atum:v1') !== null) return false
+  } catch {
+    // Penyimpanan diblokir: ikuti atribut lang dokumen.
+  }
+  return document.documentElement.lang === 'en'
+}
+
+function bootErrorCode(error: unknown): string {
+  if (navigator.onLine === false) return 'offline'
+  const message = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
+  if (/preload css|stylesheet/i.test(message)) return 'css'
+  if (
+    /dynamically imported module|importing a module script failed|chunkloaderror|mime type|text\/html|failed to fetch/i.test(
+      message,
+    )
+  ) {
+    return 'chunk'
+  }
+  if (/timeout|abort/i.test(message)) return 'timeout'
+  if (error instanceof Error && error.name) {
+    const clean = error.name.replace(/[^A-Za-z0-9_]/g, '').slice(0, 24)
+    if (clean && clean !== 'Error') return clean
+  }
+  return 'unknown'
+}
+
+function repairActiveWorker(
+  controller: ServiceWorker,
+): Promise<{ ok: boolean; cache?: string } | null> {
+  if (typeof MessageChannel !== 'function') return Promise.resolve(null)
+  return new Promise((resolve) => {
+    const channel = new MessageChannel()
+    let settled = false
+    const finish = (value: { ok: boolean; cache?: string } | null) => {
+      if (settled) return
+      settled = true
+      window.clearTimeout(timer)
+      channel.port1.onmessage = null
+      channel.port1.close()
+      resolve(value)
+    }
+    const timer = window.setTimeout(() => finish(null), 1500)
+    channel.port1.onmessage = (event) => {
+      const data = event.data as { ok?: unknown; cache?: unknown } | null
+      finish(
+        data && typeof data.ok === 'boolean'
+          ? { ok: data.ok, cache: typeof data.cache === 'string' ? data.cache : undefined }
+          : null,
+      )
+    }
+    try {
+      controller.postMessage({ type: 'atum:repair-precache' }, [channel.port2])
+    } catch {
+      finish(null)
+    }
+  })
+}
+
+async function deleteAppCaches(keep?: string): Promise<void> {
+  if (!('caches' in window) || typeof caches.keys !== 'function') return
+  try {
+    const keys = await caches.keys()
+    await Promise.allSettled(
+      keys.filter((key) => key !== keep && APP_CACHE_RE.test(key)).map((k) => caches.delete(k)),
+    )
+  } catch {
+    // Abaikan bila Cache Storage diblokir browser.
+  }
+}
+
+/**
+ * Perbarui atau bersihkan cache bundel lama saat pengguna menekan muat ulang manual dari layar gagal muat.
+ * Jika service worker aktif mampu memverifikasi precache miliknya, cache luring aktif dipertahankan agar tab lain
+ * tidak kehilangan kemampuan buka luring. Progres (`localStorage`) dan klip suara (`atum-voice-clips-v1`) selalu aman.
+ */
+async function resetAppCachesForReload(): Promise<void> {
+  if (navigator.onLine === false) return
+  const work = (async () => {
+    const hasSw = !import.meta.env.VITE_MEMORY_ROUTER && 'serviceWorker' in navigator
+    if (hasSw) {
+      const regs = await navigator.serviceWorker.getRegistrations().catch(() => [])
+      await Promise.race([
+        Promise.allSettled(regs.map((reg) => reg.update())),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 1200)),
+      ])
+      const controller = navigator.serviceWorker.controller
+      if (controller) {
+        const repaired = await repairActiveWorker(controller)
+        if (repaired?.ok && repaired.cache) {
+          await deleteAppCaches(repaired.cache)
+          return
+        }
+      }
+      await Promise.allSettled(regs.map((reg) => reg.unregister()))
+    }
+    await deleteAppCaches()
+  })()
+  await Promise.race([work, new Promise<void>((resolve) => window.setTimeout(resolve, 3500))])
+}
+
+function showBootRetry(container: HTMLElement, error: unknown) {
+  const en = isEnglishBoot()
+  const code = bootErrorCode(error)
   container.replaceChildren()
   const box = document.createElement('div')
   box.className = 'boot'
@@ -53,8 +174,34 @@ function showBootRetry(container: HTMLElement) {
   btn.style.color = '#fff'
   btn.style.fontWeight = '800'
   btn.style.cursor = 'pointer'
-  btn.addEventListener('click', () => location.reload())
-  box.append(msg, btn)
+  btn.addEventListener('click', () => {
+    if (btn.disabled) return
+    btn.disabled = true
+    btn.style.opacity = '0.72'
+    btn.style.cursor = 'wait'
+    btn.textContent = en ? 'Reloading...' : 'Memuat ulang...'
+    try {
+      sessionStorage.removeItem(RELOAD_KEY)
+    } catch {
+      // Abaikan bila sessionStorage diblokir.
+    }
+    void resetAppCachesForReload().finally(() => {
+      try {
+        const next = new URL(location.href)
+        next.searchParams.set('_r', String(Date.now()))
+        location.replace(next.toString())
+      } catch {
+        location.reload()
+      }
+    })
+  })
+  const detail = document.createElement('p')
+  detail.dataset.bootErrorCode = code
+  detail.textContent = en ? `Code: ${code}` : `Kode: ${code}`
+  detail.style.margin = '0'
+  detail.style.fontSize = '12px'
+  detail.style.opacity = '0.65'
+  box.append(msg, btn, detail)
   container.append(box)
 }
 
@@ -110,6 +257,7 @@ try {
       void import('./services/local/voicePack')
     }, 0)
   }
-} catch {
-  if (!reloadOnceAfterDeploy()) showBootRetry(root)
+} catch (error) {
+  console.error('[atum] boot failed:', error)
+  if (!reloadOnceAfterDeploy()) showBootRetry(root, error)
 }
