@@ -1415,7 +1415,7 @@ test('ganti corak: warna tetap kalau ada, kalau tidak pakai warna terdekat', () 
 
 test('penampilan kucing: belang tiga satu kombinasi, mata biru hanya siam dan putih polos', () => {
   expect(colorOptions('calico')).toEqual(['oranye'])
-  expect(eyeOptions({ pattern: 'siam', color: 'abu' })).toEqual(['asli', 'biru'])
+  expect(eyeOptions({ pattern: 'siam', color: 'abu' })).toEqual(['biru'])
   expect(eyeOptions({ pattern: 'polos', color: 'putih' })).toContain('biru')
   expect(eyeOptions({ pattern: 'tabby', color: 'oranye' })).not.toContain('biru')
   const kuning = { ...STARTER_LOOK, eyes: 'kuning' as const }

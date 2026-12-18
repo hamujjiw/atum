@@ -45,7 +45,8 @@ function buildEarFlat2D(
   twitch: number,
   palette: CatPalette,
 ) {
-  const d = clamp(droop + (palette.foldedEars ? 0.55 : 0), 0, 1)
+  const folded = palette.foldedEars
+  const d = folded ? lerp(0.55, 1, clamp(droop, 0, 1)) : clamp(droop, 0, 1)
   const perk = Math.min(0, droop)
   const proj = (lx: number, ly: number, lz: number) => {
     const px = 120 + lx * c + lz * s + cheekShift * 0.45
@@ -54,27 +55,44 @@ function buildEarFlat2D(
     return { x: px, y: py, z: pz }
   }
 
-  const bc = {
-    x: side * lerp(42.7, 45.5, d),
-    y: lerp(78.65, 80.5, d),
-    z: lerp(-0.5, -1.0, d),
-  }
-  const u = {
-    x: side * lerp(23.7, 23.5, d),
-    y: lerp(16.45, 17.2, d),
-    z: -2.5,
-  }
+  const bc = folded
+    ? {
+        x: side * lerp(44.5, 47.0, d),
+        y: lerp(81.8, 83.8, d),
+        z: lerp(-0.5, -1.0, d),
+      }
+    : {
+        x: side * lerp(42.7, 45.5, d),
+        y: lerp(78.65, 80.5, d),
+        z: lerp(-0.5, -1.0, d),
+      }
+  const u = folded
+    ? {
+        x: side * 21.8,
+        y: 15.8,
+        z: -2.5,
+      }
+    : {
+        x: side * lerp(23.7, 23.5, d),
+        y: lerp(16.45, 17.2, d),
+        z: -2.5,
+      }
   const v = {
     x: side * 2.0,
     y: -1.5,
     z: lerp(27.0, 25.5, d),
   }
-  const tipYFold = palette.foldedEars ? 12 : 0
-  const tip = proj(
-    side * (lerp(59.0, 66.8, d) + perk * 7.0 + twitch * 4.0),
-    lerp(41.7, 49.0, d) + tipYFold + perk * 11.0 + Math.abs(twitch) * 2.5,
-    lerp(5.5, 4.5, d),
-  )
+  const tip = folded
+    ? proj(
+        side * (lerp(66.0, 72.5, d) + perk * 3.5 + twitch * 2.5),
+        lerp(65.5, 71.5, d) + perk * 4.0 + Math.abs(twitch) * 1.5,
+        lerp(8.5, 7.5, d),
+      )
+    : proj(
+        side * (lerp(59.0, 66.8, d) + perk * 7.0 + twitch * 4.0),
+        lerp(41.7, 49.0, d) + perk * 11.0 + Math.abs(twitch) * 2.5,
+        lerp(5.5, 4.5, d),
+      )
   const bc2 = proj(bc.x, bc.y, bc.z)
   const refAng = Math.atan2(bc2.y - tip.y, bc2.x - tip.x)
 
@@ -100,10 +118,11 @@ function buildEarFlat2D(
     }
   }
 
-  const tLx = lerp(ptL.x, tip.x, 0.84)
-  const tLy = lerp(ptL.y, tip.y, 0.84)
-  const tRx = lerp(ptR.x, tip.x, 0.84)
-  const tRy = lerp(ptR.y, tip.y, 0.84)
+  const tipRound = folded ? 0.7 : 0.84
+  const tLx = lerp(ptL.x, tip.x, tipRound)
+  const tLy = lerp(ptL.y, tip.y, tipRound)
+  const tRx = lerp(ptR.x, tip.x, tipRound)
+  const tRy = lerp(ptR.y, tip.y, tipRound)
   const midBx = lerp((ptL.x + ptR.x) * 0.5, bc2.x, 0.45)
   const midBy = lerp((ptL.y + ptR.y) * 0.5, bc2.y, 0.45) + 4
   const outerPath = `M${ptL.x.toFixed(1)} ${ptL.y.toFixed(1)} L${tLx.toFixed(1)} ${tLy.toFixed(1)} Q${tip.x.toFixed(1)} ${tip.y.toFixed(1)} ${tRx.toFixed(1)} ${tRy.toFixed(1)} L${ptR.x.toFixed(1)} ${ptR.y.toFixed(1)} Q${midBx.toFixed(1)} ${midBy.toFixed(1)} ${ptL.x.toFixed(1)} ${ptL.y.toFixed(1)} Z`
@@ -111,26 +130,41 @@ function buildEarFlat2D(
   const nx = side * 0.3
   const nz = 0.954
   const frontDot = -nx * s + nz * c
-  const hasPink = (side < 0 ? palette.earInL : palette.earInR) && !palette.foldedEars
+  const hasPink = side < 0 ? palette.earInL : palette.earInR
   const innerOp = hasPink ? smoothstep(frontDot, 0.02, 0.28) : 0
 
   let innerPath = ''
   if (innerOp > 0.01) {
-    const iOuter = proj(side * lerp(58.8, 61.2, d), lerp(78.7, 82.2, d), 0.5)
-    const iTip = proj(
-      side * (lerp(54.4, 60.5, d) + perk * 5.5),
-      lerp(51.4, 57.5, d) + perk * 8.5,
-      lerp(9.0, 8.5, d),
-    )
-    const iInner = proj(
-      side * lerp(34.1, 36.8, d),
-      lerp(61.6, 64.5, d) + Math.abs(s) * 4.5,
-      lerp(16.5, 16.0, d),
-    )
-    const iTLx = lerp(iOuter.x, iTip.x, 0.85)
-    const iTLy = lerp(iOuter.y, iTip.y, 0.85)
-    const iTRx = lerp(iInner.x, iTip.x, 0.85)
-    const iTRy = lerp(iInner.y, iTip.y, 0.85)
+    const iOuter = folded
+      ? proj(side * lerp(59.0, 62.5, d), lerp(84.5, 88.0, d), 2.5)
+      : proj(side * lerp(58.8, 61.2, d), lerp(78.7, 82.2, d), 0.5)
+    const iTip = folded
+      ? proj(
+          side * (lerp(60.5, 66.5, d) + perk * 2.5 + twitch * 1.5),
+          lerp(71.5, 76.5, d) + perk * 3.0 + Math.abs(twitch),
+          lerp(8.5, 7.5, d),
+        )
+      : proj(
+          side * (lerp(54.4, 60.5, d) + perk * 5.5),
+          lerp(51.4, 57.5, d) + perk * 8.5,
+          lerp(9.0, 8.5, d),
+        )
+    const iInner = folded
+      ? proj(
+          side * lerp(45.5, 49.0, d),
+          lerp(71.2, 74.8, d) + Math.abs(s) * 2.5,
+          lerp(13.0, 12.0, d),
+        )
+      : proj(
+          side * lerp(34.1, 36.8, d),
+          lerp(61.6, 64.5, d) + Math.abs(s) * 4.5,
+          lerp(16.5, 16.0, d),
+        )
+    const iRound = folded ? 0.72 : 0.85
+    const iTLx = lerp(iOuter.x, iTip.x, iRound)
+    const iTLy = lerp(iOuter.y, iTip.y, iRound)
+    const iTRx = lerp(iInner.x, iTip.x, iRound)
+    const iTRy = lerp(iInner.y, iTip.y, iRound)
     innerPath = `M${iOuter.x.toFixed(1)} ${iOuter.y.toFixed(1)} L${iTLx.toFixed(1)} ${iTLy.toFixed(1)} Q${iTip.x.toFixed(1)} ${iTip.y.toFixed(1)} ${iTRx.toFixed(1)} ${iTRy.toFixed(1)} L${iInner.x.toFixed(1)} ${iInner.y.toFixed(1)} Z`
   }
 
@@ -340,8 +374,12 @@ export function CatRig2D({
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
     const onChange = () => setMotionReduced(query.matches)
     onChange()
-    query.addEventListener('change', onChange)
-    return () => query.removeEventListener('change', onChange)
+    if (typeof query.addEventListener === 'function') {
+      query.addEventListener('change', onChange)
+      return () => query.removeEventListener('change', onChange)
+    }
+    query.addListener(onChange)
+    return () => query.removeListener(onChange)
   }, [])
 
   const palette = useMemo(() => resolvePalette(mascot, look), [mascot, look])

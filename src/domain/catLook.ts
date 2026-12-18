@@ -66,13 +66,13 @@ export const colorOptions = (pattern: PatternId): readonly ColorId[] =>
   pattern === 'asli' ? [] : PATTERN_COLORS[pattern]
 
 /**
- * Warna mata yang mungkin. Mata biru hanya pada siam (selalu biru) dan kucing putih polos; kucing lain
- * bermata kuning atau hijau. `asli` adalah mata gaya karakter dan selalu boleh, begitu juga semua warna mata
- * di corak asli karakter.
+ * Warna mata yang mungkin. Mata biru hanya pada siam (selalu biru, tanpa pilihan `asli` ganda) dan kucing
+ * putih polos; kucing lain bermata kuning atau hijau. `asli` adalah mata gaya karakter dan boleh pada corak
+ * selain siam, begitu juga semua warna mata di corak asli karakter.
  */
 export function eyeOptions(look: Pick<CatLook, 'pattern' | 'color'>): readonly EyeId[] {
   if (look.pattern === 'asli') return EYE_IDS
-  if (look.pattern === 'siam') return ['asli', 'biru']
+  if (look.pattern === 'siam') return ['biru']
   if (look.pattern === 'polos' && look.color === 'putih') return EYE_IDS
   return ['asli', 'kuning', 'hijau']
 }
