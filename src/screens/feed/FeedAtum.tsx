@@ -76,14 +76,12 @@ export function FeedAtum() {
       navigate('/profil')
       return
     }
-    // Tab baru (`about:blank`/newtab) masih punya `history.length === 2` dengan `referrer` kosong;
-    // pakai riwayat hanya bila ada entri SPA sebelumnya atau `referrer` nyata, sisanya ganti ke `/`
-    // agar tombol kembali browser tidak balik menjebak ke `/feed-atum` (termasuk tautan `noreferrer`).
+    // Tanpa bukti entri SPA sebelumnya (`idx > 0`), browser tidak membedakan `history.length > 1`
+    // akibat riwayat mundur vs maju (mis. pulang dari Saweria di tab baru) atau tab `about:blank`.
+    // Ganti entri ini ke `/` agar tombol Kembali selalu bekerja dan tombol Back browser langsung
+    // kembali ke halaman asal tanpa membuka ulang `/feed-atum`.
     const idx = (window.history.state as { idx?: number } | null)?.idx
-    const hasPrevious =
-      (typeof idx === 'number' && idx > 0) ||
-      (window.history.length > 1 && Boolean(document.referrer))
-    if (hasPrevious) {
+    if (typeof idx === 'number' && idx > 0) {
       navigate(-1)
       return
     }
