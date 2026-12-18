@@ -384,7 +384,7 @@ const awan: Costume25DEntry = {
   ringLight: '#4fa8e0',
   ringDark: '#bae6fd',
   patColors: ['#93c5fd', '#fde68a', '#fbcfe8'],
-  viewBox: '-48 -62 336 336',
+  viewBox: '-46 -58 332 296',
   defs: `
     ${GOLD_RICH_DEF}
     ${GOLD_GLOW_DEF}
@@ -888,7 +888,7 @@ const ninja: Costume25DEntry = {
   ringLight: '#4b5580',
   ringDark: '#c7d2fe',
   patColors: ['#e6434e', '#cbd5e1', '#a5b4fc'],
-  viewBox: '-50 -64 340 340',
+  viewBox: '-48 -58 336 296',
   defs: `
     ${GOLD_RICH_DEF}
     <clipPath id="hachi-plate-clip"><rect x="-26" y="-8.5" width="52" height="17" rx="4.8" /></clipPath>

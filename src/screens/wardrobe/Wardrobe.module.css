@@ -15,7 +15,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   overflow: hidden;
   padding: var(--space-4);
   border: 2px solid var(--color-border-strong);
@@ -68,17 +68,44 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 184px;
+  height: 220px;
   overflow: visible;
 }
 
 .stageCat {
-  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 312px;
+  height: 100%;
+}
+
+.stageCat > span {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.stageCat > span > :global(svg) {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stageHintWrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stageHintWrap:focus-within .stageHint {
+  visibility: hidden;
 }
 
 .stageHint {
-  position: relative;
-  z-index: 1;
   padding: 4px 12px;
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-pill);
@@ -95,6 +122,56 @@
   visibility: hidden;
 }
 
+.stageControls {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stageControls:focus-within {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 1px;
+  overflow: visible;
+  clip-path: none;
+  border: 1.5px solid var(--color-primary-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: 0 2px 0 var(--color-primary-border);
+}
+
+.stageControlBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary-ink);
+  font: inherit;
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.stageControlBtn:hover,
+.stageControlBtn:focus-visible {
+  background: var(--color-background-2);
+}
+
 .previewRow {
   position: relative;
   z-index: 1;
@@ -104,8 +181,8 @@
   align-content: center;
   justify-content: center;
   gap: var(--space-2);
-  /* Cadangkan tinggi dua baris agar chip kelangkaan tidak menggeser gulir saat kostum dipakai. */
-  min-height: 70px;
+  /* Cadangkan tinggi agar chip kelangkaan tidak menggeser gulir saat kostum dipakai. */
+  min-height: 48px;
 }
 
 .chip {
@@ -406,6 +483,14 @@ button.tile:active {
   .preview {
     position: sticky;
     top: calc(64px + var(--space-4));
+  }
+
+  .stageFrame {
+    height: 244px;
+  }
+
+  .stageCat {
+    max-width: 348px;
   }
 
   .grid {

@@ -1961,9 +1961,18 @@
 /* Mesin 2D anime murni (CatRig2D): terisolasi dari aturan gerak rig lama,
    hanya memakai animasi reaksi satu kali (answer-hop/tilt/celebrate) dan gerak bicara. */
 .rig2d {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  line-height: 0;
+}
+
+.rig2d :global(.rig-svg) {
   display: block;
   width: 100%;
-  line-height: 0;
+  height: 100%;
 }
 
 .rig2d[data-interactive] {

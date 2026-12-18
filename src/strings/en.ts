@@ -2716,6 +2716,10 @@ export const t: Strings = {
     noticeOk: 'Got it',
     failed: 'The purchase didn’t go through. Try again.',
     stageHint: 'Drag to turn, tap to pet',
+    stageControls: 'Cat stage controls',
+    turnLeft: 'Turn left',
+    turnRight: 'Turn right',
+    pet: 'Pet',
   },
 
   shopButton: {

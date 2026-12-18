@@ -417,3 +417,110 @@ test('pop kombo tampil sebentar lalu tertutup sendiri atau dengan ketukan', asyn
   await page.mouse.click(200, 400)
   await expect(page.getByRole('status').filter({ hasText: '5 beruntun!' })).toHaveCount(0)
 })
+
+test('penyelam: tampil di kucing berbulu panjang (coba dan pakai) serta avatar wajah', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await setUser(
+    page,
+    "user.settings.look = { ...(user.settings.look ?? {}), coat: 'panjang' }; user.closet.legacy = 800; user.closet.earned = 0; user.closet.bonus = 0; user.closet.spent = 0; user.closet.owned = {}; delete user.closet.wear",
+  )
+  await page.reload()
+  await openWardrobe(page)
+  await expect(page.getByRole('group', { name: 'Kontrol panggung kucing' })).toHaveCount(0)
+  await tab(page, 'Toko').click()
+  await button(page, 'Coba Penyelam Laut').click()
+  const stageCat = page.locator('main [data-cat]').first()
+  await expect(stageCat).not.toHaveAttribute('data-engine', '2d')
+  await expect(stageCat.locator('.set-head')).toHaveCount(1)
+  await expect(stageCat.locator('.set-body')).toHaveCount(1)
+  await expect(stageCat.locator('.set-back')).toHaveCount(1)
+  await expect(stageCat.locator('.set-front')).toHaveCount(1)
+  await expect(stageCat.locator('parsererror')).toHaveCount(0)
+  const svgBox = (await stageCat.locator('svg').boundingBox())!
+  const chipBox = (await page.getByText('Mencoba: Penyelam Laut').boundingBox())!
+  expect(svgBox.y + svgBox.height).toBeLessThanOrEqual(chipBox.y)
+
+  await button(page, 'Beli Penyelam Laut, 600 koban').click()
+  await button(page, 'Beli').click()
+  await button(page, 'Pakai sekarang').click()
+  expect(await savedWear(page)).toBe('penyelam')
+  await page.reload()
+  const equippedCat = page.locator('main [data-cat]').first()
+  await expect(equippedCat.locator('.set-head')).toHaveCount(1)
+  await expect(equippedCat.locator('.set-body')).toHaveCount(1)
+  await expect(equippedCat.locator('parsererror')).toHaveCount(0)
+
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/belajar')
+  const faceAvatar = page.locator('header [data-cat][data-face]').first()
+  await expect(faceAvatar.locator('.set-head')).toHaveCount(1)
+  await expect(faceAvatar.locator('parsererror')).toHaveCount(0)
+})
+
+test('lemari: kontrol keyboard memutar, mengelus, dan menghormati reduced motion', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await openWardrobe(page)
+  const cat = page.locator('main [data-cat][data-engine="2d"]').first()
+  await expect(cat).toBeVisible()
+
+  const headCenterX = () =>
+    cat.locator('[data-s="head-clip-path"]').evaluate((el) => {
+      const d = el.getAttribute('d') ?? ''
+      const nums = d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? []
+      return nums.length >= 13 ? (nums[0]! + nums[12]!) / 2 : Number.NaN
+    })
+
+  const turnLeft = button(page, 'Putar kiri')
+  const turnRight = button(page, 'Putar kanan')
+  const pet = page.getByRole('button', { name: /^Elus / })
+
+  await turnLeft.focus()
+  await expect(turnLeft).toBeVisible()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Enter')
+  let leftCx = Number.NaN
+  await expect
+    .poll(async () => {
+      leftCx = await headCenterX()
+      return leftCx
+    })
+    .toBeLessThan(119.3)
+
+  await turnRight.focus()
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Enter')
+  let rightCx = Number.NaN
+  await expect
+    .poll(async () => {
+      rightCx = await headCenterX()
+      return rightCx
+    })
+    .toBeGreaterThan(120.7)
+
+  // Melampaui batas +18° tetap tertahan.
+  await page.keyboard.press('Enter')
+  await expect.poll(async () => Math.abs((await headCenterX()) - rightCx)).toBeLessThan(0.25)
+
+  // Home mengembalikan ke posisi tengah.
+  await page.keyboard.press('Home')
+  await expect.poll(async () => Math.abs((await headCenterX()) - 120)).toBeLessThan(1.0)
+  expect(rightCx - leftCx).toBeGreaterThan(1.5)
+
+  // Elus memicu partikel hati/kilau saat gerak normal aktif.
+  await pet.focus()
+  await page.keyboard.press('Enter')
+  await expect.poll(() => cat.locator('[data-s="fx-pat"] path').count()).toBeGreaterThan(0)
+
+  // Saat reduced motion aktif, elus tidak memunculkan partikel animasi, sedangkan putar statis tetap bekerja.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  const calmCat = page.locator('main [data-cat][data-engine="2d"]').first()
+  await expect(calmCat).toBeVisible()
+  await page.getByRole('button', { name: /^Elus / }).focus()
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(200)
+  await expect(calmCat.locator('[data-s="fx-pat"] path')).toHaveCount(0)
+})

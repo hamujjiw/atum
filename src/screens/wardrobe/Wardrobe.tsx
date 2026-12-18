@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { CostumeReward } from '@/components/app/CostumeReward'
@@ -21,13 +21,16 @@ import { localDate } from '@/domain/dates'
 import { SETS, type SetId } from '@/domain/costume'
 import { useCloset, useKoban } from '@/hooks/useCloset'
 import { useCourseView } from '@/hooks/useCourseView'
-import { useCatLook } from '@/hooks/useMascot'
+import { useCatLook, useCatName } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { t } from '@/strings'
 import styles from './Wardrobe.module.css'
 
 type Tab = 'mine' | 'shop'
+
+const STAGE_YAW_STEP = 9
+const STAGE_YAW_MAX = 18
 
 function Tile({
   wear,
@@ -134,6 +137,7 @@ export function Wardrobe() {
   const [params, setParams] = useSearchParams()
   const closet = useCloset()
   const look = useCatLook()
+  const catName = useCatName()
   const worn = closet.wear ?? null
   const koban = useKoban()
   const [dateNow] = useState(() => localDate(Date.now()))
@@ -201,6 +205,32 @@ export function Wardrobe() {
   const stagedName = stagedWear ? t.sets[stagedWear].name : t.wardrobe.nothing
   const canInteractStage =
     look?.coat !== 'panjang' && (stagedWear === null || HAS_COSTUME_25D.has(stagedWear))
+  const [stageYaw, setStageYaw] = useState<number | undefined>(undefined)
+  const [petSignal, setPetSignal] = useState(0)
+  const stagedKey = `${canInteractStage}:${stagedWear ?? ''}`
+  const [prevStagedKey, setPrevStagedKey] = useState(stagedKey)
+  if (stagedKey !== prevStagedKey) {
+    setPrevStagedKey(stagedKey)
+    setStageYaw(undefined)
+  }
+  const stepStageYaw = (delta: number) => {
+    setStageYaw((current) => {
+      const next = Math.max(-STAGE_YAW_MAX, Math.min(STAGE_YAW_MAX, (current ?? 0) + delta))
+      return next === 0 ? undefined : next
+    })
+  }
+  const handleStageKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      stepStageYaw(-STAGE_YAW_STEP)
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      stepStageYaw(STAGE_YAW_STEP)
+    } else if (event.key === 'Home' || event.key === 'Escape') {
+      event.preventDefault()
+      setStageYaw(undefined)
+    }
+  }
   // Pengguna lama (yang punya koban lama) membaca kartu ini sekali setelah ekonomi koban baru dipasang.
   const showNotice = closet.migrated === CLOSET_VERSION && !closet.seen && closet.legacy > 0
 
@@ -266,22 +296,67 @@ export function Wardrobe() {
                 <KobanAmount size={16}>{t.koban.amount(koban)}</KobanAmount>
               </span>
               <span className={styles.daily}>{t.koban.dailyRow(daily, DAILY_CAP)}</span>
-              <div className={styles.stageFrame}>
+              <div
+                className={styles.stageFrame}
+                onPointerUp={() => {
+                  if (stageYaw !== undefined) setStageYaw(undefined)
+                }}
+                onPointerCancel={() => {
+                  if (stageYaw !== undefined) setStageYaw(undefined)
+                }}
+              >
                 <Cat
                   wear={stagedWear}
                   mood={cheering ? 'cheer' : 'idle'}
-                  size={170}
+                  size="100%"
                   interactive={canInteractStage}
+                  yawDeg={canInteractStage ? stageYaw : undefined}
+                  petSignal={canInteractStage ? petSignal : undefined}
                   label={stagedName}
-                  className={cx(styles.catBox, styles.stageCat)}
+                  className={styles.stageCat}
                 />
               </div>
-              <span
-                className={cx(styles.stageHint, !canInteractStage && styles.stageHintHidden)}
-                aria-hidden={!canInteractStage || undefined}
-              >
-                {t.wardrobe.stageHint}
-              </span>
+              <div className={styles.stageHintWrap}>
+                <span
+                  className={cx(styles.stageHint, !canInteractStage && styles.stageHintHidden)}
+                  aria-hidden={!canInteractStage || undefined}
+                >
+                  {t.wardrobe.stageHint}
+                </span>
+                {canInteractStage && (
+                  <div
+                    className={styles.stageControls}
+                    role="group"
+                    aria-label={t.wardrobe.stageControls}
+                    onKeyDown={handleStageKeyDown}
+                  >
+                    <button
+                      type="button"
+                      className={styles.stageControlBtn}
+                      aria-label={t.wardrobe.turnLeft}
+                      onClick={() => stepStageYaw(-STAGE_YAW_STEP)}
+                    >
+                      <Icon name="chevronLeft" size={16} strokeWidth={2.6} />
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.stageControlBtn}
+                      aria-label={t.welcome.pet(catName)}
+                      onClick={() => setPetSignal((count) => count + 1)}
+                    >
+                      {t.wardrobe.pet}
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.stageControlBtn}
+                      aria-label={t.wardrobe.turnRight}
+                      onClick={() => stepStageYaw(STAGE_YAW_STEP)}
+                    >
+                      <Icon name="chevronRight" size={16} strokeWidth={2.6} />
+                    </button>
+                  </div>
+                )}
+              </div>
               <div className={styles.previewRow}>
                 <span className={styles.chip}>
                   {trying

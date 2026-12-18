@@ -980,10 +980,10 @@ export function CatRig2D({
 
       // Batasi sudut yaw murni di rentang ilustrasi 2D anime alami (±34°), tidak pernah terasa seperti 3D!
       const targetYaw =
-        yawDeg !== undefined
-          ? clamp(yawDeg, -34, 34)
-          : inter.dragging
-            ? inter.dragYaw
+        interactive && inter.dragging
+          ? inter.dragYaw
+          : yawDeg !== undefined
+            ? clamp(yawDeg, -34, 34)
             : calm
               ? baseYaw
               : clamp(baseYaw + animYaw, -34, 34)

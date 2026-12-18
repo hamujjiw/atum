@@ -2744,6 +2744,10 @@ export const t = {
     noticeOk: 'Oke',
     failed: 'Pembelian belum berhasil. Coba lagi.',
     stageHint: 'Geser untuk putar, ketuk untuk elus',
+    stageControls: 'Kontrol panggung kucing',
+    turnLeft: 'Putar kiri',
+    turnRight: 'Putar kanan',
+    pet: 'Elus',
   },
 
   shopButton: {

@@ -1,7 +1,5 @@
 import type { SetId } from '@/domain/costume'
-import { SET_ART, type SetArt } from './setArtData'
-
-const SET_ART_MAP: Partial<Record<SetId, SetArt>> = SET_ART
+import { SET_ART } from './setArtData'
 
 /*
  * Kostum satu set (docs/PRD_Kostum_Set_atum.md Bagian 4): topi di kepala dan baju penuh berlengan di badan,
@@ -46,7 +44,7 @@ function copyArms(whole: Element) {
  * Dipanggil sebelum id diberi awalan per instans.
  */
 export function applySet(svg: string, id: SetId, face = false): string {
-  const art = SET_ART_MAP[id]
+  const art = SET_ART[id]
   if (!art) return svg
   const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')
   const root = doc.documentElement
