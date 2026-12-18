@@ -38,19 +38,27 @@ export const f2 = (n: number) => n.toFixed(2)
  * Memberi awalan unik per instans pada `id="..."`, `url(#...)`, `href="#..."`, dan `xlink:href="#..."`
  * secara idempoten agar beberapa `<Cat wear="..." />` di satu layar tidak pernah bertabrakan ID SVG.
  */
+const IS_ATTR_CHAR = /[\w-]/
+
 export function scopeSvgIds(markup: string, prefix: string): string {
   if (!markup) return markup
   const tag = `${prefix}-`
   const scoped = (id: string) => (id.startsWith(tag) ? id : `${tag}${id}`)
+  // Hindari regex lookbehind agar Safari < 16.4 (iOS 15.0–16.3) tidak gagal parse modul (SyntaxError).
   return markup
-    .replace(/(?<![\w-])id="([^"]+)"/g, (_, id: string) => `id="${scoped(id)}"`)
+    .replace(/id="([^"]+)"/g, (full, id: string, offset: number, source: string) =>
+      offset > 0 && IS_ATTR_CHAR.test(source[offset - 1]!) ? full : `id="${scoped(id)}"`,
+    )
     .replace(
       /url\(\s*(['"]?)#([^)'"]+)\1\s*\)/g,
       (_, quote: string, id: string) => `url(${quote}#${scoped(id)}${quote})`,
     )
     .replace(
-      /(?<![\w-])(xlink:)?href="#([^"]+)"/g,
-      (_, ns: string | undefined, id: string) => `${ns ?? ''}href="#${scoped(id)}"`,
+      /(xlink:)?href="#([^"]+)"/g,
+      (full, ns: string | undefined, id: string, offset: number, source: string) =>
+        offset > 0 && IS_ATTR_CHAR.test(source[offset - 1]!)
+          ? full
+          : `${ns ?? ''}href="#${scoped(id)}"`,
     )
 }
 

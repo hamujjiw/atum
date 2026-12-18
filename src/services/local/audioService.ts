@@ -684,9 +684,9 @@ function startClip(
 }
 
 /** Pecah teks multi-kalimat (mis. dialog 2 baris dipisah `。`/`？`/`！`) menjadi potongan berklip. */
-function splitSentences(text: string): string[] {
-  return text
-    .split(/(?<=[。？！?!])\s*/u)
+export function splitSentences(text: string): string[] {
+  // Hindari regex lookbehind agar Safari < 16.4 tidak gagal parse modul (SyntaxError).
+  return (text.match(/[^。？！?!]+[。？！?!]?|[。？！?!]/gu) ?? [])
     .map((part) => part.replace(/。$/u, '').trim())
     .filter(Boolean)
 }

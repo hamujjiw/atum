@@ -16,7 +16,8 @@ import {
 import { kanjiMeaningPrompt } from '../../src/domain/kanjiMeaningAudio.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { kanjiReadingMap } from '../../src/domain/readingLetters.ts'
-import { sanitizeAppState } from '../../src/domain/stateSafety.ts'
+import { scopeSvgIds } from '../../src/components/ui/costumes25d/helpers.ts'
+import { clampDisplayName, sanitizeAppState } from '../../src/domain/stateSafety.ts'
 import { mergeAccountState, mergeAttempts } from '../../src/domain/syncMerge.ts'
 import {
   isAdminCheckSettled,
@@ -772,5 +773,65 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
       'Turn into hiragana',
       'Turn into katakana',
     ],
+  })
+})
+
+test('compat: lookbehind-free helpers preserve exact behavior for Safari < 16.4', async ({
+  page,
+}) => {
+  const scoped = scopeSvgIds(
+    'id="a"id="b" data-id="keep" fill="url(#a)" href="#b" xlink:href="#a" my-xlink:href="#keep" custom-href="#keep"',
+    'p1',
+  )
+  expect(scoped).toBe(
+    'id="p1-a"id="p1-b" data-id="keep" fill="url(#p1-a)" href="#p1-b" xlink:href="#p1-a" my-xlink:href="#keep" custom-href="#keep"',
+  )
+  expect(scopeSvgIds(scoped, 'p1')).toBe(scoped)
+
+  expect(clampDisplayName('  🐱  ')).toBe('🐱')
+  expect(clampDisplayName('\uD83Da')).toBe('a')
+  expect(clampDisplayName('\uDC31a')).toBe('a')
+  expect(clampDisplayName('\uD800🐱')).toBe('🐱')
+  expect(clampDisplayName('🐱\uDFFF')).toBe('🐱')
+  expect(clampDisplayName('\uDC31\uD83D')).toBe('')
+
+  const multi: CoursePawWrite = {
+    key: 't-multi-n',
+    kind: 'write',
+    target: 'neg',
+    words: [],
+    prompt: { id: 'uji', en: 'test' },
+    example: 'あん。いん',
+    accept: ['^あんいん$'],
+  }
+  expect(gradeCoursePawWrite(multi, 'あn。いnn')).toBe('correct')
+  expect(gradeCoursePawWrite(multi, 'あn。いn。')).toBe('correct')
+
+  await page.goto('/')
+  const splits = await page.evaluate(async () => {
+    const audioPath = '/src/services/local/audioService.ts'
+    const { splitSentences } = (await import(/* @vite-ignore */ audioPath)) as {
+      splitSentences: (text: string) => string[]
+    }
+    return {
+      pair: splitSentences('こんにちは。げんきですか？'),
+      spaced: splitSentences('はい。  いいえ。'),
+      punct: splitSentences('え？！'),
+      plain: splitSentences('テスト'),
+      empty: splitSentences(''),
+      onlyDot: splitSentences('。'),
+      spaces: splitSentences('   '),
+      emoji: splitSentences('ねこ🐱。いぬ！'),
+    }
+  })
+  expect(splits).toEqual({
+    pair: ['こんにちは', 'げんきですか？'],
+    spaced: ['はい', 'いいえ'],
+    punct: ['え？', '！'],
+    plain: ['テスト'],
+    empty: [],
+    onlyDot: [],
+    spaces: [],
+    emoji: ['ねこ🐱', 'いぬ！'],
   })
 })
