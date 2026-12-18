@@ -2734,6 +2734,10 @@ export const t = {
         body: 'Ketuk untuk lihat rute belajar atau pindah kota.',
       },
       {
+        title: 'Toko Koban',
+        body: 'Kumpulkan koban dari belajar, lalu tukar jadi kostum kucingmu di sini.',
+      },
+      {
         title: 'Ulangan & JLPT',
         body: 'Latih hafalan, pola kalimat, dan simulasi JLPT.',
       },
@@ -2747,13 +2751,17 @@ export const t = {
       },
       {
         title: 'Profil & Lemari',
-        body: 'Cek progres JLPT dan tukar koban jadi kostum.',
+        body: 'Cek progres JLPT, baca surat, dan ganti kostum kucingmu.',
       },
     ],
     kanaSteps: [
       {
         title: 'Gerbang Kana',
         body: 'Kuasai Hiragana dan Katakana untuk membuka peta kota.',
+      },
+      {
+        title: 'Toko Koban',
+        body: 'Kumpulkan koban dari belajar, lalu tukar jadi kostum kucingmu di sini.',
       },
       {
         title: 'Peta Kota',
@@ -2769,7 +2777,7 @@ export const t = {
       },
       {
         title: 'Profil & Lemari',
-        body: 'Cek progres JLPT dan tukar koban jadi kostum.',
+        body: 'Cek progres JLPT, baca surat, dan ganti kostum kucingmu.',
       },
     ],
   },
