@@ -274,7 +274,7 @@ def paw_sentences(last):
             elif node.get('kind') == 'write' and node.get('example'):
                 prompt = node['prompt']
                 writes.append((node['example'], node.get('target'),
-                               {lang: sentence_case(prompt[lang].split(': ', 1)[-1]) for lang in ('id', 'en')}))
+                               {lang: sentence_case(_unquote(prompt[lang].split(': ', 1)[-1])) for lang in ('id', 'en')}))
             for value in node.values():
                 walk(value)
         elif isinstance(node, list):
@@ -291,6 +291,10 @@ def paw_sentences(last):
             entry['keys'].add(key)
         entry['meaning'] = entry['meaning'] or meaning
     return found
+
+
+def _unquote(text):
+    return text[1:-1] if len(text) >= 2 and text[0] == '“' and text[-1] == '”' else text
 
 
 def sentence_case(text):

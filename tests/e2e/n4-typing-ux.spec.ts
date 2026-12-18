@@ -34,8 +34,8 @@ test('ticket write: shows placeholder, romaji hint, structured feedback, and pre
       id: 'paw-25:neg-na-guided',
       type: 'L07',
       items: [],
-      instruction: 'Bilang kota ini tidak sepi.',
-      prompt: { id: 'Bilang kota ini tidak sepi.' },
+      instruction: 'Bilang: “Kota ini tidak sepi.”',
+      prompt: { id: 'Bilang: “Kota ini tidak sepi.”' },
       accept: ['この町は静かじゃないです'],
       bare: true,
     },
@@ -49,7 +49,7 @@ test('ticket write: shows placeholder, romaji hint, structured feedback, and pre
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/tiket/okayama')
   await expect(page.getByText('Tes tiket ke Okayama')).toBeVisible()
-  const input = page.getByRole('textbox', { name: 'Bilang kota ini tidak sepi.' })
+  const input = page.getByRole('textbox', { name: 'Bilang: “Kota ini tidak sepi.”' })
   await expect(input).toBeVisible()
   await expect(input).toHaveAttribute('placeholder', PLACEHOLDER)
   await expect(page.getByText(HIRA_HINT, { exact: true })).toBeVisible()

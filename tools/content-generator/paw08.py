@@ -80,7 +80,7 @@ PAW08 = P.build([
     ], [
         understand('aru-listen', 'listen', [FRIDGE_IS], [TABLE_IS], [TV_IS]),
         understand('aru-read', 'read', [TABLE_IS], [BED_IS], [FRIDGE_IS]),
-        P.write('aru-guided', 'aru', '{tv}が{aru-masu}', 'Bilang ada TV.', "Say there's a TV."),
+        P.write('aru-guided', 'aru', '{tv}が{aru-masu}', 'Bilang: “Ada TV.”', "Say: “There's a TV.”"),
         match('furniture-words', GROUPS['furniture']),
     ]),
     step('two', 'Di rumah', 'Around the house', [
@@ -99,7 +99,7 @@ PAW08 = P.build([
     ], [
         understand('iru-listen', 'listen', [DOG_IS], [CAT_IS], [BIRD_IS]),
         understand('iru-read', 'read', [GIRL_IS], [BOY_IS], [DOG_IS]),
-        P.write('iru-guided', 'iru', '{bird}が{iru-masu}', 'Bilang ada burung.', "Say there's a bird."),
+        P.write('iru-guided', 'iru', '{bird}が{iru-masu}', 'Bilang: “Ada burung.”', "Say: “There's a bird.”"),
         match('being-words', GROUPS['beings']),
         match('verb-words', GROUPS['verbs']),
     ]),
@@ -107,19 +107,19 @@ PAW08 = P.build([
         understand('mix-listen', 'listen', [ASK_DOG, YES_IRU], [ASK_CAT, YES_IRU], [ASK_BATH, YES_ARU]),
         understand('mix-read', 'read', [ROOM_WINDOW], [HOUSE_GARDEN], [GARDEN_IS]),
         P.write('aru-transfer', 'aru', '{fridge}が{aru-masu}か', 'Tanya apakah ada kulkas.', 'Ask if there is a fridge.'),
-        P.write('iru-transfer', 'iru', '{girl}が{iru-masu}', 'Bilang ada anak perempuan.', "Say there's a girl."),
+        P.write('iru-transfer', 'iru', '{girl}が{iru-masu}', 'Bilang: “Ada anak perempuan.”', "Say: “There's a girl.”"),
         P.write('room-transfer', 'aru', '{this-n}{room}は{window}が{aru-masu}',
-                'Bilang kamar ini ada jendelanya.', 'Say this room has a window.'),
+                'Bilang: “Kamar ini ada jendelanya.”', 'Say: “This room has a window.”'),
     ]),
     step('palm', 'Sebut apa dan siapa yang ada', 'Say what and who is there', [], [
-        P.write('palm-aru', 'aru', '{kitchen}が{aru-masu}', 'Bilang ada dapur.', "Say there's a kitchen."),
-        P.write('palm-iru', 'iru', '{dog}が{iru-masu}', 'Bilang ada anjing.', "Say there's a dog."),
+        P.write('palm-aru', 'aru', '{kitchen}が{aru-masu}', 'Bilang: “Ada dapur.”', "Say: “There's a kitchen.”"),
+        P.write('palm-iru', 'iru', '{dog}が{iru-masu}', 'Bilang: “Ada anjing.”', "Say: “There's a dog.”"),
         P.write('palm-ask', 'iru', '{cat}が{iru-masu}か', 'Tanya apakah ada kucing.', 'Ask if there is a cat.'),
         understand('palm-listen', 'listen', [ASK_TOILET, YES_ARU], [ASK_DOG, YES_IRU], [ASK_BATH, YES_ARU]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
-        P.write('review-aru', 'aru', '{garden}が{aru-masu}', 'Bilang ada taman.', "Say there's a garden."),
-        P.write('review-iru', 'iru', '{boy}が{iru-masu}', 'Bilang ada anak laki-laki.', "Say there's a boy."),
+        P.write('review-aru', 'aru', '{garden}が{aru-masu}', 'Bilang: “Ada taman.”', "Say: “There's a garden.”"),
+        P.write('review-iru', 'iru', '{boy}が{iru-masu}', 'Bilang: “Ada anak laki-laki.”', "Say: “There's a boy.”"),
         P.write('review-ask', 'aru', '{bath}が{aru-masu}か', 'Tanya apakah ada kamar mandi.', 'Ask if there is a bath.'),
         understand('review-listen', 'listen', [ASK_CAT, YES_IRU], [ASK_DOG, YES_IRU], [ASK_TOILET, YES_ARU]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),

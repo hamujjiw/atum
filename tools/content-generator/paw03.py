@@ -122,7 +122,7 @@ PAW03 = P.build([
         understand('kono-listen', 'listen', [THAT_PEN_BALLPOINT], [THIS_PEN_BALLPOINT], [OVER_TEACHER]),
         first_utterance('kono-dialog', [WHICH_BOOK, THIS_BOOK_ANSWER], THAT_BOOK_ANSWER, THIS_BOOK_DICTIONARY),
         P.write('kono-guided', 'kono', '{this-n}{pen}は{ballpoint}です',
-                'Bilang pena ini bolpoin.', 'Say this pen is a ballpoint pen.'),
+                'Bilang: “Pena ini bolpoin.”', 'Say: “This pen is a ballpoint pen.”'),
         match('kono-words', GROUPS[4]),
     ]),
     step('four', 'Di kelas', 'In class', [
@@ -138,7 +138,7 @@ PAW03 = P.build([
         P.write('ask-transfer', 'ask', '{over}は{what}ですか',
                 'Ada benda jauh di sana. Tanya itu apa.', 'Something is over there. Ask what it is.'),
         P.write('kono-transfer', 'kono', ['{over-n}{desk}は{teacher}の{desk}です', '{over-n}{desk}は{teacher}のです'],
-                'Bilang meja di sana itu meja guru.', 'Say that desk over there is the teacher’s desk.'),
+                'Bilang: “Meja di sana itu meja guru.”', 'Say: “That desk over there is the teacher’s desk.”'),
     ]),
     step('palm', 'Tunjuk benda di kelas', 'Point at things in class', [], [
         P.write('palm-kosoa', 'kosoa', '{that}は{dictionary}です',
@@ -146,7 +146,7 @@ PAW03 = P.build([
         P.write('palm-ask', 'ask', '{this}は{what}ですか',
                 'Kamu pegang sesuatu. Tanya ini apa.', 'You hold something. Ask what this is.'),
         P.write('palm-kono', 'kono', ['{this-n}{bag}は[{self}の]{friend}の{bag}です', '{this-n}{bag}は[{self}の]{friend}のです'],
-                'Bilang tas ini tas temanmu.', 'Say this bag is your friend’s bag.'),
+                'Bilang: “Tas ini tas teman saya.”', 'Say: “This bag is my friend’s bag.”'),
         understand('palm-listen', 'listen', [THIS_WHAT, THAT_PENCIL],
                    [THAT_WHAT, THIS_PENCIL], [THIS_WHAT, THAT_BOOK]),
     ]),

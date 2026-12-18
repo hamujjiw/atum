@@ -169,7 +169,7 @@ PAW02 = {
             write('palm-relation', 'relation', 'self', 'older-sister',
                   'Kenalkan kakak perempuanmu.', 'Introduce your older sister.'),
             write('palm-also', 'also', 'friend', 'student',
-                  'Bilang temanmu juga mahasiswa.', 'Say your friend is a college student too.'),
+                  'Bilang: “Teman saya juga mahasiswa.”', 'Say: “My friend is a college student too.”'),
             first_utterance('palm-listen', [MY_FRIEND, FRIEND_TOO], RINA_MY_SISTER, RINA_FRIENDS_SISTER),
         ]),
         step('review', 'Ingat lagi', 'Recall it', [], [
