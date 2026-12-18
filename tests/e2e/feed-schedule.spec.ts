@@ -60,6 +60,39 @@ test('Feed schedule: first lesson fires once for guests and accounts; old accoun
   linked.auth = { status: 'linked', provider: 'email', uid: 'learner' }
   expect(recordFeedMilestones(guestShown, linked, course, now)).toBe(linked)
 
+  // A guest who finished a lesson before this release (no handled entry yet) gets queued once on signup.
+  const legacyGuest = structuredClone(guestDone)
+  const legacyLinked = structuredClone(completedLesson)
+  const legacyQueued = recordFeedMilestones(legacyGuest, legacyLinked, course, now)
+  expect(legacyQueued.user!.settings.feedPrompt?.handled).toEqual(['first-lesson'])
+  expect(feedPromptDue(legacyQueued.user!.settings.feedPrompt, now)).toBe(true)
+
+  // The same pre-release transition still obeys cooldown and keeps an already-pending timestamp intact.
+  const legacyCooldownGuest = structuredClone(legacyGuest)
+  legacyCooldownGuest.user!.settings.feedPrompt = {
+    handled: ['kana-three'],
+    firstLessonDone: true,
+    lastShownAt: now - day,
+  }
+  const legacyCooldownLinked = structuredClone(legacyCooldownGuest)
+  legacyCooldownLinked.auth = { status: 'linked', provider: 'email', uid: 'learner' }
+  const suppressed = recordFeedMilestones(legacyCooldownGuest, legacyCooldownLinked, course, now)
+  expect(suppressed.user!.settings.feedPrompt?.handled).toEqual(['kana-three', 'first-lesson'])
+  expect(suppressed.user!.settings.feedPrompt?.pendingAt).toBeUndefined()
+
+  const legacyPendingGuest = structuredClone(legacyGuest)
+  const pendingAt = now - 60_000
+  legacyPendingGuest.user!.settings.feedPrompt = {
+    handled: ['kana-three'],
+    firstLessonDone: true,
+    pendingAt,
+  }
+  const legacyPendingLinked = structuredClone(legacyPendingGuest)
+  legacyPendingLinked.auth = { status: 'linked', provider: 'email', uid: 'learner' }
+  const preserved = recordFeedMilestones(legacyPendingGuest, legacyPendingLinked, course, now)
+  expect(preserved.user!.settings.feedPrompt?.handled).toEqual(['kana-three', 'first-lesson'])
+  expect(preserved.user!.settings.feedPrompt?.pendingAt).toBe(pendingAt)
+
   expect(recordFeedMilestones(initialState(), completedLesson, course, now)).toBe(completedLesson)
   const oldAccount = structuredClone(completedLesson)
   oldAccount.user!.createdAt -= day

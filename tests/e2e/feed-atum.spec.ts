@@ -680,8 +680,36 @@ test('Feed entries: public /feed-atum works signed out, /profil sits above sign-
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/feed-atum')
+  const feedUrl = page.url()
   await expect(page).toHaveURL('/feed-atum')
   await expect(page.getByRole('button', { name: 'Feed lewat Saweria' })).toBeVisible()
+  // Standalone signed-out visit replaces /feed-atum with /mulai so browser Back does not reopen it.
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/mulai')
+  await page.goBack()
+  await expect(page).not.toHaveURL(/\/feed-atum$/)
+
+  // Signed-out visit from a prior external page with referrer returns directly to that page;
+  // use http:// to match the local http://localhost server (avoiding an https->http referrer strip).
+  // A noreferrer link replaces /feed-atum with /mulai so browser Back still returns to the bio.
+  await page.route('http://contoh.test/bio', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<title>Bio test</title><a href="${feedUrl}">Bio</a><a href="${feedUrl}" rel="noreferrer">BioNoRef</a>`,
+    }),
+  )
+  await page.goto('http://contoh.test/bio')
+  await page.getByRole('link', { name: 'Bio', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('http://contoh.test/bio')
+
+  await page.getByRole('link', { name: 'BioNoRef', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(page).toHaveURL('/mulai')
+  await page.goBack()
+  await expect(page).toHaveURL('http://contoh.test/bio')
 
   await page.goto('/tentang')
   const aboutNote = page.locator('[data-feed-note="about"]')

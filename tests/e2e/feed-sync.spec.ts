@@ -123,3 +123,30 @@ test('Feed sync: a new empty account keeps a pending guest first-lesson invitati
   await page.goto('/profil')
   await expect(page.getByRole('dialog', { name: 'Suka belajar bareng atum?' })).toBeVisible()
 })
+
+test('Feed sync: a pre-release guest with unhandled first-lesson evidence gets queued on signup', async ({
+  page,
+}) => {
+  await fakeSupabase(page, [RINA])
+  const now = Date.now()
+  const state = accountState('new')
+  state.auth = { status: 'guest', provider: null }
+  state.user!.stats.lessonsCompleted = 1
+  state.user!.badges['langkah-pertama'] = now - 60_000
+  state.progress.lessons['f-u1-l1'] = {
+    completedAt: now - 60_000,
+    bestAccuracy: 1,
+    sessionsDone: 1,
+    timesCompleted: 1,
+    xpEarned: 15,
+  }
+  await seedAccount(page, state)
+  await page.goto('/pengaturan')
+  await connect(page)
+  const queued = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  expect(queued.auth.uid).toBe(RINA.id)
+  expect(queued.user.settings.feedPrompt.handled).toEqual(['first-lesson'])
+  expect(queued.user.settings.feedPrompt.pendingAt).toBeGreaterThanOrEqual(now)
+  await page.goto('/profil')
+  await expect(page.getByRole('dialog', { name: 'Suka belajar bareng atum?' })).toBeVisible()
+})

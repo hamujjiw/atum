@@ -97,8 +97,11 @@ export function recordFeedMilestones(
     return next
   const before = new Set(feedMilestones(previous, course))
   const saved = promptState(next.user.settings.feedPrompt)
+  const linkedFromGuest = previous.auth.status === 'guest' && next.auth.status === 'linked'
   const reached = feedMilestones(next, course).filter(
-    (id) => !before.has(id) && !saved.handled.includes(id),
+    (id) =>
+      !saved.handled.includes(id) &&
+      (!before.has(id) || (linkedFromGuest && id === 'first-lesson')),
   )
   return queueMilestones(next, reached, now)
 }
@@ -118,7 +121,9 @@ function queueMilestones(next: AppState, reached: string[], now: number): AppSta
           // Milestones inside the cooldown are skipped, not queued as a later advertisement.
           pendingAt:
             saved.lastShownAt === undefined || now - saved.lastShownAt >= FEED_COOLDOWN
-              ? now
+              ? feedPromptDue(saved, now)
+                ? saved.pendingAt
+                : now
               : undefined,
         },
       },

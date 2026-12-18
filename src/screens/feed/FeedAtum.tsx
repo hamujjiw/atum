@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { SAWERIA_URL } from '@/domain/feedAtum'
+import { useAppState } from '@/hooks/useAppState'
 import { t } from '@/strings'
 import styles from './FeedAtum.module.css'
 
@@ -61,17 +62,37 @@ const purposeIcons = ['volume', 'book', 'trophy'] as const
 
 export function FeedAtum() {
   const navigate = useNavigate()
+  const { auth, user } = useAppState()
   const fromPreview = Boolean(
     (useLocation().state as { fromPreview?: boolean } | null)?.fromPreview,
   )
+  const canVisitProfile = auth.status !== 'signedOut' && Boolean(user?.onboarding)
+  function handleBack() {
+    if (fromPreview) {
+      navigate(-1)
+      return
+    }
+    if (canVisitProfile) {
+      navigate('/profil')
+      return
+    }
+    // Tab baru (`about:blank`/newtab) masih punya `history.length === 2` dengan `referrer` kosong;
+    // pakai riwayat hanya bila ada entri SPA sebelumnya atau `referrer` nyata, sisanya ganti ke `/`
+    // agar tombol kembali browser tidak balik menjebak ke `/feed-atum` (termasuk tautan `noreferrer`).
+    const idx = (window.history.state as { idx?: number } | null)?.idx
+    const hasPrevious =
+      (typeof idx === 'number' && idx > 0) ||
+      (window.history.length > 1 && Boolean(document.referrer))
+    if (hasPrevious) {
+      navigate(-1)
+      return
+    }
+    navigate('/', { replace: true })
+  }
   return (
     <main className={styles.screen}>
       <header className={page.topBar}>
-        <IconButton
-          icon="chevronLeft"
-          label={t.common.back}
-          onClick={() => (fromPreview ? navigate(-1) : navigate('/profil'))}
-        />
+        <IconButton icon="chevronLeft" label={t.common.back} onClick={handleBack} />
         <h1 className={page.topTitle}>{t.feed.title}</h1>
         <span aria-hidden="true" />
       </header>
