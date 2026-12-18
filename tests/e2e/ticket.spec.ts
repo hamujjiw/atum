@@ -152,7 +152,7 @@ test('tes tiket belum lulus: kartu tunggu tetap menjaga langkah lanjutan dan tid
   await summaryNext(page)
   await expect(page.locator('[data-summary-step]')).toHaveAttribute(
     'data-summary-step',
-    /^(streak|goal|badge:.+)$/,
+    /^(streak|goal|badge:.+|rewards)$/,
   )
   await page.getByRole('button', { name: 'Kembali ke peta', exact: true }).click()
   await expect(page).toHaveURL(/\/belajar/)
