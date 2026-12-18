@@ -11,7 +11,6 @@ import { useNavigate } from 'react-router'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
-import { Segmented } from '@/components/app/Segmented'
 import { HintText } from '@/components/exercises/HintText'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import jpStyles from '@/components/ui/Jp.module.css'
@@ -336,7 +335,7 @@ export function PatternBoard() {
               <div className={styles.searchWrap}>
                 <input
                   type="search"
-                  className={styles.searchInput}
+                  className={cx(styles.searchInput, query && styles.searchInputHasClear)}
                   value={query}
                   aria-label={t.patterns.searchLabel}
                   placeholder={t.patterns.searchPlaceholder}
@@ -354,15 +353,30 @@ export function PatternBoard() {
                 )}
               </div>
               {!needle && upcomingCount > 0 && (
-                <Segmented<'learned' | 'all'>
-                  label={t.patterns.filterLabel}
-                  value={showUpcoming ? 'all' : 'learned'}
-                  options={[
-                    { value: 'learned', label: `${t.patterns.filterLearned} (${learned})` },
-                    { value: 'all', label: `${t.patterns.filterAll} (${total})` },
-                  ]}
-                  onChange={(mode) => setShowUpcoming(mode === 'all')}
-                />
+                <div
+                  className={styles.filterGroup}
+                  role="radiogroup"
+                  aria-label={t.patterns.filterLabel}
+                >
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={!showUpcoming}
+                    className={cx(styles.filterPill, !showUpcoming && styles.filterPillActive)}
+                    onClick={() => setShowUpcoming(false)}
+                  >
+                    {`${t.patterns.filterLearned} ${learned}`}
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={showUpcoming}
+                    className={cx(styles.filterPill, showUpcoming && styles.filterPillActive)}
+                    onClick={() => setShowUpcoming(true)}
+                  >
+                    {t.patterns.filterAll}
+                  </button>
+                </div>
               )}
             </div>
           </>

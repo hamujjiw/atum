@@ -1234,7 +1234,7 @@ export const t: Strings = {
   patterns: {
     count: (learned: number, total: number) => `${learned} of ${total} patterns learned`,
     searchLabel: 'Search grammar patterns',
-    searchPlaceholder: 'Search formula, meaning, or Paw...',
+    searchPlaceholder: 'Search formula...',
     clearSearch: 'Clear pattern search',
     emptyLearned: 'No patterns learned in this city yet.',
     emptySearch: 'No matching patterns found.',

@@ -14,6 +14,8 @@ export function CollectionPicker({
   selectCity,
   upcomingLevel,
 }: ReturnType<typeof useCollectionCity>['picker']) {
+  const showCities = !upcomingLevel && options.length > 1
+  if (!level && !upcomingLevel && !showCities) return null
   return (
     <div className={styles.wrap}>
       {level && (
@@ -31,12 +33,14 @@ export function CollectionPicker({
           aria-label={t.city.levelSoon(upcomingLevel)}
         />
       ) : (
-        <CitySignPicker
-          label={t.city.pickerTitle}
-          value={value}
-          options={options}
-          onChange={selectCity}
-        />
+        showCities && (
+          <CitySignPicker
+            label={t.city.pickerTitle}
+            value={value}
+            options={options}
+            onChange={selectCity}
+          />
+        )
       )}
     </div>
   )
