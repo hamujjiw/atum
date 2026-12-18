@@ -1,10 +1,12 @@
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui'
+import { TICKET_PASS } from '@/domain/city'
 import { KANA_GROUPS } from '@/domain/kanaGate'
 import { course } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
-import { Milestone, MilestoneHandoff, TicketPassed } from '../lesson/Milestone'
+import { Milestone, MilestoneHandoff } from '../lesson/Milestone'
+import { TicketFailed, TicketPassed } from '../lesson/TicketPassed'
 import { UnitPassed } from '../lesson/UnitPassed'
 import { KanaMilestoneHandoff } from '../kana/KanaMilestoneHandoff'
 import { PawSummary } from '../lesson/PawSummary'
@@ -12,6 +14,7 @@ import { PawSummary } from '../lesson/PawSummary'
 /** Demo-only fixtures use the actual result components without saving progress. */
 export function MilestoneShot({ kind, streak = false }: { kind: string; streak?: boolean }) {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const go = () => navigate('/belajar')
   const outcome: TestOutcome = {
     passed: true,
@@ -64,11 +67,42 @@ export function MilestoneShot({ kind, streak = false }: { kind: string; streak?:
     )
   const kana = kind === 'kana'
   const ticket = kind === 'ticket'
-  if (ticket)
+  if (ticket) {
+    if (params.get('fail') === '1') {
+      return (
+        <TicketFailed
+          title={t.ticket.failedTitle('Hiroshima')}
+          origin="Fukuoka"
+          originJp="福岡"
+          originLevel="N5"
+          destination="Hiroshima"
+          destinationJp="広島"
+          destinationLevel="N5"
+          correct={14}
+          total={20}
+          passScore={TICKET_PASS}
+          outcome={{
+            ...outcome,
+            score: 0.7,
+            xpGained: 0,
+            kobanGained: 0,
+            goal: { ...outcome.goal, before: outcome.goal.target, done: outcome.goal.target },
+          }}
+          onBack={go}
+        />
+      )
+    }
     return (
       <TicketPassed
         title={t.ticket.passedTitle('Hiroshima')}
+        origin="Fukuoka"
+        originJp="福岡"
+        originLevel="N5"
         destination="Hiroshima"
+        destinationJp="広島"
+        destinationLevel="N5"
+        correct={20}
+        total={20}
         perfect
         outcome={outcome}
         stats={[
@@ -79,6 +113,7 @@ export function MilestoneShot({ kind, streak = false }: { kind: string; streak?:
         onBoard={go}
       />
     )
+  }
   const title = kana ? t.kanaGate.passed : t.placement.cityPassed('Fukuoka')
   const detail = kana ? t.kanaGate.mastered(KANA_GROUPS.length) : t.placement.cityScore(30, 30)
   if (kana)

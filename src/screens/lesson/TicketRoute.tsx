@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { Button } from '@/components/ui'
 import { cityStages, ticketWait, TICKET_PASS } from '@/domain/city'
 import { varyTest } from '@/domain/sessionVariety'
 import { ticketQuestions } from '@/domain/ticket'
@@ -18,8 +17,7 @@ import type { CityMeta, Question } from '@/domain/content'
 import { formatDuration } from './format'
 import { LoadFailed, Loading, NotReady } from './NotReady'
 import { gradePawTicketWrite, pawTicketQuestions } from './pawTicket'
-import { Summary } from './Summary'
-import { TicketPassed } from './Milestone'
+import { TicketFailed, TicketPassed } from './TicketPassed'
 
 type Phase = 'play' | 'result'
 type StaticTicket = { passScore: number; questions: Question[] }
@@ -103,6 +101,7 @@ function TicketInner({
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
   const [duration, setDuration] = useState(0)
   const [perfect, setPerfect] = useState(false)
+  const [counts, setCounts] = useState<{ correct: number; total: number } | null>(null)
   const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
   const questions = useMemo(
     () =>
@@ -154,9 +153,17 @@ function TicketInner({
       })),
     })
     if (next.passed) await progressService.updateSettings({ city: to.id })
+    const first = new Map<string, boolean>()
+    for (const answer of result.answers) {
+      if (!first.has(answer.questionId)) first.set(answer.questionId, answer.correct)
+    }
     setOutcome(next)
     setDuration(result.durationMs)
     setPerfect(result.perfect)
+    setCounts({
+      correct: [...first.values()].filter(Boolean).length,
+      total: questions.length,
+    })
     setPhase('result')
   }
 
@@ -184,11 +191,22 @@ function TicketInner({
     { label: t.summary.time, value: formatDuration(duration), tone: 'time' as const },
   ]
 
+  const routeMeta = {
+    origin: from.name,
+    originJp: from.kanji,
+    originLevel: from.jlptLevel,
+    destination: to.name,
+    destinationJp: to.kanji,
+    destinationLevel: to.jlptLevel,
+    correct: counts?.correct,
+    total: counts?.total,
+  }
+
   if (outcome.passed) {
     return (
       <TicketPassed
+        {...routeMeta}
         title={t.ticket.passedTitle(to.name)}
-        destination={to.name}
         outcome={outcome}
         perfect={perfect}
         stats={stats}
@@ -198,17 +216,12 @@ function TicketInner({
   }
 
   return (
-    <Summary
-      title={t.summary.testFailed}
-      subtitle={t.ticket.failedBody(Math.round(outcome.score * 100))}
+    <TicketFailed
+      {...routeMeta}
+      title={t.ticket.failedTitle(to.name)}
+      passScore={TICKET_PASS}
       outcome={outcome}
-      mood="sad"
-      stats={stats}
-      actions={
-        <Button block autoFocus onClick={() => navigate('/belajar')}>
-          {t.summary.backToMap}
-        </Button>
-      }
+      onBack={() => navigate('/belajar')}
     />
   )
 }

@@ -9,51 +9,10 @@ import type { BadgeId } from '@/domain/progressModel'
 import { t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
 import { hasHabitStep } from './habit'
-import { Award, Banner, HabitScreen, Summary, type SummaryStat } from './Summary'
+import { Award, Banner, HabitScreen, type SummaryStat } from './Summary'
 import { BadgeAwards } from './BadgeCelebration'
 import layout from './Lesson.module.css'
 import styles from './Milestone.module.css'
-
-export function TicketPassed({
-  title,
-  destination,
-  outcome,
-  stats,
-  perfect = false,
-  onBoard,
-}: {
-  title: string
-  destination: string
-  outcome: Outcome & { score: number }
-  stats: SummaryStat[]
-  perfect?: boolean
-  onBoard: () => void
-}) {
-  const [guiding, setGuiding] = useState(false)
-  if (guiding)
-    return (
-      <MilestoneHandoff title={t.milestone.city(destination)}>
-        <Button block autoFocus onClick={onBoard}>
-          {t.ticket.board}
-        </Button>
-      </MilestoneHandoff>
-    )
-  return (
-    <Summary
-      title={title}
-      outcome={outcome}
-      stats={stats}
-      celebrate
-      accuracy={outcome.score}
-      perfect={perfect}
-      actions={
-        <Button block autoFocus onClick={() => setGuiding(true)}>
-          {t.common.continue}
-        </Button>
-      }
-    />
-  )
-}
 
 /** Perayaan selesai dulu; tujuan berikutnya baru disampaikan Atum. */
 export function Milestone({

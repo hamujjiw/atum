@@ -615,6 +615,7 @@ export const t = {
     stampEmpty: (name: string) => `Cap ${name}, belum dikunjungi`,
   },
   ticket: {
+    eyebrow: 'Tiket Shinkansen',
     title: (to: string) => `Tes tiket ke ${to}`,
     body: (from: string) => `20 soal dari semua tahap ${from}, termasuk ketik, tanpa bantuan.`,
     rule: 'Lulus 85% untuk membuka kota berikutnya. Belum lulus, coba lagi setelah 24 jam.',
@@ -622,6 +623,10 @@ export const t = {
     later: 'Nanti saja',
     label: (to: string) => `Tes tiket ke ${to}`,
     passedTitle: (to: string) => `Tiket ke ${to} sudah di tangan!`,
+    failedTitle: (to: string) => `Sedikit lagi ke ${to}`,
+    retryWait: 'Coba lagi besok (24 jam)',
+    stampPassed: 'LULUS',
+    scoreProgress: (score: number, target: number) => `Skor ${score}%, target ${target}%`,
     board: 'Naik Shinkansen',
     failedBody: (score: number) =>
       `Skormu ${score}%, minimal 85%. Ulangi materi yang masih goyah, lalu coba lagi besok.`,
