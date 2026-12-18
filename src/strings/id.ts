@@ -781,6 +781,7 @@ export const t = {
     skill: { listening: 'Menyimak', reading: 'Membaca', sentences: 'Pola & kalimat' },
     correct: (correct: number, total: number) => `${correct}/${total} benar`,
     target: (percent: number) => `Target ${percent}%`,
+    noTarget: 'Tanpa batas terpisah',
     first: 'Catatan pertamamu',
     newBest: (points: number) =>
       points < 0.05

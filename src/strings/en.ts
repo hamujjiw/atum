@@ -760,6 +760,7 @@ export const t: Strings = {
     skill: { listening: 'Listening', reading: 'Reading', sentences: 'Patterns & sentences' },
     correct: (correct: number, total: number) => `${correct}/${total} correct`,
     target: (percent: number) => `Target ${percent}%`,
+    noTarget: 'No separate target',
     first: 'Your first result',
     newBest: (points: number) =>
       points < 0.05

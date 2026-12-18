@@ -246,7 +246,11 @@ export function AssessmentSummary({
                                 aria-valuemin={0}
                                 aria-valuemax={100}
                                 aria-valuenow={percent}
-                                aria-valuetext={t.assessment.correct(correct, total)}
+                                aria-valuetext={
+                                  cutoffPercent !== null
+                                    ? `${t.assessment.correct(correct, total)}, ${t.assessment.target(cutoffPercent)}`
+                                    : `${t.assessment.correct(correct, total)}, ${t.assessment.noTarget}`
+                                }
                               >
                                 <span
                                   className={cx(

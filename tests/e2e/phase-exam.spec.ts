@@ -286,6 +286,18 @@ test('ujian kota lulus: ambang rincian mengikuti batas bagian 60% dan tulis tanp
   await expect(sentences).toHaveAttribute('data-skill-cutoff', 'none')
   await expect(sentences).toHaveAttribute('data-skill-status', 'neutral')
   await expect(sentences.locator('[class*="skillTick"]')).toHaveCount(0)
+  await expect(listening.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuetext',
+    /5\/8 benar.*Target 60%/,
+  )
+  await expect(reading.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuetext',
+    /9\/9 benar.*Target 60%/,
+  )
+  await expect(sentences.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuetext',
+    /7\/7 benar.*Tanpa batas terpisah/,
+  )
 })
 
 test('Baca di 360x640: kalimat kana panjang patah di batas frasa, tidak meluber; nomor soal Dengar berbentuk pil', async ({
