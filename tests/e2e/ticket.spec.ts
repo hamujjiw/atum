@@ -40,15 +40,15 @@ const type: Answerer = async (page) => {
   return kanaOf.get(meaning) ?? null
 }
 
-/** Soal tes tiket berbasis Paw diganti soal satu pilihan supaya pasti lulus (sama dengan koban.spec). */
-async function easyExams(page: Page) {
+/** Soal tes tiket berbasis Paw diganti soal satu pilihan supaya hasilnya pasti lulus atau gagal. */
+async function easyExams(page: Page, pass = true) {
   const sample = Array.from({ length: 6 }, (_, index) => ({
     id: `easy-ticket-${index}`,
     items: [],
     bare: true,
     type: 'L09',
     prompt: { before: 'これは', after: 'です' },
-    choices: ['ほん'],
+    choices: [pass ? 'ほん' : 'いえ'],
     answer: 'ほん',
   }))
   await page.route('**/src/screens/lesson/pawTicket.ts*', (route) =>
@@ -132,6 +132,32 @@ for (const account of ['baru'] as const) {
     await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
   })
 }
+
+test('tes tiket belum lulus: kartu tunggu tetap menjaga langkah lanjutan dan tidak membuka kota', async ({
+  page,
+}) => {
+  await easyExams(page, false)
+  await applyPreset(page, /^Siap tes tiket/)
+  await page.goto('/tiket/hiroshima')
+  await playUntil(page, /Sedikit lagi ke Hiroshima/, choose, LABELS.id, type)
+  const bar = page.getByRole('progressbar', { name: 'Skor' })
+  await expect(bar).toHaveAttribute('aria-valuenow', '0')
+  await expect(bar).toHaveAttribute('aria-valuetext', 'Skor 0%, target 85%')
+  await expect(page.getByText('Target 85%')).toBeVisible()
+  await expect(page.getByText('Coba lagi besok (24 jam)')).toBeVisible()
+  await expect(page.locator('[data-summary-step="score"]')).toHaveAttribute(
+    'data-summary-final',
+    'false',
+  )
+  await summaryNext(page)
+  await expect(page.locator('[data-summary-step]')).toHaveAttribute(
+    'data-summary-step',
+    /^(streak|goal|badge:.+|rewards)$/,
+  )
+  await page.getByRole('button', { name: 'Kembali ke peta', exact: true }).click()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toHaveCount(0)
+})
 
 test('tes tiket Hiroshima dan Okayama memakai 20 soal Paw tanpa bantuan (dengar, baca, pola, ketik)', async ({
   page,

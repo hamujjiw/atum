@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { KobanDaily } from '@/components/app/KobanDaily'
-import { Button, Cat } from '@/components/ui'
+import { Button, Cat, Icon } from '@/components/ui'
 import { useCueOnMount } from '@/hooks/useCue'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
@@ -9,51 +9,10 @@ import type { BadgeId } from '@/domain/progressModel'
 import { t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
 import { hasHabitStep } from './habit'
-import { Award, Banner, HabitScreen, Summary, type SummaryStat } from './Summary'
+import { Award, Banner, HabitScreen, type SummaryStat } from './Summary'
 import { BadgeAwards } from './BadgeCelebration'
 import layout from './Lesson.module.css'
 import styles from './Milestone.module.css'
-
-export function TicketPassed({
-  title,
-  destination,
-  outcome,
-  stats,
-  perfect = false,
-  onBoard,
-}: {
-  title: string
-  destination: string
-  outcome: Outcome & { score: number }
-  stats: SummaryStat[]
-  perfect?: boolean
-  onBoard: () => void
-}) {
-  const [guiding, setGuiding] = useState(false)
-  if (guiding)
-    return (
-      <MilestoneHandoff title={t.milestone.city(destination)}>
-        <Button block autoFocus onClick={onBoard}>
-          {t.ticket.board}
-        </Button>
-      </MilestoneHandoff>
-    )
-  return (
-    <Summary
-      title={title}
-      outcome={outcome}
-      stats={stats}
-      celebrate
-      accuracy={outcome.score}
-      perfect={perfect}
-      actions={
-        <Button block autoFocus onClick={() => setGuiding(true)}>
-          {t.common.continue}
-        </Button>
-      }
-    />
-  )
-}
 
 /** Perayaan selesai dulu; tujuan berikutnya baru disampaikan Atum. */
 export function Milestone({
@@ -117,8 +76,13 @@ export function Milestone({
       <div className={cx(layout.summaryBody, layout.scoreBody)}>
         {step === 'score' ? (
           <>
-            <Banner celebrate milestone title={title} />
-            {label && <span className={layout.microGold}>{label}</span>}
+            {label && (
+              <span className={styles.eyebrow}>
+                <Icon name="star" size={14} className={styles.eyebrowIcon} />
+                <span>{label}</span>
+              </span>
+            )}
+            <Banner celebrate milestone title={title} tone="asagi" />
             {highlight}
             <div className={cx(layout.awards, layout.scoreAwards)}>
               {awards.map((stat, index) => (
@@ -127,13 +91,15 @@ export function Milestone({
             </div>
             {detail && <div className={styles.detail}>{detail}</div>}
             {outcome && (outcome.kobanGained > 0 || outcome.kobanCapped) && (
-              <KobanDaily
-                receipt
-                gained={outcome.kobanGained}
-                today={outcome.kobanToday}
-                before={outcome.kobanBefore}
-                capped={outcome.kobanCapped}
-              />
+              <div className={styles.receiptWrap}>
+                <KobanDaily
+                  receipt
+                  gained={outcome.kobanGained}
+                  today={outcome.kobanToday}
+                  before={outcome.kobanBefore}
+                  capped={outcome.kobanCapped}
+                />
+              </div>
             )}
           </>
         ) : (

@@ -594,6 +594,7 @@ export const t: Strings = {
     stampEmpty: (name: string) => `${name} stamp, not visited yet`,
   },
   ticket: {
+    eyebrow: 'Shinkansen ticket',
     title: (to: string) => `Ticket test to ${to}`,
     body: (from: string) => `20 questions from every stage of ${from}, including typing, no hints.`,
     rule: 'Score 85% to open the next city. Not yet? Try again after 24 hours.',
@@ -601,6 +602,10 @@ export const t: Strings = {
     later: 'Not now',
     label: (to: string) => `Ticket test to ${to}`,
     passedTitle: (to: string) => `Your ticket to ${to} is ready!`,
+    failedTitle: (to: string) => `Almost there to ${to}`,
+    retryWait: 'Try again tomorrow (24 hours)',
+    stampPassed: 'PASS',
+    scoreProgress: (score: number, target: number) => `Score ${score}%, target ${target}%`,
     board: 'Board the Shinkansen',
     failedBody: (score: number) =>
       `You scored ${score}%, and you need 85%. Review the shaky parts, then try again tomorrow.`,
@@ -754,9 +759,11 @@ export const t: Strings = {
     finished: 'Exam complete!',
     notYet: 'Not passed yet',
     skills: 'Your skills',
+    breakdown: 'Breakdown',
     skill: { listening: 'Listening', reading: 'Reading', sentences: 'Patterns & sentences' },
     correct: (correct: number, total: number) => `${correct}/${total} correct`,
     target: (percent: number) => `Target ${percent}%`,
+    noTarget: 'No separate target',
     first: 'Your first result',
     newBest: (points: number) =>
       points < 0.05

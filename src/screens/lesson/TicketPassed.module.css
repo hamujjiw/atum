@@ -1,0 +1,872 @@
+/* Layar hasil tes tiket kota (Opsi A · Fokus Tiket matte, tanpa kilau atau bayangan buram). */
+.screen {
+  --ticket-stage: 108px;
+  --ticket-border: var(--color-border-strong);
+  --ticket-edge: var(--color-ticket-edge);
+
+  /* Ambient berhenti di atas lekukan perforasi supaya potongan sisi menyatu mulus dengan latar. */
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    var(--color-lesson-ambient) 0%,
+    transparent 38%
+  );
+}
+
+.body.body {
+  justify-content: center;
+  gap: 0;
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  text-align: center;
+}
+
+.stageWrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.stageWrap > div > div {
+  --stage: var(--ticket-stage);
+  --cat: calc(var(--ticket-stage) * 0.96);
+
+  margin-block: var(--space-1);
+}
+
+.stageWrap > div > div svg {
+  max-width: 100%;
+}
+
+.failStage {
+  animation: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px solid var(--color-done-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  white-space: nowrap;
+}
+
+.eyebrowWait {
+  border-color: var(--color-border);
+  background: var(--color-background-2);
+  color: var(--color-text-muted);
+}
+
+.eyebrowIcon {
+  flex-shrink: 0;
+}
+
+.headlineWrap {
+  margin-top: var(--space-2);
+}
+
+.headline {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  letter-spacing: -0.02em;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+/* Kartu tiket matte dengan tepi bawah rata dan lekukan perforasi di kiri-kanan. */
+.card {
+  position: relative;
+  width: 100%;
+  margin-top: var(--space-3);
+  margin-bottom: var(--button-depth);
+  border: 2px solid var(--ticket-border);
+  border-radius: var(--radius-sheet);
+  background: var(--color-surface);
+  box-shadow: 0 var(--button-depth) 0 var(--ticket-edge);
+  text-align: left;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 10px var(--space-4);
+  border-bottom: 1.5px solid var(--color-ticket-band-line);
+  border-radius: calc(var(--radius-sheet) - 2px) calc(var(--radius-sheet) - 2px) 0 0;
+  background: var(--color-ticket-band);
+}
+
+.cardWait .band {
+  border-bottom-color: var(--color-border-strong);
+  background: var(--color-ticket-band-wait);
+}
+
+.bandLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.brand {
+  color: var(--color-primary-deep);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.cardWait .brand {
+  color: var(--color-text-2);
+}
+
+.jp {
+  font-family: var(--font-jp);
+}
+
+.bandJp {
+  color: var(--color-primary-ink);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.cardWait .bandJp {
+  color: var(--color-text-muted);
+}
+
+.levelPill {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border: 1.5px solid var(--color-ticket-band-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-ticket-band-pill);
+  color: var(--color-primary-ink);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.cardWait .levelPill {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+/* Livery SVG Shinkansen N700S */
+.train {
+  display: block;
+  flex-shrink: 0;
+}
+
+.trainBody {
+  fill: var(--color-ticket-train-body);
+  stroke: var(--color-ticket-train-outline);
+}
+
+.trainVisor {
+  fill: var(--color-ticket-train-visor);
+}
+
+.trainStripe {
+  stroke: var(--color-primary);
+}
+
+.trainRail {
+  stroke: var(--color-primary-border);
+}
+
+.trainWait .trainBody {
+  fill: var(--color-ticket-train-wait-body);
+  stroke: var(--color-ticket-train-wait-outline);
+}
+
+.trainWait .trainVisor {
+  fill: var(--color-ticket-train-wait-visor);
+}
+
+.trainWait .trainStripe {
+  stroke: var(--color-text-muted);
+}
+
+.trainWait .trainRail {
+  stroke: var(--color-border-strong);
+}
+
+/* Rute stasiun */
+.route {
+  display: grid;
+  grid-template-columns: minmax(64px, auto) minmax(84px, 1fr) minmax(64px, auto);
+  align-items: center;
+  gap: 10px;
+  padding: 14px var(--space-4) 10px;
+}
+
+.routeSingle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px var(--space-4) 10px;
+  text-align: center;
+}
+
+.stationEnd {
+  text-align: right;
+}
+
+.stationName {
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.stationDest .stationName {
+  color: var(--color-primary-ink);
+}
+
+.cardWait .stationDest .stationName {
+  color: var(--color-text-muted);
+}
+
+.stationKanji {
+  margin-top: 3px;
+  color: var(--color-text);
+  font-size: var(--jp-lg);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.stationDest .stationKanji {
+  color: var(--color-primary-ink);
+}
+
+.cardWait .stationDest .stationKanji {
+  color: var(--color-text);
+}
+
+.routeCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.railTrack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 72px;
+}
+
+.railDot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--color-primary-ink);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.railDotEnd {
+  background: var(--color-primary-ink);
+}
+
+.cardWait .railDot {
+  border-color: var(--color-text-muted);
+}
+
+.cardWait .railDotEnd {
+  background: var(--color-text-muted);
+}
+
+.railDots {
+  flex: 1 1 auto;
+  min-width: 8px;
+  border-top: 2px dotted var(--color-ticket-band-line);
+}
+
+.cardWait .railDots {
+  border-top-color: var(--color-border-strong);
+}
+
+.railPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 3px;
+  padding: 3px 9px;
+  border: 1.5px solid var(--color-ticket-band-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-ticket-band);
+  color: var(--color-primary-ink);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1;
+}
+
+.cardWait .railPill {
+  border-color: var(--color-border-strong);
+  background: var(--color-ticket-band-wait);
+  color: var(--color-text-muted);
+}
+
+.routeCaption {
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* Garis sobekan tiket + dua lekukan setengah lingkaran */
+.perf {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--space-4);
+}
+
+.perfLine {
+  width: 100%;
+  border-top: 1.5px dashed var(--ticket-border);
+}
+
+.notch {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ticket-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  transform: translateY(-50%);
+}
+
+.notchLeft {
+  left: -12px;
+}
+
+.notchRight {
+  right: -12px;
+}
+
+.notchMask {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  width: 10px;
+  height: 26px;
+  background: var(--color-background);
+  transform: translateY(-50%);
+}
+
+.notchMaskLeft {
+  left: -12px;
+}
+
+.notchMaskRight {
+  right: -12px;
+}
+
+/* Potongan bawah tiket */
+.stub {
+  padding: 10px var(--space-4) 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.statsTwo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat {
+  --stat-bg: var(--color-surface);
+  --stat-border: var(--color-border-strong);
+  --stat-edge: var(--color-lesson-edge-neutral);
+  --stat-ink: var(--color-text-muted);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 3px;
+  padding: 8px var(--space-1) 7px;
+  border: 2px solid var(--stat-border);
+  border-radius: var(--radius-cell);
+  background: var(--stat-bg);
+  box-shadow: 0 3px 0 var(--stat-edge);
+  text-align: center;
+}
+
+.statMatcha {
+  --stat-bg: var(--color-lesson-card-matcha);
+  --stat-border: var(--color-lesson-border-matcha);
+  --stat-edge: var(--color-lesson-edge-matcha);
+  --stat-ink: var(--color-success-strong);
+}
+
+.statYama {
+  --stat-bg: var(--color-lesson-card-yama);
+  --stat-border: var(--color-done-border);
+  --stat-edge: var(--color-lesson-edge-yama);
+  --stat-ink: var(--color-done-text);
+}
+
+.statAi {
+  --stat-bg: var(--color-lesson-card-ai);
+  --stat-border: var(--color-primary-border);
+  --stat-edge: var(--color-lesson-edge-ai);
+  --stat-ink: var(--color-primary-ink);
+}
+
+.statVal {
+  color: var(--color-text);
+  font-size: var(--type-heading);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  color: var(--stat-ink);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: 1.2;
+}
+
+.stubFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: var(--space-3);
+  padding-top: 2px;
+}
+
+.stubMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.correctText {
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kobanPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: var(--space-1) 11px;
+  border: 1.5px solid var(--color-done-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kobanPill svg {
+  color: var(--yama-800);
+}
+
+/* Cap lulus bulat miring matte */
+.stamp {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 2px;
+  width: 68px;
+  height: 68px;
+  border: 2px solid var(--color-success-strong);
+  border-radius: 50%;
+  background: var(--color-lesson-card-matcha);
+  color: var(--color-success-strong);
+  text-align: center;
+  transform: rotate(-9deg);
+  user-select: none;
+  pointer-events: none;
+}
+
+.stamp::before {
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.65;
+  content: '';
+}
+
+.stampJp {
+  font-size: var(--jp-xs);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.05;
+}
+
+.stampRule {
+  width: 62%;
+  height: 1px;
+  margin: 1px 0;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.stampLatin {
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Potongan bawah tiket saat belum lulus */
+.failHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.failScoreGroup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.failPercent {
+  color: var(--color-text);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.failCorrect {
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.targetPill {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1.5px solid var(--color-ticket-target-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-streak-soft);
+  color: var(--color-streak-text);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  margin-top: var(--space-3);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-background-2);
+}
+
+.fill {
+  position: absolute;
+  top: -1.5px;
+  bottom: -1.5px;
+  left: -1.5px;
+  min-width: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-streak);
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.tick {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--color-text-2);
+  transform: translateX(-50%);
+}
+
+.retryNote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: var(--space-3);
+  padding: 7px var(--space-3);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-background-2);
+  color: var(--color-text-2);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight);
+  line-height: var(--type-label-leading);
+}
+
+.retryIcon {
+  flex-shrink: 0;
+}
+
+.footer.footer {
+  padding-top: var(--space-2);
+}
+
+@media (max-width: 374px) {
+  .body.body {
+    padding-inline: var(--space-4);
+  }
+
+  .band {
+    padding: 9px 12px;
+  }
+
+  .bandLeft {
+    gap: 5px;
+  }
+
+  .brand {
+    letter-spacing: 0.01em;
+  }
+
+  .levelPill {
+    padding: 3px 8px;
+  }
+
+  .route {
+    gap: 6px;
+    padding: 12px 12px 8px;
+  }
+
+  .perf {
+    height: 16px;
+    padding: 0 12px;
+  }
+
+  .stub {
+    padding: 8px 12px 12px;
+  }
+
+  .stats {
+    gap: 6px;
+  }
+
+  .stamp {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+@media (max-height: 760px) {
+  .screen {
+    --ticket-stage: 98px;
+  }
+
+  .body.body {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-2);
+  }
+
+  .eyebrow {
+    margin-top: 10px;
+  }
+
+  .card {
+    margin-top: 10px;
+  }
+
+  .stubFoot {
+    margin-top: 10px;
+  }
+}
+
+@media (max-height: 650px) {
+  .screen {
+    --ticket-stage: 88px;
+  }
+
+  .body.body {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-1);
+  }
+
+  .eyebrow {
+    margin-top: var(--space-2);
+  }
+
+  .headlineWrap {
+    margin-top: 6px;
+  }
+
+  .card {
+    margin-top: var(--space-2);
+  }
+
+  .route {
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+
+  .stub {
+    padding-top: var(--space-2);
+    padding-bottom: 10px;
+  }
+
+  .stat {
+    padding: 6px var(--space-1) 5px;
+  }
+
+  .stubFoot {
+    margin-top: var(--space-2);
+    padding-top: 0;
+  }
+
+  .stamp {
+    width: 64px;
+    height: 64px;
+  }
+
+  .footer.footer {
+    padding: var(--space-1) var(--space-4) calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-height: 820px) and (max-width: 1023px) {
+  .screen {
+    --ticket-stage: 120px;
+  }
+
+  .eyebrow {
+    margin-top: var(--space-4);
+  }
+
+  .headlineWrap {
+    margin-top: 10px;
+  }
+
+  .card {
+    margin-top: var(--space-5);
+  }
+
+  .route {
+    padding: 18px var(--space-5) 12px;
+  }
+
+  .stub {
+    padding: 12px var(--space-5) 18px;
+  }
+
+  .stat {
+    padding: 10px var(--space-2) 9px;
+  }
+
+  .stubFoot {
+    margin-top: var(--space-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .screen {
+    --ticket-stage: 118px;
+  }
+
+  .body.body {
+    max-width: 520px;
+    padding-bottom: var(--space-4);
+  }
+
+  .eyebrow {
+    margin-top: var(--space-4);
+  }
+
+  .headlineWrap {
+    margin-top: 10px;
+  }
+
+  .card {
+    max-width: 440px;
+    margin-top: var(--space-4);
+  }
+
+  .route {
+    padding: 18px var(--space-5) 12px;
+  }
+
+  .stub {
+    padding: 12px var(--space-5) 18px;
+  }
+
+  .stat {
+    padding: 10px var(--space-2) 9px;
+  }
+
+  .stubFoot {
+    margin-top: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .fill {
+    transition: none;
+  }
+}
