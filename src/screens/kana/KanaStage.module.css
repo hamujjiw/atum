@@ -32,6 +32,28 @@
   margin-block: var(--space-6) 0;
 }
 
+.typeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.typeHint {
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  /* Jaga blok judul sampai kolom ketik tetap di tengah vertikal saat petunjuk romaji tampil di bawahnya. */
+  .promptBody:has(.typeHint) {
+    padding-top: calc(var(--space-6) + var(--space-5));
+    padding-bottom: var(--space-2);
+  }
+}
+
 .audioChoice {
   display: flex;
   align-items: center;

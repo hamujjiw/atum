@@ -143,6 +143,8 @@ TABLE.je = 'じぇ'
 
 const MAX_KEY = Math.max(...Object.keys(TABLE).map((key) => key.length))
 const CONSONANTS = new Set('bcdfghjklmpqrstvwxyz'.split(''))
+const PENDING_FOLLOW = /^[ぁ-ゖァ-ヶ\p{Script=Han}]/u
+const PENDING_NN = /^nn(?:$|[ぁ-ゖァ-ヶ\p{Script=Han}])/u
 
 export function hiraganaToKatakana(text: string): string {
   return text.replace(/[ぁ-ゖ]/g, (char) => String.fromCharCode(char.charCodeAt(0) + 0x60))
@@ -167,11 +169,17 @@ export function toKana(
 
     if (
       !options.final &&
-      (/^nn(?:$|[ぁ-ゖァ-ヶ])/.test(text.slice(i)) ||
-        (char === 'n' && next && /[ぁ-ゖァ-ヶ]/.test(next)))
+      (PENDING_NN.test(text.slice(i)) ||
+        (char === 'n' && next !== undefined && PENDING_FOLLOW.test(text.slice(i + 1))))
     ) {
       out += char
       i += 1
+      continue
+    }
+
+    if (char === 'n' && next === 'n' && text[i + 2] === 'n') {
+      out += generated('ん')
+      i += 3
       continue
     }
 
