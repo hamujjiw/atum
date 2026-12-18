@@ -507,9 +507,10 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
 
   const summary = await page.evaluate(async () => {
     const served = (path: string) => path
-    const { itemsById, kanaItemsById } = await import(
+    const { itemsById, kanaItemsById, kanaTable } = await import(
       served('/src/services/local/contentService.ts')
     )
+    const { kanaOrder, planKanaSession } = await import(served('/src/domain/kanaSession.ts'))
     const { coursePawWordId } = await import(served('/src/domain/pawCourse.ts'))
     const { t: id } = await import(served('/src/strings/id.ts'))
     const { t: en } = await import(served('/src/strings/en.ts'))
@@ -520,6 +521,24 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
         (item as { type: string; jp: string }).type === 'vocab' &&
         (item as { jp: string }).jp === 'かさい',
     )
+    const kataCells = kanaOrder(kanaTable, 'kata') as { id: string; kana: string }[]
+    const srsBefore = (firstChar: string) => {
+      const stop = kataCells.findIndex((cell) => cell.kana === firstChar)
+      return Object.fromEntries(
+        kataCells
+          .slice(0, stop)
+          .map((cell) => [cell.id, { lvl: 1, due: 0, last: 1, ok: 1, ng: 0 }]),
+      )
+    }
+    const hasWordBuild = (
+      plan: { questions: { type: string; tokens?: string[] }[] },
+      chars: string,
+    ) =>
+      plan.questions.some(
+        (q) => q.type === 'L06' && (q.tokens ?? []).some((token) => chars.includes(token)),
+      )
+    const haPlan = planKanaSession('learn', kanaTable, 'kata', srsBefore('ハ'), kanaItemsById)
+    const waPlan = planKanaSession('learn', kanaTable, 'kata', srsBefore('ワ'), kanaItemsById)
     return {
       sameKanaCount: kanaCount(kanaItemsById) === kanaCount(itemsById),
       hasN5Start: Boolean(kanaItemsById[coursePawWordId('this')]),
@@ -528,6 +547,8 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
       hasN2Kasai: Boolean(kanaItemsById[coursePawWordId('kasai')]),
       hasLegacyNonN5: Boolean(kanaItemsById['vocab:wakaremasu']),
       hasKasai,
+      haHasWordBuild: hasWordBuild(haPlan, 'ハヒフヘホ'),
+      waHasWordBuild: hasWordBuild(waPlan, 'ワヲン'),
       idTitles: [
         id.questions.L06Kana,
         id.questions.L06Kata,
@@ -551,6 +572,8 @@ test('kanaItemsById excludes N4/N3/N2 vocab while keeping N5 and all kana items,
     hasN2Kasai: false,
     hasLegacyNonN5: false,
     hasKasai: false,
+    haHasWordBuild: true,
+    waHasWordBuild: true,
     idTitles: ['Susun ke hiragana', 'Susun ke katakana', 'Ubah ke hiragana', 'Ubah ke katakana'],
     enTitles: [
       'Build in hiragana',
