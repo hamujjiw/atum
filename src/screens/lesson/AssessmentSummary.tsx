@@ -1,9 +1,10 @@
 import { useState, type ComponentProps } from 'react'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { Button, Card, Icon, ProgressBar } from '@/components/ui'
+import { Button, Cat, Icon } from '@/components/ui'
 import { assessmentEvidence } from '@/domain/assessment'
 import type { Question } from '@/domain/content'
 import { cx } from '@/lib/cx'
+import { delay } from '@/lib/motion'
 import { itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
@@ -53,10 +54,26 @@ export function AssessmentSummary({
   const [guiding, setGuiding] = useState(false)
   const evidence = assessmentEvidence(questions, result.answers)
   const score = Math.round(outcome.score * 100)
+  const passPercent = Math.round(passScore * 100)
   const before =
     outcome.previousBest === undefined ? undefined : Math.round(outcome.previousBest * 100)
   const gain = outcome.previousBest === undefined ? 0 : (outcome.score - outcome.previousBest) * 100
-  const pill = <span className={cx(styles.label, gold && styles.gold)}>{label}</span>
+  const isFirst = before === undefined
+  const isImproved = gain > 0
+  const recordText = isFirst
+    ? t.assessment.first
+    : isImproved
+      ? t.assessment.newBest(gain)
+      : outcome.score === outcome.previousBest
+        ? t.assessment.sameBest
+        : t.assessment.best(before)
+  const pill = (
+    <span className={cx(styles.label, gold && styles.gold)}>
+      <Icon name="seal" size={14} />
+      {label}
+    </span>
+  )
+  const showCoverage = coverage !== label
 
   if (guiding)
     return (
@@ -88,52 +105,141 @@ export function AssessmentSummary({
             { label: t.summary.time, value: formatDuration(result.durationMs), tone: 'time' },
           ]}
           scoreDetail={
-            <p className={styles.scoreDetail}>
+            <p className={cx(styles.scoreDetail, !outcome.passed && styles.scoreDetailWait)}>
               <strong>{t.assessment.correct(evidence.correct, evidence.total)}</strong>
-              <span>·</span>
-              <span>{t.assessment.target(Math.round(passScore * 100))}</span>
+              <span className={styles.scoreDot} aria-hidden="true">
+                ·
+              </span>
+              <span>{t.assessment.target(passPercent)}</span>
             </p>
           }
           progress={
             <section className={styles.evidence} aria-label={t.assessment.skills}>
-              {pill}
-              <h1 className={styles.title}>{t.assessment.skills}</h1>
-              <div className={styles.record}>
-                <strong>{score}%</strong>
-                <span>{t.assessment.correct(evidence.correct, evidence.total)}</span>
+              <div className={cx(styles.head, !showCoverage && styles.headCenter)}>
+                {pill}
+                {showCoverage && <span className={styles.coverage}>{coverage}</span>}
               </div>
-              <span className={cx(styles.change, gain > 0 && styles.improved)}>
-                <Icon name={gain > 0 || before === undefined ? 'star' : 'check'} size={20} />
-                {before === undefined
-                  ? t.assessment.first
-                  : gain > 0
-                    ? t.assessment.newBest(gain)
-                    : outcome.score === outcome.previousBest
-                      ? t.assessment.sameBest
-                      : t.assessment.best(before)}
-              </span>
-              <Card className={styles.skills}>
-                {evidence.skills.map(({ skill, correct, total }) => (
-                  <div className={styles.skill} key={skill}>
-                    <div className={styles.skillHeading}>
-                      <span>{t.assessment.skill[skill]}</span>
-                      <strong>
-                        {correct}/{total}
-                      </strong>
+              <h1 className={styles.title}>{t.assessment.skills}</h1>
+              <div
+                className={cx(
+                  styles.cert,
+                  outcome.passed ? styles.certPass : styles.certWait,
+                  gold && styles.certGold,
+                )}
+              >
+                <div className={styles.certAccent} aria-hidden="true" />
+                <div className={styles.certInner} aria-hidden="true" />
+                <div className={styles.stamp} aria-hidden="true">
+                  <span
+                    className={cx(
+                      'notranslate',
+                      styles.stampJp,
+                      !outcome.passed && styles.stampJpWait,
+                    )}
+                    lang="ja"
+                    translate="no"
+                  >
+                    {outcome.passed ? '合格' : 'もう一歩'}
+                  </span>
+                  <span className={styles.stampRule} />
+                  <span className={styles.stampText}>
+                    {outcome.passed ? t.exam.passed : t.summary.retryTest}
+                  </span>
+                </div>
+                <div className={styles.certBody}>
+                  <div className={styles.certHero}>
+                    <div className={styles.catHalo} aria-hidden="true">
+                      <Cat
+                        mood={outcome.passed ? 'cheer' : 'sad'}
+                        expression={outcome.passed ? 'starry' : 'shy'}
+                        size="100%"
+                        label=""
+                      />
                     </div>
-                    <ProgressBar
-                      value={correct / total}
-                      label={t.assessment.skill[skill]}
-                      valueText={t.assessment.correct(correct, total)}
-                      tone={correct === total ? 'success' : 'primary'}
-                    />
+                    <div className={styles.record}>
+                      <strong>{score}%</strong>
+                      <span>{t.assessment.correct(evidence.correct, evidence.total)}</span>
+                    </div>
+                    <span
+                      className={cx(
+                        styles.change,
+                        isFirst && styles.first,
+                        isImproved && styles.improved,
+                      )}
+                    >
+                      <Icon name={isImproved || isFirst ? 'star' : 'check'} size={15} />
+                      {recordText}
+                    </span>
+                    {outcome.passed && canDo && (
+                      <p className={styles.goal}>{t.unitPassed.canDo(canDo)}</p>
+                    )}
                   </div>
-                ))}
-              </Card>
-              {coverage !== label && <span className={styles.coverage}>{coverage}</span>}
-              {outcome.passed && canDo && (
-                <p className={styles.goal}>{t.unitPassed.canDo(canDo)}</p>
-              )}
+                  {evidence.skills.length > 0 && (
+                    <>
+                      <div className={styles.divider} aria-hidden="true" />
+                      <div className={styles.breakdownHead}>
+                        <span>{t.assessment.breakdown}</span>
+                        <span className={styles.targetLegend}>
+                          <span className={styles.legendTick} aria-hidden="true" />
+                          {t.assessment.target(passPercent)}
+                        </span>
+                      </div>
+                      <div className={styles.skills}>
+                        {evidence.skills.map(({ skill, correct, total }, index) => {
+                          const ratio = total > 0 ? correct / total : 0
+                          const percent = Math.round(ratio * 100)
+                          const ok = ratio >= passScore
+                          return (
+                            <div className={styles.skill} key={skill}>
+                              <div className={styles.skillHeading}>
+                                <span>{t.assessment.skill[skill]}</span>
+                                <div className={styles.skillValues}>
+                                  <span className={styles.skillFraction}>
+                                    {correct}/{total}
+                                  </span>
+                                  <span
+                                    className={cx(
+                                      styles.skillPct,
+                                      ok ? styles.skillPctOk : styles.skillPctLow,
+                                    )}
+                                  >
+                                    {percent}%
+                                  </span>
+                                </div>
+                              </div>
+                              <div
+                                className={styles.skillTrack}
+                                role="progressbar"
+                                aria-label={t.assessment.skill[skill]}
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                                aria-valuenow={percent}
+                                aria-valuetext={t.assessment.correct(correct, total)}
+                              >
+                                <span
+                                  className={cx(
+                                    styles.skillFill,
+                                    ok ? styles.fillOk : styles.fillLow,
+                                    percent === 0 && styles.fillEmpty,
+                                  )}
+                                  style={{ width: `${percent}%`, ...delay(index * 80) }}
+                                />
+                                {passPercent > 0 && passPercent < 100 && (
+                                  <span
+                                    className={styles.skillTick}
+                                    style={{ left: `${passPercent}%` }}
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </div>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
               {evidence.mistakes.length > 0 ? (
                 <Button
                   block

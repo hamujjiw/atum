@@ -19,7 +19,7 @@ import { formatDuration } from './format'
 import { LoadFailed, Loading, NotReady } from './NotReady'
 import { gradePawTicketWrite, pawTicketQuestions } from './pawTicket'
 import { Summary } from './Summary'
-import { TicketPassed } from './Milestone'
+import { TicketCard, TicketPassed } from './TicketPassed'
 
 type Phase = 'play' | 'result'
 type StaticTicket = { passScore: number; questions: Question[] }
@@ -101,6 +101,7 @@ function TicketInner({
   const itemIds = stages.flatMap((stage) => stage.units.flatMap((unit) => unit.items))
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
+  const [counts, setCounts] = useState<{ correct: number; total: number } | null>(null)
   const [duration, setDuration] = useState(0)
   const [perfect, setPerfect] = useState(false)
   const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
@@ -154,6 +155,14 @@ function TicketInner({
       })),
     })
     if (next.passed) await progressService.updateSettings({ city: to.id })
+    const first = new Map<string, boolean>()
+    for (const answer of result.answers) {
+      if (!first.has(answer.questionId)) first.set(answer.questionId, answer.correct)
+    }
+    setCounts({
+      correct: [...first.values()].filter(Boolean).length,
+      total: first.size,
+    })
     setOutcome(next)
     setDuration(result.durationMs)
     setPerfect(result.perfect)
@@ -189,6 +198,13 @@ function TicketInner({
       <TicketPassed
         title={t.ticket.passedTitle(to.name)}
         destination={to.name}
+        origin={from.name}
+        originJp={from.kanji}
+        originLevel={from.jlptLevel}
+        destinationJp={to.kanji}
+        destinationLevel={to.jlptLevel}
+        correct={counts?.correct}
+        total={counts?.total}
         outcome={outcome}
         perfect={perfect}
         stats={stats}
@@ -199,11 +215,26 @@ function TicketInner({
 
   return (
     <Summary
-      title={t.summary.testFailed}
-      subtitle={t.ticket.failedBody(Math.round(outcome.score * 100))}
+      title={t.ticket.failedTitle(to.name)}
       outcome={outcome}
       mood="sad"
+      scoreLabel={t.summary.score}
+      scoreTone="primary"
       stats={stats}
+      scoreDetail={
+        <TicketCard
+          origin={from.name}
+          originJp={from.kanji}
+          originLevel={from.jlptLevel}
+          destination={to.name}
+          destinationJp={to.kanji}
+          destinationLevel={to.jlptLevel}
+          passed={false}
+          scorePercent={Math.round(outcome.score * 100)}
+          passPercent={Math.round(TICKET_PASS * 100)}
+          note={t.ticket.retryWait}
+        />
+      }
       actions={
         <Button block autoFocus onClick={() => navigate('/belajar')}>
           {t.summary.backToMap}
