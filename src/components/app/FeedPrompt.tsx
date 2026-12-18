@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { Button, Modal } from '@/components/ui'
+import { Button, Icon, Modal } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
 import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
@@ -46,6 +46,7 @@ function FeedInvitation() {
         <>
           <Button
             block
+            icon={<Icon name="heart" size={17} />}
             onClick={() => {
               setOpen(false)
               navigate('/feed-atum')
@@ -59,7 +60,7 @@ function FeedInvitation() {
         </>
       }
     >
-      {t.feed.promptBody}
+      <span className={styles.promptBody}>{t.feed.promptBody}</span>
     </Modal>
   )
 }

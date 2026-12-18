@@ -60,8 +60,6 @@ export function FeedCat({ small = false }: { small?: boolean }) {
   )
 }
 
-const purposeIcons = ['volume', 'book', 'trophy'] as const
-
 export function FeedAtum() {
   const navigate = useNavigate()
   const { auth, user } = useAppState()
@@ -97,28 +95,12 @@ export function FeedAtum() {
         <h1 className={page.topTitle}>{t.feed.title}</h1>
         <span aria-hidden="true" />
       </header>
-      <div className={cx(styles.content, milestone && styles.withMilestone)}>
+      <div className={styles.content}>
         <FeedCat />
         <div className={styles.copy}>
           <h2 className={page.title}>{t.feed.heading}</h2>
           <p className={styles.body}>{t.feed.body}</p>
         </div>
-        <section className={styles.purpose} aria-label={t.feed.freeBadge} data-feed-purpose="">
-          <span className={styles.freeBadge}>
-            <Icon name="check" size={13} strokeWidth={3} />
-            {t.feed.freeBadge}
-          </span>
-          <ul className={styles.purposeList}>
-            {t.feed.purposes.map((label, index) => (
-              <li key={label} className={styles.purposeItem}>
-                <span className={styles.purposeIcon} aria-hidden="true">
-                  <Icon name={purposeIcons[index] ?? 'check'} size={15} />
-                </span>
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
         {milestone && (
           <section
             className={cx(styles.milestone, milestone.percent >= 100 && styles.milestoneComplete)}
@@ -127,63 +109,103 @@ export function FeedAtum() {
             data-complete={String(milestone.percent >= 100)}
           >
             <div className={styles.milestoneHead}>
-              <h3 id="support-milestone-title" className={styles.milestoneTitle}>
-                {t.feed.milestone.title}
-              </h3>
+              <div className={styles.milestoneMeta}>
+                <h3 id="support-milestone-title" className={styles.milestoneTitle}>
+                  {t.feed.milestone.title}
+                </h3>
+                <p className={styles.milestoneCount}>
+                  <Icon name="heart" size={14} className={styles.milestoneHeart} />
+                  <span>{t.feed.milestone.count(milestone.supportCount)}</span>
+                </p>
+              </div>
               <span className={styles.milestonePercent}>
                 {t.feed.milestone.percent(milestone.percent)}
               </span>
             </div>
-            <div
-              className={styles.milestoneTrack}
-              role="progressbar"
-              aria-label={t.feed.milestone.progressLabel}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={milestone.percent}
-              aria-valuetext={t.feed.milestone.percent(milestone.percent)}
-            >
-              <div className={styles.milestoneFill} style={{ width: `${milestone.percent}%` }} />
-              {milestone.steps.map((step) =>
-                step.positionPct > 0 && step.positionPct < 100 ? (
+            <div className={styles.milestoneRail}>
+              <div
+                className={styles.milestoneTrack}
+                role="progressbar"
+                aria-label={t.feed.milestone.progressLabel}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={milestone.percent}
+                aria-valuetext={t.feed.milestone.percent(milestone.percent)}
+              >
+                <div
+                  className={cx(
+                    styles.milestoneFill,
+                    milestone.percent > 0 && styles.milestoneFillActive,
+                  )}
+                  style={{ width: `${milestone.percent}%` }}
+                />
+              </div>
+              {milestone.steps.map((step) => {
+                const isEnd = step.positionPct >= 100
+                const isStart = step.positionPct <= 0
+                return (
                   <span
                     key={step.key}
                     className={cx(
-                      styles.milestoneTick,
-                      step.reached && styles.milestoneTickReached,
+                      styles.milestoneNode,
+                      isStart && styles.milestoneNodeStart,
+                      isEnd && styles.milestoneNodeEnd,
+                      step.reached && styles.milestoneNodeReached,
                     )}
-                    style={{ left: `clamp(6px, ${step.positionPct}%, calc(100% - 6px))` }}
+                    style={
+                      !isStart && !isEnd
+                        ? { left: `clamp(14px, ${step.positionPct}%, calc(100% - 38px))` }
+                        : undefined
+                    }
                     aria-hidden="true"
-                  />
-                ) : null,
-              )}
+                  >
+                    {step.reached ? (
+                      <Icon name="check" size={13} strokeWidth={3} />
+                    ) : (
+                      <span className={styles.milestoneDot} />
+                    )}
+                  </span>
+                )
+              })}
             </div>
-            <p className={styles.milestoneCount}>
-              {t.feed.milestone.count(milestone.supportCount)}
-            </p>
             <ul className={styles.milestoneSteps}>
-              {milestone.steps.map((step) => (
-                <li
-                  key={step.key}
-                  className={cx(styles.milestoneStep, step.reached && styles.milestoneStepReached)}
-                  data-support-step={step.key}
-                  data-reached={String(step.reached)}
-                >
-                  <span className={styles.milestoneMark} aria-hidden="true">
-                    {step.reached && <Icon name="check" size={11} strokeWidth={3} />}
-                  </span>
-                  <span>{t.feed.milestone.steps[step.key]}</span>
-                  <span className="sr-only">
-                    {', '}
-                    {step.reached ? t.feed.milestone.reached : t.feed.milestone.upcoming}
-                  </span>
-                </li>
-              ))}
+              {milestone.steps.map((step) => {
+                const isEnd = step.positionPct >= 100
+                const isStart = step.positionPct <= 0
+                return (
+                  <li
+                    key={step.key}
+                    className={cx(
+                      styles.milestoneStep,
+                      isStart && styles.milestoneStepStart,
+                      isEnd && styles.milestoneStepEnd,
+                      step.reached && styles.milestoneStepReached,
+                    )}
+                    style={
+                      !isStart && !isEnd
+                        ? { left: `clamp(30px, ${step.positionPct}%, calc(100% - 92px))` }
+                        : undefined
+                    }
+                    data-support-step={step.key}
+                    data-reached={String(step.reached)}
+                  >
+                    <span>{t.feed.milestone.steps[step.key]}</span>
+                    <span className="sr-only">
+                      {', '}
+                      {step.reached ? t.feed.milestone.reached : t.feed.milestone.upcoming}
+                    </span>
+                  </li>
+                )
+              })}
             </ul>
           </section>
         )}
         <div className={styles.actions}>
-          <Button block onClick={() => window.location.assign(SAWERIA_URL)}>
+          <Button
+            block
+            icon={<Icon name="heart" size={18} />}
+            onClick={() => window.location.assign(SAWERIA_URL)}
+          >
             {t.feed.action}
           </Button>
           <p className={page.small}>{t.feed.optional}</p>
