@@ -1,0 +1,252 @@
+import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
+import { accountState, seedAccount } from './accounts.ts'
+import { expect, test, type Page } from './base.ts'
+
+const HIRA_HINT = 'Ketik romaji, otomatis jadi hiragana. Pakai - hanya untuk ー.'
+const KATA_HINT = 'Ketik romaji, otomatis jadi katakana. Bunyi panjang pakai -.'
+const PLACEHOLDER = 'Ketik romaji di sini'
+
+function linkedAccount() {
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  return state
+}
+
+async function expectNoScroll(page: Page, width: number, height: number) {
+  await page.setViewportSize({ width, height })
+  const dims = await page.evaluate(() => ({
+    sw: document.documentElement.scrollWidth,
+    sh: document.documentElement.scrollHeight,
+    cw: document.documentElement.clientWidth,
+    ch: document.documentElement.clientHeight,
+  }))
+  expect(dims.sw, `${width}x${height} horizontal overflow`).toBeLessThanOrEqual(dims.cw)
+  expect(dims.sh, `${width}x${height} vertical overflow`).toBeLessThanOrEqual(dims.ch + 1)
+}
+
+test('ticket write: shows placeholder, romaji hint, structured feedback, and preserves paw-02 cue', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await seedAccount(page, linkedAccount())
+  const sample = [
+    {
+      id: 'paw-25:neg-na-guided',
+      type: 'L07',
+      items: [],
+      instruction: 'Bilang kota ini tidak sepi.',
+      prompt: { id: 'Bilang kota ini tidak sepi.' },
+      accept: ['この町は静かじゃないです'],
+      bare: true,
+    },
+  ]
+  await page.route('**/src/screens/lesson/pawTicket.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `import { gradePawTicketWrite } from '/src/screens/lesson/pawExam.ts'; export { gradePawTicketWrite }; export const pawTicketQuestions = () => ${JSON.stringify(sample)};`,
+    }),
+  )
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/tiket/okayama')
+  await expect(page.getByText('Tes tiket ke Okayama')).toBeVisible()
+  const input = page.getByRole('textbox', { name: 'Bilang kota ini tidak sepi.' })
+  await expect(input).toBeVisible()
+  await expect(input).toHaveAttribute('placeholder', PLACEHOLDER)
+  await expect(page.getByText(HIRA_HINT, { exact: true })).toBeVisible()
+  await expectNoScroll(page, 360, 640)
+  await expectNoScroll(page, 375, 660)
+
+  await input.fill('konomachiwashizukajanaidesu')
+  await expect(input).toHaveValue('このまちわしずかじゃないです')
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+
+  const status = page.getByRole('status').last()
+  await expect(status).toContainText('Tulis は, bukan わ.')
+  await expect(status).toContainText('Jawaban yang benar:')
+  const answer = status.locator('[class*="fbAnswer"]')
+  await expect(answer).toBeVisible()
+  await expect(answer.locator('ruby').first()).toBeVisible()
+  const plainAnswer = await answer.evaluate((element) => {
+    const copy = element.cloneNode(true) as HTMLElement
+    copy.querySelectorAll('rt').forEach((node) => node.remove())
+    return (copy.textContent ?? '').trim()
+  })
+  expect(plainAnswer).toBe('この町は静かじゃないです')
+  await expectNoScroll(page, 360, 640)
+  await expectNoScroll(page, 375, 660)
+
+  const meta = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { pawTicketQuestions, gradePawTicketWrite } = await import(
+      served('/src/screens/lesson/pawExam.ts')
+    )
+    const { t } = await import(served('/src/strings/id.ts'))
+    let seed = 42
+    const rng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0
+      return seed / 2 ** 32
+    }
+    let cue: string | undefined
+    for (let i = 0; i < 1000 && !cue; i += 1) {
+      const qs = pawTicketQuestions('fukuoka', rng) as {
+        id: string
+        prompt?: { hint?: string }
+      }[]
+      const found = qs.find((q) => q.id === 'paw-02:relation-guided')
+      if (found) cue = found.prompt?.hint
+    }
+    const clarify = gradePawTicketWrite(
+      {
+        id: 'paw-25:neg-na-guided',
+        type: 'L07',
+        items: [],
+        prompt: { id: '' },
+        accept: ['この町は静かじゃないです'],
+      },
+      'xyz',
+    )
+    return {
+      cue,
+      clarifyCorrect: clarify.correct,
+      clarifyHasDetail: Boolean(clarify.detail),
+      ticketBody: t.ticket.body('Hiroshima'),
+    }
+  })
+  expect(meta).toEqual({
+    cue: 'Rina itu temanmu.',
+    clarifyCorrect: false,
+    clarifyHasDetail: true,
+    ticketBody: '20 soal dari semua tahap Hiroshima, termasuk ketik, tanpa bantuan.',
+  })
+})
+
+test('kana test: shows placeholder and script hint, and finalizes pending romaji on submit', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const state = linkedAccount()
+  state.progress.kana = {
+    version: 1,
+    passed: { 'hira-basic': true, 'hira-marks': true, 'kata-marks': true },
+    marksLesson: true,
+  }
+  await seedAccount(page, state)
+  const kataGroup = KANA_GROUPS.find(({ id }) => id === 'kata-basic')!
+  const questions = kanaQuestions([kataGroup])
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/persiapan-kana/tes')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+
+  let checkedKata = false
+  for (const q of questions) {
+    if (q.kind === 'read') {
+      const letter = 'ABC'[q.options.indexOf(q.answer)]!
+      await page.getByRole('button', { name: `Putar pilihan ${letter}`, exact: true }).click()
+    } else if (q.kind === 'type' && !checkedKata) {
+      checkedKata = true
+      const input = page.getByRole('textbox')
+      await expect(input).toBeVisible()
+      await expect(input).toBeFocused()
+      await expect(input).toHaveAttribute('placeholder', PLACEHOLDER)
+      await expect(page.getByText(KATA_HINT, { exact: true })).toBeVisible()
+      await expectNoScroll(page, 360, 640)
+      await expectNoScroll(page, 375, 660)
+      await input.pressSequentially('penn')
+      await expect(input).toHaveValue('ペnn')
+    } else if (q.kind === 'type') {
+      await page.getByRole('textbox').fill(q.answer)
+    } else {
+      await page.getByRole('button', { name: q.answer, exact: true }).click()
+    }
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+
+  expect(checkedKata).toBe(true)
+  await expect(
+    page.getByRole('heading', { name: 'Latih bagian ini lagi', exact: true }),
+  ).toBeVisible()
+  const correction = page.locator('[data-correction]')
+  await expect(correction).toHaveCount(1)
+  const firstType = questions.find((q) => q.kind === 'type')!
+  await expect(correction.first()).toContainText(`ペン → ${firstType.answer}`)
+  await expect(correction.first()).not.toContainText('nn')
+
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('atum:v1')!)
+    saved.progress.kana = {
+      version: 1,
+      passed: { 'hira-marks': true, 'kata-basic': true, 'kata-marks': true },
+      marksLesson: true,
+    }
+    localStorage.setItem('atum:v1', JSON.stringify(saved))
+  })
+  const hiraGroup = KANA_GROUPS.find(({ id }) => id === 'hira-basic')!
+  const hiraFirst = kanaQuestions([hiraGroup])[0]!
+  await page.goto('/persiapan-kana/tes')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  if (hiraFirst.kind === 'read') {
+    const letter = 'ABC'[hiraFirst.options.indexOf(hiraFirst.answer)]!
+    await page.getByRole('button', { name: `Putar pilihan ${letter}`, exact: true }).click()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await expect(page.getByRole('textbox')).toHaveAttribute('placeholder', PLACEHOLDER)
+  await expect(page.getByText(HIRA_HINT, { exact: true })).toBeVisible()
+})
+
+test('exam mode: typed question shows romaji hint and review shows ask prompt', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 375, height: 660 })
+  await seedAccount(page, linkedAccount())
+  await page.goto('/buku-paw')
+  await page.getByRole('button', { name: 'Cek hasil belajar', exact: true }).click()
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await page.getByRole('checkbox', { name: /Paw 3 ·/ }).check()
+  await page.getByRole('button', { name: 'Mulai tes', exact: true }).click()
+
+  for (const part of [1, 2]) {
+    await page.getByRole('button', { name: `Mulai bagian ${part}`, exact: true }).click()
+    const skip = page.getByRole('button', { name: 'Nggak tahu, lanjut', exact: true })
+    const done = page.getByRole('button', { name: 'Cek bagian', exact: true }).first()
+    const next = page.getByRole('button', { name: 'Berikutnya', exact: true }).first()
+    const proceed = page.getByRole('button', { name: 'Lanjut', exact: true })
+    for (let step = 0; step < 5; step += 1) {
+      await expect(
+        page
+          .getByText(`Soal ${step + 1}/`)
+          .first()
+          .or(proceed),
+      ).toBeVisible()
+      if (await proceed.isVisible()) break
+      if (await skip.isVisible()) {
+        await skip.click()
+      } else if (await done.isVisible()) {
+        await done.click()
+        await page.getByRole('button', { name: 'Selesaikan bagian', exact: true }).click()
+        break
+      } else {
+        await next.click()
+      }
+    }
+    await proceed.click()
+  }
+
+  await page.getByRole('button', { name: 'Mulai bagian 3', exact: true }).click()
+  const input = page.locator('input[lang="ja"]')
+  await expect(input).toBeVisible()
+  const typedPrompt = (await page.locator('#exam-prompt').innerText()).trim()
+  expect(typedPrompt.length).toBeGreaterThan(0)
+  await expect(page.getByText(HIRA_HINT, { exact: true })).toBeVisible()
+  await expectNoScroll(page, 360, 640)
+  await expectNoScroll(page, 375, 660)
+  await input.fill('xyz')
+  await page.getByRole('button', { name: 'Cek bagian', exact: true }).first().click()
+  await page.getByRole('button', { name: 'Selesaikan bagian', exact: true }).click()
+
+  await expect(page.getByRole('heading', { name: 'Hasil cek belajar' })).toBeVisible()
+  await page.getByRole('button', { name: 'Lihat soal', exact: true }).click()
+  const typedCard = page.locator('ol[class*="review"] > li').last()
+  await expect(typedCard).toBeVisible()
+  await expect(typedCard.locator('p[class*="reviewAsk"]')).toHaveText(typedPrompt)
+})

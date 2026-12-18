@@ -22,6 +22,7 @@ import {
   type KanaGroupId,
   type KanaQuestion,
 } from '@/domain/kanaGate'
+import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
@@ -489,11 +490,16 @@ function KanaPrompt({
   const [value, setValue] = useState('')
   const [reportOpen, setReportOpen] = useState(false)
   const { pathname } = useLocation()
+  const inputRef = useRef<HTMLInputElement>(null)
   const input = useKanaInput(setValue, question.kind === 'type' && question.script === 'kata', {
     preserveKana: true,
   })
   const { user } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
+
+  useEffect(() => {
+    if (question.kind === 'type') inputRef.current?.focus({ preventScroll: true })
+  }, [question])
 
   // Soal dengar memutar suaranya sendiri saat tampil, sama seperti soal dengar di pelajaran.
   useEffect(() => {
@@ -506,7 +512,17 @@ function KanaPrompt({
       className={player.screen}
       onSubmit={(event) => {
         event.preventDefault()
-        if (value.trim()) onAnswer(value)
+        const trimmed = value.trim()
+        if (!trimmed) return
+        onAnswer(
+          question.kind === 'type'
+            ? toKana(trimmed, {
+                final: true,
+                katakana: question.script === 'kata',
+                preserveKana: true,
+              })
+            : value,
+        )
       }}
     >
       <header className={player.top}>
@@ -601,24 +617,31 @@ function KanaPrompt({
                 {question.meaning[localeService.locale === 'en' ? 1 : 0]}
               </span>
             </Speech>
-            <input
-              {...input}
-              className={cx(exercise.typeInput, styles.answer)}
-              lang="ja"
-              value={value}
-              aria-labelledby="kana-prompt"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              onKeyDown={(event) => {
-                if (
-                  event.key === 'Enter' &&
-                  (event.nativeEvent.isComposing || event.keyCode === 229)
-                )
-                  event.preventDefault()
-              }}
-            />
+            <div className={cx(styles.typeGroup, styles.answer)}>
+              <input
+                ref={inputRef}
+                {...input}
+                className={exercise.typeInput}
+                lang="ja"
+                value={value}
+                placeholder={t.questions.typePlaceholder}
+                aria-labelledby="kana-prompt"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                onKeyDown={(event) => {
+                  if (
+                    event.key === 'Enter' &&
+                    (event.nativeEvent.isComposing || event.keyCode === 229)
+                  )
+                    event.preventDefault()
+                }}
+              />
+              <p className={styles.typeHint}>
+                {question.script === 'kata' ? t.questions.typeHintKata : t.questions.typeHint}
+              </p>
+            </div>
           </>
         )}
       </div>

@@ -13,6 +13,7 @@ import {
   coursePawWordId,
   coursePawWords,
   gradeCoursePawWrite,
+  particleSlip,
   type CoursePaw,
   type CoursePawWrite,
 } from '@/domain/pawCourse'
@@ -31,7 +32,9 @@ import {
 } from '@/domain/pawMap'
 import { contentService } from '@/services'
 import { voiceSource } from '@/services/local/audioService'
+import { t } from '@/strings'
 import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestions'
+import { ticketWriteDetail } from './pawWriteFeedback'
 
 const PASS = 0.8
 
@@ -446,14 +449,23 @@ export function pawSkipExam(pawId: string, random: () => number = Math.random): 
 export const loadExam = (id: string): Promise<ExamContent | null> =>
   pawExams[id] ? Promise.resolve(pawExams[id]) : contentService.getExam(id)
 
+interface WriteGrade {
+  correct: boolean
+  fragment?: string
+  reason?: string
+  model?: string
+}
+
 /** Soal tulis (ketik terjemahan) satu Paw beserta penilainya, untuk fase Tulis ujian tahap dan kota. */
 interface WriteEntry {
   id: string
   paw: number
   prompt: { id: string; en: string }
+  cue?: { id: string; en: string }
   context?: string
   model?: string
   check: (value: string) => boolean
+  grade: (value: string) => WriteGrade
 }
 
 const pawNumber = (id: string) => Number(id.replace('paw-', ''))
@@ -468,15 +480,33 @@ const writes = new Map<string, WriteEntry[]>([
     paw01.steps.filter(notReview).flatMap((step) =>
       step.exercises
         .filter((exercise): exercise is Write => exercise.kind === 'write')
-        .map((exercise) => ({
-          id: `${paw01.id}:${exercise.key}`,
-          paw: 1,
-          prompt: exercise.prompt,
-          context: exercise.npc && pawLine(exercise.npc),
+        .map((exercise) => {
           // Contoh jawaban sama dengan yang ditunjukkan pelajaran Paw 1; perkenalan diri memakai tempat nama.
-          model: pawCorrection(exercise, '')?.jp ?? INTRO_MODEL,
-          check: (value: string) => gradePawWrite(exercise, value).status === 'correct',
-        })),
+          const model = pawCorrection(exercise, '')?.jp ?? INTRO_MODEL
+          return {
+            id: `${paw01.id}:${exercise.key}`,
+            paw: 1,
+            prompt: exercise.prompt,
+            context: exercise.npc && pawLine(exercise.npc),
+            model,
+            check: (value: string) => gradePawWrite(exercise, value).status === 'correct',
+            grade: (value: string): WriteGrade => {
+              const result = gradePawWrite(exercise, value)
+              if (result.status === 'correct') return { correct: true }
+              const fragment =
+                'fragment' in result && /^(?:role|wrongTopic)$/.test(result.reason)
+                  ? result.fragment
+                  : undefined
+              const reason =
+                !fragment && result.reason !== 'wrongTopic'
+                  ? t.paw01.reasons[result.reason]
+                  : undefined
+              const corrected =
+                result.status === 'retry' ? pawCorrection(exercise, value)?.jp : undefined
+              return { correct: false, fragment, reason, model: corrected ?? model }
+            },
+          }
+        }),
     ),
   ],
   [
@@ -484,14 +514,23 @@ const writes = new Map<string, WriteEntry[]>([
     paw02.steps.filter(notReview).flatMap((step) =>
       step.exercises
         .filter((exercise): exercise is Paw02Write => exercise.kind === 'write')
-        .map((exercise) => ({
-          id: `${paw02.id}:${exercise.key}`,
-          paw: 2,
-          prompt: exercise.prompt,
-          context: exercise.context?.jp,
-          model: paw02Example(exercise),
-          check: (value: string) => gradePaw02Write(exercise, value) === 'correct',
-        })),
+        .map((exercise) => {
+          const model = paw02Example(exercise)
+          return {
+            id: `${paw02.id}:${exercise.key}`,
+            paw: 2,
+            prompt: exercise.prompt,
+            cue: exercise.cue,
+            context: exercise.context?.jp,
+            model,
+            check: (value: string) => gradePaw02Write(exercise, value) === 'correct',
+            grade: (value: string): WriteGrade => {
+              const result = gradePaw02Write(exercise, value)
+              if (result === 'correct') return { correct: true }
+              return { correct: false, reason: t.paw02.reasons[result], model }
+            },
+          }
+        }),
     ),
   ],
   ...pawCourse.map((paw): [string, WriteEntry[]] => [
@@ -503,9 +542,23 @@ const writes = new Map<string, WriteEntry[]>([
           id: `${paw.id}:${exercise.key}`,
           paw: pawNumber(paw.id),
           prompt: exercise.prompt,
+          cue: exercise.cue,
           context: exercise.context?.jp,
           model: exercise.example,
           check: (value: string) => gradeCoursePawWrite(exercise, value) === 'correct',
+          grade: (value: string): WriteGrade => {
+            const result = gradeCoursePawWrite(exercise, value)
+            if (result === 'correct') return { correct: true }
+            const slip = result === 'particle' ? particleSlip(exercise, value) : undefined
+            const patternReason = paw.patterns[exercise.target]?.reason
+            const reason =
+              result === 'clarify'
+                ? t.pawCourse.clarify
+                : slip
+                  ? t.pawCourse.particle(slip)
+                  : patternReason && local(patternReason)
+            return { correct: false, reason, model: exercise.example }
+          },
         })),
     ),
   ]),
@@ -518,9 +571,21 @@ const writeById = new Map<string, WriteEntry>(
 /** Penilai soal ketik L07 yang berasal dari tes tiket kota berbasis Paw. */
 export function gradePawTicketWrite(question: TypeQuestion, value: string) {
   const entry = writeById.get(question.id)
-  if (entry?.check(value)) return { correct: true }
-  const model = entry?.model ?? question.accept[0]
-  return { correct: false, ...(model ? { detail: model } : {}) }
+  if (entry) {
+    const result = entry.grade(value)
+    if (result.correct) return { correct: true }
+    const detail = ticketWriteDetail(
+      result.reason,
+      result.model ?? entry.model ?? question.accept[0],
+    )
+    return {
+      correct: false,
+      ...(result.fragment ? { fragment: result.fragment } : {}),
+      ...(detail ? { detail } : {}),
+    }
+  }
+  const detail = ticketWriteDetail(undefined, question.accept[0])
+  return { correct: false, ...(detail ? { detail } : {}) }
 }
 
 /** Jumlah soal tes tiket kota berbasis Paw (Fukuoka -> Hiroshima, Hiroshima -> Okayama): 20 soal tanpa bantuan. */
@@ -588,7 +653,7 @@ export function pawTicketQuestions(
       type: 'L07',
       items: [],
       instruction: ask,
-      prompt: { id: ask },
+      prompt: { id: ask, ...(entry.cue ? { hint: local(entry.cue) } : {}) },
       speakerLine: entry.context,
       accept: entry.model ? [entry.model] : [],
       bare: true,
@@ -615,7 +680,7 @@ const writeQuestion = (entry: WriteEntry): ExamQuestion => {
       type: 'L07',
       items: [],
       instruction: ask,
-      prompt: { id: ask },
+      prompt: { id: ask, ...(entry.cue ? { hint: local(entry.cue) } : {}) },
       speakerLine: entry.context,
       accept: entry.model ? [entry.model] : [],
     },

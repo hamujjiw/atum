@@ -280,6 +280,44 @@ test('romaji: pending n supports incremental conversion and existing kana', () =
     expect(toKana(raw!, { final: true }), raw).toBe(final)
   }
   expect(toKana('じゃnい', { katakana: true })).toBe('ジャnイ')
+  for (const raw of [
+    'n語',
+    'ni語',
+    'nn語',
+    'pennn',
+    'nnna',
+    'nnnn',
+    'onnanoko',
+    'onnnanokogaimasu',
+    'nnnwo',
+    "n'n",
+  ]) {
+    let incremental = ''
+    for (const char of raw) incremental = toKana(incremental + char)
+    expect(incremental, raw).toBe(toKana(raw))
+    expect(toKana(incremental, { final: true }), raw).toBe(toKana(raw, { final: true }))
+  }
+  for (const [raw, pending, final] of [
+    ['n語', 'n語', 'ん語'],
+    ['ni語', 'に語', 'に語'],
+    ['nn語', 'nn語', 'ん語'],
+    ['nni語', 'んに語', 'んに語'],
+    ['nnn', 'nn', 'ん'],
+    ['nnna', 'んな', 'んな'],
+    ['nnnn', 'nn', 'ん'],
+    ['nnnwo', 'んを', 'んを'],
+    ['onnanoko', 'おんなのこ', 'おんなのこ'],
+    ['onnnanokogaimasu', 'おんなのこがいます', 'おんなのこがいます'],
+    ["n'n", 'んn', 'んん'],
+  ]) {
+    expect(toKana(raw!), raw).toBe(pending)
+    expect(toKana(raw!, { final: true }), raw).toBe(final)
+  }
+  let kataIncremental = ''
+  for (const char of 'pennn') kataIncremental = toKana(kataIncremental + char, { katakana: true })
+  expect(kataIncremental).toBe('ペnn')
+  expect(toKana('pennn', { katakana: true })).toBe('ペnn')
+  expect(toKana('pennn', { katakana: true, final: true })).toBe('ペン')
 })
 
 const upcoming = (run: ReturnType<typeof createRun>) =>

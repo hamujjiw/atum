@@ -153,7 +153,7 @@ export function TypeExercise({
       )}
       {!question.instruction && (
         <Speech>
-          {question.audioText && <ListenButton text={question.audioText} />}
+          {question.audioText && <ListenButton text={question.audioText} required />}
           <span className={styles.bubbleText}>{question.prompt.id}</span>
         </Speech>
       )}
@@ -183,6 +183,7 @@ export function TypeExercise({
                 question.prompt.hint && !question.speakerLine ? `${id}-hint` : undefined
               }
               value={value}
+              placeholder={t.questions.typePlaceholder}
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"
@@ -194,9 +195,9 @@ export function TypeExercise({
             />
           </>
         )}
-        {!question.instruction && !review && (
+        {!review && (
           <div className={styles.chipRow}>
-            <span className={styles.muted}>
+            <span className={styles.typeHint}>
               {katakana ? t.questions.typeHintKata : t.questions.typeHint}
             </span>
           </div>

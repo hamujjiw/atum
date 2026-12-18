@@ -218,19 +218,22 @@ function Rule({
 function TypedAnswer({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const kana = useKanaInput(onChange)
   return (
-    <input
-      className={styles.typed}
-      lang="ja"
-      value={value}
-      aria-labelledby="exam-prompt"
-      autoComplete="off"
-      autoCapitalize="off"
-      autoCorrect="off"
-      spellCheck={false}
-      enterKeyHint="done"
-      placeholder={t.exam.typePlaceholder}
-      {...kana}
-    />
+    <div className={styles.typedWrap}>
+      <input
+        className={styles.typed}
+        lang="ja"
+        value={value}
+        aria-labelledby="exam-prompt"
+        autoComplete="off"
+        autoCapitalize="off"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="done"
+        placeholder={t.exam.typePlaceholder}
+        {...kana}
+      />
+      <p className={styles.typedHint}>{t.questions.typeHint}</p>
+    </div>
   )
 }
 
@@ -873,7 +876,8 @@ export function ExamMode({
                       <Icon name={right ? 'check' : 'close'} size={16} />
                       {index + 1} · {right ? t.exam.right : t.exam.wrong}
                     </span>
-                    <Sentence question={item} />
+                    {item.ask && <p className={styles.reviewAsk}>{item.ask}</p>}
+                    {(item.passage || item.text) && <Sentence question={item} />}
                     {item.audio && <Transcript audio={item.audio} />}
                     {item.spoken && (
                       <ol className={styles.spokenList} lang="ja">
