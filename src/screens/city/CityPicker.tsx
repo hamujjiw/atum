@@ -1,4 +1,4 @@
-import { FeedSoon } from '@/components/app/FeedSoon'
+import { FeedSoon, FeedSoonCard } from '@/components/app/FeedSoon'
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
@@ -240,32 +240,25 @@ export function CityPicker() {
         })}
         {visibleUpcoming.map((city) => (
           <section key={city.id} className={cx(styles.card, styles.locked)}>
-            <div className={styles.header}>
+            <div className={cx(styles.header, styles.soonHeader)}>
               <StationSign city={city} compact />
               <span className={styles.badges}>
                 <span className={cx(styles.chip, styles.lockBadge)}>{t.city.soon}</span>
               </span>
             </div>
-            <div className={styles.content}>
-              <FeedSoon />
-            </div>
+            <FeedSoon className={styles.upcomingStub} />
           </section>
         ))}
         {isUpcomingLevel(activeLevel) && (
-          <section className={cx(styles.card, styles.locked)}>
-            <div className={cx(styles.header, styles.soonHeader)}>
-              <div className={styles.levelSign}>
-                <Icon name="lock" size={20} />
-                <span>JLPT {activeLevel}</span>
-              </div>
-              <span className={styles.badges}>
-                <span className={cx(styles.chip, styles.lockBadge)}>{t.city.soon}</span>
-              </span>
-            </div>
-            <div className={styles.content}>
-              <FeedSoon />
-            </div>
-          </section>
+          <FeedSoonCard
+            size="lg"
+            band={{ label: t.city.nextLine, badge: t.city.soon }}
+            title={
+              <>
+                <span>JLPT {activeLevel}</span> {t.city.levelPreparing}
+              </>
+            }
+          />
         )}
       </main>
       <TicketSheet
