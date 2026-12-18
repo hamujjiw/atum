@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
@@ -6,58 +6,146 @@ import { SAWERIA_URL } from '@/domain/feedAtum'
 import { useAppState } from '@/hooks/useAppState'
 import { useSupportMilestoneState } from '@/hooks/useSupportMilestone'
 import { cx } from '@/lib/cx'
+import { delay, reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import styles from './FeedAtum.module.css'
 
-const heartPositions = [
-  [9, 63, 10],
-  [90, 59, 11],
-  [13, 43, 12],
-  [86, 38, 9],
-  [23, 28, 10],
-  [77, 25, 12],
-  [36, 17, 9],
-  [64, 18, 10],
+const PLUMP_HEART_PATH =
+  'M14 23.4 C11.8 22.0 3.2 16.4 3.2 9.8 C3.2 5.9 6.2 3.2 9.6 3.2 C11.7 3.2 13.2 4.3 14 5.8 C14.8 4.3 16.3 3.2 18.4 3.2 C21.8 3.2 24.8 5.9 24.8 9.8 C24.8 16.4 16.2 22.0 14 23.4 Z'
+
+const heartToneClass = {
+  coral: styles.heartCoral,
+  rose: styles.heartRose,
+  peach: styles.heartPeach,
+} as const
+
+// Dasar `--duration-feed-hearts` 5.800 ms; pengali `pace` memberi rentang siklus tenang 5,6–6,4 dtk.
+const heartSpecs = [
+  { x: 7, y: 63, size: 8.8, drift: -1, pace: 1, tone: 'coral' },
+  { x: 93, y: 58, size: 9.2, drift: 1, pace: 1.07, tone: 'rose' },
+  { x: 9, y: 42, size: 9.6, drift: -1, pace: 0.97, tone: 'peach' },
+  { x: 91, y: 38, size: 8.4, drift: 1, pace: 1.03, tone: 'coral' },
+  { x: 15, y: 22, size: 8.8, drift: -1, pace: 1.1, tone: 'rose' },
+  { x: 85, y: 20, size: 9.4, drift: 1, pace: 0.98, tone: 'peach' },
+  { x: 37, y: 9, size: 8, drift: -1, pace: 1.05, tone: 'peach' },
+  { x: 63, y: 10, size: 8.6, drift: 1, pace: 1.02, tone: 'coral' },
 ] as const
 
-export function FeedCat({ small = false }: { small?: boolean }) {
+const patHeartSpecs = [
+  { x: 34, y: 11, size: 6.2, drift: -1, rot: -10, delayMs: 0, tone: 'coral' },
+  { x: 50, y: 7, size: 7, drift: 0, rot: 0, delayMs: 70, tone: 'rose' },
+  { x: 66, y: 11, size: 6, drift: 1, rot: 10, delayMs: 140, tone: 'peach' },
+] as const
+
+// Jeda maksimum hati elus (140 ms) + durasi `--duration-feed-pat-heart` (880 ms) + margin bersih.
+const PAT_CLEANUP_MS = 1050
+
+function PlumpHeart() {
+  return (
+    <svg viewBox="0 0 28 26" aria-hidden="true">
+      <path d={PLUMP_HEART_PATH} fill="currentColor" />
+    </svg>
+  )
+}
+
+function InteractiveFeedCat() {
+  const [patId, setPatId] = useState(0)
+  const nextPatId = useRef(0)
+  const patTimer = useRef(0)
+
+  useEffect(() => () => window.clearTimeout(patTimer.current), [])
+
+  function handlePat() {
+    if (reducedMotion()) return
+    nextPatId.current += 1
+    setPatId(nextPatId.current)
+    window.clearTimeout(patTimer.current)
+    patTimer.current = window.setTimeout(() => setPatId(0), PAT_CLEANUP_MS)
+  }
+
   return (
     <div
-      className={small ? styles.smallCat : styles.cat}
+      className={styles.cat}
       aria-hidden="true"
-      data-feed-art={small ? undefined : ''}
+      data-feed-art=""
+      data-pat={patId ? (patId % 2 === 0 ? 'a' : 'b') : undefined}
+      onClick={handlePat}
     >
       <Cat
         mascot="atum"
-        mood="happy"
-        size="82%"
-        animated={false}
+        mood="idle"
+        expression="happy"
+        wear={null}
+        look={null}
+        size="102%"
+        animated
         label=""
-        className={small ? undefined : styles.mascot}
+        className={styles.mascot}
       />
-      {!small && (
-        <div className={styles.hearts} data-feed-hearts>
-          {heartPositions.map(([x, y, size], index) => (
+      <div className={styles.hearts} data-feed-hearts>
+        {heartSpecs.map(({ x, y, size, drift, pace, tone }, index) => (
+          <span
+            key={x}
+            className={cx(styles.heart, heartToneClass[tone])}
+            style={
+              {
+                left: `${x}%`,
+                top: `${y}%`,
+                width: `${size}%`,
+                '--phase': ((index * 3) % heartSpecs.length) / heartSpecs.length,
+                '--drift': drift,
+                '--pace': pace,
+              } as CSSProperties
+            }
+          >
+            <PlumpHeart />
+          </span>
+        ))}
+      </div>
+      {patId > 0 && (
+        <div key={patId} className={styles.patHearts} data-feed-pat-hearts="" aria-hidden="true">
+          {patHeartSpecs.map(({ x, y, size, drift, rot, delayMs, tone }) => (
             <span
               key={x}
-              className={styles.heart}
+              className={cx(styles.patHeart, heartToneClass[tone])}
               style={
                 {
+                  ...delay(delayMs),
                   left: `${x}%`,
                   top: `${y}%`,
                   width: `${size}%`,
-                  '--phase': ((index * 3) % heartPositions.length) / heartPositions.length,
-                  '--drift': x < 50 ? -1 : 1,
+                  '--drift': drift,
+                  '--pat-rot': `${rot}deg`,
                 } as CSSProperties
               }
             >
-              <Icon name="heart" />
+              <PlumpHeart />
             </span>
           ))}
         </div>
       )}
     </div>
   )
+}
+
+export function FeedCat({ small = false }: { small?: boolean }) {
+  if (small) {
+    return (
+      <div className={styles.smallCat} aria-hidden="true">
+        <Cat
+          mascot="atum"
+          mood="happy"
+          wear={null}
+          look={null}
+          size="108%"
+          animated={false}
+          label=""
+          className={styles.smallMascot}
+        />
+      </div>
+    )
+  }
+  return <InteractiveFeedCat />
 }
 
 export function FeedAtum() {

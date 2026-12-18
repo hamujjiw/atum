@@ -812,3 +812,63 @@ test('Feed entries: public /feed-atum works signed out, /profil sits above sign-
   await page.getByRole('button', { name: 'Kembali', exact: true }).click()
   await expect(page).toHaveURL('/pengaturan')
 })
+
+test('Feed artwork: matte medallion, classic 2D Atum, and tap-to-pet respect reduced motion', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' })
+  const state = accountState('new')
+  state.user!.settings.theme = 'system'
+  await seedAccount(page, state)
+  await page.goto('/feed-atum')
+
+  const art = page.locator('main [data-feed-art]')
+  await expect(art).toBeVisible()
+  await expect(art.locator('[data-cat="atum"]')).toHaveAttribute('data-engine', '2d')
+  await expect(art.locator('[data-cat="atum"]')).toHaveAttribute('data-expression', 'happy')
+  await expect(art.locator('[data-feed-hearts] svg')).toHaveCount(8)
+  await expect(art.locator('[data-feed-hearts] svg > path[fill="currentColor"]')).toHaveCount(8)
+  await expect(
+    art.locator(
+      '[data-feed-hearts] linearGradient, [data-feed-hearts] radialGradient, [data-feed-hearts] filter',
+    ),
+  ).toHaveCount(0)
+
+  const readSurface = () =>
+    art.evaluate((node) => {
+      const cs = getComputedStyle(node)
+      return {
+        boxShadow: cs.boxShadow,
+        backgroundColor: cs.backgroundColor,
+        backgroundImage: cs.backgroundImage,
+      }
+    })
+
+  const lightStyle = await readSurface()
+  expect(lightStyle.boxShadow).toBe('none')
+  expect(lightStyle.backgroundImage).toContain('radial-gradient')
+
+  await page.emulateMedia({ colorScheme: 'dark' })
+  const systemDarkStyle = await readSurface()
+  expect(systemDarkStyle.backgroundColor).toBe('rgb(35, 48, 59)')
+  expect(systemDarkStyle.backgroundImage).toBe('none')
+
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+  const explicitDarkStyle = await readSurface()
+  expect(explicitDarkStyle.backgroundColor).toBe('rgb(35, 48, 59)')
+  expect(explicitDarkStyle.backgroundImage).toBe('none')
+
+  await art.click()
+  await expect(art).toHaveAttribute('data-pat', /^(a|b)$/)
+  await expect(art.locator('[data-feed-pat-hearts] svg')).toHaveCount(3)
+  await expect(art.locator('[data-feed-hearts] svg')).toHaveCount(8)
+  await expect(art.locator('[data-feed-pat-hearts]')).toHaveCount(0, { timeout: 2500 })
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  await expect(art).toBeVisible()
+  await art.click()
+  await expect(art).not.toHaveAttribute('data-pat')
+  await expect(art.locator('[data-feed-pat-hearts]')).toHaveCount(0)
+})
