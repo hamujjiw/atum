@@ -433,7 +433,11 @@ function UnitBlock({
                   event.currentTarget.removeAttribute('data-jelly')
               }}
             >
-              {lesson.status !== 'done' && <LessonIcon lesson={lesson} />}
+              {lesson.status === 'done' ? (
+                <Icon name="check" size={26} strokeWidth={3.1} />
+              ) : (
+                <LessonIcon lesson={lesson} />
+              )}
               {lesson.meta.sessions > 1 &&
                 lesson.status !== 'done' &&
                 (lesson.meta.sessions <= 4 ? (
@@ -465,7 +469,7 @@ function UnitBlock({
             style={
               {
                 '--tip-x': `calc(var(--u) * ${toePosition(current.index).x})`,
-                top: `calc(var(--u) * ${toePosition(current.index).y - 44})`,
+                '--tip-y': `calc(var(--u) * ${toePosition(current.index).y - 44})`,
               } as CSSProperties
             }
             aria-hidden="true"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { BootSplash } from '@/app/BootSplash'
 import { AppTour } from '@/components/app/AppTour'
@@ -351,8 +351,6 @@ function HomeMap() {
     )
   }
 
-  const slots: Partial<Record<string, ReactNode>> = {}
-
   const pawCity = isPawMapCity(city.meta.id) ? city.meta.id : null
   const legacyCityStages = view.stages.filter((stage) => stage.city === city.meta.id)
   const legacyCityUnits = legacyCityStages.flatMap((stage) => stage.units)
@@ -404,21 +402,12 @@ function HomeMap() {
         unitsTotal: cityUnits.length,
       }
     : city
-  // Atum menyapa tepat di bawah unit yang sedang berjalan, karena peta langsung digulir ke sana.
-  // Kalau semua unit di kota ini sudah selesai, ia menunggu di bawah peta.
-  const currentUnit = cityUnits.find((unit) => unit.status === 'current')
-  const host = (
+  // Saat ada unit aktif, mapCat sudah tampil di samping telapak (Opsi A), jadi TabHost duplikat
+  // disembunyikan dan hanya tampil di bawah peta ketika tidak ada unit aktif di kota ini.
+  const hasCurrentUnit = cityUnits.some((unit) => unit.status === 'current')
+  const host = hasCurrentUnit ? null : (
     <TabHost tab="belajar" lines={stats.streak > 0 ? [t.hosts.streak(stats.streak)] : []} />
   )
-  if (currentUnit) {
-    const id = currentUnit.meta.id
-    slots[id] = (
-      <>
-        {host}
-        {slots[id]}
-      </>
-    )
-  }
 
   const cityIndex = view.cities.findIndex((entry) => entry.meta.id === city.meta.id)
   const nextCity = view.cities[cityIndex + 1]
@@ -505,7 +494,6 @@ function HomeMap() {
                 }
               : undefined
           }
-          slots={slots}
           openLessonId={open?.lesson.meta.id ?? null}
           currentRef={currentRef}
           onToe={onToe}
@@ -527,7 +515,7 @@ function HomeMap() {
             )
           }
         />
-        {!currentUnit && <div className={styles.hostFoot}>{host}</div>}
+        {host && <div className={styles.hostFoot}>{host}</div>}
         {nextCity && (
           <div className={styles.cityGate}>
             <CityGate

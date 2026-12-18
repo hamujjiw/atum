@@ -74,6 +74,9 @@ export function LessonPopover({
         <span className={styles.popMicro}>
           {t.lessonCard.position(unit.meta.code, lesson.index + 1, unit.meta.lessons.length)}
         </span>
+        <h2 id="judul-pelajaran" className={styles.popTitle}>
+          {lesson.meta.title}
+        </h2>
         <IconButton
           icon="close"
           label={t.common.close}
@@ -81,9 +84,6 @@ export function LessonPopover({
           onClick={onClose}
         />
       </div>
-      <h2 id="judul-pelajaran" className={styles.popTitle}>
-        {lesson.meta.title}
-      </h2>
       {lesson.meta.examples?.length ? (
         <div className={styles.popBody}>
           <p className={styles.popExampleLabel}>{t.lessonCard.example.replace(/:$/, '')}</p>
