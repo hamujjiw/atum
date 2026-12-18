@@ -309,6 +309,8 @@ export type AuthError =
   | 'linkUsed'
   /** Kata sandi baru sama dengan yang lama. */
   | 'samePassword'
+  /** Pengiriman email sedang penuh atau bermasalah; sarankan masuk dengan Google. */
+  | 'emailUnavailable'
   | 'network'
   | 'unknown'
 
@@ -361,6 +363,8 @@ export interface AuthService {
   deleteAccount(): Promise<AuthResult>
   /** Angka retensi untuk admin; null kalau tidak tersedia (akun simulasi, bukan admin, atau fungsi belum dipasang). */
   adminReport(): Promise<RetentionReport | null>
+  /** true bila kuota harian pendaftaran email masih terbuka (fail-open saat offline, galat, atau mode lokal). */
+  emailSignupOpen(): Promise<boolean>
 }
 
 export interface QuestionReport {

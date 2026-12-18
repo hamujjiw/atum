@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Cat, Icon, Modal } from '@/components/ui'
+import { cx } from '@/lib/cx'
 import { authService } from '@/services'
 import { t } from '@/strings'
 import styles from './Login.module.css'
@@ -37,10 +38,10 @@ export function LoginPrompt({
         <>
           <Button
             block
-            variant="secondary"
+            variant="primary"
             loading={loading}
             icon={
-              <span className={styles.googleMark} aria-hidden="true">
+              <span className={cx(styles.googleMark, styles.googleMarkPrimary)} aria-hidden="true">
                 G
               </span>
             }

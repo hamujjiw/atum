@@ -1,4 +1,5 @@
-import { expect, test, type Page } from './base.ts'
+import { join } from 'node:path'
+import { expect, test, type Page, type Route } from './base.ts'
 import { CURRICULUM_VERSION, RESET_BEFORE_VERSION } from '../../src/domain/progressModel.ts'
 import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
 import { kanaQuestions, KANA_GROUPS } from '../../src/domain/kanaGate.ts'
@@ -7,7 +8,7 @@ import paw05 from '../../content/paw-05.json' with { type: 'json' }
 import paw26 from '../../content/paw-26.json' with { type: 'json' }
 import paw52 from '../../content/paw-52.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
-import { toMap } from './helpers.ts'
+import { expectNoHorizontalScroll, toMap } from './helpers.ts'
 import { accountState, passedKana, seedAccount, type Account } from './accounts.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
@@ -1005,7 +1006,7 @@ test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ 
   await button(page, /^Adopsi /).click()
   await page.goto('/masuk?mode=masuk&dari=%2Fpengaturan')
   await expect(page.getByText(/Progres tersimpan di akunmu/)).toBeVisible()
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
   // Tamu ini belum selesai onboarding, jadi penjaga rute mengarahkan ke sana dulu.
   await expect(page).toHaveURL(/\/onboarding/)
   // Langsung ke Google dengan alamat kembali milik atum, bukan alamat Supabase.
@@ -1057,7 +1058,7 @@ test('akun: ganti akun Google tanpa keluar tidak gagal dan tidak mencampur progr
   await start(page)
   server.chooseGoogle(BAYU.id)
   await page.goto('/masuk?mode=masuk')
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
   await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(BAYU.id)
   await toMap(page)
 
@@ -1068,7 +1069,7 @@ test('akun: ganti akun Google tanpa keluar tidak gagal dan tidak mencampur progr
   server.setLatency(800)
   server.chooseGoogle(DIAN.id)
   await page.goto('/masuk?mode=masuk')
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
 
   await expect(page.getByText('Belum bisa masuk')).toHaveCount(0)
   await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(DIAN.id)
@@ -1099,7 +1100,7 @@ test('akun: masuk Google dari Sambutan berakhir di akun yang dipilih, walau sesi
   await start(page)
   server.chooseGoogle(BAYU.id)
   await page.goto('/masuk?mode=masuk')
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
   await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(BAYU.id)
   // Data aplikasi hilang (misalnya dibersihkan), tapi sesi Supabase akun Bayu masih tersimpan di browser.
   await page.evaluate(() => {
@@ -1111,7 +1112,7 @@ test('akun: masuk Google dari Sambutan berakhir di akun yang dipilih, walau sesi
   server.chooseGoogle(DIAN.id)
   await page.goto('/mulai')
   await button(page, 'Aku sudah punya akun').click()
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
   await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(DIAN.id)
   const asked = server.google.at(-1)
   expect(asked?.searchParams.get('prompt')).toBe('select_account')
@@ -1131,13 +1132,13 @@ test('akun: ganti ke akun Google baru tanpa keluar mulai dari awal, tanpa membaw
   await start(page)
   server.chooseGoogle(BAYU.id)
   await page.goto('/masuk?mode=masuk')
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
   await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(BAYU.id)
   await toMap(page)
   server.setLatency(800)
   server.chooseGoogle(DIAN.id)
   await page.goto('/masuk?mode=masuk')
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
   await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(DIAN.id)
   const linked = await localState(page)
   expect(linked.user.displayName).toBe('Dian')
@@ -1195,13 +1196,13 @@ test('akun: batal di Google atau hasil yang bukan milik sesi ini tidak masuk', a
   })
   await start(page)
   await page.goto('/masuk?mode=masuk')
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
   await expect(page.getByRole('alert')).toHaveText(/dibatalkan/)
   expect(page.url()).not.toContain('#')
 
   reply = () => 'id_token=palsu&state=bukan-punyaku'
   await button(page, 'Coba lagi').click()
-  await button(page, 'Lanjut dengan Google').click()
+  await button(page, 'Masuk dengan Google').click()
   await expect(page.getByRole('alert')).toHaveText(/Ada yang tidak beres/)
   expect((await localState(page))?.auth?.status).not.toBe('linked')
 })
@@ -1272,6 +1273,7 @@ test('akun: tautan konfirmasi daftar lewat email kembali ke halaman asal', async
   })
   await start(page)
   await page.goto(`/masuk?mode=daftar&dari=${encodeURIComponent('/ujian-jlpt/n5')}`)
+  await button(page, 'Pakai email saja').click()
   await page.getByLabel('Nama').fill('Baru')
   await page.getByLabel('Email').fill('baru@contoh.id')
   await page.getByLabel('Kata sandi', { exact: true }).fill('sandibaru123')
@@ -1299,4 +1301,300 @@ test('akun: galat callback otp_expired dan error_code lain tidak salah tampil se
 
   await page.goto('/masuk/lanjut?error=access_denied')
   await expect(page.getByRole('alert')).toHaveText(/dibatalkan/)
+})
+
+const ROUTE_CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': '*',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+}
+
+function fulfillJson(route: Route, status: number, body: unknown) {
+  if (route.request().method() === 'OPTIONS')
+    return route.fulfill({ status: 204, headers: ROUTE_CORS })
+  return route.fulfill({
+    status,
+    headers: ROUTE_CORS,
+    contentType: 'application/json',
+    body: JSON.stringify(body),
+  })
+}
+
+async function expectFitsViewport(page: Page) {
+  await expectNoHorizontalScroll(page)
+  const [scrollHeight, height] = await page.evaluate(() => [
+    document.documentElement.scrollHeight,
+    window.innerHeight,
+  ])
+  expect(scrollHeight).toBeLessThanOrEqual(height)
+}
+
+const LOGIN_COPY = {
+  id: {
+    googleDaftar: 'Daftar dengan Google',
+    googleMasuk: 'Masuk dengan Google',
+    googleHint: 'Langsung aktif, tanpa cek email.',
+    emailToggle: 'Pakai email saja',
+    tabSignUp: 'Daftar',
+    tabSignIn: 'Masuk',
+    name: 'Nama',
+    email: 'Email',
+    password: 'Kata sandi',
+    submitSignUp: 'Buat akun',
+    forgot: 'Lupa kata sandi?',
+    sent: 'Cek emailmu',
+    full: 'Daftar pakai email lagi penuh hari ini, pakai Google dulu ya.',
+    reset: 'Kuota dibuka lagi pukul 07.00 WIB.',
+    sendFailed: 'Gagal mengirim email konfirmasi sekarang, pakai Google dulu ya.',
+    guest: 'Coba dulu sebagai tamu',
+    inAppHint: 'Safari atau Chrome',
+  },
+  en: {
+    googleDaftar: 'Sign up with Google',
+    googleMasuk: 'Sign in with Google',
+    googleHint: 'Instant access, no confirmation email.',
+    emailToggle: 'Use email instead',
+    tabSignUp: 'Sign up',
+    tabSignIn: 'Sign in',
+    name: 'Name',
+    email: 'Email',
+    password: 'Password',
+    submitSignUp: 'Create account',
+    forgot: 'Forgot password?',
+    sent: 'Check your email',
+    full: 'Email sign-ups are full for today. Use Google for now.',
+    reset: 'Opens again at 00:00 UTC.',
+    sendFailed: 'Could not send the confirmation email right now. Use Google instead.',
+    guest: 'Try as a guest first',
+    inAppHint: 'Safari or Chrome',
+  },
+} as const
+
+for (const lang of ['id', 'en'] as const) {
+  test.describe(`layar masuk dan rem kuota (${lang})`, () => {
+    test.use({ defaultLang: lang, viewport: { width: 375, height: 660 } })
+    const copy = LOGIN_COPY[lang]
+    const shots = process.env.LOGIN_SHOTS
+
+    test('normal: Google utama, form daftar dilipat, dan pas di 375x660', async ({ page }) => {
+      await fakeSupabase(page, [])
+      const quotaCheck = page.waitForResponse('**/rest/v1/rpc/email_signup_open**')
+      await page.goto('/masuk')
+      await quotaCheck
+
+      const tabs = page.getByRole('radiogroup')
+      const google = button(page, copy.googleDaftar)
+      const toggle = button(page, copy.emailToggle)
+      await expect(tabs).toBeVisible()
+      await expect(google).toBeVisible()
+      await expect(page.getByText(copy.googleHint, { exact: true })).toBeVisible()
+      await expect(toggle).toBeVisible()
+      const tabsBox = await tabs.boundingBox()
+      const googleBox = await google.boundingBox()
+      const toggleBox = await toggle.boundingBox()
+      expect(tabsBox!.y).toBeLessThan(googleBox!.y)
+      expect(googleBox!.y).toBeLessThan(toggleBox!.y)
+
+      await expect(page.getByLabel(copy.name)).toHaveCount(0)
+      await expect(button(page, copy.guest)).toHaveCount(0)
+      await expect(page.getByText(copy.inAppHint)).toHaveCount(0)
+      await expectFitsViewport(page)
+      if (shots) await page.screenshot({ path: join(shots, `login-normal-${lang}.png`) })
+
+      await toggle.click()
+      await expect(page.getByLabel(copy.name)).toBeVisible()
+      await expect(page.getByLabel(copy.email)).toBeVisible()
+      await expect(page.getByLabel(copy.password, { exact: true })).toBeVisible()
+      await expect(button(page, copy.submitSignUp)).toBeVisible()
+      await expectFitsViewport(page)
+      if (shots) await page.screenshot({ path: join(shots, `login-expanded-${lang}.png`) })
+
+      await page.getByRole('radio', { name: copy.tabSignIn, exact: true }).click()
+      await expect(button(page, copy.googleMasuk)).toBeVisible()
+      await expect(page.getByText(copy.googleHint, { exact: true })).toHaveCount(0)
+      await expect(page.getByLabel(copy.name)).toHaveCount(0)
+      await expect(button(page, copy.forgot)).toBeVisible()
+      await expectNoHorizontalScroll(page)
+    })
+
+    test('rem aktif: tombol daftar email disembunyikan, tampilkan pesan dan tautan tamu', async ({
+      page,
+    }) => {
+      await fakeSupabase(page, [])
+      await page.route('**/rest/v1/rpc/email_signup_open**', (route) =>
+        fulfillJson(route, 200, false),
+      )
+      await page.goto('/masuk?mode=daftar')
+
+      const status = page.getByRole('status')
+      await expect(status).toContainText(copy.full)
+      await expect(status).toContainText(copy.reset)
+      await expect(button(page, copy.emailToggle)).toHaveCount(0)
+      await expect(page.getByLabel(copy.name)).toHaveCount(0)
+      await expect(button(page, copy.googleDaftar)).toBeVisible()
+      await expect(button(page, copy.guest)).toBeVisible()
+      await expectFitsViewport(page)
+      if (shots) await page.screenshot({ path: join(shots, `login-brake-${lang}.png`) })
+    })
+
+    test('gagal kirim email: tampilkan peringatan dan tawarkan Google tanpa Cek emailmu', async ({
+      page,
+    }) => {
+      await fakeSupabase(page, [])
+      await page.route('**/auth/v1/signup**', (route) =>
+        fulfillJson(route, 500, {
+          code: 'unexpected_failure',
+          error_code: 'unexpected_failure',
+          msg: 'Error sending confirmation mail',
+        }),
+      )
+      await page.goto('/masuk?mode=daftar')
+      await button(page, copy.emailToggle).click()
+      await page.getByLabel(copy.name).fill('Nadia')
+      await page.getByLabel(copy.email).fill('nadia@contoh.id')
+      await page.getByLabel(copy.password, { exact: true }).fill('sandikuat123')
+      await button(page, copy.submitSignUp).click()
+
+      await expect(page.getByText(copy.sent)).toHaveCount(0)
+      await expect(page.getByRole('alert')).toContainText(copy.sendFailed)
+      await expect(button(page, copy.emailToggle)).toHaveCount(0)
+      await expect(page.getByLabel(copy.name)).toHaveCount(0)
+      await expect(button(page, copy.googleDaftar)).toBeVisible()
+      await expect(button(page, copy.guest)).toBeVisible()
+      await expectFitsViewport(page)
+      if (shots) await page.screenshot({ path: join(shots, `login-failed-${lang}.png`) })
+    })
+  })
+}
+
+test('akun: rem kuota hanya tampilkan tautan tamu saat signedOut dan mode Masuk tetap jalan', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, RINA.name)
+  await page.route('**/rest/v1/rpc/email_signup_open**', (route) => fulfillJson(route, 200, false))
+
+  await start(page)
+  await page.goto('/masuk?mode=daftar')
+  await expect(page.getByRole('status')).toContainText(LOGIN_COPY.id.full)
+  await button(page, LOGIN_COPY.id.guest).click()
+  await expect(page).toHaveURL(/\/kenalan/)
+  expect((await localState(page))?.auth.status).toBe('guest')
+
+  // Saat sudah tamu (mis. dari Profil), tautan tamu tidak ditampilkan lagi agar tidak membingungkan.
+  await page.goto('/masuk?mode=daftar')
+  await expect(page.getByRole('status')).toContainText(LOGIN_COPY.id.full)
+  await expect(button(page, LOGIN_COPY.id.guest)).toHaveCount(0)
+
+  // Mode Masuk dengan sandi tetap terbuka dan berfungsi.
+  await page.getByRole('radio', { name: 'Masuk', exact: true }).click()
+  await expect(page.getByRole('status')).toHaveCount(0)
+  await page.getByLabel('Email').fill(RINA.email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(RINA.password)
+  await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
+  await toMap(page)
+})
+
+test('akun: RPC email_signup_open gagal atau offline tetap terbuka (fail open)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await fakeSupabase(page, [])
+  await page.route('**/rest/v1/rpc/email_signup_open**', (route) =>
+    fulfillJson(route, 500, { message: 'boom' }),
+  )
+  const failed500 = page.waitForResponse('**/rest/v1/rpc/email_signup_open**')
+  await page.goto('/masuk?mode=daftar')
+  await failed500
+  await expect(button(page, LOGIN_COPY.id.emailToggle)).toBeVisible()
+  await expect(page.getByRole('status')).toHaveCount(0)
+
+  await page.unroute('**/rest/v1/rpc/email_signup_open**')
+  await page.route('**/rest/v1/rpc/email_signup_open**', (route) => route.abort('failed'))
+  await page.goto('/masuk?mode=daftar')
+  await expect(button(page, LOGIN_COPY.id.emailToggle)).toBeVisible()
+  await expect(page.getByRole('status')).toHaveCount(0)
+})
+
+test('akun: kuota dicek ulang saat kirim jika penuh setelah halaman dibuka', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await fakeSupabase(page, [])
+  let open = true
+  let signupCalls = 0
+  await page.route('**/rest/v1/rpc/email_signup_open**', (route) => fulfillJson(route, 200, open))
+  await page.route('**/auth/v1/signup**', (route) => {
+    signupCalls += 1
+    return fulfillJson(route, 200, {})
+  })
+
+  await page.goto('/masuk?mode=daftar')
+  await button(page, LOGIN_COPY.id.emailToggle).click()
+  await page.getByLabel('Nama').fill('Nadia')
+  await page.getByLabel('Email').fill('nadia@contoh.id')
+  await page.getByLabel('Kata sandi', { exact: true }).fill('sandikuat123')
+
+  open = false
+  await button(page, 'Buat akun').click()
+  await expect(page.getByRole('status')).toContainText(LOGIN_COPY.id.full)
+  await expect(page.getByRole('status')).toContainText(LOGIN_COPY.id.reset)
+  expect(signupCalls).toBe(0)
+})
+
+test('akun: batas kirim 429 saat daftar memicu rem dan reset sandi tetap samarkan galat SMTP', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await fakeSupabase(page, [RINA])
+  await page.route('**/auth/v1/signup**', (route) =>
+    fulfillJson(route, 429, {
+      code: 'over_email_send_rate_limit',
+      error_code: 'over_email_send_rate_limit',
+      msg: 'Email rate limit exceeded',
+    }),
+  )
+  await page.goto('/masuk?mode=daftar')
+  await button(page, LOGIN_COPY.id.emailToggle).click()
+  await page.getByLabel('Nama').fill('Sari')
+  await page.getByLabel('Email').fill('sari@contoh.id')
+  await page.getByLabel('Kata sandi', { exact: true }).fill('sandikuat123')
+  await button(page, 'Buat akun').click()
+  await expect(page.getByText('Cek emailmu')).toHaveCount(0)
+  await expect(page.getByRole('alert')).toContainText(LOGIN_COPY.id.sendFailed)
+
+  // Saat SMTP gagal pada reset sandi, respons tetap sama dengan email tak terdaftar agar akun tidak bisa ditebak.
+  await page.route('**/auth/v1/recover**', (route) =>
+    fulfillJson(route, 500, {
+      code: 'unexpected_failure',
+      error_code: 'unexpected_failure',
+      msg: 'Error sending recovery mail',
+    }),
+  )
+  await page.getByRole('radio', { name: 'Masuk', exact: true }).click()
+  await button(page, 'Lupa kata sandi?').click()
+  await page.getByLabel('Email').fill(RINA.email)
+  await button(page, 'Kirim tautan').click()
+  await expect(page.getByText('Cek emailmu')).toBeVisible()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})
+
+test('akun: browser dalam aplikasi TikTok menampilkan petunjuk buka di browser utama', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    baseURL: 'http://localhost:5198',
+    viewport: { width: 375, height: 660 },
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 musical_ly_36.0.0',
+  })
+  await context.addInitScript(() => localStorage.setItem('atum:lang', 'id'))
+  const page = await context.newPage()
+  try {
+    await fakeSupabase(page, [])
+    await page.goto('/masuk?mode=daftar')
+    await expect(page.getByText(/Safari atau Chrome/)).toBeVisible()
+    await expectFitsViewport(page)
+  } finally {
+    await context.close()
+  }
 })

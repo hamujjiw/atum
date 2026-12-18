@@ -265,6 +265,7 @@ export type Database = {
       }
       admin_retention: { Args: never; Returns: Json }
       delete_account: { Args: never; Returns: undefined }
+      email_signup_open: { Args: never; Returns: boolean }
     }
     Enums: { [_ in never]: never }
     CompositeTypes: { [_ in never]: never }

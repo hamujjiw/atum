@@ -29,15 +29,27 @@ const ERRORS: Record<string, AuthError> = {
   same_password: 'samePassword',
   over_email_send_rate_limit: 'rateLimited',
   over_request_rate_limit: 'rateLimited',
+  email_provider_disabled: 'emailUnavailable',
   // Tautan konfirmasi dibuka di browser lain: emailnya sudah terkonfirmasi, tinggal masuk.
   bad_code_verifier: 'signInAgain',
   flow_state_not_found: 'signInAgain',
   flow_state_expired: 'signInAgain',
 }
 
-function failure(error: { code?: string; name?: string } | null | undefined): AuthResult {
+function failure(
+  error: { code?: string; name?: string; message?: string; status?: number } | null | undefined,
+): AuthResult {
   const known = error?.code ? ERRORS[error.code] : undefined
   if (known) return { status: 'error', error: known }
+  if (
+    (error?.code === 'unexpected_failure' ||
+      (typeof error?.status === 'number' && error.status >= 500) ||
+      error?.status === 429) &&
+    typeof error?.message === 'string' &&
+    /mail|smtp|quota/i.test(error.message)
+  ) {
+    return { status: 'error', error: 'emailUnavailable' }
+  }
   if (error?.name === 'AuthRetryableFetchError' || !navigator.onLine)
     return { status: 'error', error: 'network' }
   return { status: 'error', error: 'unknown' }
@@ -304,6 +316,16 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       const { data, error } = await supabase.rpc('admin_retention')
       if (error || !data) return null
       return data as unknown as RetentionReport
+    },
+
+    async emailSignupOpen() {
+      try {
+        const { data, error } = await supabase.rpc('email_signup_open')
+        if (error || typeof data !== 'boolean') return true
+        return data
+      } catch {
+        return true
+      }
     },
   }
 }

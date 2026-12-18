@@ -159,6 +159,7 @@ test('Desktop sign-up uses seasonal art while mobile keeps the original form onl
   for (const season of ['winter', 'hanami', 'summer', 'autumn']) {
     await page.goto('/masuk?season=' + season)
     await expect(page.locator('aside [data-season="' + season + '"]')).toBeVisible()
+    await page.getByRole('button', { name: 'Use email instead', exact: true }).click()
     await expect(page.getByLabel('Name', { exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Create account', exact: true })).toBeVisible()
     expect(

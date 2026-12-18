@@ -103,4 +103,8 @@ export const authService: AuthService = {
   async adminReport() {
     return null
   },
+
+  async emailSignupOpen() {
+    return true
+  },
 }
