@@ -816,7 +816,8 @@ export function applyLook(svg: string, mascot: MascotId, look: CatLook): string 
     coat = coatOf(look.pattern, look.color)
     paintCoat(rig, mascot, coat)
   }
-  const iris = look.eyes === 'asli' ? original.eyes : EYES[look.eyes]
+  const iris =
+    look.eyes === 'asli' ? (look.pattern === 'siam' ? EYES.biru : original.eyes) : EYES[look.eyes]
   if (iris !== original.eyes) paintEyes(rig, original.eyes, iris)
   if (coat?.darkFace) haloFace(rig, look.eyes === 'asli' ? iris : null)
   if (look.coat === 'panjang') longFur(rig, coat)

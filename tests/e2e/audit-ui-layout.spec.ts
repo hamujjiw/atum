@@ -1,6 +1,6 @@
 import { expect, test } from './base.ts'
 import { buildFaceParts, resolvePalette } from '../../src/components/ui/catExpressions.ts'
-import { STARTER_LOOK } from '../../src/domain/catLook.ts'
+import { eyeOptions, normalizeLook, STARTER_LOOK, withPattern } from '../../src/domain/catLook.ts'
 import { migrate } from '../../src/services/local/store.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { settled } from './helpers.ts'
@@ -343,6 +343,63 @@ test('catExpressions: Siamese coat with default eyes keeps blue eye color', () =
   })
   expect(bicolorFace.eyeL).toContain(`fill="${bicolor.lidColor}"`)
   expect(bicolorFace.mouth).toContain('stroke="#4B4146"')
+})
+
+test('catLook: Siamese exposes only blue eyes and maps default eyes to blue', () => {
+  expect(eyeOptions({ pattern: 'siam', color: 'cokelat' })).toEqual(['biru'])
+  expect(withPattern(STARTER_LOOK, 'siam').eyes).toBe('biru')
+  expect(
+    normalizeLook({ ...STARTER_LOOK, pattern: 'siam', color: 'cokelat', eyes: 'asli' }).eyes,
+  ).toBe('biru')
+})
+
+test('cat creator: Siamese shows single blue eye option, blue coatArt iris, and folded ears drop visibly', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await seedAccount(page, accountState('new'))
+  await page.goto('/profil')
+
+  await page.getByRole('button', { name: /^Ubah penampilan/ }).click()
+  const sheet = page.getByRole('dialog', { name: 'Buat kucingmu' })
+  await expect(sheet).toBeVisible()
+
+  await sheet.getByRole('tab', { name: 'Corak', exact: true }).click()
+  const siamTile = sheet.getByRole('radio', { name: 'Siam', exact: true })
+  await expect(siamTile).toBeVisible()
+  expect(await siamTile.innerHTML()).toMatch(/stop-color="#3F7BC4"/i)
+  await siamTile.click()
+
+  await sheet.getByRole('tab', { name: 'Mata', exact: true }).click()
+  const eyeRadios = sheet.getByRole('radiogroup', { name: 'Warna mata' }).getByRole('radio')
+  await expect(eyeRadios).toHaveCount(1)
+  await expect(eyeRadios.first()).toHaveAccessibleName('Biru')
+  await expect(eyeRadios.first()).toHaveAttribute('aria-checked', 'true')
+
+  await sheet.getByRole('tab', { name: 'Bentuk', exact: true }).click()
+  const hero = sheet.getByRole('img', { name: 'Kucingmu' })
+  await expect(hero).toHaveAttribute('data-engine', '2d')
+  await expect(hero.locator('[data-s="ol-ears-slot"] path')).toHaveCount(2)
+  const earMinY = () =>
+    hero.locator('[data-s="ol-ears-slot"] path').evaluateAll((paths) => {
+      const ys = paths.map((el) => (el as SVGGeometryElement).getBBox().y)
+      return ys.length ? Math.min(...ys) : Number.NaN
+    })
+  const uprightMinY = await earMinY()
+
+  const earGroup = sheet.getByRole('radiogroup', { name: 'Telinga' })
+  const foldedRadio = earGroup.getByRole('radio', { name: 'Lipat', exact: true })
+  await foldedRadio.click()
+  await expect(foldedRadio).toHaveAttribute('aria-checked', 'true')
+  await expect.poll(async () => (await earMinY()) - uprightMinY).toBeGreaterThanOrEqual(20)
+
+  await sheet
+    .getByRole('radiogroup', { name: 'Bulu' })
+    .getByRole('radio', { name: 'Panjang', exact: true })
+    .click()
+  await expect(hero).not.toHaveAttribute('data-engine', '2d')
+  await expect.poll(() => hero.innerHTML()).toMatch(/stop-color="#3F7BC4"/i)
 })
 
 test('city picker: completing first Paw does not drop a finished legacy city below 100%', async ({
