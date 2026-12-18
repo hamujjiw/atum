@@ -45,6 +45,8 @@ export interface CatRig2DProps {
   interactive?: boolean
   yawDeg?: number
   petSignal?: number
+  /** Dipanggil saat ketukan elus terdeteksi pada panggung interaktif (menggantikan `triggerPat` bawaan agar tidak ganda). */
+  onPet?: () => void
   viewBox?: string
 }
 
@@ -439,6 +441,7 @@ export function CatRig2D({
   interactive = false,
   yawDeg,
   petSignal,
+  onPet,
   viewBox: customViewBox,
 }: CatRig2DProps) {
   const uid = `c2d${useId().replace(/[^a-zA-Z0-9]/g, '')}`
@@ -649,13 +652,14 @@ export function CatRig2D({
         e.currentTarget.releasePointerCapture(e.pointerId)
       }
       if (wasTap) {
-        triggerPat()
+        if (onPet) onPet()
+        else triggerPat()
       } else if (still || motionReduced) {
         inter.dragYaw = 0
         drawRef.current?.(0)
       }
     },
-    [interactive, triggerPat, still, motionReduced],
+    [interactive, onPet, triggerPat, still, motionReduced],
   )
 
   const handlePointerCancel = useCallback((e: PointerEvent<HTMLSpanElement>) => {

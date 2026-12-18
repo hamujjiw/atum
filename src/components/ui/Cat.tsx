@@ -38,6 +38,8 @@ interface CatProps {
   yawDeg?: number
   /** Sinyal naik untuk memicu 1 reaksi elus saat memakai mesin 2.5D. */
   petSignal?: number
+  /** Callback ketukan elus dari panggung interaktif `CatRig2D` (menggantikan `triggerPat` bawaan). */
+  onPet?: () => void
   /** Bingkai lebih rapat tanpa ruang topi kosong (untuk pratinjau kucing tanpa kostum). */
   tight?: boolean
   label?: string
@@ -62,6 +64,7 @@ export function Cat({
   interactive = false,
   yawDeg,
   petSignal,
+  onPet,
   tight = false,
   label,
   className,
@@ -91,6 +94,7 @@ export function Cat({
         interactive={interactive}
         yawDeg={yawDeg}
         petSignal={petSignal}
+        onPet={onPet}
         tight={tight}
       />
     </span>

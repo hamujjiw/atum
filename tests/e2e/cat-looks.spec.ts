@@ -117,6 +117,16 @@ test('pembuat kucing: elus dan putar statis menghormati prefers-reduced-motion',
   await page.waitForTimeout(200)
   await expect(cat.locator('[data-s="fx-pat"] path')).toHaveCount(0)
 
+  // Ketuk langsung pratinjau kucing di mode kurangi gerak juga memicu senyum statis dan pengumuman tanpa partikel.
+  await expect(cat).not.toHaveAttribute('data-expression', 'happy', { timeout: 2500 })
+  await cat.click()
+  await expect(cat).toHaveAttribute('data-expression', 'happy')
+  await expect(
+    page.locator('[aria-live="polite"]').filter({ hasText: 'Mimi senang dielus.' }),
+  ).toBeAttached()
+  await page.waitForTimeout(200)
+  await expect(cat.locator('[data-s="fx-pat"] path')).toHaveCount(0)
+
   // Putar statis tetap bekerja pada mode kurangi gerak, dan pointerup di panggung mereset sudut.
   await button(page, 'Putar kiri').focus()
   await page.keyboard.press('Enter')

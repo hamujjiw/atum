@@ -44,12 +44,79 @@ interface CatLooksProps {
   onMascot?: (mascot: MascotId) => void
 }
 
+function TabGlyph({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={20}
+      height={20}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {children}
+    </svg>
+  )
+}
+
+/** Ikon tab berbobot dan kepekatan seragam agar seluruh tab sejajar di mode terang maupun gelap. */
 const TAB_ICONS: Record<Tab, ReactNode> = {
-  trait: <Icon name="star" size={22} />,
-  pattern: <Icon name="pattern" size={22} />,
-  color: <Icon name="color" size={22} />,
-  eyes: <Icon name="eye" size={22} />,
-  shape: <Icon name="shape" size={22} />,
+  trait: (
+    <TabGlyph>
+      <path
+        d="M12 3.4l2.4 5 5.4.7-4 3.7 1 5.4L12 15.6l-4.8 2.6 1-5.4-4-3.7 5.4-.7z"
+        fill="currentColor"
+        fillOpacity={0.14}
+      />
+    </TabGlyph>
+  ),
+  pattern: (
+    <TabGlyph>
+      <rect
+        x="3.6"
+        y="3.6"
+        width="16.8"
+        height="16.8"
+        rx="4.8"
+        fill="currentColor"
+        fillOpacity={0.14}
+      />
+      <path d="M4.2 11.4c2.8-1.5 5.7-4.4 7.2-7.2M7.8 19.8c4.2-2.2 9.8-7.8 12-12" />
+    </TabGlyph>
+  ),
+  color: (
+    <TabGlyph>
+      <path
+        d="M12 3.2C8.5 7.7 5.6 11.1 5.6 14.4a6.4 6.4 0 0 0 12.8 0c0-3.3-2.9-6.7-6.4-11.2z"
+        fill="currentColor"
+        fillOpacity={0.14}
+      />
+      <path d="M9.4 14.7a2.6 2.6 0 0 0 2 2.5" />
+    </TabGlyph>
+  ),
+  eyes: (
+    <TabGlyph>
+      <path
+        d="M2.8 12s3.5-5.6 9.2-5.6 9.2 5.6 9.2 5.6-3.5 5.6-9.2 5.6S2.8 12 2.8 12z"
+        fill="currentColor"
+        fillOpacity={0.14}
+      />
+      <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+    </TabGlyph>
+  ),
+  shape: (
+    <TabGlyph>
+      <path
+        d="M5 10.2V5.4c0-.9 1-1.4 1.7-.9l3.1 2.2c1.4-.5 3-.5 4.4 0l3.1-2.2c.7-.5 1.7 0 1.7.9v4.8c.7 1.2 1 2.4 1 3.6 0 3.7-3.4 6-8 6s-8-2.3-8-6c0-1.2.3-2.4 1-3.6z"
+        fill="currentColor"
+        fillOpacity={0.14}
+      />
+    </TabGlyph>
+  ),
 }
 
 const columnCount = (count: number) => (count % 4 === 0 ? 4 : Math.min(count, 3))
@@ -183,6 +250,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
                 interactive={canInteractStage}
                 yawDeg={canInteractStage ? stageYaw : undefined}
                 petSignal={canInteractStage ? petSignal : undefined}
+                onPet={canInteractStage ? petCat : undefined}
                 label={t.look.preview}
                 className={styles.stageCat}
               />

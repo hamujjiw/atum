@@ -63,6 +63,8 @@ interface CatRigProps {
   yawDeg?: number
   /** Sinyal naik untuk memicu 1 reaksi elus pada `CatRig2D`. */
   petSignal?: number
+  /** Callback ketukan elus dari panggung interaktif `CatRig2D` (menggantikan `triggerPat` bawaan). */
+  onPet?: () => void
   /** Potong ruang topi kosong saat menampilkan kucing polos tanpa kostum. */
   tight?: boolean
 }
@@ -92,6 +94,7 @@ export function CatRig({
   interactive = false,
   yawDeg,
   petSignal,
+  onPet,
   tight = false,
 }: CatRigProps) {
   const allow2DEngine = !face && !outfit && !host && look?.coat !== 'panjang'
@@ -119,7 +122,7 @@ export function CatRig({
     if (face) {
       const box = /data-face-box="([^"]+)"/.exec(svg)?.[1]
       if (box) svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${box}"`)
-    } else if (tight && !wear && !outfit && !host) {
+    } else if (tight && !wear && !outfit && !host && !headband) {
       svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${TIGHT_VIEWBOX}"`)
     }
     return svg
@@ -156,6 +159,7 @@ export function CatRig({
         interactive={interactive}
         yawDeg={yawDeg}
         petSignal={petSignal}
+        onPet={onPet}
         viewBox={tight && !costume25D && !headband ? TIGHT_VIEWBOX : undefined}
       />
     )
