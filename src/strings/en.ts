@@ -1158,6 +1158,7 @@ export const t: Strings = {
       recordTitle: 'New record!',
       result: (score: number) => `${score} correct answers`,
       previous: (score: number) => `Previous record ${score}`,
+      missedTitle: 'Worth another look',
       again: 'Play again',
       back: 'Done',
     },

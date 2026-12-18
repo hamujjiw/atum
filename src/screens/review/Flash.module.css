@@ -257,6 +257,118 @@
   margin-inline: auto;
 }
 
+.resultHasMissed {
+  height: calc(100 * var(--dvh));
+}
+
+.resultHasMissed > .resultBody {
+  min-height: 0;
+  overflow-y: auto;
+  justify-content: flex-start;
+}
+
+.resultHasMissed > .resultBody:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+  border-radius: var(--radius-card);
+}
+
+.resultHasMissed > .resultBody > * {
+  flex-shrink: 0;
+}
+
+.resultHasMissed .resultStage {
+  margin-top: auto;
+}
+
+.missedCard {
+  width: 100%;
+  min-width: 0;
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: left;
+}
+
+.resultHasMissed .missedCard {
+  margin-bottom: auto;
+}
+
+.missedTitle {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.missedList {
+  display: flex;
+  flex-direction: column;
+}
+
+.missedRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.missedRow:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.missedRow:last-child {
+  padding-bottom: 0;
+}
+
+.missedPrompt {
+  min-width: 0;
+  color: var(--color-text);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-body-leading);
+  overflow-wrap: anywhere;
+}
+
+.missedPair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.missedPicked {
+  color: var(--color-error-text);
+  text-decoration: line-through;
+  overflow-wrap: anywhere;
+}
+
+.missedPicked rt {
+  text-decoration: none;
+}
+
+.missedArrow {
+  color: var(--color-text-muted);
+}
+
+.missedAnswer {
+  color: var(--color-success-strong);
+  font-weight: var(--font-weight-strong);
+  overflow-wrap: anywhere;
+}
+
 @keyframes bonus-up {
   from {
     opacity: 0;
@@ -327,6 +439,20 @@
 
   .result > .resultFoot {
     margin-bottom: auto;
+  }
+
+  .result.resultHasMissed > .resultBody {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .result.resultHasMissed .resultStage {
+    margin-top: 0;
+  }
+
+  .result.resultHasMissed .missedCard {
+    margin-bottom: 0;
   }
 }
 

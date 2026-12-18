@@ -555,9 +555,12 @@
 }
 
 .answerFragment {
+  padding: 0 var(--space-1);
   color: var(--color-error-text);
-  background: var(--color-error-soft);
-  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-error);
+  border-radius: var(--space-1);
+  font-weight: var(--font-weight-strong);
 }
 
 .typeInput:focus {
@@ -847,7 +850,8 @@
 
 .traceBase,
 .traceGuide,
-.traceInk {
+.traceInk,
+.traceFailed {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -877,6 +881,12 @@
 .traceInk {
   stroke: var(--color-text);
   stroke-width: 5;
+}
+
+.traceFailed {
+  stroke: var(--color-error);
+  stroke-width: 5;
+  opacity: 0.78;
 }
 
 .traceStatus {

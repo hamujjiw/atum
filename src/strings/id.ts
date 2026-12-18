@@ -1184,6 +1184,7 @@ export const t = {
       recordTitle: 'Rekor baru!',
       result: (score: number) => `${score} jawaban benar`,
       previous: (score: number) => `Rekor sebelumnya ${score}`,
+      missedTitle: 'Perlu dicek lagi',
       again: 'Main lagi',
       back: 'Selesai',
     },

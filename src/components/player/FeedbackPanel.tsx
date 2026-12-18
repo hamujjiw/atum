@@ -8,6 +8,8 @@ import styles from './Player.module.css'
 const OK_EXPRESSIONS: readonly CatExpression[] = ['happy', 'wink', 'smug', 'starry']
 const WARN_EXPRESSIONS: readonly CatExpression[] = ['shy', 'pout', 'dizzy']
 const BAD_EXPRESSIONS: readonly CatExpression[] = ['shock', 'shy', 'dizzy']
+/** Jeda singkat agar ketukan refleks tidak langsung menutup lembar jawaban salah. */
+const WRONG_GUARD_MS = 400
 
 interface FeedbackPanelProps {
   correct: boolean
@@ -44,9 +46,23 @@ export function FeedbackPanel({
 }: FeedbackPanelProps) {
   const button = useRef<HTMLButtonElement>(null)
   const [replay, setReplay] = useState(0)
+  const needsGuard = !correct && !note
+  const guardKey = needsGuard ? `${String(warn)}|${title ?? ''}` : null
+  const [armedKey, setArmedKey] = useState<string | null>(null)
+  const coolingDown = guardKey !== null && armedKey !== guardKey
+  useEffect(() => {
+    if (!guardKey) return
+    const timer = window.setTimeout(() => setArmedKey(guardKey), WRONG_GUARD_MS)
+    return () => window.clearTimeout(timer)
+  }, [guardKey])
   useEffect(() => {
     button.current?.focus({ preventScroll: true })
   }, [])
+
+  const handleContinue = () => {
+    if (coolingDown) return
+    onContinue()
+  }
 
   const tone = note ? 'note' : correct ? 'ok' : warn ? 'warn' : 'bad'
 
@@ -120,8 +136,11 @@ export function FeedbackPanel({
         variant={
           note ? 'primary' : tone === 'ok' ? 'success' : tone === 'warn' ? 'warning' : 'danger'
         }
-        aria-disabled={leaving || undefined}
-        onClick={onContinue}
+        aria-disabled={leaving || coolingDown || undefined}
+        onKeyDown={(event) => {
+          if (event.repeat) event.preventDefault()
+        }}
+        onClick={handleContinue}
       >
         {actionLabel}
       </Button>

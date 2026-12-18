@@ -1,4 +1,13 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { useLocation } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { HintBox } from '@/components/exercises/HintBox'
@@ -460,10 +469,24 @@ export function LessonPlayer({
     [question, phase],
   )
 
+  const wrongGuard = useRef(false)
+  useLayoutEffect(() => {
+    if (phase !== 'checked' || lastCorrect !== false) {
+      wrongGuard.current = false
+      return
+    }
+    wrongGuard.current = true
+    const timer = window.setTimeout(() => {
+      wrongGuard.current = false
+    }, 400)
+    return () => window.clearTimeout(timer)
+  }, [phase, lastCorrect])
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (
         event.key !== 'Enter' ||
+        event.repeat ||
         event.isComposing ||
         event.keyCode === 229 ||
         event.defaultPrevented ||
@@ -479,8 +502,14 @@ export function LessonPlayer({
       const target = event.target as HTMLElement | null
       if (target?.isContentEditable) return
       if (target?.closest('button, a, textarea, select, dialog, [role="dialog"]')) return
-      if (phase === 'answering') check()
-      else if (phase === 'checked') next()
+      if (phase === 'answering') {
+        event.preventDefault()
+        check()
+      } else if (phase === 'checked') {
+        event.preventDefault()
+        if (wrongGuard.current) return
+        next()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

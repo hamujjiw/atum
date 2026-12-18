@@ -27,13 +27,13 @@
     background-color var(--duration-fast) var(--ease-out);
 }
 
-.choice:active:not(:disabled) {
+.choice:active:not(:disabled, [aria-disabled='true']) {
   transform: translateY(3px);
   box-shadow: 0 1px 0 var(--choice-edge);
 }
 
 @media (hover: hover) {
-  .idle:hover:not(:disabled) {
+  .idle:hover:not(:disabled, [aria-disabled='true']) {
     --choice-bg: var(--color-primary-faint);
   }
 }
