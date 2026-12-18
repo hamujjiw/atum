@@ -260,6 +260,121 @@ test('runtime: boot retry shows Indonesian copy, error code, and clears app cach
   expect(state.hasProgress).toBe(true)
 })
 
+test('runtime: manual boot retry with two tabs keeps active SW offline startup working', async ({
+  browser,
+}) => {
+  const { createServer } = await import('node:http')
+  const { existsSync, readFileSync } = await import('node:fs')
+  const { extname, join, resolve } = await import('node:path')
+  const distDir = resolve('dist')
+  expect(existsSync(join(distDir, 'sw.js'))).toBe(true)
+  const mime: Record<string, string> = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.webmanifest': 'application/manifest+json',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.woff2': 'font/woff2',
+  }
+  let blockNormalApp = false
+  const server = createServer((req, res) => {
+    const pathname = new URL(req.url ?? '/', 'http://127.0.0.1').pathname
+    if (blockNormalApp && /\/assets\/NormalApp-/.test(pathname)) {
+      res.writeHead(503, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' })
+      res.end('unavailable')
+      return
+    }
+    const candidate = resolve(distDir, pathname.replace(/^\/+/, ''))
+    const hasExt = Boolean(extname(pathname))
+    const target =
+      candidate.startsWith(distDir) && existsSync(candidate) && hasExt
+        ? candidate
+        : join(distDir, 'index.html')
+    res.writeHead(200, {
+      'Content-Type': mime[extname(target)] ?? 'application/octet-stream',
+      'Cache-Control': 'no-store',
+    })
+    res.end(readFileSync(target))
+  })
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r))
+  const address = server.address()
+  if (!address || typeof address === 'string') throw new Error('Failed to bind static server')
+  const origin = `http://127.0.0.1:${address.port}`
+  const context = await browser.newContext({ serviceWorkers: 'allow' })
+  try {
+    const tab1 = await context.newPage()
+    await tab1.addInitScript(() => {
+      localStorage.setItem('atum:v1', JSON.stringify({ user: { name: 'Rina' } }))
+    })
+    await tab1.goto(`${origin}/mulai`)
+    await tab1.evaluate(async () => {
+      await navigator.serviceWorker.ready
+    })
+    await tab1.reload()
+    await expect
+      .poll(() => tab1.evaluate(() => Boolean(navigator.serviceWorker.controller)))
+      .toBe(true)
+
+    const beforeCaches = await tab1.evaluate(async () => {
+      await caches.open('atum-v3-stale000')
+      const runtime = await caches.open('atum-runtime-v1')
+      await runtime.put('/assets/__stale-sentinel__.js', new Response('old'))
+      await caches.open('atum-voice-clips-v1')
+      return (await caches.keys()).sort()
+    })
+    const activeCache = beforeCaches.find((k) => /^atum-v\d+-/.test(k) && k !== 'atum-v3-stale000')
+    expect(activeCache).toBeTruthy()
+
+    const tab2 = await context.newPage()
+    // Hapus NormalApp dari cache aktif lalu blokir jaringan agar tab 2 memicu layar gagal muat dan repair SW teruji.
+    const removedKey = await tab1.evaluate(async (name) => {
+      const cache = await caches.open(name)
+      const hit = (await cache.keys()).find((req) => /\/assets\/NormalApp-/.test(req.url))
+      if (hit) await cache.delete(hit)
+      return hit?.url ?? null
+    }, activeCache!)
+    expect(removedKey).toBeTruthy()
+    blockNormalApp = true
+    await tab2.addInitScript(() => {
+      sessionStorage.setItem('atum:reload-after-deploy', String(Date.now()))
+    })
+    await tab2.goto(`${origin}/mulai`)
+    await expect(tab2.getByText('Gagal memuat halaman atum.')).toBeVisible()
+
+    blockNormalApp = false
+    await tab2.getByRole('button', { name: 'Muat ulang', exact: true }).click()
+    await expect(tab2.getByText('Gagal memuat halaman atum.')).toHaveCount(0)
+    await expect(tab2.locator('button, a').first()).toBeVisible()
+
+    const after = await tab1.evaluate(async () => {
+      const keys = (await caches.keys()).sort()
+      const hasSentinel = keys.includes('atum-runtime-v1')
+        ? Boolean(
+            await (await caches.open('atum-runtime-v1')).match('/assets/__stale-sentinel__.js'),
+          )
+        : false
+      return { keys, hasSentinel }
+    })
+    expect(after.keys).toContain(activeCache!)
+    expect(after.keys).toContain('atum-voice-clips-v1')
+    expect(after.keys).not.toContain('atum-v3-stale000')
+    expect(after.hasSentinel).toBe(false)
+
+    await context.setOffline(true)
+    const tab3 = await context.newPage()
+    await tab3.goto(`${origin}/mulai`)
+    await expect(tab3.getByText(/Gagal memuat halaman atum|Could not finish loading/)).toHaveCount(
+      0,
+    )
+    await expect(tab3.locator('button, a').first()).toBeVisible()
+  } finally {
+    await context.close()
+    await new Promise<void>((r) => server.close(() => r()))
+  }
+})
+
 test('guest quota: KanaStage retry blocked after first lesson', async ({ page }) => {
   const state = accountState('new')
   delete state.progress.kana

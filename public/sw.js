@@ -59,13 +59,20 @@ function safePut(event, key, response, { cacheName = CACHE, trim = false } = {})
 
 const isOptionalAsset = (path) => STATIC_SHELL.has(path) || path.endsWith('.woff2')
 
-async function cacheRequired(cache, path) {
-  const response = await fetch(path)
+async function cacheRequired(cache, path, init) {
+  const response = await fetch(path, init)
   if (!response.ok) throw new Error(`Precache gagal (${response.status}): ${path}`)
   if (path === '/' ? !isHtml(response) : isHtml(response)) {
     throw new Error(`Tipe respons precache tidak sesuai: ${path}`)
   }
   await cache.put(path, response)
+}
+
+async function shellMatchesPinned(response) {
+  if (!response || !isHtml(response)) return false
+  const body = await response.clone().text()
+  const assets = [...body.matchAll(/\/assets\/[^"']+\.(?:js|css)/g)].map(([asset]) => asset)
+  return assets.length > 0 && assets.every((asset) => PINNED.has(asset))
 }
 
 self.addEventListener('install', (event) => {
@@ -120,6 +127,38 @@ self.addEventListener('activate', (event) => {
       )
       .then(() => self.clients.claim()),
   )
+})
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'atum:repair-precache') return
+  const port = event.ports?.[0]
+  const work = (async () => {
+    const cache = await caches.open(CACHE)
+    const required = [...PINNED].filter((path) => !isOptionalAsset(path))
+    const requiredAssets = required.filter((path) => path !== '/')
+    await Promise.all(
+      requiredAssets.map(async (path) => {
+        const existing = await cache.match(path)
+        if (!existing || isHtml(existing)) await cacheRequired(cache, path, { cache: 'no-cache' })
+      }),
+    )
+    if (required.includes('/')) {
+      const existingRoot = await cache.match('/')
+      if (!(await shellMatchesPinned(existingRoot))) {
+        const response = await fetch('/', { cache: 'no-cache' })
+        if (!response.ok || !(await shellMatchesPinned(response))) {
+          throw new Error('Shell / tidak selaras dengan precache aktif')
+        }
+        await cache.put('/', response)
+      }
+    }
+    return { ok: true, cache: CACHE }
+  })()
+    .catch(() => ({ ok: false, cache: CACHE }))
+    .then((result) => {
+      port?.postMessage(result)
+    })
+  if (typeof event.waitUntil === 'function') event.waitUntil(work)
 })
 
 self.addEventListener('fetch', (event) => {

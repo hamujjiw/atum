@@ -76,38 +76,78 @@ function bootErrorCode(error: unknown): string {
   return 'unknown'
 }
 
+function repairActiveWorker(
+  controller: ServiceWorker,
+): Promise<{ ok: boolean; cache?: string } | null> {
+  if (typeof MessageChannel !== 'function') return Promise.resolve(null)
+  return new Promise((resolve) => {
+    const channel = new MessageChannel()
+    let settled = false
+    const finish = (value: { ok: boolean; cache?: string } | null) => {
+      if (settled) return
+      settled = true
+      window.clearTimeout(timer)
+      channel.port1.onmessage = null
+      channel.port1.close()
+      resolve(value)
+    }
+    const timer = window.setTimeout(() => finish(null), 1500)
+    channel.port1.onmessage = (event) => {
+      const data = event.data as { ok?: unknown; cache?: unknown } | null
+      finish(
+        data && typeof data.ok === 'boolean'
+          ? { ok: data.ok, cache: typeof data.cache === 'string' ? data.cache : undefined }
+          : null,
+      )
+    }
+    try {
+      controller.postMessage({ type: 'atum:repair-precache' }, [channel.port2])
+    } catch {
+      finish(null)
+    }
+  })
+}
+
+async function deleteAppCaches(keep?: string): Promise<void> {
+  if (!('caches' in window) || typeof caches.keys !== 'function') return
+  try {
+    const keys = await caches.keys()
+    await Promise.allSettled(
+      keys.filter((key) => key !== keep && APP_CACHE_RE.test(key)).map((k) => caches.delete(k)),
+    )
+  } catch {
+    // Abaikan bila Cache Storage diblokir browser.
+  }
+}
+
 /**
- * Lepas service worker dan bersihkan cache bundel lama saat pengguna menekan muat ulang manual dari layar gagal
- * muat. Progres (`localStorage`) dan cache klip suara (`atum-voice-clips-v1`) tetap dipertahankan.
+ * Perbarui atau bersihkan cache bundel lama saat pengguna menekan muat ulang manual dari layar gagal muat.
+ * Jika service worker aktif mampu memverifikasi precache miliknya, cache luring aktif dipertahankan agar tab lain
+ * tidak kehilangan kemampuan buka luring. Progres (`localStorage`) dan klip suara (`atum-voice-clips-v1`) selalu aman.
  */
 async function resetAppCachesForReload(): Promise<void> {
   if (navigator.onLine === false) return
-  const tasks: Promise<unknown>[] = []
-  if (!import.meta.env.VITE_MEMORY_ROUTER && 'serviceWorker' in navigator) {
-    tasks.push(
-      navigator.serviceWorker
-        .getRegistrations()
-        .then((regs) => Promise.allSettled(regs.map((reg) => reg.unregister())))
-        .catch(() => undefined),
-    )
-  }
-  if ('caches' in window && typeof caches.keys === 'function') {
-    tasks.push(
-      caches
-        .keys()
-        .then((keys) =>
-          Promise.allSettled(
-            keys.filter((key) => APP_CACHE_RE.test(key)).map((k) => caches.delete(k)),
-          ),
-        )
-        .catch(() => undefined),
-    )
-  }
-  if (tasks.length === 0) return
-  await Promise.race([
-    Promise.allSettled(tasks),
-    new Promise<void>((resolve) => window.setTimeout(resolve, 2500)),
-  ])
+  const work = (async () => {
+    const hasSw = !import.meta.env.VITE_MEMORY_ROUTER && 'serviceWorker' in navigator
+    if (hasSw) {
+      const regs = await navigator.serviceWorker.getRegistrations().catch(() => [])
+      await Promise.race([
+        Promise.allSettled(regs.map((reg) => reg.update())),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 1200)),
+      ])
+      const controller = navigator.serviceWorker.controller
+      if (controller) {
+        const repaired = await repairActiveWorker(controller)
+        if (repaired?.ok && repaired.cache) {
+          await deleteAppCaches(repaired.cache)
+          return
+        }
+      }
+      await Promise.allSettled(regs.map((reg) => reg.unregister()))
+    }
+    await deleteAppCaches()
+  })()
+  await Promise.race([work, new Promise<void>((resolve) => window.setTimeout(resolve, 3500))])
 }
 
 function showBootRetry(container: HTMLElement, error: unknown) {
