@@ -8,11 +8,24 @@ const emojiByWord = new Map<string, string>()
 for (const item of itemList)
   if (item.emoji && !emojiByWord.has(item.jp)) emojiByWord.set(item.jp, item.emoji)
 
+/** Kata Paw yang kananya sama dengan butir lama berarti lain (homograf), jadi emoji lama tidak dipinjam. */
+const NO_LEGACY_EMOJI_KEYS = new Set([
+  'title', // さん (sapaan), bukan 3️⃣ (tiga)
+  'hon-counter', // ほん (batang), bukan 📕 (buku)
+  'hai-counter', // はい (gelas/mangkuk), bukan ⭕ (ya)
+  'get-off-masu', // おります (turun), bukan 🙇 (berada, rendah hati)
+  'wind', // かぜ (angin), bukan 🤧 (flu)
+  'bridge-n', // はし (jembatan), bukan 🥢 (sumpit)
+  'seki-seat', // せき (tempat duduk), bukan 😷 (batuk)
+  'shika-only', // しか (hanya), bukan 🦌 (rusa)
+])
+
 /** Kata Paw sebagai butir soal: arti sesuai bahasa, dengan gambar lama kalau ada. */
 export function wordItem(word: PawWord): Item {
-  const emoji =
-    emojiByWord.get(word.jp) ??
-    word.spellings?.map((spelling) => emojiByWord.get(spelling)).find(Boolean)
+  const emoji = NO_LEGACY_EMOJI_KEYS.has(word.key)
+    ? undefined
+    : (emojiByWord.get(word.jp) ??
+      word.spellings?.map((spelling) => emojiByWord.get(spelling)).find(Boolean))
   return {
     ...(itemsById[word.id] ?? { id: word.id, type: 'vocab', jp: word.jp, audioText: word.jp }),
     meaning: word.meaning[localeService.locale],

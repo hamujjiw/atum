@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
-import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
+import type { ChoiceQuestion, ChoiceQuestionL03, Item } from '@/domain/content'
 import {
   isJapaneseChoice,
   mixedParts,
@@ -44,6 +44,7 @@ interface ChoiceExerciseProps {
   hintIds?: string[]
   newIds?: string[]
   openIds?: string[]
+  items?: Record<string, Item>
   intro?: ReactNode
 }
 
@@ -109,6 +110,7 @@ export function ChoiceExercise({
   hintIds = [],
   newIds = [],
   openIds = [],
+  items = itemsById,
   intro,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
@@ -164,7 +166,10 @@ export function ChoiceExercise({
   )
   // Arti kata baru terbuka di bawah kalimat soal, jadi pilihan perlu diberi jarak supaya tidak tertimpa.
   const roomy = question.type === 'L03' && openIds.length > 0
-  const word = question.type === 'L10' ? itemsById[question.items[0] ?? ''] : undefined
+  const word =
+    question.type === 'L10'
+      ? (items[question.items[0] ?? ''] ?? itemsById[question.items[0] ?? ''])
+      : undefined
 
   // Suara otomatis diputar saat soal tampil saja. `introducing` bisa berubah sesaat sesudahnya, jadi dibaca
   // lewat ref supaya klip yang sama tidak terdengar dua kali.

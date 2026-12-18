@@ -213,7 +213,12 @@ export function LessonPlayer({
       const item = items[card.itemId]
       return item ? [item.type === 'kana' ? item.jp : item.audioText] : []
     })
-    audioService.preload([...cardTexts, ...textsOf([questions, cards])])
+    const l10Texts = questions.flatMap((q) => {
+      if (q.type !== 'L10' || q.face === 'emoji') return []
+      const audio = items[q.items[0] ?? '']?.audioText
+      return audio ? [audio] : []
+    })
+    audioService.preload([...cardTexts, ...l10Texts, ...textsOf([questions, cards])])
   }, [questions, cards, items])
 
   // Ikuti progres sesi: prioritaskan dan pra-dekode suara soal aktif + 2 soal berikutnya beserta kartunya.
@@ -234,7 +239,13 @@ export function LessonPlayer({
         }
       }
       const nextQuestion = questions[slot.index]
-      if (nextQuestion) windowTexts.push(...textsOf(nextQuestion))
+      if (nextQuestion) {
+        windowTexts.push(...textsOf(nextQuestion))
+        if (nextQuestion.type === 'L10' && nextQuestion.face !== 'emoji') {
+          const audio = items[nextQuestion.items[0] ?? '']?.audioText
+          if (audio) windowTexts.push(audio)
+        }
+      }
     }
     if (windowTexts.length > 0) audioService.preload(windowTexts, { prioritize: true })
   }, [run.entries, run.position, cardSchedule, questions, items])
@@ -662,6 +673,7 @@ export function LessonPlayer({
                         hintIds={hintIds}
                         newIds={newWordIds}
                         openIds={freshWordIds}
+                        items={items}
                         intro={intro}
                       />
                     )}

@@ -899,6 +899,7 @@
   --word-flip-duration: 460ms;
 
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: min(100%, 300px);
   transform-style: preserve-3d;
   transition: transform var(--word-flip-duration) ease-in-out;
@@ -916,6 +917,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
   padding: var(--space-5) var(--space-4) var(--space-3);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -929,6 +932,11 @@
 /* WebKit bisa menggambar sisi terbalik; ganti muka saat kartu terlihat dari samping. */
 .wordFront[aria-hidden='true'] {
   visibility: hidden;
+}
+
+/* Beri ruang horizontal untuk tombol audio (.wordSay) dan label baru (.wordNew) agar teks panjang tidak tertimpa. */
+.wordFrontPadded {
+  padding-inline: calc(var(--tap-min) + var(--space-3));
 }
 
 .wordBack {
@@ -968,14 +976,21 @@
 }
 
 .wordJp {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   font-size: var(--jp-lg);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .wordMeaning {
+  max-width: 100%;
   font-size: var(--type-title);
   font-weight: var(--type-title-weight);
   line-height: var(--type-title-leading);
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
