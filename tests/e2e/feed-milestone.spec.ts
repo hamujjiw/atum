@@ -402,3 +402,39 @@ test('Milestone card: default build without Supabase hides card cleanly', async 
   await expect(page.locator('[data-support-milestone]')).toHaveCount(0)
   expect(errors).toEqual([])
 })
+
+test('Milestone card: closely spaced steps switch to wrapped row without overlap on 360px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await installMilestoneMock(page, {
+    defaultValue: {
+      slug: 'mobile',
+      percent: 10,
+      supportCount: 9,
+      steps: [
+        { key: 'android', positionPct: 3, reached: true },
+        { key: 'iphone', positionPct: 14, reached: false },
+      ],
+    },
+  })
+
+  await page.goto('/feed-atum')
+  const card = page.locator('[data-support-milestone]')
+  await expect(card).toBeVisible()
+  const cardBox = await card.boundingBox()
+  const androidBox = await card.locator('[data-support-step="android"]').boundingBox()
+  const iphoneBox = await card.locator('[data-support-step="iphone"]').boundingBox()
+  expect(cardBox).not.toBeNull()
+  expect(androidBox).not.toBeNull()
+  expect(iphoneBox).not.toBeNull()
+  if (!cardBox || !androidBox || !iphoneBox) return
+
+  const overlapsHorizontally =
+    androidBox.x < iphoneBox.x + iphoneBox.width && iphoneBox.x < androidBox.x + androidBox.width
+  const overlapsVertically =
+    androidBox.y < iphoneBox.y + iphoneBox.height && iphoneBox.y < androidBox.y + androidBox.height
+  expect(overlapsHorizontally && overlapsVertically).toBe(false)
+  expect(androidBox.x).toBeGreaterThanOrEqual(cardBox.x)
+  expect(iphoneBox.x + iphoneBox.width).toBeLessThanOrEqual(cardBox.x + cardBox.width)
+})

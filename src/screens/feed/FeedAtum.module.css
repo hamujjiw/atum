@@ -301,27 +301,54 @@
 }
 
 .milestoneSteps {
-  position: relative;
   min-height: 20px;
 }
 
+.milestoneStepsAligned {
+  position: relative;
+}
+
+.milestoneStepsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
 .milestoneStep {
-  position: absolute;
-  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--color-text-muted);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
   white-space: nowrap;
+}
+
+.milestoneStepsAligned > .milestoneStep {
+  position: absolute;
+  top: 0;
   transform: translateX(-50%);
 }
 
-.milestoneStepStart {
+.milestoneInlineDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+.milestoneInlineDotReached {
+  background: var(--color-done);
+}
+
+.milestoneStepsAligned > .milestoneStepStart {
   left: 0;
   transform: none;
 }
 
-.milestoneStepEnd {
+.milestoneStepsAligned > .milestoneStepEnd {
   right: 0;
   left: auto;
   transform: none;

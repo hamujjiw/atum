@@ -64,6 +64,13 @@ export function FeedAtum() {
   const navigate = useNavigate()
   const { auth, user } = useAppState()
   const milestone = useSupportMilestone('mobile')
+  const sortedStepPositions = milestone
+    ? milestone.steps.map((step) => step.positionPct).sort((a, b) => a - b)
+    : []
+  const stepsAligned = sortedStepPositions.every(
+    (position, index) => index === 0 || position - sortedStepPositions[index - 1]! >= 30,
+  )
+  const hasEndStep = Boolean(milestone?.steps.some((step) => step.positionPct >= 100))
   const fromPreview = Boolean(
     (useLocation().state as { fromPreview?: boolean } | null)?.fromPreview,
   )
@@ -168,7 +175,12 @@ export function FeedAtum() {
                 )
               })}
             </div>
-            <ul className={styles.milestoneSteps}>
+            <ul
+              className={cx(
+                styles.milestoneSteps,
+                stepsAligned ? styles.milestoneStepsAligned : styles.milestoneStepsRow,
+              )}
+            >
               {milestone.steps.map((step) => {
                 const isEnd = step.positionPct >= 100
                 const isStart = step.positionPct <= 0
@@ -177,18 +189,29 @@ export function FeedAtum() {
                     key={step.key}
                     className={cx(
                       styles.milestoneStep,
-                      isStart && styles.milestoneStepStart,
-                      isEnd && styles.milestoneStepEnd,
+                      stepsAligned && isStart && styles.milestoneStepStart,
+                      stepsAligned && isEnd && styles.milestoneStepEnd,
                       step.reached && styles.milestoneStepReached,
                     )}
                     style={
-                      !isStart && !isEnd
-                        ? { left: `clamp(30px, ${step.positionPct}%, calc(100% - 92px))` }
+                      stepsAligned && !isStart && !isEnd
+                        ? {
+                            left: `clamp(30px, ${step.positionPct}%, calc(100% - ${hasEndStep ? 92 : 30}px))`,
+                          }
                         : undefined
                     }
                     data-support-step={step.key}
                     data-reached={String(step.reached)}
                   >
+                    {!stepsAligned && (
+                      <span
+                        className={cx(
+                          styles.milestoneInlineDot,
+                          step.reached && styles.milestoneInlineDotReached,
+                        )}
+                        aria-hidden="true"
+                      />
+                    )}
                     <span>{t.feed.milestone.steps[step.key]}</span>
                     <span className="sr-only">
                       {', '}
