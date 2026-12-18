@@ -9,7 +9,7 @@ interface ProgressBarProps {
   tone?: 'success' | 'primary' | 'gold'
   /** Naikkan angkanya untuk memicu kilau & percikan ujung bar, misalnya setiap jawaban benar. */
   flash?: number
-  /** Jumlah benar beruntun untuk eskalasi visual bar bergaya Duolingo (5+ oranye-emas, 10+ emas berkilau). */
+  /** Jumlah benar beruntun untuk eskalasi visual bilah (5+ oranye-emas, 10+ emas berkilau). */
   combo?: number
   /** Bagian pelajaran yang terpisah; tanpa ini tetap satu bilah. */
   segments?: number
@@ -79,7 +79,6 @@ export function ProgressBar({
         className={cx(styles.fill, styles[effectiveTone], fraction <= 0 && styles.empty)}
         style={{ width: `${widthPct}%` }}
       >
-        <span className={styles.gloss} aria-hidden="true" />
         {level !== 'base' && <span className={styles.sheen} aria-hidden="true" />}
         {flash > 0 && <span key={flash} className={styles.flash} aria-hidden="true" />}
         {level !== 'base' && fraction > 0.04 && (

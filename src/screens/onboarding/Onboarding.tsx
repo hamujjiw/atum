@@ -13,7 +13,7 @@ import styles from './Onboarding.module.css'
 
 const reasons: { value: Reason; icon: IconName }[] = [
   { value: 'budaya', icon: 'star' },
-  { value: 'kerja', icon: 'user' },
+  { value: 'kerja', icon: 'briefcase' },
   { value: 'studi', icon: 'book' },
   { value: 'penasaran', icon: 'eye' },
 ]
