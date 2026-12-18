@@ -146,6 +146,85 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await expect(page.getByText('Sudah diunduh', { exact: true }).first()).toBeVisible()
 })
 
+test('halaman Buku Paw: dikunci per level JLPT terbuka sebagai etalase dan terbuka saat level tercapai', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  const linked = accountState('new')
+  linked.auth = { status: 'linked', provider: 'email', uid: 'user-buku-lock' }
+  linked.user!.displayName = 'Rina'
+  linked.user!.email = 'rina@example.com'
+  // Simulasikan kota tersimpan yang levelnya belum terbuka: harus tetap jatuh ke N5 (Fukuoka).
+  linked.user!.settings.city = 'osaka'
+  await seedAccount(page, linked)
+  await page.goto('/buku-paw')
+  await settled(page)
+  await expectNoHorizontalScroll(page)
+
+  // N5 (Fukuoka & Hiroshima) terbuka penuh untuk akun baru.
+  const n5Tab = page.getByRole('radio', { name: 'N5', exact: true })
+  const n4Tab = page.getByRole('radio', { name: 'N4', exact: true })
+  const n3Tab = page.getByRole('radio', { name: 'N3', exact: true })
+  await expect(n5Tab).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByRole('heading', { name: /terkunci/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+  await page.getByRole('radio', { name: 'Hiroshima', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+  await expect(page.getByRole('link', { name: 'Dengar audio', exact: true }).first()).toBeVisible()
+
+  // N4 & N3 tampil sebagai etalase terkunci: daftar dan kota tetap bisa dilihat, tombol PDF nonaktif, tautan Dengar disembunyikan.
+  await expect(n4Tab).toHaveAttribute('aria-description', 'Buka di N4')
+  await expect(n3Tab).toHaveAttribute('aria-description', 'Buka di N3')
+  await n4Tab.click()
+  await expectNoHorizontalScroll(page)
+  await expect(
+    page.getByRole('heading', { name: 'Buku Paw N4 terkunci', exact: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Okayama', exact: true })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Kobe', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Dengar audio', exact: true })).toHaveCount(0)
+  const lockedPaw49 = page.getByRole('button', {
+    name: 'Buku Paw 49, buka N4 untuk mengunduh',
+    exact: true,
+  })
+  await expect(lockedPaw49).toBeDisabled()
+  await page.getByRole('radio', { name: 'Kobe', exact: true }).click()
+  await expect(
+    page.getByRole('button', { name: 'Buku Paw 73, buka N4 untuk mengunduh', exact: true }),
+  ).toBeDisabled()
+
+  await n3Tab.click()
+  await expect(
+    page.getByRole('heading', { name: 'Buku Paw N3 terkunci', exact: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Buku Paw 97, buka N3 untuk mengunduh', exact: true }),
+  ).toBeDisabled()
+
+  // Setelah N4 terbuka lewat tiket Okayama, N4 (Okayama & Kobe) bisa diunduh sementara N3 tetap terkunci.
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    state.progress.units['tiket-okayama'] = { status: 'completed', testScore: 0.9 }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.reload()
+  await settled(page)
+  await expect(n4Tab).not.toHaveAttribute('aria-description')
+  await expect(n3Tab).toHaveAttribute('aria-description', 'Buka di N3')
+  await n4Tab.click()
+  await expect(page.getByRole('heading', { name: 'Buku Paw N4 terkunci' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+  await page.getByRole('radio', { name: 'Kobe', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+  await n3Tab.click()
+  await expect(
+    page.getByRole('heading', { name: 'Buku Paw N3 terkunci', exact: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(0)
+})
+
 test('halaman dengar publik /dengar/:pawId: terbuka tanpa akun dan muat tanpa gulir samping', async ({
   page,
 }) => {
