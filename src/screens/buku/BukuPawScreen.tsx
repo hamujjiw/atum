@@ -2,6 +2,7 @@ import { CitySignPicker } from '@/components/app/CitySignPicker'
 import pickerStyles from '@/components/app/CollectionPicker.module.css'
 import { FeedNote } from '@/components/app/FeedNote'
 import { FeedSoon } from '@/components/app/FeedSoon'
+import page from '@/components/app/Page.module.css'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
@@ -142,13 +143,14 @@ export function BukuPawScreen() {
 
   return (
     <div className={styles.screen}>
-      <header className={styles.top}>
+      <header className={page.topBar}>
         <IconButton
           icon="chevronLeft"
           label={t.bukuPaw.back}
           onClick={() => (fromHome ? navigate(-1) : navigate('/', { replace: true }))}
         />
-        <h1 className={styles.topTitle}>{t.bukuPaw.title}</h1>
+        <h1 className={page.topTitle}>{t.bukuPaw.title}</h1>
+        <span aria-hidden="true" />
       </header>
 
       <main className={styles.main}>
