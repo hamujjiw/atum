@@ -438,3 +438,62 @@ test.describe('paw-01 EN copy', () => {
     expect(rendered).toEqual(['I am an Indonesian person.', 'I am not an Indonesian person.'])
   })
 })
+
+test('errorReport sanitizes event source and preserves tag within 300 chars; ResetNotice stays unmounted when inactive', async ({
+  page,
+}) => {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/belajar')
+  await expect(page.locator('#root')).not.toBeEmpty()
+
+  await expect(
+    page.getByRole('dialog', { name: 'Kurikulum atum diperbarui', includeHidden: true }),
+  ).toHaveCount(0)
+
+  const results = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { formatClientErrorMessage, formatErrorSource } = await import(
+      served('/src/services/supabase/errorReport.ts')
+    )
+    const origin = 'https://atum.pet'
+    const longMsg = formatClientErrorMessage(
+      'RangeError: '.concat('x'.repeat(400)),
+      'same-origin:App-123.js:12:34',
+    )
+    return {
+      same: formatErrorSource(
+        'https://atum.pet/assets/App-abc.js?token=secret#frag',
+        12,
+        34,
+        origin,
+      ),
+      sameRoot: formatErrorSource('https://atum.pet/', 5, 0, origin),
+      third: formatErrorSource(
+        'https://static.cloudflareinsights.com/beacon.min.js/vcd?x=1',
+        1,
+        99,
+        origin,
+      ),
+      ext: formatErrorSource('safari-web-extension://1111-2222/content.js', 7, 8, origin),
+      masked: formatErrorSource('webkit-masked-url://hidden/', 3, 4, origin),
+      blob: formatErrorSource('blob:https://atum.pet/9999-8888', 2, 1, origin),
+      file: formatErrorSource('file:///Users/secret/app.js', 1, 1, origin),
+      empty: formatErrorSource('', 0, 0, origin),
+      longLen: longMsg.length,
+      longEnds: longMsg.endsWith(' [same-origin:App-123.js:12:34]'),
+    }
+  })
+
+  expect(results).toEqual({
+    same: 'same-origin:App-abc.js:12:34',
+    sameRoot: 'same-origin:index:5',
+    third: 'third-party:static.cloudflareinsights.com:1:99',
+    ext: 'extension',
+    masked: 'masked',
+    blob: 'blob',
+    file: 'unknown',
+    empty: 'unknown',
+    longLen: 300,
+    longEnds: true,
+  })
+})
