@@ -1199,6 +1199,37 @@ test('voicePack: seluruh voice-*.bin <= 520 KB (<= 2 MB SW) dan semua klip index
   expect(classifyVoiceClip('me|おだいじに', 40)).toBe('hiroshima')
 })
 
+test('paw-05..07: drill L06 "Temannya tiga orang." memakai token "三人" utuh di ember fukuoka', () => {
+  type Drill = { key: string; meaning?: { id?: string }; tokens?: string[] }
+  type PawFile = { steps: { exercises: Drill[] }[] }
+  for (const [file, key] of [
+    ['content/paw-05.json', 'two-162-l06'],
+    ['content/paw-06.json', 'one-122-l06'],
+    ['content/paw-07.json', 'three-326-l06'],
+  ] as const) {
+    const paw = JSON.parse(readFileSync(file, 'utf8')) as PawFile
+    const drills = paw.steps
+      .flatMap((step) => step.exercises)
+      .filter((exercise) => exercise.meaning?.id === 'Temannya tiga orang.' && exercise.tokens)
+    expect(
+      drills.map((drill) => drill.key),
+      file,
+    ).toEqual([key])
+    for (const drill of drills) {
+      const tokens = drill.tokens!
+      expect(tokens, `${file}:${drill.key}`).toContain('三人')
+      const hasSplit = tokens.some((token, index) => token === '三' && tokens[index + 1] === '人')
+      expect(hasSplit, `${file}:${drill.key}`).toBe(false)
+    }
+  }
+  const index = JSON.parse(readFileSync('src/assets/voice/index.json', 'utf8')) as {
+    clips: Record<string, [number, number, number]>
+  }
+  const clip = index.clips['三人']
+  expect(clip).toBeTruthy()
+  expect(classifyVoiceClip('三人', clip![0])).toBe('fukuoka')
+})
+
 test('voicePack: build produksi memuat voice-index-*.js langsung tanpa pembungkus vite:preloadError', () => {
   const assetsDir = 'dist/assets'
   if (!existsSync(assetsDir)) return
