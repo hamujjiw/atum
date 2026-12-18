@@ -103,6 +103,15 @@ export function Login() {
     if (Object.keys(next).length > 0) return
     setBusy('form')
     setFailed(null)
+    if (mode === 'daftar' && authService.cloud) {
+      const open = await authService.emailSignupOpen()
+      if (!open) {
+        setBusy(null)
+        setBrake('quota')
+        setEmailOpen(false)
+        return
+      }
+    }
     const result =
       mode === 'daftar'
         ? await authService.signUpWithEmail(name.trim(), email.trim(), password, returnTo)

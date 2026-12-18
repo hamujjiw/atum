@@ -1517,7 +1517,31 @@ test('akun: RPC email_signup_open gagal atau offline tetap terbuka (fail open)',
   await expect(page.getByRole('status')).toHaveCount(0)
 })
 
-test('akun: batas kirim 429 saat daftar dan galat SMTP saat reset sandi ditangani', async ({
+test('akun: kuota dicek ulang saat kirim jika penuh setelah halaman dibuka', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await fakeSupabase(page, [])
+  let open = true
+  let signupCalls = 0
+  await page.route('**/rest/v1/rpc/email_signup_open**', (route) => fulfillJson(route, 200, open))
+  await page.route('**/auth/v1/signup**', (route) => {
+    signupCalls += 1
+    return fulfillJson(route, 200, {})
+  })
+
+  await page.goto('/masuk?mode=daftar')
+  await button(page, LOGIN_COPY.id.emailToggle).click()
+  await page.getByLabel('Nama').fill('Nadia')
+  await page.getByLabel('Email').fill('nadia@contoh.id')
+  await page.getByLabel('Kata sandi', { exact: true }).fill('sandikuat123')
+
+  open = false
+  await button(page, 'Buat akun').click()
+  await expect(page.getByRole('status')).toContainText(LOGIN_COPY.id.full)
+  await expect(page.getByRole('status')).toContainText(LOGIN_COPY.id.reset)
+  expect(signupCalls).toBe(0)
+})
+
+test('akun: batas kirim 429 saat daftar memicu rem dan reset sandi tetap samarkan galat SMTP', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
@@ -1538,6 +1562,7 @@ test('akun: batas kirim 429 saat daftar dan galat SMTP saat reset sandi ditangan
   await expect(page.getByText('Cek emailmu')).toHaveCount(0)
   await expect(page.getByRole('alert')).toContainText(LOGIN_COPY.id.sendFailed)
 
+  // Saat SMTP gagal pada reset sandi, respons tetap sama dengan email tak terdaftar agar akun tidak bisa ditebak.
   await page.route('**/auth/v1/recover**', (route) =>
     fulfillJson(route, 500, {
       code: 'unexpected_failure',
@@ -1549,8 +1574,8 @@ test('akun: batas kirim 429 saat daftar dan galat SMTP saat reset sandi ditangan
   await button(page, 'Lupa kata sandi?').click()
   await page.getByLabel('Email').fill(RINA.email)
   await button(page, 'Kirim tautan').click()
-  await expect(page.getByText('Cek emailmu')).toHaveCount(0)
-  await expect(page.getByRole('alert')).toContainText('Gagal mengirim email sekarang')
+  await expect(page.getByText('Cek emailmu')).toBeVisible()
+  await expect(page.getByRole('alert')).toHaveCount(0)
 })
 
 test('akun: browser dalam aplikasi TikTok menampilkan petunjuk buka di browser utama', async ({

@@ -237,11 +237,9 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       })
       if (!error) return OK
       const result = failure(error)
-      // Selain gangguan jaringan, batas kirim, dan gagal kirim email, hasilnya selalu "terkirim" supaya akun tidak bisa ditebak.
+      // Selain gangguan jaringan dan batas kirim, hasilnya selalu "terkirim" supaya akun tidak bisa ditebak.
       return result.status === 'error' &&
-        (result.error === 'network' ||
-          result.error === 'rateLimited' ||
-          result.error === 'emailUnavailable')
+        (result.error === 'network' || result.error === 'rateLimited')
         ? result
         : OK
     },
