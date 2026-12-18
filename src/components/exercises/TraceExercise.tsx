@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { Jp, Skeleton } from '@/components/ui'
 import { classifyStroke, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
@@ -11,6 +11,9 @@ import styles from './Exercises.module.css'
 const SAMPLES = 24
 const HINT_AFTER_MISSES = 2
 const MISTAKE_LIMIT = 2
+const FAILED_STROKE_MS = 650
+const SHAKE_MS = 250
+const DONE_MS = 300
 
 /** Titik-titik di sepanjang jalur contoh, dari awal ke akhir. */
 function sampleOf(path: SVGPathElement) {
@@ -42,7 +45,11 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
   const refs = useRef<(SVGPathElement | null)[]>([])
   const [done, setDone] = useState(0)
   const [drawn, setDrawn] = useState<Point[] | null>(null)
+  const [failedStroke, setFailedStroke] = useState<Point[] | null>(null)
   const stroke = useRef<Point[] | null>(null)
+  const doneTimer = useRef<number | undefined>(undefined)
+  const shakeTimer = useRef<number | undefined>(undefined)
+  const failedTimer = useRef<number | undefined>(undefined)
   const [misses, setMisses] = useState(0)
   const [mistakes, setMistakes] = useState(0)
   const [wrongOrder, setWrongOrder] = useState(false)
@@ -53,6 +60,14 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
   const hintAfter = startHint ? 1 : HINT_AFTER_MISSES
   const showGuide = !finished && (guided || wrongOrder || misses >= hintAfter)
   const showStart = !finished && (showGuide || startHint)
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(doneTimer.current)
+      window.clearTimeout(shakeTimer.current)
+      window.clearTimeout(failedTimer.current)
+    }
+  }, [])
 
   useLayoutEffect(() => {
     const path = refs.current[done]
@@ -72,6 +87,8 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
   const onDown = (event: PointerEvent<SVGSVGElement>) => {
     if (finished) return
     event.currentTarget.setPointerCapture(event.pointerId)
+    window.clearTimeout(failedTimer.current)
+    setFailedStroke(null)
     stroke.current = [toSvg(event)]
     setDrawn(stroke.current)
   }
@@ -94,14 +111,18 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
     const result = classifyStroke(strokes, done, points)
     if (result === 'match') {
       const next = done + 1
+      window.clearTimeout(failedTimer.current)
+      setFailedStroke(null)
       setDone(next)
       setMisses(0)
       setWrongOrder(false)
-      if (next >= paths.length)
-        window.setTimeout(
+      if (next >= paths.length) {
+        window.clearTimeout(doneTimer.current)
+        doneTimer.current = window.setTimeout(
           () => onDone(guided ? mistakes > MISTAKE_LIMIT : mistakes > 0, orderSlip),
-          300,
+          DONE_MS,
         )
+      }
       return
     }
     // Urutan keliru tidak membuat jawaban salah, tapi goresannya tidak diterima: urutan yang benar langsung ditunjukkan.
@@ -112,8 +133,12 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
       setMisses(misses + 1)
       setMistakes(mistakes + 1)
     }
+    window.clearTimeout(failedTimer.current)
+    setFailedStroke(points)
+    failedTimer.current = window.setTimeout(() => setFailedStroke(null), FAILED_STROKE_MS)
     setShake(true)
-    window.setTimeout(() => setShake(false), 250)
+    window.clearTimeout(shakeTimer.current)
+    shakeTimer.current = window.setTimeout(() => setShake(false), SHAKE_MS)
   }
 
   return (
@@ -148,6 +173,12 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
         {showGuide && paths[done] && <path d={paths[done]} className={styles.traceGuide} />}
         {showStart && start && (
           <circle cx={start.x} cy={start.y} r={5} className={styles.traceStart} />
+        )}
+        {failedStroke && failedStroke.length > 1 && (
+          <polyline
+            points={failedStroke.map((point) => `${point.x},${point.y}`).join(' ')}
+            className={styles.traceFailed}
+          />
         )}
         {drawn && drawn.length > 1 && (
           <polyline

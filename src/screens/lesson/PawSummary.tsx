@@ -44,6 +44,7 @@ export function PawSummary({
             : t.summary.title
       }
       subtitle={t.paw01.wrongAttempts(play.answers.filter((answer) => !answer.correct).length)}
+      showSubtitle
       perfect={play.perfect}
       celebrate={milestone}
       combo={bestCombo(play.answers)}

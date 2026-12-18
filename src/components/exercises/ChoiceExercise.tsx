@@ -39,6 +39,8 @@ interface ChoiceExerciseProps {
   checked: boolean
   selected: string | null
   onSelect: (choice: string) => void
+  /** Dipanggil saat pilihan yang sudah dinilai diketuk untuk menutup umpan balik lebih awal. */
+  onDismiss?: () => void
   autoAudio: boolean
   muteChoiceAudio?: boolean
   hintIds?: string[]
@@ -105,6 +107,7 @@ export function ChoiceExercise({
   checked,
   selected,
   onSelect,
+  onDismiss,
   autoAudio,
   muteChoiceAudio = false,
   hintIds = [],
@@ -199,7 +202,10 @@ export function ChoiceExercise({
   // Pilihan dibacakan saat diketuk. Soal dengar dikecualikan karena suaranya akan membocorkan jawaban,
   // soal tanpa bantuan (`NO_AID`) dan tes JLPT (`muteChoiceAudio`) juga dibisukan.
   const choose = (choice: string) => {
-    if (checked) return
+    if (checked) {
+      onDismiss?.()
+      return
+    }
     const decision = resolveChoiceClickAudio({
       question,
       choice,
@@ -506,6 +512,7 @@ export function ChoiceExercise({
               align="center"
               shortcut={index + 1}
               state={stateOf(choice)}
+              keepEnabled={Boolean(onDismiss)}
               className={cx(styles.pictureCard, won(choice) && styles.win)}
               onClick={() => choose(choice)}
             >
@@ -544,6 +551,7 @@ export function ChoiceExercise({
                 align="center"
                 shortcut={index + 1}
                 state={stateOf(choice)}
+                keepEnabled={Boolean(onDismiss)}
                 lang={jp ? 'ja' : undefined}
                 className={cx(
                   fillGrid ? styles.fillGridChoice : !grid && styles.rowChoice,

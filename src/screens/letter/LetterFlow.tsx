@@ -459,9 +459,18 @@ function Reply({
               enterKeyHint="send"
               readOnly={grade !== null}
               {...kanaInput}
-              onKeyDown={(event) =>
-                event.key === 'Enter' && !event.nativeEvent.isComposing && send()
-              }
+              onKeyDown={(event) => {
+                if (
+                  event.key !== 'Enter' ||
+                  event.repeat ||
+                  event.nativeEvent.isComposing ||
+                  event.nativeEvent.keyCode === 229
+                ) {
+                  return
+                }
+                event.preventDefault()
+                send()
+              }}
             />
             <span className={exerciseStyles.muted}>{t.letters.replyHint}</span>
           </div>

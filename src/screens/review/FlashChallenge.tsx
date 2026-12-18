@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import player from '@/components/player/Player.module.css'
@@ -9,9 +9,15 @@ import {
   FLASH_BONUS_SECONDS,
   FLASH_KEY,
   FLASH_MIN_WORDS,
+  FLASH_REVEAL_MS,
   FLASH_SECONDS,
+  FLASH_WRONG_DISMISS_MS,
+  FLASH_WRONG_REVEAL_MS,
   flashAvailable,
   flashBonus,
+  flashMissedOf,
+  recordFlashMissed,
+  type FlashMissed,
   type FlashScope,
 } from '@/domain/flash'
 import type { ChoiceQuestion } from '@/domain/content'
@@ -29,7 +35,16 @@ import { FlashResult } from './FlashResult'
 import styles from './Flash.module.css'
 
 /** Jeda singkat memperlihatkan benar atau salah sebelum soal berikutnya. */
-const REVEAL_MS = 420
+const REVEAL_MS = FLASH_REVEAL_MS
+const WRONG_REVEAL_MS = FLASH_WRONG_REVEAL_MS
+
+interface Reveal {
+  picked: string
+  correct: boolean
+  at: number
+  /** Sisa waktu yang dibekukan selama umpan balik salah tampil. */
+  frozenLeft: number | null
+}
 
 interface Run {
   deck: ChoiceQuestion[]
@@ -38,6 +53,7 @@ interface Run {
   combo: number
   endAt: number
   answers: { itemId: string; correct: boolean }[]
+  missed: FlashMissed[]
 }
 
 /** Tantangan kilat (tugas 23): 60 detik, soal datang terus, jawaban langsung dinilai tanpa lembar umpan balik. */
@@ -46,8 +62,10 @@ export function FlashChallenge() {
   // Dibuka dari tab Kata atau Ulangan: tutup kembali ke tab asalnya.
   const origin = (useLocation().state as { from?: string } | null)?.from ?? '/ulangan'
   const revealTimer = useRef<number | undefined>(undefined)
+  const revealRef = useRef<Reveal | null>(null)
   const leave = () => {
     window.clearTimeout(revealTimer.current)
+    revealRef.current = null
     audioService.stop()
     navigate(origin)
   }
@@ -59,8 +77,7 @@ export function FlashChallenge() {
   const [scope, setScope] = useState<FlashScope>('recent')
   const [run, setRun] = useState<Run | null>(null)
   const [now, setNow] = useState(() => Date.now())
-  const [picked, setPicked] = useState<string | null>(null)
-  const pickedRef = useRef<string | null>(null)
+  const [reveal, setReveal] = useState<Reveal | null>(null)
   const [bonus, setBonus] = useState(0)
   const [outcome, setOutcome] = useState<FlashOutcome | null>(null)
   const [streakShown, setStreakShown] = useState(false)
@@ -75,7 +92,52 @@ export function FlashChallenge() {
   }, [])
 
   const playing = run !== null && run.deck.length > 0 && outcome === null
-  const left = run ? Math.max(0, run.endAt - now) : FLASH_SECONDS * 1000
+  const actualLeft = run ? Math.max(0, run.endAt - now) : FLASH_SECONDS * 1000
+  const left = reveal?.frozenLeft ?? actualLeft
+  const wrongRevealing = reveal !== null && !reveal.correct
+
+  const advance = (early: boolean) => {
+    if (finishing.current) return
+    const currentReveal = revealRef.current
+    if (!currentReveal) return
+    const nowAtAdvance = Date.now()
+    const skipped =
+      early && !currentReveal.correct
+        ? Math.max(0, WRONG_REVEAL_MS - (nowAtAdvance - currentReveal.at))
+        : 0
+    window.clearTimeout(revealTimer.current)
+    revealRef.current = null
+    if (early) audioService.stop()
+    setReveal(null)
+    setNow(nowAtAdvance)
+    setRun((current) =>
+      current ? { ...current, index: current.index + 1, endAt: current.endAt - skipped } : current,
+    )
+  }
+
+  const dismissWrong = () => {
+    const currentReveal = revealRef.current
+    if (!currentReveal || currentReveal.correct) return
+    if (Date.now() - currentReveal.at < FLASH_WRONG_DISMISS_MS) return
+    advance(true)
+  }
+
+  useEffect(() => {
+    if (!playing || !wrongRevealing) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return
+      if (event.repeat || event.isComposing || event.keyCode === 229 || event.defaultPrevented) {
+        return
+      }
+      if (document.querySelector('dialog[open]')) return
+      const target = event.target as HTMLElement | null
+      if (target?.closest('button, a, input, textarea, select, dialog, [role="dialog"]')) return
+      event.preventDefault()
+      dismissWrong()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
 
   useEffect(() => {
     if (!playing) return
@@ -104,10 +166,11 @@ export function FlashChallenge() {
   }, [playing, deck, index])
 
   useEffect(() => {
-    if (!run || run.deck.length === 0 || outcome || left > 0 || finishing.current) return
+    if (!run || run.deck.length === 0 || outcome || actualLeft > 0 || finishing.current) return
     let alive = true
     finishing.current = true
     window.clearTimeout(revealTimer.current)
+    revealRef.current = null
     audioService.stop()
     audioService.cue('done')
     void progressService
@@ -121,7 +184,7 @@ export function FlashChallenge() {
     return () => {
       alive = false
     }
-  }, [run, outcome, left])
+  }, [run, outcome, actualLeft])
 
   const start = () => {
     const nextDeck = buildFlashDeck(srs.items, itemsById, scope, audioService.hasVoice)
@@ -129,10 +192,10 @@ export function FlashChallenge() {
     window.clearTimeout(revealTimer.current)
     audioService.stop()
     finishing.current = false
-    pickedRef.current = null
+    revealRef.current = null
     setOutcome(null)
     setStreakShown(false)
-    setPicked(null)
+    setReveal(null)
     setBonus(0)
     const started = Date.now()
     setNow(started)
@@ -143,6 +206,7 @@ export function FlashChallenge() {
       combo: 0,
       endAt: started + FLASH_SECONDS * 1000,
       answers: [],
+      missed: [],
     })
   }
 
@@ -157,29 +221,38 @@ export function FlashChallenge() {
   const question = run && run.deck.length > 0 ? run.deck[run.index % run.deck.length] : undefined
 
   const answer = (choice: string) => {
-    if (!run || !question || pickedRef.current !== null || left <= 0) return
-    pickedRef.current = choice
+    if (!run || !question || revealRef.current !== null || finishing.current || actualLeft <= 0) {
+      return
+    }
+    const nowAtPick = Date.now()
+    const remaining = Math.max(0, run.endAt - nowAtPick)
+    if (remaining <= 0) return
     const correct = choice === question.answer
     const combo = correct ? run.combo + 1 : 0
     const extra = correct ? flashBonus(combo) : 0
+    const delayMs = correct ? REVEAL_MS : WRONG_REVEAL_MS
+    const nextReveal: Reveal = {
+      picked: choice,
+      correct,
+      at: nowAtPick,
+      frozenLeft: correct ? null : remaining,
+    }
+    revealRef.current = nextReveal
     window.clearTimeout(revealTimer.current)
     audioService.stop()
     audioService.cue(correct ? 'correct' : 'wrong')
-    setPicked(choice)
+    setReveal(nextReveal)
+    setNow(nowAtPick)
     if (extra) setBonus((count) => count + 1)
     setRun({
       ...run,
       score: run.score + (correct ? 1 : 0),
       combo,
-      endAt: run.endAt + extra * 1000,
+      endAt: run.endAt + extra * 1000 + (correct ? 0 : WRONG_REVEAL_MS),
       answers: [...run.answers, ...question.items.map((itemId) => ({ itemId, correct }))],
+      missed: correct ? run.missed : recordFlashMissed(run.missed, flashMissedOf(question, choice)),
     })
-    revealTimer.current = window.setTimeout(() => {
-      if (finishing.current) return
-      pickedRef.current = null
-      setPicked(null)
-      setRun((current) => (current ? { ...current, index: current.index + 1 } : current))
-    }, REVEAL_MS)
+    revealTimer.current = window.setTimeout(() => advance(false), delayMs)
   }
 
   if (outcome && run) {
@@ -205,6 +278,7 @@ export function FlashChallenge() {
         <FlashResult
           score={run.score}
           outcome={outcome}
+          missed={run.missed}
           actions={
             outcome.streak.increased ? (
               <Button block onClick={() => setStreakShown(true)} autoFocus>
@@ -285,6 +359,13 @@ export function FlashChallenge() {
   }
 
   const seconds = Math.ceil(left / 1000)
+  const onStageClick = wrongRevealing
+    ? (event: MouseEvent<HTMLDivElement>) => {
+        const target = event.target as HTMLElement | null
+        if (target?.closest('button, a, input, textarea, select')) return
+        dismissWrong()
+      }
+    : undefined
   return (
     <div className={cx(player.screen, player.centerExercises, styles.activeScreen)}>
       <div className={player.top}>
@@ -315,19 +396,20 @@ export function FlashChallenge() {
         {run.combo >= 2 && <span className={styles.combo}>{t.lesson.comboLabel(run.combo)}</span>}
       </div>
       <AidContext value={question.bare ? NO_AID : PLACEMENT_AID}>
-        <div key={run.index} className={cx(player.body, styles.fast)}>
+        <div key={run.index} className={cx(player.body, styles.fast)} onClick={onStageClick}>
           <ChoiceExercise
             question={question}
-            checked={picked !== null}
-            selected={picked}
+            checked={reveal !== null}
+            selected={reveal?.picked ?? null}
             onSelect={answer}
+            onDismiss={wrongRevealing ? dismissWrong : undefined}
             muteChoiceAudio
             autoAudio={
               !question.bare &&
               (question.type === 'L02' || question.type === 'L03') &&
               autoAudio &&
               playing &&
-              left > 0
+              actualLeft > 0
             }
           />
         </div>

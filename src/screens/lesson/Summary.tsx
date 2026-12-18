@@ -35,6 +35,8 @@ export interface LearningProgress {
 interface SummaryProps {
   title: string
   subtitle?: string
+  /** Tampilkan `subtitle` meski `learning` aktif dan hasilnya tidak sempurna. */
+  showSubtitle?: boolean
   outcome: Outcome
   stats: SummaryStat[]
   combo?: number
@@ -434,6 +436,7 @@ function LearningGain({ progress }: { progress: LearningProgress }) {
 export function Summary({
   title,
   subtitle,
+  showSubtitle = false,
   outcome,
   stats,
   combo,
@@ -510,7 +513,15 @@ export function Summary({
   useEffect(() => {
     if (!canAdvance) return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Enter' || event.defaultPrevented) return
+      if (
+        event.key !== 'Enter' ||
+        event.repeat ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.defaultPrevented
+      ) {
+        return
+      }
       const active = document.activeElement
       if (
         active &&
@@ -518,6 +529,7 @@ export function Summary({
         active.closest('button, a, input, textarea, select')
       )
         return
+      event.preventDefault()
       setPosition((current) => Math.min(steps.length - 1, current + 1))
     }
     window.addEventListener('keydown', onKeyDown)
@@ -642,7 +654,7 @@ export function Summary({
                 <Icon name="star" size={18} strokeWidth={2.4} />
               </span>
             )}
-            {subtitle && (perfect || !learning) && (
+            {subtitle && (showSubtitle || perfect || !learning) && (
               <p className={cx(styles.muted, styles.rise)} style={delay(scoreAt - 120)}>
                 {subtitle}
               </p>

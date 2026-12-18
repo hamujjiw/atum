@@ -20,6 +20,8 @@ interface MatchExerciseProps {
 
 type Side = 'left' | 'right'
 
+const WRONG_FLASH_MS = 850
+
 export function MatchExercise({
   question,
   showHint = true,
@@ -46,7 +48,7 @@ export function MatchExercise({
   const [fresh, setFresh] = useState<number | null>(null)
   useEffect(() => {
     if (!wrong) return
-    const timer = window.setTimeout(() => setWrong(null), 450)
+    const timer = window.setTimeout(() => setWrong(null), WRONG_FLASH_MS)
     return () => window.clearTimeout(timer)
   }, [wrong])
 

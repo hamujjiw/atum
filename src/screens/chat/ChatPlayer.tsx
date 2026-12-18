@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
 import { useChoiceSizes } from '@/hooks/useLayoutScale'
 import { ListenButton } from '@/components/exercises/ListenButton'
@@ -153,6 +153,20 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
     setPraise(randomPraise())
   }
 
+  const wrongGuard = useRef(false)
+  const wrongChecked = phase === 'checked' && !typing && selected !== turn?.answer
+  useLayoutEffect(() => {
+    if (!wrongChecked) {
+      wrongGuard.current = false
+      return
+    }
+    wrongGuard.current = true
+    const timer = window.setTimeout(() => {
+      wrongGuard.current = false
+    }, 400)
+    return () => window.clearTimeout(timer)
+  }, [wrongChecked])
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (exitOpen || event.isComposing || event.keyCode === 229 || event.defaultPrevented) return
@@ -163,8 +177,10 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
         !target?.isContentEditable &&
         !target?.closest('button, a, textarea, select, dialog, [role="dialog"]')
       ) {
+        if (event.repeat) return
+        event.preventDefault()
         if (phase === 'answering') check()
-        else next()
+        else if (!wrongGuard.current) next()
         return
       }
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return

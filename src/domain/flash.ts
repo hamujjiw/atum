@@ -1,4 +1,5 @@
 import type { ChoiceQuestion, Item } from './content'
+import { isJapaneseChoice } from './exerciseAudio'
 import { inCourse } from './practice'
 import { distractors } from './reviewQuestions'
 import { shuffle } from './shuffle'
@@ -8,6 +9,13 @@ import { exerciseSpelling, learnedKanjiOf } from './exerciseDisplay'
 
 /** Tantangan kilat di tab Ulangan (tugas 23): 60 detik, soal datang terus, skor = jawaban benar. */
 export const FLASH_SECONDS = 60
+/** Jeda singkat memperlihatkan jawaban benar sebelum soal berikutnya. */
+export const FLASH_REVEAL_MS = 420
+/** Jeda lebih panjang untuk jawaban salah supaya koreksi sempat terbaca. */
+export const FLASH_WRONG_REVEAL_MS = 1400
+/** Waktu minimal sebelum ketukan atau tombol boleh menutup umpan balik salah lebih awal. */
+export const FLASH_WRONG_DISMISS_MS = 350
+const FLASH_MISSED_MAX = 30
 /** Setiap kelipatan kombo ini menambah waktu. */
 const FLASH_BONUS_EVERY = 5
 export const FLASH_BONUS_SECONDS = 2
@@ -115,4 +123,55 @@ export function buildFlashDeck(
 /** Detik tambahan setelah jawaban benar yang membuat kombo menjadi `combo`. */
 export function flashBonus(combo: number): number {
   return combo > 0 && combo % FLASH_BONUS_EVERY === 0 ? FLASH_BONUS_SECONDS : 0
+}
+
+export interface FlashMissed {
+  prompt: string
+  picked: string
+  answer: string
+  promptJa?: boolean
+  answerJa?: boolean
+  pickedJa?: boolean
+}
+
+export function flashMissedOf(question: ChoiceQuestion, picked: string): FlashMissed {
+  let prompt: string
+  switch (question.type) {
+    case 'L01':
+    case 'L03':
+      prompt = question.prompt.jp
+      break
+    case 'L02':
+      prompt = question.audioText
+      break
+    case 'L04':
+      prompt = question.prompt.jp || question.prompt.id
+      break
+    case 'L09':
+      prompt = `${question.prompt.before}＿${question.prompt.after}`
+      break
+    case 'L10':
+      prompt = question.answer
+      break
+  }
+  return {
+    prompt,
+    picked,
+    answer: question.answer,
+    promptJa: isJapaneseChoice(prompt),
+    answerJa: isJapaneseChoice(question.answer),
+    pickedJa: isJapaneseChoice(picked),
+  }
+}
+
+export function recordFlashMissed(list: readonly FlashMissed[], entry: FlashMissed): FlashMissed[] {
+  const key = `${entry.prompt}::${entry.answer}`
+  const index = list.findIndex((item) => `${item.prompt}::${item.answer}` === key)
+  if (index !== -1) {
+    const next = list.slice()
+    next[index] = entry
+    return next
+  }
+  if (list.length >= FLASH_MISSED_MAX) return list.slice()
+  return [...list, entry]
 }
