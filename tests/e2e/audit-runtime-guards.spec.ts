@@ -221,6 +221,45 @@ test('runtime: RouteError renders cleanly when a lazy route fails to load', asyn
   await expect(page.getByRole('button', { name: /Kembali ke beranda|Back to home/ })).toBeVisible()
 })
 
+test('runtime: boot retry shows Indonesian copy, error code, and clears app caches on reload', async ({
+  page,
+}) => {
+  let block = true
+  await page.route(/NormalApp/, (route) => (block ? route.abort() : route.continue()))
+  await page.addInitScript(() => {
+    localStorage.setItem('atum:v1', JSON.stringify({ user: { name: 'Rina' } }))
+    sessionStorage.setItem('atum:reload-after-deploy', String(Date.now()))
+  })
+
+  await page.goto('/mulai')
+  await expect(page.getByText('Gagal memuat halaman atum.')).toBeVisible()
+  await expect(page.locator('[data-boot-error-code]')).toHaveAttribute(
+    'data-boot-error-code',
+    /^(chunk|TypeError|unknown)$/,
+  )
+
+  await page.evaluate(async () => {
+    await caches.open('atum-v3-deadbeef')
+    await caches.open('atum-runtime-v1')
+    await caches.open('atum-voice-clips-v1')
+  })
+
+  block = false
+  await page.getByRole('button', { name: 'Muat ulang', exact: true }).click()
+  await expect(page.getByText('Gagal memuat halaman atum.')).toHaveCount(0)
+  await expect(page.locator('button, a').first()).toBeVisible()
+  await expect.poll(() => new URL(page.url()).searchParams.has('_r')).toBe(false)
+
+  const state = await page.evaluate(async () => ({
+    caches: (await caches.keys()).sort(),
+    hasProgress: localStorage.getItem('atum:v1') !== null,
+  }))
+  expect(state.caches).not.toContain('atum-v3-deadbeef')
+  expect(state.caches).not.toContain('atum-runtime-v1')
+  expect(state.caches).toContain('atum-voice-clips-v1')
+  expect(state.hasProgress).toBe(true)
+})
+
 test('guest quota: KanaStage retry blocked after first lesson', async ({ page }) => {
   const state = accountState('new')
   delete state.progress.kana
