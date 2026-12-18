@@ -62,6 +62,14 @@ THROAT_HURTS = L('{throat}が{painful}です', 'Tenggorokan saya sakit.', 'My th
 STOMACH_HURTS = L('{stomach}が{painful}です', 'Perut saya sakit.', 'My stomach hurts.', 'itai')
 EYE_HURTS = L('{eye}が{painful}です', 'Mata saya sakit.', 'My eye hurts.', 'itai')
 FOOT_HURTS = L('{foot}が{painful}です', 'Kaki saya sakit.', 'My foot hurts.', 'itai')
+EAR_HURTS = L('{ear}が{painful}です', 'Telinga saya sakit.', 'My ear hurts.', 'itai')
+BODY_HURTS = L('{body}が{painful}です', 'Badan saya sakit.', 'My body hurts.', 'itai')
+TODAY_HEAD = L('{today}は{head}が{painful}です', 'Hari ini kepala saya sakit.', 'My head hurts today.', 'itai')
+TODAY_THROAT = L('{today}は{throat}が{painful}です', 'Hari ini tenggorokan saya sakit.',
+                 'My throat hurts today.', 'itai')
+TODAY_STOMACH = L('{today}は{stomach}が{painful}です', 'Hari ini perut saya sakit.',
+                  'My stomach hurts today.', 'itai')
+TODAY_EYE = L('{today}は{eye}が{painful}です', 'Hari ini mata saya sakit.', 'My eye hurts today.', 'itai')
 HAVE_FEVER = L('{fever}が{aru-masu}', 'Saya demam.', 'I have a fever.', None)
 DRINK_MED = L('{medicine}を{drink-masu}', 'Saya minum obat.', 'I take medicine.', None)
 BUY_MED = L('{pharmacy}で{medicine}を{buy-mashita}', 'Saya membeli obat di apotek.',
@@ -113,6 +121,14 @@ PAW20 = P.build([
         understand('itai-listen', 'listen', [STOMACH_HURTS], [HEAD_HURTS], [THROAT_HURTS]),
         understand('itai-read', 'read', [EYE_HURTS], [FOOT_HURTS], [HAVE_FEVER]),
         understand('med-read', 'read', [BUY_MED], [DRINK_MED], [HAVE_FEVER]),
+        understand('itai-read-2', 'read', [ASK_WRONG, HAVE_FEVER],
+                   [ASK_WRONG, HEAD_HURTS], [THROAT_HURTS, HAVE_FEVER]),
+        understand('itai-read-3', 'read', [EAR_HURTS, BODY_HURTS],
+                   [EAR_HURTS, FOOT_HURTS], [HEAD_HURTS, BODY_HURTS]),
+        understand('itai-read-4', 'read', [TODAY_HEAD, TODAY_THROAT],
+                   [TODAY_HEAD, TODAY_STOMACH], [HEAD_HURTS, TODAY_THROAT]),
+        understand('itai-read-5', 'read', [TODAY_STOMACH, TODAY_EYE],
+                   [TODAY_STOMACH, TODAY_HEAD], [EYE_HURTS, TODAY_EYE]),
         P.carrier('carrier-me', 'eye', ['eye', 'ear', 'face']),
         P.write('itai-guided', 'itai', '{head}が{painful}です',
                 'Bilang: “Kepala saya sakit.”', 'Say: “My head hurts.”'),

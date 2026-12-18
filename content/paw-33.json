@@ -291,6 +291,106 @@
       ],
       "exercises": [
         {
+          "key": "dir-read-2",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "te-seq",
+              "words": ["east-exit", "leave-te", "left", "turn-te"],
+              "jp": "東口を出て、左にまがってください",
+              "meaning": {
+                "id": "Keluar dari pintu timur, lalu belok kiri.",
+                "en": "Exit the east gate, then turn left."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "left", "turn-te"],
+                "jp": "東口を出て、左にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu belok kiri.",
+                  "en": "Exit the east gate, then turn left."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "right", "turn-te"],
+                "jp": "東口を出て、右にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu belok kanan.",
+                  "en": "Exit the east gate, then turn right."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["traffic-light", "cross-te", "left", "turn-te"],
+                "jp": "しんごうを渡って、左にまがってください",
+                "meaning": {
+                  "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+                  "en": "Cross at the traffic light, then turn left."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "dir-read-3",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "te-seq",
+              "words": ["traffic-light", "cross-te", "right", "turn-te"],
+              "jp": "しんごうを渡って、右にまがってください",
+              "meaning": {
+                "id": "Seberangi lampu lalu lintas, lalu belok kanan.",
+                "en": "Cross at the traffic light, then turn right."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["traffic-light", "cross-te", "right", "turn-te"],
+                "jp": "しんごうを渡って、右にまがってください",
+                "meaning": {
+                  "id": "Seberangi lampu lalu lintas, lalu belok kanan.",
+                  "en": "Cross at the traffic light, then turn right."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["traffic-light", "cross-te", "left", "turn-te"],
+                "jp": "しんごうを渡って、左にまがってください",
+                "meaning": {
+                  "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+                  "en": "Cross at the traffic light, then turn left."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "right", "turn-te"],
+                "jp": "東口を出て、右にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu belok kanan.",
+                  "en": "Exit the east gate, then turn right."
+                }
+              }
+            ]
+          ]
+        },
+        {
           "key": "seq-exit-guided",
           "kind": "write",
           "target": "te-seq",
@@ -513,67 +613,6 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["east-exit"],
-          "jp": "東口",
-          "choices": [
-            {
-              "id": "pintu timur",
-              "en": "east exit"
-            },
-            {
-              "id": "lampu lalu lintas",
-              "en": "traffic light"
-            },
-            {
-              "id": "trem",
-              "en": "streetcar, tram"
-            }
-          ],
-          "answer": 0,
-          "key": "one-26-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["traffic-light", "cross-te", "left", "turn-te"],
-          "trains": "te-seq",
-          "meaning": {
-            "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
-            "en": "Cross at the traffic light, then turn left."
-          },
-          "tokens": ["しんごう", "を", "渡って、", "左", "に", "まがって", "ください"],
-          "distractors": ["だいじょうぶ"],
-          "key": "one-25-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "photo", "take-photo-te"],
-          "trains": "temoii",
-          "meaning": {
-            "id": "Bolehkah saya memotret di sini?",
-            "en": "May I take photos here?"
-          },
-          "tokens": ["ここ", "で", "写真", "を", "とって", "もいいですか"],
-          "distractors": ["大変"],
-          "alternatives": [["写真", "を", "ここ", "で", "とって", "もいいですか"]],
-          "key": "one-39-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["cross-te"],
-          "meaning": {
-            "id": "menyeberang (bentuk て)",
-            "en": "cross (て-form)"
-          },
-          "choices": ["渡って", "まがって", "さわって"],
-          "answer": 0,
-          "key": "one-34-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["traffic-light"],
           "jp": "しんごう",
@@ -592,44 +631,70 @@
             }
           ],
           "answer": 0,
-          "key": "one-35-l03"
+          "key": "one-43-l03"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["leave-te"],
-          "jp": "出て",
+          "type": "L06",
+          "words": ["east-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "meaning": {
+            "id": "Keluar dari pintu timur, lalu belok kanan.",
+            "en": "Exit the east gate, then turn right."
+          },
+          "tokens": ["東口", "を", "出て、", "右", "に", "まがって", "ください"],
+          "distractors": ["大変"],
+          "key": "one-26-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "photo", "take-photo-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya memotret di sini?",
+            "en": "May I take photos here?"
+          },
+          "tokens": ["ここ", "で", "写真", "を", "とって", "もいいですか"],
+          "distractors": ["大変"],
+          "alternatives": [["写真", "を", "ここ", "で", "とって", "もいいですか"]],
+          "key": "one-46-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["cross-te"],
+          "meaning": {
+            "id": "menyeberang (bentuk て)",
+            "en": "cross (て-form)"
+          },
+          "choices": ["渡って", "まがって", "さわって"],
+          "answer": 0,
+          "key": "one-38-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["traffic-light", "cross-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "しんごうを渡って、左にまがってください",
           "choices": [
             {
-              "id": "keluar (bentuk て)",
-              "en": "exit, leave (て-form)"
+              "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+              "en": "Cross at the traffic light, then turn left."
             },
             {
-              "id": "menyeberang (bentuk て)",
-              "en": "cross (て-form)"
+              "id": "Seberangi lampu lalu lintas, lalu belok kanan.",
+              "en": "Cross at the traffic light, then turn right."
             },
             {
-              "id": "sentuh (bentuk て)",
-              "en": "touch (て-form)"
+              "id": "Keluar dari pintu timur, lalu belok kiri.",
+              "en": "Exit the east gate, then turn left."
             }
           ],
           "answer": 0,
-          "key": "one-36-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["here", "enter-te"],
-          "trains": "temoii",
-          "meaning": {
-            "id": "Bolehkah saya masuk ke sini?",
-            "en": "May I enter here?"
-          },
-          "before": "ここに入っ",
-          "after": "ですか",
-          "choices": ["てもいい", "てはいい", "てにいい"],
-          "answer": 0,
-          "key": "one-54-l09"
+          "key": "one-25-l03"
         },
         {
           "kind": "drill",
@@ -651,7 +716,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-63-l03"
+          "key": "one-70-l03"
         },
         {
           "kind": "drill",
@@ -673,7 +738,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-65-l02"
+          "key": "one-72-l02"
         },
         {
           "kind": "drill",
@@ -695,25 +760,25 @@
             }
           ],
           "answer": 0,
-          "key": "one-67-l03"
+          "key": "one-74-l03"
         },
         {
-          "key": "one-72-l05",
+          "key": "one-81-l05",
           "kind": "match",
           "words": ["traffic-light", "leave-te", "turn-te", "cross-te"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["east-exit", "leave-te", "right", "turn-te"],
+          "words": ["traffic-light", "cross-te", "left", "turn-te"],
           "trains": "te-seq",
           "meaning": {
-            "id": "Keluar dari pintu timur, lalu belok kanan.",
-            "en": "Exit the east gate, then turn right."
+            "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+            "en": "Cross at the traffic light, then turn left."
           },
-          "tokens": ["東口", "を", "出て、", "右", "に", "まがって", "ください"],
-          "distractors": ["西"],
-          "key": "one-69-l06"
+          "tokens": ["しんごう", "を", "渡って、", "左", "に", "まがって", "ください"],
+          "distractors": ["南"],
+          "key": "one-76-l06"
         },
         {
           "kind": "drill",
@@ -725,37 +790,7 @@
           },
           "choices": ["西", "東", "南"],
           "answer": 0,
-          "key": "one-64-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["traffic-light", "cross-te", "left", "turn-te"],
-          "trains": "te-seq",
-          "jp": "しんごうを渡って、左にまがってください",
-          "meaning": {
-            "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
-            "en": "Cross at the traffic light, then turn left."
-          },
-          "decoys": [
-            {
-              "id": "timur",
-              "en": "east"
-            }
-          ],
-          "key": "one-71-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["south"],
-          "meaning": {
-            "id": "selatan",
-            "en": "south"
-          },
-          "choices": ["南", "東", "おねがいします"],
-          "answer": 0,
-          "key": "one-66-l04"
+          "key": "one-71-l04"
         },
         {
           "kind": "drill",
@@ -773,7 +808,32 @@
               "en": "south"
             }
           ],
-          "key": "one-70-l06j"
+          "key": "one-77-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["south"],
+          "meaning": {
+            "id": "selatan",
+            "en": "south"
+          },
+          "choices": ["南", "東", "おねがいします"],
+          "answer": 0,
+          "key": "one-73-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["east-exit", "leave-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "meaning": {
+            "id": "Keluar dari pintu timur, lalu belok kiri.",
+            "en": "Exit the east gate, then turn left."
+          },
+          "tokens": ["東口", "を", "出て、", "左", "に", "まがって", "ください"],
+          "distractors": ["だいじょうぶ"],
+          "key": "one-78-l06"
         },
         {
           "kind": "drill",
@@ -785,7 +845,7 @@
           },
           "choices": ["東", "南", "しんごう"],
           "answer": 0,
-          "key": "one-68-l04"
+          "key": "one-75-l04"
         },
         {
           "kind": "drill",
@@ -798,29 +858,29 @@
           },
           "tokens": ["ここ", "に", "座って", "もいいですか"],
           "distractors": ["出て"],
-          "key": "one-82-l06"
+          "key": "one-102-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["cross-te"],
-          "jp": "渡って",
+          "type": "L02",
+          "words": ["east-exit"],
+          "jp": "東口",
           "choices": [
             {
-              "id": "menyeberang (bentuk て)",
-              "en": "cross (て-form)"
+              "id": "pintu timur",
+              "en": "east exit"
             },
             {
-              "id": "belok (bentuk て)",
-              "en": "turn (て-form)"
+              "id": "timur",
+              "en": "east"
             },
             {
-              "id": "sentuh (bentuk て)",
-              "en": "touch (て-form)"
+              "id": "mohon bantuannya, tolong",
+              "en": "please (request)"
             }
           ],
           "answer": 0,
-          "key": "one-73-l03"
+          "key": "one-87-l02"
         }
       ],
       "sessions": [
@@ -884,15 +944,15 @@
             "one-23-l03",
             "one-24-l02",
             "s1-match-1",
-            "one-26-l02",
+            "one-43-l03",
             "seq-exit-guided",
-            "one-25-l06",
+            "one-26-l06",
             "seq-cross-guided",
-            "one-39-l06",
-            "one-34-l04",
-            "one-35-l03",
-            "one-36-l02",
-            "one-54-l09"
+            "dir-read-3",
+            "one-46-l06",
+            "dir-read-2",
+            "one-38-l04",
+            "one-25-l03"
           ]
         },
         {
@@ -902,18 +962,18 @@
             }
           ],
           "exercises": [
-            "one-63-l03",
-            "one-65-l02",
-            "one-67-l03",
-            "one-72-l05",
-            "one-69-l06",
-            "one-64-l04",
-            "one-71-l06j",
-            "one-66-l04",
-            "one-70-l06j",
-            "one-68-l04",
-            "one-82-l06",
-            "one-73-l03"
+            "one-70-l03",
+            "one-72-l02",
+            "one-74-l03",
+            "one-81-l05",
+            "one-76-l06",
+            "one-71-l04",
+            "one-77-l06j",
+            "one-73-l04",
+            "one-78-l06",
+            "one-75-l04",
+            "one-102-l06",
+            "one-87-l02"
           ]
         }
       ]
@@ -940,6 +1000,206 @@
       ],
       "exercises": [
         {
+          "key": "dir-listen",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "te-seq",
+              "words": ["east-exit", "leave-te", "right", "turn-te"],
+              "jp": "東口を出て、右にまがってください",
+              "meaning": {
+                "id": "Keluar dari pintu timur, lalu belok kanan.",
+                "en": "Exit the east gate, then turn right."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "right", "turn-te"],
+                "jp": "東口を出て、右にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu belok kanan.",
+                  "en": "Exit the east gate, then turn right."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "left", "turn-te"],
+                "jp": "東口を出て、左にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu belok kiri.",
+                  "en": "Exit the east gate, then turn left."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["traffic-light", "cross-te", "right", "turn-te"],
+                "jp": "しんごうを渡って、右にまがってください",
+                "meaning": {
+                  "id": "Seberangi lampu lalu lintas, lalu belok kanan.",
+                  "en": "Cross at the traffic light, then turn right."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "dir-read-4",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "te-seq",
+              "words": ["west-exit", "leave-te", "hondori", "go-masu"],
+              "jp": "西口を出て、本通りへ行きます",
+              "meaning": {
+                "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+                "en": "Exit the west gate, then go to Hondōri Street."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["west-exit", "leave-te", "hondori", "go-masu"],
+                "jp": "西口を出て、本通りへ行きます",
+                "meaning": {
+                  "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+                  "en": "Exit the west gate, then go to Hondōri Street."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["west-exit", "leave-te", "right", "turn-te"],
+                "jp": "西口を出て、右にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu barat, lalu belok kanan.",
+                  "en": "Exit the west gate, then turn right."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "hondori", "go-masu"],
+                "jp": "東口を出て、本通りへ行きます",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.",
+                  "en": "Exit the east gate, then go to Hondōri Street."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "dir-read-5",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "te-seq",
+              "words": ["west-exit", "leave-te", "right", "turn-te"],
+              "jp": "西口を出て、右にまがってください",
+              "meaning": {
+                "id": "Keluar dari pintu barat, lalu belok kanan.",
+                "en": "Exit the west gate, then turn right."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["west-exit", "leave-te", "right", "turn-te"],
+                "jp": "西口を出て、右にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu barat, lalu belok kanan.",
+                  "en": "Exit the west gate, then turn right."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["west-exit", "leave-te", "hondori", "go-masu"],
+                "jp": "西口を出て、本通りへ行きます",
+                "meaning": {
+                  "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+                  "en": "Exit the west gate, then go to Hondōri Street."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "right", "turn-te"],
+                "jp": "東口を出て、右にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu belok kanan.",
+                  "en": "Exit the east gate, then turn right."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "dir-read-6",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "te-seq",
+              "words": ["east-exit", "leave-te", "hondori", "go-masu"],
+              "jp": "東口を出て、本通りへ行きます",
+              "meaning": {
+                "id": "Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.",
+                "en": "Exit the east gate, then go to Hondōri Street."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "hondori", "go-masu"],
+                "jp": "東口を出て、本通りへ行きます",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.",
+                  "en": "Exit the east gate, then go to Hondōri Street."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["east-exit", "leave-te", "right", "turn-te"],
+                "jp": "東口を出て、右にまがってください",
+                "meaning": {
+                  "id": "Keluar dari pintu timur, lalu belok kanan.",
+                  "en": "Exit the east gate, then turn right."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-seq",
+                "words": ["west-exit", "leave-te", "hondori", "go-masu"],
+                "jp": "西口を出て、本通りへ行きます",
+                "meaning": {
+                  "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+                  "en": "Exit the west gate, then go to Hondōri Street."
+                }
+              }
+            ]
+          ]
+        },
+        {
           "key": "s2-match-1",
           "kind": "match",
           "words": ["mouth", "middle", "west-exit", "north-exit"]
@@ -964,7 +1224,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-106-l03"
+          "key": "two-126-l03"
         },
         {
           "kind": "drill",
@@ -986,7 +1246,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-108-l02"
+          "key": "two-128-l02"
         },
         {
           "kind": "drill",
@@ -1008,22 +1268,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-110-l03"
+          "key": "two-130-l03"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["turn-te"],
-          "meaning": {
-            "id": "belok (bentuk て)",
-            "en": "turn (て-form)"
-          },
-          "choices": ["まがって", "渡って", "出て"],
-          "answer": 0,
-          "key": "two-114-l04"
-        },
-        {
-          "key": "two-115-l05",
+          "key": "two-135-l05",
           "kind": "match",
           "words": ["mouth", "middle", "west-exit"]
         },
@@ -1037,29 +1285,44 @@
           },
           "choices": ["口", "西口", "南"],
           "answer": 0,
-          "key": "two-107-l04"
+          "key": "two-127-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["west-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "meaning": {
+            "id": "Keluar dari pintu barat, lalu belok kanan.",
+            "en": "Exit the west gate, then turn right."
+          },
+          "tokens": ["西口", "を", "出て、", "右", "に", "まがって", "ください"],
+          "distractors": ["しんごう"],
+          "key": "two-131-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["west"],
-          "jp": "西",
+          "words": ["traffic-light", "cross-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "しんごうを渡って、左にまがってください",
           "choices": [
             {
-              "id": "barat",
-              "en": "west"
+              "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+              "en": "Cross at the traffic light, then turn left."
             },
             {
-              "id": "pintu barat",
-              "en": "west exit"
+              "id": "Seberangi lampu lalu lintas, lalu belok kanan.",
+              "en": "Cross at the traffic light, then turn right."
             },
             {
-              "id": "tepat di tengah",
-              "en": "right in the middle"
+              "id": "Keluar dari pintu timur, lalu belok kiri.",
+              "en": "Exit the east gate, then turn left."
             }
           ],
           "answer": 0,
-          "key": "two-121-l02"
+          "key": "two-137-l02"
         },
         {
           "kind": "drill",
@@ -1071,29 +1334,44 @@
           },
           "choices": ["真ん中", "西口", "東"],
           "answer": 0,
-          "key": "two-109-l04"
+          "key": "two-129-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["traffic-light", "cross-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "meaning": {
+            "id": "Seberangi lampu lalu lintas, lalu belok kanan.",
+            "en": "Cross at the traffic light, then turn right."
+          },
+          "tokens": ["しんごう", "を", "渡って、", "右", "に", "まがって", "ください"],
+          "distractors": ["口"],
+          "key": "two-138-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["south"],
-          "jp": "南",
+          "words": ["east-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "東口を出て、右にまがってください",
           "choices": [
             {
-              "id": "selatan",
-              "en": "south"
+              "id": "Keluar dari pintu timur, lalu belok kanan.",
+              "en": "Exit the east gate, then turn right."
             },
             {
-              "id": "pintu barat",
-              "en": "west exit"
+              "id": "Keluar dari pintu barat, lalu belok kanan.",
+              "en": "Exit the west gate, then turn right."
             },
             {
-              "id": "lampu lalu lintas",
-              "en": "traffic light"
+              "id": "Keluar dari pintu timur, lalu belok kiri.",
+              "en": "Exit the east gate, then turn left."
             }
           ],
           "answer": 0,
-          "key": "two-116-l03"
+          "key": "two-136-l03"
         },
         {
           "kind": "drill",
@@ -1105,44 +1383,29 @@
           },
           "choices": ["西口", "真ん中", "西"],
           "answer": 0,
-          "key": "two-111-l04"
+          "key": "two-134-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["turn-te"],
-          "jp": "まがって",
+          "words": ["leave-te"],
+          "jp": "出て",
           "choices": [
             {
-              "id": "belok (bentuk て)",
-              "en": "turn (て-form)"
+              "id": "keluar (bentuk て)",
+              "en": "exit, leave (て-form)"
             },
             {
               "id": "menyeberang (bentuk て)",
               "en": "cross (て-form)"
             },
             {
-              "id": "keluar (bentuk て)",
-              "en": "exit, leave (て-form)"
+              "id": "sentuh (bentuk て)",
+              "en": "touch (て-form)"
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["here", "name", "write-te"],
-          "trains": "te-form",
-          "meaning": {
-            "id": "Tolong tulis namamu di sini.",
-            "en": "Please write your name here."
-          },
-          "before": "ここに名前を",
-          "after": "ください",
-          "choices": ["かいて", "かきて", "かって"],
-          "answer": 0,
-          "key": "two-133-l09"
+          "key": "two-145-l02"
         },
         {
           "kind": "drill",
@@ -1164,7 +1427,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-139-l03"
+          "key": "two-170-l03"
         },
         {
           "kind": "drill",
@@ -1186,7 +1449,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-140-l02"
+          "key": "two-171-l02"
         },
         {
           "kind": "drill",
@@ -1208,7 +1471,37 @@
             }
           ],
           "answer": 0,
-          "key": "two-142-l03"
+          "key": "two-173-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["traffic-light", "cross-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "jp": "しんごうを渡って、左にまがってください",
+          "meaning": {
+            "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+            "en": "Cross at the traffic light, then turn left."
+          },
+          "decoys": [
+            {
+              "id": "pintu utara",
+              "en": "north exit"
+            }
+          ],
+          "key": "two-175-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["south-exit"],
+          "meaning": {
+            "id": "pintu selatan",
+            "en": "south exit"
+          },
+          "choices": ["南口", "こうさてん", "真ん中"],
+          "answer": 0,
+          "key": "two-172-l04"
         },
         {
           "kind": "drill",
@@ -1221,19 +1514,19 @@
           },
           "tokens": ["この", "ペン", "を", "使って", "もいいですか"],
           "distractors": ["北口"],
-          "key": "two-161-l06"
+          "key": "two-201-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["south-exit"],
+          "words": ["intersection"],
           "meaning": {
-            "id": "pintu selatan",
-            "en": "south exit"
+            "id": "persimpangan",
+            "en": "intersection"
           },
-          "choices": ["南口", "こうさてん", "真ん中"],
+          "choices": ["こうさてん", "南口", "真ん中"],
           "answer": 0,
-          "key": "two-141-l04"
+          "key": "two-174-l04"
         },
         {
           "kind": "drill",
@@ -1251,37 +1544,7 @@
               "en": "intersection"
             }
           ],
-          "key": "two-162-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["intersection"],
-          "meaning": {
-            "id": "persimpangan",
-            "en": "intersection"
-          },
-          "choices": ["こうさてん", "南口", "真ん中"],
-          "answer": 0,
-          "key": "two-143-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["deer", "touch-te"],
-          "trains": "tewa-ikemasen",
-          "jp": "しかにさわってはいけません",
-          "meaning": {
-            "id": "Dilarang menyentuh rusa.",
-            "en": "You must not touch the deer."
-          },
-          "decoys": [
-            {
-              "id": "pintu barat",
-              "en": "west exit"
-            }
-          ],
-          "key": "two-211-l06j"
+          "key": "two-202-l06j"
         },
         {
           "kind": "drill",
@@ -1303,7 +1566,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-185-l03"
+          "key": "two-225-l03"
         },
         {
           "kind": "drill",
@@ -1325,7 +1588,12 @@
             }
           ],
           "answer": 0,
-          "key": "two-187-l02"
+          "key": "two-227-l02"
+        },
+        {
+          "key": "two-232-l05",
+          "kind": "match",
+          "words": ["middle", "west-exit", "north-exit", "south-exit"]
         },
         {
           "kind": "drill",
@@ -1347,38 +1615,75 @@
             "ください"
           ],
           "distractors": ["南口"],
-          "key": "two-188-l06"
-        },
-        {
-          "key": "two-190-l05",
-          "kind": "match",
-          "words": ["middle", "west-exit", "north-exit", "south-exit"]
+          "key": "two-228-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "photo", "take-photo-te"],
-          "trains": "tewa-ikemasen",
+          "words": ["east-exit", "leave-te", "hondori", "go-masu"],
+          "trains": "te-seq",
           "meaning": {
-            "id": "Dilarang memotret di sini.",
-            "en": "You must not take photos here."
+            "id": "Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.",
+            "en": "Exit the east gate, then go to Hondōri Street."
           },
-          "tokens": ["ここ", "で", "写真", "を", "とって", "はいけません"],
-          "distractors": ["口"],
-          "alternatives": [["写真", "を", "ここ", "で", "とって", "はいけません"]],
-          "key": "two-210-l06"
+          "tokens": ["東口", "を", "出て、", "本通り", "へ", "行きます"],
+          "distractors": ["西口"],
+          "key": "two-231-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hondori"],
+          "type": "L06",
+          "words": ["this-n", "book", "borrow-te"],
+          "trains": "temoii",
           "meaning": {
-            "id": "jalan Hondōri",
-            "en": "Hondōri street"
+            "id": "Bolehkah saya meminjam buku ini?",
+            "en": "May I borrow this book?"
           },
-          "choices": ["本通り", "こうさてん", "西口"],
+          "tokens": ["この", "本", "を", "借りて", "もいいですか"],
+          "distractors": ["こうさてん"],
+          "key": "two-249-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["deer", "touch-te"],
+          "trains": "tewa-ikemasen",
+          "jp": "しかにさわってはいけません",
+          "meaning": {
+            "id": "Dilarang menyentuh rusa.",
+            "en": "You must not touch the deer."
+          },
+          "decoys": [
+            {
+              "id": "pintu barat",
+              "en": "west exit"
+            }
+          ],
+          "key": "two-250-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["west-exit", "leave-te", "hondori", "go-masu"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "西口を出て、本通りへ行きます",
+          "choices": [
+            {
+              "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+              "en": "Exit the west gate, then go to Hondōri Street."
+            },
+            {
+              "id": "Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.",
+              "en": "Exit the east gate, then go to Hondōri Street."
+            },
+            {
+              "id": "Keluar dari pintu barat, lalu belok kanan.",
+              "en": "Exit the west gate, then turn right."
+            }
+          ],
           "answer": 0,
-          "key": "two-186-l04"
+          "key": "two-226-l02"
         }
       ],
       "sessions": [
@@ -1389,18 +1694,18 @@
             }
           ],
           "exercises": [
-            "two-106-l03",
-            "two-108-l02",
-            "two-110-l03",
-            "two-114-l04",
-            "two-115-l05",
-            "two-107-l04",
-            "two-121-l02",
-            "two-109-l04",
-            "two-116-l03",
-            "two-111-l04",
-            "two-119-l02",
-            "two-133-l09"
+            "two-126-l03",
+            "two-128-l02",
+            "two-130-l03",
+            "two-135-l05",
+            "two-127-l04",
+            "two-131-l06",
+            "two-137-l02",
+            "two-129-l04",
+            "two-138-l06",
+            "two-136-l03",
+            "two-134-l04",
+            "two-145-l02"
           ]
         },
         {
@@ -1410,15 +1715,15 @@
             }
           ],
           "exercises": [
-            "two-139-l03",
-            "two-140-l02",
-            "two-142-l03",
+            "two-170-l03",
+            "two-171-l02",
+            "two-173-l03",
             "s2-match-1",
-            "two-161-l06",
-            "two-141-l04",
-            "two-162-l06j",
-            "two-143-l04",
-            "two-211-l06j"
+            "two-175-l06j",
+            "two-172-l04",
+            "two-201-l06",
+            "two-174-l04",
+            "two-202-l06j"
           ]
         },
         {
@@ -1428,12 +1733,18 @@
             }
           ],
           "exercises": [
-            "two-185-l03",
-            "two-187-l02",
-            "two-188-l06",
-            "two-190-l05",
-            "two-210-l06",
-            "two-186-l04"
+            "two-225-l03",
+            "two-227-l02",
+            "two-232-l05",
+            "two-228-l06",
+            "dir-read-4",
+            "two-231-l06",
+            "dir-read-5",
+            "two-249-l06",
+            "dir-listen",
+            "two-250-l06j",
+            "two-226-l02",
+            "dir-read-6"
           ]
         }
       ]
@@ -1500,6 +1811,189 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["turn-te"],
+          "jp": "まがって",
+          "choices": [
+            {
+              "id": "belok (bentuk て)",
+              "en": "turn (て-form)"
+            },
+            {
+              "id": "pergi (bentuk て)",
+              "en": "go (て-form)"
+            },
+            {
+              "id": "menyeberang (bentuk て)",
+              "en": "cross (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-274-l02"
+        },
+        {
+          "key": "three-276-l05",
+          "kind": "match",
+          "words": ["leave-te", "turn-te", "cross-te", "west"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["north-exit"],
+          "meaning": {
+            "id": "pintu utara",
+            "en": "north exit"
+          },
+          "choices": ["北口", "本通り", "南口"],
+          "answer": 0,
+          "key": "three-281-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["west-exit", "leave-te", "hondori", "go-masu"],
+          "trains": "te-seq",
+          "meaning": {
+            "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+            "en": "Exit the west gate, then go to Hondōri Street."
+          },
+          "tokens": ["西口", "を", "出て、", "本通り", "へ", "行きます"],
+          "distractors": ["しんごう"],
+          "key": "three-278-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["turn-te"],
+          "meaning": {
+            "id": "belok (bentuk て)",
+            "en": "turn (て-form)"
+          },
+          "choices": ["まがって", "行って", "渡って"],
+          "answer": 0,
+          "key": "three-275-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["east-exit", "leave-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "東口を出て、左にまがってください",
+          "choices": [
+            {
+              "id": "Keluar dari pintu timur, lalu belok kiri.",
+              "en": "Exit the east gate, then turn left."
+            },
+            {
+              "id": "Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.",
+              "en": "Exit the east gate, then go to Hondōri Street."
+            },
+            {
+              "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+              "en": "Cross at the traffic light, then turn left."
+            }
+          ],
+          "answer": 0,
+          "key": "three-277-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["cross-te"],
+          "jp": "渡って",
+          "choices": [
+            {
+              "id": "menyeberang (bentuk て)",
+              "en": "cross (て-form)"
+            },
+            {
+              "id": "pergi (bentuk て)",
+              "en": "go (て-form)"
+            },
+            {
+              "id": "keluar (bentuk て)",
+              "en": "exit, leave (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-273-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hondori"],
+          "meaning": {
+            "id": "jalan Hondōri",
+            "en": "Hondōri street"
+          },
+          "choices": ["本通り", "こうさてん", "西口"],
+          "answer": 0,
+          "key": "three-286-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["west"],
+          "jp": "西",
+          "choices": [
+            {
+              "id": "barat",
+              "en": "west"
+            },
+            {
+              "id": "jalan Hondōri",
+              "en": "Hondōri street"
+            },
+            {
+              "id": "persimpangan",
+              "en": "intersection"
+            }
+          ],
+          "answer": 0,
+          "key": "three-280-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["south"],
+          "jp": "南",
+          "choices": [
+            {
+              "id": "selatan",
+              "en": "south"
+            },
+            {
+              "id": "jalan Hondōri",
+              "en": "Hondōri street"
+            },
+            {
+              "id": "tepat di tengah",
+              "en": "right in the middle"
+            }
+          ],
+          "answer": 0,
+          "key": "three-279-l03"
+        },
+        {
+          "key": "three-321-l05",
+          "kind": "match",
+          "words": ["turn-te", "cross-te", "west", "south"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["go-te"],
+          "meaning": {
+            "id": "pergi (bentuk て)",
+            "en": "go (て-form)"
+          },
+          "choices": ["行って", "渡って", "ひいて"],
+          "answer": 0,
+          "key": "three-322-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["east"],
           "jp": "東",
           "choices": [
@@ -1517,24 +2011,74 @@
             }
           ],
           "answer": 0,
-          "key": "three-235-l02"
+          "key": "three-337-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["straight", "go-te", "intersection", "right", "turn-te"],
+          "trains": "te-seq",
+          "jp": "まっすぐ行って、こうさてんを右にまがってください",
+          "meaning": {
+            "id": "Jalan lurus, lalu di persimpangan belok kanan.",
+            "en": "Go straight, then turn right at the intersection."
+          },
+          "decoys": [
+            {
+              "id": "timur",
+              "en": "east"
+            }
+          ],
+          "key": "three-319-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "book", "use-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya memakai buku ini?",
+            "en": "May I use this book?"
+          },
+          "tokens": ["この", "本", "を", "使って", "もいいですか"],
+          "distractors": ["渡って"],
+          "key": "three-353-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["north-exit"],
+          "words": ["east-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
           "meaning": {
-            "id": "pintu utara",
-            "en": "north exit"
+            "id": "Keluar dari pintu timur, lalu belok kanan.",
+            "en": "Exit the east gate, then turn right."
           },
-          "choices": ["北口", "本通り", "南口"],
+          "choices": [
+            "東口を出て、右にまがってください",
+            "東口を出て、本通りへ行きます",
+            "まっすぐ行って、こうさてんを右にまがってください"
+          ],
           "answer": 0,
-          "key": "three-236-l04"
+          "key": "three-320-l04"
         },
         {
-          "key": "three-237-l05",
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "pen", "borrow-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya meminjam pena ini?",
+            "en": "May I borrow this pen?"
+          },
+          "tokens": ["この", "ペン", "を", "借りて", "もいいですか"],
+          "distractors": ["渡って"],
+          "key": "three-354-l06"
+        },
+        {
+          "key": "three-377-l05",
           "kind": "match",
-          "words": ["leave-te", "turn-te", "cross-te", "west"]
+          "words": ["west", "south", "east", "mouth"]
         },
         {
           "kind": "drill",
@@ -1556,19 +2100,21 @@
             }
           ],
           "answer": 0,
-          "key": "three-239-l02"
+          "key": "three-381-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["go-te"],
+          "type": "L06",
+          "words": ["here", "photo", "take-photo-te"],
+          "trains": "tewa-ikemasen",
           "meaning": {
-            "id": "pergi (bentuk て)",
-            "en": "go (て-form)"
+            "id": "Dilarang memotret di sini.",
+            "en": "You must not take photos here."
           },
-          "choices": ["行って", "渡って", "ひいて"],
-          "answer": 0,
-          "key": "three-240-l04"
+          "tokens": ["ここ", "で", "写真", "を", "とって", "はいけません"],
+          "distractors": ["東口"],
+          "alternatives": [["写真", "を", "ここ", "で", "とって", "はいけません"]],
+          "key": "three-405-l06"
         },
         {
           "kind": "drill",
@@ -1590,162 +2136,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-234-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["west-exit"],
-          "jp": "西口",
-          "choices": [
-            {
-              "id": "pintu barat",
-              "en": "west exit"
-            },
-            {
-              "id": "jalan Hondōri",
-              "en": "Hondōri street"
-            },
-            {
-              "id": "tepat di tengah",
-              "en": "right in the middle"
-            }
-          ],
-          "answer": 0,
-          "key": "three-243-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["south-exit"],
-          "jp": "南口",
-          "choices": [
-            {
-              "id": "pintu selatan",
-              "en": "south exit"
-            },
-            {
-              "id": "jalan Hondōri",
-              "en": "Hondōri street"
-            },
-            {
-              "id": "pintu barat",
-              "en": "west exit"
-            }
-          ],
-          "answer": 0,
-          "key": "three-238-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["north-exit"],
-          "jp": "北口",
-          "choices": [
-            {
-              "id": "pintu utara",
-              "en": "north exit"
-            },
-            {
-              "id": "jalan Hondōri",
-              "en": "Hondōri street"
-            },
-            {
-              "id": "pintu selatan",
-              "en": "south exit"
-            }
-          ],
-          "answer": 0,
-          "key": "three-245-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["go-te"],
-          "jp": "行って",
-          "choices": [
-            {
-              "id": "pergi (bentuk て)",
-              "en": "go (て-form)"
-            },
-            {
-              "id": "menyeberang (bentuk て)",
-              "en": "cross (て-form)"
-            },
-            {
-              "id": "tarik (bentuk て)",
-              "en": "pull (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-242-l03"
-        },
-        {
-          "key": "three-266-l05",
-          "kind": "match",
-          "words": ["turn-te", "cross-te", "west", "south"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["intersection"],
-          "jp": "こうさてん",
-          "choices": [
-            {
-              "id": "persimpangan",
-              "en": "intersection"
-            },
-            {
-              "id": "jalan Hondōri",
-              "en": "Hondōri street"
-            },
-            {
-              "id": "pintu barat",
-              "en": "west exit"
-            }
-          ],
-          "answer": 0,
-          "key": "three-273-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["straight", "go-te", "intersection", "right", "turn-te"],
-          "trains": "te-seq",
-          "jp": "まっすぐ行って、こうさてんを右にまがってください",
-          "meaning": {
-            "id": "Jalan lurus, lalu di persimpangan belok kanan.",
-            "en": "Go straight, then turn right at the intersection."
-          },
-          "decoys": [
-            {
-              "id": "timur",
-              "en": "east"
-            }
-          ],
-          "key": "three-265-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hondori"],
-          "jp": "本通り",
-          "choices": [
-            {
-              "id": "jalan Hondōri",
-              "en": "Hondōri street"
-            },
-            {
-              "id": "persimpangan",
-              "en": "intersection"
-            },
-            {
-              "id": "pintu barat",
-              "en": "west exit"
-            }
-          ],
-          "answer": 0,
-          "key": "three-274-l02"
+          "key": "three-380-l03"
         },
         {
           "kind": "drill",
@@ -1758,103 +2149,7 @@
           },
           "tokens": ["ここ", "に", "入って", "はいけません"],
           "distractors": ["西"],
-          "key": "three-275-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["here", "sit-te"],
-          "trains": "temoii",
-          "choiceTrains": ["temoii", "temoii"],
-          "meaning": {
-            "id": "Bolehkah saya duduk di sini?",
-            "en": "May I sit here?"
-          },
-          "choices": [
-            "ここに座ってもいいですか",
-            "ここに入ってもいいですか",
-            "このペンを使ってもいいですか"
-          ],
-          "answer": 0,
-          "key": "three-287-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "enter-te"],
-          "trains": "temoii",
-          "meaning": {
-            "id": "Bolehkah saya masuk ke sini?",
-            "en": "May I enter here?"
-          },
-          "tokens": ["ここ", "に", "入って", "もいいですか"],
-          "distractors": ["渡って"],
-          "key": "three-276-l06"
-        },
-        {
-          "key": "three-299-l05",
-          "kind": "match",
-          "words": ["west", "south", "east", "mouth"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["no", "dame-na"],
-          "meaning": {
-            "id": "Tidak, tidak boleh.",
-            "en": "No, that is not allowed."
-          },
-          "tokens": ["いいえ、", "だめ", "です"],
-          "distractors": ["出て"],
-          "key": "three-305-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["use-v"],
-          "meaning": {
-            "id": "menggunakan",
-            "en": "to use"
-          },
-          "choices": ["使う", "つかれる", "歌う"],
-          "answer": 0,
-          "key": "three-324-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "door", "push-te"],
-          "meaning": {
-            "id": "Tolong dorong pintu ini.",
-            "en": "Please push this door."
-          },
-          "tokens": ["この", "ドア", "を", "おして", "ください"],
-          "distractors": ["まがって"],
-          "key": "three-306-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["here", "sit-te"],
-          "trains": "temoii",
-          "choiceTrains": ["temoii", "temoii"],
-          "jp": "ここに座ってもいいですか",
-          "choices": [
-            {
-              "id": "Bolehkah saya duduk di sini?",
-              "en": "May I sit here?"
-            },
-            {
-              "id": "Bolehkah saya memakai pena ini?",
-              "en": "May I use this pen?"
-            },
-            {
-              "id": "Bolehkah saya memotret di sini?",
-              "en": "May I take photos here?"
-            }
-          ],
-          "answer": 0,
-          "key": "three-319-l02"
+          "key": "three-406-l06"
         }
       ],
       "sessions": [
@@ -1869,17 +2164,17 @@
           ],
           "exercises": [
             "carrier-east",
-            "three-235-l02",
-            "three-236-l04",
-            "three-237-l05",
+            "three-274-l02",
+            "three-276-l05",
+            "three-281-l04",
+            "three-278-l06",
             "carrier-west",
-            "three-239-l02",
-            "three-240-l04",
-            "three-234-l03",
-            "three-243-l02",
-            "three-238-l03",
-            "three-245-l02",
-            "three-242-l03"
+            "three-275-l04",
+            "three-277-l02",
+            "three-273-l03",
+            "three-286-l04",
+            "three-280-l02",
+            "three-279-l03"
           ]
         },
         {
@@ -1893,14 +2188,14 @@
           ],
           "exercises": [
             "carrier-north",
-            "three-266-l05",
-            "three-273-l02",
+            "three-321-l05",
+            "three-322-l04",
+            "three-337-l02",
+            "three-319-l06j",
             "carrier-south",
-            "three-265-l06j",
-            "three-274-l02",
-            "three-275-l06",
-            "three-287-l04",
-            "three-276-l06"
+            "three-353-l06",
+            "three-320-l04",
+            "three-354-l06"
           ]
         },
         {
@@ -1911,11 +2206,11 @@
           ],
           "exercises": [
             "carrier-mouth",
-            "three-299-l05",
-            "three-305-l06",
-            "three-324-l04",
-            "three-306-l06",
-            "three-319-l02"
+            "three-377-l05",
+            "three-381-l02",
+            "three-405-l06",
+            "three-380-l03",
+            "three-406-l06"
           ]
         }
       ]
@@ -1975,11 +2270,11 @@
             [
               {
                 "pattern": null,
-                "words": ["this-n", "book", "borrow-te"],
-                "jp": "この本を借りてもいいですか",
+                "words": ["here", "photo", "take-photo-te"],
+                "jp": "ここで写真をとってはいけません",
                 "meaning": {
-                  "id": "Bolehkah saya meminjam buku ini?",
-                  "en": "May I borrow this book?"
+                  "id": "Dilarang memotret di sini.",
+                  "en": "You must not take photos here."
                 }
               },
               {
@@ -2044,14 +2339,315 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["borrow-v"],
+          "words": ["traffic-light", "cross-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
           "meaning": {
-            "id": "meminjam",
-            "en": "to borrow"
+            "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+            "en": "Cross at the traffic light, then turn left."
           },
-          "choices": ["借りる", "さわる", "見せる"],
+          "choices": [
+            "しんごうを渡って、左にまがってください",
+            "しんごうを渡って、右にまがってください",
+            "東口を出て、左にまがってください"
+          ],
           "answer": 0,
-          "key": "four-336-l04"
+          "key": "four-443-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["south-exit"],
+          "jp": "南口",
+          "choices": [
+            {
+              "id": "pintu selatan",
+              "en": "south exit"
+            },
+            {
+              "id": "jalan Hondōri",
+              "en": "Hondōri street"
+            },
+            {
+              "id": "pintu barat",
+              "en": "west exit"
+            }
+          ],
+          "answer": 0,
+          "key": "four-429-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["west-exit"],
+          "jp": "西口",
+          "choices": [
+            {
+              "id": "pintu barat",
+              "en": "west exit"
+            },
+            {
+              "id": "jalan Hondōri",
+              "en": "Hondōri street"
+            },
+            {
+              "id": "tepat di tengah",
+              "en": "right in the middle"
+            }
+          ],
+          "answer": 0,
+          "key": "four-430-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["east-exit", "leave-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "meaning": {
+            "id": "Keluar dari pintu timur, lalu belok kiri.",
+            "en": "Exit the east gate, then turn left."
+          },
+          "choices": [
+            "東口を出て、左にまがってください",
+            "東口を出て、本通りへ行きます",
+            "しんごうを渡って、左にまがってください"
+          ],
+          "answer": 0,
+          "key": "four-445-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["go-te"],
+          "jp": "行って",
+          "choices": [
+            {
+              "id": "pergi (bentuk て)",
+              "en": "go (て-form)"
+            },
+            {
+              "id": "menyeberang (bentuk て)",
+              "en": "cross (て-form)"
+            },
+            {
+              "id": "tarik (bentuk て)",
+              "en": "pull (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-433-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["traffic-light", "cross-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "しんごうを渡って、右にまがってください",
+          "choices": [
+            {
+              "id": "Seberangi lampu lalu lintas, lalu belok kanan.",
+              "en": "Cross at the traffic light, then turn right."
+            },
+            {
+              "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
+              "en": "Cross at the traffic light, then turn left."
+            },
+            {
+              "id": "Jalan lurus, lalu di persimpangan belok kanan.",
+              "en": "Go straight, then turn right at the intersection."
+            }
+          ],
+          "answer": 0,
+          "key": "four-432-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["friend", "english-lang", "teach-masu"],
+          "trains": "ni-learn",
+          "meaning": {
+            "id": "Saya mengajar bahasa Inggris kepada teman.",
+            "en": "I teach English to my friend."
+          },
+          "before": "友だち",
+          "after": "えいごをおしえます",
+          "choices": ["に", "を", "が"],
+          "answer": 0,
+          "key": "four-459-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["north-exit"],
+          "jp": "北口",
+          "choices": [
+            {
+              "id": "pintu utara",
+              "en": "north exit"
+            },
+            {
+              "id": "jalan Hondōri",
+              "en": "Hondōri street"
+            },
+            {
+              "id": "pintu selatan",
+              "en": "south exit"
+            }
+          ],
+          "answer": 0,
+          "key": "four-434-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["traffic-light", "cross-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "meaning": {
+            "id": "Seberangi lampu lalu lintas, lalu belok kanan.",
+            "en": "Cross at the traffic light, then turn right."
+          },
+          "choices": [
+            "しんごうを渡って、右にまがってください",
+            "しんごうを渡って、左にまがってください",
+            "まっすぐ行って、こうさてんを右にまがってください"
+          ],
+          "answer": 0,
+          "key": "four-465-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["west-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "西口を出て、右にまがってください",
+          "choices": [
+            {
+              "id": "Keluar dari pintu barat, lalu belok kanan.",
+              "en": "Exit the west gate, then turn right."
+            },
+            {
+              "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+              "en": "Exit the west gate, then go to Hondōri Street."
+            },
+            {
+              "id": "Jalan lurus, lalu di persimpangan belok kanan.",
+              "en": "Go straight, then turn right at the intersection."
+            }
+          ],
+          "answer": 0,
+          "key": "four-474-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["west-exit", "leave-te", "hondori", "go-masu"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "meaning": {
+            "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+            "en": "Exit the west gate, then go to Hondōri Street."
+          },
+          "choices": [
+            "西口を出て、本通りへ行きます",
+            "東口を出て、本通りへ行きます",
+            "西口を出て、右にまがってください"
+          ],
+          "answer": 0,
+          "key": "four-469-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["intersection"],
+          "jp": "こうさてん",
+          "choices": [
+            {
+              "id": "persimpangan",
+              "en": "intersection"
+            },
+            {
+              "id": "jalan Hondōri",
+              "en": "Hondōri street"
+            },
+            {
+              "id": "pintu barat",
+              "en": "west exit"
+            }
+          ],
+          "answer": 0,
+          "key": "four-475-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["east-exit", "leave-te", "hondori", "go-masu"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "meaning": {
+            "id": "Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.",
+            "en": "Exit the east gate, then go to Hondōri Street."
+          },
+          "choices": [
+            "東口を出て、本通りへ行きます",
+            "西口を出て、本通りへ行きます",
+            "東口を出て、左にまがってください"
+          ],
+          "answer": 0,
+          "key": "four-471-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["east-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "東口を出て、右にまがってください",
+          "choices": [
+            "東口を出て、右にまがってください",
+            "東口を出て、本通りへ行きます",
+            "まっすぐ行って、こうさてんを右にまがってください"
+          ],
+          "answer": 0,
+          "key": "four-476-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya masuk ke sini?",
+            "en": "May I enter here?"
+          },
+          "tokens": ["ここ", "に", "入って", "もいいですか"],
+          "distractors": ["渡って"],
+          "key": "four-487-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hondori"],
+          "jp": "本通り",
+          "choices": [
+            {
+              "id": "jalan Hondōri",
+              "en": "Hondōri street"
+            },
+            {
+              "id": "persimpangan",
+              "en": "intersection"
+            },
+            {
+              "id": "pintu barat",
+              "en": "west exit"
+            }
+          ],
+          "answer": 0,
+          "key": "four-478-l02"
         },
         {
           "kind": "drill",
@@ -2066,88 +2662,22 @@
           "after": "名前を書きます",
           "choices": ["で", "を", "が"],
           "answer": 0,
-          "key": "four-340-l09"
+          "key": "four-488-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["east-exit"],
-          "jp": "東口",
-          "choices": ["東口", "本通り", "真ん中"],
-          "answer": 0,
-          "key": "four-363-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["here", "enter-te"],
-          "trains": "temoii",
-          "choiceTrains": ["temoii", "temoii"],
-          "meaning": {
-            "id": "Bolehkah saya masuk ke sini?",
-            "en": "May I enter here?"
-          },
+          "words": ["traffic-light", "cross-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "しんごうを渡って、左にまがってください",
           "choices": [
-            "ここに入ってもいいですか",
-            "ここで写真をとってもいいですか",
-            "ここに座ってもいいですか"
+            "しんごうを渡って、左にまがってください",
+            "しんごうを渡って、右にまがってください",
+            "東口を出て、左にまがってください"
           ],
           "answer": 0,
-          "key": "four-351-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "car", "use-te"],
-          "trains": "tewa-ikemasen",
-          "meaning": {
-            "id": "Dilarang memakai mobil di sini.",
-            "en": "You must not use a car here."
-          },
-          "tokens": ["ここ", "で", "車", "を", "使って", "はいけません"],
-          "distractors": ["西"],
-          "alternatives": [["車", "を", "ここ", "で", "使って", "はいけません"]],
-          "key": "four-353-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yesterday", "hot-past"],
-          "trains": "i-past",
-          "meaning": {
-            "id": "Kemarin panas.",
-            "en": "Yesterday was hot."
-          },
-          "before": "きのうは",
-          "after": "です",
-          "choices": ["あつかった", "あつでした", "あついです"],
-          "answer": 0,
-          "key": "four-354-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["use-masu"],
-          "meaning": {
-            "id": "menggunakan (sopan)",
-            "en": "use (polite)"
-          },
-          "choices": ["使います", "借ります", "おします"],
-          "answer": 0,
-          "key": "four-355-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["deer", "touch-te"],
-          "trains": "tewa-ikemasen",
-          "meaning": {
-            "id": "Dilarang menyentuh rusa.",
-            "en": "You must not touch the deer."
-          },
-          "tokens": ["しか", "に", "さわって", "はいけません"],
-          "distractors": ["出て"],
-          "key": "four-358-l06"
+          "key": "four-479-l02j"
         }
       ],
       "sessions": [
@@ -2157,20 +2687,30 @@
             "mix-listen",
             "seq-transfer",
             "four-match-extra-1",
-            "four-336-l04",
-            "four-340-l09",
-            "four-363-l02j"
+            "four-443-l04",
+            "four-429-l03",
+            "four-430-l02",
+            "four-445-l04",
+            "four-433-l03",
+            "four-432-l02",
+            "four-459-l09",
+            "four-434-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-match-extra-2",
-            "four-351-l04",
-            "four-353-l06",
-            "four-354-l09",
-            "four-355-l04",
-            "four-358-l06"
+            "four-465-l04",
+            "four-474-l02",
+            "four-469-l04",
+            "four-475-l02",
+            "four-471-l04",
+            "four-476-l02j",
+            "four-487-l06",
+            "four-478-l02",
+            "four-488-l09",
+            "four-479-l02j"
           ]
         }
       ]
@@ -2288,69 +2828,87 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["chotto", "wait-te"],
-          "trains": "te-form",
+          "type": "L04",
+          "words": ["west-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
           "meaning": {
-            "id": "Tolong tunggu sebentar.",
-            "en": "Please wait a moment."
+            "id": "Keluar dari pintu barat, lalu belok kanan.",
+            "en": "Exit the west gate, then turn right."
           },
-          "tokens": ["ちょっと", "待って", "ください"],
-          "distractors": ["しんごう"],
-          "key": "palm-366-l06"
+          "choices": [
+            "西口を出て、右にまがってください",
+            "西口を出て、本通りへ行きます",
+            "まっすぐ行って、こうさてんを右にまがってください"
+          ],
+          "answer": 0,
+          "key": "palm-498-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["east-exit", "leave-te", "hondori", "go-masu"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "東口を出て、本通りへ行きます",
+          "choices": [
+            {
+              "id": "Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.",
+              "en": "Exit the east gate, then go to Hondōri Street."
+            },
+            {
+              "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
+              "en": "Exit the west gate, then go to Hondōri Street."
+            },
+            {
+              "id": "Keluar dari pintu timur, lalu belok kiri.",
+              "en": "Exit the east gate, then turn left."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-497-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["no", "dame-na"],
+          "meaning": {
+            "id": "Tidak, tidak boleh.",
+            "en": "No, that is not allowed."
+          },
+          "tokens": ["いいえ、", "だめ", "です"],
+          "distractors": ["出て"],
+          "key": "palm-504-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["traffic-light", "cross-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "しんごうを渡って、右にまがってください",
+          "choices": [
+            "しんごうを渡って、右にまがってください",
+            "しんごうを渡って、左にまがってください",
+            "まっすぐ行って、こうさてんを右にまがってください"
+          ],
+          "answer": 0,
+          "key": "palm-500-l02j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "okonomiyaki", "cheap-kute", "delicious"],
-          "trains": "adj-link",
+          "words": ["yesterday", "hot-past"],
+          "trains": "i-past",
           "meaning": {
-            "id": "Okonomiyaki ini murah dan enak.",
-            "en": "This okonomiyaki is cheap and tasty."
+            "id": "Kemarin panas.",
+            "en": "Yesterday was hot."
           },
-          "before": "このおこのみやきは",
-          "after": "おいしいです",
-          "choices": ["やすくて", "やすいで", "やすで"],
+          "before": "きのうは",
+          "after": "です",
+          "choices": ["あつかった", "あつでした", "あついです"],
           "answer": 0,
-          "key": "palm-368-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["door", "close-te"],
-          "trains": "te-kudasai",
-          "choiceTrains": ["te-kudasai", null],
-          "meaning": {
-            "id": "Tolong tutup pintunya.",
-            "en": "Please close the door."
-          },
-          "choices": ["ドアを閉めてください", "窓を開けてください", "このドアをおしてください"],
-          "answer": 0,
-          "key": "palm-369-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["here", "sit-te"],
-          "trains": "temoii",
-          "choiceTrains": ["temoii", "temoii"],
-          "jp": "ここに座ってもいいですか",
-          "choices": [
-            {
-              "id": "Bolehkah saya duduk di sini?",
-              "en": "May I sit here?"
-            },
-            {
-              "id": "Bolehkah saya memakai pena ini?",
-              "en": "May I use this pen?"
-            },
-            {
-              "id": "Bolehkah saya memotret di sini?",
-              "en": "May I take photos here?"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-370-l03"
+          "key": "palm-506-l09"
         }
       ],
       "sessions": [
@@ -2359,10 +2917,11 @@
           "exercises": [
             "palm-write-te-seq",
             "palm-listen",
-            "palm-366-l06",
-            "palm-368-l09",
-            "palm-369-l04",
-            "palm-370-l03"
+            "palm-498-l04",
+            "palm-497-l02",
+            "palm-504-l06",
+            "palm-500-l02j",
+            "palm-506-l09"
           ]
         }
       ]
@@ -2497,55 +3056,85 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["east-exit", "leave-te", "left", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "東口を出て、左にまがってください",
+          "choices": [
+            "東口を出て、左にまがってください",
+            "東口を出て、本通りへ行きます",
+            "しんごうを渡って、左にまがってください"
+          ],
+          "answer": 0,
+          "key": "review-516-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["west-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
+          "choiceTrains": ["te-seq", "te-seq"],
+          "jp": "西口を出て、右にまがってください",
+          "choices": [
+            "西口を出て、右にまがってください",
+            "西口を出て、本通りへ行きます",
+            "まっすぐ行って、こうさてんを右にまがってください"
+          ],
+          "answer": 0,
+          "key": "review-517-l02j"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
-          "words": ["here", "enter-te"],
+          "words": ["here", "sit-te"],
           "trains": "temoii",
           "choiceTrains": ["temoii", "temoii"],
-          "jp": "ここに入ってもいいですか",
+          "jp": "ここに座ってもいいですか",
           "choices": [
             {
-              "id": "Bolehkah saya masuk ke sini?",
-              "en": "May I enter here?"
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            },
+            {
+              "id": "Bolehkah saya memakai buku ini?",
+              "en": "May I use this book?"
             },
             {
               "id": "Bolehkah saya memotret di sini?",
               "en": "May I take photos here?"
-            },
-            {
-              "id": "Bolehkah saya duduk di sini?",
-              "en": "May I sit here?"
             }
           ],
           "answer": 0,
-          "key": "review-379-l03"
+          "key": "review-521-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "name", "write-te"],
-          "trains": "te-form",
+          "words": ["this-n", "door", "push-te"],
           "meaning": {
-            "id": "Tolong tulis namamu di sini.",
-            "en": "Please write your name here."
+            "id": "Tolong dorong pintu ini.",
+            "en": "Please push this door."
           },
-          "tokens": ["ここ", "に", "名前", "を", "書いて", "ください"],
-          "distractors": ["西"],
-          "alternatives": [["名前", "を", "ここ", "に", "書いて", "ください"]],
-          "key": "review-380-l06"
+          "tokens": ["この", "ドア", "を", "おして", "ください"],
+          "distractors": ["まがって"],
+          "key": "review-522-l06"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "review-match-1",
             "review-write-te-seq",
-            "review-match-2",
             "review-listen",
+            "review-match-1",
+            "review-516-l02j",
+            "review-match-2",
+            "review-517-l02j",
             "review-match-3",
-            "review-379-l03",
+            "review-521-l03",
             "review-match-4",
-            "review-380-l06"
+            "review-522-l06"
           ]
         }
       ]

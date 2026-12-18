@@ -82,6 +82,13 @@ SHOW_TICKET = L('{ticket}を{show-te}ください', 'Tolong perlihatkan tiketnya
 LOOK_HERE = L('{here}を{watch-te}ください', 'Tolong lihat ke sini.', 'Please look here.', 'te-kudasai')
 COME_HERE = L('{here}に{come-te}ください', 'Tolong datang ke sini.', 'Please come here.', 'te-kudasai')
 TAKE_BREAK = L('{chotto}{break-n}を{do-te}ください', 'Silakan istirahat sejenak.', 'Please take a short break.', 'te-kudasai')
+OPEN_DOOR = L('{door}を{open-te}ください', 'Tolong buka pintunya.', 'Please open the door.', 'te-kudasai')
+CLOSE_WINDOW = L('{window}を{close-te}ください', 'Tolong tutup jendelanya.', 'Please close the window.', 'te-kudasai')
+WATCH_TV = L('{tv}を{watch-te}ください', 'Tolong tonton televisinya.', 'Please watch the TV.', 'te-kudasai')
+SHOW_MAP = L('{map}を{show-te}ください', 'Tolong perlihatkan petanya.', 'Please show the map.', 'te-kudasai')
+WATCH_MAP = L('{map}を{watch-te}ください', 'Tolong lihat petanya.', 'Please look at the map.', 'te-kudasai')
+SHOW_BOOK = L('{book}を{show-te}ください', 'Tolong perlihatkan bukunya.', 'Please show the book.', 'te-kudasai')
+WATCH_BOOK = L('{book}を{watch-te}ください', 'Tolong lihat bukunya.', 'Please look at the book.', 'te-kudasai')
 
 WAIT_MOMENT = L('{chotto}{wait-te}ください', 'Tolong tunggu sebentar.', 'Please wait a moment.', 'te-form')
 SIT_HERE = L('{here}に{sit-te}ください', 'Silakan duduk di sini.', 'Please sit here.', 'te-form')
@@ -89,6 +96,7 @@ STAND_UP = L('{here}に{stand-te}ください', 'Tolong berdiri di sini.', 'Plea
 WRITE_NAME = L('{here}に{name}を{write-te}ください', 'Tolong tulis namamu di sini.', 'Please write your name here.', 'te-form')
 READ_BOOK = L('{this-n}{sentence-n}を{read-te}ください', 'Tolong baca kalimat ini.', 'Please read this sentence.', 'te-form')
 CALL_TAXI = L('{taxi}を{call-te}ください', 'Tolong panggilkan taksi.', 'Please call a taxi.', 'te-form')
+WAIT_TAXI = L('{taxi}を{wait-te}ください', 'Tolong tunggu taksinya.', 'Please wait for the taxi.', 'te-form')
 HURRY_PLEASE = L('{hurry-te}ください', 'Tolong cepat sedikit.', 'Please hurry.', 'te-form')
 
 HELP_LUGGAGE = L('{chotto}{help-te}ください', 'Tolong bantu sebentar.', 'Please help me a moment.', 'te-kudasai')
@@ -129,6 +137,16 @@ PAW23 = P.build([
     ], [
         understand('g2-listen', 'listen', [CLOSE_DOOR], [OPEN_WINDOW], [TURN_ON_TV]),
         understand('g2-read', 'read', [SHOW_TICKET], [LOOK_HERE], [COME_HERE]),
+        understand('g2-read-2', 'read', [OPEN_DOOR, CLOSE_WINDOW],
+                   [OPEN_DOOR, CLOSE_DOOR], [OPEN_WINDOW, CLOSE_WINDOW]),
+        understand('g2-read-3', 'read', [TURN_ON_TV, WATCH_TV],
+                   [TURN_ON_TV, OPEN_DOOR], [OPEN_WINDOW, WATCH_TV]),
+        understand('g2-read-4', 'read', [LOOK_HERE, COME_HERE],
+                   [LOOK_HERE, OPEN_DOOR], [CLOSE_DOOR, COME_HERE]),
+        understand('g2-read-5', 'read', [SHOW_MAP, WATCH_MAP],
+                   [SHOW_MAP, SHOW_TICKET], [LOOK_HERE, WATCH_MAP]),
+        understand('g2-read-6', 'read', [SHOW_BOOK, WATCH_BOOK],
+                   [SHOW_BOOK, SHOW_MAP], [WATCH_MAP, WATCH_BOOK]),
         P.carrier('carrier-ima', 'now-t', ['now-t', 'today', 'yesterday']),
         P.carrier('carrier-yasumu', 'rest-v', ['rest-v', 'break-n', 'sleep-v']),
         P.write('open-guided', 'te-kudasai', '{window}を{open-te}ください',
@@ -149,6 +167,11 @@ PAW23 = P.build([
         understand('g1-listen', 'listen', [WAIT_MOMENT], [SIT_HERE], [STAND_UP]),
         understand('g1-read', 'read', [WRITE_NAME], [READ_BOOK], [CALL_TAXI]),
         understand('g1-turnoff', 'read', [TURN_OFF_TV], [HURRY_PLEASE], [SIT_HERE]),
+        understand('g1-read-2', 'read', [SIT_HERE], [STAND_UP], [WAIT_MOMENT]),
+        understand('g1-read-3', 'read', [STAND_UP], [SIT_HERE], [WAIT_MOMENT]),
+        understand('g1-read-4', 'read', [HURRY_PLEASE], [WAIT_MOMENT], [SIT_HERE]),
+        understand('g1-read-5', 'read', [CALL_TAXI], [WAIT_TAXI], [WAIT_MOMENT]),
+        understand('g1-read-6', 'read', [WAIT_TAXI], [CALL_TAXI], [HURRY_PLEASE]),
         P.carrier('carrier-iri', 'way-in', ['way-in', 'way-out', 'station']),
         P.carrier('carrier-de', 'way-out', ['way-out', 'way-in', 'station']),
         P.write('wait-guided', 'te-kudasai', '{chotto}{wait-te}ください',

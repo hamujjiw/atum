@@ -77,6 +77,10 @@ TALKING_TEACHER = L('{teacher}と{japanese-lang}で{talk-te-imasu}', 'Saya sedan
                     'I am talking in Japanese with the teacher.', 'te-imasu')
 PREP_TRAVEL = L('{travel}の{prep-n}をしています', 'Saya sedang menyiapkan perjalanan.',
                 'I am preparing for the trip.', 'te-imasu')
+NOW_MAG = L('{now-t}{magazine}を{read-te-imasu}', 'Sekarang saya sedang membaca majalah.',
+            'I am reading a magazine now.', 'te-imasu')
+NOW_EMAIL = L('{now-t}{email}を{write-te-imasu}', 'Sekarang saya sedang menulis email.',
+              'I am writing an email now.', 'te-imasu')
 
 LIVE_TOWN = L('{self}は{this-n}{town}に{live-te-imasu}', 'Saya tinggal di kota ini.',
               'I live in this town.', 'te-state')
@@ -99,6 +103,10 @@ KNOW_STATION = L('{this-n}{station}の{near}を{know-te-imasu}', 'Saya tahu daer
                  'I know the area near this station.', 'shitte')
 DONT_KNOW_NAME = L('{that-n}{person}の{name}を{not-know}', 'Saya tidak tahu nama orang itu.',
                    'I do not know that person’s name.', 'shitte')
+KNOW_NAME = L('{that-n}{person}の{name}を{know-te-imasu}', 'Saya tahu nama orang itu.',
+              'I know that person’s name.', 'shitte')
+DONT_KNOW_SHOP = L('{that-n}{bookstore}を{not-know}', 'Saya tidak tahu toko buku itu.',
+                   'I do not know that bookstore.', 'shitte')
 
 GROUPS = {
     'reading': ['letter', 'newspaper', 'magazine', 'manga', 'bookstore', 'email'],
@@ -120,6 +128,14 @@ PAW25 = P.build([
         understand('prog-listen', 'listen', [WRITING_LETTER], [READING_NEWS], [RAIN_FALLING]),
         understand('prog-read', 'read', [READING_MANGA], [WAITING_STATION], [WRITING_EMAIL]),
         understand('weather-read', 'read', [SNOW_FALLING], [TALKING_TEACHER], [EATING_LUNCH]),
+        understand('prog-read-2', 'read', [READING_NEWS, WAITING_STATION],
+                   [READING_NEWS, WRITING_LETTER], [DRINKING_TEA, WAITING_STATION]),
+        understand('prog-read-3', 'read', [READING_MAG, WRITING_EMAIL],
+                   [READING_MAG, WRITING_LETTER], [EATING_LUNCH, WRITING_EMAIL]),
+        understand('prog-read-4', 'read', [TALKING_TEACHER, PREP_TRAVEL],
+                   [TALKING_TEACHER, WRITING_LETTER], [EATING_LUNCH, PREP_TRAVEL]),
+        understand('prog-read-5', 'read', [NOW_MAG], [READING_MAG], [WRITING_LETTER]),
+        understand('prog-read-6', 'read', [NOW_EMAIL], [WRITING_EMAIL], [WRITING_LETTER]),
         P.carrier('carrier-kaku', 'write-v', ['write-v', 'read-v', 'listen-v']),
         P.carrier('carrier-yomu', 'read-v', ['read-v', 'write-v', 'watch-v']),
         P.write('prog-write-guided', 'te-imasu', '[{now-t}]{letter}を{write-te-imasu}',
@@ -139,6 +155,10 @@ PAW25 = P.build([
     ], [
         understand('state-listen', 'listen', [LIVE_TOWN], [HAVE_DICT], [WEAR_SHIRT]),
         understand('state-read', 'read', [WEAR_GLASSES], [BROTHER_MARRIED], [HAVE_UMBRELLA]),
+        understand('state-read-2', 'read', [HAVE_DICT, HAVE_UMBRELLA],
+                   [HAVE_DICT, WEAR_SHIRT], [WEAR_GLASSES, HAVE_UMBRELLA]),
+        understand('state-read-3', 'read', [BROTHER_MARRIED, LIVE_TOWN],
+                   [BROTHER_MARRIED, WEAR_SHIRT], [WEAR_GLASSES, LIVE_TOWN]),
         P.write('state-live-guided', 'te-state', '[{self}は]{this-n}{town}に{live-te-imasu}',
                 'Bilang: “Saya tinggal di kota ini.”', 'Say: “I live in this town.”'),
         P.write('state-glasses-guided', 'te-state', '{teacher}は{glasses}を{glasses-te-imasu}',
@@ -154,6 +174,9 @@ PAW25 = P.build([
         understand('know-listen', 'listen', [ASK_KNOW_SHOP, NO_DONT_KNOW],
                    [ASK_KNOW_SHOP, YES_KNOW], [DONT_KNOW_NAME]),
         understand('know-read', 'read', [KNOW_STATION], [DONT_KNOW_NAME], [PREP_TRAVEL]),
+        understand('know-read-2', 'read', [DONT_KNOW_NAME], [KNOW_NAME], [DONT_KNOW_SHOP]),
+        understand('know-read-3', 'read', [KNOW_NAME], [DONT_KNOW_NAME], [ASK_KNOW_SHOP]),
+        understand('know-read-4', 'read', [DONT_KNOW_SHOP], [ASK_KNOW_SHOP], [KNOW_NAME]),
         P.write('know-yes-guided', 'shitte', '{yes}{know-te-imasu}',
                 'Jawab ya, kamu tahu.', 'Answer yes, you know.'),
         P.write('know-no-guided', 'shitte', '{no}{not-know}',

@@ -115,6 +115,8 @@ PAW36 = P.build([
     ], [
         understand('tr-listen', 'listen', [ASK_IF_RAIN, TARA_RAIN_HOME], [TARA_OKAYAMA], [TARA_AIRPORT]),
         understand('tr-read', 'read', [TARA_STATION], [TARA_FREE_GO], [TARA_EAT_GO]),
+        understand('tr-read-2', 'read', [TARA_EAT_GO, TARA_AIRPORT],
+                   [TARA_EAT_GO, TARA_STATION], [TARA_OKAYAMA, TARA_AIRPORT]),
         P.carrier('carrier-hi', 'fire-n', ['fire-n', 'water', 'tree']),
         P.carrier('carrier-tsuchi', 'soil-n', ['soil-n', 'mountain', 'river']),
         P.write('tr-okayama-guided', 'tara-cond', '{okayama}に{arrive-tara}{contact-masu}[ね]',
@@ -134,6 +136,8 @@ PAW36 = P.build([
     ], [
         understand('tm-listen', 'listen', [ASK_IF_RAIN, TEMO_RAIN_GO], [TEMO_EXPENSIVE], [TEMO_KANJI]),
         understand('tm-read', 'read', [TEMO_TIRED], [TEMO_COLD], [FIRE_SOIL]),
+        understand('tm-read-2', 'read', [TEMO_COLD, TEMO_TIRED],
+                   [TEMO_COLD, TEMO_RAIN_GO], [TEMO_KANJI, TEMO_TIRED]),
         P.write('tm-rain-guided', 'temo-conc', [f'{{rain}}が{{rain-temo}}{{okayama}}{p}{{go-masu}}' for p in ('へ', 'に')],
                 'Bilang: “Walaupun hujan, saya tetap pergi ke Okayama.”',
                 'Say: “Even if it rains, I will go to Okayama.”'),
@@ -150,6 +154,8 @@ PAW36 = P.build([
     ], [
         understand('by-listen', 'listen', [BYE_FAREWELL], [BYE_MEMORY], [BYE_DREAM]),
         understand('by-read', 'read', [BYE_THANKS], [BYE_CONTACT], [BYE_FIRE_SAFE]),
+        understand('by-read-2', 'read', [BYE_DREAM, BYE_FAREWELL],
+                   [BYE_DREAM, BYE_MEMORY], [BYE_THANKS, BYE_FAREWELL]),
         P.write('by-dream-guided', 'hiroshima-bye', '{okayama}で{new}{dream-n}のために{effort-masu}',
                 'Bilang: “Di Okayama saya akan berusaha untuk mimpi baru.”',
                 'Say: “In Okayama I will do my best for a new dream.”'),
