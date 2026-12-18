@@ -77,7 +77,7 @@ export function JlptRoute() {
 
 const LATSOL_ICONS: Record<LatsolType, IconName> = {
   kosakata: 'cards',
-  tatabahasa: 'pattern',
+  tatabahasa: 'puzzle',
   membaca: 'book',
   mendengar: 'headphones',
 }

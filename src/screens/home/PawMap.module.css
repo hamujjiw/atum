@@ -1,5 +1,5 @@
 .levelExamLabel {
-  composes: glass from '../../styles/Jlpt.module.css';
+  composes: matte from '../../styles/Jlpt.module.css';
 
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-pill);
@@ -751,17 +751,21 @@
 }
 
 .levelExamNode {
-  composes: glass from '../../styles/Jlpt.module.css';
+  composes: matte from '../../styles/Jlpt.module.css';
 }
 
 .examNode.levelExamNode {
-  background: var(--jlpt-glass-background);
-  box-shadow: var(--shadow-jlpt-glass-raised);
+  background: var(--color-done-soft);
+  box-shadow: 0 var(--button-depth) 0 var(--color-done-border);
   color: var(--color-done-strong);
 }
 
+.examNode.levelExamNode::after {
+  display: none;
+}
+
 .examNode.levelExamNode:active {
-  box-shadow: var(--shadow-jlpt-glass);
+  box-shadow: none;
   transform: translateY(var(--button-depth));
 }
 

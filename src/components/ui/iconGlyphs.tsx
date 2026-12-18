@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
  * isian diberi garis tepi sewarna. Siluet Atum menyatukan telinga ke bentuk objek, bukan menempelkan paw.
  * Tanda sederhana (centang, silang, panah) tetap berupa garis tebal.
  */
-const SOFT = 0.4
+const SOFT = 0.62
 const EDGE = 1.4
 
 /** Bentuk terisi; lubang di dalamnya ditulis sebagai sub-jalur (aturan evenodd). */
@@ -44,9 +44,10 @@ export const glyphs = {
   flame: siluet(flamePath),
   wallet: (
     <>
-      <path d="M19 7H6a3 3 0 0 1 0-6h12v6M4 5v13a3 3 0 0 0 3 3h13V7" />
-      <path d="M20 11h-5v6h5" />
-      <circle cx="16.5" cy="14" r=".7" fill="currentColor" stroke="none" />
+      {siluet('M5.8 4.4h11.6a1.8 1.8 0 0 1 1.8 1.8v2.2H4.2V6A1.6 1.6 0 0 1 5.8 4.4z', true)}
+      {fill(
+        'M5.6 7.8h13a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-2.2 2.2h-13a2.4 2.4 0 0 1-2.4-2.4V10.2a2.4 2.4 0 0 1 2.4-2.4zM14.4 12.2a1.6 1.6 0 0 0 0 3.2h4.2v-3.2z',
+      )}
     </>
   ),
   clock: (
@@ -106,8 +107,21 @@ export const glyphs = {
       {siluet('M8 10l2 1.5L12 10l2 1.5 2-1.5v6H8z', true)}
     </>
   ),
-  user: siluet(
-    'M4 10V4.5Q4 3.5 5 4l4 3q3-1 6 0l4-3q1-.5 1 .5V10q1 2 1 4c0 5-4 7-9 7S3 19 3 14q0-2 1-4zM7.8 12.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM16.2 12.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z',
+  briefcase: (
+    <>
+      {line('M8.5 7.6V5.8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.8', true)}
+      {fill(
+        'M4.8 8.2h14.4a2.2 2.2 0 0 1 2.2 2.2v7.6a2.2 2.2 0 0 1-2.2 2.2H4.8a2.2 2.2 0 0 1-2.2-2.2v-7.6a2.2 2.2 0 0 1 2.2-2.2zM9.6 12.4h4.8v2.2H9.6z',
+      )}
+    </>
+  ),
+  user: (
+    <path
+      d="M4 10V4.5Q4 3.5 5 4l4 3q3-1 6 0l4-3q1-.5 1 .5V10q1 2 1 4c0 5-4 7-9 7S3 19 3 14q0-2 1-4zM8.2 12.3a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM15.8 12.3a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9z"
+      fill="currentColor"
+      fillRule="evenodd"
+      stroke="none"
+    />
   ),
   settings: (
     <>

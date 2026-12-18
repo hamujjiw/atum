@@ -41,17 +41,6 @@
     background 280ms ease;
 }
 
-/* Strip highlight 3D glossy melengkung di sisi atas fill (khas Duolingo). */
-.gloss {
-  position: absolute;
-  top: 3px;
-  inset-inline: 7px;
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-on-color) 34%, transparent);
-  pointer-events: none;
-}
-
 /* Sapuan kilau diagonal aktif saat kombo memanas (5+ dan 10+). */
 .sheen {
   position: absolute;
@@ -179,23 +168,19 @@
   min-width: 0;
 }
 
-.empty .gloss {
-  opacity: 0;
-}
-
 .success {
-  background: linear-gradient(180deg, var(--color-success-light), var(--color-success));
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-success-dark) 35%, transparent);
+  background: var(--color-success);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-success-dark) 30%, transparent);
 }
 
 .primary {
-  background: linear-gradient(180deg, var(--color-primary-light), var(--color-primary));
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-primary-dark) 35%, transparent);
+  background: var(--color-primary);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-primary-dark) 32%, transparent);
 }
 
 .gold {
-  background: linear-gradient(180deg, var(--color-done-light), var(--color-done));
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-done-edge) 40%, transparent);
+  background: var(--color-done);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-done-edge) 34%, transparent);
 }
 
 /* Kombo 5–9: oranye-emas hangat penuh energi. */

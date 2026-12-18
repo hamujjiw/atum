@@ -28,7 +28,7 @@ const SIM_LEVELS: SimulationLevel[] = ['N5', 'N4', 'N3', 'N2']
 
 const LATSOL_ICONS: Record<LatsolType, IconName> = {
   kosakata: 'cards',
-  tatabahasa: 'pattern',
+  tatabahasa: 'puzzle',
   membaca: 'book',
   mendengar: 'headphones',
 }

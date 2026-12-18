@@ -171,7 +171,7 @@ export function Placement() {
       perfect={result?.perfect}
       detail={t.placement.cityScore(correct, exam.questions.length)}
       highlight={
-        <span className={`${jlpt.glass} ${styles.level}`}>{t.placement.levels[city.level]}</span>
+        <span className={`${jlpt.matte} ${styles.level}`}>{t.placement.levels[city.level]}</span>
       }
     >
       {handoff}
