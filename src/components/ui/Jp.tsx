@@ -31,7 +31,8 @@ export function Jp({
   return (
     <Tag
       lang="ja"
-      className={cx(glyph ? styles.glyph : styles[size], className)}
+      translate="no"
+      className={cx(glyph ? styles.glyph : styles[size], 'notranslate', className)}
       style={glyph ? ({ ...style, '--glyph-chars': chars } as CSSProperties) : style}
     >
       {typeof children === 'string' ? <KanjiRuby text={children} /> : children}

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from './base.ts'
+import { accountState, seedAccount } from './accounts.ts'
 import { initialState } from '../../src/services/local/store.ts'
 
 // Tes bahasa bawaan: tanpa pemasangan atum:lang otomatis.
@@ -52,4 +53,24 @@ test('slide 2 /kenalan mode Inggris menampilkan みず dan water tanpa romaji', 
   await expect(page.getByText('みず', { exact: true })).toBeVisible()
   await expect(page.getByText('water', { exact: true })).toBeVisible()
   await expect(page.getByText(/mizu/i)).toHaveCount(0)
+})
+
+test('halaman dan papan kana menonaktifkan terjemahan otomatis browser', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('atum:lang', 'id'))
+  await seedAccount(page, accountState('new'))
+  await page.goto('/kana')
+
+  await expect(page.locator('html')).toHaveAttribute('translate', 'no')
+  await expect(page.locator('html')).toHaveClass(/\bnotranslate\b/)
+  await expect(page.locator('meta[name="google"]')).toHaveAttribute('content', 'notranslate')
+
+  const kana = page.locator('button span[lang="ja"]', { hasText: 'そ' }).first()
+  await expect(kana).toHaveAttribute('translate', 'no')
+  await expect(kana).toHaveClass(/\bnotranslate\b/)
+
+  for (const romaji of ['so', 'to', 'no']) {
+    const label = page.locator('button span[lang="ja-Latn"]', { hasText: romaji }).first()
+    await expect(label).toHaveAttribute('translate', 'no')
+    await expect(label).toHaveClass(/\bnotranslate\b/)
+  }
 })

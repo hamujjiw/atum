@@ -258,7 +258,15 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                   <Jp glyph className={styles.kana}>
                     {cell.kana}
                   </Jp>
-                  {showRomaji && <span className={styles.romaji}>{cell.romaji}</span>}
+                  {showRomaji && (
+                    <span
+                      lang="ja-Latn"
+                      translate="no"
+                      className={cx(styles.romaji, 'notranslate')}
+                    >
+                      {cell.romaji}
+                    </span>
+                  )}
                   {level(cell.id) > 0 && (
                     <Mastery level={level(cell.id)} size={18} className={styles.cellPaw} />
                   )}
@@ -290,7 +298,15 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                 </Jp>
               </button>
               <span className={styles.sheetText}>
-                {showRomaji && <span className={styles.sheetRomaji}>{open.romaji}</span>}
+                {showRomaji && (
+                  <span
+                    lang="ja-Latn"
+                    translate="no"
+                    className={cx(styles.sheetRomaji, 'notranslate')}
+                  >
+                    {open.romaji}
+                  </span>
+                )}
                 <span className={styles.sheetLevel}>
                   {openLevel > 0 && (
                     <Mastery level={openLevel} size={20} className={styles.cellPaw} />
@@ -310,7 +326,11 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                   <span className={styles.exampleText}>
                     <HintText text={example.jp} hints={false} className={styles.exampleJp} />
                     <span>{example.meaning}</span>
-                    {showRomaji && <span className={page.micro}>{example.romaji}</span>}
+                    {showRomaji && (
+                      <span lang="ja-Latn" translate="no" className={cx(page.micro, 'notranslate')}>
+                        {example.romaji}
+                      </span>
+                    )}
                   </span>
                   <Icon name="volume" size={20} className={styles.exampleIcon} />
                 </button>
