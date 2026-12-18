@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import type { SetId } from '@/domain/costume'
 import { DEFAULT_MASCOT, type MascotId } from '@/domain/mascot'
 import { normalizeLook, type CatLook } from '@/domain/catLook'
@@ -15,7 +16,8 @@ export function useWear(): SetId | null {
 
 /** Penampilan kucing pengguna: corak, warna, mata, dan bentuk. */
 export function useCatLook(): CatLook {
-  return normalizeLook(useAppState().user?.settings.look)
+  const look = useAppState().user?.settings.look
+  return useMemo(() => normalizeLook(look), [look])
 }
 
 /** Nama kucing pengguna: pilihannya sendiri, atau nama karakternya. */

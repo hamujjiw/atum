@@ -6,7 +6,13 @@ import { progressService } from '@/services'
 import { t } from '@/strings'
 
 function subscribeOverlay(listener: () => void) {
-  const observer = new MutationObserver(listener)
+  const observer = new MutationObserver((records) => {
+    if (
+      records.some((record) => !(record.target instanceof Element) || !record.target.closest('svg'))
+    ) {
+      listener()
+    }
+  })
   observer.observe(document.body, {
     subtree: true,
     childList: true,
@@ -22,8 +28,13 @@ const hasOverlay = () => document.querySelector('[data-overlay-open]') !== null
 export function ResetNotice() {
   const { user } = useAppState()
   const splashDone = useSplashDone()
+  if (!user?.settings.resetNotice || !splashDone) return null
+  return <ResetNoticeDialog />
+}
+
+function ResetNoticeDialog() {
   const overlayOpen = useSyncExternalStore(subscribeOverlay, hasOverlay, () => false)
-  const open = Boolean(user?.settings.resetNotice) && splashDone && !overlayOpen
+  const open = !overlayOpen
   const close = () => void progressService.updateSettings({ resetNotice: undefined })
   return (
     <Modal
@@ -31,7 +42,7 @@ export function ResetNotice() {
       onClose={close}
       showClose={false}
       title={t.resetNotice.title}
-      illustration={<Cat mood="happy" size={110} label="" />}
+      illustration={open ? <Cat mood="happy" size={110} label="" /> : undefined}
       actions={
         <Button block onClick={close}>
           {t.resetNotice.action}
