@@ -13,7 +13,7 @@ import { useGuestGate } from '@/hooks/useGuestGate'
 import { AidContext, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
-import { itemsById, kanaTable, kanaTexts } from '@/services/local/contentService'
+import { itemsById, kanaItemsById, kanaTable, kanaTexts } from '@/services/local/contentService'
 import type { FlashOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { HabitScreen } from '../lesson/Summary'
@@ -143,7 +143,7 @@ function KanaFlashSession({ script }: { script: string | undefined }) {
     const nextDeck =
       parsed === 'kanji'
         ? buildKanjiFlashDeck(itemsById, srs.items)
-        : buildKanaFlashDeck(kanaTable, parsed, srs.items, itemsById, audioService.hasLetter)
+        : buildKanaFlashDeck(kanaTable, parsed, srs.items, kanaItemsById, audioService.hasLetter)
     if (nextDeck.length === 0) return
     window.clearTimeout(revealTimer.current)
     audioService.stop()
