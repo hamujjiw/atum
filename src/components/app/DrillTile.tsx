@@ -7,11 +7,13 @@ export function DrillTile({
   icon,
   title,
   locked,
+  tourTarget,
   onClick,
 }: {
   icon: IconName
   title: string
   locked?: string
+  tourTarget?: string
   onClick: () => void
 }) {
   return (
@@ -20,6 +22,7 @@ export function DrillTile({
       variant="ghost"
       disabled={locked !== undefined}
       className={styles.tile}
+      data-tour={tourTarget}
       aria-label={locked ? `${title}, ${locked}` : undefined}
       onClick={onClick}
     >

@@ -5,6 +5,7 @@ import { expectNoHorizontalScroll } from './helpers.ts'
 const ID_STEPS = [
   { target: 'map', title: 'Jejak Paw' },
   { target: 'city', title: 'Papan Kota' },
+  { target: 'buku-paw', title: 'Buku Paw' },
   { target: 'shop', title: 'Toko Koban' },
   { target: 'tab-review', title: 'Ulangan & JLPT' },
   { target: 'tab-kana', title: 'Huruf & Kanji' },
@@ -56,7 +57,7 @@ for (const [label, width, height] of [
   ['HP 360x640', 360, 640],
   ['Desktop 1280x800', 1280, 800],
 ] as const) {
-  test(`tur pengenalan: ${ID_STEPS.length} langkah pengguna baru di ${label} lalu tidak muncul lagi`, async ({
+  test(`tur pengenalan: ${ID_STEPS.length + 1} langkah pengguna baru di ${label} lalu tidak muncul lagi`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height })
@@ -67,6 +68,7 @@ for (const [label, width, height] of [
     await page.getByRole('button', { name: 'Jelajahi Fukuoka', exact: true }).click()
     await expect(page).toHaveURL(/\/belajar$/)
 
+    const total = ID_STEPS.length + 1
     const dialog = page.getByRole('dialog', { name: ID_STEPS[0].title })
     await expect(dialog).toBeVisible()
     await expect(dialog.getByRole('button', { name: 'Kembali', exact: true })).toHaveCount(0)
@@ -75,9 +77,7 @@ for (const [label, width, height] of [
       const step = ID_STEPS[index]!
       const card = page.getByRole('dialog', { name: step.title })
       await expect(card).toBeVisible()
-      await expect(
-        card.getByText(`${index + 1} / ${ID_STEPS.length}`, { exact: true }),
-      ).toBeVisible()
+      await expect(card.getByText(`${index + 1} / ${total}`, { exact: true })).toBeVisible()
       const spotlight = page.locator(`[data-tour-spotlight="${step.target}"]`)
       await expect(spotlight).toBeVisible()
       if (step.target === 'map' && width < 1024) {
@@ -99,9 +99,18 @@ for (const [label, width, height] of [
         await expect(card).toBeVisible()
       }
 
-      const nextName = index === ID_STEPS.length - 1 ? 'Mulai belajar' : 'Lanjut'
-      await card.getByRole('button', { name: nextName, exact: true }).click()
+      await card.getByRole('button', { name: 'Lanjut', exact: true }).click()
     }
+
+    // Langkah terakhir: ajakan pasang PWA tampil untuk semua browser yang belum terpasang.
+    const installCard = page.getByRole('dialog', { name: 'Pasang di layar utama' })
+    await expect(installCard).toBeVisible()
+    await expect(installCard.getByText(`${total} / ${total}`, { exact: true })).toBeVisible()
+    await expect(
+      installCard.getByRole('button', { name: 'Lihat cara pasang', exact: true }),
+    ).toBeVisible()
+    await expectCardFitsViewport(page, width, height)
+    await installCard.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
 
     await expect(page.locator('[data-tour-card]')).toHaveCount(0)
     expect(await tourSeen(page)).toBe(true)
@@ -180,26 +189,29 @@ for (const [label, width, height] of [
   ['HP 375x660', 375, 660],
   ['Desktop 1280x800', 1280, 800],
 ] as const) {
-  test(`tur gerbang kana: ${KANA_STEPS.length} langkah di /kana (${label}) lalu tidak muncul lagi di /belajar`, async ({
+  test(`tur gerbang kana: ${KANA_STEPS.length + 1} langkah di /kana (${label}) lalu tidak muncul lagi di /belajar`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height })
     await seedAccount(page, firstTimeState(true, false))
     await page.goto('/kana')
 
+    const total = KANA_STEPS.length + 1
     for (let index = 0; index < KANA_STEPS.length; index += 1) {
       const step = KANA_STEPS[index]!
       const card = page.getByRole('dialog', { name: step.title })
       await expect(card).toBeVisible()
-      await expect(
-        card.getByText(`${index + 1} / ${KANA_STEPS.length}`, { exact: true }),
-      ).toBeVisible()
+      await expect(card.getByText(`${index + 1} / ${total}`, { exact: true })).toBeVisible()
       await expect(page.locator(`[data-tour-spotlight="${step.target}"]`)).toBeVisible()
       await expectCardFitsViewport(page, width, height)
-
-      const nextName = index === KANA_STEPS.length - 1 ? 'Mulai belajar' : 'Lanjut'
-      await card.getByRole('button', { name: nextName, exact: true }).click()
+      await card.getByRole('button', { name: 'Lanjut', exact: true }).click()
     }
+
+    const installCard = page.getByRole('dialog', { name: 'Pasang di layar utama' })
+    await expect(installCard).toBeVisible()
+    await expect(installCard.getByText(`${total} / ${total}`, { exact: true })).toBeVisible()
+    await expectCardFitsViewport(page, width, height)
+    await installCard.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
 
     await expect(page.locator('[data-tour-card]')).toHaveCount(0)
     expect(await tourSeen(page)).toBe(true)
@@ -360,7 +372,7 @@ test('tur pengenalan: Safari iOS menampilkan langkah Pasang di layar utama di /b
   await expect(homePage.locator('[data-tour-spotlight]')).toHaveCount(0)
   await expectCardFitsViewport(homePage, 375, 660)
 
-  await installCard.getByRole('button', { name: 'Pasang sekarang', exact: true }).click()
+  await installCard.getByRole('button', { name: 'Lihat cara pasang', exact: true }).click()
   const sheet = homePage.getByRole('dialog', { name: 'Pasang atum di iPhone' })
   await expect(sheet).toBeVisible()
   await expect(sheet).toContainText('Tambah ke Layar Utama')
@@ -399,4 +411,92 @@ test('tur pengenalan: Safari iOS menampilkan langkah Pasang di layar utama di /b
   await expect(kanaPage.locator('[data-tour-card]')).toHaveCount(0)
   expect(await tourSeen(kanaPage)).toBe(true)
   await kanaContext.close()
+})
+
+test('tur pengenalan: menyembunyikan langkah pasang saat sudah berjalan sebagai PWA standalone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.addInitScript(() => {
+    const original = window.matchMedia.bind(window)
+    window.matchMedia = (query: string) =>
+      query === '(display-mode: standalone)'
+        ? ({
+            matches: true,
+            media: query,
+            onchange: null,
+            addListener: () => {},
+            removeListener: () => {},
+            addEventListener: () => {},
+            removeEventListener: () => {},
+            dispatchEvent: () => false,
+          } as MediaQueryList)
+        : original(query)
+  })
+  await seedAccount(page, firstTimeState(true))
+  await page.goto('/belajar')
+
+  for (let index = 0; index < ID_STEPS.length; index += 1) {
+    const card = page.getByRole('dialog', { name: ID_STEPS[index]!.title })
+    await expect(card).toBeVisible()
+    await expect(card.getByText(`${index + 1} / ${ID_STEPS.length}`, { exact: true })).toBeVisible()
+    const nextName = index === ID_STEPS.length - 1 ? 'Mulai belajar' : 'Lanjut'
+    await card.getByRole('button', { name: nextName, exact: true }).click()
+  }
+
+  await expect(page.getByRole('dialog', { name: 'Pasang di layar utama' })).toHaveCount(0)
+  await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+  expect(await tourSeen(page)).toBe(true)
+})
+
+test('tur pengenalan: browser dalam aplikasi (TikTok/IG) dan browser biasa menampilkan panduan pasang yang sesuai', async ({
+  browser,
+}) => {
+  const cases = [
+    {
+      label: 'TikTok iOS',
+      ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 musical_ly_36.0.0',
+      sheetTitle: 'Buka di Safari untuk memasang',
+      expectedText: 'Buka di Safari',
+    },
+    {
+      label: 'Instagram Android',
+      ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Mobile Safari/537.36 Instagram 345.0.0',
+      sheetTitle: 'Buka di Chrome untuk memasang',
+      expectedText: 'Buka di Chrome',
+    },
+    {
+      label: 'Browser biasa',
+      ua: undefined,
+      sheetTitle: 'Pasang atum dari browser',
+      expectedText: 'Instal aplikasi',
+    },
+  ] as const
+
+  for (const item of cases) {
+    const context = await browser.newContext({
+      viewport: { width: 375, height: 660 },
+      ...(item.ua ? { userAgent: item.ua } : {}),
+    })
+    const page = await context.newPage()
+    await page.addInitScript(() => localStorage.setItem('atum:lang', 'id'))
+    await seedAccount(page, firstTimeState(true))
+    await page.goto('/belajar')
+
+    for (let index = 0; index < ID_STEPS.length; index += 1) {
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    }
+
+    const installCard = page.getByRole('dialog', { name: 'Pasang di layar utama' })
+    await expect(installCard, item.label).toBeVisible()
+    await installCard.getByRole('button', { name: 'Lihat cara pasang', exact: true }).click()
+    const sheet = page.getByRole('dialog', { name: item.sheetTitle })
+    await expect(sheet, item.label).toBeVisible()
+    await expect(sheet).toContainText(item.expectedText)
+    await expectNoHorizontalScroll(page)
+    await sheet.getByRole('button', { name: 'Mengerti', exact: true }).click()
+    await expect(sheet).toBeHidden()
+    await expect(page.locator('[data-tour-card]')).toHaveCount(0)
+    await context.close()
+  }
 })

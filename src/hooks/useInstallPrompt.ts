@@ -7,6 +7,9 @@ export interface BeforeInstallPromptEvent extends Event {
 }
 
 export type InstallMode = 'prompt' | 'ios' | null
+export type InstallGuide = 'ios' | 'iosOther' | 'inAppIos' | 'inApp' | 'browser'
+
+type InstallSnapshot = 'installed' | 'prompt' | InstallGuide
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null
 let installed = false
@@ -23,14 +26,28 @@ function isStandalone(): boolean {
   return nav.standalone === true || window.matchMedia('(display-mode: standalone)').matches
 }
 
-function isIosSafari(): boolean {
+function isIos(): boolean {
   if (typeof navigator === 'undefined') return false
   const ua = navigator.userAgent
-  const ios =
+  return (
     /iPhone|iPad|iPod/i.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  if (!ios) return false
-  return /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser/i.test(ua)
+  )
+}
+
+function isInAppBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false
+  return /TikTok|BytedanceWebview|musical_ly|Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp|Barcelona|MicroMessenger|Snapchat/i.test(
+    navigator.userAgent,
+  )
+}
+
+function isIosSafari(): boolean {
+  if (!isIos() || isInAppBrowser()) return false
+  return (
+    /Safari/i.test(navigator.userAgent) &&
+    !/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser/i.test(navigator.userAgent)
+  )
 }
 
 function ensureListeners() {
@@ -68,12 +85,14 @@ function subscribe(listener: () => void) {
   }
 }
 
-function getSnapshot(): InstallMode {
+function getSnapshot(): InstallSnapshot {
   ensureListeners()
-  if (installed || isStandalone()) return null
+  if (installed || isStandalone()) return 'installed'
   if (deferredPrompt) return 'prompt'
+  if (isInAppBrowser()) return isIos() ? 'inAppIos' : 'inApp'
   if (isIosSafari()) return 'ios'
-  return null
+  if (isIos()) return 'iosOther'
+  return 'browser'
 }
 
 async function triggerInstall(): Promise<boolean> {
@@ -97,13 +116,26 @@ async function triggerInstall(): Promise<boolean> {
   return false
 }
 
+/** Pasang pendengar `beforeinstallprompt` sedini mungkin di `main.tsx` sebelum rute utama selesai dimuat. */
+export function initInstallPrompt() {
+  ensureListeners()
+}
+
 ensureListeners()
 
 /**
- * Status pemasangan PWA. Mengembalikan `'prompt'` saat browser memicu `beforeinstallprompt`,
- * `'ios'` di Safari iOS yang belum terpasang, atau `null` bila tidak didukung atau sudah terpasang.
+ * Status pemasangan PWA. `mode` tetap `'prompt'`, `'ios'`, atau `null` (untuk tombol di Profil/Pengaturan),
+ * sementara `installed` dan `guide` dipakai tur agar semua browser yang belum memasang mendapat panduan yang pas.
  */
-export function useInstallPrompt() {
-  const mode = useSyncExternalStore(subscribe, getSnapshot, () => null)
-  return { mode, install: triggerInstall }
+export function useInstallPrompt(): {
+  mode: InstallMode
+  installed: boolean
+  guide: InstallGuide
+  install: () => Promise<boolean>
+} {
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, () => 'browser' as const)
+  const mode: InstallMode = snapshot === 'prompt' || snapshot === 'ios' ? snapshot : null
+  const guide: InstallGuide =
+    snapshot === 'installed' || snapshot === 'prompt' ? 'browser' : snapshot
+  return { mode, installed: snapshot === 'installed', guide, install: triggerInstall }
 }

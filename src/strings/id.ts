@@ -2068,6 +2068,27 @@ export const t = {
       'Ketuk tombol Bagikan di bagian bawah Safari.',
       'Pilih "Tambah ke Layar Utama", lalu ketuk Tambah.',
     ],
+    installIosOtherSteps: [
+      'Ketuk tombol Bagikan di bilah browser.',
+      'Pilih "Tambah ke Layar Utama", lalu ketuk Tambah.',
+    ],
+    installInAppIosTitle: 'Buka di Safari untuk memasang',
+    installInAppIosSteps: [
+      'Ketuk ikon titik tiga (•••) atau Bagikan di pojok layar.',
+      'Pilih "Buka di browser" atau "Buka di Safari".',
+      'Di Safari, ketuk Bagikan lalu pilih "Tambah ke Layar Utama".',
+    ],
+    installInAppTitle: 'Buka di Chrome untuk memasang',
+    installInAppSteps: [
+      'Ketuk ikon titik tiga (⋮) di pojok kanan atas.',
+      'Pilih "Buka di browser" atau "Buka di Chrome".',
+      'Di Chrome, buka menu lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".',
+    ],
+    installBrowserTitle: 'Pasang atum dari browser',
+    installBrowserSteps: [
+      'Buka menu browser (ikon titik tiga ⋮ atau ikon pasang di bilah alamat).',
+      'Pilih "Instal aplikasi" atau "Tambahkan ke layar utama".',
+    ],
     installIosDone: 'Mengerti',
     on: 'Aktif',
     off: 'Nonaktif',
@@ -2722,7 +2743,10 @@ export const t = {
     installStep: {
       title: 'Pasang di layar utama',
       body: 'Buka atum langsung dari layar utama seperti aplikasi.',
+      inAppBody:
+        'Buka atum di Safari atau Chrome agar bisa dipasang di layar utama seperti aplikasi.',
       action: 'Pasang sekarang',
+      guideAction: 'Lihat cara pasang',
     },
     steps: [
       {
@@ -2732,6 +2756,10 @@ export const t = {
       {
         title: 'Papan Kota',
         body: 'Ketuk untuk lihat rute belajar atau pindah kota.',
+      },
+      {
+        title: 'Buku Paw',
+        body: 'Unduh PDF rangkuman gratis tiap bab lengkap dengan audio belajar.',
       },
       {
         title: 'Toko Koban',
@@ -2765,7 +2793,7 @@ export const t = {
       },
       {
         title: 'Peta Kota',
-        body: 'Rute kota Jepang terbuka di sini setelah Kana selesai.',
+        body: 'Rute kota Jepang dan Buku Paw PDF terbuka di sini setelah Kana selesai.',
       },
       {
         title: 'Ulangan & JLPT',

@@ -469,6 +469,7 @@ function HomeMap() {
               <DrillTile
                 icon="book"
                 title={t.bukuPaw.title}
+                tourTarget="buku-paw"
                 onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
               />
             </DrillGrid>

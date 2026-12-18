@@ -2044,6 +2044,27 @@ export const t: Strings = {
       'Tap the Share button at the bottom of Safari.',
       'Choose "Add to Home Screen", then tap Add.',
     ],
+    installIosOtherSteps: [
+      'Tap the Share button in the browser bar.',
+      'Choose "Add to Home Screen", then tap Add.',
+    ],
+    installInAppIosTitle: 'Open in Safari to install',
+    installInAppIosSteps: [
+      'Tap the three dots (•••) or Share icon in the corner.',
+      'Choose "Open in browser" or "Open in Safari".',
+      'In Safari, tap Share, then choose "Add to Home Screen".',
+    ],
+    installInAppTitle: 'Open in Chrome to install',
+    installInAppSteps: [
+      'Tap the three dots (⋮) in the top-right corner.',
+      'Choose "Open in browser" or "Open in Chrome".',
+      'In Chrome, open the menu and choose "Install app" or "Add to Home Screen".',
+    ],
+    installBrowserTitle: 'Install atum from your browser',
+    installBrowserSteps: [
+      'Open your browser menu (three dots ⋮ or the install icon in the address bar).',
+      'Choose "Install app" or "Add to Home Screen".',
+    ],
     installIosDone: 'Got it',
     on: 'On',
     off: 'Off',
@@ -2691,7 +2712,9 @@ export const t: Strings = {
     installStep: {
       title: 'Add to home screen',
       body: 'Open atum straight from your home screen like an app.',
+      inAppBody: 'Open atum in Safari or Chrome to add it to your home screen like an app.',
       action: 'Install now',
+      guideAction: 'See how to install',
     },
     steps: [
       {
@@ -2701,6 +2724,10 @@ export const t: Strings = {
       {
         title: 'City Board',
         body: 'Tap to see your route or switch cities.',
+      },
+      {
+        title: 'Paw Books',
+        body: 'Download free chapter summary PDFs with study audio.',
       },
       {
         title: 'Koban Shop',
@@ -2734,7 +2761,7 @@ export const t: Strings = {
       },
       {
         title: 'City Map',
-        body: 'Your Japan city route unlocks here after Kana.',
+        body: 'Your Japan city route and Paw Book PDFs unlock here after Kana.',
       },
       {
         title: 'Review & JLPT',

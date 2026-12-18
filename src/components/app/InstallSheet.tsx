@@ -1,19 +1,37 @@
 import { BottomSheet, Button } from '@/components/ui'
+import type { InstallGuide } from '@/hooks/useInstallPrompt'
 import { t } from '@/strings'
 import styles from './InstallSheet.module.css'
 
 interface InstallSheetProps {
   open: boolean
+  guide?: InstallGuide
   onClose: () => void
 }
 
-/** Petunjuk singkat pemasangan PWA di Safari iOS (tanpa event beforeinstallprompt). */
-export function InstallSheet({ open, onClose }: InstallSheetProps) {
+function copyFor(guide: InstallGuide): { title: string; steps: readonly string[] } {
+  switch (guide) {
+    case 'inAppIos':
+      return { title: t.settings.installInAppIosTitle, steps: t.settings.installInAppIosSteps }
+    case 'inApp':
+      return { title: t.settings.installInAppTitle, steps: t.settings.installInAppSteps }
+    case 'iosOther':
+      return { title: t.settings.installIosTitle, steps: t.settings.installIosOtherSteps }
+    case 'browser':
+      return { title: t.settings.installBrowserTitle, steps: t.settings.installBrowserSteps }
+    default:
+      return { title: t.settings.installIosTitle, steps: t.settings.installIosSteps }
+  }
+}
+
+/** Petunjuk singkat pemasangan PWA untuk Safari iOS, browser dalam aplikasi (TikTok/IG), atau browser tanpa prompt otomatis. */
+export function InstallSheet({ open, guide = 'ios', onClose }: InstallSheetProps) {
+  const { title, steps } = copyFor(guide)
   return (
     <BottomSheet
       open={open}
       onClose={onClose}
-      title={t.settings.installIosTitle}
+      title={title}
       footer={
         <Button block onClick={onClose}>
           {t.settings.installIosDone}
@@ -21,7 +39,7 @@ export function InstallSheet({ open, onClose }: InstallSheetProps) {
       }
     >
       <ol className={styles.steps} role="list">
-        {t.settings.installIosSteps.map((step, index) => (
+        {steps.map((step, index) => (
           <li key={step} className={styles.step}>
             <span className={styles.badge}>
               {index + 1}
