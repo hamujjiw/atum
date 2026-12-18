@@ -12,22 +12,33 @@
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
 }
 
 .latsolCard {
   gap: var(--space-3);
   border-color: var(--color-primary-border);
+  box-shadow: 0 3px 0 var(--color-primary-border);
 }
 
-.latsolIcon {
+.latsolIcon,
+.jlptIcon {
   display: grid;
   flex-shrink: 0;
   place-items: center;
   width: 40px;
   height: 40px;
   border-radius: var(--radius-cell);
+}
+
+.latsolIcon {
   background: var(--color-primary-soft);
   color: var(--color-primary-ink);
+}
+
+.jlptIcon {
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
 }
 
 .openTag {
@@ -270,17 +281,11 @@
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 0 var(--space-4) var(--space-6);
-}
-
-.jlptHead {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-6);
 }
 
 .jlptSeg {
+  align-self: center;
   width: 100%;
   max-width: 440px;
 }
@@ -300,6 +305,7 @@
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
 }
 
 .latsolHead {
@@ -317,6 +323,49 @@
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
+}
+
+/* Medalion halo matte hangat di belakang Atum berikat kepala, selaras dengan FeedSoon. */
+.simMedallion {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin-block: var(--space-1);
+  border: 2px solid var(--color-feed-medallion-ring);
+  border-radius: var(--radius-pill);
+  background: var(--color-feed-medallion);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-feed-medallion-ring) 36%, transparent);
+}
+
+.simMedallion::before {
+  position: absolute;
+  top: 84%;
+  left: 50%;
+  width: 40%;
+  height: 4.5%;
+  border-radius: var(--radius-pill);
+  background: var(--color-feed-shadow);
+  content: '';
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Sembunyikan bayangan bawaan SVG agar hanya bayangan lantai datar bertema di ::before yang tampil. */
+.simMedallion :global(.shadow),
+.simMedallion :global([data-s='shadow']) {
+  display: none;
+}
+
+/* viewBox rig menyisakan ruang atas kostum; geser ke atas agar tubuh Atum tepat di tengah medalion. */
+.simMascot {
+  position: relative;
+  top: -11%;
+  z-index: 1;
 }
 
 /* Level yang belum tersedia: kartu atum tidur di tengah ruang yang tersisa. */
@@ -347,6 +396,10 @@
   align-self: stretch;
 }
 
+.n5 .meta {
+  text-align: center;
+}
+
 .n5 .status {
   align-self: center;
 }
@@ -357,17 +410,60 @@
   gap: var(--space-2);
 }
 
+/* Layar HP ringkas (360x640, 375x660, 375x667): rapatkan ritme vertikal agar tombol Coba contoh soal tampil utuh. */
+@media (max-width: 1023px) and (max-height: 700px) {
+  .jlptTop.jlptTop {
+    height: 54px;
+  }
+
+  .jlptMain {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .jlptGrid {
+    gap: var(--space-3);
+  }
+
+  .latsol {
+    gap: var(--space-2);
+    padding: 10px 14px;
+  }
+
+  .simCard {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .n5 {
+    gap: 6px;
+  }
+
+  .simMedallion {
+    width: 82px;
+    height: 82px;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-feed-medallion-ring) 36%, transparent);
+  }
+
+  .metaPill {
+    padding: 3px 10px;
+  }
+
+  .n5 .bar {
+    margin-top: 2px;
+  }
+}
+
 /* Desktop: layout lega 820 px memisahkan Latsol dan Simulasi dalam dua kolom sejajar dengan tinggi serasi. */
 @media (min-width: 1024px) {
-  .jlptTop {
-    width: 100%;
-    max-width: 820px;
-    margin: 0 auto;
+  .jlptTop.jlptTop {
+    padding-inline: max(var(--space-3), calc((100% - 820px) / 2));
   }
 
   .jlptMain {
     max-width: 820px;
     gap: var(--space-5);
+    padding-top: var(--space-6);
   }
 
   .jlptGrid {
@@ -386,6 +482,11 @@
   .simCard {
     justify-content: space-between;
     padding: var(--space-5);
+  }
+
+  .simMedallion {
+    width: 104px;
+    height: 104px;
   }
 
   .n5 {

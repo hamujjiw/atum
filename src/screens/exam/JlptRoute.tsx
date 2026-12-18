@@ -1,4 +1,5 @@
 import { FeedSoonCard } from '@/components/app/FeedSoon'
+import page from '@/components/app/Page.module.css'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
@@ -40,24 +41,23 @@ export function JlptRoute() {
 
   return (
     <div className={styles.screen}>
-      <header className={cx(styles.top, hub.jlptTop)}>
+      <header className={cx(page.topBar, hub.jlptTop)}>
         <IconButton icon="close" label={t.common.close} onClick={() => navigate('/ulangan')} />
+        <h1 className={page.topTitle}>{t.exam.jlptTitle}</h1>
+        <span aria-hidden="true" />
       </header>
       <main className={hub.jlptMain}>
-        <div className={hub.jlptHead}>
-          <h1 className={styles.title}>{t.exam.jlptTitle}</h1>
-          <Segmented<JlptLevel>
-            className={hub.jlptSeg}
-            label={t.exam.jlptLevelLabel}
-            value={level}
-            options={LEVELS.map((value) => ({
-              value,
-              label: value,
-              ...(isUpcomingLevel(value) && { previewDescription: t.city.soon }),
-            }))}
-            onChange={setLevel}
-          />
-        </div>
+        <Segmented<JlptLevel>
+          className={hub.jlptSeg}
+          label={t.exam.jlptLevelLabel}
+          value={level}
+          options={LEVELS.map((value) => ({
+            value,
+            label: value,
+            ...(isUpcomingLevel(value) && { previewDescription: t.city.soon }),
+          }))}
+          onChange={setLevel}
+        />
         {simLevel && ready ? (
           <div className={hub.jlptGrid}>
             <LatsolBlock level={simLevel} />
@@ -131,7 +131,9 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
   return (
     <>
       <section className={hub.n5} aria-labelledby="sim-title">
-        <Cat mascot="atum" headband mood="idle" size={112} label="" />
+        <div className={hub.simMedallion} aria-hidden="true">
+          <Cat mascot="atum" headband mood="idle" size="108%" label="" className={hub.simMascot} />
+        </div>
         <h2 id="sim-title" className={hub.cardTitle}>
           {t.exam.simTitle(level)}
         </h2>

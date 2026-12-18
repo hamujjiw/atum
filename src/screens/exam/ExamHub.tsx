@@ -136,7 +136,9 @@ export function ExamHub() {
       )}
       <section className={styles.card} aria-labelledby="jlpt-title">
         <div className={styles.row}>
-          <Icon name="trophy" size={26} className={styles.icon} />
+          <span className={styles.jlptIcon} aria-hidden="true">
+            <Icon name="trophy" size={22} />
+          </span>
           <div className={styles.grow}>
             <h2 id="jlpt-title" className={styles.cardTitle}>
               {t.exam.jlptTitle}
