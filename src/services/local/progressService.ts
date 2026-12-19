@@ -1003,7 +1003,7 @@ export const progressService: ProgressService = {
           ? {
               words: {
                 ...state.srs.words,
-                [itemId]: markDue(state.srs.words, itemId, now),
+                [itemId]: { ...markDue(state.srs.words, itemId, now), savedFrom: source },
               },
             }
           : {}),

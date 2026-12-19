@@ -98,6 +98,7 @@ function wordFormat(
   level: number,
   voiced: ((text: string) => boolean) | undefined,
   available: (format: WordFormat) => boolean,
+  saved = false,
 ): WordFormat | undefined {
   const katakana = hiraganaToKatakana(item.jp) === item.jp
   const mixedKana = /[ァ-ヶー]/.test(item.jp) && /[ぁ-ゖ]/.test(item.jp)
@@ -113,7 +114,9 @@ function wordFormat(
             ...(katakana || mixedKana ? [] : (['type'] as const)),
           ]
   const usable = options.filter(available)
-  return usable[Math.floor(Math.random() * usable.length)]
+  if (usable.length > 0) return usable[Math.floor(Math.random() * usable.length)]
+  // Kata yang disimpan langsung (Latsol/surat) tetap bisa diulang lewat ketik saat pengecoh belum cukup.
+  return saved && item.meaning ? 'type' : undefined
 }
 
 /**
@@ -248,6 +251,7 @@ export function buildReviewQuestions(
             (format) =>
               format === 'type' ||
               enough((other) => (format === 'meaning' ? (other.meaning ?? '') : other.jp)),
+            Boolean(srs[id]?.savedFrom),
           )
         : 'meaning'
     if (!format) return []
@@ -275,13 +279,21 @@ export function buildReviewQuestions(
     }
 
     if (format === 'type') {
+      const accept = [
+        ...new Set(
+          [item.jp, item.audioText, item.kana, item.kanji].filter((text): text is string =>
+            Boolean(text),
+          ),
+        ),
+      ]
       return [
         {
           id: qid,
           type: 'L07',
           prompt: { id: meaning },
-          // Kata berkanji diketik dengan bacaannya.
-          accept: item.jp === item.audioText ? [item.jp] : [item.jp, item.audioText],
+          // Kata berkanji diketik dengan bacaannya, sambil tetap menerima bentuk kanji dan kana setara.
+          accept,
+          scriptInsensitive: true,
           items: [id],
         },
       ]

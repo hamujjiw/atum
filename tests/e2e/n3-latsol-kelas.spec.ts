@@ -166,3 +166,60 @@ test('latsol: Simpan ke ulangan menyimpan kata kosakata ke SRS secara idempoten 
   const afterEn = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   expect(afterEn.srs.items[thirdWordId]).toMatchObject({ lvl: 1, savedFrom: 'latsol' })
 })
+
+test('latsol: kata pertama yang disimpan di akun baru langsung bisa diulang di /ulangan', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 375, height: 660 })
+  const state = accountState('new')
+  const seed = latsolSeed('N3', 'kosakata', String(state.user!.createdAt))
+  const set0 = latsolSet(latsolN3.pools.kosakata, 0, seed)
+  const firstKey = /^n3-(?:baca|tulis)-(.+)$/.exec(set0[0]!.id)![1]!
+  const firstWord = coursePawWords[firstKey]!
+  const firstWordId = coursePawWordId(firstKey)
+
+  await seedAccount(page, state)
+  await page.goto('/ujian/latsol/n3/kosakata')
+
+  // Jawab 1 soal lalu simpan kata pertamanya ke ulangan pada akun kosong (tanpa kosakata lain).
+  await choices(page).nth(set0[0]!.answer).click()
+  await page.getByRole('button', { name: 'Simpan ke ulangan', exact: true }).click()
+  await expect(
+    page.getByRole('button', { name: 'Tersimpan di ulangan', exact: true }),
+  ).toBeDisabled()
+
+  // Buka /ulangan: tombol Mulai ulangan tampil dan membuka sesi ulangan untuk kata tersimpan tersebut.
+  await page.goto('/ulangan')
+  await expect(page.getByText('1 item', { exact: true })).toBeVisible()
+  const start = page.getByRole('button', { name: 'Mulai ulangan', exact: true })
+  await expect(start).toBeVisible()
+  await start.click()
+  await expect(page).toHaveURL(/\/ulangan\/sesi$/)
+
+  // Sesi menampilkan soal ketik L07 dengan arti kata yang disimpan dan menerima jawabannya.
+  await expect(page.getByText(firstWord.meaning.id, { exact: true })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  const input = page.getByRole('textbox')
+  await input.fill(firstWord.jp)
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+
+  // Ringkasan selesai tampil dan SRS kata tersimpan naik level serta dijadwalkan ulang.
+  await expect(page.getByRole('heading', { name: 'Nilai sempurna!', exact: true })).toBeVisible()
+  const afterReview = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  expect(afterReview.srs.items[firstWordId]).toMatchObject({
+    lvl: 2,
+    ok: 1,
+    ng: 0,
+    savedFrom: 'latsol',
+  })
+  expect(afterReview.srs.items[firstWordId].due).toBeGreaterThan(Date.now())
+
+  // Kembali ke /ulangan melewati langkah ringkasan (bila ada langkah beruntun): tidak ada lagi ulangan jatuh tempo.
+  for (let step = 0; step < 3 && !/\/ulangan$/.test(page.url()); step += 1) {
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await expect(page).toHaveURL(/\/ulangan$/)
+  await expect(page.getByRole('button', { name: 'Mulai ulangan', exact: true })).toHaveCount(0)
+})

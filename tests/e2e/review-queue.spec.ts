@@ -3,9 +3,111 @@ import { accountState, seedAccount, type Account } from './accounts.ts'
 import { migrate } from '../../src/services/local/store.ts'
 import items from '../../content/items.json' with { type: 'json' }
 import type { Item } from '../../src/domain/content.ts'
+import { isTypedCorrect } from '../../src/domain/answers.ts'
 import { buildPractice } from '../../src/domain/practice.ts'
-import { distractors } from '../../src/domain/reviewQuestions.ts'
+import { buildReviewQuestions, distractors } from '../../src/domain/reviewQuestions.ts'
 import { pawWords, pawWordId } from '../../src/domain/paw01.ts'
+
+test('saved words review with L07 when distractors are sparse, without untaught distractors', () => {
+  const due = { lvl: 1, due: 1, ok: 0, ng: 0, last: 1 }
+  const n3Word: Item = {
+    id: 'vocab:paw-97:shain',
+    type: 'vocab',
+    jp: 'しゃいん',
+    audioText: 'しゃいん',
+    kanji: '社員',
+    meaning: 'karyawan perusahaan',
+  }
+  const amerika = items.find(({ id }) => id === 'vocab:amerika') as Item
+  const koohii = items.find(({ id }) => id === 'vocab:koohii') as Item
+  const keshigomu = items.find(({ id }) => id === 'vocab:keshigomu') as Item
+  const ohayou = items.find(({ id }) => id === 'vocab:ohayou') as Item
+  const konnichiwa = items.find(({ id }) => id === 'vocab:konnichiwa') as Item
+  const konbanwa = items.find(({ id }) => id === 'vocab:konbanwa') as Item
+  const dictionary = Object.fromEntries(
+    [n3Word, amerika, koohii, keshigomu, ohayou, konnichiwa, konbanwa].map((item) => [
+      item.id,
+      item,
+    ]),
+  )
+
+  // 1 kata tersimpan dari Latsol pada akun baru (level 1 & level 2): langsung jadi soal ketik L07.
+  for (const lvl of [1, 2]) {
+    const qs = buildReviewQuestions(
+      [n3Word.id],
+      { [n3Word.id]: { ...due, lvl, savedFrom: 'latsol' } },
+      dictionary,
+      () => true,
+    )
+    expect(qs).toHaveLength(1)
+    const q = qs[0]!
+    expect(q.type).toBe('L07')
+    if (q.type !== 'L07') throw new Error('Expected L07')
+    expect(q.prompt.id).toBe(n3Word.meaning)
+    expect(q.items).toEqual([n3Word.id])
+    expect(q.scriptInsensitive).toBe(true)
+    expect(isTypedCorrect(q, 'shain')).toBe(true)
+    expect(isTypedCorrect(q, 'しゃいん')).toBe(true)
+    expect(isTypedCorrect(q, '社員')).toBe(true)
+    expect(isTypedCorrect(q, 'せんせい')).toBe(false)
+  }
+
+  // Kata tersimpan dari surat (katakana, bunyi panjang ー, dan kana campuran) juga bekerja pada semua level.
+  for (const [word, romaji] of [
+    [amerika, 'amerika'],
+    [koohii, 'koohii'],
+    [keshigomu, 'keshigomu'],
+  ] as const) {
+    for (const lvl of [1, 2, 3]) {
+      const qs = buildReviewQuestions(
+        [word.id],
+        { [word.id]: { ...due, lvl, savedFrom: 'letter' } },
+        dictionary,
+        () => true,
+      )
+      expect(qs, `${word.id} lvl ${lvl}`).toHaveLength(1)
+      const q = qs[0]!
+      expect(q.type).toBe('L07')
+      if (q.type !== 'L07') throw new Error('Expected L07')
+      expect(isTypedCorrect(q, romaji), `${word.id} romaji`).toBe(true)
+      expect(isTypedCorrect(q, word.jp), `${word.id} jp`).toBe(true)
+    }
+  }
+
+  // 2 kata tersimpan (pengecoh masih < 3): keduanya mendapat soal L07 tanpa pengecoh asing.
+  const twoSaved = buildReviewQuestions(
+    [n3Word.id, amerika.id],
+    {
+      [n3Word.id]: { ...due, savedFrom: 'latsol' },
+      [amerika.id]: { ...due, savedFrom: 'letter' },
+    },
+    dictionary,
+  )
+  expect(twoSaved).toHaveLength(2)
+  expect(twoSaved.every((q) => q.type === 'L07')).toBe(true)
+
+  // Begitu ada >= 3 kata lain dengan arti berbeda, kata tersimpan level 1 memakai pilihan ganda L03 biasa.
+  const fullPoolSrs = {
+    [n3Word.id]: { ...due, savedFrom: 'latsol' as const },
+    [ohayou.id]: { ...due },
+    [konnichiwa.id]: { ...due },
+    [konbanwa.id]: { ...due },
+  }
+  const withChoices = buildReviewQuestions([n3Word.id], fullPoolSrs, dictionary)
+  expect(withChoices).toHaveLength(1)
+  const choiceQ = withChoices[0]!
+  expect(choiceQ.type).toBe('L03')
+  if (choiceQ.type !== 'L03') throw new Error('Expected L03')
+  expect(choiceQ.choices.sort()).toEqual(
+    [n3Word.meaning, ohayou.meaning, konnichiwa.meaning, konbanwa.meaning].sort(),
+  )
+
+  // Kata biasa (tanpa savedFrom) dengan pengecoh < 3 tetap tidak menghasilkan soal.
+  expect(buildReviewQuestions([ohayou.id], { [ohayou.id]: due }, dictionary)).toEqual([])
+  expect(
+    buildReviewQuestions([ohayou.id], { [ohayou.id]: { ...due, lvl: 2 } }, dictionary),
+  ).toEqual([])
+})
 
 test('overlapping course and Paw vocabulary cannot make ambiguous choices or pairs', () => {
   const courseWord = items.find(({ id }) => id === 'vocab:gakusei') as Item
