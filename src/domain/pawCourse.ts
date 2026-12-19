@@ -246,6 +246,150 @@ export const normalizePawAnswer = (text: string) =>
 
 const SENTENCE_SEP = /[。.!！？?]+/gu
 
+const KANJI_DIGITS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']
+const toKanjiNum = (raw: string) => {
+  const n = Number(raw)
+  if (!Number.isInteger(n) || n < 1 || n > 99) return raw
+  const tens = Math.floor(n / 10)
+  const ones = n % 10
+  return `${tens > 1 ? KANJI_DIGITS[tens] : ''}${tens >= 1 ? '十' : ''}${KANJI_DIGITS[ones]}`
+}
+
+const COUNTER_DIGITS = /([1-9]\d?)(?=[時分日人円月年歳個枚本冊杯回番階台匹頭軒着足組通])/gu
+const MOTION_VERB =
+  '(?:いく|行く|いき|行き|いっ|行っ|くる|来る|きま|来ま|きた|来た|かえる|帰る|かえり|帰り|かえっ|帰っ)'
+const HE_MOTION = new RegExp(`へ(?=${MOTION_VERB})`, 'gu')
+const NI_MOTION = new RegExp(`([^には])に(?=${MOTION_VERB})`, 'gu')
+const PURPOSE_STEMS = [
+  '買い物',
+  'かいもの',
+  '遊び',
+  'あそび',
+  '食べ',
+  'たべ',
+  '見',
+  'み',
+  '飲み',
+  'のみ',
+  '取り',
+  'とり',
+  '会い',
+  'あい',
+  '聞き',
+  'きき',
+  '迎え',
+  'むかえ',
+  '探し',
+  'さがし',
+  '借り',
+  'かり',
+  '返し',
+  'かえし',
+  '勉強',
+  'べんきょう',
+  '旅行',
+  'りょこう',
+  '散歩',
+  'さんぽ',
+]
+const POLITE_NEG_PAIRS: readonly (readonly [RegExp, string])[] = [
+  [/くありませんでした/gu, 'くなかったです'],
+  [/くなかったです/gu, 'くありませんでした'],
+  [/くありません(?!でした)/gu, 'くないです'],
+  [/くないです/gu, 'くありません'],
+  [/(?:では|じゃ)ありませんでした|ではなかったです/gu, 'じゃなかったです'],
+  [/じゃなかったです/gu, 'ではありませんでした'],
+  [/(?:では|じゃ)ありません(?!でした)|ではないです/gu, 'じゃないです'],
+  [/じゃないです/gu, 'ではありません'],
+]
+const FIRST_PERSON_PREFIX = /^(?:わたし|私|ぼく|僕)は(.+)$/u
+const TIME_LEAD_WA =
+  /^(きょう|今日|あした|明日|きのう|昨日|こんしゅう|今週|らいしゅう|来週|せんしゅう|先週|まいにち|毎日|まいあさ|毎朝|まいばん|毎晩|らいねん|来年|きょねん|去年|ことし|今年)は(.+)$/u
+const FIRST_PERSON_PROMPT_ID = /(?:^|[“"])Saya (?!dan\b|punya\b)/i
+const FIRST_PERSON_PROMPT_EN = /(?:^|[“"])I(?:'m|'ve|'d|'ll|\s)/i
+const TOPIC_TARGETS = new Set(['wa', 'topic', 'self', 'ha', 'mo'])
+
+const isFirstPersonPrompt = (question: CoursePawWrite) =>
+  FIRST_PERSON_PROMPT_ID.test(question.prompt?.id ?? '') ||
+  FIRST_PERSON_PROMPT_EN.test(question.prompt?.en ?? '')
+
+function addVariant(set: Set<string>, next: string) {
+  if (next && !set.has(next)) set.add(next)
+}
+
+/**
+ * Variasi ejaan dan tata bahasa Jepang yang setara secara alami lintas semua soal tulis Paw
+ * (mis. へ↔に sebelum kata kerja gerak, bentuk negatif sopan setara, 下さい↔ください, angka Arab↔kanji,
+ * subjek opsional 私は pada soal "Saya...", dan は opsional sesudah kata waktu di awal kalimat).
+ */
+function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
+  const forms = new Set<string>([text])
+  const seed = text.replace(/下さい/gu, 'ください')
+  addVariant(forms, seed)
+  addVariant(
+    forms,
+    seed.replace(COUNTER_DIGITS, (_, digits: string) => toKanjiNum(digits)),
+  )
+
+  const expand = (fn: (item: string) => string[]) => {
+    for (const item of [...forms]) {
+      for (const next of fn(item)) addVariant(forms, next)
+    }
+  }
+
+  expand((item) => {
+    const out: string[] = []
+    if (HE_MOTION.test(item)) out.push(item.replace(HE_MOTION, 'に'))
+    HE_MOTION.lastIndex = 0
+    if (NI_MOTION.test(item)) {
+      NI_MOTION.lastIndex = 0
+      const swapped = item.replace(NI_MOTION, (match, prev: string, offset: number) => {
+        const before = item.slice(0, offset + prev.length)
+        if (PURPOSE_STEMS.some((stem) => before.endsWith(stem))) return match
+        return `${prev}へ`
+      })
+      if (swapped !== item) out.push(swapped)
+    }
+    NI_MOTION.lastIndex = 0
+    return out
+  })
+
+  expand((item) => {
+    const out: string[] = []
+    for (const [pattern, replacement] of POLITE_NEG_PAIRS) {
+      if (pattern.test(item)) out.push(item.replace(pattern, replacement))
+      pattern.lastIndex = 0
+    }
+    return out
+  })
+
+  const firstPerson = isFirstPersonPrompt(question)
+  if (firstPerson) {
+    const exampleHasSelf = /^(?:わたし|私|ぼく|僕)は/u.test(question.example ?? '')
+    expand((item) => {
+      const out: string[] = []
+      const stripped = FIRST_PERSON_PREFIX.exec(item)
+      if (stripped?.[1]) out.push(stripped[1])
+      if (
+        exampleHasSelf &&
+        !TOPIC_TARGETS.has(question.target) &&
+        !/^(?:わたし|私|ぼく|僕)/u.test(item)
+      ) {
+        out.push(`私は${item}`)
+      }
+      return out
+    })
+  }
+
+  expand((item) => {
+    const match = TIME_LEAD_WA.exec(item)
+    if (match?.[1] && match[2] && !match[2].includes('は')) return [`${match[1]}${match[2]}`]
+    return []
+  })
+
+  return forms
+}
+
 export function gradeCoursePawWrite(
   question: CoursePawWrite,
   value: string,
@@ -261,8 +405,15 @@ export function gradeCoursePawWrite(
   return particleSlip(question, value) ? 'particle' : 'pattern'
 }
 
-const fits = (question: CoursePawWrite, text: string) =>
+const fitsExact = (question: CoursePawWrite, text: string) =>
   question.accept.some((source) => new RegExp(source, 'u').test(text))
+const fits = (question: CoursePawWrite, text: string) => {
+  if (fitsExact(question, text)) return true
+  for (const variant of equivalentForms(question, text)) {
+    if (variant !== text && fitsExact(question, variant)) return true
+  }
+  return false
+}
 const SOUNDS: Record<string, string> = { わ: 'は', お: 'を', え: 'へ' }
 
 function findParticleSlip(question: CoursePawWrite, clause: string) {

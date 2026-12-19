@@ -454,6 +454,13 @@ export const t: Strings = {
     traceFree: 'Write it in stroke order. Hints show up if you get stuck.',
     traceOrder: 'Write in stroke order.',
     traceRiNote: 'Handwritten り has 2 separate strokes; the right stroke is longer than い.',
+    traceHandwrittenNotes: {
+      り: 'Handwritten り has 2 separate strokes; the right stroke is longer than い.',
+      さ: 'Handwritten さ has 3 separate strokes, disconnected unlike print fonts.',
+      き: 'Handwritten き has 4 separate strokes, disconnected unlike print fonts.',
+      ふ: 'Handwritten ふ has 4 separate strokes.',
+      そ: 'Handwritten そ is written as 1 continuous stroke from top to bottom.',
+    } as Record<string, string>,
     traceStroke: (current: number, total: number) => `Stroke ${current} of ${total}`,
     traceHint: 'Follow the dashed line from the blue dot.',
     traceWrongOrder: 'That stroke comes later. Start at the blue dot.',

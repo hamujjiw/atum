@@ -155,7 +155,7 @@ PAW19 = P.build([
         understand('separate-read', 'read', [WOODS_SEPARATE], [BECAUSE_FAMOUS], [ISLAND_LOVELY]),
         P.write('why-guided', 'kara-why', '{why}{okonomiyaki}が{like-na}ですか',
                 'Tanya mengapa suka okonomiyaki.', 'Ask why they like okonomiyaki.'),
-        P.write('kara-guided', 'kara-why', '[{very}]{delicious}ですから',
+        P.write('kara-guided', 'kara-why', ['[{very}]{delicious}ですから', '[{very}]{delicious}から'],
                 'Jawab karena sangat enak.', 'Answer because it is very tasty.'),
         match('reason-words', GROUPS['reason']),
     ]),

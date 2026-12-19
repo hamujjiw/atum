@@ -418,7 +418,11 @@ function tone({ notes, step, ring }: { notes: number[]; step: number; ring: numb
 
 /** Cadangan saat klip belum ada: mesin suara bawaan perangkat. */
 function speak(text: string, slow: boolean, busy: boolean) {
-  if (!synth) return
+  if (!synth) {
+    setSpeaking(false)
+    notifyPlaybackFailed()
+    return
+  }
   const utterance = new SpeechSynthesisUtterance(slow ? slowSpeechText(text, speechGlossary) : text)
   utterance.lang = 'ja-JP'
   utterance.rate = slow ? SLOW_RATE : NORMAL_RATE
@@ -754,8 +758,11 @@ function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) 
         .map((item) => kanaOf(item.text))
         .join('。')
       const spoken = remaining || (at === 0 ? fallbackText : '')
-      if (spoken && ref.speaker !== 'kana') speak(spoken, slow, false)
-      else setSpeaking(false)
+      if (spoken && ref.speaker !== 'kana' && synth && japaneseVoice()) speak(spoken, slow, false)
+      else {
+        setSpeaking(false)
+        notifyPlaybackFailed()
+      }
     }
     const onFallback = () =>
       fallbackToMediaOrSpeech(ref.text, ref.slow ?? false, ref.speaker, token, next, speechFallback)

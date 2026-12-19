@@ -1,4 +1,5 @@
 import { useId, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { pendingKanaPreview } from '@/hooks/useKanaInput'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import type { SceneId } from '@/domain/scene'
 import { cx } from '@/lib/cx'
@@ -53,6 +54,10 @@ export function ChatTypingField({
 }: Omit<ComponentPropsWithRef<'input'>, 'id' | 'className'> & { label: string; hint: string }) {
   const id = useId()
   const help = `${id}-help`
+  const preview =
+    typeof props.value === 'string' && !props.disabled && !props.readOnly
+      ? pendingKanaPreview(props.value, false, { preserveKana: true })
+      : null
   return (
     <div className={exerciseStyles.typeField}>
       <label htmlFor={id} className={exerciseStyles.typeLabel}>
@@ -70,6 +75,18 @@ export function ChatTypingField({
         enterKeyHint="send"
         {...props}
       />
+      {preview && (
+        <div className={exerciseStyles.chipRow}>
+          <span
+            className={exerciseStyles.kanaPreview}
+            lang="ja"
+            aria-live="polite"
+            data-kana-preview
+          >
+            <span aria-hidden="true">→</span> {preview}
+          </span>
+        </div>
+      )}
       <span id={help} className="sr-only">
         {hint}
       </span>

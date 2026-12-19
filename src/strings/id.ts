@@ -471,6 +471,13 @@ export const t = {
     traceOrder: 'Tulis sesuai urutan goresan.',
     traceRiNote:
       'Bentuk tulis tangan り punya 2 goresan terpisah; garis kanannya lebih panjang dari い.',
+    traceHandwrittenNotes: {
+      り: 'Bentuk tulis tangan り punya 2 goresan terpisah; garis kanannya lebih panjang dari い.',
+      さ: 'Bentuk tulis tangan さ punya 3 goresan terpisah, tidak tersambung seperti huruf cetak.',
+      き: 'Bentuk tulis tangan き punya 4 goresan terpisah, tidak tersambung seperti huruf cetak.',
+      ふ: 'Bentuk tulis tangan ふ punya 4 goresan terpisah.',
+      そ: 'Bentuk tulis tangan そ ditulis 1 goresan menyambung dari atas ke bawah.',
+    } as Record<string, string>,
     traceStroke: (current: number, total: number) => `Goresan ${current} dari ${total}`,
     traceHint: 'Ikuti garis putus-putus dari titik biru.',
     traceWrongOrder: 'Goresan itu nanti. Mulai dari titik biru.',

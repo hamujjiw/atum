@@ -12,6 +12,7 @@ import {
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
+import { AUDIO_FAILED_EVENT } from '@/services/local/audioService'
 import { kanaTable } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './KanaMarksLesson.module.css'
@@ -73,9 +74,23 @@ export function KanaMarksLesson() {
   const [index, setIndex] = useState(-1)
   const [chosen, setChosen] = useState<string | null>(null)
   const [correct, setCorrect] = useState(0)
+  const [audioFailedIndex, setAudioFailedIndex] = useState<number | null>(null)
   useEffect(() => () => audioService.stop(), [])
 
   const question = questions[index]
+  const audioHint = question?.kind === 'listen' && audioFailedIndex === index
+  useEffect(() => {
+    if (question?.kind !== 'listen') return
+    const onFail = () => setAudioFailedIndex(index)
+    const offSpeak = audioService.onSpeakingChange(() => {
+      if (audioService.isSpeaking()) setAudioFailedIndex(null)
+    })
+    window.addEventListener(AUDIO_FAILED_EVENT, onFail)
+    return () => {
+      window.removeEventListener(AUDIO_FAILED_EVENT, onFail)
+      offSpeak()
+    }
+  }, [question, index])
   useEffect(() => {
     if (question?.kind === 'listen' && autoAudio) play(question.kana)
     return () => audioService.stop()
@@ -182,14 +197,21 @@ export function KanaMarksLesson() {
           {question!.kind === 'listen' ? copy.listen : copy.romaji}
         </h1>
         {question!.kind === 'listen' ? (
-          <button
-            type="button"
-            className={styles.play}
-            aria-label={t.kanaGate.hear}
-            onClick={() => play(question!.kana)}
-          >
-            <Icon name="volume" size={36} />
-          </button>
+          <>
+            <button
+              type="button"
+              className={styles.play}
+              aria-label={t.kanaGate.hear}
+              onClick={() => play(question!.kana)}
+            >
+              <Icon name="volume" size={36} />
+            </button>
+            {audioHint && (
+              <p className={styles.audioFallbackHint} data-audio-hint>
+                {t.questions.audioFallbackHint}
+              </p>
+            )}
+          </>
         ) : (
           <Jp glyph className={styles.hero}>
             {question!.kana}
