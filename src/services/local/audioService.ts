@@ -126,10 +126,17 @@ const RESUME_TIMEOUT_MS = 180
 
 /** Dipicu tepat sebelum pemutaran dihentikan karena perpindahan aplikasi / reset AudioContext. */
 export const AUDIO_INTERRUPTED_EVENT = 'atum:audio-interrupted'
+/** Dipicu saat pemutaran audio gagal di semua jalur (Web Audio, elemen media, dan suara perangkat). */
+export const AUDIO_FAILED_EVENT = 'atum:audio-failed'
 
 function notifyInterrupted() {
   if (typeof window === 'undefined') return
   window.dispatchEvent(new Event(AUDIO_INTERRUPTED_EVENT))
+}
+
+function notifyPlaybackFailed() {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new Event(AUDIO_FAILED_EVENT))
 }
 
 const isIosDevice = () =>
@@ -411,7 +418,11 @@ function tone({ notes, step, ring }: { notes: number[]; step: number; ring: numb
 
 /** Cadangan saat klip belum ada: mesin suara bawaan perangkat. */
 function speak(text: string, slow: boolean, busy: boolean) {
-  if (!synth) return
+  if (!synth) {
+    setSpeaking(false)
+    notifyPlaybackFailed()
+    return
+  }
   const utterance = new SpeechSynthesisUtterance(slow ? slowSpeechText(text, speechGlossary) : text)
   utterance.lang = 'ja-JP'
   utterance.rate = slow ? SLOW_RATE : NORMAL_RATE
@@ -419,7 +430,12 @@ function speak(text: string, slow: boolean, busy: boolean) {
   const voice = japaneseVoice()
   if (voice) utterance.voice = voice
   utterance.onstart = () => current === utterance && setSpeaking(true)
-  utterance.onend = utterance.onerror = () => current === utterance && setSpeaking(false)
+  utterance.onend = () => current === utterance && setSpeaking(false)
+  utterance.onerror = (event) => {
+    if (current !== utterance) return
+    setSpeaking(false)
+    if (event.error !== 'canceled' && event.error !== 'interrupted') notifyPlaybackFailed()
+  }
   // Disimpan supaya tidak dibersihkan browser sebelum selesai diucapkan.
   current = utterance
   // Di Chrome, bicara tepat setelah cancel bisa memotong awal suara. Beri jeda sebentar.
@@ -554,8 +570,11 @@ function fallbackToMediaOrSpeech(
   const speech = () => {
     if (token !== playToken) return
     if (onSpeechFallback) onSpeechFallback()
-    else if (speaker !== 'kana') speak(kanaOf(text), slow, false)
-    else setSpeaking(false)
+    else if (speaker !== 'kana' && synth && japaneseVoice()) speak(kanaOf(text), slow, false)
+    else {
+      setSpeaking(false)
+      notifyPlaybackFailed()
+    }
   }
   void clipRawBytes(text, slow, speaker).then((raw) => {
     if (token !== playToken) return
@@ -569,14 +588,14 @@ function fallbackToMediaOrSpeech(
 // WKWebView TikTok/Instagram atau iOS setelah pindah aplikasi), jatuh ke HTMLAudioElement ber-blob URL.
 function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
   claimPlaybackSession()
+  const token = playToken
+  const onFallback = () => fallbackToMediaOrSpeech(text, slow, speaker, token)
   const ctx = audioContext()
   if (!ctx) {
-    if (speaker !== 'kana') speak(kanaOf(text), slow, false)
+    onFallback()
     return
   }
-  const token = playToken
   const epoch = sessionEpoch
-  const onFallback = () => fallbackToMediaOrSpeech(text, slow, speaker, token)
   if (!isUsableContext(ctx)) {
     onFallback()
     return
@@ -739,8 +758,11 @@ function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) 
         .map((item) => kanaOf(item.text))
         .join('。')
       const spoken = remaining || (at === 0 ? fallbackText : '')
-      if (spoken && ref.speaker !== 'kana') speak(spoken, slow, false)
-      else setSpeaking(false)
+      if (spoken && ref.speaker !== 'kana' && synth && japaneseVoice()) speak(spoken, slow, false)
+      else {
+        setSpeaking(false)
+        notifyPlaybackFailed()
+      }
     }
     const onFallback = () =>
       fallbackToMediaOrSpeech(ref.text, ref.slow ?? false, ref.speaker, token, next, speechFallback)
@@ -826,7 +848,10 @@ function playResolved(
 ) {
   const slow = options?.slow ?? false
   const clip = clipFor(original, slow, options?.speaker)
-  if (clip === 'silent') return
+  if (clip === 'silent') {
+    if (options?.speaker === 'kana' && !isVoiceBucketsReady(['core'])) notifyPlaybackFailed()
+    return
+  }
   const letter = clip !== 'device' && clip.speaker === 'kana'
   // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat. Klip huruf tidak.
   if (webAudio && clip !== 'device' && (letter || !preferDevice())) {

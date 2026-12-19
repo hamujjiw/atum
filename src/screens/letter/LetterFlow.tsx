@@ -19,7 +19,7 @@ import { letterLocation, letterProgress, readVerdict, type LetterScript } from '
 import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
-import { useKanaInput } from '@/hooks/useKanaInput'
+import { pendingKanaPreview, useKanaInput } from '@/hooks/useKanaInput'
 import { useCatName } from '@/hooks/useMascot'
 import { audioService, contentService, progressService, type Outcome } from '@/services'
 import { course, kanaOf } from '@/services/local/contentService'
@@ -384,6 +384,7 @@ function Reply({
   const kanaInput = useKanaInput(setTyped)
   const [grade, setGrade] = useState<(ReplyGrade & { model: string }) | null>(null)
   const kana = toKana(typed, { final: true }).trim()
+  const preview = grade === null ? pendingKanaPreview(typed) : null
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
     dialogRef.current?.focus({ preventScroll: true })
@@ -472,7 +473,20 @@ function Reply({
                 send()
               }}
             />
-            <span className={exerciseStyles.muted}>{t.letters.replyHint}</span>
+            {preview ? (
+              <div className={exerciseStyles.chipRow}>
+                <span
+                  className={exerciseStyles.kanaPreview}
+                  lang="ja"
+                  aria-live="polite"
+                  data-kana-preview
+                >
+                  <span aria-hidden="true">→</span> {preview}
+                </span>
+              </div>
+            ) : (
+              <span className={exerciseStyles.muted}>{t.letters.replyHint}</span>
+            )}
           </div>
         </div>
       </div>

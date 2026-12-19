@@ -24,7 +24,7 @@ import {
 } from '@/domain/examMode'
 import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import { allMapPaws } from '@/domain/pawMap'
-import { useKanaInput } from '@/hooks/useKanaInput'
+import { pendingKanaPreview, useKanaInput } from '@/hooks/useKanaInput'
 import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
 import { audioService, localeService } from '@/services'
@@ -217,6 +217,7 @@ function Rule({
 /** Jawaban ketik: romaji langsung jadi hiragana, tersimpan setiap berubah (tanpa tombol Periksa). */
 function TypedAnswer({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const kana = useKanaInput(onChange)
+  const preview = pendingKanaPreview(value)
   return (
     <div className={styles.typedWrap}>
       <input
@@ -232,7 +233,14 @@ function TypedAnswer({ value, onChange }: { value: string; onChange: (value: str
         placeholder={t.exam.typePlaceholder}
         {...kana}
       />
-      <p className={styles.typedHint}>{t.questions.typeHint}</p>
+      <p
+        className={cx(styles.typedHint, preview && styles.typedPreview)}
+        lang={preview ? 'ja' : undefined}
+        aria-live={preview ? 'polite' : undefined}
+        data-kana-preview={preview ? '' : undefined}
+      >
+        {preview ? `→ ${preview}` : t.questions.typeHint}
+      </p>
     </div>
   )
 }

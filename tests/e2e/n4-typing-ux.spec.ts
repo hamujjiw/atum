@@ -1,4 +1,24 @@
+import paw13 from '../../content/paw-13.json' with { type: 'json' }
+import paw17 from '../../content/paw-17.json' with { type: 'json' }
+import paw25 from '../../content/paw-25.json' with { type: 'json' }
+import paw28 from '../../content/paw-28.json' with { type: 'json' }
+import paw36 from '../../content/paw-36.json' with { type: 'json' }
+import paw39 from '../../content/paw-39.json' with { type: 'json' }
+import paw43 from '../../content/paw-43.json' with { type: 'json' }
+import paw49 from '../../content/paw-49.json' with { type: 'json' }
+import paw66 from '../../content/paw-66.json' with { type: 'json' }
+import paw93 from '../../content/paw-93.json' with { type: 'json' }
+import paw98 from '../../content/paw-98.json' with { type: 'json' }
+import paw100 from '../../content/paw-100.json' with { type: 'json' }
+import paw102 from '../../content/paw-102.json' with { type: 'json' }
+import paw104 from '../../content/paw-104.json' with { type: 'json' }
+import paw105 from '../../content/paw-105.json' with { type: 'json' }
+import paw121 from '../../content/paw-121.json' with { type: 'json' }
+import paw135 from '../../content/paw-135.json' with { type: 'json' }
+import { CAFE_LESSON } from '../../src/domain/cafe.ts'
 import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
+import { gradeCoursePawWrite, type CoursePawWrite } from '../../src/domain/pawCourse.ts'
+import { pendingKanaPreview } from '../../src/hooks/useKanaInput.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
 
@@ -321,6 +341,29 @@ test('lesson player: finalizes trailing n on check and shows handwritten ri note
   await expectNoScroll(page, 375, 660)
 
   await open({
+    id: 'kana-test:trace-sa',
+    type: 'L08',
+    items: [],
+    kana: 'さ',
+    label: 'sa',
+    guided: true,
+  })
+  await expect(page.locator('[class*="traceHelp"]')).toContainText('Bentuk tulis tangan さ punya 3')
+  await expectNoScroll(page, 375, 660)
+
+  await open({
+    id: 'kana-test:trace-so',
+    type: 'L08',
+    items: [],
+    kana: 'そ',
+    label: 'so',
+    guided: true,
+  })
+  await expect(page.locator('[class*="traceHelp"]')).toContainText(
+    'Bentuk tulis tangan そ ditulis 1',
+  )
+
+  await open({
     id: 'kana-test:trace-i',
     type: 'L08',
     items: [],
@@ -328,5 +371,255 @@ test('lesson player: finalizes trailing n on check and shows handwritten ri note
     label: 'i',
     guided: true,
   })
-  await expect(page.locator('[class*="traceHelp"]')).not.toContainText('Bentuk tulis tangan り')
+  await expect(page.locator('[class*="traceHelp"]')).not.toContainText('Bentuk tulis tangan')
+})
+
+test('paw-25 and paw-43 write grading accept natural variations and wrapping quotes', () => {
+  const findWrite = (
+    paw: { steps: { exercises: readonly Record<string, unknown>[] }[] },
+    key: string,
+  ) =>
+    paw.steps.flatMap((step) => step.exercises).find((entry) => entry.key === key) as
+      CoursePawWrite | undefined
+
+  const palmKara = findWrite(paw25, 'palm-kara')!
+  const reviewKara = findWrite(paw25, 'review-kara')!
+  const palmFq = findWrite(paw43, 'palm-fq')!
+  const fqWhat = findWrite(paw43, 'fq-what-guided')!
+  const fqTransfer = findWrite(paw43, 'fq-transfer')!
+
+  for (const good of [
+    '有名ですから',
+    'ゆうめいですから',
+    '「有名ですから」',
+    '"ゆうめいですから"',
+    'とても有名ですから',
+    '有名だから',
+    'ゆうめいだからです',
+  ]) {
+    expect(gradeCoursePawWrite(palmKara, good), good).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(palmKara, 'ゆめいですから')).toBe('pattern')
+  expect(gradeCoursePawWrite(palmKara, '有名です')).toBe('pattern')
+
+  expect(gradeCoursePawWrite(reviewKara, '安いですから')).toBe('correct')
+  expect(gradeCoursePawWrite(reviewKara, '安いから')).toBe('correct')
+  expect(gradeCoursePawWrite(reviewKara, 'とてもやすいですから')).toBe('correct')
+  const karaGuided = findWrite(paw25, 'kara-guided')!
+  expect(gradeCoursePawWrite(karaGuided, 'おいしいから')).toBe('correct')
+  expect(gradeCoursePawWrite(karaGuided, 'とても美味しいからです')).toBe('pattern')
+
+  // Audit lintas Paw: へ↔に, negatif sopan setara, 私は opsional, は waktu opsional, angka Arab↔kanji.
+  const paw49Doko = findWrite(paw49, 's2-write-doko')!
+  expect(gradeCoursePawWrite(paw49Doko, 'どこに行くんですか')).toBe('correct')
+  expect(gradeCoursePawWrite(paw49Doko, 'どこえ行くんですか')).toBe('particle')
+
+  const paw98Nihon = findWrite(paw98, 's1-write-2')!
+  expect(gradeCoursePawWrite(paw98Nihon, 'けんしゅうせいとして日本へ来ました')).toBe('correct')
+
+  const paw100Atsui = findWrite(paw100, 's2-write-3')!
+  expect(gradeCoursePawWrite(paw100Atsui, '今年の夏は去年ほど暑くありません')).toBe('correct')
+  expect(gradeCoursePawWrite(paw100Atsui, '今年の夏は去年ほど暑くない')).toBe('pattern')
+
+  const paw28Wakaru = findWrite(paw28, 'meaning-guided')!
+  expect(gradeCoursePawWrite(paw28Wakaru, 'わたしはこのことばのいみが分かります')).toBe('correct')
+  expect(gradeCoursePawWrite(paw28Wakaru, '私はこのことばのいみが分かります')).toBe('correct')
+  expect(gradeCoursePawWrite(paw28Wakaru, 'わたしわこのことばのいみが分かります')).toBe('particle')
+
+  const paw104Wasure = findWrite(paw104, 's3-write-1')!
+  expect(gradeCoursePawWrite(paw104Wasure, '忘れっぽいです')).toBe('correct')
+  expect(gradeCoursePawWrite(paw104Wasure, '私わ忘れっぽいです')).toBe('particle')
+
+  const paw17Ashita = findWrite(paw17, 'ni-guided')!
+  expect(gradeCoursePawWrite(paw17Ashita, '明日は駅に行きます')).toBe('correct')
+  expect(gradeCoursePawWrite(paw17Ashita, '明日わ駅に行きます')).toBe('particle')
+
+  const paw105Jog = findWrite(paw105, 's3-write-2')!
+  expect(gradeCoursePawWrite(paw105Jog, '1日おきにジョギングをします')).toBe('correct')
+
+  // Guard partikel tujuan 買い物に, にきまっています, sambungan までに, kata berawalan は (はやく), dan 4 negatif sopan.
+  const paw36Shop = findWrite(paw36, 'purpose-shop-guided')!
+  expect(gradeCoursePawWrite(paw36Shop, 'デパートへ買い物に行きます')).toBe('correct')
+  expect(gradeCoursePawWrite(paw36Shop, 'デパートへ買い物へ行きます')).toBe('pattern')
+
+  const paw135Kima = findWrite(paw135, 's2-write-1')!
+  expect(gradeCoursePawWrite(paw135Kima, 'その話はうそにきまっています')).toBe('correct')
+  expect(gradeCoursePawWrite(paw135Kima, 'その話はうそへきまっています')).toBe('pattern')
+
+  const paw39Made = findWrite(paw39, 'must-return-guided')!
+  expect(gradeCoursePawWrite(paw39Made, '明日までに本を返さなければなりません')).toBe('correct')
+  expect(gradeCoursePawWrite(paw39Made, '明日はまでに本を返さなければなりません')).toBe('pattern')
+
+  const paw66Hayaku = findWrite(paw66, 's2-write-polite')!
+  expect(gradeCoursePawWrite(paw66Hayaku, '明日は早く帰らせていただけませんか')).toBe('correct')
+  expect(gradeCoursePawWrite(paw66Hayaku, '明日ははやく帰らせていただけませんか')).toBe('correct')
+
+  const paw102Wake = findWrite(paw102, 's2-write-1')!
+  for (const politeNeg of [
+    'ブランドのかばんが好きなわけではありません',
+    'ブランドのかばんが好きなわけじゃありません',
+    'ブランドのかばんが好きなわけではないです',
+    'ブランドのかばんが好きなわけじゃないです',
+  ]) {
+    expect(gradeCoursePawWrite(paw102Wake, politeNeg), politeNeg).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(paw102Wake, 'ブランドのかばんが好きなわけじゃない')).toBe('pattern')
+
+  // Guard きょうと vs きょうはと, じゅうじ setelah 毎晩は, dan 行きたがっています dengan に.
+  const paw121Kyoto = findWrite(paw121, 's1-write-1')!
+  expect(gradeCoursePawWrite(paw121Kyoto, 'きょうとにきてはじめてまいこをみました')).toBe('correct')
+  expect(gradeCoursePawWrite(paw121Kyoto, 'きょうはとにきてはじめてまいこをみました')).toBe(
+    'pattern',
+  )
+
+  const paw13Bed = findWrite(paw13, 'freq-guided')!
+  expect(gradeCoursePawWrite(paw13Bed, '毎晩は十時に寝ます')).toBe('correct')
+  expect(gradeCoursePawWrite(paw13Bed, '毎晩はじゅうじに寝ます')).toBe('correct')
+
+  const paw93Kitano = findWrite(paw93, 's3-write-ikitagaru')!
+  expect(gradeCoursePawWrite(paw93Kitano, '妹は北野に行きたがっています')).toBe('correct')
+
+  for (const good of [
+    '明日やたいへ行く？',
+    '明日は屋台に行く？',
+    'あしたはやたいへいく？',
+    'あしたやたいいく？',
+    '明日屋台へ行くの？',
+    'あしたはやたいいくの？',
+  ]) {
+    expect(gradeCoursePawWrite(palmFq, good), good).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(palmFq, 'あしたやたいえいく')).toBe('particle')
+
+  for (const good of [
+    'きのうなにをした？',
+    '昨日は何をした？',
+    'きのうなにした？',
+    '昨日何したの？',
+  ]) {
+    expect(gradeCoursePawWrite(fqWhat, good), good).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(fqTransfer, '妹も来る？')).toBe('correct')
+  expect(gradeCoursePawWrite(fqTransfer, 'いもうともくるの？')).toBe('correct')
+
+  expect(pendingKanaPreview('')).toBeNull()
+  expect(pendingKanaPreview('k')).toBeNull()
+  expect(pendingKanaPreview('こえ')).toBeNull()
+  expect(pendingKanaPreview('koe')).toBe('こえ')
+  expect(pendingKanaPreview('ほn')).toBe('ほん')
+  expect(pendingKanaPreview('ペnn', true)).toBe('ペン')
+})
+
+test('mobile composition preview, blur recovery, cafe submit, and audio fallback hint', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const state = linkedAccount()
+  state.progress.lessons[CAFE_LESSON] = {
+    completedAt: Date.now(),
+    sessionsDone: 3,
+    timesCompleted: 1,
+    bestAccuracy: 1,
+    xpEarned: 20,
+    cafePrepared: true,
+  }
+  await seedAccount(page, state)
+
+  let current: unknown[] = []
+  await page.route('**/src/screens/lesson/pawTicket.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `export const gradePawTicketWrite = () => undefined; export const pawTicketQuestions = () => ${JSON.stringify(current)};`,
+    }),
+  )
+  const openTicket = async (question: unknown) => {
+    current = [question]
+    await page.setViewportSize({ width: 375, height: 660 })
+    await page.goto('about:blank')
+    await page.goto('/tiket/okayama')
+  }
+
+  // Simulasi Gboard Android: compositionstart tetap aktif selama mengetik romaji Latin "koe".
+  await openTicket({
+    id: 'kana-test:mobile-comp',
+    type: 'L07',
+    items: [],
+    prompt: { id: 'koe · suara' },
+    accept: ['こえ'],
+    script: 'hira',
+    bare: true,
+  })
+  const input = page.getByRole('textbox')
+  await input.dispatchEvent('compositionstart')
+  await input.fill('koe')
+  await expect(input).toHaveValue('koe')
+  await expect(page.locator('[data-kana-preview]')).toContainText('こえ')
+  await expectNoScroll(page, 360, 640)
+  // Blur tanpa compositionend harus tetap membersihkan komposisi dan mengubah romaji jadi hiragana.
+  await input.blur()
+  await expect(input).toHaveValue('こえ')
+  await expect(page.locator('[data-kana-preview]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await expect(input).toHaveAttribute('data-state', 'correct')
+
+  // Soal dengar huruf (seperti キャ di /pelajari-kana/kata): saat unduhan klip suara gagal, klik Putar suara
+  // memicu petunjuk lembut melalui jalur nyata audioService (tanpa dispatch event buatan).
+  await page.route(/voice-\d+[^/]*\.bin/, (route) => route.abort())
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('atum:v1')!)
+    saved.user.settings.autoAudio = false
+    localStorage.setItem('atum:v1', JSON.stringify(saved))
+  })
+  await openTicket({
+    id: 'kana-test:listen-kya',
+    type: 'L02',
+    items: ['kana:kata:kya'],
+    audioText: 'キャ',
+    choices: ['キャ', 'キュ', 'キョ', 'シャ'],
+    answer: 'キャ',
+  })
+  const playBtn = page.getByRole('button', { name: 'Putar suara', exact: true })
+  await expect(playBtn).toBeVisible()
+  await expect(page.locator('[data-audio-hint]')).toHaveCount(0)
+  await playBtn.click()
+  await expect(page.locator('[data-audio-hint]')).toBeVisible()
+  await expectNoScroll(page, 360, 640)
+
+  // Tes kana (/persiapan-kana/tes): petunjuk lembut muncul saat audio opsi gagal diputar.
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('atum:v1')!)
+    saved.progress.kana = {
+      version: 1,
+      passed: { 'hira-marks': true, 'kata-basic': true, 'kata-marks': true },
+      marksLesson: true,
+    }
+    localStorage.setItem('atum:v1', JSON.stringify(saved))
+  })
+  await page.goto('/persiapan-kana/tes')
+  await page.evaluate(() => {
+    if (window.speechSynthesis) {
+      window.speechSynthesis.getVoices = () => []
+      window.speechSynthesis.dispatchEvent(new Event('voiceschanged'))
+    }
+  })
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  const optionA = page.getByRole('button', { name: 'Putar pilihan A', exact: true })
+  await expect(optionA).toBeVisible()
+  await expect(page.locator('[data-audio-hint]')).toHaveCount(0)
+  await optionA.click()
+  await expect(page.locator('[data-audio-hint]')).toBeVisible()
+  await expectNoScroll(page, 360, 640)
+  await page.unroute(/voice-\d+[^/]*\.bin/)
+
+  // Kafe (/ngobrol/kafe): pratinjau kana muncul dan tombol Kirim tetap aktif saat komposisi Latin.
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/ngobrol/kafe')
+  const cafeInput = page.getByRole('textbox')
+  await cafeInput.dispatchEvent('compositionstart')
+  await cafeInput.fill('ochawokudasai')
+  await expect(page.locator('[data-kana-preview]')).toContainText('おちゃをください')
+  const send = page.getByRole('button', { name: 'Kirim pesanan', exact: true })
+  await expect(send).toBeEnabled()
+  await send.click()
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
 })

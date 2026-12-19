@@ -1,4 +1,12 @@
-import { Fragment, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion, ChoiceQuestionL03, Item } from '@/domain/content'
 import {
@@ -17,7 +25,7 @@ import { useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
-import { hasRecordedVoice } from '@/services/local/audioService'
+import { AUDIO_FAILED_EVENT, hasRecordedVoice } from '@/services/local/audioService'
 import {
   displayGlossary,
   itemsById,
@@ -173,6 +181,21 @@ export function ChoiceExercise({
     question.type === 'L10'
       ? (items[question.items[0] ?? ''] ?? itemsById[question.items[0] ?? ''])
       : undefined
+
+  const [audioFailedFor, setAudioFailedFor] = useState<string | null>(null)
+  const audioHint = question.type === 'L02' && audioFailedFor === question.id
+  useEffect(() => {
+    if (question.type !== 'L02') return
+    const onFail = () => setAudioFailedFor(question.id)
+    const offSpeak = audioService.onSpeakingChange(() => {
+      if (audioService.isSpeaking()) setAudioFailedFor(null)
+    })
+    window.addEventListener(AUDIO_FAILED_EVENT, onFail)
+    return () => {
+      window.removeEventListener(AUDIO_FAILED_EVENT, onFail)
+      offSpeak()
+    }
+  }, [question])
 
   // Suara otomatis diputar saat soal tampil saja. `introducing` bisa berubah sesaat sesudahnya, jadi dibaca
   // lewat ref supaya klip yang sama tidak terdengar dua kali.
@@ -392,36 +415,43 @@ export function ChoiceExercise({
         )}
 
         {question.type === 'L02' && (
-          <div
-            className={cx(
-              styles.audioRow,
-              choices.some((choice) => [...choice].length >= 16) && styles.audioRowCompact,
-            )}
-          >
-            <SpeakerCat />
-            {question.audioParts ? (
-              question.audioParts.map(({ text, label }) => (
-                <ListenButton key={label} text={text} label={label} />
-              ))
-            ) : (
-              <>
-                <ListenButton
-                  text={question.audioText}
-                  label={t.questions.playAudio}
-                  options={letterAudio ? { speaker: 'kana' } : undefined}
-                  required
-                />
-                {!letterAudio && (
+          <>
+            <div
+              className={cx(
+                styles.audioRow,
+                choices.some((choice) => [...choice].length >= 16) && styles.audioRowCompact,
+              )}
+            >
+              <SpeakerCat />
+              {question.audioParts ? (
+                question.audioParts.map(({ text, label }) => (
+                  <ListenButton key={label} text={text} label={label} />
+                ))
+              ) : (
+                <>
                   <ListenButton
                     text={question.audioText}
-                    label={t.common.listenSlow}
-                    options={{ slow: true }}
+                    label={t.questions.playAudio}
+                    options={letterAudio ? { speaker: 'kana' } : undefined}
                     required
                   />
-                )}
-              </>
+                  {!letterAudio && (
+                    <ListenButton
+                      text={question.audioText}
+                      label={t.common.listenSlow}
+                      options={{ slow: true }}
+                      required
+                    />
+                  )}
+                </>
+              )}
+            </div>
+            {audioHint && (
+              <p className={styles.audioFallbackHint} data-audio-hint>
+                {t.questions.audioFallbackHint}
+              </p>
             )}
-          </div>
+          </>
         )}
 
         {question.type === 'L03' && question.sign && (

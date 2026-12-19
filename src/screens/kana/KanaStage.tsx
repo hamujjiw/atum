@@ -25,9 +25,10 @@ import {
 import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
-import { useKanaInput } from '@/hooks/useKanaInput'
+import { pendingKanaPreview, useKanaInput } from '@/hooks/useKanaInput'
 import { cx } from '@/lib/cx'
 import { audioService, localeService, progressService } from '@/services'
+import { AUDIO_FAILED_EVENT } from '@/services/local/audioService'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import styles from './KanaStage.module.css'
@@ -507,8 +508,26 @@ function KanaPrompt({
   const input = useKanaInput(setValue, question.kind === 'type' && question.script === 'kata', {
     preserveKana: true,
   })
+  const preview =
+    question.kind === 'type'
+      ? pendingKanaPreview(value, question.script === 'kata', { preserveKana: true })
+      : null
+  const [audioFailedQuestion, setAudioFailedQuestion] = useState<KanaQuestion | null>(null)
+  const audioHint = audioFailedQuestion === question
   const { user } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
+
+  useEffect(() => {
+    const onFail = () => setAudioFailedQuestion(question)
+    const offSpeak = audioService.onSpeakingChange(() => {
+      if (audioService.isSpeaking()) setAudioFailedQuestion(null)
+    })
+    window.addEventListener(AUDIO_FAILED_EVENT, onFail)
+    return () => {
+      window.removeEventListener(AUDIO_FAILED_EVENT, onFail)
+      offSpeak()
+    }
+  }, [question])
 
   useEffect(() => {
     if (question.kind === 'type') inputRef.current?.focus({ preventScroll: true })
@@ -651,11 +670,25 @@ function KanaPrompt({
                     event.preventDefault()
                 }}
               />
-              <p className={styles.typeHint}>
-                {question.script === 'kata' ? t.questions.typeHintKata : t.questions.typeHint}
+              <p
+                className={cx(styles.typeHint, preview && styles.kanaPreview)}
+                lang={preview ? 'ja' : undefined}
+                aria-live={preview ? 'polite' : undefined}
+                data-kana-preview={preview ? '' : undefined}
+              >
+                {preview
+                  ? `→ ${preview}`
+                  : question.script === 'kata'
+                    ? t.questions.typeHintKata
+                    : t.questions.typeHint}
               </p>
             </div>
           </>
+        )}
+        {audioHint && (
+          <p className={styles.audioFallbackHint} data-audio-hint>
+            {t.questions.audioFallbackHint}
+          </p>
         )}
       </div>
       <div className={player.dock}>

@@ -1,10 +1,11 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
-import { useKanaInput } from '@/hooks/useKanaInput'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { pendingKanaPreview, useKanaInput } from '@/hooks/useKanaInput'
 import { useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
+import { AUDIO_FAILED_EVENT } from '@/services/local/audioService'
 import { wordReadingOf } from '@/services/local/contentService'
 import type { TypeQuestion } from '@/domain/content'
 import { t } from '@/strings'
@@ -117,6 +118,22 @@ export function TypeExercise({
   const input = useRef<HTMLInputElement>(null)
   const katakana = question.script === 'kata'
   const kanaInput = useKanaInput(onChange, katakana)
+  const preview = checked ? null : pendingKanaPreview(value, katakana)
+  const [audioFailedFor, setAudioFailedFor] = useState<string | null>(null)
+  const audioHint = Boolean(question.audioText) && audioFailedFor === question.id
+
+  useEffect(() => {
+    if (!question.audioText) return
+    const onFail = () => setAudioFailedFor(question.id)
+    const offSpeak = audioService.onSpeakingChange(() => {
+      if (audioService.isSpeaking()) setAudioFailedFor(null)
+    })
+    window.addEventListener(AUDIO_FAILED_EVENT, onFail)
+    return () => {
+      window.removeEventListener(AUDIO_FAILED_EVENT, onFail)
+      offSpeak()
+    }
+  }, [question])
 
   useEffect(() => {
     input.current?.focus({ preventScroll: true })
@@ -152,10 +169,17 @@ export function TypeExercise({
         <h1 className={styles.title}>{title}</h1>
       )}
       {!question.instruction && (
-        <Speech>
-          {question.audioText && <ListenButton text={question.audioText} required />}
-          <span className={styles.bubbleText}>{question.prompt.id}</span>
-        </Speech>
+        <>
+          <Speech>
+            {question.audioText && <ListenButton text={question.audioText} required />}
+            <span className={styles.bubbleText}>{question.prompt.id}</span>
+          </Speech>
+          {audioHint && (
+            <p className={styles.audioFallbackHint} data-audio-hint>
+              {t.questions.audioFallbackHint}
+            </p>
+          )}
+        </>
       )}
       {intro}
       <div className={styles.typeField}>
@@ -197,9 +221,15 @@ export function TypeExercise({
         )}
         {!review && (
           <div className={styles.chipRow}>
-            <span className={styles.typeHint}>
-              {katakana ? t.questions.typeHintKata : t.questions.typeHint}
-            </span>
+            {preview ? (
+              <span className={styles.kanaPreview} lang="ja" aria-live="polite" data-kana-preview>
+                <span aria-hidden="true">→</span> {preview}
+              </span>
+            ) : (
+              <span className={styles.typeHint}>
+                {katakana ? t.questions.typeHintKata : t.questions.typeHint}
+              </span>
+            )}
           </div>
         )}
       </div>
