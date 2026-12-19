@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { CostumeReward } from '@/components/app/CostumeReward'
-import { EventBanner } from '@/components/app/EventBanner'
+import { eventCopy } from '@/components/app/eventCopy'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
@@ -20,15 +20,17 @@ import {
 } from '@/domain/closet'
 import { localDate } from '@/domain/dates'
 import { SETS, type SetId } from '@/domain/costume'
+import { eventProgress, isEventRewardSet, visibleEventSets } from '@/domain/seasonalEvent'
 import { useCloset, useKoban } from '@/hooks/useCloset'
 import { useCourseView } from '@/hooks/useCourseView'
+import { useEventSheet } from '@/hooks/useEventSheet'
 import { useCatLook, useCatName } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { t } from '@/strings'
 import styles from './Wardrobe.module.css'
 
-type Tab = 'mine' | 'shop'
+type Tab = 'mine' | 'shop' | 'event'
 
 const STAGE_YAW_STEP = 9
 const STAGE_YAW_MAX = 18
@@ -155,8 +157,12 @@ export function Wardrobe() {
   const lockLabelOf = (cityId?: string) =>
     cityId && cityNames[cityId] ? t.wardrobe.unlockInCity(cityNames[cityId]) : t.wardrobe.cityLocked
   const owned = closet.owned
+  const eventCtx = useEventSheet()
+  const eventToday = eventCtx?.today ?? dateNow
+  const evProgress = eventCtx?.progress ?? eventProgress(closet, eventToday)
+  const evCopy = eventCopy(evProgress?.event.id)
   const paramTab = params.get('tab')
-  const tab: Tab = paramTab === 'toko' ? 'shop' : 'mine'
+  const tab: Tab = paramTab === 'toko' ? 'shop' : paramTab === 'event' ? 'event' : 'mine'
   const [prevParamTab, setPrevParamTab] = useState(paramTab)
   const [preview, setPreview] = useState<SetId | null>(null)
   const [confirming, setConfirming] = useState(false)
@@ -195,11 +201,15 @@ export function Wardrobe() {
     [],
   )
 
+  const eventSets = useMemo(
+    () => visibleEventSets(closet, eventToday),
+    [closet, eventToday],
+  )
   const selected = preview ? CATALOG.find((entry) => entry.id === preview) : undefined
   const selectedLocked = Boolean(selected && !owned[selected.id] && !inShop(selected, cities))
   const price = selected ? priceOf(selected) : 0
   const canAfford = koban >= price
-  const trying = tab === 'shop' && preview !== null
+  const trying = (tab === 'shop' || tab === 'event') && preview !== null
   const stagedWear = trying ? preview : worn
   const stagedEntry = stagedWear ? catalogEntry(stagedWear) : undefined
   const stagedTier = stagedEntry?.tier ?? 'biasa'
@@ -246,7 +256,7 @@ export function Wardrobe() {
     setPreview(null)
     setConfirming(false)
     setFailed(false)
-    const nextParam = next === 'shop' ? 'toko' : null
+    const nextParam = next === 'shop' ? 'toko' : next === 'event' ? 'event' : null
     if (nextParam !== paramTab) {
       const updated = new URLSearchParams(params)
       if (nextParam) updated.set('tab', nextParam)
@@ -401,6 +411,7 @@ export function Wardrobe() {
                 options={[
                   { value: 'mine', label: t.wardrobe.mine },
                   { value: 'shop', label: t.wardrobe.shop },
+                  { value: 'event', label: evCopy.wardrobeTab },
                 ]}
                 onChange={pick}
               />
@@ -423,7 +434,7 @@ export function Wardrobe() {
                         from === 'placement'
                           ? t.wardrobe.placement
                           : from === 'achievement'
-                            ? id === 'oshogatsu'
+                            ? isEventRewardSet(id)
                               ? t.wardrobe.eventGift
                               : t.wardrobe.kanaMastery
                             : undefined
@@ -447,18 +458,111 @@ export function Wardrobe() {
                     </div>
                   )}
                 </>
+              ) : tab === 'shop' ? (
+                <div className={styles.grid}>
+                  {shop.map((entry) => {
+                    const id = entry.id
+                    const name = t.sets[id].name
+                    const have = Boolean(owned[id])
+                    if (!inShop(entry, cities) && !have) {
+                      const lockText = lockLabelOf(entry.city)
+                      const entryPrice = priceOf(entry)
+                      const priceText = t.koban.amount(entryPrice)
+                      return (
+                        <Tile
+                          key={id}
+                          wear={id}
+                          name={name}
+                          label={
+                            preview === id
+                              ? `${t.wardrobe.previewing(name)}, ${lockText}, ${priceText}`
+                              : `${name}, ${lockText}, ${priceText}`
+                          }
+                          active={preview === id}
+                          locked
+                          tier={entry.tier}
+                          price={String(entryPrice)}
+                          afford={false}
+                          sub={lockText}
+                          onClick={() => {
+                            setFailed(false)
+                            setPreview(preview === id ? null : id)
+                          }}
+                        />
+                      )
+                    }
+                    return (
+                      <Tile
+                        key={id}
+                        wear={id}
+                        name={name}
+                        label={
+                          preview === id ? t.wardrobe.previewing(name) : t.wardrobe.preview(name)
+                        }
+                        active={preview === id}
+                        price={have ? undefined : String(priceOf(entry))}
+                        tier={entry.tier}
+                        afford={koban >= priceOf(entry)}
+                        sub={have ? t.wardrobe.owned : undefined}
+                        onClick={() => {
+                          setFailed(false)
+                          setPreview(preview === id ? null : id)
+                        }}
+                      />
+                    )
+                  })}
+                </div>
               ) : (
                 <>
-                  <EventBanner variant="shop" />
-                  <div className={styles.grid}>
-                    {shop.map((entry) => {
-                      const id = entry.id
-                      const name = t.sets[id].name
-                      const have = Boolean(owned[id])
-                      if (!inShop(entry, cities) && !have) {
-                        const lockText = lockLabelOf(entry.city)
-                        const entryPrice = priceOf(entry)
-                        const priceText = t.koban.amount(entryPrice)
+                  <button
+                    type="button"
+                    className={styles.eventStrip}
+                    data-wardrobe-event-strip
+                    onClick={() => void navigate('/event', { state: { fromApp: true } })}
+                  >
+                    <span className={styles.eventStripRow}>
+                      <span className={styles.eventStripTitle}>
+                        {evProgress ? evCopy.wardrobeStripTitle : evCopy.wardrobeStripEmpty}
+                      </span>
+                      <span className={styles.eventStripMeta}>
+                        {evProgress
+                          ? evProgress.unlocked
+                            ? `${evProgress.points}/${evProgress.target} · ${evCopy.unlockedShort}`
+                            : `${evProgress.points}/${evProgress.target} · ${evCopy.untilShort}`
+                          : evCopy.wardrobeStripEmptyMeta}
+                      </span>
+                      <span className={styles.eventStripGo}>
+                        {evCopy.wardrobeStripAction}
+                        <Icon name="chevronRight" size={14} />
+                      </span>
+                    </span>
+                    {evProgress && (
+                      <span className={styles.eventStripTrack} aria-hidden="true">
+                        <span
+                          className={styles.eventStripFill}
+                          style={{
+                            width: `${Math.round(
+                              Math.max(0, Math.min(1, evProgress.points / Math.max(1, evProgress.target))) *
+                                100,
+                            )}%`,
+                          }}
+                        />
+                      </span>
+                    )}
+                  </button>
+                  {eventSets.length > 0 ? (
+                    <div className={styles.grid} data-wardrobe-event-grid>
+                      {eventSets.map((id) => {
+                        const name = t.sets[id].name
+                        const have = Boolean(owned[id])
+                        const activeReward = evProgress && evProgress.event.rewardSet === id
+                        const sub = have
+                          ? worn === id
+                            ? t.wardrobe.inUse
+                            : t.wardrobe.owned
+                          : activeReward
+                            ? evCopy.wardrobeActiveTileSub(evProgress.points, evProgress.target)
+                            : t.wardrobe.eventGift
                         return (
                           <Tile
                             key={id}
@@ -466,43 +570,31 @@ export function Wardrobe() {
                             name={name}
                             label={
                               preview === id
-                                ? `${t.wardrobe.previewing(name)}, ${lockText}, ${priceText}`
-                                : `${name}, ${lockText}, ${priceText}`
+                                ? t.wardrobe.previewing(name)
+                                : t.wardrobe.preview(name)
                             }
                             active={preview === id}
-                            locked
-                            tier={entry.tier}
-                            price={String(entryPrice)}
-                            afford={false}
-                            sub={lockText}
+                            tier={catalogEntry(id)?.tier ?? 'eksklusif'}
+                            sub={sub}
                             onClick={() => {
                               setFailed(false)
                               setPreview(preview === id ? null : id)
                             }}
                           />
                         )
-                      }
-                      return (
-                        <Tile
-                          key={id}
-                          wear={id}
-                          name={name}
-                          label={
-                            preview === id ? t.wardrobe.previewing(name) : t.wardrobe.preview(name)
-                          }
-                          active={preview === id}
-                          price={have ? undefined : String(priceOf(entry))}
-                          tier={entry.tier}
-                          afford={koban >= priceOf(entry)}
-                          sub={have ? t.wardrobe.owned : undefined}
-                          onClick={() => {
-                            setFailed(false)
-                            setPreview(preview === id ? null : id)
-                          }}
-                        />
-                      )
-                    })}
-                  </div>
+                      })}
+                    </div>
+                  ) : (
+                    <div className={styles.empty}>
+                      <p>{evCopy.wardrobeEmptyCollection}</p>
+                      <Button
+                        variant="secondary"
+                        onClick={() => void navigate('/event', { state: { fromApp: true } })}
+                      >
+                        {evCopy.wardrobeToEvent}
+                      </Button>
+                    </div>
+                  )}
                 </>
               )}
             </div>
@@ -514,6 +606,40 @@ export function Wardrobe() {
           </p>
         )}
       </main>
+      {tab === 'event' && preview && (
+        <footer className={styles.bar}>
+          <div className={styles.barRow}>
+            <Cat wear={preview} size={44} animated={false} label="" />
+            <div className={styles.barText}>
+              <span className={styles.barName}>{t.sets[preview].name}</span>
+              <span className={styles.barPrice}>
+                {owned[preview]
+                  ? t.wardrobe.owned
+                  : evProgress && evProgress.event.rewardSet === preview
+                    ? evCopy.wardrobeBarProgress(evProgress.points, evProgress.target, evCopy.until)
+                    : t.wardrobe.eventGift}
+              </span>
+            </div>
+            {owned[preview] ? (
+              <Button
+                className={styles.barButton}
+                aria-label={t.wardrobe.wear(t.sets[preview].name)}
+                disabled={worn === preview}
+                onClick={() => void progressService.setWear(preview)}
+              >
+                {worn === preview ? t.wardrobe.inUse : t.wardrobe.wearAction}
+              </Button>
+            ) : (
+              <Button
+                className={styles.barButton}
+                onClick={() => void navigate('/event', { state: { fromApp: true } })}
+              >
+                {evCopy.wardrobeToEvent}
+              </Button>
+            )}
+          </div>
+        </footer>
+      )}
       {tab === 'shop' && preview && (selected || owned[preview]) && (
         <footer className={styles.bar}>
           <div className={styles.barRow}>

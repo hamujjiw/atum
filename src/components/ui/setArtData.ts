@@ -18,7 +18,7 @@ export interface SetArt {
   top: number
 }
 
-const BASE_SET_ART: Record<Exclude<SetId, 'oshogatsu'>, SetArt> = {
+const BASE_SET_ART: Record<Exclude<SetId, 'santa' | 'oshogatsu'>, SetArt> = {
   kerja: {
     top: 31,
     head: '<path d="M98 56 C98 40 108 34 120 34 C132 34 142 40 142 56 Z" fill="#D4B392" stroke="#4B4146" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 49 Q120 54 142 49 L142 55 Q120 60 98 55 Z" fill="#F7B2A5" stroke="#4B4146" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 56 Q120 50 154 56 Q158 63 150 64 Q120 60 90 64 Q82 63 86 56 Z" fill="#D4B392" stroke="#4B4146" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="110" cy="41" rx="4.5" ry="2.4" fill="#FFFFFF" opacity=".55" transform="rotate(-20 110 41)"/>',
@@ -235,8 +235,24 @@ const OSHOGATSU_BODY = BASE_SET_ART.kerja.body
   .replaceAll('#F7B2A5', '#E11D48')
   .replaceAll('#FCE3A0', '#334155')
 
+const SANTA_HEAD =
+  '<g transform="translate(120 58) rotate(-4)"><path d="M-24 -2 C-23 -26 -9 -42 10 -42 C24 -42 36 -30 37 -14 C37 -10 31 -9 27 -12 C24 -22 15 -28 6 -25 C12 -18 19 -12 24 -2 Z" fill="#E11D48" stroke="#4B4146" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M-21 -6 Q0 -12 21 -6" fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/><circle cx="35" cy="-10" r="9.5" fill="#FFFFFF" stroke="#4B4146" stroke-width="2.6"/><path d="M-27 1 C-28 -7 -18 -10 -11 -4 C-4 -10 4 -10 11 -4 C18 -10 28 -7 27 1 C25 8 15 9 10 6 C3 10 -3 10 -10 6 C-15 9 -25 8 -27 1 Z" fill="#FFFFFF" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round"/></g>'
+
+const SANTA_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#E11D48')
+  .replaceAll('#D4B392', '#FFFFFF')
+  .replaceAll('#DCC3A8', '#9F1239')
+  .replaceAll('#C7A584', '#F59E0B')
+  .replaceAll('#F7B2A5', '#1E293B')
+  .replaceAll('#FCE3A0', '#FDE047')
+
 export const SET_ART: Record<SetId, SetArt> = {
   ...BASE_SET_ART,
+  santa: {
+    top: 12,
+    head: SANTA_HEAD,
+    body: SANTA_BODY,
+  },
   oshogatsu: {
     top: 12,
     head: OSHOGATSU_HEAD,

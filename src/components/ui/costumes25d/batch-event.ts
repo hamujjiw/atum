@@ -324,6 +324,308 @@ const oshogatsu: Costume25DEntry = {
   },
 }
 
+const SANTA_DEFS = `
+  <linearGradient id="se-red" x1="18%" y1="0%" x2="82%" y2="100%">
+    <stop offset="0%" stop-color="#fb7185" />
+    <stop offset="44%" stop-color="#e11d48" />
+    <stop offset="100%" stop-color="#9f1239" />
+  </linearGradient>
+  <linearGradient id="se-red-deep" x1="18%" y1="0%" x2="82%" y2="100%">
+    <stop offset="0%" stop-color="#dc2626" />
+    <stop offset="55%" stop-color="#9f1239" />
+    <stop offset="100%" stop-color="#6b0f26" />
+  </linearGradient>
+  <linearGradient id="se-fluff" x1="20%" y1="0%" x2="80%" y2="100%">
+    <stop offset="0%" stop-color="#ffffff" />
+    <stop offset="68%" stop-color="#f5f9ff" />
+    <stop offset="100%" stop-color="#d4e6fc" />
+  </linearGradient>
+  <radialGradient id="se-gold" cx="35%" cy="28%" r="70%">
+    <stop offset="0%" stop-color="#fffdf0" />
+    <stop offset="40%" stop-color="#fde047" />
+    <stop offset="80%" stop-color="#eab308" />
+    <stop offset="100%" stop-color="#b45309" />
+  </radialGradient>
+  <linearGradient id="se-gold-lin" x1="12%" y1="0%" x2="88%" y2="100%">
+    <stop offset="0%" stop-color="#fef08a" />
+    <stop offset="48%" stop-color="#f59e0b" />
+    <stop offset="100%" stop-color="#b45309" />
+  </linearGradient>
+  <linearGradient id="se-belt" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#475569" />
+    <stop offset="50%" stop-color="#1e293b" />
+    <stop offset="100%" stop-color="#0f172a" />
+  </linearGradient>
+  <linearGradient id="se-holly" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#4ade80" />
+    <stop offset="55%" stop-color="#16a34a" />
+    <stop offset="100%" stop-color="#14532d" />
+  </linearGradient>
+  <radialGradient id="se-halo-gold" cx="50%" cy="46%" r="54%">
+    <stop offset="0%" stop-color="#fde68a" stop-opacity="0.62" />
+    <stop offset="55%" stop-color="#fecdd3" stop-opacity="0.26" />
+    <stop offset="100%" stop-color="#fff1f2" stop-opacity="0" />
+  </radialGradient>
+`
+
+interface SantaFlakeSeed {
+  dx: number
+  baseY: number
+  r: number
+  phase: number
+  kind: 'flake' | 'pellet' | 'star'
+}
+
+const SANTA_FLAKES: readonly SantaFlakeSeed[] = [
+  { dx: -102, baseY: -74, r: 8.6, phase: 0.2, kind: 'flake' },
+  { dx: 100, baseY: -78, r: 8.2, phase: 1.5, kind: 'flake' },
+  { dx: -72, baseY: -108, r: 6.4, phase: 2.3, kind: 'star' },
+  { dx: 74, baseY: -104, r: 6.8, phase: 0.8, kind: 'flake' },
+  { dx: -116, baseY: -12, r: 7.4, phase: 1.1, kind: 'flake' },
+  { dx: 118, baseY: -16, r: 7.2, phase: 2.8, kind: 'star' },
+  { dx: -108, baseY: 56, r: 6.8, phase: 0.5, kind: 'flake' },
+  { dx: 112, baseY: 52, r: 6.6, phase: 1.9, kind: 'flake' },
+  { dx: -86, baseY: -42, r: 4.0, phase: 0.9, kind: 'pellet' },
+  { dx: 88, baseY: -46, r: 4.2, phase: 2.1, kind: 'pellet' },
+  { dx: -94, baseY: 22, r: 3.8, phase: 1.4, kind: 'pellet' },
+  { dx: 96, baseY: 20, r: 3.8, phase: 0.4, kind: 'pellet' },
+  { dx: -68, baseY: 96, r: 5.8, phase: 2.6, kind: 'star' },
+  { dx: 76, baseY: 94, r: 5.6, phase: 1.2, kind: 'flake' },
+]
+
+const SANTA_RUFF: readonly (readonly [number, number, number])[] = [
+  [-38, -2.5, 8.8],
+  [-23, 0.8, 9.6],
+  [-7.5, 2.2, 9.8],
+  [7.5, 2.2, 9.8],
+  [23, 0.8, 9.6],
+  [38, -2.5, 8.8],
+]
+
+function hollyAccent(x: number, y: number, sc = 1, rot = 0): string {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f2(sc)})">
+    <path d="M0 0 C-8 -9 -17 -7 -18 -1 C-14 2 -14 6 -9 5 C-6 8 -2 5 0 0 Z" fill="url(#se-holly)" stroke="${INK}" stroke-width="1.9" ${RL} />
+    <path d="M0 0 C8 -9 17 -7 18 -1 C14 2 14 6 9 5 C6 8 2 5 0 0 Z" fill="url(#se-holly)" stroke="${INK}" stroke-width="1.9" ${RL} />
+    <circle cx="-2.8" cy="1.6" r="2.8" fill="#ef4444" stroke="${INK}" stroke-width="1.5" />
+    <circle cx="2.8" cy="1.6" r="2.8" fill="#ef4444" stroke="${INK}" stroke-width="1.5" />
+    <circle cx="0" cy="-1.6" r="3.0" fill="#f87171" stroke="${INK}" stroke-width="1.5" />
+    <circle cx="-0.8" cy="-2.4" r="0.9" fill="#ffffff" />
+  </g>`
+}
+
+function goldenBell(x: number, y: number, r = 6.4, rot = 0): string {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})">
+    <circle cx="0" cy="0" r="${f2(r)}" fill="url(#se-gold)" stroke="${INK}" stroke-width="2.2" />
+    <path d="M${f(-r * 0.9)} ${f(-r * 0.08)} Q0 ${f(r * 0.22)} ${f(r * 0.9)} ${f(-r * 0.08)}" fill="none" stroke="#b45309" stroke-width="1.6" opacity="0.72" />
+    <path d="M${f(-r * 0.42)} ${f(r * 0.34)} Q0 ${f(r * 0.6)} ${f(r * 0.42)} ${f(r * 0.34)}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" />
+    <circle cx="0" cy="${f(r * 0.46)}" r="${f2(r * 0.16)}" fill="${INK}" />
+    <ellipse cx="${f(-r * 0.34)}" cy="${f(-r * 0.36)}" rx="${f2(r * 0.26)}" ry="${f2(r * 0.16)}" transform="rotate(-26 ${f(-r * 0.34)} ${f(-r * 0.36)})" fill="#ffffff" opacity="0.94" />
+  </g>`
+}
+
+function miniPineTree(x: number, y: number, sc = 1): string {
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f2(sc)})">
+    <rect x="-4" y="14" width="8" height="10" rx="2" fill="#92400e" stroke="${INK}" stroke-width="2" />
+    <path d="M0 -24 L-16 0 L-9 0 L-20 16 L20 16 L9 0 L16 0 Z" fill="url(#se-holly)" stroke="${INK}" stroke-width="2.4" ${RL} />
+    <path d="M-8 -12 Q0 -8 8 -12 M-14 4 Q0 9 14 4" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="-6" cy="9" r="2.6" fill="#fb7185" stroke="${INK}" stroke-width="1.2" />
+    <circle cx="7" cy="6" r="2.6" fill="#fde047" stroke="${INK}" stroke-width="1.2" />
+    <circle cx="1" cy="-4" r="2.3" fill="#7dd3fc" stroke="${INK}" stroke-width="1.2" />
+    ${fourStar(0, -27, 6.2, '#fde047', INK, 1.3, 1)}
+  </g>`
+}
+
+function renderSantaSnow(cx: number, cy: number, at: number, calm: boolean): string {
+  let out = ''
+  for (const fl of SANTA_FLAKES) {
+    const dy = calm ? 0 : Math.sin(at * 1.9 + fl.phase) * 6
+    const dx = calm ? 0 : Math.sin(at * 1.4 + fl.phase) * 4
+    const x = cx + fl.dx + dx
+    const y = cy + fl.baseY + dy
+    if (Math.abs(x - cx) < 62 && y > cy - 44 && y < cy + 48) continue
+    const op = calm ? 0.95 : 0.68 + 0.3 * (0.5 + 0.5 * Math.sin(at * 2.3 + fl.phase))
+    if (fl.kind === 'flake') {
+      out += crispSnowflake(x, y, fl.r, op, calm ? fl.phase * 18 : at * 22 + fl.phase * 20)
+    } else if (fl.kind === 'star') {
+      out += fourStar(x, y, fl.r, '#fde047', INK, 1.3, op)
+    } else {
+      out += snowPellet(x, y, fl.r, op)
+    }
+  }
+  return out
+}
+
+/**
+ * Santa Kereta Salju (そりサンタ · Event Desember):
+ * Atum naik kereta luncur Santa merah emas penuh kado, permen tongkat, dan cemara mini,
+ * topi Santa bertajuk emas di antara telinga (`ears: 'show'`), kerah bulu awan 6 bulatan rapat
+ * + pita beludru merah dan lonceng emas, serta hujan salju kristal.
+ */
+const santa: Costume25DEntry = {
+  id: 'santa',
+  ears: 'show',
+  hover: 4.0,
+  viewBox: '-52 -60 344 330',
+  ringLight: '#e11d48',
+  ringDark: '#fde68a',
+  patColors: ['#fde047', '#fb7185', '#ffffff'],
+  sleeve: {
+    sleeve: '#e11d48',
+    weld: '#f43f5e',
+    cuff: '#ffffff',
+    trim: '#fde047',
+    trimW: 1.8,
+    shade: '#7f1d1d',
+    seam: '#fda4af',
+    seamOpacity: 0.48,
+    glove: '#ffffff',
+    shoulderBase: 48,
+  },
+  defs: SANTA_DEFS,
+  render(ctx) {
+    const {
+      at,
+      s,
+      absS,
+      hCx,
+      headYOff,
+      headScaleX,
+      pitchPx,
+      frontShift,
+      frontScaleX,
+      shoulderHalf,
+      hatLagX,
+      hatLagY,
+      hatLagRot,
+      propAng,
+      backLagX,
+      patActive,
+      patElapsed,
+      surgeEnv,
+      night,
+      still,
+      reducedMotion,
+      buildBody,
+    } = ctx
+    const calm = still || reducedMotion
+    const patBounce = !calm && patActive ? Math.abs(Math.sin(patElapsed * 10)) * -7 : 0
+    const bellSwing = calm ? 0 : Math.sin(at * 2.8) * 4.5 + propAng * 0.34
+    const ribbonSwing = calm ? 0 : Math.sin(at * 2.4) * 3 + propAng * 0.24
+
+    const aura = `${drawNightBackdropStars(at, s, night)}<ellipse class="glow-add" cx="${f(120 - s * 10)}" cy="122" rx="${f(162 * (1 + surgeEnv * 0.08))}" ry="146" fill="url(#se-halo-gold)" opacity="${night ? '0.66' : '0.95'}" />`
+    const auraFloor = floorRing(night, '#f59e0b', '#fde68a')
+    const orbitFront = renderSantaSnow(120, 114, at, calm)
+
+    const bx = -s * 8 + backLagX * 0.35
+    const by = 186 - pitchPx * 0.22
+    const back = `<g transform="translate(${f(120 + bx)} ${f(by)})">
+      <path d="M-98 -6 C-108 -34 -96 -52 -78 -44 C-66 -38 -62 -20 -58 -6 L58 -6 C62 -20 68 -36 80 -44 C98 -52 110 -32 98 -6 Z" fill="url(#se-red-deep)" stroke="${INK}" stroke-width="3.2" ${RL} />
+      <path d="M-92 -28 C-98 -42 -84 -46 -76 -36 M92 -28 C98 -42 84 -46 76 -36" fill="none" stroke="url(#se-gold-lin)" stroke-width="3.4" stroke-linecap="round" />
+      <g transform="translate(-72 -26) rotate(-14)">
+        <rect x="-15" y="-14" width="30" height="26" rx="4" fill="url(#se-holly)" stroke="${INK}" stroke-width="2.5" />
+        <rect x="-3.5" y="-14" width="7" height="26" fill="url(#se-gold-lin)" />
+        <rect x="-15" y="-3.5" width="30" height="6" fill="url(#se-gold-lin)" />
+        <circle cx="0" cy="-16" r="4" fill="url(#se-gold)" stroke="${INK}" stroke-width="1.8" />
+      </g>
+      <g transform="translate(74 -24) rotate(12)">
+        <path d="M10 -10 L14 -28 C16 -35 25 -34 25 -26" fill="none" stroke="${INK}" stroke-width="6.2" stroke-linecap="round" />
+        <path d="M10 -10 L14 -28 C16 -35 25 -34 25 -26" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" />
+        <path d="M12 -18 L14 -24 M18 -32 L22 -31" fill="none" stroke="#dc2626" stroke-width="3.0" stroke-linecap="round" />
+        <rect x="-15" y="-14" width="30" height="26" rx="4" fill="#38bdf8" stroke="${INK}" stroke-width="2.5" />
+        <rect x="-3.5" y="-14" width="7" height="26" fill="#fef08a" />
+        <rect x="-15" y="-3.5" width="30" height="6" fill="#fef08a" />
+        <circle cx="0" cy="-16" r="4" fill="#fb7185" stroke="${INK}" stroke-width="1.8" />
+      </g>
+      ${miniPineTree(-96, -34, 0.72)}
+      <path d="M-104 38 C-118 38 -122 20 -106 16 C-98 14 -94 24 -102 28 C-74 44 74 44 102 28 C94 24 98 14 106 16 C122 20 118 38 104 38 C76 54 -76 54 -104 38 Z" fill="url(#se-gold-lin)" stroke="${INK}" stroke-width="3.0" ${RL} />
+      <line x1="-58" y1="22" x2="-62" y2="39" stroke="${INK}" stroke-width="4.2" stroke-linecap="round" />
+      <line x1="58" y1="22" x2="62" y2="39" stroke="${INK}" stroke-width="4.2" stroke-linecap="round" />
+      <line x1="-58" y1="22" x2="-62" y2="39" stroke="#fde047" stroke-width="2.0" stroke-linecap="round" />
+      <line x1="58" y1="22" x2="62" y2="39" stroke="#fde047" stroke-width="2.0" stroke-linecap="round" />
+      <path d="M-94 -2 Q0 12 94 -2 C90 22 68 32 0 34 C-68 32 -90 22 -94 -2 Z" fill="url(#se-red)" stroke="${INK}" stroke-width="3.2" ${RL} />
+      <path d="M-86 4 Q0 18 86 4" fill="none" stroke="url(#se-gold-lin)" stroke-width="4.4" stroke-linecap="round" />
+    </g>`
+
+    const bW = shoulderHalf + 3
+    const waistW = 62 * (1 - 0.1 * absS)
+    const sil = `M${f(120 - bW)} 166 C${f(120 - waistW - 3)} 188 ${f(120 - waistW)} 212 ${f(120 - bW + 8)} 220 Q120 226 ${f(120 + bW - 8)} 220 C${f(120 + waistW)} 212 ${f(120 + waistW + 3)} 188 ${f(120 + bW)} 166 Z`
+    const body = buildBody(
+      sil,
+      `<path d="${sil}" fill="url(#se-red)"/>
+      <g transform="translate(${f(frontShift)} 0) translate(120 198) scale(${f2(frontScaleX)} 1) translate(-120 -198)">
+        <rect x="113" y="179" width="14" height="42" rx="6" fill="url(#se-fluff)" stroke="${INK}" stroke-width="2.0" />
+        <path d="M68 200 Q120 207 172 200 L170 209 Q120 216 70 209 Z" fill="url(#se-belt)" stroke="${INK}" stroke-width="2.1" />
+        <rect x="110" y="198.5" width="20" height="12.5" rx="3.8" fill="url(#se-gold-lin)" stroke="${INK}" stroke-width="2.2" />
+        <rect x="114.5" y="201.5" width="11" height="6.5" rx="1.6" fill="#1e293b" stroke="${INK}" stroke-width="1.3" />
+      </g>`,
+      '#7f1d1d',
+      BODY_OPTS,
+    )
+
+    const hatX = hCx + hatLagX * 0.55 + s * 5
+    const hatY = 57 + headYOff + pitchPx * 0.28 + hatLagY * 0.55
+    const pb = patBounce * 0.5
+    const headFront = `
+      <g transform="translate(${f(hatX)} ${f(hatY)}) scale(${f2(headScaleX)} 1) rotate(${f(-4 + hatLagRot * 0.85)})">
+        <ellipse cx="0" cy="5" rx="30" ry="5.5" fill="${INK}" opacity="0.18" />
+        <path d="M-29 -3 C-28 -32 -11 -52 12 -52 C29 -52 44 -38 45 -18 C45 -13 38 -11 33 -15 C30 -27 19 -34 8 -31 C15 -22 24 -15 29 -3 Z" fill="url(#se-red)" stroke="${INK}" stroke-width="3.2" ${RL} />
+        <path d="M-19 -15 C-17 -30 -6 -41 8 -44" fill="none" stroke="#fecdd3" stroke-width="3.6" stroke-linecap="round" opacity="0.68" />
+        <path d="M-26 -7 Q0 -15 26 -7" fill="none" stroke="url(#se-gold-lin)" stroke-width="4.2" stroke-linecap="round" />
+        <g transform="translate(43 ${f(-13 + pb)})">
+          <circle cx="0" cy="0" r="12" fill="url(#se-fluff)" stroke="${INK}" stroke-width="3.0" />
+          <ellipse cx="-3.8" cy="-3.8" rx="3.8" ry="2.4" transform="rotate(-28 -3.8 -3.8)" fill="#ffffff" opacity="0.95" />
+        </g>
+        <path d="M-33 1 C-35 -9 -22 -13 -14 -6 C-5 -13 5 -13 14 -6 C22 -13 35 -9 33 1 C31 10 19 11 12 7 C4 12 -4 12 -12 7 C-19 11 -31 10 -33 1 Z" fill="url(#se-fluff)" stroke="${INK}" stroke-width="3.0" ${RL} />
+        <path d="M-22 -1 Q0 -5 22 -1" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.9" />
+        ${hollyAccent(-18, -4, 0.85, -18)}
+        ${fourStar(6, -34, 6.8, '#fde047', INK, 1.4, 1)}
+      </g>`
+
+    const ruffY = 179.0 + headYOff * 0.45 + pitchPx * 0.18
+    const ruffX = 120 + frontShift * 0.22
+    const ruffScale = 1 - 0.1 * absS
+    const bowX = 120 + frontShift * 0.68
+    const bowY = ruffY + 6.4
+    const lipX = s * 5 + backLagX * 0.25
+    const lipY = -pitchPx * 0.15
+    const collarFront = `
+      <g transform="translate(${f(ruffX)} ${f(ruffY)})">
+        ${SANTA_RUFF.map(([rx, ry, rr]) => `<circle cx="${f(rx * ruffScale)}" cy="${ry}" r="${rr}" fill="none" stroke="${INK}" stroke-width="5.2" />`).join('')}
+        ${SANTA_RUFF.map(([rx, ry, rr]) => `<circle cx="${f(rx * ruffScale)}" cy="${ry}" r="${rr}" fill="url(#se-fluff)" />`).join('')}
+        <path d="M${f(-36 * ruffScale)} 2.5 Q${f(-18 * ruffScale)} 9.5 0 10.2 Q${f(18 * ruffScale)} 9.5 ${f(36 * ruffScale)} 2.5" fill="none" stroke="#c3dcf7" stroke-width="2.4" stroke-linecap="round" opacity="0.72" />
+        <path d="M${f(-26 * ruffScale)} -3.5 Q${f(-12 * ruffScale)} -1.5 ${f(-4 * ruffScale)} -2.2 M${f(4 * ruffScale)} -2.2 Q${f(12 * ruffScale)} -1.5 ${f(26 * ruffScale)} -3.5" fill="none" stroke="#ffffff" stroke-width="2.0" stroke-linecap="round" opacity="0.92" />
+      </g>
+      <g transform="translate(${f(bowX)} ${f(bowY)}) scale(${f2(frontScaleX)} 1)">
+        <g transform="rotate(${f(ribbonSwing)})">
+          <path d="M-2.2 1.5 C-6 7.5 -9.5 11.5 -11.5 14.5 L-6.2 12.6 L-3.8 15.8 C-2.2 11.5 -0.8 7.5 0 2.5 Z" fill="url(#se-red)" stroke="${INK}" stroke-width="1.8" ${RL} />
+          <path d="M2.2 1.5 C6 7.5 9.5 11.5 11.5 14.5 L6.2 12.6 L3.8 15.8 C2.2 11.5 0.8 7.5 0 2.5 Z" fill="url(#se-red)" stroke="${INK}" stroke-width="1.8" ${RL} />
+        </g>
+        <path d="M-1 0 C-8.5 -7.5 -17.5 -4.5 -15 2.2 C-12.8 7.6 -5.5 5.2 -1 0.8 Z" fill="url(#se-red)" stroke="${INK}" stroke-width="2.0" ${RL} />
+        <path d="M1 0 C8.5 -7.5 17.5 -4.5 15 2.2 C12.8 7.6 5.5 5.2 1 0.8 Z" fill="url(#se-red)" stroke="${INK}" stroke-width="2.0" ${RL} />
+        <path d="M-10.5 -1.6 Q-6.8 -2.8 -3.5 -0.8 M10.5 -1.6 Q6.8 -2.8 3.5 -0.8" fill="none" stroke="#fecdd3" stroke-width="1.5" stroke-linecap="round" opacity="0.78" />
+        ${goldenBell(0, 0.6, 6.4, bellSwing)}
+      </g>
+      <g transform="translate(${f(lipX)} ${f(lipY)})">
+        <path d="M42 213 Q120 230 198 213 C192 230 166 240 120 242 C74 240 48 230 42 213 Z" fill="url(#se-red)" stroke="${INK}" stroke-width="3.0" ${RL} />
+        <path d="M50 217 Q120 232 190 217" fill="none" stroke="url(#se-gold-lin)" stroke-width="4.2" stroke-linecap="round" />
+        ${fourStar(120, 231, 6.8, '#fde047', INK, 1.5, 1)}
+      </g>`
+
+    return {
+      aura,
+      auraFloor,
+      orbitBack: '',
+      orbitFront,
+      back,
+      ...body,
+      headBack: '',
+      headFront,
+      collarFront,
+    }
+  },
+}
+
 export const BATCH_EVENT: Costume25DBatch = {
+  santa,
   oshogatsu,
 }

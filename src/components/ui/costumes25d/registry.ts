@@ -14,7 +14,7 @@ const loadBiasa2: BatchLoader = () => import('./batch-biasa2').then((m) => m.BAT
 const loadEvent: BatchLoader = () => import('./batch-event').then((m) => m.BATCH_EVENT)
 
 /**
- * Peta malas seluruh 37 set kostum 2.5D ke pemuat batch dinamisnya.
+ * Peta malas seluruh 38 set kostum 2.5D ke pemuat batch dinamisnya.
  * JANGAN mengimpor berkas batch secara statis agar muatan awal (`check:load`) tetap di bawah batas.
  */
 export const COSTUME_25D_BATCH_MAP: Record<SetId, BatchLoader> = {
@@ -54,6 +54,7 @@ export const COSTUME_25D_BATCH_MAP: Record<SetId, BatchLoader> = {
   pos: loadBiasa2,
   taiyaki: loadBiasa2,
   bento: loadBiasa2,
+  santa: loadEvent,
   oshogatsu: loadEvent,
 }
 

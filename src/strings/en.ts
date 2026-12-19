@@ -2708,6 +2708,10 @@ export const t: Strings = {
       name: 'Kana Calligrapher',
       line: 'An ink beret with an ume pin and a washi haori. A reward for mastering all Hiragana and Katakana.',
     },
+    santa: {
+      name: 'Santa Sleigh',
+      line: 'A red-and-gold sleigh piled with gifts and a mini pine tree, cloud-fur bell collar, and falling snow. Exclusive December event reward.',
+    },
     oshogatsu: {
       name: 'New Year Snowman',
       line: 'Chubby yukidaruma suit with a red-gold scarf, mikan bucket hat, and falling snow. Exclusive New Year event reward.',
@@ -2728,7 +2732,7 @@ export const t: Strings = {
     wear: (name: string) => `Wear ${name}`,
     wearing: (name: string) => `${name}, currently worn`,
     entry: 'Costume wardrobe',
-    tabs: 'Wardrobe or Shop',
+    tabs: 'Wardrobe, Shop, or Event',
     mine: 'Mine',
     shop: 'Shop',
     balance: (koban: number) => `Balance ${formatNumber(koban)} koban`,
@@ -2772,10 +2776,10 @@ export const t: Strings = {
 
   event: {
     buttonLabel: (points: number, target: number) =>
-      `Oshogatsu event, ${points} of ${target} points`,
+      `Event, ${points} of ${target} stamps`,
     buttonNew: ', new missions today',
     gained: (gained: number, points: number, target: number) =>
-      `+${gained} event point${gained === 1 ? '' : 's'} · ${points}/${target}`,
+      `+${gained} event stamp${gained === 1 ? '' : 's'} · ${points}/${target}`,
     unlocked: (name: string) => `${name} set unlocked!`,
   },
 

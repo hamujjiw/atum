@@ -2737,6 +2737,10 @@ export const t = {
       name: 'Kaligrafer Kana',
       line: 'Baret tinta berpin ume dan haori washi. Hadiah buat yang menguasai seluruh Hiragana dan Katakana.',
     },
+    santa: {
+      name: 'Santa Kereta Salju',
+      line: 'Kereta luncur merah emas penuh kado dan cemara mini, kerah bulu awan berlonceng, dan hujan salju. Hadiah eksklusif event Desember.',
+    },
     oshogatsu: {
       name: 'Boneka Salju',
       line: 'Kostum yukidaruma gembul bersyal merah emas, topi ember mikan, dan hujan salju. Hadiah eksklusif event Tahun Baru.',
@@ -2757,7 +2761,7 @@ export const t = {
     wear: (name: string) => `Pakai ${name}`,
     wearing: (name: string) => `${name}, sedang dipakai`,
     entry: 'Lemari kostum',
-    tabs: 'Lemari atau Toko',
+    tabs: 'Lemari, Toko, atau Event',
     mine: 'Punyaku',
     shop: 'Toko',
     balance: (koban: number) => `Saldo ${formatNumber(koban)} koban`,
@@ -2801,10 +2805,10 @@ export const t = {
 
   event: {
     buttonLabel: (points: number, target: number) =>
-      `Event Oshogatsu, ${points} dari ${target} poin`,
+      `Event, ${points} dari ${target} cap`,
     buttonNew: ', ada misi baru hari ini',
     gained: (gained: number, points: number, target: number) =>
-      `+${gained} poin event · ${points}/${target}`,
+      `+${gained} cap event · ${points}/${target}`,
     unlocked: (name: string) => `Set ${name} terbuka!`,
   },
 
