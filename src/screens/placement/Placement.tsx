@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { LearningHandoff } from '@/components/app/LearningHandoff'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
@@ -17,7 +17,7 @@ import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import jlpt from '@/styles/Jlpt.module.css'
-import { pawExams } from '../lesson/pawExam'
+import { placementExam } from '../lesson/pawExam'
 import { SkipCelebration } from './SkipCelebration'
 import { Milestone, MilestoneHandoff } from '../lesson/Milestone'
 import styles from './Placement.module.css'
@@ -49,7 +49,7 @@ export function Placement() {
   const [gift, setGift] = useState<SetId | null>(null)
   const [busy, setBusy] = useState(false)
   const city = placementCities[cityIndex]!
-  const exam = pawExams[city.exam]!
+  const exam = useMemo(() => placementExam(city.exam), [city.exam])
   const correct = result?.answers.filter((answer) => answer.correct).length ?? 0
   const passed = Boolean(result) && correct >= Math.ceil(exam.questions.length * exam.passScore)
   const nextCity = passed ? placementCities[cityIndex + 1] : undefined

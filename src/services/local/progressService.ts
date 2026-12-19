@@ -428,7 +428,9 @@ export const progressService: ProgressService = {
       const user = state.user ?? newUser(now)
       const units = { ...state.progress.units }
       for (const id of skippedUnitIds) units[id] = { status: 'completed' }
-      const lessons = markPawsCompleted(state.progress.lessons, skippedPaws, now)
+      // Jangan timpa ulangan esok hari yang masih menunggu pada Paw yang telapaknya sudah lulus sebelumnya.
+      const newlySkippedPaws = skippedPaws.filter((id) => !pawEvidence(state.progress, 'palm', id))
+      const lessons = markPawsCompleted(state.progress.lessons, newlySkippedPaws, now)
       const srsItems = { ...state.srs.items }
       const kanaIds = knownScripts.flatMap((script) =>
         kanaOrder(kanaTable, script).map((cell) => cell.id),

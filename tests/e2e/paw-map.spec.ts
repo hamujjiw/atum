@@ -307,35 +307,60 @@ test('ujian kota menguji kata, pola, dan kanji tiap Paw kotanya, berurutan per k
       const { pawExams, patternsOfQuestion } = await import(/* @vite-ignore */ examPath!)
       const { pawsOfCity, PAWS_PER_STAGE } = await import(/* @vite-ignore */ mapPath!)
       const { coursePaw } = await import(/* @vite-ignore */ coursePath!)
-      return (['fukuoka', 'hiroshima', 'okayama'] as const).map((city) => {
-        const exam = pawExams[`paw-${city}-ujian`] as ExamContent
-        const paws = (pawsOfCity(city) as { id: string }[]).map((paw) => {
-          const course = coursePaw(paw.id) as {
-            patterns: Record<string, unknown>
-            carriers: { char: string }[]
-          } | null
+      return (['fukuoka', 'hiroshima', 'okayama', 'kobe', 'osaka', 'kyoto', 'nagoya'] as const).map(
+        (city) => {
+          const exam = pawExams[`paw-${city}-ujian`] as ExamContent
+          const paws = (pawsOfCity(city) as { id: string }[]).map((paw) => {
+            const course = coursePaw(paw.id) as {
+              patterns: Record<string, unknown>
+              carriers: { char: string }[]
+            } | null
+            return {
+              id: paw.id,
+              patterns: course ? Object.keys(course.patterns) : null,
+              kanji: course ? course.carriers.map((carrier) => carrier.char) : [],
+            }
+          })
           return {
-            id: paw.id,
-            patterns: course ? Object.keys(course.patterns) : null,
-            kanji: course ? course.carriers.map((carrier) => carrier.char) : [],
+            city,
+            size: PAWS_PER_STAGE as number,
+            paws,
+            questions: exam.questions.map((question) => ({
+              id: question.id,
+              type: question.type,
+              paw: question.id.split(':')[0]!,
+              bare: question.bare === true,
+              text:
+                question.type === 'L02'
+                  ? question.audioText
+                  : question.type === 'L03'
+                    ? question.prompt.jp
+                    : '',
+              kanji: question.items.filter((id) => id.startsWith('kanji:')),
+              own: question.items.some((id) =>
+                id.startsWith(`vocab:${question.id.split(':')[0]}:`),
+              ),
+              patterns: patternsOfQuestion(question.id) as string[],
+            })),
           }
-        })
-        return {
-          city,
-          size: PAWS_PER_STAGE as number,
-          paws,
-          questions: exam.questions.map((question) => ({
-            paw: question.id.split(':')[0]!,
-            bare: question.bare === true,
-            kanji: question.items.filter((id) => id.startsWith('kanji:')),
-            own: question.items.some((id) => id.startsWith(`vocab:${question.id.split(':')[0]}:`)),
-            patterns: patternsOfQuestion(question.id) as string[],
-          })),
-        }
-      })
+        },
+      )
     },
     ['/src/screens/lesson/pawExam.ts', '/src/domain/pawMap.ts', '/src/domain/pawCourse.ts'],
   )
+  // 9 Paw Kobe–Nagoya hanya memiliki kalimat berkosakata baru pada salah satu dari 2 polanya; pola keduanya
+  // hanya punya contoh berkosakata Paw sebelumnya, jadi tetap diwajibkan >= 1 kata baru dan 2 pola Paw berbeda.
+  const singleOwnVocabPaws = new Set([
+    'paw-80',
+    'paw-103',
+    'paw-112',
+    'paw-120',
+    'paw-129',
+    'paw-141',
+    'paw-148',
+    'paw-149',
+    'paw-166',
+  ])
   for (const { city, size, paws, questions } of cities) {
     const ids = paws.map((paw) => paw.id)
     const group = (paw: string) => Math.floor(ids.indexOf(paw) / size)
@@ -348,15 +373,23 @@ test('ujian kota menguji kata, pola, dan kanji tiap Paw kotanya, berurutan per k
     expect(order, city).toEqual([...order].sort((a, b) => a - b))
     for (const paw of paws) {
       const sentences = questions.filter((q) => q.paw === paw.id && q.kanji.length === 0)
-      // Dua kalimat per Paw, satu dengan dan satu tanpa bantuan, memakai kata baru dan pola Paw itu sendiri.
+      // Dua kalimat per Paw, satu dengan dan satu tanpa bantuan, memakai pola Paw itu sendiri (bukan kata lepas).
       expect(sentences.map((q) => q.bare).sort(), paw.id).toEqual([false, true])
       for (const sentence of sentences) {
-        expect(sentence.own, `${paw.id} kata`).toBe(true)
-        expect(sentence.patterns.length, `${paw.id} pola`).toBeGreaterThan(0)
+        if (!singleOwnVocabPaws.has(paw.id)) expect(sentence.own, `${paw.id} kata`).toBe(true)
+        expect(
+          sentence.patterns.length,
+          `${paw.id} pola (${sentence.id}: ${sentence.text})`,
+        ).toBeGreaterThan(0)
         if (paw.patterns)
           for (const pattern of sentence.patterns)
             expect(paw.patterns, `${paw.id} pola`).toContain(pattern)
       }
+      if (singleOwnVocabPaws.has(paw.id))
+        expect(
+          sentences.some((s) => s.own),
+          `${paw.id} minimal 1 kata baru`,
+        ).toBe(true)
       if ((paw.patterns?.length ?? 2) > 1)
         expect(
           new Set(sentences.flatMap((q) => q.patterns)).size,
@@ -380,6 +413,85 @@ test('ujian kota menguji kata, pola, dan kanji tiap Paw kotanya, berurutan per k
         ).toBe(true)
     }
   }
+})
+
+test('tes penempatan: bank Kyoto/Nagoya mengisi soal dengar dari rekaman dan applyPlacement tidak menghapus review menunggu', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const counts = await page.evaluate(
+    async ([examPath, voicePath]) => {
+      const { ensureVoiceIndex } = await import(/* @vite-ignore */ voicePath!)
+      await ensureVoiceIndex()
+      const { placementExam, pawExams } = await import(/* @vite-ignore */ examPath!)
+      const out: Record<string, { before: number; after: number; sameOrder: boolean }> = {}
+      for (const city of ['fukuoka', 'hiroshima', 'okayama', 'kobe', 'osaka', 'kyoto', 'nagoya']) {
+        const id = `paw-${city}-ujian`
+        const raw = pawExams[id] as ExamContent
+        const built = placementExam(id) as ExamContent
+        out[city] = {
+          before: raw.questions.filter((q) => q.type === 'L02').length,
+          after: built.questions.filter((q) => q.type === 'L02').length,
+          sameOrder:
+            raw.questions.length === built.questions.length &&
+            raw.questions.every((q, i) => q.id === built.questions[i]!.id),
+        }
+      }
+      return out
+    },
+    ['/src/screens/lesson/pawExam.ts', '/src/services/local/voicePack.ts'],
+  )
+  for (const [city, stat] of Object.entries(counts)) {
+    expect(stat.sameOrder, city).toBe(true)
+    expect(stat.after, `${city} L02`).toBeGreaterThan(0)
+  }
+
+  // Paw Fukuoka yang telapaknya sudah lulus tapi ulangan (review) esok harinya belum dimainkan tetap utuh
+  // saat pengguna menerima hasil tes penempatan di kota berikutnya.
+  const pendingReview = await page.evaluate(
+    async ([storePath, progressPath]) => {
+      const { store } = await import(/* @vite-ignore */ storePath!)
+      const { progressService } = await import(/* @vite-ignore */ progressPath!)
+      const now = Date.now() - 86_400_000
+      store.setState((state: Record<string, unknown>) => {
+        const progress = state.progress as {
+          units: Record<string, { status: string }>
+          lessons: Record<string, unknown>
+        }
+        const units = { ...progress.units }
+        const lessons = { ...progress.lessons }
+        for (let i = 1; i <= 24; i += 1) {
+          const id = `paw-${String(i).padStart(2, '0')}`
+          units[id] = { status: 'completed' }
+          lessons[`${id}:palm`] = {
+            completedAt: now,
+            bestAccuracy: 1,
+            timesCompleted: 1,
+            sessionsDone: 1,
+          }
+        }
+        delete lessons['paw-01:review']
+        return { ...state, progress: { ...progress, units, lessons } }
+      })
+      await progressService.applyPlacement({
+        startUnit: 'paw-29',
+        skippedUnitIds: Array.from(
+          { length: 28 },
+          (_, i) => `paw-${String(i + 1).padStart(2, '0')}`,
+        ),
+        knownScripts: [],
+        knownKanaIds: [],
+      })
+      const next = store.getState() as { progress: { lessons: Record<string, unknown> } }
+      return {
+        fukuokaReview: next.progress.lessons['paw-01:review'] ?? null,
+        hiroshimaPalm: Boolean(next.progress.lessons['paw-25:palm']),
+      }
+    },
+    ['/src/services/local/store.ts', '/src/services/local/progressService.ts'],
+  )
+  expect(pendingReview.fukuokaReview).toBeNull()
+  expect(pendingReview.hiroshimaPalm).toBe(true)
 })
 
 test('tes penempatan: Paw terbuka sampai sebelum kelompok pertama yang banyak salah', () => {
