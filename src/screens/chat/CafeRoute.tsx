@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
@@ -17,7 +17,7 @@ import { cx } from '@/lib/cx'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
-import { useKanaInput } from '@/hooks/useKanaInput'
+import { useMixedKanaInput } from '@/hooks/useKanaInput'
 import { useMascot } from '@/hooks/useMascot'
 import { useSpeaking } from '@/hooks/useSpeaking'
 import { audioService, contentService, progressService } from '@/services'
@@ -60,8 +60,9 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
   const order = delayed ? script.delayed : script.practice
   const target = itemsById[order.drink]
   const formId = useId()
+  const inputRef = useRef<HTMLInputElement>(null)
   const [typed, setTyped] = useState('')
-  const kanaInput = useKanaInput(setTyped, false, { preserveKana: true })
+  const kana = useMixedKanaInput(typed, setTyped, { resetKey: order.drink })
   const [result, setResult] = useState<{ drink: string | null; text: string } | null>(null)
   const title = delayed ? t.cafe.delayedTitle : t.cafe.practiceTitle
 
@@ -119,7 +120,11 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!typed.trim()) return
-    const finalized = toKana(typed, { final: true, preserveKana: true }).trim()
+    const finalized = toKana(typed, {
+      final: true,
+      katakana: kana.katakana,
+      preserveKana: true,
+    }).trim()
     if (!finalized) return
     const drink =
       script.drinks.find((id) => {
@@ -195,13 +200,17 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
       <form className={styles.panel} id={formId} onSubmit={submit}>
         <ChatSituation>{delayed ? t.cafe.delayedGoal : t.cafe.practiceGoal}</ChatSituation>
         <ChatTypingField
+          ref={inputRef}
           label={t.cafe.typeOrder}
           hint={t.cafe.inputHelp}
           placeholder={t.chat.typePlaceholder}
           maxLength={80}
           value={typed}
           disabled={Boolean(result)}
-          {...kanaInput}
+          scriptMode={kana.mode}
+          onScriptModeChange={kana.setMode}
+          preview={result ? null : kana.preview}
+          {...kana.inputProps}
           onKeyDown={(event) => {
             if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229)) {
               event.preventDefault()

@@ -475,6 +475,9 @@ export const t: Strings = {
     typeHint: "Type romaji for hiragana. Trailing n turns to ん on check (or n'); - only for ー.",
     typeHintKata:
       "Type romaji for katakana. Trailing n turns to ン on check (or n'); - for long vowels.",
+    kanaScriptLabel: 'Typing script mode',
+    kanaHira: 'Hiragana',
+    kanaKata: 'Katakana',
     audioFallbackHint: "Didn't hear audio? Check your volume and tap the sound button.",
     playAudio: 'Play audio',
     pairsDone: (done: number, total: number) => `${done} of ${total} pairs matched`,

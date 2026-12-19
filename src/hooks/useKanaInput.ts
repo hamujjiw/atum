@@ -1,11 +1,14 @@
 import {
   useLayoutEffect,
   useRef,
+  useState,
   type ChangeEvent,
   type CompositionEvent,
   type FocusEvent,
 } from 'react'
 import { toKana } from '@/domain/romaji'
+
+export type KanaScriptMode = 'hira' | 'kata'
 
 const HAS_LATIN = /[a-z]/i
 const HAS_KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u
@@ -28,9 +31,10 @@ export function pendingKanaPreview(
 export function useKanaInput(
   onChange: (value: string) => void,
   katakana = false,
-  options: { preserveKana?: boolean } = {},
+  options: { preserveKana?: boolean; composingRef?: { current: boolean } } = {},
 ) {
-  const composing = useRef(false)
+  const internalComposing = useRef(false)
+  const composing = options.composingRef ?? internalComposing
   const selection = useRef<{
     input: HTMLInputElement
     start: number
@@ -79,5 +83,52 @@ export function useKanaInput(
       if (composing.current) onChange(event.currentTarget.value)
       else convert(event.currentTarget)
     },
+  }
+}
+
+/**
+ * Input romaji dengan sakelar hiragana/katakana untuk soal kalimat bebas: huruf yang sudah diketik
+ * dipertahankan saat berganti mode (`preserveKana`), sisa romaji akhir (mis. `n`) difinalkan dulu
+ * dengan mode sebelumnya sebelum berpindah, dan mode kembali ke hiragana saat `resetKey` berganti.
+ */
+export function useMixedKanaInput(
+  value: string,
+  onChange: (value: string) => void,
+  options: {
+    fixedScript?: KanaScriptMode
+    resetKey?: string | number
+    mode?: KanaScriptMode
+    onModeChange?: (mode: KanaScriptMode) => void
+  } = {},
+) {
+  const { fixedScript, resetKey, mode: controlledMode, onModeChange } = options
+  const [picked, setPicked] = useState<{
+    key: string | number | undefined
+    mode: KanaScriptMode
+  }>({ key: resetKey, mode: 'hira' })
+  const composingRef = useRef(false)
+  const mode: KanaScriptMode =
+    fixedScript ?? controlledMode ?? (picked.key === resetKey ? picked.mode : 'hira')
+  const katakana = mode === 'kata'
+  const preserveKana = !fixedScript
+  const inputProps = useKanaInput(onChange, katakana, { preserveKana, composingRef })
+  const preview = pendingKanaPreview(value, katakana, { preserveKana })
+
+  const setMode = (next: KanaScriptMode) => {
+    if (fixedScript || next === mode) return
+    composingRef.current = false
+    const finalized = toKana(value, { final: true, katakana, preserveKana: true })
+    if (finalized !== value) onChange(finalized)
+    if (onModeChange) onModeChange(next)
+    else setPicked({ key: resetKey, mode: next })
+  }
+
+  return {
+    mode,
+    setMode,
+    katakana,
+    canSwitch: !fixedScript,
+    inputProps,
+    preview,
   }
 }

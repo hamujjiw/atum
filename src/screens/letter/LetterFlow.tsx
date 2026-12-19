@@ -19,7 +19,8 @@ import { letterLocation, letterProgress, readVerdict, type LetterScript } from '
 import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
-import { pendingKanaPreview, useKanaInput } from '@/hooks/useKanaInput'
+import { KanaScriptToggle } from '@/components/exercises/KanaScriptToggle'
+import { useMixedKanaInput } from '@/hooks/useKanaInput'
 import { useCatName } from '@/hooks/useMascot'
 import { audioService, contentService, progressService, type Outcome } from '@/services'
 import { course, kanaOf } from '@/services/local/contentService'
@@ -375,16 +376,21 @@ function Reply({
   onDone: () => void
 }) {
   const inputId = useId()
+  const inputRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
   useEffect(() => {
     onCloseRef.current = onClose
   }, [onClose])
   const [typed, setTyped] = useState('')
-  const kanaInput = useKanaInput(setTyped)
+  const kana = useMixedKanaInput(typed, setTyped, { resetKey: letter.id })
   const [grade, setGrade] = useState<(ReplyGrade & { model: string }) | null>(null)
-  const kana = toKana(typed, { final: true }).trim()
-  const preview = grade === null ? pendingKanaPreview(typed) : null
+  const kanaText = toKana(typed, {
+    final: true,
+    katakana: kana.katakana,
+    preserveKana: true,
+  }).trim()
+  const preview = grade === null ? kana.preview : null
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
     dialogRef.current?.focus({ preventScroll: true })
@@ -405,8 +411,8 @@ function Reply({
     }
   }, [])
   const send = () => {
-    if (!kana || grade) return
-    const normalized = hasKanji(kana) ? kanaOf(kana) : kana
+    if (!kanaText || grade) return
+    const normalized = hasKanji(kanaText) ? kanaOf(kanaText) : kanaText
     const result = gradeClosest(normalized, [reply.model, ...reply.accept])
     setGrade(result)
     audioService.cue(result.level === 'far' ? 'wrong' : 'correct')
@@ -448,6 +454,7 @@ function Reply({
               {t.letters.replyLabel}
             </label>
             <input
+              ref={inputRef}
               id={inputId}
               className={exerciseStyles.typeInput}
               lang="ja"
@@ -459,7 +466,7 @@ function Reply({
               spellCheck={false}
               enterKeyHint="send"
               readOnly={grade !== null}
-              {...kanaInput}
+              {...kana.inputProps}
               onKeyDown={(event) => {
                 if (
                   event.key !== 'Enter' ||
@@ -473,8 +480,14 @@ function Reply({
                 send()
               }}
             />
-            {preview ? (
-              <div className={exerciseStyles.chipRow}>
+            <div
+              className={
+                grade === null
+                  ? `${exerciseStyles.chipRow} ${exerciseStyles.chipRowSplit}`
+                  : exerciseStyles.chipRow
+              }
+            >
+              {preview ? (
                 <span
                   className={exerciseStyles.kanaPreview}
                   lang="ja"
@@ -483,10 +496,18 @@ function Reply({
                 >
                   <span aria-hidden="true">→</span> {preview}
                 </span>
-              </div>
-            ) : (
-              <span className={exerciseStyles.muted}>{t.letters.replyHint}</span>
-            )}
+              ) : (
+                <span className={exerciseStyles.typeHint}>{t.letters.replyHint}</span>
+              )}
+              {grade === null && (
+                <KanaScriptToggle
+                  mode={kana.mode}
+                  onChange={kana.setMode}
+                  inputRef={inputRef}
+                  className={exerciseStyles.kanaToggleRight}
+                />
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -499,7 +520,7 @@ function Reply({
             <Button variant="ghost" onClick={onDone}>
               {t.letters.skip}
             </Button>
-            <Button block disabled={!kana} onClick={send}>
+            <Button block disabled={!kanaText} onClick={send}>
               {t.letters.send}
             </Button>
           </div>

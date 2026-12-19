@@ -16,7 +16,7 @@ import { toKana } from '@/domain/romaji'
 import type { SceneId } from '@/domain/scene'
 import { shuffle } from '@/domain/shuffle'
 import { useAppState } from '@/hooks/useAppState'
-import { useKanaInput } from '@/hooks/useKanaInput'
+import { useMixedKanaInput } from '@/hooks/useKanaInput'
 import { AidContext, EXERCISE_AID } from '@/hooks/useReadingAid'
 import { useSpeaking } from '@/hooks/useSpeaking'
 import { cx } from '@/lib/cx'
@@ -61,7 +61,6 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<string | null>(null)
   const [typed, setTyped] = useState('')
-  const kanaInput = useKanaInput(setTyped)
   const [grade, setGrade] = useState<(ReplyGrade & { model: string }) | null>(null)
   const [phase, setPhase] = useState<Phase>('answering')
   const [speaker, setSpeaker] = useState<Speaker>('them')
@@ -72,6 +71,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   const input = useRef<HTMLInputElement>(null)
   const speaking = useSpeaking()
   const turn = turns[index]
+  const kana = useMixedKanaInput(typed, setTyped, { resetKey: turn?.id })
   const typing = turn?.typed === true
   const choices = useMemo(() => (turn ? shuffle(turn.choices) : []), [turn])
   const choiceSizeOf = useChoiceSizes('list', turn?.typed ? [] : choices)
@@ -107,7 +107,9 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
     [phase, autoAudio, entering, typing],
   )
 
-  const reply = typing ? toKana(typed, { final: true }).trim() : selected
+  const reply = typing
+    ? toKana(typed, { final: true, katakana: kana.katakana, preserveKana: true }).trim()
+    : selected
   const canCheck = phase === 'answering' && !entering && Boolean(reply)
 
   const check = () => {
@@ -374,7 +376,10 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
               value={typed}
               placeholder={t.chat.typePlaceholder}
               disabled={entering || phase === 'checked'}
-              {...kanaInput}
+              scriptMode={kana.mode}
+              onScriptModeChange={kana.setMode}
+              preview={entering || phase === 'checked' ? null : kana.preview}
+              {...kana.inputProps}
             />
           ) : (
             <div className={styles.choices} role="group" aria-label={t.chat.pick}>
