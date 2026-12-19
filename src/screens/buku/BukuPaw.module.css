@@ -4,26 +4,6 @@
   color: var(--color-text);
 }
 
-.top {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-header);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 56px;
-  padding: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
-
-.topTitle {
-  margin: 0;
-  font-size: var(--type-body);
-  font-weight: 700;
-  line-height: var(--type-body-leading);
-}
-
 .main {
   display: flex;
   flex-direction: column;
@@ -46,9 +26,10 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
 }
 
 .guestHead {
@@ -125,14 +106,24 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-3);
-  border: 2px solid var(--tahap);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
+}
+
+/* Safari 15.4–16.1 belum mendukung color-mix; bungkus @supports agar var() tidak memicu IACVT. */
+@supports (border-color: color-mix(in srgb, currentColor 50%, transparent)) {
+  .stage:not(.stageLocked) {
+    border-color: color-mix(in srgb, var(--tahap) 40%, var(--color-border));
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--tahap) 32%, var(--color-border));
+  }
 }
 
 .stageLocked {
   border-style: dashed;
   border-color: var(--color-border-strong);
+  box-shadow: none;
 }
 
 .stageHead {
@@ -140,7 +131,7 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-cell);
+  border-radius: 10px;
   background: var(--tahap-soft);
 }
 
@@ -177,7 +168,7 @@
 }
 
 .row + .row {
-  border-top: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-border);
 }
 
 .rowSoon {
