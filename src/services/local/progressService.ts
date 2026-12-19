@@ -338,7 +338,10 @@ export function finishPawStep(
         [lessonId]: previous
           ? {
               ...previous,
-              timesCompleted: previous.timesCompleted + 1,
+              timesCompleted:
+                previous.completedAt != null
+                  ? previous.timesCompleted + 1
+                  : previous.timesCompleted,
               bestAccuracy: Math.max(previous.bestAccuracy, result.accuracy),
             }
           : {
