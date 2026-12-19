@@ -21,7 +21,7 @@ import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
 import { completedFeedLesson } from '@/domain/feedAtum'
-import { awardEventTasks, type EventTaskId } from '@/domain/seasonalEvent'
+import { awardEventTasks, recordDailyTasks, type EventTaskId } from '@/domain/seasonalEvent'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { MATCH_PAIRS } from '@/domain/matchPairs'
 import {
@@ -224,7 +224,8 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   const withKana = grantKanaMasterySet(given.closet, Boolean(badges['penakluk-kana']), now)
   const eventTasks: EventTaskId[] = [...(activity.eventTasks ?? [])]
   if (reachedNow) eventTasks.push('target')
-  const eventAward = awardEventTasks(withKana, eventTasks, today, now)
+  const withDaily = recordDailyTasks(withKana, eventTasks, today)
+  const eventAward = awardEventTasks(withDaily, eventTasks, today, now)
   const nextCloset = eventAward.closet
 
   const nextState: AppState = {
@@ -400,7 +401,9 @@ export const progressService: ProgressService = {
     let finalState = prepared
     if (newlyPassed && prepared.user) {
       const closetNow = prepared.user.closet ?? emptyCloset(CLOSET_VERSION)
-      const awarded = awardEventTasks(closetNow, ['sesi'], localDate(now), now).closet
+      const today = localDate(now)
+      const withDaily = recordDailyTasks(closetNow, ['sesi'], today)
+      const awarded = awardEventTasks(withDaily, ['sesi'], today, now).closet
       if (awarded !== closetNow || !prepared.user.closet) {
         finalState = { ...prepared, user: { ...prepared.user, closet: awarded } }
       }
@@ -417,7 +420,9 @@ export const progressService: ProgressService = {
       let user = state.user
       if (user) {
         const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
-        const awarded = awardEventTasks(closetNow, ['sesi'], localDate(now), now).closet
+        const today = localDate(now)
+        const withDaily = recordDailyTasks(closetNow, ['sesi'], today)
+        const awarded = awardEventTasks(withDaily, ['sesi'], today, now).closet
         if (awarded !== closetNow || !user.closet) user = { ...user, closet: awarded }
       }
       return {

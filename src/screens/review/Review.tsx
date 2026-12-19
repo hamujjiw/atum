@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { Segmented } from '@/components/app/Segmented'
 import { TabHost } from '@/components/app/TabHost'
@@ -25,7 +25,19 @@ function whenText(at: number, now: number) {
 }
 
 export function Review() {
-  const [segment, setSegment] = useDevicePref('reviewSegment')
+  const [savedSegment, setSavedSegment] = useDevicePref('reviewSegment')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const forced = searchParams.get('bagian')
+  const segment =
+    forced === 'ulangan' || forced === 'pola' || forced === 'ujian' ? forced : savedSegment
+  const setSegment = (next: typeof savedSegment) => {
+    setSavedSegment(next)
+    if (forced) {
+      const nextParams = new URLSearchParams(searchParams)
+      nextParams.delete('bagian')
+      setSearchParams(nextParams, { replace: true })
+    }
+  }
   return (
     <main className={page.page}>
       <h1 className={page.title}>{t.review.title}</h1>

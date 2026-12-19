@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts'
 import { SET_ART } from '../../src/components/ui/setArtData'
@@ -425,7 +426,8 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     await expect(page.locator('[data-event-banner="home"]')).toBeHidden()
     await expect(page.locator('aside [data-event-banner="rail"]')).toBeVisible()
 
-    // Toko menampilkan kartu event (tanpa aria-pressed) yang menavigasi ke halaman /event.
+    // Toko menampilkan kartu event (tanpa aria-pressed) yang menavigasi ke halaman /event,
+    // dan Kembali tetap balik ke Toko walau window.history.state kosong (seperti di MemoryRouter pratinjau).
     await page.setViewportSize({ width: 375, height: 660 })
     await page.goto('/lemari?tab=toko')
     const shopBanner = page.locator('[data-event-banner="shop"]')
@@ -434,6 +436,26 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     await shopBanner.click()
     await expect(page).toHaveURL(/\/event$/)
     await expect(page.locator('[data-event-page="active"]')).toBeVisible()
+    await page.evaluate(() => window.history.replaceState(null, ''))
+    await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+    await expect(page).toHaveURL(/\/lemari\?tab=toko$/)
+
+    // Aksi Ulangan di /event selalu membuka bagian Ulangan walau preferensi terakhir Ujian,
+    // tanpa menimpa preferensi tab normal.
+    await page.evaluate(() => {
+      const prefs = JSON.parse(localStorage.getItem('atum:prefs') || '{}')
+      prefs.reviewSegment = 'ujian'
+      localStorage.setItem('atum:prefs', JSON.stringify(prefs))
+    })
+    await page.goto('/event')
+    await page
+      .locator('[data-event-page="active"]')
+      .getByRole('button', { name: 'Ulangan', exact: true })
+      .click()
+    await expect(page).toHaveURL(/\/ulangan\?bagian=ulangan$/)
+    await expect(page.getByRole('radio', { name: 'Ulangan', exact: true })).toBeChecked()
+    await page.goto('/ulangan')
+    await expect(page.getByRole('radio', { name: 'Ujian', exact: true })).toBeChecked()
 
     // StreakSheet menampilkan baris event yang menutup lembar dan menavigasi ke /event.
     await page.goto('/belajar')
@@ -512,29 +534,101 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     expect(marksIn.first['ev:oshogatsu2027:sesi:2026-12-29']).toBe(1)
     expect(marksIn.replay).toEqual(marksIn.first)
 
-    // Di luar masa event: completeMarksLesson tidak mencatat poin event, dan /event menampilkan halaman Misi harian.
+    // Di luar masa event: replay Paw dan ulangan belum jatuh tempo tidak mencentang misi harian,
+    // sedangkan completeMarksLesson mencatat misi harian (tanpa poin event musiman).
     const outside = Date.parse('2027-01-12T10:00:00Z')
     await page.clock.setFixedTime(outside)
-    const marksOut = await page.evaluate(async () => {
-      const load = (p: string) => import(/* @vite-ignore */ p)
-      const { progressService } = await load('/src/services/local/progressService.ts')
-      const { store } = await load('/src/services/local/store.ts')
-      const { kanaProgress: kp } = await load('/src/domain/kanaGate.ts')
-      const cur = store.getState()
-      store.replace({
-        ...cur,
-        progress: { ...cur.progress, kana: kp() },
-        user: { ...cur.user!, closet: { ...cur.user!.closet!, claims: {}, owned: {} } },
-      })
-      progressService.completeMarksLesson()
-      return store.getState().user?.closet?.claims ?? {}
-    })
-    expect(Object.keys(marksOut)).toEqual([])
+    const { pawItemIds } = await import('../../src/domain/pawMap')
+    const notDueIds = pawItemIds(['paw-01']).slice(0, 6)
+    const outsideCheck = await page.evaluate(
+      async ({ ts, ids }) => {
+        const load = (p: string) => import(/* @vite-ignore */ p)
+        const { finishPawStep, progressService } = await load(
+          '/src/services/local/progressService.ts',
+        )
+        const { store } = await load('/src/services/local/store.ts')
+        const { kanaProgress: kp } = await load('/src/domain/kanaGate.ts')
+        const cur = store.getState()
+        const futureDue = ts + 86_400_000 * 5
+        const notDueItems: Record<
+          string,
+          { lvl: number; due: number; ok: number; ng: number; last: number }
+        > = {}
+        for (const id of ids) {
+          notDueItems[id] = { lvl: 2, due: futureDue, ok: 2, ng: 0, last: ts - 1000 }
+        }
+        store.replace({
+          ...cur,
+          progress: {
+            ...cur.progress,
+            kana: kp(),
+            lessons: {
+              ...cur.progress.lessons,
+              'paw-01:one': {
+                completedAt: ts - 86_400_000,
+                bestAccuracy: 1,
+                timesCompleted: 1,
+                sessionsDone: 1,
+                xpEarned: 10,
+              },
+            },
+          },
+          srs: { ...cur.srs, items: { ...cur.srs.items, ...notDueItems } },
+          user: {
+            ...cur.user!,
+            history: {},
+            closet: { ...cur.user!.closet!, claims: {}, owned: {} },
+          },
+        })
+        const step = { key: 'one', exercises: [{ key: 'e1', kind: 'choose', words: [] }] }
+        const ok = {
+          answers: [{ questionId: 'e1', itemIds: [], correct: true }],
+          accuracy: 1,
+          perfect: true,
+        }
+        finishPawStep('paw-01', step, { index: 0, total: 1 }, [], ok, true)
+        await progressService.completeReview({
+          answers: ids.map((itemId) => ({ itemId, correct: true })),
+          durationMs: 1000,
+        })
+        const afterIneligible = { ...(store.getState().user?.closet?.claims ?? {}) }
+        progressService.completeMarksLesson()
+        const afterMarks = { ...(store.getState().user?.closet?.claims ?? {}) }
+        return { afterIneligible, afterMarks }
+      },
+      { ts: outside, ids: notDueIds },
+    )
+    expect(outsideCheck.afterIneligible['harian:sesi:2027-01-12']).toBeUndefined()
+    expect(outsideCheck.afterIneligible['ulangan:2027-01-12']).toBeUndefined()
+    expect(
+      Object.keys(outsideCheck.afterMarks).filter((k) => k.startsWith('ev:oshogatsu2027:')),
+    ).toEqual([])
+    expect(outsideCheck.afterMarks['harian:sesi:2027-01-12']).toBe(1)
 
     await page.goto('/event')
     const dailyPage = page.locator('[data-event-page="daily"]')
     await expect(dailyPage).toBeVisible()
     await expect(dailyPage).toContainText('Misi harian')
     await expect(dailyPage).toContainText('dari 15 koban hari ini')
+    await expect(dailyPage.locator('li').nth(0)).toContainText('selesai')
+    await expect(dailyPage.locator('li').nth(2)).toContainText('belum selesai')
+  })
+
+  test('dist/sw.js precache memuat rute malas Wardrobe, EventPage, dan EventBannerInner', () => {
+    if (!existsSync('dist/sw.js')) return
+    const swBuilt = readFileSync('dist/sw.js', 'utf8')
+    const match = /const PRECACHE = (\[[^\n]*\])/.exec(swBuilt)
+    expect(match).not.toBeNull()
+    const precache = JSON.parse(match![1]!) as string[]
+    expect(precache.some((entry) => /^\/assets\/Wardrobe-[^/]+\.js$/.test(entry))).toBe(true)
+    expect(precache.some((entry) => /^\/assets\/Wardrobe-[^/]+\.css$/.test(entry))).toBe(true)
+    expect(precache.some((entry) => /^\/assets\/EventPage-[^/]+\.js$/.test(entry))).toBe(true)
+    expect(precache.some((entry) => /^\/assets\/EventPage-[^/]+\.css$/.test(entry))).toBe(true)
+    expect(precache.some((entry) => /^\/assets\/EventBannerInner-[^/]+\.js$/.test(entry))).toBe(
+      true,
+    )
+    expect(precache.some((entry) => /^\/assets\/EventBannerInner-[^/]+\.css$/.test(entry))).toBe(
+      true,
+    )
   })
 })

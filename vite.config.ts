@@ -366,7 +366,10 @@ function swPrecache(): Plugin {
           chunk.entry ||
           /src[\\/]app[\\/](?:NormalApp|App)\.tsx$/.test(chunk.facade ?? '') ||
           /virtual:atum-en-dict\/core$/.test(chunk.facade ?? '') ||
-          /src[\\/]screens[\\/]about[\\/]About\.tsx$/.test(chunk.facade ?? ''),
+          /src[\\/]screens[\\/]about[\\/]About\.tsx$/.test(chunk.facade ?? '') ||
+          /src[\\/]screens[\\/]wardrobe[\\/]Wardrobe\.tsx$/.test(chunk.facade ?? '') ||
+          /src[\\/]screens[\\/]event[\\/]EventPage\.tsx$/.test(chunk.facade ?? '') ||
+          /src[\\/]components[\\/]app[\\/]EventBannerInner\.tsx$/.test(chunk.facade ?? ''),
       )
       for (const root of roots) visit(root.file)
       for (const [, href] of html.matchAll(

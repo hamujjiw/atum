@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { eventCopy } from '@/components/app/eventCopy'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
@@ -7,7 +7,12 @@ import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
 import { DAILY_CAP, emptyCloset, kobanToday, CLOSET_VERSION } from '@/domain/closet'
 import { localDate } from '@/domain/dates'
 import { kanaPassed } from '@/domain/kanaGate'
-import { EVENT_TASKS, eventProgress, type EventTaskId } from '@/domain/seasonalEvent'
+import {
+  dailyTodayTasks,
+  EVENT_TASKS,
+  eventProgress,
+  type EventTaskId,
+} from '@/domain/seasonalEvent'
 import { useAppState } from '@/hooks/useAppState'
 import { useEventSheet } from '@/hooks/useEventSheet'
 import { useStats } from '@/hooks/useStats'
@@ -56,6 +61,7 @@ function GiftGlyph() {
 
 export function EventPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const state = useAppState()
   const stats = useStats()
   const eventCtx = useEventSheet()
@@ -74,14 +80,15 @@ export function EventPage() {
   }, [markSeen])
 
   const goBack = () => {
+    const fromApp = Boolean((location.state as { fromApp?: boolean } | null)?.fromApp)
     const idx = (window.history.state as { idx?: number } | null)?.idx
-    if (typeof idx === 'number' && idx > 0) void navigate(-1)
+    if (fromApp || (typeof idx === 'number' && idx > 0)) void navigate(-1)
     else void navigate(learnPath)
   }
 
   const taskAction = (task: EventTaskId): { label: string; to: string } =>
     task === 'ulangan'
-      ? { label: copy.actionReview, to: '/ulangan' }
+      ? { label: copy.actionReview, to: '/ulangan?bagian=ulangan' }
       : { label: copy.actionLearn, to: learnPath }
 
   if (progress) {
@@ -254,12 +261,7 @@ export function EventPage() {
   // Di luar masa event: halaman tetap tersedia sebagai pusat ritme & misi harian yang tenang.
   const earnedToday = kobanToday(closet, today)
   const capped = earnedToday >= DAILY_CAP
-  const todayHist = state.user?.history?.[today]
-  const dailyDone: Record<EventTaskId, boolean> = {
-    sesi: (todayHist?.lessons ?? 0) > 0,
-    target: stats.goalDone >= stats.goal,
-    ulangan: (todayHist?.reviews ?? 0) >= 5,
-  }
+  const dailyDone = dailyTodayTasks(closet, today, stats.goalDone >= stats.goal)
   const doneCount = EVENT_TASKS.filter((task) => dailyDone[task]).length
 
   return (

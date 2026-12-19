@@ -46,7 +46,7 @@ export function EventSheetProvider({ children }: { children: ReactNode }) {
 
   const openEvent = useCallback(() => {
     markSeen()
-    void navigate('/event')
+    void navigate('/event', { state: { fromApp: true } })
   }, [markSeen, navigate])
 
   const value = useMemo(
