@@ -128,9 +128,11 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
         </section>
       )}
 
-      <div className={styles.hostCard}>
-        <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
-      </div>
+      {all.length > 0 && (
+        <div className={styles.hostCard}>
+          <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
+        </div>
+      )}
 
       <PracticeModes now={now} hasItems={all.length > 0} onOpenLatsol={onOpenLatsol} />
 

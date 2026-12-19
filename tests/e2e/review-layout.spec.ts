@@ -82,7 +82,9 @@ for (const account of ['new', 'migrated'] as Account[]) {
     })
   }
 
-  test(`Ulangan keeps Ace present without any learned items: ${account}`, async ({ page }) => {
+  test(`Ulangan shows empty-state Ace without duplicating the host card: ${account}`, async ({
+    page,
+  }) => {
     const state = migrate(accountState(account))
     state.srs.items = {}
     state.srs.words = {}
@@ -92,8 +94,9 @@ for (const account of ['new', 'migrated'] as Account[]) {
     const main = page.getByRole('main')
     await expect(main.getByRole('heading', { name: 'Belum ada ulangan' })).toBeVisible()
     await expect(main.getByText('Selesaikan satu pelajaran dulu.')).toBeVisible()
-    await expect(main.getByRole('button', { name: 'Ace, ketuk untuk sapaan lain' })).toBeVisible()
-    await expect(main.getByRole('status')).toContainText('Ulang sebentar, aku temani.')
+    await expect(main.locator('[class*="emptyScene"]')).toBeVisible()
+    await expect(main.getByRole('button', { name: 'Ace, ketuk untuk sapaan lain' })).toHaveCount(0)
+    await expect(main.getByRole('status')).toHaveCount(0)
     await main.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
     await expect(page).toHaveURL(/\/belajar$/)
   })

@@ -12,20 +12,25 @@
 
 .controls {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
+  min-width: 0;
 }
 
 .searchWrap {
   position: relative;
   display: flex;
+  flex: 1 1 112px;
   align-items: center;
+  min-width: 0;
 }
 
 .searchInput {
   width: 100%;
+  min-width: 0;
   min-height: var(--tap-min);
-  padding: var(--space-2) var(--tap-min) var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-button);
   background: var(--color-surface);
@@ -33,7 +38,17 @@
   font: inherit;
   font-size: var(--type-body);
   line-height: var(--type-body-leading);
+  text-overflow: ellipsis;
   transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.searchInput::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.searchInputHasClear {
+  padding-right: var(--tap-min);
 }
 
 .searchInput:focus {
@@ -53,6 +68,57 @@
   background: transparent;
   color: var(--color-text-muted);
   cursor: pointer;
+}
+
+.filterGroup {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.filterPill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 10px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-cell);
+  background: var(--color-background-2);
+  color: var(--color-text-2);
+  font: inherit;
+  font-size: var(--type-label);
+  font-weight: var(--font-weight);
+  line-height: var(--type-label-leading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.filterPillActive {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-weight: var(--type-label-weight);
+}
+
+.filterPill:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .filterPill:hover:not(.filterPillActive) {
+    border-color: var(--color-primary-border);
+    background: var(--color-surface);
+  }
 }
 
 .empty {
@@ -375,6 +441,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .searchInput,
+  .filterPill,
   .row {
     transition: none;
   }
