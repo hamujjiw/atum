@@ -9,6 +9,14 @@ function toErrorMessage(error: unknown): string {
   return ''
 }
 
+function toErrorCode(error: unknown): string {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = String((error as { code: unknown }).code ?? '').trim()
+    if (code) return code
+  }
+  return ''
+}
+
 export function useAdminQuery<T>(key: string, fetcher: () => Promise<T>) {
   const fetcherRef = useRef(fetcher)
   useEffect(() => {
@@ -23,14 +31,17 @@ export function useAdminQuery<T>(key: string, fetcher: () => Promise<T>) {
     data: T | null
     error: boolean
     errorMessage: string | null
-  }>({ key: '', data: null, error: false, errorMessage: null })
+    errorCode: string | null
+  }>({ key: '', data: null, error: false, errorMessage: null, errorCode: null })
 
   useEffect(() => {
     let active = true
     void fetcherRef
       .current()
       .then((data) => {
-        if (active) setResult({ key: requestKey, data, error: false, errorMessage: null })
+        if (active) {
+          setResult({ key: requestKey, data, error: false, errorMessage: null, errorCode: null })
+        }
       })
       .catch((err: unknown) => {
         if (active) {
@@ -39,6 +50,7 @@ export function useAdminQuery<T>(key: string, fetcher: () => Promise<T>) {
             data: prev.data,
             error: true,
             errorMessage: toErrorMessage(err) || null,
+            errorCode: toErrorCode(err) || null,
           }))
         }
       })
@@ -55,6 +67,7 @@ export function useAdminQuery<T>(key: string, fetcher: () => Promise<T>) {
     loading: result.key !== requestKey,
     error: hasError,
     errorMessage: hasError ? result.errorMessage : null,
+    errorCode: hasError ? result.errorCode : null,
     stale: hasError && result.data !== null,
     reload,
   }

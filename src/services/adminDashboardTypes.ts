@@ -159,7 +159,7 @@ export interface SaweriaRow {
   amountNet: number
   currency: string
   message: string
-  source: 'webhook' | 'csv'
+  source: 'webhook' | 'csv' | 'manual'
 }
 
 export interface SaweriaData {

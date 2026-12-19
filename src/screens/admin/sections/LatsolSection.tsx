@@ -2,6 +2,7 @@ import { cx } from '@/lib/cx'
 import { adminDashboardService, type LatsolRow } from '@/services/adminDashboard'
 import { useDashboardDays } from '../adminContext'
 import styles from '../AdminSection.module.css'
+import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
 import { KpiGrid } from '../components/KpiCard'
 import { MetricChart } from '../components/MetricChart'
@@ -85,15 +86,20 @@ const LATSOL_COLUMNS: DataColumn<LatsolRow>[] = [
 
 export function LatsolSection() {
   const days = useDashboardDays()
-  const { data, error } = useAdminQuery(`latsol:${days}`, () =>
-    adminDashboardService.getLatsol(days),
+  const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(
+    `latsol:${days}`,
+    () => adminDashboardService.getLatsol(days),
   )
 
   if (error && !data) {
     return (
-      <div className={cx(styles.state, styles.error)} role="alert">
-        Gagal memuat data latsol.
-      </div>
+      <AdminErrorBanner
+        title="Gagal memuat data latsol."
+        errorCode={errorCode}
+        errorMessage={errorMessage}
+        retrying={loading}
+        onRetry={reload}
+      />
     )
   }
 
@@ -108,9 +114,13 @@ export function LatsolSection() {
   return (
     <>
       {error && (
-        <div className={cx(styles.state, styles.error)} role="alert">
-          Gagal memperbarui data latsol. Menampilkan data sebelumnya.
-        </div>
+        <AdminErrorBanner
+          title="Gagal memperbarui data latsol. Menampilkan data sebelumnya."
+          errorCode={errorCode}
+          errorMessage={errorMessage}
+          retrying={loading}
+          onRetry={reload}
+        />
       )}
       <div className={styles.bento}>
         <KpiGrid

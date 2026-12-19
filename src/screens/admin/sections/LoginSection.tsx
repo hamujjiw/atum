@@ -8,6 +8,7 @@ import {
 } from '@/services/adminDashboard'
 import { useDashboardDays } from '../adminContext'
 import styles from '../AdminSection.module.css'
+import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
 import { KpiGrid } from '../components/KpiCard'
 import { MetricChart } from '../components/MetricChart'
@@ -64,7 +65,7 @@ export function LoginSection() {
   const page = pageState.days === days ? pageState.page : 1
 
   const queryKey = `logins:${days}:${search}:${sortKey}:${sortDir}:${page}`
-  const { data, loading, error } = useAdminQuery(queryKey, () =>
+  const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(queryKey, () =>
     adminDashboardService.getLogins({
       days,
       search,
@@ -77,9 +78,13 @@ export function LoginSection() {
 
   if (error && !data) {
     return (
-      <div className={cx(styles.state, styles.error)} role="alert">
-        Gagal memuat data login.
-      </div>
+      <AdminErrorBanner
+        title="Gagal memuat data login."
+        errorCode={errorCode}
+        errorMessage={errorMessage}
+        retrying={loading}
+        onRetry={reload}
+      />
     )
   }
 
@@ -94,9 +99,13 @@ export function LoginSection() {
   return (
     <>
       {error && (
-        <div className={cx(styles.state, styles.error)} role="alert">
-          Gagal memperbarui data login. Menampilkan data sebelumnya.
-        </div>
+        <AdminErrorBanner
+          title="Gagal memperbarui data login. Menampilkan data sebelumnya."
+          errorCode={errorCode}
+          errorMessage={errorMessage}
+          retrying={loading}
+          onRetry={reload}
+        />
       )}
       <div className={styles.bento}>
         <KpiGrid

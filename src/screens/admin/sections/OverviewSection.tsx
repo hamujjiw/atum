@@ -1,7 +1,7 @@
-import { cx } from '@/lib/cx'
 import { adminDashboardService, type OverviewCohortRow } from '@/services/adminDashboard'
 import { useDashboardDays } from '../adminContext'
 import styles from '../AdminSection.module.css'
+import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
 import { KpiGrid } from '../components/KpiCard'
 import { MetricChart } from '../components/MetricChart'
@@ -53,15 +53,20 @@ const COHORT_COLUMNS: DataColumn<OverviewCohortRow>[] = [
 
 export function OverviewSection() {
   const days = useDashboardDays()
-  const { data, error } = useAdminQuery(`overview:${days}`, () =>
-    adminDashboardService.getOverview(days),
+  const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(
+    `overview:${days}`,
+    () => adminDashboardService.getOverview(days),
   )
 
   if (error && !data) {
     return (
-      <div className={cx(styles.state, styles.error)} role="alert">
-        Gagal memuat data ringkasan.
-      </div>
+      <AdminErrorBanner
+        title="Gagal memuat data ringkasan."
+        errorCode={errorCode}
+        errorMessage={errorMessage}
+        retrying={loading}
+        onRetry={reload}
+      />
     )
   }
 
@@ -78,9 +83,13 @@ export function OverviewSection() {
   return (
     <>
       {error && (
-        <div className={cx(styles.state, styles.error)} role="alert">
-          Gagal memperbarui data ringkasan. Menampilkan data sebelumnya.
-        </div>
+        <AdminErrorBanner
+          title="Gagal memperbarui data ringkasan. Menampilkan data sebelumnya."
+          errorCode={errorCode}
+          errorMessage={errorMessage}
+          retrying={loading}
+          onRetry={reload}
+        />
       )}
       <div className={styles.bento}>
         <KpiGrid

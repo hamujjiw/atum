@@ -2,6 +2,7 @@ import { cx } from '@/lib/cx'
 import { adminDashboardService, type BukuPawDownloadRow } from '@/services/adminDashboard'
 import { useDashboardDays } from '../adminContext'
 import styles from '../AdminSection.module.css'
+import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
 import { KpiGrid } from '../components/KpiCard'
 import { MetricChart } from '../components/MetricChart'
@@ -76,15 +77,20 @@ function pawLabel(pawId: string | null): string {
 
 export function BukuPawSection() {
   const days = useDashboardDays()
-  const { data, error } = useAdminQuery(`bukupaw:${days}`, () =>
-    adminDashboardService.getBukuPaw(days),
+  const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(
+    `bukupaw:${days}`,
+    () => adminDashboardService.getBukuPaw(days),
   )
 
   if (error && !data) {
     return (
-      <div className={cx(styles.state, styles.error)} role="alert">
-        Gagal memuat data Buku Paw.
-      </div>
+      <AdminErrorBanner
+        title="Gagal memuat data Buku Paw."
+        errorCode={errorCode}
+        errorMessage={errorMessage}
+        retrying={loading}
+        onRetry={reload}
+      />
     )
   }
 
@@ -99,9 +105,13 @@ export function BukuPawSection() {
   return (
     <>
       {error && (
-        <div className={cx(styles.state, styles.error)} role="alert">
-          Gagal memperbarui data Buku Paw. Menampilkan data sebelumnya.
-        </div>
+        <AdminErrorBanner
+          title="Gagal memperbarui data Buku Paw. Menampilkan data sebelumnya."
+          errorCode={errorCode}
+          errorMessage={errorMessage}
+          retrying={loading}
+          onRetry={reload}
+        />
       )}
       <div className={styles.bento}>
         <KpiGrid
