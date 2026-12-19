@@ -9,7 +9,7 @@ import {
   VOICE_BUCKET_SET,
   VOICE_BUCKETS,
 } from '../../scripts/voice/buckets.mjs'
-import { stripTrailingDotUrl } from '../../src/domain/canonicalHost.ts'
+import { hasUnsyncedGuestProgress, stripTrailingDotUrl } from '../../src/domain/canonicalHost.ts'
 import { flushStaleVoiceReload, scheduleStaleVoiceReload } from '../../src/lib/staleVoiceReload.ts'
 import { contentTranslator } from '../../src/services/local/contentLocale.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
@@ -306,7 +306,7 @@ test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, deep link HTML 
   expect(trailingPost.headers.get('location')).toBe('https://atum.pet/mulai')
 })
 
-test('canonicalHost: stripTrailingDotUrl membuang titik belakang FQDN tanpa menyentuh host kanonik', () => {
+test('canonicalHost: stripTrailingDotUrl membuang titik belakang FQDN dan menahan redirect bila ada progres tamu lokal', () => {
   expect(stripTrailingDotUrl('https://atum.pet./mulai?ref=ig#atas')).toBe(
     'https://atum.pet/mulai?ref=ig#atas',
   )
@@ -321,6 +321,52 @@ test('canonicalHost: stripTrailingDotUrl membuang titik belakang FQDN tanpa meny
   expect(stripTrailingDotUrl('https://dashboard.atum.pet/progres')).toBeNull()
   expect(stripTrailingDotUrl('file:///index.html')).toBeNull()
   expect(stripTrailingDotUrl('https://./mulai')).toBeNull()
+
+  expect(hasUnsyncedGuestProgress(null)).toBe(false)
+  expect(hasUnsyncedGuestProgress('{invalid')).toBe(false)
+  expect(
+    hasUnsyncedGuestProgress(JSON.stringify({ auth: { status: 'signedOut' }, user: null })),
+  ).toBe(false)
+  expect(
+    hasUnsyncedGuestProgress(
+      JSON.stringify({ auth: { status: 'linked' }, user: { displayName: 'A' } }),
+    ),
+  ).toBe(false)
+  expect(
+    hasUnsyncedGuestProgress(
+      JSON.stringify({ auth: { status: 'guest' }, user: { displayName: 'A' } }),
+    ),
+  ).toBe(true)
+
+  // Uji skrip inline index.html langsung di VM: alihkan pengunjung baru, tapi jangan putus tamu yang punya data lokal.
+  const html = readFileSync('index.html', 'utf8')
+  const inlineScript = /<script>([\s\S]*?)<\/script>/.exec(html)![1]!
+  const runInline = (stored: string | null) => {
+    let replaced: string | null = null
+    runInNewContext(inlineScript, {
+      URL,
+      localStorage: { getItem: () => stored },
+      document: { documentElement: { dataset: {} } },
+      location: {
+        protocol: 'https:',
+        hostname: 'atum.pet.',
+        href: 'https://atum.pet./mulai',
+        replace: (next: string) => {
+          replaced = next
+        },
+      },
+    })
+    return replaced
+  }
+  expect(runInline(null)).toBe('https://atum.pet/mulai')
+  expect(
+    runInline(
+      JSON.stringify({ auth: { status: 'linked' }, user: { settings: { theme: 'dark' } } }),
+    ),
+  ).toBe('https://atum.pet/mulai')
+  expect(
+    runInline(JSON.stringify({ auth: { status: 'guest' }, user: { settings: { theme: 'dark' } } })),
+  ).toBeNull()
 })
 
 test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/HTML dan voice-*.bin > 2 MB', async () => {
