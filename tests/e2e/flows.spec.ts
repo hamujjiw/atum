@@ -262,7 +262,11 @@ test('tes penempatan: lanjut sampai Okayama, gagal mulai Paw 49; kota gagal tida
   expect(saved.units['paw-49']).toBeUndefined()
 })
 
-test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ page }) => {
+// Keputusan pemilik 19 Desember 2026 (Paket 1): Kobe, Osaka, Kyoto, Nagoya ikut masuk tes penempatan;
+// lulus Okayama kini menawarkan lanjut tes Kobe atau mulai awal Kobe (Paw 73).
+test('tes penempatan: tiga kota lulus, N4 awal, menawarkan lanjut tes Kobe atau mulai awal Kobe', async ({
+  page,
+}) => {
   await beginPlacement(page)
   await button(page, 'Lanjut').click()
   for (const city of ['Fukuoka', 'Hiroshima', 'Okayama']) {
@@ -277,21 +281,19 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
     }
   }
   await expect(page.getByText('Setara N4 awal', { exact: true })).toBeVisible()
-  await expect(page.getByText(/Kobe/)).toHaveCount(0)
-  await expect(page.getByRole('button', { name: /Lanjut tes/ })).toHaveCount(0)
   await page.setViewportSize({ width: 360, height: 640 })
   await button(page, 'Lanjut').click()
-  await button(page, 'Mulai belajar').click()
-  await expect(page.getByRole('heading', { name: 'Kamu lulus Okayama!' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 72!' })).toHaveCount(0)
+  await expect(button(page, 'Lanjut tes Kobe')).toBeVisible()
+  await button(page, 'Mulai awal Kobe').click()
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 73!' })).toBeVisible()
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight))
     .toBeLessThanOrEqual(1)
   await button(page, 'Mulai tanpa aksesori').click()
-  await expect(page).toHaveURL(/\/belajar$/)
+  await expect(page).toHaveURL(/\/pelajaran\/paw-73$/)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
   expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(72)
-  // Paw pertama Kobe (73; Okayama 49–72) tidak ikut dibuka.
+  // Paw pertama Kobe (73; Okayama 49–72) belum ditandai selesai.
   expect(saved.units['paw-73']).toBeUndefined()
   await page.goto('/kota')
   for (const [level, name, id, total] of [
@@ -306,6 +308,51 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
     if ((await card.getAttribute('aria-expanded')) !== 'true') await card.click()
     await expect(page.locator('#kota-' + id)).toContainText(`${total} dari ${total} Paw`)
   }
+})
+
+// Keputusan pemilik 19 Desember 2026 (Paket 1+2): pintu masuk Cari levelmu di /kota dan /pengaturan
+// melompati kota yang sudah selesai, kembali ke halaman asal saat ditutup, tersembunyi di N2 & saat 168 Paw selesai.
+test('tes penempatan: pintu Cari levelmu di /kota dan /pengaturan kembali ke asal dan mulai dari kota belum selesai', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  for (let i = 1; i <= 24; i += 1) {
+    state.progress.units[`paw-${String(i).padStart(2, '0')}`] = { status: 'completed' }
+  }
+  await seedAccount(page, state)
+
+  await page.goto('/kota')
+  await expect(button(page, 'Cari levelmu')).toBeVisible()
+  await button(page, 'Cari levelmu').click()
+  await expect(page).toHaveURL(/\/tes$/)
+  await expect(page.getByRole('heading', { name: 'Tes Hiroshima' })).toBeVisible()
+  await expect(page.getByText(/otomatis berhenti begitu levelmu ketemu/)).toBeVisible()
+  await button(page, 'Kembali').click()
+  await expect(page).toHaveURL(/\/kota$/)
+
+  // Tidak tampil pada tab N2 yang masih terkunci.
+  await page.getByRole('radio', { name: /N2/ }).click()
+  await expect(button(page, 'Cari levelmu')).toHaveCount(0)
+
+  await page.goto('/pengaturan')
+  await page.getByRole('button', { name: /Cari levelmu/ }).click()
+  await expect(page).toHaveURL(/\/tes$/)
+  await expect(page.getByRole('heading', { name: 'Tes Hiroshima' })).toBeVisible()
+  await button(page, 'Kembali').click()
+  await expect(page).toHaveURL(/\/pengaturan$/)
+
+  // Tersembunyi ketika seluruh 7 kota aktif (168 Paw) sudah selesai.
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('atum:v1')!)
+    for (let i = 1; i <= 168; i += 1) {
+      saved.progress.units[`paw-${String(i).padStart(2, '0')}`] = { status: 'completed' }
+    }
+    localStorage.setItem('atum:v1', JSON.stringify(saved))
+  })
+  await page.reload()
+  await expect(page.getByRole('button', { name: /Cari levelmu/ })).toHaveCount(0)
+  await page.goto('/kota')
+  await expect(button(page, 'Cari levelmu')).toHaveCount(0)
 })
 
 test('tes penempatan: gagal Hiroshima pada admin menjaga progres lama dan mulai Paw 25', async ({

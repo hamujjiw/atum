@@ -24,10 +24,18 @@ import {
   allPawStageExams,
   fukuokaPaws,
   hiroshimaPaws,
+  kobePaws,
+  kyotoPaws,
+  nagoyaPaws,
   okayamaPaws,
+  osakaPaws,
   PAW_CITY_EXAM,
   PAW_HIROSHIMA_EXAM,
+  PAW_KOBE_EXAM,
+  PAW_KYOTO_EXAM,
+  PAW_NAGOYA_EXAM,
   PAW_OKAYAMA_EXAM,
+  PAW_OSAKA_EXAM,
   PAWS_PER_STAGE,
 } from '@/domain/pawMap'
 import { contentService } from '@/services'
@@ -128,7 +136,7 @@ export const patternsOfQuestion = (id: string) => sentencePatterns.get(id) ?? []
 const local = (text: { id: string; en: string }) => text[localeService.locale]
 
 const SENTENCE_END =
-  /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|か|ください|ましょう)$/u
+  /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|ですか|ますか|のか|んか|ものか|ないか|だろうか|でしょうか|ください|ましょう|でしょう|だっけ)$/u
 /** Satu kalimat utuh: berakhir dengan predikat atau tanda akhir, tanpa kalimat kedua (percakapan dua baris terlalu
  * panjang untuk satu layar ujian di 360 x 640). */
 export const isExamSentence = (jp: string) =>
@@ -153,10 +161,12 @@ function collectPawSentences(paw: CoursePaw): RawSentence[] {
     meaning: { id: string; en: string } | undefined,
     pattern: string | null | undefined,
     words: readonly string[] | undefined,
+    curated = false,
   ) => {
     const clean = jp?.trim() ?? ''
     if (!clean || !meaning?.id || !meaning.en) return
-    if (!SENTENCE_END.test(clean) || hasGloss([meaning.id, meaning.en])) return
+    const valid = curated || (SENTENCE_END.test(clean) && (words?.length ?? 0) >= 2)
+    if (!valid || hasGloss([meaning.id, meaning.en])) return
     const prev = byJp.get(clean)
     if (!prev || (!prev.pattern && pattern)) {
       byJp.set(clean, {
@@ -171,13 +181,13 @@ function collectPawSentences(paw: CoursePaw): RawSentence[] {
     for (const card of step.cards) {
       if ('examples' in card) {
         for (const example of card.examples)
-          add(example.jp, example.meaning, example.pattern ?? card.pattern, example.words)
+          add(example.jp, example.meaning, example.pattern ?? card.pattern, example.words, true)
       }
     }
     for (const exercise of step.exercises) {
       if ((exercise.kind === 'listen' || exercise.kind === 'read') && exercise.lines.length === 1) {
         const line = exercise.lines[0]!
-        add(line.jp, line.meaning, line.pattern, line.words)
+        add(line.jp, line.meaning, line.pattern, line.words, true)
       } else if (exercise.kind === 'drill' && exercise.type === 'L06' && exercise.tokens?.length) {
         add(exercise.tokens.join(''), exercise.meaning, exercise.trains, exercise.words)
       } else if (
@@ -252,6 +262,9 @@ function fallbackStepOf(pawIndex: number): PoolStep {
   return { key: 'fallback', questions, exercises }
 }
 
+const ownPatternsByPaw = new Map<string, readonly string[]>(
+  pawCourse.map((paw) => [paw.id, Object.keys(paw.patterns)]),
+)
 const pools = new Map<string, Pool>([
   [
     paw01.id,
@@ -337,31 +350,52 @@ function cityExam(id: string, pawIds: readonly string[]): ExamContent {
       for (const pawId of group) {
         const pool = pools.get(pawId)!
         const strict = pool.sentences.filter(({ question }) => fresh(question))
+        const ownPatterns = ownPatternsByPaw.get(pawId) ?? null
+        const fallbackRank = (entry: Sentence) => {
+          const ownPat =
+            entry.patterns.length > 0 &&
+            entry.patterns.every((p) => p !== null && (!ownPatterns || ownPatterns.includes(p)))
+          const ownWord = entry.question.items.some((item) => item.startsWith(`vocab:${pawId}:`))
+          if (ownPat && ownWord) return 0
+          if (ownPat) return 1
+          if (entry.patterns.length > 0) return 2
+          return 3
+        }
         const fallback = onceEach([...pool.read, ...pool.listen])
-          .filter(
-            (question) =>
-              isExamSentence(textOf(question)) && !isKanjiCard(question) && fresh(question),
-          )
           .map((question) => ({ question, patterns: sentencePatterns.get(question.id) ?? [] }))
+          .filter(
+            ({ question, patterns }) =>
+              !isKanjiCard(question) &&
+              fresh(question) &&
+              (patterns.length > 0 ||
+                (question.items.length > 1 && isExamSentence(textOf(question)))),
+          )
+          .sort((a, b) => fallbackRank(a) - fallbackRank(b))
         const sentences = strict.length > 0 ? strict : fallback
         const type = turn++ % 2 ? 'L03' : 'L02'
         const first = sentences.find(({ question }) => question.type === type) ?? sentences.at(0)
         if (!first) continue
         aided.push(take(first.question))
-        const pickSecond = (list: Sentence[]) => {
+        const pickSecond = (list: Sentence[], distinctOnly = false) => {
+          const isOther = ({ patterns }: Sentence) =>
+            !patterns.some((pattern) => first.patterns.includes(pattern))
           const reads = list.filter(({ question }) => question.type === 'L03' && fresh(question))
-          const otherReads = reads.find(
-            ({ patterns }) => !patterns.some((pattern) => first.patterns.includes(pattern)),
-          )
+          const otherReads = reads.find(isOther)
           if (otherReads) return otherReads.question
-          if (reads.length > 0) return reads.at(-1)!.question
+          if (!distinctOnly && reads.length > 0) return reads.at(-1)!.question
           const listens = list.filter(({ question }) => question.type === 'L02' && fresh(question))
-          const otherListen = listens.find(
-            ({ patterns }) => !patterns.some((pattern) => first.patterns.includes(pattern)),
-          )
-          return (otherListen ?? listens.at(-1))?.question
+          const otherListen = listens.find(isOther)
+          if (otherListen) return otherListen.question
+          return distinctOnly ? undefined : listens.at(-1)?.question
         }
-        const second = pickSecond(strict) ?? pickSecond(fallback)
+        // Dahulukan pola kedua yang berbeda (berkosakata baru dulu, lalu kalimat pola Paw sendiri),
+        // supaya Paw 2-pola yang pola keduanya hanya memakai kosakata lama tetap menguji kedua polanya.
+        const ownPatFallback = fallback.filter((entry) => fallbackRank(entry) <= 1)
+        const second =
+          pickSecond(strict, true) ??
+          pickSecond(ownPatFallback, true) ??
+          pickSecond(strict) ??
+          pickSecond(fallback)
         if (second && (second.type === 'L02' || second.type === 'L03')) {
           unaided.push(bare(asRead(take(second) as ChoiceQuestionL02 | ChoiceQuestionL03)))
         }
@@ -414,6 +448,22 @@ export const pawExams: Record<string, ExamContent> = Object.fromEntries(
     cityExam(
       PAW_OKAYAMA_EXAM,
       okayamaPaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_KOBE_EXAM,
+      kobePaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_OSAKA_EXAM,
+      osakaPaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_KYOTO_EXAM,
+      kyotoPaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_NAGOYA_EXAM,
+      nagoyaPaws.map((paw) => paw.id),
     ),
     ...allPawStageExams.map(stageExam),
   ].map((exam) => [exam.id, exam]),
@@ -715,6 +765,47 @@ function spread<T>(lists: T[][], count: number, random: () => number): T[] {
  * lalu soal Paw lain yang juga kalimat utuh. Kata lepas, nama tempat, kartu kanji, dan pilihan bergloss tidak dipakai.
  */
 const spokenOf = (question: ChoiceQuestionL03) => question.prompt.audioText ?? question.prompt.jp
+
+/**
+ * Bank tes penempatan setelah ember suara siap: bila kota (mis. Kyoto/Nagoya) belum punya soal dengar
+ * (`L02`) bawaan yang cukup, konversi soal baca berbantuan yang punya rekaman asli menjadi `L02` tanpa
+ * mengubah urutan soal atau jawaban.
+ */
+export function placementExam(id: string): ExamContent {
+  const base = pawExams[id]!
+  const aidedIndices = base.questions
+    .map((question, index) => ({ question, index }))
+    .filter(({ question }) => !question.bare && !isKanjiCard(question))
+  const target = Math.ceil(aidedIndices.length / 2)
+  let listens = aidedIndices.filter(({ question }) => question.type === 'L02').length
+  if (listens >= target) return base
+  const convert = new Set<number>()
+  for (const pass of [0, 1] as const) {
+    for (let slot = 0; slot < aidedIndices.length && listens < target; slot += 1) {
+      if (pass === 0 && slot % 2 !== 0) continue
+      const { question, index } = aidedIndices[slot]!
+      if (convert.has(index) || question.type !== 'L03') continue
+      if (voiceSource(spokenOf(question)) !== 'clip') continue
+      convert.add(index)
+      listens += 1
+    }
+  }
+  if (convert.size === 0) return base
+  return {
+    ...base,
+    questions: base.questions.map((question, index) => {
+      if (!convert.has(index) || question.type !== 'L03') return question
+      return {
+        id: question.id,
+        type: 'L02',
+        items: question.items,
+        audioText: spokenOf(question),
+        choices: question.choices,
+        answer: question.answer,
+      }
+    }),
+  }
+}
 
 /** Kalimat Dengar: soal dengar Paw lebih dulu, lalu kalimat baca Paw yang punya rekaman, untuk Paw yang soal dengarnya sedikit. */
 const listenOf = (pool: Pool): Question[] => [

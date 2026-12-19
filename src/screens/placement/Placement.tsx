@@ -1,16 +1,23 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { LearningHandoff } from '@/components/app/LearningHandoff'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
-import { cityPlacementOutcome, placementCities, placementReach } from '@/domain/cityPlacement'
+import {
+  cityPlacementOutcome,
+  firstOpenPlacementIndex,
+  placementCities,
+  placementReach,
+} from '@/domain/cityPlacement'
 import { KANA_STAGE_PATH } from '@/domain/kanaGate'
 import { placementCostumes, type SetId } from '@/domain/costume'
+import { pawEvidence } from '@/domain/paw01'
+import { useAppState } from '@/hooks/useAppState'
 import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import jlpt from '@/styles/Jlpt.module.css'
-import { pawExams } from '../lesson/pawExam'
+import { placementExam } from '../lesson/pawExam'
 import { SkipCelebration } from './SkipCelebration'
 import { Milestone, MilestoneHandoff } from '../lesson/Milestone'
 import styles from './Placement.module.css'
@@ -18,15 +25,31 @@ import styles from './Placement.module.css'
 export function Placement() {
   const navigate = useNavigate()
   const location = useLocation()
-  const okayamaIndex = placementCities.findIndex(({ id }) => id === 'okayama')
-  const n4Shortcut = location.state?.kanaShortcut === 'N4' && okayamaIndex !== -1
-  const [cityIndex, setCityIndex] = useState(n4Shortcut ? okayamaIndex : 0)
+  const { progress } = useAppState()
+  const rawReturn = location.state?.returnTo
+  const returnTo = rawReturn === '/kota' || rawReturn === '/pengaturan' ? rawReturn : undefined
+  const shortcutLevel = location.state?.kanaShortcut
+  const shortcutCityId =
+    shortcutLevel === 'N3' ? 'osaka' : shortcutLevel === 'N4' ? 'okayama' : undefined
+  const shortcutIndex = shortcutCityId
+    ? placementCities.findIndex(({ id }) => id === shortcutCityId)
+    : -1
+  const levelShortcut = shortcutIndex !== -1
+  const [cityIndex, setCityIndex] = useState(() => {
+    if (levelShortcut) return shortcutIndex
+    const firstOpen = firstOpenPlacementIndex(
+      (pawId) =>
+        progress.units[pawId]?.status === 'completed' ||
+        Boolean(pawEvidence(progress, 'palm', pawId)),
+    )
+    return firstOpen === -1 ? Math.max(0, placementCities.length - 1) : firstOpen
+  })
   const [step, setStep] = useState<'bridge' | 'test' | 'result' | 'celebrate'>('bridge')
   const [result, setResult] = useState<PlayerResult | null>(null)
   const [gift, setGift] = useState<SetId | null>(null)
   const [busy, setBusy] = useState(false)
   const city = placementCities[cityIndex]!
-  const exam = pawExams[city.exam]!
+  const exam = useMemo(() => placementExam(city.exam), [city.exam])
   const correct = result?.answers.filter((answer) => answer.correct).length ?? 0
   const passed = Boolean(result) && correct >= Math.ceil(exam.questions.length * exam.passScore)
   const nextCity = passed ? placementCities[cityIndex + 1] : undefined
@@ -38,7 +61,12 @@ export function Placement() {
       )
     : 0
   const fallback =
-    n4Shortcut && result !== null && !passed && reach === 0
+    levelShortcut &&
+    cityIndex === shortcutIndex &&
+    cityIndex > 0 &&
+    result !== null &&
+    !passed &&
+    reach === 0
       ? placementCities[cityIndex - 1]
       : undefined
   const outcome = fallback
@@ -47,11 +75,16 @@ export function Placement() {
   const startCode = outcome.startUnit.slice('paw-'.length)
   const partial = !passed && reach > 0
   const startCity = fallback?.name ?? city.name
-  const leave = () =>
+  const leave = () => {
+    if (returnTo) {
+      navigate(returnTo, { replace: true })
+      return
+    }
     navigate(KANA_STAGE_PATH, {
       replace: true,
       state: location.state?.fromKanaLevelChoice === true ? { chooseKanaLevel: true } : undefined,
     })
+  }
 
   const begin = async () => {
     if (busy) return
@@ -150,7 +183,7 @@ export function Placement() {
       {nextCity && (
         <Button
           block
-          variant="ghost"
+          variant="secondary"
           disabled={busy}
           onClick={() => {
             setCityIndex(cityIndex + 1)

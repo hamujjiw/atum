@@ -12,6 +12,8 @@ import {
   UPCOMING_LEVELS,
 } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
+import { firstOpenPlacementIndex } from '@/domain/cityPlacement'
+import { kanaPassed } from '@/domain/kanaGate'
 import { pawEvidence } from '@/domain/paw01'
 import { pawsOfCity } from '@/domain/pawMap'
 import { useAdmin } from '@/hooks/useAdmin'
@@ -83,6 +85,13 @@ export function CityPicker() {
     }
   }
   const guestBlocked = !admin && auth.status === 'guest' && progress.guestLessonUsed
+  const canFindLevel =
+    (admin || kanaPassed(progress.kana)) &&
+    firstOpenPlacementIndex(
+      (pawId) =>
+        progress.units[pawId]?.status === 'completed' ||
+        Boolean(pawEvidence(progress, 'palm', pawId)),
+    ) !== -1
 
   /** Satu kota terbuka sekaligus; kartu yang baru terbuka digulir ke layar setelah geraknya selesai. */
   const toggle = (id: string) => {
@@ -259,6 +268,16 @@ export function CityPicker() {
               </>
             }
           />
+        )}
+        {!isUpcomingLevel(activeLevel) && canFindLevel && (
+          <Button
+            block
+            variant="secondary"
+            icon={<Icon name="flag" size={18} />}
+            onClick={() => navigate('/tes', { state: { returnTo: '/kota' } })}
+          >
+            {t.kanaGate.findLevel}
+          </Button>
         )}
       </main>
       <TicketSheet

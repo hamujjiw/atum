@@ -476,21 +476,25 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   await expect(heading(page, 'Mau mulai dari mana?')).toBeVisible()
   const n5 = page.getByRole('button', { name: 'N5: Fukuoka, Hiroshima', exact: true })
   const n4 = page.getByRole('button', { name: 'N4: Okayama, Kobe', exact: true })
+  const n3 = page.getByRole('button', { name: 'N3: Osaka, Kyoto, Nagoya', exact: true })
   await expect(n5).toHaveAttribute('aria-pressed', 'true')
   await expect(n4).toBeVisible()
+  await expect(n3).toBeVisible()
   await expect(n5.locator('[data-ruby-base]')).toHaveText(['福岡', '広島'])
   await expect(n4.locator('[data-ruby-base]')).toHaveText(['岡山', '神戸'])
+  await expect(n3.locator('[data-ruby-base]')).toHaveText(['大阪', '京都', '名古屋'])
   await expect(n4.locator('rt').last()).toHaveText('こうべ')
-  for (const choice of [n5, n4]) {
-    const separator = choice.getByText('・', { exact: true })
+  for (const choice of [n5, n4, n3]) {
+    const separator = choice.getByText('・', { exact: true }).first()
     await expect(separator).toBeVisible()
     await expect(separator).toHaveAttribute('lang', 'ja')
     await expect(separator.locator('rt')).toHaveCount(0)
   }
   const n5Badge = n5.getByText('N5', { exact: true })
   const n4Badge = n4.getByText('N4', { exact: true })
+  const n3Badge = n3.getByText('N3', { exact: true })
   expect((await n5Badge.boundingBox())?.x).toBe((await n4Badge.boundingBox())?.x)
-  await expect(page.getByRole('button', { name: /^N3:/ })).toHaveCount(0)
+  expect((await n5Badge.boundingBox())?.x).toBe((await n3Badge.boundingBox())?.x)
   await expect(page.getByRole('button', { name: /^N2:/ })).toHaveCount(0)
 
   // Choosing placement opens /tes directly

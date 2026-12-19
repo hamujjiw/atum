@@ -15,7 +15,7 @@ import styles from './Onboarding.module.css'
 
 const cities = citiesOf(course)
 const routeCities = cities.filter(({ id }) => !HIDDEN_CITIES.includes(id))
-const levels = ['N5', 'N4'] as const
+const levels = ['N5', 'N4', 'N3'] as const
 const routeLevels = ['N5', 'N4', 'N3', 'N2'] as const
 
 function CityName({ city }: { city: CityMeta }) {
@@ -90,11 +90,11 @@ export function OnboardingRoute({ skipKana = false }: { skipKana?: boolean } = {
 export function KanaLevelChoice() {
   const [selected, select] = useState<(typeof levels)[number]>('N5')
   const navigate = useNavigate()
-  const placement = (shortcut = false) => {
+  const placement = (shortcut?: 'N4' | 'N3') => {
     if (!shortcut) progressService.chooseKanaStart()
     navigate('/tes', {
       replace: true,
-      state: { fromKanaLevelChoice: true, kanaShortcut: shortcut ? 'N4' : undefined },
+      state: { fromKanaLevelChoice: true, kanaShortcut: shortcut },
     })
   }
   return (
@@ -138,8 +138,8 @@ export function KanaLevelChoice() {
         <Button
           block
           onClick={() => {
-            if (selected === 'N4') {
-              placement(true)
+            if (selected === 'N4' || selected === 'N3') {
+              placement(selected)
             } else {
               progressService.chooseKanaStart()
               navigate(BEGINNER_PAW_PATH, { replace: true })

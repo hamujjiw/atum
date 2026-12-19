@@ -16,6 +16,8 @@ import { dashboardShortcutUrl } from '@/domain/adminDashboardHost'
 import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { kanaPassed } from '@/domain/kanaGate'
+import { firstOpenPlacementIndex } from '@/domain/cityPlacement'
+import { pawEvidence } from '@/domain/paw01'
 import { InstallSheet } from '@/components/app/InstallSheet'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useDevicePref } from '@/hooks/useDevicePref'
@@ -138,6 +140,13 @@ export function Settings() {
   const [season, setSeason] = useState<Season>(() => japanSeason())
   const { letters } = useLetters()
   const demoTools = useDemoTools()
+  const canFindLevel =
+    (admin || kanaPassed(progress.kana)) &&
+    firstOpenPlacementIndex(
+      (pawId) =>
+        progress.units[pawId]?.status === 'completed' ||
+        Boolean(pawEvidence(progress, 'palm', pawId)),
+    ) !== -1
 
   return (
     <div className={styles.screen}>
@@ -241,6 +250,22 @@ export function Settings() {
               />
             )}
           </div>
+          {canFindLevel && (
+            <button
+              type="button"
+              className={cx(page.row, page.rowButton)}
+              onClick={() => navigate('/tes', { state: { returnTo: '/pengaturan' } })}
+            >
+              <span className={cx(styles.icon, styles.blue)} aria-hidden="true">
+                <Icon name="flag" size={20} />
+              </span>
+              <span className={page.grow}>
+                <span>{t.kanaGate.findLevel}</span>
+                <span className={page.small}>{t.settings.placementHint}</span>
+              </span>
+              <Icon name="chevronRight" size={20} className={styles.chevron} />
+            </button>
+          )}
         </div>
 
         <h2 className={page.section}>{t.settings.appearance}</h2>
