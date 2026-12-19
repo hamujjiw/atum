@@ -2,6 +2,13 @@
   justify-content: space-between;
 }
 
+.playerScreen .qpill {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
 /* Latihan soal: soal di tengah layar seperti mode ujian, dengan jarak jelas antara soal dan pilihan. */
 .main {
   justify-content: center;
@@ -14,6 +21,25 @@
   width: 100%;
   max-width: 680px;
   margin-inline: auto;
+}
+
+.dock > section {
+  border-top: 2px solid transparent;
+  box-shadow: none;
+}
+
+.dockOk > section {
+  border-top-color: var(--color-lesson-border-matcha);
+}
+
+.dockBad > section {
+  border-top-color: var(--color-exam-streak-border);
+}
+
+@supports (border-color: color-mix(in srgb, currentColor 50%, transparent)) {
+  .dockBad > section {
+    border-top-color: color-mix(in srgb, var(--color-error) 38%, var(--color-error-soft));
+  }
 }
 
 .dockReserve {
@@ -226,6 +252,24 @@
 
   .playerScreen > .dock > * {
     grid-area: 1 / 1;
+  }
+
+  .playerScreen > .dock > section {
+    border: 2px solid transparent;
+  }
+
+  .playerScreen > .dockOk > section {
+    border-color: var(--color-lesson-border-matcha);
+  }
+
+  .playerScreen > .dockBad > section {
+    border-color: var(--color-exam-streak-border);
+  }
+
+  @supports (border-color: color-mix(in srgb, currentColor 50%, transparent)) {
+    .playerScreen > .dockBad > section {
+      border-color: color-mix(in srgb, var(--color-error) 38%, var(--color-error-soft));
+    }
   }
 
   .playerScreen .dockReserve {

@@ -945,9 +945,16 @@ export const audioService: AudioService = {
     const settings = store.getState().user?.settings
     const sound = SOUND[kind]
     const pattern = VIBRATION[kind]
+    const activated = hapticsSupported
+      ? (navigator as { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive
+      : undefined
     // Getar dulu, supaya tidak ikut terlambat kalau audio sedang dinyalakan ulang.
     // Nilai kosong/lama dianggap menyala, selaras dengan Pengaturan dan `music`.
-    if (settings?.haptics !== false && hapticsSupported && pattern) navigator.vibrate(pattern)
+    // Lewati sebelum ada interaksi pengguna agar Chromium tidak mencatat peringatan intervensi;
+    // browser tanpa `userActivation` (seperti Safari 15.4–16.3) bernilai undefined dan tetap diizinkan.
+    if (settings?.haptics !== false && hapticsSupported && pattern && activated !== false) {
+      navigator.vibrate(pattern)
+    }
     if (settings?.sfx !== false && sound) tone(sound)
   },
 

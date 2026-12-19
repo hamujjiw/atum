@@ -190,7 +190,9 @@ function LatsolPlayer({
           label={t.latsol.progress}
           valueText={t.exam.questionOf(index + 1, questions.length)}
         />
-        <span className={exam.qpill}>{t.exam.questionOf(index + 1, questions.length)}</span>
+        <span className={cx(exam.qpill, styles.qpill)}>
+          {t.exam.questionOf(index + 1, questions.length)}
+        </span>
       </header>
       <main className={cx(exam.main, styles.main)}>
         <LatsolQuestionView
@@ -200,7 +202,13 @@ function LatsolPlayer({
           onPick={pickAnswer}
         />
       </main>
-      <div className={cx(player.dock, styles.dock)}>
+      <div
+        className={cx(
+          player.dock,
+          styles.dock,
+          picked !== null && (right ? styles.dockOk : styles.dockBad),
+        )}
+      >
         <div className={styles.dockReserve} aria-hidden="true" />
         {picked !== null && (
           <FeedbackPanel
