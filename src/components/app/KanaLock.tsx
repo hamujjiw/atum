@@ -60,8 +60,15 @@ export function KanaLockProvider({ children }: { children: ReactNode }) {
             <Button block onClick={() => go(nextPath)}>
               {t.kanaGate.nextLesson}
             </Button>
-            <Button block variant="secondary" onClick={() => go(`${KANA_STAGE_PATH}/tes`)}>
-              {t.kanaGate.test}
+            <Button
+              block
+              variant="secondary"
+              onClick={() => {
+                setOpen(false)
+                navigate(`${KANA_STAGE_PATH}/tes`, { state: { skipShortcut: true } })
+              }}
+            >
+              {t.kanaGate.skipTest}
             </Button>
           </>
         }

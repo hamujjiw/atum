@@ -226,10 +226,10 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
         {!pawOpen && (
           <Button
             block
-            variant="ghost"
-            onClick={() => go(`${KANA_STAGE_PATH}/tes`, { state: { script } })}
+            variant="secondary"
+            onClick={() => go(`${KANA_STAGE_PATH}/tes`, { state: { script, skipShortcut: true } })}
           >
-            {t.kanaGate.test}
+            {t.kanaGate.skipTest}
           </Button>
         )}
       </section>

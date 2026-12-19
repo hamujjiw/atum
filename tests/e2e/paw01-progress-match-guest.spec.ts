@@ -114,7 +114,7 @@ test.describe('Perbaikan Paw 1 pola, progres bar, banner kuning L05, dan kunci 1
       page.getByText('Buat akun dulu untuk lanjut ke pelajaran berikutnya.'),
     ).toBeVisible()
     await button(page, 'Kembali ke beranda').click()
-    await page.getByRole('button', { name: 'Tes kana', exact: true }).click()
+    await page.getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }).click()
     await expect(
       page.getByText('Buat akun dulu untuk lanjut ke pelajaran berikutnya.'),
     ).toBeVisible()

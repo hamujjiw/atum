@@ -151,7 +151,7 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(progress).toHaveAttribute('aria-valuenow', '0')
   await expect(page.getByRole('button', { name: /^あ,? a/ })).toBeVisible()
   await page.getByRole('radio', { name: 'Katakana' }).click()
-  await tap(page, 'Tes kana').click()
+  await tap(page, 'Sudah hafal? Tes lewati kana').click()
   await tap(page, 'Kembali').click()
   await expect(page.getByRole('radio', { name: 'Katakana' })).toBeChecked()
   const group = PAW_KANA_GROUPS[0]
@@ -174,9 +174,15 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(heading(page, 'Lulus')).toBeVisible()
   await tap(page, 'Lanjut').click()
   await expect(page).toHaveURL(/\/kana$/)
+  // Jalur reguler (/persiapan-kana/tes langsung) tetap melalui pelajaran "Huruf bertitik" dan berakhir di dasar N5.
   await page.goto('/tes')
   await expect(page).toHaveURL(/\/kana$/)
-  await page.getByRole('dialog').getByRole('button', { name: 'Tes kana', exact: true }).click()
+  await expect(
+    page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }),
+  ).toBeVisible()
+  await page.goto('/persiapan-kana/tes')
   await playMarksLesson(page)
   await tap(page, 'Lanjut').click()
   const evidence = (await saved(page)).progress.kana!
@@ -224,7 +230,7 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(tap(page, 'Huruf mirip')).toBeVisible()
   await expect(tap(page, 'Kilat 1 menit')).toBeVisible()
   await expect(page.getByText(/huruf hiragana dan katakana sudah kamu kenal/)).toBeVisible()
-  await expect(tap(page, 'Tes kana')).toHaveCount(0)
+  await expect(tap(page, 'Sudah hafal? Tes lewati kana')).toHaveCount(0)
   await page.getByRole('radio', { name: 'Katakana' }).click()
   await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
   await expect(tap(page, 'Latihan')).toBeVisible()
@@ -336,7 +342,7 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   await tap(page, 'Lanjut').click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveText([
-    /Kana.*Dasar/,
+    kanaLabel.test('Hiragana dan katakana') ? /Kana.*Tes singkat/ : /Kana.*Dasar/,
     /JLPT N5.*Fukuoka · Hiroshima/,
     /JLPT N4.*Okayama · Kobe/,
     /JLPT N3.*Osaka · Kyoto · Nagoya/,
@@ -550,7 +556,9 @@ for (const partial of [false, true]) {
   })
 }
 
-test('new learner choosing Hiragana dan katakana can leave the shortcut and pass a regular test', async ({
+// Keputusan pemilik 19 Desember 2026 (Opsi B): setelah kembali ke /kana, tombol "Sudah hafal? Tes lewati kana"
+// tetap langsung menuju tes (tanpa dialihkan ke "Huruf bertitik") dan menampilkan pilihan level setelah lulus.
+test('new learner can skip directly to kana test from /kana without marks lesson and choose level', async ({
   page,
 }) => {
   await onboardWithKana(page, /Hiragana dan katakana/)
@@ -559,23 +567,18 @@ test('new learner choosing Hiragana dan katakana can leave the shortcut and pass
   await expect(page).toHaveURL(/\/kana$/)
   await expect(page.getByRole('dialog', { name: 'Gerbang Kana' })).toBeVisible()
   await tap(page, 'Lewati').click()
-  // Pengguna tamu dikunci setelah 1 pelajaran (Huruf bertitik); kaitkan akun untuk menguji alur penuh bertitik → tes → Paw 1.
-  await page.evaluate(() => {
-    const raw = localStorage.getItem('atum:v1')
-    if (!raw) return
-    const next = JSON.parse(raw)
-    next.auth = { status: 'linked', provider: 'email' }
-    localStorage.setItem('atum:v1', JSON.stringify(next))
-  })
   await page.reload()
-  await tap(page, 'Tes kana').click()
-  await playMarksLesson(page)
-  await tap(page, 'Lanjut').click()
+  await tap(page, 'Sudah hafal? Tes lewati kana').click()
+  await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
+  await expect(heading(page, 'Uji Bebas Romaji')).toBeVisible()
+  await expect(page.getByText(/Lulus untuk langsung lewati kana dan buka kosakata\./)).toBeVisible()
+  await tap(page, 'Mulai tes kana').click()
   await answerQuestions(page, PAW_KANA_GROUPS)
   await kanaIntroduction(page, true)
-  await expect(heading(page, 'Mau mulai dari mana?')).toHaveCount(0)
-  await expect(tap(page, 'Cari levelmu')).toHaveCount(0)
-  await tap(page, 'Mulai dari dasar N5').click()
+  await tap(page, 'Lanjut').click()
+  await expect(heading(page, 'Mau mulai dari mana?')).toBeVisible()
+  await expect(tap(page, 'Cari levelmu')).toBeVisible()
+  await tap(page, 'Lanjut').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
 })
 
