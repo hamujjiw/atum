@@ -133,15 +133,24 @@ test.describe('Dashboard Admin (1280 & 375)', () => {
     ).toBeVisible()
     await page.getByRole('radio', { name: 'Paw ditinggalkan' }).click()
 
-    // Saat ganti filter gagal setelah data lama tampil, peringatan tetap muncul dan tidak diam-diam disembunyikan.
+    // Saat ganti filter gagal setelah data lama tampil, peringatan + tombol Coba lagi tetap muncul.
     await page.evaluate(() => window.sessionStorage.setItem('atum:admin-mock-fail', 'progress'))
     await page.getByRole('radio', { name: '7 hari' }).click()
     await expect(page.getByRole('alert')).toContainText('Gagal memperbarui data progres')
     await expect(paw21Row).toBeVisible()
 
-    // Pulih saat permintaan berikutnya berhasil.
+    // Pulih saat tombol Coba lagi ditekan setelah gangguan selesai.
     await page.evaluate(() => window.sessionStorage.removeItem('atum:admin-mock-fail'))
-    await page.getByRole('radio', { name: '90 hari' }).click()
+    await page.getByRole('button', { name: 'Coba lagi' }).click()
     await expect(page.getByRole('alert')).toHaveCount(0)
+
+    // Muat awal gagal juga menampilkan tombol Coba lagi dan pulih saat diklik.
+    await page.evaluate(() => window.sessionStorage.setItem('atum:admin-mock-fail', 'progress'))
+    await page.goto('/admin/dashboard/progres?hari=90')
+    await expect(page.getByRole('alert')).toContainText('Gagal memuat data progres')
+    await page.evaluate(() => window.sessionStorage.removeItem('atum:admin-mock-fail'))
+    await page.getByRole('button', { name: 'Coba lagi' }).click()
+    await expect(page.getByRole('alert')).toHaveCount(0)
+    await expect(paw21Row).toBeVisible()
   })
 })

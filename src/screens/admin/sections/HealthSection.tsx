@@ -8,6 +8,7 @@ import {
 } from '@/services/adminDashboard'
 import { useDashboardDays } from '../adminContext'
 import styles from '../AdminSection.module.css'
+import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
 import { KpiGrid } from '../components/KpiCard'
 import { MetricChart } from '../components/MetricChart'
@@ -66,7 +67,7 @@ export function HealthSection() {
   const page = pageState.days === days ? pageState.page : 1
 
   const queryKey = `health:${days}:${search}:${sortKey}:${sortDir}:${page}`
-  const { data, loading, error } = useAdminQuery(queryKey, () =>
+  const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(queryKey, () =>
     adminDashboardService.getHealth({
       days,
       search,
@@ -79,9 +80,13 @@ export function HealthSection() {
 
   if (error && !data) {
     return (
-      <div className={cx(styles.state, styles.error)} role="alert">
-        Gagal memuat status kesehatan.
-      </div>
+      <AdminErrorBanner
+        title="Gagal memuat status kesehatan."
+        errorCode={errorCode}
+        errorMessage={errorMessage}
+        retrying={loading}
+        onRetry={reload}
+      />
     )
   }
 
@@ -101,9 +106,13 @@ export function HealthSection() {
   return (
     <>
       {error && (
-        <div className={cx(styles.state, styles.error)} role="alert">
-          Gagal memperbarui status kesehatan. Menampilkan data sebelumnya.
-        </div>
+        <AdminErrorBanner
+          title="Gagal memperbarui status kesehatan. Menampilkan data sebelumnya."
+          errorCode={errorCode}
+          errorMessage={errorMessage}
+          retrying={loading}
+          onRetry={reload}
+        />
       )}
       <div className={styles.bento}>
         <KpiGrid

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { AdminSegmented } from '../components/AdminSegmented'
 import { cx } from '@/lib/cx'
 import {
@@ -139,15 +140,20 @@ const HARDEST_COLUMNS: DataColumn<HardestItemRow>[] = [
 export function ProgressSection() {
   const days = useDashboardDays()
   const [tableMode, setTableMode] = useState<ProgressTableMode>('dropped')
-  const { data, error } = useAdminQuery(`progress:${days}`, () =>
-    adminDashboardService.getProgress(days),
+  const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(
+    `progress:${days}`,
+    () => adminDashboardService.getProgress(days),
   )
 
   if (error && !data) {
     return (
-      <div className={cx(styles.state, styles.error)} role="alert">
-        Gagal memuat data progres.
-      </div>
+      <AdminErrorBanner
+        title="Gagal memuat data progres."
+        errorCode={errorCode}
+        errorMessage={errorMessage}
+        retrying={loading}
+        onRetry={reload}
+      />
     )
   }
 
@@ -176,9 +182,13 @@ export function ProgressSection() {
   return (
     <>
       {error && (
-        <div className={cx(styles.state, styles.error)} role="alert">
-          Gagal memperbarui data progres. Menampilkan data sebelumnya.
-        </div>
+        <AdminErrorBanner
+          title="Gagal memperbarui data progres. Menampilkan data sebelumnya."
+          errorCode={errorCode}
+          errorMessage={errorMessage}
+          retrying={loading}
+          onRetry={reload}
+        />
       )}
       <div className={styles.bento}>
         <KpiGrid

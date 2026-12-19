@@ -8,6 +8,7 @@ import {
 } from '@/services/adminDashboard'
 import { useDashboardDays } from '../adminContext'
 import styles from '../AdminSection.module.css'
+import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
 import { KpiGrid } from '../components/KpiCard'
 import { MetricChart } from '../components/MetricChart'
@@ -43,8 +44,14 @@ const SAWERIA_COLUMNS: DataColumn<SaweriaRow>[] = [
     key: 'source',
     label: 'Sumber',
     render: (row) => (
-      <span className={cx(styles.badge, row.source === 'webhook' && styles.badgeWarn)}>
-        {row.source === 'webhook' ? 'Webhook' : 'CSV'}
+      <span
+        className={cx(
+          styles.badge,
+          row.source === 'webhook' && styles.badgeWarn,
+          row.source === 'manual' && styles.badgePrimary,
+        )}
+      >
+        {row.source === 'webhook' ? 'Webhook' : row.source === 'manual' ? 'Manual' : 'CSV'}
       </span>
     ),
   },
@@ -65,7 +72,7 @@ export function SaweriaSection() {
   const page = pageState.days === days ? pageState.page : 1
 
   const queryKey = `saweria:${days}:${search}:${sortKey}:${sortDir}:${page}`
-  const { data, loading, error } = useAdminQuery(queryKey, () =>
+  const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(queryKey, () =>
     adminDashboardService.getSaweria({
       days,
       search,
@@ -78,9 +85,13 @@ export function SaweriaSection() {
 
   if (error && !data) {
     return (
-      <div className={cx(styles.state, styles.error)} role="alert">
-        Gagal memuat data Saweria.
-      </div>
+      <AdminErrorBanner
+        title="Gagal memuat data Saweria."
+        errorCode={errorCode}
+        errorMessage={errorMessage}
+        retrying={loading}
+        onRetry={reload}
+      />
     )
   }
 
@@ -95,9 +106,13 @@ export function SaweriaSection() {
   return (
     <>
       {error && (
-        <div className={cx(styles.state, styles.error)} role="alert">
-          Gagal memperbarui data Saweria. Menampilkan data sebelumnya.
-        </div>
+        <AdminErrorBanner
+          title="Gagal memperbarui data Saweria. Menampilkan data sebelumnya."
+          errorCode={errorCode}
+          errorMessage={errorMessage}
+          retrying={loading}
+          onRetry={reload}
+        />
       )}
       <div className={styles.bento}>
         <KpiGrid
