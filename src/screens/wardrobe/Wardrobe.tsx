@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { CostumeReward } from '@/components/app/CostumeReward'
+import { EventBanner } from '@/components/app/EventBanner'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
@@ -447,59 +448,62 @@ export function Wardrobe() {
                   )}
                 </>
               ) : (
-                <div className={styles.grid}>
-                  {shop.map((entry) => {
-                    const id = entry.id
-                    const name = t.sets[id].name
-                    const have = Boolean(owned[id])
-                    if (!inShop(entry, cities) && !have) {
-                      const lockText = lockLabelOf(entry.city)
-                      const entryPrice = priceOf(entry)
-                      const priceText = t.koban.amount(entryPrice)
+                <>
+                  <EventBanner variant="shop" />
+                  <div className={styles.grid}>
+                    {shop.map((entry) => {
+                      const id = entry.id
+                      const name = t.sets[id].name
+                      const have = Boolean(owned[id])
+                      if (!inShop(entry, cities) && !have) {
+                        const lockText = lockLabelOf(entry.city)
+                        const entryPrice = priceOf(entry)
+                        const priceText = t.koban.amount(entryPrice)
+                        return (
+                          <Tile
+                            key={id}
+                            wear={id}
+                            name={name}
+                            label={
+                              preview === id
+                                ? `${t.wardrobe.previewing(name)}, ${lockText}, ${priceText}`
+                                : `${name}, ${lockText}, ${priceText}`
+                            }
+                            active={preview === id}
+                            locked
+                            tier={entry.tier}
+                            price={String(entryPrice)}
+                            afford={false}
+                            sub={lockText}
+                            onClick={() => {
+                              setFailed(false)
+                              setPreview(preview === id ? null : id)
+                            }}
+                          />
+                        )
+                      }
                       return (
                         <Tile
                           key={id}
                           wear={id}
                           name={name}
                           label={
-                            preview === id
-                              ? `${t.wardrobe.previewing(name)}, ${lockText}, ${priceText}`
-                              : `${name}, ${lockText}, ${priceText}`
+                            preview === id ? t.wardrobe.previewing(name) : t.wardrobe.preview(name)
                           }
                           active={preview === id}
-                          locked
+                          price={have ? undefined : String(priceOf(entry))}
                           tier={entry.tier}
-                          price={String(entryPrice)}
-                          afford={false}
-                          sub={lockText}
+                          afford={koban >= priceOf(entry)}
+                          sub={have ? t.wardrobe.owned : undefined}
                           onClick={() => {
                             setFailed(false)
                             setPreview(preview === id ? null : id)
                           }}
                         />
                       )
-                    }
-                    return (
-                      <Tile
-                        key={id}
-                        wear={id}
-                        name={name}
-                        label={
-                          preview === id ? t.wardrobe.previewing(name) : t.wardrobe.preview(name)
-                        }
-                        active={preview === id}
-                        price={have ? undefined : String(priceOf(entry))}
-                        tier={entry.tier}
-                        afford={koban >= priceOf(entry)}
-                        sub={have ? t.wardrobe.owned : undefined}
-                        onClick={() => {
-                          setFailed(false)
-                          setPreview(preview === id ? null : id)
-                        }}
-                      />
-                    )
-                  })}
-                </div>
+                    })}
+                  </div>
+                </>
               )}
             </div>
           </div>

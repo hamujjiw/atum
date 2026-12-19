@@ -10,6 +10,8 @@ import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { formatNumber, t } from '@/strings'
 import { StreakSheet } from '@/screens/home/StreakSheet'
+import { EventBanner } from './EventBanner'
+import { EventButton } from './EventButton'
 import { ShopButton, ShopIcon } from './ShopButton'
 import { XpIcon } from './StatsBar'
 import { NavItems } from './TabBar'
@@ -45,6 +47,7 @@ function StatRow({ onStreak }: { onStreak: () => void }) {
         {formatNumber(xp)}
       </span>
       <ShopButton />
+      <EventButton />
     </div>
   )
 }
@@ -112,6 +115,7 @@ export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
   const stats = useStats()
   const catName = useCatName()
   const onProfile = pathname.startsWith('/profil') || pathname.startsWith('/lemari')
+  const onEvent = pathname.startsWith('/event')
   const due = stats.due.length
   const goalReached = stats.goalDone >= stats.goal
   return (
@@ -134,6 +138,7 @@ export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
             </span>
           </section>
         )}
+        {!pathname.startsWith('/profil') && !onEvent && <EventBanner variant="rail" />}
         {!pathname.startsWith('/ulangan') && (
           <section className={cx(styles.card, styles.column)}>
             <span className={styles.cardTitle}>{t.desktop.reviewTitle}</span>
@@ -145,7 +150,7 @@ export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
             )}
           </section>
         )}
-        {!onProfile && (
+        {!onProfile && !onEvent && (
           <section className={cx(styles.card, styles.column, styles.catCard)}>
             <span className={styles.catHalo}>
               <Cat size={112} className={styles.catFigure} label={t.cat.mood.idle} />

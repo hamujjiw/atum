@@ -32,7 +32,7 @@ Ringkasan untuk pemilik: artifact "Pedoman kurikulum atum" bagian 4, https://cla
 | Sesi pelajaran baru | 2 | sesi itu belum pernah selesai (`sessionsDone` naik); mengulang paw yang sudah selesai = 0 |
 | Paw selesai pertama kali | 4 | `lessonCompleted` pertama kali |
 | Sesi huruf atau kanji yang mengenalkan huruf baru | 2 | ada `newItemIds`; latihan huruf lama = 0 |
-| Target harian tercapai | 5 | sekali per hari, saat `applyGoalMet` pertama kali di hari itu |
+| Target harian tercapai | 5 | sekali per hari, saat `applyActivity` melaporkan `reachedNow` pertama kali di hari itu |
 | Ulangan jatuh tempo | 3 | sekali per hari, latihan Ulangan selesai dengan minimal 5 butir yang benar-benar jatuh tempo |
 
 Sesi kata (tab Kata), obrolan yang diulang, ulang unit tamat, latihan Ulangan kedua dan seterusnya di hari yang sama, bonus sempurna, dan kombo: **0 koban** (XP tetap seperti sekarang).
@@ -68,6 +68,8 @@ Asumsi: Fukuoka (paw 2 sesi), target harian tercapai setiap hari, satu latihan U
 | Santai (1 sesi) | 12 | 7 | sekitar 19 | 8 hari | 16 hari | 32 hari | sekitar 8 bulan |
 | Normal (2 sesi) | 15 (batas) | 11 | sekitar 26 | 6 hari | 12 hari | 23 hari | sekitar 6 bulan |
 | Serius (4 sesi) | 15 (batas) | 19 | sekitar 34 | 4 sampai 5 hari | 9 hari | 18 hari | sekitar 4,5 bulan |
+
+Catatan katalog terkini (19 Desember 2026): total 37 set — 34 set dijual (13 Biasa, 12 Spesial, 8 Langka, 1 Legendaris; total 11.550 koban) ditambah 3 set eksklusif yang tidak dijual (`samurai`, `kaligrafer-kana`, `oshogatsu`).
 
 Pembanding sekarang (tanpa menggiling): Normal sekitar 35 sampai 45 per hari, Biasa dalam 3 sampai 4 hari; dengan menggiling, tanpa batas. Usulan ini membuat koban kira-kira **1,5 kali lebih lambat untuk pengguna biasa**, dan menutup semua jalan menggiling. Pengguna yang belajar lebih banyak tetap lebih cepat, tetapi hanya lewat pencapaian (ulangan unit dan ujian), bukan lewat jumlah soal.
 
@@ -113,7 +115,7 @@ Di `src/services/local/store.ts`, sesudah migrasi lemari yang ada:
 | Tempat | Perubahan |
 | --- | --- |
 | `src/domain/closet.ts` | `legacy`, `earned`, `today`, `claims` di `Closet` dan `normalizeCloset`; `balance` baru; `awardKoban`, `DAILY_CAP`, tabel `KOBAN` (jumlah per sumber); `canBuy` dan `buy` memakai `balance` baru; `kobanFromXp` dihapus |
-| `src/services/local/progressService.ts` | setiap `complete*` memanggil `awardKoban` dengan sumber yang cocok dan mengembalikan `kobanGained` di hasil; `applyGoalMet` pertama di hari itu menambah target harian dan memeriksa minggu aktif |
+| `src/services/local/progressService.ts` | setiap `complete*` memanggil `awardKoban` dengan sumber yang cocok dan mengembalikan `kobanGained` di hasil; `applyActivity` pertama di hari itu dengan `reachedNow` menambah target harian, memeriksa minggu aktif, dan mencatat klaim tugas event musiman |
 | `src/services/types.ts` | `kobanGained` di hasil sesi |
 | `src/screens/lesson/Summary.tsx`, `LessonRoute.tsx` | memakai `outcome.kobanGained`, bukan `kobanFromXp`; kalimat batas harian |
 | `src/components/app/RewardFly.tsx`, `ShopButton.tsx` | koban terbang dari `kobanGained`; titik merah tetap memakai `balance` |
@@ -132,3 +134,8 @@ Di `src/services/local/store.ts`, sesudah migrasi lemari yang ada:
 | K-d | Bonus sempurna dan kombo tanpa koban (XP tetap)? | **Ya** (hadiah berdasar performa paling kuat menurunkan minat) |
 | K-e | Saldo lama dipertahankan utuh? | **Ya** |
 | K-f | Minggu aktif cukup 5 dari 7 hari, bukan 7 berturut-turut? | **Ya**, supaya satu hari libur tidak terasa hukuman |
+
+## 7. Event musiman dan misi harian (disetujui pemilik, 19 Desember 2026)
+
+- **Event musiman (<span lang="ja">お正月</span>, 29 Desember 2026 sampai 11 Januari 2027, waktu lokal):** memakai kunci klaim di `closet.claims` (`ev:oshogatsu2027:{sesi|target|ulangan}:{YYYY-MM-DD}`), tanpa migrasi skema dan tanpa menambah koban baru. Paling banyak 3 poin (cap) per hari (sesi baru, target harian, ulang minimal 5 butir jatuh tempo); target 10 poin membuka set eksklusif `oshogatsu` (**Boneka Salju** / *New Year Snowman*) secara otomatis agar tidak hangus bila pengguna lupa menekan klaim. Detail event, kartu cap 10 kotak, dan misi harian tampil di halaman penuh permanen `/event` (tanpa popup `BottomSheet`). Setelah 11 Januari, set dan banner disembunyikan sepenuhnya bagi pengguna yang belum memilikinya (tanpa siluet terkunci), disertai kalimat "Set ini balik lagi tiap Tahun Baru."; pemilik menyimpannya selamanya.
+- **Misi harian lanjutan (rencana Januari):** halaman `/event` tetap aktif sepanjang tahun menampilkan ringkasan batas `DAILY_CAP = 15` dan daftar misi harian; kartu ringkas beranda di luar event memakai ulang slot yang sama di atas tab Belajar. Saat event aktif, misi memberi poin event; di luar event, memberi koban di dalam batas `DAILY_CAP = 15` (bukan melampauinya) ditambah centang apresiasi. Stiker atau cap koleksi ditunda ke fase berikutnya.

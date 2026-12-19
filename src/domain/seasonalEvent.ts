@@ -174,3 +174,40 @@ export function awardEventTasks(
     unlockedSet: !hadSet && nextCloset.owned[event.rewardSet] ? event.rewardSet : null,
   }
 }
+
+/** Kunci klaim tugas harian sepanjang tahun agar replay dan ulangan belum jatuh tempo tidak terhitung tuntas. */
+export function dailyTaskClaimKey(task: EventTaskId, today: string): string {
+  if (task === 'sesi') return `harian:sesi:${today}`
+  return `${task}:${today}`
+}
+
+/** Mencatat penyelesaian tugas harian yang sah sepanjang tahun tanpa memberi poin event di luar masa event. */
+export function recordDailyTasks(
+  closet: Closet,
+  tasks: readonly EventTaskId[],
+  today: string,
+): Closet {
+  if (tasks.length === 0) return closet
+  let claims: Closet['claims'] | undefined
+  for (const task of tasks) {
+    const key = dailyTaskClaimKey(task, today)
+    if (closet.claims[key] || claims?.[key]) continue
+    claims ??= { ...closet.claims }
+    claims[key] = 1
+  }
+  return claims ? { ...closet, claims } : closet
+}
+
+/** Status 3 tugas harian di luar masa event berdasarkan sinyal aktivitas sah hari ini. */
+export function dailyTodayTasks(
+  closet: Closet | undefined,
+  today: string,
+  goalReached = false,
+): Record<EventTaskId, boolean> {
+  const claims = closet?.claims ?? {}
+  return {
+    sesi: Boolean(claims[dailyTaskClaimKey('sesi', today)]),
+    target: goalReached || Boolean(claims[dailyTaskClaimKey('target', today)]),
+    ulangan: Boolean(claims[dailyTaskClaimKey('ulangan', today)]),
+  }
+}

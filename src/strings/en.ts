@@ -2770,6 +2770,15 @@ export const t: Strings = {
     nav: 'Shop',
   },
 
+  event: {
+    buttonLabel: (points: number, target: number) =>
+      `Oshogatsu event, ${points} of ${target} points`,
+    buttonNew: ', new missions today',
+    gained: (gained: number, points: number, target: number) =>
+      `+${gained} event point${gained === 1 ? '' : 's'} · ${points}/${target}`,
+    unlocked: (name: string) => `${name} set unlocked!`,
+  },
+
   costumeReward: {
     title: 'New set!',
     wear: 'Wear it now',

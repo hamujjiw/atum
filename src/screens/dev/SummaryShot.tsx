@@ -73,6 +73,19 @@ export function SummaryShot() {
     kobanToday: capped ? 15 : 7,
     kobanBefore: capped ? 15 : 0,
     kobanCapped: capped,
+    ...(params.get('event') === 'gain'
+      ? { event: { eventId: 'oshogatsu-2027' as const, gained: 2, points: 5, target: 10 } }
+      : params.get('event') === 'unlock'
+        ? {
+            event: {
+              eventId: 'oshogatsu-2027' as const,
+              gained: 1,
+              points: 10,
+              target: 10,
+              unlockedSet: 'oshogatsu' as const,
+            },
+          }
+        : {}),
   }
   return (
     <Summary
@@ -96,7 +109,13 @@ export function SummaryShot() {
       activityDays={
         celebration ? Array.from({ length: 7 }, (_, i) => addDays(localDate(), -i)) : undefined
       }
-      initialStep={params.get('step') === 'streak' ? 'streak' : undefined}
+      initialStep={
+        params.get('step') === 'streak'
+          ? 'streak'
+          : params.get('step') === 'rewards'
+            ? 'rewards'
+            : undefined
+      }
       stats={resultStats({
         xp: outcome.xpGained,
         accuracy: perfect ? 1 : accuracy,

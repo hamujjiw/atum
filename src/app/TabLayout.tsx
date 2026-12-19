@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { DesktopNav, DesktopRail } from '@/components/app/DesktopNav'
+import { EventSheetProvider } from '@/components/app/EventSheetProvider'
 import { StatsBar } from '@/components/app/StatsBar'
 import { TabBar } from '@/components/app/TabBar'
 import { KanaLockProvider } from '@/components/app/KanaLock'
@@ -16,18 +17,20 @@ export function TabLayout() {
   const railStats = !tabStats && pathname !== '/belajar' && pathname !== '/profil'
   return (
     <KanaLockProvider>
-      <div className={styles.desk}>
-        <DesktopNav />
-        <div className={styles.main}>
-          <div className={styles.content} data-full-content={fullContent || undefined}>
-            {tabStats && <StatsBar onStreak={() => setStreakOpen(true)} />}
-            <Outlet />
+      <EventSheetProvider>
+        <div className={styles.desk}>
+          <DesktopNav />
+          <div className={styles.main}>
+            <div className={styles.content} data-full-content={fullContent || undefined}>
+              {tabStats && <StatsBar onStreak={() => setStreakOpen(true)} />}
+              <Outlet />
+            </div>
+            {!fullContent && <DesktopRail showStats={railStats} />}
           </div>
-          {!fullContent && <DesktopRail showStats={railStats} />}
+          <TabBar />
         </div>
-        <TabBar />
-      </div>
-      {tabStats && <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />}
+        {tabStats && <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />}
+      </EventSheetProvider>
     </KanaLockProvider>
   )
 }

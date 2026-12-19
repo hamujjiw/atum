@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { DailyGoalRing } from '@/components/app/DailyGoalRing'
+import { EventBanner } from '@/components/app/EventBanner'
 import { StreakFlame } from '@/components/app/StreakFlame'
 import { BottomSheet, Button, Card, Cat, Icon, Paw } from '@/components/ui'
 import { lastDays, weekday } from '@/domain/dates'
@@ -115,6 +116,7 @@ export function StreakSheet({ open, onClose }: { open: boolean; onClose: () => v
               <span className={styles.caption}>{t.desktop.goalBody(goalDone, goal)}</span>
             </div>
           </Card>
+          <EventBanner variant="streak" onBeforeOpen={onClose} />
           <p className={styles.record}>
             <Icon name="trophy" size={18} />
             {t.streak.longest(streakLongest)}
