@@ -540,6 +540,7 @@
   --tip-shift: clamp(calc(-1 * var(--tip-x)), -50%, calc(var(--u) * 358 - var(--tip-x) - 100%));
 
   position: absolute;
+  top: var(--tip-y);
   left: var(--tip-x);
   z-index: 2;
   display: flex;
@@ -560,6 +561,13 @@
   transform: translate(var(--tip-shift), -100%);
   animation: bob 1.8s ease-in-out infinite;
   pointer-events: none;
+}
+
+/* Jari luar (1 dan 4) duduk lebih rendah dari lengkung tengah, jadi angkat gelembung sejajar puncak
+   lengkung agar tidak menutupi separuh atas ikon jari sebelahnya. */
+.tip[data-toe-index='0'],
+.tip[data-toe-index='3'] {
+  top: calc(var(--u) * -4);
 }
 
 .tip::before,
@@ -816,6 +824,9 @@
 }
 
 .popover .popClose {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  right: calc(-1 * var(--space-2));
   color: var(--color-on-color);
 }
 
@@ -833,14 +844,14 @@
 }
 
 .popHead {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-2);
+  flex-direction: column;
+  gap: 6px;
+  padding-right: calc(var(--tap-min) - var(--space-1));
 }
 
 .popMicro {
-  padding-top: 4px;
   /* Putih penuh: di tahap asagi dan kaki, putih 88% turun di bawah 4,5:1. */
   color: var(--color-on-color);
   font-size: var(--type-label);

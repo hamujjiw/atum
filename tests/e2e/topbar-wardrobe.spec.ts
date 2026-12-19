@@ -3,6 +3,8 @@ import { accountState, seedAccount } from './accounts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel'
 import { expectNoHorizontalScroll } from './helpers'
 import { SETS } from '../../src/domain/costume'
+import { pawsOfCity } from '../../src/domain/pawMap'
+import letters from '../../content/letters.json' with { type: 'json' }
 
 const NOW = 1_800_000_000_000
 const TODAY = new Date(NOW).toISOString().slice(0, 10)
@@ -64,19 +66,10 @@ test.describe('Top bar and wardrobe', () => {
           return range.getClientRects().length
         }),
       ).toBe(1)
-      const hostLine = page.getByText('Sudah 6 hari berturut\u2011turut. Lanjutkan!', {
-        exact: true,
-      })
-      expect(
-        await hostLine.evaluate((el) => {
-          const word = 'berturut\u2011turut'
-          const start = el.textContent!.indexOf(word)
-          const range = document.createRange()
-          range.setStart(el.firstChild!, start)
-          range.setEnd(el.firstChild!, start + word.length)
-          return range.getClientRects().length
-        }),
-      ).toBe(1)
+      // Atum duplikat (TabHost) disembunyikan saat unit aktif sudah menampilkan mapCat (PR 3A, Opsi A).
+      // KanaLock tetap memasang TabHost Miko di DOM (tab huruf), jadi pastikan tidak ada gelembung Atum/terlihat.
+      await expect(page.locator('[data-host-bubble]').filter({ hasText: 'Atum' })).toHaveCount(0)
+      await expect(page.locator('[data-host-bubble]:visible')).toHaveCount(0)
       await expectNoHorizontalScroll(page)
       for (const theme of ['light', 'dark']) {
         await page.evaluate(
@@ -88,6 +81,58 @@ test.describe('Top bar and wardrobe', () => {
             path: `${SHOTS}/${testInfo.project.name}-mobile-xp-${width}-${theme}.png`,
           })
       }
+    }
+  })
+
+  test('completed city footer host keeps berturut-turut intact on narrow screens', async ({
+    page,
+  }) => {
+    const now = Date.now()
+    const state = accountState('new', now)
+    Object.assign(state.user!.stats, {
+      xpTotal: 300,
+      streakCurrent: 6,
+      streakLongest: 6,
+      lastGoalDate: new Date(now).toISOString().slice(0, 10),
+    })
+    state.user!.settings.city = 'fukuoka'
+    for (const paw of pawsOfCity('fukuoka')) {
+      state.progress.lessons[`${paw.id}:palm`] = {
+        completedAt: now,
+        bestAccuracy: 1,
+        timesCompleted: 1,
+        sessionsDone: 1,
+      }
+    }
+    for (const letter of letters.letters) {
+      state.progress.lessons[letter.id] = {
+        openedAt: now,
+        completedAt: null,
+        bestAccuracy: 0,
+        timesCompleted: 0,
+        sessionsDone: 0,
+      }
+    }
+    await seedAccount(page, state)
+    await page.goto('/belajar')
+    await page.evaluate(() => document.fonts.ready)
+    const hostLine = page
+      .locator('[data-host-bubble]')
+      .getByText('Sudah 6 hari berturut\u2011turut. Lanjutkan!', { exact: true })
+    await expect(hostLine).toBeVisible()
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 660 })
+      expect(
+        await hostLine.evaluate((el) => {
+          const word = 'berturut\u2011turut'
+          const start = el.textContent!.indexOf(word)
+          const range = document.createRange()
+          range.setStart(el.firstChild!, start)
+          range.setEnd(el.firstChild!, start + word.length)
+          return range.getClientRects().length
+        }),
+      ).toBe(1)
+      await expectNoHorizontalScroll(page)
     }
   })
 
