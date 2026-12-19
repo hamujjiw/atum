@@ -104,10 +104,40 @@ RINA_MY_SISTER = line('self', 'older-sister', 'Rina adalah kakak saya.', 'Rina i
                       pattern='relation', topic='rina')
 RINA_FRIENDS_SISTER = line('friend', 'your-older-sister', 'Rina adalah kakak teman saya.',
                            'Rina is my friend’s sister.', pattern='relation', topic='rina')
+MY_FATHER = line('self', 'father', 'Dia adalah ayah saya.', 'He is my father.', pattern='relation')
+MY_MOTHER = line('self', 'mother', 'Dia adalah ibu saya.', 'She is my mother.', pattern='relation')
+MY_BROTHER = line('self', 'older-brother', 'Dia adalah kakak laki-laki saya.',
+                  'He is my older brother.', pattern='relation')
+MY_YOUNGER_BROTHER = line('self', 'younger-brother', 'Dia adalah adik laki-laki saya.',
+                          'He is my younger brother.', pattern='relation')
+MY_YOUNGER_SISTER = line('self', 'younger-sister', 'Dia adalah adik perempuan saya.',
+                         'She is my younger sister.', pattern='relation')
+RINAS_BROTHER = line('rina', 'older-brother', 'Dia adalah kakak laki-laki Rina.',
+                     'He is Rina’s older brother.', pattern='relation')
 ME_TOO = line('self', 'student', 'Saya juga mahasiswa.', 'I am a college student too.', pattern='also')
 FRIEND_TOO = line('friend', 'student', 'Teman saya juga mahasiswa.', 'My friend is a college student too.', pattern='also')
 ME_TEACHER_TOO = line('self', 'teacher', 'Saya juga guru.', 'I am a teacher too.', pattern='also')
 FRIEND_TEACHER_TOO = line('friend', 'teacher', 'Teman saya juga guru.', 'My friend is a teacher too.', pattern='also')
+FATHER_TOO = line('father', 'teacher', 'Ayah saya juga guru.', 'My father is a teacher too.', pattern='also')
+MOTHER_TOO = line('mother', 'teacher', 'Ibu saya juga guru.', 'My mother is a teacher too.', pattern='also')
+BROTHER_TOO = line('older-brother', 'student', 'Kakak laki-laki saya juga mahasiswa.',
+                   'My older brother is a college student too.', pattern='also')
+SISTER_TOO = line('older-sister', 'student', 'Kakak perempuan saya juga mahasiswa.',
+                  'My older sister is a college student too.', pattern='also')
+YOUNGER_BROTHER_TOO = line('younger-brother', 'pupil', 'Adik laki-laki saya juga pelajar.',
+                           'My younger brother is a pupil too.', pattern='also')
+YOUNGER_SISTER_TOO = line('younger-sister', 'pupil', 'Adik perempuan saya juga pelajar.',
+                          'My younger sister is a pupil too.', pattern='also')
+RINA_STUDENT_TOO = line('rina', 'student', 'Rina juga mahasiswa.', 'Rina is a college student too.', pattern='also')
+ASK_RINA_FRIEND = line('rina', 'friend', 'Apakah Rina temanmu?', 'Is Rina your friend?', pattern='ask')
+ASK_RINA_SISTER = line('rina', 'your-older-sister', 'Apakah Rina kakak perempuanmu?',
+                       'Is Rina your older sister?', pattern='ask')
+ASK_YOUR_FATHER = line('your-father', 'teacher', 'Apakah ayahmu guru?', 'Is your father a teacher?', pattern='ask')
+ASK_YOUR_MOTHER = line('your-mother', 'teacher', 'Apakah ibumu guru?', 'Is your mother a teacher?', pattern='ask')
+ASK_YOUR_BROTHER = line('your-older-brother', 'student', 'Apakah kakak laki-lakimu mahasiswa?',
+                        'Is your older brother a college student?', pattern='ask')
+ASK_YOUR_SISTER = line('your-older-sister', 'student', 'Apakah kakak perempuanmu mahasiswa?',
+                       'Is your older sister a college student?', pattern='ask')
 
 GROUPS = [
     ['who', 'who-polite', 'yes', 'no'],
@@ -127,8 +157,10 @@ PAW02 = {
     'carriers': CARRIERS,
     'steps': [
         step('one', 'Tanya peran', 'Ask about a role', [
-            {'words': list(GROUPS[0])},
-            pattern('ask', 'Tambah か untuk bertanya.', 'Add か to ask.', ASK_STUDENT, YES_STUDENT),
+            # Tiga kata baru di sesi 1 (G10) agar sesi pembuka Paw 2 tidak diisi sisipan Paw 1.
+            {'words': ['who', 'who-polite', 'yes'], 'session': 0},
+            {'words': ['no'], 'session': 1},
+            {**pattern('ask', 'Tambah か untuk bertanya.', 'Add か to ask.', ASK_STUDENT, YES_STUDENT), 'session': 1},
         ], [
             first_utterance('ask-listen', [ASK_STUDENT, YES_STUDENT], ASK_TEACHER, YES_TEACHER),
             understand('ask-read', 'read', [ASK_WHO_POLITE], [ASK_TEACHER], [YES_TEACHER]),
@@ -146,6 +178,8 @@ PAW02 = {
             understand('relation-read-2', 'read', [MY_FRIEND_PLAIN], [RINAS_FRIEND], [MY_NAME]),
             understand('relation-read-3', 'read', [MY_FRIEND, RINAS_FAMILY],
                        [MY_FRIEND, RINAS_FRIEND], [RINA_MY_SISTER, RINAS_FAMILY]),
+            understand('relation-read-4', 'read', [MY_FATHER], [MY_MOTHER], [MY_BROTHER]),
+            understand('relation-read-5', 'read', [RINAS_BROTHER], [MY_YOUNGER_BROTHER], [MY_YOUNGER_SISTER]),
             write('relation-guided', 'relation', 'self', 'friend',
                   'Kenalkan temanmu.', 'Introduce your friend.',
                   cue=text('Rina itu temanmu.', 'Rina is your friend.')),
@@ -157,6 +191,9 @@ PAW02 = {
         ], [
             understand('also-listen', 'listen', [FRIEND_TOO], [ME_TOO], [ME_TEACHER_TOO]),
             understand('also-read', 'read', [ME_TEACHER_TOO], [ME_TOO], [FRIEND_TEACHER_TOO]),
+            understand('also-read-2', 'read', [BROTHER_TOO], [SISTER_TOO], [RINA_STUDENT_TOO]),
+            understand('also-read-3', 'read', [FATHER_TOO], [MOTHER_TOO], [FRIEND_TEACHER_TOO]),
+            understand('also-read-4', 'read', [YOUNGER_BROTHER_TOO], [YOUNGER_SISTER_TOO], [BROTHER_TOO]),
             write('also-guided', 'also', 'self', 'student',
                   'Bilang: “Saya juga mahasiswa.”', 'Say: “I am a college student too.”',
                   context=YES_STUDENT),
@@ -167,6 +204,8 @@ PAW02 = {
         ], [
             *(carrier_question(c['word']) for c in CARRIERS),
             *(match(f'extension-{i}', group) for i, group in enumerate(GROUPS[3:], 1)),
+            understand('ask-read-family', 'read', [ASK_YOUR_FATHER], [ASK_YOUR_MOTHER], [ASK_RINA_FRIEND]),
+            understand('ask-read-siblings', 'read', [ASK_YOUR_BROTHER], [ASK_YOUR_SISTER], [ASK_RINA_SISTER]),
             write('ask-transfer', 'ask', None, 'teacher',
                   'Tanya apakah dia guru.', 'Ask if they are a teacher.'),
             write('relation-transfer', 'relation', 'self', 'younger-sister',

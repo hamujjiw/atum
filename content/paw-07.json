@@ -523,27 +523,17 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L04",
           "words": ["self", "friend"],
           "trains": "relation",
           "choiceTrains": ["relation", "relation"],
-          "jp": "私の友だちです",
-          "choices": [
-            {
-              "id": "Dia adalah teman saya.",
-              "en": "They are my friend."
-            },
-            {
-              "id": "Dia adalah kakak perempuan saya.",
-              "en": "She is my older sister."
-            },
-            {
-              "id": "Dia adalah teman Rina.",
-              "en": "They are Rina’s friend."
-            }
-          ],
+          "meaning": {
+            "id": "Dia adalah teman saya.",
+            "en": "They are my friend."
+          },
+          "choices": ["私の友だちです", "私のあねです", "リナさんの友だちです"],
           "answer": 0,
-          "key": "one-41-l02"
+          "key": "one-41-l04"
         },
         {
           "kind": "drill",
@@ -560,17 +550,18 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["you", "pupil"],
-          "trains": "identity",
-          "choiceTrains": ["identity", "deny"],
+          "type": "L09",
+          "words": ["water"],
+          "trains": "only",
           "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
+            "id": "Minta air saja.",
+            "en": "Just water, please."
           },
-          "choices": ["あなたはせいとです", "あなたは日本人です", "あなたはせいとじゃないです"],
+          "before": "水",
+          "after": "ください",
+          "choices": ["だけ", "ごろ", "より"],
           "answer": 0,
-          "key": "one-61-l04"
+          "key": "one-62-l09"
         },
         {
           "kind": "drill",
@@ -656,11 +647,11 @@
             }
           ],
           "exercises": [
-            "one-41-l02",
+            "one-41-l04",
             "verb-words",
             "masu-guided",
             "one-46-l06",
-            "one-61-l04",
+            "one-62-l09",
             "one-40-l06"
           ]
         }
@@ -863,15 +854,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["water"],
-          "trains": "only",
+          "words": ["paper", "two", "mai"],
+          "trains": "counter",
           "meaning": {
-            "id": "Minta air saja.",
-            "en": "Just water, please."
+            "id": "Kertasnya dua lembar.",
+            "en": "There are two sheets of paper."
           },
-          "before": "水",
-          "after": "ください",
-          "choices": ["だけ", "ごろ", "より"],
+          "before": "かみは",
+          "after": "です",
+          "choices": ["にまい", "ふたり", "にさい"],
           "answer": 0,
           "key": "two-92-l09"
         },
@@ -1862,15 +1853,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["teacher", "hitori"],
-          "trains": "people",
+          "words": ["box", "mittsu"],
+          "trains": "tsu",
           "meaning": {
-            "id": "Gurunya satu orang.",
-            "en": "There is one teacher."
+            "id": "Kotaknya tiga.",
+            "en": "There are three boxes."
           },
-          "before": "先生は",
+          "before": "はこは",
           "after": "です",
-          "choices": ["ひとり", "いっぽん", "いちまい"],
+          "choices": ["みっつ", "さんにん", "さんまい"],
           "answer": 0,
           "key": "three-257-l09"
         },
@@ -3072,18 +3063,17 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "book", "dictionary"],
-          "trains": "kono",
+          "type": "L04",
+          "words": ["who-polite"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "ask"],
           "meaning": {
-            "id": "Buku ini adalah kamus.",
-            "en": "This book is a dictionary."
+            "id": "Siapa orangnya? (sopan)",
+            "en": "Who is it? (polite)"
           },
-          "before": "",
-          "after": "本はじしょです",
-          "choices": ["この", "ここ", "どれ"],
+          "choices": ["どなたですか", "おべんとうを食べますか", "カレーを食べますか"],
           "answer": 0,
-          "key": "palm-454-l09"
+          "key": "palm-454-l04"
         }
       ],
       "sessions": [
@@ -3095,7 +3085,7 @@
             "palm-object",
             "palm-452-l06",
             "palm-ask",
-            "palm-454-l09"
+            "palm-454-l04"
           ]
         }
       ]
