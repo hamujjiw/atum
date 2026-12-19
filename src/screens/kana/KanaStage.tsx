@@ -77,8 +77,12 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
     const script = scriptOf(location.state?.script)
     const fromOnboardingNav = location.state?.fromOnboarding === true
     // Keputusan pemilik 19 Desember 2026 (Opsi B): tombol "Sudah hafal? Tes lewati kana" dari /kana maupun KanaLock
-    // ikut melewati pelajaran "Huruf bertitik" dan membuka pilihan level setelah lulus (untuk pengguna baru).
-    const skipShortcut = fromOnboardingNav || location.state?.skipShortcut === true
+    // memakai ?lewati=1 (agar bertahan melewati alur masuk/daftar tamu) untuk melewati pelajaran "Huruf bertitik"
+    // dan membuka pilihan level setelah lulus (untuk pengguna baru).
+    const skipShortcut =
+      fromOnboardingNav ||
+      location.state?.skipShortcut === true ||
+      new URLSearchParams(location.search).get('lewati') === '1'
     const fromOnboarding =
       fromOnboardingNav ||
       (user?.onboarding?.kana === 'both' &&

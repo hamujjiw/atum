@@ -569,7 +569,7 @@ test('new learner can skip directly to kana test from /kana without marks lesson
   await tap(page, 'Lewati').click()
   await page.reload()
   await tap(page, 'Sudah hafal? Tes lewati kana').click()
-  await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
+  await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
   await expect(heading(page, 'Uji Bebas Romaji')).toBeVisible()
   await expect(page.getByText(/Lulus untuk langsung lewati kana dan buka kosakata\./)).toBeVisible()
   await tap(page, 'Mulai tes kana').click()

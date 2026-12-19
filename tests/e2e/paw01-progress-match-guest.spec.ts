@@ -118,5 +118,26 @@ test.describe('Perbaikan Paw 1 pola, progres bar, banner kuning L05, dan kunci 1
     await expect(
       page.getByText('Buat akun dulu untuk lanjut ke pelajaran berikutnya.'),
     ).toBeVisible()
+
+    // Setelah tamu membuat akun, niat pintasan (?lewati=1) harus bertahan agar langsung masuk pengantar tes,
+    // bukan dialihkan ke pelajaran "Huruf bertitik".
+    await page.getByRole('button', { name: /Google/ }).click()
+    await expect(page).toHaveURL(/\/masuk\?mode=daftar&dari=%2Fpersiapan-kana%2Ftes%3Flewati%3D1$/)
+    await page.getByRole('button', { name: /Google/ }).click()
+    await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
+    await expect(button(page, 'Mulai tes kana')).toBeVisible()
+    await expect(page.getByText('Huruf bertitik')).toHaveCount(0)
+
+    // Jalur KanaLock melewati GuestQuotaGate: ?lewati=1 tetap diteruskan melalui /masuk setelah daftar.
+    await page.evaluate((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
+    await page.goto('/persiapan-kana/tes?lewati=1')
+    await expect(
+      page.getByText('Buat akun dulu untuk lanjut ke pelajaran berikutnya.'),
+    ).toBeVisible()
+    await page.getByRole('button', { name: /Google/ }).click()
+    await expect(page).toHaveURL(/\/masuk\?mode=daftar&dari=%2Fpersiapan-kana%2Ftes%3Flewati%3D1$/)
+    await page.getByRole('button', { name: /Google/ }).click()
+    await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
+    await expect(button(page, 'Mulai tes kana')).toBeVisible()
   })
 })

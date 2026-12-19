@@ -227,7 +227,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
           <Button
             block
             variant="secondary"
-            onClick={() => go(`${KANA_STAGE_PATH}/tes`, { state: { script, skipShortcut: true } })}
+            onClick={() => go(`${KANA_STAGE_PATH}/tes?lewati=1`, { state: { script } })}
           >
             {t.kanaGate.skipTest}
           </Button>

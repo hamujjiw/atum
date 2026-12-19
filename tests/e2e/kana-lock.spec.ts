@@ -108,7 +108,7 @@ test.describe('English measured gate', () => {
     )
     // Keputusan pemilik 19 Desember 2026 (Opsi B): tombol tes lewati di KanaLock langsung menuju tes tanpa "Marked letters".
     await sheet.getByRole('button', { name: 'Already know it? Test out', exact: true }).click()
-    await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
+    await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
     await expect(page.getByRole('heading', { name: 'Romaji-free Check' })).toBeVisible()
     await expect(
       page.getByText(`±${FULL_MINUTES} min · ${FULL_QUESTIONS} reading & typing questions`),
@@ -190,7 +190,7 @@ for (const account of ['new', 'migrated'] as const) {
     await paw.press('Enter')
     // Keputusan pemilik 19 Desember 2026 (Opsi B): tombol tes lewati di KanaLock langsung membuka tes tanpa "Huruf bertitik".
     await sheet.getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }).click()
-    await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
+    await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
     await expect(page.getByRole('heading', { name: 'Uji Bebas Romaji', exact: true })).toBeVisible()
     await expect(
       page.getByText(`±${FULL_MINUTES} menit · ${FULL_QUESTIONS} soal baca & ketik`),
