@@ -154,6 +154,32 @@ export function katakanaToHiragana(text: string): string {
   return text.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60))
 }
 
+const CHOONPU_VOWEL_ROWS: readonly (readonly [string, string])[] = [
+  ['あかさたなはまやらわがざだばぱぁゃ', 'あ'],
+  ['いきしちにひみりぎじぢびぴぃ', 'い'],
+  ['うくすつぬふむゆるぐずづぶぷぅゅ', 'う'],
+  ['えけせてねへめれげぜでべぺぇ', 'え|い'],
+  ['おこそとのほもよろをごぞどぼぽぉょ', 'お|う'],
+]
+
+const CHOONPU_BY_KANA = new Map<string, string>()
+for (const [row, vowels] of CHOONPU_VOWEL_ROWS) {
+  for (const ch of row) CHOONPU_BY_KANA.set(ch, vowels)
+}
+
+/**
+ * Memperluas tanda bunyi panjang `ー` pada pola hiragana/regex agar ejaan vokal ganda alami dari romaji
+ * (mis. `apaato` -> `あぱあと`, `koohii` -> `こおひい`, `juusu` -> `じゅうす`, `erebeetaa` -> `えれべえたあ`)
+ * diterima sejajar dengan `ー` tanpa menyentuh kata Jepang asli yang tidak memakai `ー`.
+ */
+export function expandChoonpu(pattern: string): string {
+  if (!pattern.includes('ー')) return pattern
+  return pattern.replace(/([\u3041-\u3096])ー/gu, (match, prev: string) => {
+    const vowels = CHOONPU_BY_KANA.get(prev)
+    return vowels ? `${prev}(?:ー|${vowels})` : match
+  })
+}
+
 export function toKana(
   input: string,
   options: { final?: boolean; katakana?: boolean; preserveKana?: boolean } = {},

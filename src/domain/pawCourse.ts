@@ -4,7 +4,7 @@ import { ticketPassed } from './city'
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
-import { katakanaToHiragana, toKana } from './romaji'
+import { expandChoonpu, katakanaToHiragana, toKana } from './romaji'
 
 type Text = { id: string; en: string }
 export type CoursePawWord = {
@@ -297,6 +297,33 @@ const POLITE_NEG_GROUPS: readonly (readonly string[])[] = [
   ['くありません', 'くないです'],
   ['ではありませんでした', 'じゃありませんでした', 'ではなかったです', 'じゃなかったです'],
   ['ではありません', 'じゃありません', 'ではないです', 'じゃないです'],
+  ['なければなりません', 'なければいけません', 'なくてはいけません', 'なくてはなりません'],
+]
+const GRAMMAR_KANJI_RULES: readonly {
+  marker: string
+  pattern: RegExp
+  replace: string
+  test?: RegExp
+}[] = [
+  { marker: 'こと', pattern: /([\p{Script=Hiragana}])事(?=[にがをはもでだ]|$)/gu, replace: '$1こと' },
+  { marker: 'ほう', pattern: /方(?=[がをにへ]|$)/gu, replace: 'ほう', test: /ほう[がをにへ]/u },
+  { marker: 'いい', pattern: /(ても|でも|ほうが|と)(?:よい|良い)/gu, replace: '$1いい' },
+  { marker: 'とき', pattern: /([\p{Script=Hiragana}])時(?=[にはがも]|$)/gu, replace: '$1とき' },
+  { marker: 'わけ', pattern: /([\p{Script=Hiragana}])訳(?=[でじゃがはに]|$)/gu, replace: '$1わけ' },
+  { marker: 'つもり', pattern: /積もり/gu, replace: 'つもり' },
+  { marker: 'はず', pattern: /([\p{Script=Hiragana}])筈(?=[でだがは]|$)/gu, replace: '$1はず' },
+  { marker: 'でき', pattern: /出来(?=[るまてたな])/gu, replace: 'でき' },
+  { marker: 'という', pattern: /と言う/gu, replace: 'という' },
+  { marker: 'もの', pattern: /([\p{Script=Hiragana}])物(?=[だで])/gu, replace: '$1もの' },
+  { marker: 'ため', pattern: /([\p{Script=Hiragana}])為(?=[にだでの]|$)/gu, replace: '$1ため' },
+  { marker: 'ほしい', pattern: /欲しい/gu, replace: 'ほしい' },
+  { marker: 'かわりに', pattern: /代わりに/gu, replace: 'かわりに' },
+  { marker: 'ように', pattern: /([\p{Script=Hiragana}])様に/gu, replace: '$1ように' },
+  { marker: 'うちに', pattern: /([\p{Script=Hiragana}])内に/gu, replace: '$1うちに' },
+  { marker: 'とおり', pattern: /通り(?=[にだで]|$)/gu, replace: 'とおり' },
+  { marker: 'たびに', pattern: /([\p{Script=Hiragana}])度に/gu, replace: '$1たびに' },
+  { marker: 'てお', pattern: /て置(?=[きくいけこ])/gu, replace: 'てお' },
+  { marker: 'でお', pattern: /で置(?=[きくいけこ])/gu, replace: 'でお' },
 ]
 const FIRST_PERSON_PREFIX = /^(?:わたし|私|ぼく|僕)は(.+)$/u
 const TIME_TOKEN =
@@ -326,7 +353,13 @@ function addVariant(set: Set<string>, next: string) {
  */
 function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
   const forms = new Set<string>([text])
-  const seed = text.replace(/下さい/gu, 'ください')
+  const acceptJoined = question.accept.join(' ')
+  let seed = text.replace(/下さい/gu, 'ください')
+  for (const rule of GRAMMAR_KANJI_RULES) {
+    if (rule.test ? rule.test.test(acceptJoined) : acceptJoined.includes(rule.marker)) {
+      seed = seed.replace(rule.pattern, rule.replace)
+    }
+  }
   addVariant(forms, seed)
   addVariant(
     forms,
@@ -368,7 +401,7 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
     const out: string[] = []
     for (const group of POLITE_NEG_GROUPS) {
       for (const source of group) {
-        const re = source.endsWith('ありません')
+        const re = source.endsWith('ません')
           ? new RegExp(`${source}(?!でした)`, 'gu')
           : new RegExp(source, 'gu')
         if (!re.test(item)) continue
@@ -409,6 +442,19 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
     })
   }
 
+  if (acceptJoined.includes('んです')) {
+    expand((item) => {
+      const next = item.replace(/のです(?=か|よ|ね|が|けど|から|$)/gu, 'んです')
+      return next !== item ? [next] : []
+    })
+  }
+
+  if (question.target === 'koto-ni-suru' && acceptJoined.includes('ことにしました')) {
+    expand((item) =>
+      item.endsWith('ことにします') ? [item.replace(/ことにします$/u, 'ことにしました')] : [],
+    )
+  }
+
   return forms
 }
 
@@ -427,8 +473,15 @@ export function gradeCoursePawWrite(
   return particleSlip(question, value) ? 'particle' : 'pattern'
 }
 
+const expandAccept = (source: string) => {
+  const withChoonpu = source.includes('ー') ? expandChoonpu(source) : source
+  return withChoonpu.includes(')へ')
+    ? withChoonpu.replace(/\)へ(?=\(|も|い|行|お|泳|$)/gu, ')[へに]')
+    : withChoonpu
+}
+
 const fitsExact = (question: CoursePawWrite, text: string) =>
-  question.accept.some((source) => new RegExp(source, 'u').test(text))
+  question.accept.some((source) => new RegExp(expandAccept(source), 'u').test(text))
 const fits = (question: CoursePawWrite, text: string) => {
   if (fitsExact(question, text)) return true
   for (const variant of equivalentForms(question, text)) {

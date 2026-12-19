@@ -1,3 +1,5 @@
+import paw06 from '../../content/paw-06.json' with { type: 'json' }
+import paw10 from '../../content/paw-10.json' with { type: 'json' }
 import paw13 from '../../content/paw-13.json' with { type: 'json' }
 import paw17 from '../../content/paw-17.json' with { type: 'json' }
 import paw25 from '../../content/paw-25.json' with { type: 'json' }
@@ -6,18 +8,26 @@ import paw36 from '../../content/paw-36.json' with { type: 'json' }
 import paw39 from '../../content/paw-39.json' with { type: 'json' }
 import paw43 from '../../content/paw-43.json' with { type: 'json' }
 import paw49 from '../../content/paw-49.json' with { type: 'json' }
+import paw56 from '../../content/paw-56.json' with { type: 'json' }
 import paw66 from '../../content/paw-66.json' with { type: 'json' }
+import paw73 from '../../content/paw-73.json' with { type: 'json' }
+import paw76 from '../../content/paw-76.json' with { type: 'json' }
+import paw86 from '../../content/paw-86.json' with { type: 'json' }
 import paw93 from '../../content/paw-93.json' with { type: 'json' }
+import paw94 from '../../content/paw-94.json' with { type: 'json' }
 import paw98 from '../../content/paw-98.json' with { type: 'json' }
 import paw100 from '../../content/paw-100.json' with { type: 'json' }
+import paw101 from '../../content/paw-101.json' with { type: 'json' }
 import paw102 from '../../content/paw-102.json' with { type: 'json' }
 import paw104 from '../../content/paw-104.json' with { type: 'json' }
 import paw105 from '../../content/paw-105.json' with { type: 'json' }
 import paw121 from '../../content/paw-121.json' with { type: 'json' }
 import paw135 from '../../content/paw-135.json' with { type: 'json' }
-import { CAFE_LESSON } from '../../src/domain/cafe.ts'
+import { isTypedCorrect } from '../../src/domain/answers.ts'
+import { CAFE_LESSON, isDrinkOrder } from '../../src/domain/cafe.ts'
 import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
 import { gradeCoursePawWrite, type CoursePawWrite } from '../../src/domain/pawCourse.ts'
+import { ticketQuestions } from '../../src/domain/ticket.ts'
 import { pendingKanaPreview } from '../../src/hooks/useKanaInput.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
@@ -478,6 +488,130 @@ test('paw-25 and paw-43 write grading accept natural variations and wrapping quo
 
   const paw93Kitano = findWrite(paw93, 's3-write-ikitagaru')!
   expect(gradeCoursePawWrite(paw93Kitano, '妹は北野に行きたがっています')).toBe('correct')
+
+  // Laporan s1-write-kariru (paw-73) + variasi sistemik bunyi panjang katakana (ー), 事 -> こと, dan ことにします.
+  const paw73Kariru = findWrite(paw73, 's1-write-kariru')!
+  for (const good of [
+    'アパートを借りることにしました',
+    'apa-to wo kariru koto ni shimashita',
+    'apaato wo kariru koto ni shimashita',
+    'あぱあとをかりることにしました',
+    '私はアパートを借りることにしました',
+    'わたしはあぱあとをかりることにしました',
+    'アパートを借りる事にしました',
+    'アパートを借りることにします',
+    'apaato wo kariru koto ni shimasu',
+  ]) {
+    expect(gradeCoursePawWrite(paw73Kariru, good), good).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(paw73Kariru, 'apaato o kariru koto ni shimashita')).toBe('particle')
+  expect(gradeCoursePawWrite(paw73Kariru, 'apato wo kariru koto ni shimashita')).toBe('pattern')
+  expect(gradeCoursePawWrite(paw73Kariru, 'アパートを借りる')).toBe('pattern')
+
+  // Sistemik bunyi panjang ー di soal tulis Paw lain (o/i/u/e/a) + isTypedCorrect & Cafe.
+  const paw06Coffee = findWrite(paw06, 'only-transfer')!
+  for (const good of ['koohii dake kudasai', 'kouhii dake kudasai', 'ko-hi- dake kudasai']) {
+    expect(gradeCoursePawWrite(paw06Coffee, good), good).toBe('correct')
+  }
+  const paw06Juice = findWrite(paw06, 'order-transfer')!
+  expect(gradeCoursePawWrite(paw06Juice, 'juusu wo futatsu kudasai')).toBe('correct')
+  const paw10Elev = findWrite(paw10, 'palm-doko')!
+  expect(gradeCoursePawWrite(paw10Elev, 'erebeetaa ha doko desuka')).toBe('correct')
+
+  expect(
+    isTypedCorrect(
+      {
+        id: 't-apart',
+        type: 'L07',
+        prompt: { id: 'apartemen' },
+        accept: ['アパート'],
+        items: [],
+        scriptInsensitive: true,
+      },
+      'apaato',
+    ),
+  ).toBe(true)
+  expect(
+    isTypedCorrect(
+      {
+        id: 't-apart-strict',
+        type: 'L07',
+        prompt: { id: 'apartemen' },
+        accept: ['アパート'],
+        items: [],
+        script: 'kata',
+      },
+      'apaato',
+    ),
+  ).toBe(false)
+  expect(isDrinkOrder('koohii wo kudasai', { jp: 'コーヒー' })).toBe(true)
+  expect(isDrinkOrder('juusu wo kudasai', { jp: 'ジュース' })).toBe(true)
+
+  // Sistemik: へ -> に lintas kata kerja lain (mis. 引っ越す di paw-73), のです <-> んです, なければならない 4-arah,
+  // dan kanji tata bahasa IME (方/良い/よい/欲しい/代わりに/訳/出来る).
+  const paw73Tenkin = findWrite(paw73, 's2-write-tenkin')!
+  expect(gradeCoursePawWrite(paw73Tenkin, '転勤で神戸に引っ越すことになりました')).toBe('correct')
+  expect(gradeCoursePawWrite(paw73Tenkin, '転勤で神戸に引っ越す事になりました')).toBe('correct')
+
+  const paw49Onaka = findWrite(paw49, 's1-write-onaka')!
+  expect(gradeCoursePawWrite(paw49Onaka, 'おなかが空いたのです')).toBe('correct')
+  expect(gradeCoursePawWrite(paw49Doko, 'どこに行くのですか')).toBe('correct')
+
+  const paw56Kusuri = findWrite(paw56, 's1-write-kusuri')!
+  for (const good of [
+    '薬を飲んだ方がいいです',
+    '薬を飲んだほうがよいです',
+    '薬を飲んだ方が良いです',
+    '薬を飲んだ方がよいです',
+  ]) {
+    expect(gradeCoursePawWrite(paw56Kusuri, good), good).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(paw56Kusuri, '薬を飲んだ方が良い')).toBe('pattern')
+
+  const paw39Med = findWrite(paw39, 'must-med-guided')!
+  for (const good of [
+    '毎日薬を飲まなければなりません',
+    '毎日薬を飲まなければいけません',
+    '毎日薬を飲まなくてはいけません',
+    '毎日薬を飲まなくてはなりません',
+  ]) {
+    expect(gradeCoursePawWrite(paw39Med, good), good).toBe('correct')
+  }
+
+  const paw76Kasa = findWrite(paw76, 's1-write-kasa')!
+  expect(gradeCoursePawWrite(paw76Kasa, 'かさを貸して欲しいです')).toBe('correct')
+  const paw94Toufu = findWrite(paw94, 's2-write-toufu')!
+  expect(gradeCoursePawWrite(paw94Toufu, '肉の代わりにとうふを入れます')).toBe('correct')
+  const paw101Wake = findWrite(paw101, 's1-write-1')!
+  expect(gradeCoursePawWrite(paw101Wake, '人気の店だから、行列が長い訳ですね')).toBe('correct')
+  const paw86Sanka = findWrite(paw86, 's3-write-sanka')!
+  expect(gradeCoursePawWrite(paw86Sanka, 'じゅうみんいがいも祭りにさんか出来ます')).toBe('correct')
+
+  // Ujian tiket kota menerima kata katakana lewat papan ketik romaji bawaan (scriptInsensitive + ー).
+  const katakanaDict = {
+    ap: {
+      id: 'ap',
+      type: 'vocab' as const,
+      jp: 'アパート',
+      audioText: 'アパート',
+      meaning: 'apartemen',
+    },
+    co: {
+      id: 'co',
+      type: 'vocab' as const,
+      jp: 'コーヒー',
+      audioText: 'コーヒー',
+      meaning: 'kopi',
+    },
+  }
+  const ticketQs = ticketQuestions([], katakanaDict, ['ap', 'co'], () => 0)
+  const typedTicket = ticketQs.filter((q) => q.type === 'L07')
+  expect(typedTicket.length).toBe(2)
+  for (const q of typedTicket) {
+    expect(q.scriptInsensitive).toBe(true)
+    const romaji = q.accept.includes('アパート') ? 'apaato' : 'koohii'
+    expect(isTypedCorrect(q, romaji), q.id).toBe(true)
+  }
 
   for (const good of [
     '明日やたいへ行く？',
