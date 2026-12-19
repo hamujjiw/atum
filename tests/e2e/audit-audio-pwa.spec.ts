@@ -9,6 +9,7 @@ import {
   VOICE_BUCKET_SET,
   VOICE_BUCKETS,
 } from '../../scripts/voice/buckets.mjs'
+import { stripTrailingDotUrl } from '../../src/domain/canonicalHost.ts'
 import { flushStaleVoiceReload, scheduleStaleVoiceReload } from '../../src/lib/staleVoiceReload.ts'
 import { contentTranslator } from '../../src/services/local/contentLocale.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
@@ -284,6 +285,42 @@ test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, deep link HTML 
   )
   expect(missingDot.status).toBe(404)
   expect(fetchedPath).toBeNull()
+
+  const trailingApex = await worker.fetch(new Request('https://atum.pet./mulai?ref=share'), env)
+  expect(trailingApex.status).toBe(301)
+  expect(trailingApex.headers.get('location')).toBe('https://atum.pet/mulai?ref=share')
+  expect(fetchedPath).toBeNull()
+
+  const trailingDash = await worker.fetch(
+    new Request('https://dashboard.atum.pet./progres?hari=90', { method: 'HEAD' }),
+    env,
+  )
+  expect(trailingDash.status).toBe(301)
+  expect(trailingDash.headers.get('location')).toBe('https://dashboard.atum.pet/progres?hari=90')
+
+  const trailingPost = await worker.fetch(
+    new Request('https://atum.pet./mulai', { method: 'POST' }),
+    env,
+  )
+  expect(trailingPost.status).toBe(308)
+  expect(trailingPost.headers.get('location')).toBe('https://atum.pet/mulai')
+})
+
+test('canonicalHost: stripTrailingDotUrl membuang titik belakang FQDN tanpa menyentuh host kanonik', () => {
+  expect(stripTrailingDotUrl('https://atum.pet./mulai?ref=ig#atas')).toBe(
+    'https://atum.pet/mulai?ref=ig#atas',
+  )
+  expect(stripTrailingDotUrl('https://atum.pet../belajar')).toBe('https://atum.pet/belajar')
+  expect(stripTrailingDotUrl('https://dashboard.atum.pet./progres?hari=90')).toBe(
+    'https://dashboard.atum.pet/progres?hari=90',
+  )
+  expect(stripTrailingDotUrl('http://localhost.:5173/belajar')).toBe(
+    'http://localhost:5173/belajar',
+  )
+  expect(stripTrailingDotUrl('https://atum.pet/belajar')).toBeNull()
+  expect(stripTrailingDotUrl('https://dashboard.atum.pet/progres')).toBeNull()
+  expect(stripTrailingDotUrl('file:///index.html')).toBeNull()
+  expect(stripTrailingDotUrl('https://./mulai')).toBeNull()
 })
 
 test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/HTML dan voice-*.bin > 2 MB', async () => {

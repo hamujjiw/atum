@@ -32,6 +32,23 @@
     <title>atum</title>
     <!-- Jika isi skrip inline di bawah diubah, perbarui hash CSP sha256 di public/_headers. -->
     <script>
+      // Alihkan host bertitik belakang FQDN (misalnya atum.pet. -> atum.pet) sebelum aplikasi dimuat
+      // agar origin browser, localStorage, sesi akun, dan callback OAuth tidak terpecah.
+      try {
+        if (
+          (location.protocol === 'http:' || location.protocol === 'https:') &&
+          location.hostname.slice(-1) === '.'
+        ) {
+          var cleanHost = location.hostname.replace(/\.+$/, '')
+          if (cleanHost) {
+            var nextUrl = new URL(location.href)
+            nextUrl.hostname = cleanHost
+            if (nextUrl.href !== location.href) location.replace(nextUrl.href)
+          }
+        }
+      } catch (error) {
+        // Abaikan bila URL tidak valid atau pengalihan diblokir browser.
+      }
       // Tema tersimpan dipasang sebelum aplikasi dimuat supaya pilihan Gelap atau Ikuti HP tidak berkedip terang.
       // Bawaan tetap terang; kuncinya sama dengan store (src/services/local/store.ts).
       try {

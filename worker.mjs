@@ -20,6 +20,14 @@ const notFound = (request) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    if (url.hostname.endsWith('.')) {
+      const cleanHost = url.hostname.replace(/\.+$/, '')
+      if (cleanHost) {
+        url.hostname = cleanHost
+        const status = request.method === 'GET' || request.method === 'HEAD' ? 301 : 308
+        return Response.redirect(url.toString(), status)
+      }
+    }
     if (url.pathname.startsWith('/assets/')) {
       return notFound(request)
     }
