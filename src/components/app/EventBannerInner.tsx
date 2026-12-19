@@ -3,7 +3,7 @@ import { EVENT_TASKS, type EventProgress } from '@/domain/seasonalEvent'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import type { EventBannerVariant } from './EventBanner'
-import { eventCopy } from './eventCopy'
+import { eventCopy, lowerFirst } from './eventCopy'
 import styles from './EventBanner.module.css'
 
 interface EventBannerInnerProps {
@@ -19,7 +19,7 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
     (variant === 'home' || variant === 'rail') && progress.todayDone >= progress.todayTotal
   const ratio = Math.max(0, Math.min(1, progress.points / Math.max(1, progress.target)))
   const countText = progress.unlocked
-    ? `${progress.points}/${progress.target} · ${copy.unlockedShort}`
+    ? `${progress.points}/${progress.target}, ${lowerFirst(copy.unlockedShort)}`
     : `${progress.points}/${progress.target}`
 
   if (variant === 'streak') {
@@ -40,7 +40,7 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
               {copy.streakTitle} <span lang="ja">{copy.titleJp}</span>
             </span>
             <span className={styles.meta}>
-              {countText} · {copy.until}
+              {countText}, {lowerFirst(copy.until)}
             </span>
           </span>
           <Icon name="chevronRight" size={18} className={styles.chevron} />
@@ -65,10 +65,12 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
           <span className={styles.shopBody}>
             <span className={styles.kicker}>{copy.shopKicker}</span>
             <span className={styles.title}>
-              {t.sets[progress.event.rewardSet].name} · <span lang="ja">{copy.titleJp}</span>
+              {t.sets[progress.event.rewardSet].name} (<span lang="ja">{copy.titleJp}</span>)
             </span>
             <span className={styles.meta}>
-              {progress.unlocked ? copy.unlockedInCloset : `${countText} · ${copy.until}`}
+              {progress.unlocked
+                ? copy.unlockedInCloset
+                : `${countText}, ${lowerFirst(copy.until)}`}
             </span>
           </span>
           <Icon name="chevronRight" size={18} className={styles.chevron} />
@@ -119,7 +121,7 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
               {copy.titlePrefix} <span lang="ja">{copy.titleJp}</span>
             </span>
             <span className={styles.metaInline}>
-              {progress.unlocked ? countText : `${countText} · ${copy.untilShort}`}
+              {progress.unlocked ? countText : `${countText}, ${copy.untilShort}`}
             </span>
           </span>
           <Icon name="chevronRight" size={16} className={styles.chevron} />
