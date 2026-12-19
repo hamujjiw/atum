@@ -190,7 +190,7 @@ export function KobanDaily({
           t.koban.today(today, DAILY_CAP),
         ]
           .filter(Boolean)
-          .join(' · ')}
+          .join(', ')}
       </p>
     )
   return (

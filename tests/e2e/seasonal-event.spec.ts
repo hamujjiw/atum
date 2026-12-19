@@ -505,7 +505,7 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
     await expect(eventGrid).toContainText('Santa Kereta Salju')
     await expect(eventGrid).toContainText('0/10 cap')
     await eventGrid.getByRole('button').first().click()
-    await expect(page.locator('footer')).toContainText('0/10 cap · Sampai 31 Des')
+    await expect(page.locator('footer')).toContainText('0/10 cap, sampai 31 Des')
     await expect(page.locator('[data-costume="santa"]').first()).toBeVisible()
     const tabMetrics = await page.evaluate(() => ({
       sw: document.documentElement.scrollWidth,
@@ -585,7 +585,7 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
 
     // Ringkasan sesi menampilkan baris progres event saat ada poin, dan CostumeReward saat terbuka.
     await page.goto('/_ringkasan?mode=empty&step=rewards&event=gain')
-    await expect(page.locator('[data-event-summary]')).toContainText('+2 cap event · 5/10')
+    await expect(page.locator('[data-event-summary]')).toContainText('+2 cap event (5/10)')
 
     await page.goto('/_ringkasan?mode=empty&step=rewards&event=unlock')
     await expect(page.locator('[data-event-summary]')).toContainText(

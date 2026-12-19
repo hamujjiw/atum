@@ -1,6 +1,8 @@
 import type { EventTaskId, SeasonalEventId } from '@/domain/seasonalEvent'
 import { localeService } from '@/services/local/localeService'
 
+export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
+
 export interface EventCopy {
   kicker: string
   titlePrefix: string
@@ -129,7 +131,7 @@ const ID_BASE = {
   shopKicker: 'Hadiah event',
   streakTitle: 'Event',
   back: 'Kembali',
-  stampSub: (points: number, target: number) => `${points}/${target} cap · paling banyak 3 sehari`,
+  stampSub: (points: number, target: number) => `${points}/${target} cap, paling banyak 3 sehari`,
   stampUnlockedSub: 'Setnya udah masuk Lemari.',
   stampFilledSlot: (n: number) => `Cap ${n}, terisi`,
   stampEmptySlot: (n: number) => `Cap ${n}, kosong`,
@@ -174,7 +176,7 @@ const ID_BASE = {
   wardrobeEmptyCollection: 'Kostum event yang kamu dapat bakal tersimpan di sini.',
   wardrobeToEvent: 'Lihat misi',
   wardrobeBarProgress: (points: number, target: number, until: string) =>
-    `${points}/${target} cap · ${until}`,
+    `${points}/${target} cap, ${lowerFirst(until)}`,
 }
 
 const EN_BASE = {
@@ -185,7 +187,7 @@ const EN_BASE = {
   shopKicker: 'Event gift',
   streakTitle: 'Event',
   back: 'Back',
-  stampSub: (points: number, target: number) => `${points}/${target} stamps · up to 3 a day`,
+  stampSub: (points: number, target: number) => `${points}/${target} stamps, up to 3 a day`,
   stampUnlockedSub: 'The set is in your Wardrobe.',
   stampFilledSlot: (n: number) => `Stamp ${n}, collected`,
   stampEmptySlot: (n: number) => `Stamp ${n}, empty`,
@@ -230,7 +232,7 @@ const EN_BASE = {
   wardrobeEmptyCollection: 'Event costumes you get will stay here.',
   wardrobeToEvent: 'View missions',
   wardrobeBarProgress: (points: number, target: number, until: string) =>
-    `${points}/${target} stamps · ${until}`,
+    `${points}/${target} stamps, ${lowerFirst(until)}`,
 }
 
 export function eventCopy(eventId: SeasonalEventId = 'santa-2026'): EventCopy {

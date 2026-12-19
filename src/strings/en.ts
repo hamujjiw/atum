@@ -2779,7 +2779,7 @@ export const t: Strings = {
     buttonLabel: (points: number, target: number) => `Event, ${points} of ${target} stamps`,
     buttonNew: ', new missions today',
     gained: (gained: number, points: number, target: number) =>
-      `+${gained} event stamp${gained === 1 ? '' : 's'} · ${points}/${target}`,
+      `+${gained} event stamp${gained === 1 ? '' : 's'} (${points}/${target})`,
     unlocked: (name: string) => `${name} set unlocked!`,
   },
 
