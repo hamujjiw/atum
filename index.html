@@ -42,13 +42,12 @@
       }
       // Alihkan host bertitik belakang FQDN (misalnya atum.pet. -> atum.pet) sebelum aplikasi dimuat
       // agar origin browser, localStorage, sesi akun, dan callback OAuth tidak terpecah.
-      // Kecualikan tamu yang sudah terlanjur menyimpan progres lokal di origin bertitik agar progres tidak terputus.
+      // Kecualikan origin yang sudah menyimpan sesi lokal (tamu maupun akun masuk di origin bertitik)
+      // agar progres dan sesi tidak terputus sebelum pengguna keluar.
       try {
-        var hasGuestProgress = Boolean(
-          savedState && savedState.auth && savedState.auth.status === 'guest' && savedState.user,
-        )
+        var hasLocalSession = Boolean(savedState && savedState.user)
         if (
-          !hasGuestProgress &&
+          !hasLocalSession &&
           (location.protocol === 'http:' || location.protocol === 'https:') &&
           location.hostname.slice(-1) === '.'
         ) {

@@ -9,7 +9,7 @@ import {
   VOICE_BUCKET_SET,
   VOICE_BUCKETS,
 } from '../../scripts/voice/buckets.mjs'
-import { hasUnsyncedGuestProgress, stripTrailingDotUrl } from '../../src/domain/canonicalHost.ts'
+import { hasLocalOriginSession, stripTrailingDotUrl } from '../../src/domain/canonicalHost.ts'
 import { flushStaleVoiceReload, scheduleStaleVoiceReload } from '../../src/lib/staleVoiceReload.ts'
 import { contentTranslator } from '../../src/services/local/contentLocale.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
@@ -322,23 +322,23 @@ test('canonicalHost: stripTrailingDotUrl membuang titik belakang FQDN dan menaha
   expect(stripTrailingDotUrl('file:///index.html')).toBeNull()
   expect(stripTrailingDotUrl('https://./mulai')).toBeNull()
 
-  expect(hasUnsyncedGuestProgress(null)).toBe(false)
-  expect(hasUnsyncedGuestProgress('{invalid')).toBe(false)
+  expect(hasLocalOriginSession(null)).toBe(false)
+  expect(hasLocalOriginSession('{invalid')).toBe(false)
+  expect(hasLocalOriginSession(JSON.stringify({ auth: { status: 'signedOut' }, user: null }))).toBe(
+    false,
+  )
   expect(
-    hasUnsyncedGuestProgress(JSON.stringify({ auth: { status: 'signedOut' }, user: null })),
-  ).toBe(false)
-  expect(
-    hasUnsyncedGuestProgress(
+    hasLocalOriginSession(
       JSON.stringify({ auth: { status: 'linked' }, user: { displayName: 'A' } }),
     ),
-  ).toBe(false)
+  ).toBe(true)
   expect(
-    hasUnsyncedGuestProgress(
+    hasLocalOriginSession(
       JSON.stringify({ auth: { status: 'guest' }, user: { displayName: 'A' } }),
     ),
   ).toBe(true)
 
-  // Uji skrip inline index.html langsung di VM: alihkan pengunjung baru, tapi jangan putus tamu yang punya data lokal.
+  // Uji skrip inline index.html langsung di VM: alihkan pengunjung baru/signed-out, tapi jangan putus sesi lokal (tamu maupun akun yang baru masuk di origin bertitik).
   const html = readFileSync('index.html', 'utf8')
   const inlineScript = /<script>([\s\S]*?)<\/script>/.exec(html)![1]!
   const runInline = (stored: string | null) => {
@@ -359,11 +359,14 @@ test('canonicalHost: stripTrailingDotUrl membuang titik belakang FQDN dan menaha
     return replaced
   }
   expect(runInline(null)).toBe('https://atum.pet/mulai')
+  expect(runInline(JSON.stringify({ auth: { status: 'signedOut' }, user: null }))).toBe(
+    'https://atum.pet/mulai',
+  )
   expect(
     runInline(
       JSON.stringify({ auth: { status: 'linked' }, user: { settings: { theme: 'dark' } } }),
     ),
-  ).toBe('https://atum.pet/mulai')
+  ).toBeNull()
   expect(
     runInline(JSON.stringify({ auth: { status: 'guest' }, user: { settings: { theme: 'dark' } } })),
   ).toBeNull()

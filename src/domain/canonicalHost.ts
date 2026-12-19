@@ -1,13 +1,13 @@
 /**
- * Memeriksa apakah penyimpanan lokal pada origin saat ini masih menyimpan progres tamu yang belum tertaut
- * ke akun cloud (`auth.status === 'guest'` dengan `user` terisi). Bila ya, jangan paksa pindah origin
- * dari host bertitik belakang agar progres tamu tersebut tidak terputus sebelum mereka masuk/menautkan akun.
+ * Memeriksa apakah penyimpanan lokal pada origin saat ini masih menyimpan sesi aktif (`user` terisi,
+ * baik tamu maupun akun yang telanjur masuk di origin bertitik belakang). Bila ya, jangan paksa pindah
+ * origin agar progres tamu maupun sesi email yang baru masuk tidak terputus saat reload.
  */
-export function hasUnsyncedGuestProgress(rawState: string | null | undefined): boolean {
+export function hasLocalOriginSession(rawState: string | null | undefined): boolean {
   if (!rawState) return false
   try {
-    const parsed = JSON.parse(rawState) as { auth?: { status?: unknown }; user?: unknown } | null
-    return Boolean(parsed && parsed.auth?.status === 'guest' && parsed.user)
+    const parsed = JSON.parse(rawState) as { user?: unknown } | null
+    return Boolean(parsed && parsed.user)
   } catch {
     return false
   }

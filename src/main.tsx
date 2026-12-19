@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { scheduleStaleVoiceReload } from './lib/staleVoiceReload'
 import { isDashboardHost } from './domain/adminDashboardHost'
-import { hasUnsyncedGuestProgress, stripTrailingDotUrl } from './domain/canonicalHost'
+import { hasLocalOriginSession, stripTrailingDotUrl } from './domain/canonicalHost'
 import { initInstallPrompt } from './hooks/useInstallPrompt'
 import '@fontsource/plus-jakarta-sans/latin-600.css'
 import '@fontsource/plus-jakarta-sans/latin-700.css'
@@ -13,15 +13,15 @@ import './styles/global.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemen #root tidak ditemukan')
-const hasGuestOnDottedOrigin = (() => {
+const hasSessionOnDottedOrigin = (() => {
   try {
-    return hasUnsyncedGuestProgress(localStorage.getItem('atum:v1'))
+    return hasLocalOriginSession(localStorage.getItem('atum:v1'))
   } catch {
     return false
   }
 })()
 const canonicalHref =
-  !import.meta.env.VITE_MEMORY_ROUTER && !hasGuestOnDottedOrigin
+  !import.meta.env.VITE_MEMORY_ROUTER && !hasSessionOnDottedOrigin
     ? stripTrailingDotUrl(location.href)
     : null
 if (canonicalHref) {
