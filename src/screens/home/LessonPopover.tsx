@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Button, IconButton } from '@/components/ui'
 import type { LessonView, UnitView } from '@/domain/courseView'
 import { XP } from '@/domain/goals'
+import { pawStepPath } from '@/domain/pawMap'
 import { readingLetters, romajiUnits } from '@/domain/readingLetters'
 import { unreadKanjiParts, useKanjiLearned, useReading } from '@/hooks/useReadingAid'
 import { reducedMotion } from '@/lib/motion'
@@ -27,9 +28,16 @@ export function LessonPopover({
   onStart,
 }: LessonPopoverProps) {
   const position = toePosition(lesson.index)
-  const [session, setSession] = useState(() => nextSessionIndex(lesson))
+  const defaultSession = nextSessionIndex(lesson)
+  const [session, setSession] = useState(defaultSession)
   const ready = session < lesson.meta.playableSessions
   const done = lesson.status === 'done'
+  const canPick =
+    admin ||
+    (pawStepPath(lesson.meta.id) !== null &&
+      lesson.meta.sessions > 1 &&
+      (done || lesson.sessionsDone > 0))
+  const replaying = done || session < lesson.sessionsDone
 
   const ref = useRef<HTMLDivElement>(null)
 
@@ -104,14 +112,20 @@ export function LessonPopover({
         )}
         <span className={styles.chip}>{t.lessonCard.minutes(7)}</span>
       </div>
-      {admin && (
-        <div className={styles.sessionPick} role="group" aria-label={t.lessonCard.pickSession}>
+      {canPick && (
+        <div
+          className={styles.sessionPick}
+          data-count={lesson.meta.sessions}
+          role="group"
+          aria-label={t.lessonCard.pickSession}
+        >
           {Array.from({ length: lesson.meta.sessions }, (_, index) => (
             <button
               key={index}
               type="button"
               className={styles.sessionButton}
               aria-pressed={index === session}
+              disabled={!admin && !done && index > lesson.sessionsDone}
               onClick={() => setSession(index)}
             >
               {t.lessonCard.sessionNumber(index + 1)}
@@ -123,10 +137,10 @@ export function LessonPopover({
         <Button
           block
           className={styles.popStart}
-          onClick={() => onStart(admin ? session : undefined)}
+          onClick={() => onStart(admin || session !== defaultSession ? session : undefined)}
           data-start=""
         >
-          {done ? t.lessonCard.replay : t.lessonCard.start(XP.lesson)}
+          {replaying ? t.lessonCard.replay : t.lessonCard.start(XP.lesson)}
         </Button>
       ) : (
         <p className={styles.notReady}>{t.lessonCard.notReady}</p>

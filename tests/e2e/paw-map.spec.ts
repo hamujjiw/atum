@@ -126,6 +126,106 @@ test('jari selesai diputar ulang: langkahnya sendiri, bukti lulus tetap, lalu ke
   })
 })
 
+test('pengguna biasa bisa memilih dan mengulang sesi jari Paw yang sudah selesai', async ({
+  page,
+}) => {
+  // Jari baru (belum ada sesi selesai): pemilih sesi belum tampil.
+  await openMap(page, 'new', {}, true)
+  await toes(page).first().click()
+  await expect(page.getByRole('group', { name: 'Pilih sesi' })).toHaveCount(0)
+
+  // Tengah jari (Sesi 1 selesai dari 4): Sesi 1–2 terbuka, Sesi 3–4 terkunci, ulang Sesi 1 tidak mundurkan progres/gandakan koban.
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  if (state.user)
+    state.user.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
+  state.progress.lessons['paw-01:one'] = {
+    completedAt: null,
+    bestAccuracy: 1,
+    timesCompleted: 0,
+    sessionsDone: 1,
+  }
+  await page.evaluate((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
+  await page.goto('/belajar')
+  await page.evaluate(() => {
+    const raw = JSON.parse(localStorage.getItem('atum:v1')!)
+    raw.user.closet.earned = 50
+    raw.user.closet.claims = { ...raw.user.closet.claims, 'sesi:paw-01:one:1': 1 }
+    localStorage.setItem('atum:v1', JSON.stringify(raw))
+  })
+  await page.reload()
+  await page.keyboard.press('Escape')
+  await toes(page).first().click()
+  const picker = page.getByRole('group', { name: 'Pilih sesi' })
+  await expect(picker).toBeVisible()
+  await expect(picker.getByRole('button', { name: 'Sesi 1' })).toBeEnabled()
+  await expect(picker.getByRole('button', { name: 'Sesi 2' })).toBeEnabled()
+  await expect(picker.getByRole('button', { name: 'Sesi 2' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(picker.getByRole('button', { name: 'Sesi 3' })).toBeDisabled()
+  await expect(picker.getByRole('button', { name: 'Sesi 4' })).toBeDisabled()
+  await expect(page.getByText('Sesi 2 dari 4', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Mulai/ })).toBeVisible()
+
+  await picker.getByRole('button', { name: 'Sesi 1' }).click()
+  await expect(page.getByText('Sesi 1 dari 4', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: /^Ulangi/ }).click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one&sesi=1$/)
+  await teach01(page, 'one', 0)
+  await play01(page, 'one', 0)
+  await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  expect(saved.progress.lessons['paw-01:one']).toMatchObject({
+    completedAt: null,
+    sessionsDone: 1,
+    timesCompleted: 0,
+  })
+  expect(saved.user.closet.earned).toBe(50)
+
+  // URL langsung ke sesi atau jari yang belum terbuka tetap diarahkan ke sesi aktif berikutnya (Sesi 2: あなた).
+  await page.goto('/pelajaran/paw-01?langkah=one&sesi=3')
+  await expect(page.getByText('あなた')).toBeVisible()
+  await page.goto('/pelajaran/paw-01?langkah=two&sesi=1')
+  await expect(page.getByText('あなた')).toBeVisible()
+
+  // Jari selesai (termasuk yang dilewati tes penempatan tanpa klaim koban sesi): semua sesi bisa dipilih,
+  // membuka ?sesi=N yang dipilih, dan mengulangnya tidak membayar koban penyelesaian pertama.
+  const doneState = accountState('migrated')
+  doneState.auth = { status: 'linked', provider: 'email' }
+  if (doneState.user)
+    doneState.user.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
+  doneState.progress.lessons['paw-01:one'] = {
+    completedAt: 1,
+    bestAccuracy: 1,
+    timesCompleted: 1,
+    sessionsDone: 4,
+  }
+  await page.evaluate((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), doneState)
+  await page.goto('/belajar')
+  await page.evaluate(() => {
+    const raw = JSON.parse(localStorage.getItem('atum:v1')!)
+    raw.user.closet.earned = 50
+    raw.user.closet.claims = {}
+    localStorage.setItem('atum:v1', JSON.stringify(raw))
+  })
+  await page.reload()
+  await page.keyboard.press('Escape')
+  await toes(page).first().click()
+  const donePicker = page.getByRole('group', { name: 'Pilih sesi' })
+  await expect(donePicker.getByRole('button', { name: 'Sesi 4' })).toBeEnabled()
+  await donePicker.getByRole('button', { name: 'Sesi 2' }).click()
+  await page.getByRole('button', { name: /^Ulangi/ }).click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one&sesi=2$/)
+  await expect(page.getByText('あなた')).toBeVisible()
+  await teach01(page, 'one', 1)
+  await play01(page, 'one', 1)
+  await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+  const afterSkippedReplay = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  expect(afterSkippedReplay.user.closet.claims['sesi:paw-01:one:2']).toBeUndefined()
+})
+
 test('semua Paw lulus membuka ujian tingkat yang dulu menunggu unit lama Fukuoka', () => {
   const course = stages as unknown as Course
   const { progress } = initialState()

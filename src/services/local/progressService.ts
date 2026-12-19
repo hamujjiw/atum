@@ -322,9 +322,10 @@ export function finishPawStep(
       reviews: review ? reviewed : 0,
       newItemIds,
       extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
-      koban: review
-        ? []
-        : [{ key: `sesi:${lessonId}:${sessionsDone}`, amount: KOBAN.sesi, daily: true }],
+      koban:
+        review || replay
+          ? []
+          : [{ key: `sesi:${lessonId}:${sessionsDone}`, amount: KOBAN.sesi, daily: true }],
     },
     now,
   )
@@ -338,7 +339,10 @@ export function finishPawStep(
         [lessonId]: previous
           ? {
               ...previous,
-              timesCompleted: previous.timesCompleted + 1,
+              timesCompleted:
+                previous.completedAt != null
+                  ? previous.timesCompleted + 1
+                  : previous.timesCompleted,
               bestAccuracy: Math.max(previous.bestAccuracy, result.accuracy),
             }
           : {

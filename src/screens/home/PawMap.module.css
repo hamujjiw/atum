@@ -933,30 +933,50 @@
   gap: var(--space-2);
 }
 
-/* Pilihan sesi untuk admin: kisi otomatis supaya label sesi tetap satu baris walau jumlah sesi banyak. */
+/* Pilihan sesi (admin atau jari Paw yang sudah dimulai): 4 sesi disusun 2x2 agar tidak ada pil yatim di HP. */
 .sessionPick {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
   gap: var(--space-2);
 }
 
+.sessionPick[data-count='4'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .sessionButton {
   min-width: 0;
   min-height: var(--tap-min);
   padding: 0 var(--space-2);
-  border: 2px solid var(--tahap-soft);
+  border: 2px solid transparent;
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--tahap-ink);
+  /* Lapisan gelap senada .chip agar teks putih tetap >= 4,5:1 di semua warna tahap (aturan 4). */
+  background: var(--tahap-edge);
+  color: var(--color-on-color);
   font-size: var(--type-label);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-label-leading);
   white-space: nowrap;
+  cursor: pointer;
+}
+
+@supports (border-color: color-mix(in srgb, currentColor 50%, transparent)) {
+  .sessionButton:not([aria-pressed='true']) {
+    border-color: color-mix(in srgb, var(--color-on-color) 24%, transparent);
+    background: color-mix(in srgb, var(--sumi) 18%, transparent);
+  }
 }
 
 .sessionButton[aria-pressed='true'] {
-  border-color: var(--tahap-ink);
-  background: var(--tahap-soft);
+  border-color: var(--color-on-color);
+  background: var(--color-on-color);
+  color: var(--tahap);
+  box-shadow: 0 3px 0 var(--tahap-edge);
+}
+
+.sessionButton:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
 }
 
 .chip {

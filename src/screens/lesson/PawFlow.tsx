@@ -67,15 +67,32 @@ export function PawFlow({
       ),
     [steps, sessions],
   )
-  // Jari yang sudah lulus dari peta diputar ulang; bukti lulusnya tetap.
+  const admin = useAdmin()
+  // Jari yang sudah lulus (atau sesi yang sudah selesai lewat ?sesi=N) diputar ulang tanpa mengubah progres.
   const [replay] = useState(() => {
     const key = params.get('langkah')
+    const stepDone = (stepKey: string) =>
+      Boolean(
+        pawEvidence(progress, stepKey, id) ||
+        (stepKey !== 'review' && pawEvidence(progress, 'palm', id)),
+      )
+    const picked = Number(params.get('sesi'))
+    if (Number.isInteger(picked) && picked >= 1) {
+      const chosen = plays.findIndex(({ step, index }) => step.key === key && index === picked - 1)
+      if (chosen !== -1) {
+        const entry = plays[chosen]!
+        return stepDone(entry.step.key) ||
+          entry.index < pawSessionsDone(progress, entry.step.key, id)
+          ? chosen
+          : -1
+      }
+    }
     const index = plays.findIndex(({ step }) => step.key === key)
-    return index !== -1 && pawEvidence(progress, plays[index]!.step.key, id) ? index : -1
+    return index !== -1 && stepDone(plays[index]!.step.key) ? index : -1
   })
-  const admin = useAdmin()
   const [section, setSection] = useState(() => {
-    // Admin memilih sesi langkah itu sendiri dari kartu pelajaran (?langkah=three&sesi=2).
+    if (replay !== -1) return replay
+    // Admin memilih sesi langkah mana pun dari kartu pelajaran (?langkah=three&sesi=2).
     const picked = Number(params.get('sesi'))
     if (admin && Number.isInteger(picked) && picked >= 1) {
       const chosen = plays.findIndex(
@@ -83,7 +100,6 @@ export function PawFlow({
       )
       if (chosen !== -1) return chosen
     }
-    if (replay !== -1) return replay
     // Admin yang membuka satu langkah tanpa memilih sesi mulai dari sesi pertama langkah itu.
     if (admin && single) {
       const chosen = plays.findIndex(({ step }) => step.key === params.get('langkah'))
