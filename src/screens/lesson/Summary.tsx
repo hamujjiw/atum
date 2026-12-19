@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { CostumeReward } from '@/components/app/CostumeReward'
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { DailyGoalRing } from '@/components/app/DailyGoalRing'
 import { StreakFlame } from '@/components/app/StreakFlame'
@@ -9,6 +10,7 @@ import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
+import { progressService } from '@/services'
 import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
@@ -514,8 +516,10 @@ export function Summary({
 }: SummaryProps) {
   useScrollTop()
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
-  // Jumlah soal saja tidak cukup jadi layar sendiri; tanpa koban atau tambahan, ringkasan berhenti di layar sebelumnya.
-  const rewards = koban || extra
+  const event = outcome.event
+  const hasEvent = Boolean(event && (event.gained > 0 || event.unlockedSet))
+  // Jumlah soal saja tidak cukup jadi layar sendiri; tanpa koban, event, atau tambahan, ringkasan berhenti di layar sebelumnya.
+  const rewards = koban || hasEvent || extra
   const habit = hasHabitStep(outcome) ? (outcome.streak.increased ? 'streak' : 'goal') : null
   const steps = [
     'score',
@@ -533,7 +537,10 @@ export function Summary({
   const closeup = combo !== undefined || celebrate
   const [welcomed, setWelcomed] = useState(() => !closeup || reducedMotion())
   const [trophyDone, setTrophyDone] = useState(() => !trophy)
+  const [eventRewardDismissed, setEventRewardDismissed] = useState(false)
   const step = steps[position]!
+  const eventRewardSet =
+    step === 'rewards' && event?.unlockedSet && !eventRewardDismissed ? event.unlockedSet : null
   const footer =
     position === steps.length - 1 ? (
       actions
@@ -560,6 +567,7 @@ export function Summary({
 
   const canAdvance =
     !paused &&
+    !eventRewardSet &&
     position < steps.length - 1 &&
     !(step === 'score' && cheer && closeup && !welcomed) &&
     !(step === 'score' && welcomed && !trophyDone)
@@ -655,12 +663,32 @@ export function Summary({
                   capped={outcome.kobanCapped}
                 />
               )}
+              {hasEvent && event && (
+                <div className={styles.eventRow} data-event-summary>
+                  <Icon name="star" size={18} className={styles.eventIcon} />
+                  <span>
+                    {event.unlockedSet
+                      ? t.event.unlocked(t.sets[event.unlockedSet].name)
+                      : t.event.gained(event.gained, event.points, event.target)}
+                  </span>
+                </div>
+              )}
               {!learning && items && <div className={styles.rewardItems}>{items}</div>}
               {extra && <div className={styles.extra}>{extra}</div>}
             </>
           )}
         </div>
         <div className={styles.footer}>{footer}</div>
+        {eventRewardSet && (
+          <CostumeReward
+            item={eventRewardSet}
+            onWear={(id) => {
+              void progressService.setWear(id)
+              setEventRewardDismissed(true)
+            }}
+            onClose={() => setEventRewardDismissed(true)}
+          />
+        )}
       </div>
     )
   }

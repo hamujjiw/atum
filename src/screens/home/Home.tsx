@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { BootSplash } from '@/app/BootSplash'
 import { AppTour } from '@/components/app/AppTour'
+import { EventBanner } from '@/components/app/EventBanner'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
@@ -441,6 +442,7 @@ function HomeMap() {
       <main className={styles.main}>
         <DemoReturn className={styles.demoReturn} />
         <div className={styles.cityHead}>
+          <EventBanner variant="home" />
           <CityHeader
             key={city.meta.id}
             city={header}

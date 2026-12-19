@@ -10,6 +10,8 @@ import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { formatNumber, t } from '@/strings'
 import { StreakSheet } from '@/screens/home/StreakSheet'
+import { EventBanner } from './EventBanner'
+import { EventButton } from './EventButton'
 import { ShopButton, ShopIcon } from './ShopButton'
 import { XpIcon } from './StatsBar'
 import { NavItems } from './TabBar'
@@ -45,6 +47,7 @@ function StatRow({ onStreak }: { onStreak: () => void }) {
         {formatNumber(xp)}
       </span>
       <ShopButton />
+      <EventButton />
     </div>
   )
 }
@@ -134,6 +137,7 @@ export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
             </span>
           </section>
         )}
+        {!pathname.startsWith('/profil') && <EventBanner variant="rail" />}
         {!pathname.startsWith('/ulangan') && (
           <section className={cx(styles.card, styles.column)}>
             <span className={styles.cardTitle}>{t.desktop.reviewTitle}</span>

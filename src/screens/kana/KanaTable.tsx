@@ -2,6 +2,7 @@ import { Mastery } from '@/components/ui/Mastery'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { AppTour } from '@/components/app/AppTour'
+import { EventBanner } from '@/components/app/EventBanner'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
@@ -233,6 +234,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
           </Button>
         )}
       </section>
+      {!pawOpen && <EventBanner variant="home" />}
       {host}
 
       {SECTIONS.map((section) => (

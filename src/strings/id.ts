@@ -2799,6 +2799,15 @@ export const t = {
     nav: 'Toko',
   },
 
+  event: {
+    buttonLabel: (points: number, target: number) =>
+      `Event Oshogatsu, ${points} dari ${target} poin`,
+    buttonNew: ', ada misi baru hari ini',
+    gained: (gained: number, points: number, target: number) =>
+      `+${gained} poin event · ${points}/${target}`,
+    unlocked: (name: string) => `Set ${name} terbuka!`,
+  },
+
   costumeReward: {
     title: 'Set baru!',
     wear: 'Pakai sekarang',

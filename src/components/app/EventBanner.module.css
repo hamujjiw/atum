@@ -1,0 +1,304 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--color-done);
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-done-soft) 100%);
+  box-shadow: 0 3px 0 var(--color-border);
+  color: var(--color-text);
+  text-align: left;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+@supports (border-color: color-mix(in srgb, currentColor 50%, transparent)) {
+  .card {
+    border-color: color-mix(in srgb, var(--color-done) 70%, var(--color-border));
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--color-done) 35%, transparent);
+  }
+}
+
+.card:active {
+  transform: translateY(2px);
+}
+
+.home {
+  min-width: 0;
+}
+
+/* Di desktop (>= 1024 px), panel kanan menampilkan varian rail agar kartu tidak ganda. */
+@media (min-width: 1024px) {
+  .home {
+    display: none;
+  }
+}
+
+.rail {
+  padding: 12px 14px;
+}
+
+.shop {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 14px;
+}
+
+.streak {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding: 10px 14px;
+}
+
+.collapsed {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 8px 12px;
+  border-color: var(--color-success-strong);
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-success-soft) 100%);
+}
+
+@supports (border-color: color-mix(in srgb, currentColor 50%, transparent)) {
+  .collapsed {
+    border-color: color-mix(in srgb, var(--color-success) 65%, var(--color-border));
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--color-success) 28%, transparent);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.thumb,
+.thumbLg {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-cell);
+  background: var(--color-surface);
+}
+
+.thumb {
+  width: 44px;
+  height: 44px;
+}
+
+.thumbLg {
+  width: 58px;
+  height: 58px;
+}
+
+.headText,
+.shopBody,
+.streakBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.title {
+  color: var(--color-text);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.25;
+}
+
+.until {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-done-text);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  white-space: nowrap;
+}
+
+.kicker {
+  color: var(--color-done-text);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.meta {
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  font-variant-numeric: tabular-nums;
+}
+
+.meterRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-background-2);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-done);
+  transition: width 200ms var(--ease-out);
+}
+
+.count {
+  flex-shrink: 0;
+  color: var(--color-done-text);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tasksRail {
+  flex-direction: column;
+  gap: 5px;
+}
+
+.task {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: 1.25;
+}
+
+.taskDone {
+  background: var(--color-success-soft);
+  color: var(--color-success-strong);
+}
+
+.checkMark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.taskDone .checkMark {
+  border-color: var(--color-success-strong);
+  background: var(--color-success-strong);
+  color: var(--color-on-color);
+}
+
+.taskLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doneBadge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-success-strong);
+  color: var(--color-on-color);
+}
+
+.collapsedText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.countChip {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-success-strong);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.streakIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-done-text);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .fill {
+    transition: none;
+  }
+
+  .card:active {
+    transform: none;
+  }
+}

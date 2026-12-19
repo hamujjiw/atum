@@ -322,10 +322,140 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
       from: 'achievement',
     }
     withSet.user!.closet!.wear = 'oshogatsu'
-    await page.evaluate((d) => localStorage.setItem('atum:v1', JSON.stringify(d)), withSet)
+    // Pakai halaman baru di konteks yang sama agar penulisan tertunda store lama tidak menimpa localStorage saat reload.
+    const ownerPage = await page.context().newPage()
+    await ownerPage.clock.setFixedTime(after)
+    await ownerPage.addInitScript((d) => {
+      sessionStorage.setItem('account-seeded', '1')
+      localStorage.setItem('atum:v1', JSON.stringify(d))
+    }, withSet)
+    await ownerPage.goto('/lemari')
+    await expect(ownerPage.getByText('Boneka Salju', { exact: true })).toBeVisible()
+    await expect(ownerPage.getByText('Hadiah event', { exact: true })).toBeVisible()
+    await expect(ownerPage.locator('[data-costume="oshogatsu"]').first()).toBeVisible()
+    // Di luar masa event, tombol bar atas dan banner event tidak tampil.
+    await expect(ownerPage.locator('[data-tour="event"]')).toHaveCount(0)
+    await expect(ownerPage.locator('[data-event-banner]')).toHaveCount(0)
+    await ownerPage.goto('/belajar')
+    await expect(ownerPage.locator('[data-tour="event"]')).toHaveCount(0)
+    await expect(ownerPage.locator('[data-event-banner]')).toHaveCount(0)
+    await ownerPage.close()
+  })
+
+  test('antarmuka aktif: tombol bar atas, kartu Belajar, ringkas 3/3, rail desktop, Huruf pemula, Toko, Streak, dan ringkasan', async ({
+    page,
+  }) => {
+    const active = Date.parse('2026-12-29T10:00:00Z')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.clock.setFixedTime(active)
+
+    // Pengguna yang sudah membuka Paw (bisa akses /belajar).
+    const state = accountState('new', active)
+    await seedAccount(page, state)
+    await page.setViewportSize({ width: 375, height: 660 })
+    await page.goto('/belajar')
+
+    const eventBtn = page.locator('[data-tour="event"]')
+    await expect(eventBtn).toBeVisible()
+    await expect(eventBtn).toHaveAttribute('data-event-new', 'true')
+
+    // Bar atas tetap 64 px dan tanpa overflow horizontal pada 375 px dan 320 px.
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 660 })
+      const metrics = await page.evaluate(() => ({
+        headerH: document.querySelector('header')?.getBoundingClientRect().height ?? 0,
+        sw: document.documentElement.scrollWidth,
+        cw: document.documentElement.clientWidth,
+      }))
+      expect(metrics.headerH, `header height at ${width}`).toBe(64)
+      expect(metrics.sw, `horizontal overflow at ${width}`).toBeLessThanOrEqual(metrics.cw)
+    }
+
+    await page.setViewportSize({ width: 375, height: 660 })
+    const homeBanner = page.locator('[data-event-banner="home"]')
+    await expect(homeBanner).toBeVisible()
+    await expect(homeBanner).toContainText('0/10')
+    await expect(homeBanner).toContainText('Sesi baru')
+    await expect(homeBanner).not.toHaveAttribute('data-collapsed', 'true')
+
+    // Ketuk ikon bar atas membuka EventSheet dan menghapus titik merah (persisten setelah reload).
+    await eventBtn.click()
+    const sheet = page.locator('[data-event-sheet]')
+    await expect(sheet).toBeVisible()
+    await expect(sheet).toContainText('Sampai 11 Jan')
+    await expect(sheet).toContainText('Set ini balik lagi tiap Tahun Baru.')
+    await expect(eventBtn).not.toHaveAttribute('data-event-new', 'true')
+    await page.getByRole('button', { name: 'Mengerti', exact: true }).click()
     await page.reload()
-    await expect(page.getByText('Boneka Salju', { exact: true })).toBeVisible()
-    await expect(page.getByText('Hadiah event', { exact: true })).toBeVisible()
-    await expect(page.locator('[data-costume="oshogatsu"]').first()).toBeVisible()
+    await expect(page.locator('[data-tour="event"]')).not.toHaveAttribute('data-event-new', 'true')
+
+    // Desktop rail menampilkan varian rail dan menyembunyikan varian atas Belajar.
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await expect(page.locator('[data-event-banner="home"]')).toBeHidden()
+    await expect(page.locator('aside [data-event-banner="rail"]')).toBeVisible()
+
+    // Toko menampilkan kartu event dan tidak menambah tombol aria-pressed.
+    await page.setViewportSize({ width: 375, height: 660 })
+    await page.goto('/lemari?tab=toko')
+    const shopBanner = page.locator('[data-event-banner="shop"]')
+    await expect(shopBanner).toBeVisible()
+    await expect(shopBanner).not.toHaveAttribute('aria-pressed')
+    await shopBanner.click()
+    await expect(page.locator('[data-event-sheet]')).toBeVisible()
+    await page.getByRole('button', { name: 'Mengerti', exact: true }).click()
+
+    // StreakSheet menampilkan baris event yang membuka EventSheet.
+    await page.goto('/belajar')
+    await page.locator('header [data-reward-target="streak"]').click()
+    const streakBanner = page.locator('[data-event-banner="streak"]')
+    await expect(streakBanner).toBeVisible()
+    await streakBanner.click()
+    await expect(page.locator('[data-event-sheet]')).toBeVisible()
+    await page.getByRole('button', { name: 'Mengerti', exact: true }).click()
+
+    // Saat 3/3 tugas hari ini selesai, kartu Belajar meringkas sendiri menjadi satu baris.
+    const doneToday = accountState('new', active)
+    doneToday.user!.closet!.claims['ev:oshogatsu2027:sesi:2026-12-29'] = 1
+    doneToday.user!.closet!.claims['ev:oshogatsu2027:target:2026-12-29'] = 1
+    doneToday.user!.closet!.claims['ev:oshogatsu2027:ulangan:2026-12-29'] = 1
+    await page.evaluate((d) => localStorage.setItem('atum:v1', JSON.stringify(d)), doneToday)
+    await page.reload()
+    await expect(page.locator('[data-event-banner="home"]')).toHaveAttribute(
+      'data-collapsed',
+      'true',
+    )
+    await expect(page.locator('[data-event-banner="home"]')).toContainText(
+      'Misi hari ini selesai (3/3)',
+    )
+
+    // Pemula yang belum membuka Paw tetap melihat kartu event di /kana.
+    const beginner = accountState('new', active)
+    beginner.progress.kana = kanaProgress()
+    await page.evaluate((d) => localStorage.setItem('atum:v1', JSON.stringify(d)), beginner)
+    await page.goto('/kana')
+    await page.reload()
+    await expect(page.locator('[data-event-banner="home"]')).toBeVisible()
+
+    // Set yang sudah terbuka menampilkan tombol Pakai sekarang di EventSheet.
+    const unlocked = accountState('new', active)
+    unlocked.user!.closet!.owned.oshogatsu = { at: active, price: 0, from: 'achievement' }
+    await page.evaluate((d) => localStorage.setItem('atum:v1', JSON.stringify(d)), unlocked)
+    await page.goto('/belajar')
+    await page.reload()
+    await page.locator('[data-event-banner="home"]').click()
+    await page.getByRole('button', { name: 'Pakai sekarang', exact: true }).click()
+    const worn = await page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1')!).user.closet.wear,
+    )
+    expect(worn).toBe('oshogatsu')
+
+    // Ringkasan sesi menampilkan baris progres event saat ada poin, dan CostumeReward saat terbuka.
+    await page.goto('/_ringkasan?mode=empty&step=rewards&event=gain')
+    await expect(page.locator('[data-event-summary]')).toContainText('+2 poin event · 5/10')
+
+    await page.goto('/_ringkasan?mode=empty&step=rewards&event=unlock')
+    await expect(page.locator('[data-event-summary]')).toContainText('Set Boneka Salju terbuka!')
+    await expect(page.getByRole('heading', { name: 'Set baru!', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Pakai sekarang', exact: true })).toBeVisible()
   })
 })

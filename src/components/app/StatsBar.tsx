@@ -5,6 +5,7 @@ import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { formatCompactNumber, formatNumber, t } from '@/strings'
+import { EventButton } from './EventButton'
 import { ShopButton } from './ShopButton'
 import styles from './App.module.css'
 
@@ -59,6 +60,7 @@ export function StatsBar({
           {formatCompactNumber(xp)}
         </span>
         <ShopButton className={styles.statShop} />
+        <EventButton className={styles.statEvent} />
       </div>
     </header>
   )
