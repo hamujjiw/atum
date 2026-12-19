@@ -135,6 +135,7 @@ export function PawFlow({
   if (!current || !step || !session)
     return (
       <NotReady
+        tone="done"
         message={mastered}
         action={next}
         secondary={next ? { label: t.summary.backToMap, onClick: exit } : undefined}
