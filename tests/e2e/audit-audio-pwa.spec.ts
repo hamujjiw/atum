@@ -213,6 +213,79 @@ test('dist/buku dan public/buku hanya memuat 168 PDF rilis (paw-01..168); 96 PDF
   expect(existsSync('dist/buku/paw-264.pdf')).toBe(false)
 })
 
+test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, deep link HTML dapat / tanpa 307', async () => {
+  const { default: worker } = (await import('../../worker.mjs' as string)) as {
+    default: {
+      fetch: (
+        request: Request,
+        env: { ASSETS: { fetch: (req: Request) => Promise<Response> } },
+      ) => Promise<Response>
+    }
+  }
+  let fetchedPath: string | null = null
+  const env = {
+    ASSETS: {
+      async fetch(req: Request) {
+        const pathname = new URL(req.url).pathname
+        fetchedPath = pathname
+        // Tiru html_handling bawaan Cloudflare Workers (auto-trailing-slash): `/index.html` dialihkan 307 ke `/`.
+        if (pathname === '/index.html') {
+          return new Response(null, { status: 307, headers: { Location: '/' } })
+        }
+        return new Response('<html>ok</html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        })
+      },
+    },
+  }
+  const missingJs = await worker.fetch(new Request('https://atum.pet/assets/old-chunk.js'), env)
+  expect(missingJs.status).toBe(404)
+  expect(missingJs.headers.get('cache-control')).toBe('no-store')
+  expect(missingJs.headers.get('x-content-type-options')).toBe('nosniff')
+  expect(fetchedPath).toBeNull()
+
+  const missingHead = await worker.fetch(
+    new Request('https://atum.pet/assets/old-chunk.js', { method: 'HEAD' }),
+    env,
+  )
+  expect(missingHead.status).toBe(404)
+  expect(await missingHead.text()).toBe('')
+  expect(missingHead.headers.get('cache-control')).toBe('no-store')
+  expect(fetchedPath).toBeNull()
+
+  const missingAssetHtml = await worker.fetch(
+    new Request('https://atum.pet/assets/old.js', { headers: { Accept: 'text/html' } }),
+    env,
+  )
+  expect(missingAssetHtml.status).toBe(404)
+  expect(missingAssetHtml.headers.get('cache-control')).toBe('no-store')
+
+  const spaHtml = await worker.fetch(
+    new Request('https://atum.pet/dengar/paw-03?ref=share', {
+      headers: { Accept: 'text/html,application/xhtml+xml' },
+    }),
+    env,
+  )
+  expect(spaHtml.status).toBe(200)
+  expect(spaHtml.headers.get('location')).toBeNull()
+  expect(fetchedPath).toBe('/')
+
+  fetchedPath = null
+  const spaNonHtml = await worker.fetch(
+    new Request('https://atum.pet/belajar', { headers: { Accept: '*/*' } }),
+    env,
+  )
+  expect(spaNonHtml.status).toBe(404)
+
+  const missingDot = await worker.fetch(
+    new Request('https://atum.pet/missing.txt', { headers: { Accept: 'text/html' } }),
+    env,
+  )
+  expect(missingDot.status).toBe(404)
+  expect(fetchedPath).toBeNull()
+})
+
 test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/HTML dan voice-*.bin > 2 MB', async () => {
   const swBuilt = readFileSync('dist/sw.js', 'utf8')
   const swSource = readFileSync('public/sw.js', 'utf8')
@@ -330,7 +403,13 @@ test('dist/sw.js precache memuat index-*.js dan index-*.css serta menolak TEXT/H
     new Response('<html>stale</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
   )
   expect(staleSplitIndexRes.type).toBe('error')
+  const stale404VoiceRes = await dispatchFetch(
+    '/assets/voice-0-old.bin',
+    new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain' } }),
+  )
+  expect(stale404VoiceRes.status).toBe(404)
   expect(posted).toEqual([
+    { type: 'atum:stale-voice-asset' },
     { type: 'atum:stale-voice-asset' },
     { type: 'atum:stale-voice-asset' },
     { type: 'atum:stale-voice-asset' },
@@ -708,6 +787,26 @@ test('audioService: mem-prime HTMLAudioElement blob, fallback saat AudioContext 
       () => (window as unknown as { __staleVoiceEvents: number }).__staleVoiceEvents,
     ),
   ).toBeGreaterThanOrEqual(1)
+
+  // Respons 404 pada voice-*.bin (dari worker.mjs untuk aset hilang) juga memicu atum:stale-voice-asset.
+  const before404 = await page.evaluate(
+    () => (window as unknown as { __staleVoiceEvents: number }).__staleVoiceEvents,
+  )
+  await page.unroute('**/voice-*.bin*')
+  await page.route('**/voice-*.bin*', (route) =>
+    route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not found' }),
+  )
+  await page.evaluate(async () => {
+    await caches.delete('atum-voice-clips-v1')
+    const served = (p: string) => p
+    const { clipRawBytes } = await import(served('/src/services/local/voicePack.ts'))
+    await clipRawBytes('かさ', false)
+  })
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { __staleVoiceEvents: number }).__staleVoiceEvents,
+    ),
+  ).toBeGreaterThan(before404)
 })
 
 test('audioService: membuat ulang AudioContext dan mengklaim ulang audioSession setelah kembali dari aplikasi lain', async ({

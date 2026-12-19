@@ -70,6 +70,7 @@ export function setVoiceIndex(data: VoiceIndex) {
 
 const isHtml = (response: Response) =>
   (response.headers.get('content-type') ?? '').toLowerCase().includes('text/html')
+const isStaleAsset = (response: Response) => response.status === 404 || isHtml(response)
 
 /** Dipicu saat berkas suara berhash (voice-index-*.js / voice-*.bin) dibalas HTML fallback SPA setelah deploy baru. */
 export const STALE_VOICE_ASSET_EVENT = 'atum:stale-voice-asset'
@@ -102,7 +103,7 @@ export function ensureVoiceBuckets(buckets: readonly VoiceBucket[]): Promise<voi
           if (import.meta.env.PROD && url && navigator.onLine !== false) {
             void fetch(url, { method: 'HEAD', cache: 'no-store' })
               .then((response) => {
-                if (isHtml(response)) notifyStaleAsset()
+                if (isStaleAsset(response)) notifyStaleAsset()
               })
               .catch(() => {})
           }
@@ -268,7 +269,7 @@ function loadPack(pack: number): Promise<ArrayBuffer | null> {
     data = url
       ? fetch(url)
           .then(async (response) => {
-            if (isHtml(response)) {
+            if (isStaleAsset(response)) {
               notifyStaleAsset()
               return null
             }
@@ -388,8 +389,8 @@ async function clipBytes(
       const response = await fetch(url, {
         headers: { Range: `bytes=${offset}-${offset + length - 1}` },
       })
-      // Fallback SPA (text/html) setelah deploy baru tidak boleh mematikan Range atau meracuni cache klip.
-      if (isHtml(response)) {
+      // Fallback SPA (text/html) atau 404 setelah deploy baru tidak boleh mematikan Range atau meracuni cache klip.
+      if (isStaleAsset(response)) {
         notifyStaleAsset()
         return null
       }
