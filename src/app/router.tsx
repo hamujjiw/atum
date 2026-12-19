@@ -1,7 +1,5 @@
 import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router'
-import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
 import { BukuPawScreen } from '@/screens/buku/BukuPawScreen'
-import { ListenBookScreen } from '@/screens/buku/ListenBookScreen'
 import { ChatRoute } from '@/screens/chat/ChatRoute'
 import { CafeRoute } from '@/screens/chat/CafeRoute'
 import { CityPicker } from '@/screens/city/CityPicker'
@@ -28,7 +26,6 @@ import { ReviewSession } from '@/screens/review/ReviewSession'
 import { FlashChallenge } from '@/screens/review/FlashChallenge'
 import { StoryRoute } from '@/screens/story/StoryRoute'
 import { Settings } from '@/screens/settings/Settings'
-import { AdminFeedback } from '@/screens/settings/AdminFeedback'
 import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
 import { WordBoard } from '@/screens/words/WordBoard'
@@ -108,16 +105,37 @@ const routes: RouteObject[] = [
       { path: 'feed-atum', element: <FeedAtum /> },
       voiceGate(
         [
-          // Tentang menyebut pengisi suara dari indeks suara.
-          { path: 'tentang', element: <About /> },
-          { path: 'tentang/sumber', element: <AboutSources /> },
-          { path: 'tentang/privasi', element: <AboutPrivacy /> },
+          // Tentang menyebut pengisi suara dari indeks suara; dimuat malas agar tidak membebani render pertama.
+          {
+            path: 'tentang',
+            lazy: async () => ({ Component: (await import('@/screens/about/About')).About }),
+          },
+          {
+            path: 'tentang/sumber',
+            lazy: async () => ({
+              Component: (await import('@/screens/about/About')).AboutSources,
+            }),
+          },
+          {
+            path: 'tentang/privasi',
+            lazy: async () => ({
+              Component: (await import('@/screens/about/About')).AboutPrivacy,
+            }),
+          },
           { path: 'buku-paw', element: <BukuPawScreen /> },
         ],
         CORE_VOICE_BUCKETS,
       ),
-      voiceGate([{ path: 'dengar/:pawId', element: <ListenBookScreen /> }], ({ pawId }) =>
-        bucketsForUnitOrPaw(pawId),
+      voiceGate(
+        [
+          {
+            path: 'dengar/:pawId',
+            lazy: async () => ({
+              Component: (await import('@/screens/buku/ListenBookScreen')).ListenBookScreen,
+            }),
+          },
+        ],
+        ({ pawId }) => bucketsForUnitOrPaw(pawId),
       ),
       // Kenalan dan onboarding tidak memakai indeks suara; sambutan memudar ke sini, jadi jangan ditahan.
       {
@@ -336,11 +354,16 @@ const routes: RouteObject[] = [
           },
           {
             path: 'admin/saran',
-            element: (
-              <RequireAdmin>
-                <AdminFeedback />
-              </RequireAdmin>
-            ),
+            lazy: async () => {
+              const { AdminFeedback } = await import('@/screens/settings/AdminFeedback')
+              return {
+                Component: () => (
+                  <RequireAdmin>
+                    <AdminFeedback />
+                  </RequireAdmin>
+                ),
+              }
+            },
           },
         ],
       },

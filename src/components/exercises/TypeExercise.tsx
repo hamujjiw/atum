@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { pendingKanaPreview, useKanaInput } from '@/hooks/useKanaInput'
+import { useMixedKanaInput, type KanaScriptMode } from '@/hooks/useKanaInput'
 import { useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
@@ -9,6 +9,7 @@ import { AUDIO_FAILED_EVENT } from '@/services/local/audioService'
 import { wordReadingOf } from '@/services/local/contentService'
 import type { TypeQuestion } from '@/domain/content'
 import { t } from '@/strings'
+import { KanaScriptToggle } from './KanaScriptToggle'
 import { ListenButton } from './ListenButton'
 import { Speech } from './Speech'
 import { Utterance } from './Utterance'
@@ -26,6 +27,7 @@ interface TypeExerciseProps {
   annotateSubmitted?: boolean
   /** Jawaban salah di HP pendek dan desktop: sembunyikan petunjuk ketik agar jawaban pengguna tetap terlihat di atas lembar koreksi. */
   reviewingCorrection?: boolean
+  onScriptChange?: (mode: KanaScriptMode) => void
 }
 
 const pronounReadings: Record<string, string> = {
@@ -109,6 +111,7 @@ export function TypeExercise({
   fragment,
   annotateSubmitted = false,
   reviewingCorrection = false,
+  onScriptChange,
 }: TypeExerciseProps) {
   const { audio } = useAid()
   const short = useShortScreen()
@@ -116,11 +119,18 @@ export function TypeExercise({
   const review = reviewingCorrection && (short || desktop) && checked && correct === false
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
-  const katakana = question.script === 'kata'
-  const kanaInput = useKanaInput(onChange, katakana)
-  const preview = checked ? null : pendingKanaPreview(value, katakana)
+  const kana = useMixedKanaInput(value, onChange, {
+    fixedScript: question.script,
+    resetKey: question.id,
+  })
+  const katakana = kana.katakana
+  const preview = checked ? null : kana.preview
   const [audioFailedFor, setAudioFailedFor] = useState<string | null>(null)
   const audioHint = Boolean(question.audioText) && audioFailedFor === question.id
+
+  useEffect(() => {
+    onScriptChange?.(kana.mode)
+  }, [kana.mode, onScriptChange])
 
   useEffect(() => {
     if (!question.audioText) return
@@ -148,7 +158,7 @@ export function TypeExercise({
         .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
     : question.audioText
       ? t.questions.L07Listen
-      : katakana
+      : question.script === 'kata'
         ? t.questions.L07Kata
         : question.script === 'hira'
           ? t.questions.L07Kana
@@ -215,12 +225,18 @@ export function TypeExercise({
               enterKeyHint="done"
               readOnly={checked}
               data-state={checked ? (correct ? 'correct' : 'wrong') : undefined}
-              {...kanaInput}
+              {...kana.inputProps}
             />
           </>
         )}
         {!review && (
-          <div className={styles.chipRow}>
+          <div
+            className={
+              kana.canSwitch && !checked
+                ? `${styles.chipRow} ${styles.chipRowSplit}`
+                : styles.chipRow
+            }
+          >
             {preview ? (
               <span className={styles.kanaPreview} lang="ja" aria-live="polite" data-kana-preview>
                 <span aria-hidden="true">→</span> {preview}
@@ -229,6 +245,14 @@ export function TypeExercise({
               <span className={styles.typeHint}>
                 {katakana ? t.questions.typeHintKata : t.questions.typeHint}
               </span>
+            )}
+            {kana.canSwitch && !checked && (
+              <KanaScriptToggle
+                mode={kana.mode}
+                onChange={kana.setMode}
+                inputRef={input}
+                className={styles.kanaToggleRight}
+              />
             )}
           </div>
         )}

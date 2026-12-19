@@ -1,5 +1,6 @@
-import { useId, type ComponentPropsWithRef, type ReactNode } from 'react'
-import { pendingKanaPreview } from '@/hooks/useKanaInput'
+import { useId, useRef, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { KanaScriptToggle } from '@/components/exercises/KanaScriptToggle'
+import { pendingKanaPreview, type KanaScriptMode } from '@/hooks/useKanaInput'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import type { SceneId } from '@/domain/scene'
 import { cx } from '@/lib/cx'
@@ -50,20 +51,41 @@ export function ChatSituation({ children }: { children: ReactNode }) {
 export function ChatTypingField({
   label,
   hint,
+  scriptMode,
+  onScriptModeChange,
+  preview: explicitPreview,
+  ref,
   ...props
-}: Omit<ComponentPropsWithRef<'input'>, 'id' | 'className'> & { label: string; hint: string }) {
+}: Omit<ComponentPropsWithRef<'input'>, 'id' | 'className'> & {
+  label: string
+  hint: string
+  scriptMode?: KanaScriptMode
+  onScriptModeChange?: (mode: KanaScriptMode) => void
+  preview?: string | null
+}) {
   const id = useId()
   const help = `${id}-help`
+  const innerRef = useRef<HTMLInputElement>(null)
+  const setInputRef = (node: HTMLInputElement | null) => {
+    innerRef.current = node
+    if (typeof ref === 'function') ref(node)
+    else if (ref) ref.current = node
+  }
+  const active = !props.disabled && !props.readOnly
   const preview =
-    typeof props.value === 'string' && !props.disabled && !props.readOnly
-      ? pendingKanaPreview(props.value, false, { preserveKana: true })
-      : null
+    explicitPreview !== undefined
+      ? explicitPreview
+      : typeof props.value === 'string' && active
+        ? pendingKanaPreview(props.value, scriptMode === 'kata', { preserveKana: true })
+        : null
+  const showToggle = Boolean(scriptMode && onScriptModeChange && active)
   return (
     <div className={exerciseStyles.typeField}>
       <label htmlFor={id} className={exerciseStyles.typeLabel}>
         {label}
       </label>
       <input
+        ref={setInputRef}
         id={id}
         aria-describedby={help}
         className={exerciseStyles.typeInput}
@@ -75,16 +97,32 @@ export function ChatTypingField({
         enterKeyHint="send"
         {...props}
       />
-      {preview && (
-        <div className={exerciseStyles.chipRow}>
-          <span
-            className={exerciseStyles.kanaPreview}
-            lang="ja"
-            aria-live="polite"
-            data-kana-preview
-          >
-            <span aria-hidden="true">→</span> {preview}
-          </span>
+      {(preview || showToggle) && (
+        <div
+          className={
+            showToggle
+              ? `${exerciseStyles.chipRow} ${exerciseStyles.chipRowSplit}`
+              : exerciseStyles.chipRow
+          }
+        >
+          {preview && (
+            <span
+              className={exerciseStyles.kanaPreview}
+              lang="ja"
+              aria-live="polite"
+              data-kana-preview
+            >
+              <span aria-hidden="true">→</span> {preview}
+            </span>
+          )}
+          {showToggle && scriptMode && onScriptModeChange && (
+            <KanaScriptToggle
+              mode={scriptMode}
+              onChange={onScriptModeChange}
+              inputRef={innerRef}
+              className={exerciseStyles.kanaToggleRight}
+            />
+          )}
         </div>
       )}
       <span id={help} className="sr-only">

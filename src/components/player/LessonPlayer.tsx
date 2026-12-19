@@ -19,6 +19,7 @@ import { kanaListeningQuestion } from '@/domain/exerciseDisplay'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
+import type { KanaScriptMode } from '@/hooks/useKanaInput'
 import { SpeakerMood } from '@/components/exercises/speakerMood'
 import { Button, Cat, Icon, IconButton, Jp, Modal, ProgressBar } from '@/components/ui'
 import { isChoiceCorrect, isOrderCorrect, isTypedCorrect, orderAnswerText } from '@/domain/answers'
@@ -200,6 +201,10 @@ export function LessonPlayer({
   const [picked, setPicked] = useState<number[]>([])
   const [words, setWords] = useState<string[]>([])
   const [typed, setTyped] = useState('')
+  const typedScriptRef = useRef<KanaScriptMode>('hira')
+  const onTypedScriptChange = useCallback((mode: KanaScriptMode) => {
+    typedScriptRef.current = mode
+  }, [])
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null)
   const [traceSlip, setTraceSlip] = useState(false)
   const [typedGrade, setTypedGrade] = useState<ReturnType<NonNullable<typeof gradeTyped>>>()
@@ -384,7 +389,12 @@ export function LessonPlayer({
     if (isChoiceQuestion(question)) grade(isChoiceCorrect(question, choice))
     else if (question.type === 'L06') grade(isOrderCorrect(question, words))
     else if (question.type === 'L07') {
-      const finalized = toKana(typed, { final: true, katakana: question.script === 'kata' })
+      const finalized = toKana(typed, {
+        final: true,
+        katakana:
+          question.script === 'kata' || (!question.script && typedScriptRef.current === 'kata'),
+        preserveKana: !question.script,
+      })
       if (finalized !== typed) setTyped(finalized)
       const result = gradeTyped?.(question, finalized)
       setTypedGrade(result)
@@ -754,6 +764,7 @@ export function LessonPlayer({
                         reviewingCorrection={reviewingCorrection}
                         value={typed}
                         onChange={setTyped}
+                        onScriptChange={onTypedScriptChange}
                         autoAudio={autoAudio}
                         fragment={typedGrade?.fragment}
                         annotateSubmitted={fixedTeaching}

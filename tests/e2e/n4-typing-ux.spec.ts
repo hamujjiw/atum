@@ -229,6 +229,7 @@ test('kana test: shows placeholder and script hint, and finalizes pending romaji
   }
   await expect(page.getByRole('textbox')).toHaveAttribute('placeholder', PLACEHOLDER)
   await expect(page.getByText(HIRA_HINT, { exact: true })).toBeVisible()
+  await expect(page.locator('[data-kana-toggle]')).toHaveCount(0)
 })
 
 test('exam mode: typed question shows romaji hint and review shows ask prompt', async ({
@@ -773,5 +774,97 @@ test('mobile composition preview, blur recovery, cafe submit, and audio fallback
   const send = page.getByRole('button', { name: 'Kirim pesanan', exact: true })
   await expect(send).toBeEnabled()
   await send.click()
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+})
+
+test('kana script toggle: mixed katakana and hiragana in paw write, exam, and cafe', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const state = linkedAccount()
+  state.progress.lessons[CAFE_LESSON] = {
+    completedAt: Date.now(),
+    sessionsDone: 3,
+    bestAccuracy: 1,
+    timesCompleted: 1,
+    cafePrepared: true,
+  }
+  await seedAccount(page, state)
+
+  // Soal tulis campuran (persis laporan paw-31 turnoff-transfer): テレビをけしてください.
+  const sample = [
+    {
+      id: 'paw-31:turnoff-transfer',
+      type: 'L07',
+      prompt: { id: 'Bilang: “Tolong matikan TV-nya.”' },
+      accept: ['テレビを消してください'],
+      items: ['paw-31:tv'],
+      bare: true,
+    },
+  ]
+  await page.route('**/src/screens/lesson/pawTicket.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `import { gradePawTicketWrite } from '/src/screens/lesson/pawExam.ts'; export { gradePawTicketWrite }; export const pawTicketQuestions = () => ${JSON.stringify(sample)};`,
+    }),
+  )
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/tiket/okayama')
+
+  const toggle = page.locator('[data-kana-toggle]')
+  await expect(toggle).toBeVisible()
+  const hiraBtn = toggle.getByRole('button', { name: 'Hiragana', exact: true })
+  const kataBtn = toggle.getByRole('button', { name: 'Katakana', exact: true })
+  await expect(hiraBtn).toHaveAttribute('aria-pressed', 'true')
+  await expect(kataBtn).toHaveAttribute('aria-pressed', 'false')
+  await expectNoScroll(page, 360, 640)
+  await expectNoScroll(page, 375, 660)
+
+  const input = page.getByRole('textbox')
+  await kataBtn.click()
+  await expect(kataBtn).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByText(KATA_HINT, { exact: true })).toBeVisible()
+  await input.pressSequentially('terebi')
+  await expect(input).toHaveValue('テレビ')
+
+  await hiraBtn.click()
+  await expect(hiraBtn).toHaveAttribute('aria-pressed', 'true')
+  await input.pressSequentially('wokeshitekudasai')
+  await expect(input).toHaveValue('テレビをけしてください')
+
+  // n akhir dalam mode katakana difinalkan sebagai ン saat berganti ke hiragana (bukan ん), dan dhi -> ディ.
+  await input.fill('')
+  await kataBtn.click()
+  await input.pressSequentially('medhia')
+  await expect(input).toHaveValue('メディア')
+  await input.fill('')
+  await input.pressSequentially('ra-men')
+  await expect(input).toHaveValue('ラーメn')
+  await hiraBtn.click()
+  await expect(input).toHaveValue('ラーメン')
+
+  // Kembali ketik jawaban lengkap テレビをけしてください lalu periksa.
+  await input.fill('')
+  await kataBtn.click()
+  await input.pressSequentially('terebi')
+  await hiraBtn.click()
+  await input.pressSequentially('wokeshitekudasai')
+  await expect(input).toHaveValue('テレビをけしてください')
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
+  await expect(toggle).toHaveCount(0)
+
+  // Kafe (/ngobrol/kafe): ketik コーヒー pakai katakana lalu をください pakai hiragana.
+  await page.goto('/ngobrol/kafe')
+  const cafeToggle = page.locator('[data-kana-toggle]')
+  await expect(cafeToggle).toBeVisible()
+  const cafeInput = page.getByRole('textbox')
+  await cafeToggle.getByRole('button', { name: 'Katakana', exact: true }).click()
+  await cafeInput.pressSequentially('ko-hi-')
+  await expect(cafeInput).toHaveValue('コーヒー')
+  await cafeToggle.getByRole('button', { name: 'Hiragana', exact: true }).click()
+  await cafeInput.pressSequentially('wokudasai')
+  await expect(cafeInput).toHaveValue('コーヒーをください')
+  await page.getByRole('button', { name: 'Kirim pesanan', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
 })

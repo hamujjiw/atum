@@ -36,6 +36,7 @@ const BASE: Record<string, string> = {
   to: 'と',
   da: 'だ',
   di: 'ぢ',
+  dhi: 'でぃ',
   du: 'づ',
   de: 'で',
   do: 'ど',
