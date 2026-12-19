@@ -181,12 +181,16 @@ export function Settings() {
               <Segmented<Reason>
                 label={t.focus.settingTitle}
                 value={reason}
+                variant="tight"
                 options={REASONS.map((value) => ({ value, label: t.focus.reasons[value] }))}
                 onChange={(value) => void progressService.setReason(value)}
               />
             </div>
           )}
           <div className={page.row}>
+            <span className={cx(styles.icon, styles.purple)} aria-hidden="true">
+              <Icon name="blocks" size={20} />
+            </span>
             <span className={page.grow}>
               <span>{t.settings.romaji}</span>
             </span>

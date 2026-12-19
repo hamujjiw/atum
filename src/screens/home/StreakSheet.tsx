@@ -52,7 +52,9 @@ export function StreakSheet({ open, onClose }: { open: boolean; onClose: () => v
               <StreakFlame active={streak > 0} size={88} />
             </span>
             <div className={styles.count} role="img" aria-label={t.streak.title(streak)}>
-              <strong className={styles.number}>{streak}</strong>
+              <strong className={cx(styles.number, streak <= 0 && styles.numberOff)}>
+                {streak}
+              </strong>
               <span className={styles.caption}>{t.summary.streakDays}</span>
             </div>
           </div>
