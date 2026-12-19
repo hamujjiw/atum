@@ -24,10 +24,18 @@ import {
   allPawStageExams,
   fukuokaPaws,
   hiroshimaPaws,
+  kobePaws,
+  kyotoPaws,
+  nagoyaPaws,
   okayamaPaws,
+  osakaPaws,
   PAW_CITY_EXAM,
   PAW_HIROSHIMA_EXAM,
+  PAW_KOBE_EXAM,
+  PAW_KYOTO_EXAM,
+  PAW_NAGOYA_EXAM,
   PAW_OKAYAMA_EXAM,
+  PAW_OSAKA_EXAM,
   PAWS_PER_STAGE,
 } from '@/domain/pawMap'
 import { contentService } from '@/services'
@@ -414,6 +422,22 @@ export const pawExams: Record<string, ExamContent> = Object.fromEntries(
     cityExam(
       PAW_OKAYAMA_EXAM,
       okayamaPaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_KOBE_EXAM,
+      kobePaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_OSAKA_EXAM,
+      osakaPaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_KYOTO_EXAM,
+      kyotoPaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_NAGOYA_EXAM,
+      nagoyaPaws.map((paw) => paw.id),
     ),
     ...allPawStageExams.map(stageExam),
   ].map((exam) => [exam.id, exam]),

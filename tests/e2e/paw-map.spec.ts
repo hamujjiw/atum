@@ -12,7 +12,12 @@ import {
   pawsOfCity,
   pawStageExams,
 } from '../../src/domain/pawMap.ts'
-import { cityPlacementOutcome, placementReach } from '../../src/domain/cityPlacement.ts'
+import {
+  cityPlacementOutcome,
+  firstOpenPlacementIndex,
+  placementCities,
+  placementReach,
+} from '../../src/domain/cityPlacement.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import { initialState } from '../../src/services/local/store.ts'
 import { play01, teach01 } from './paw01Play.ts'
@@ -227,8 +232,17 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
               : question.id,
         ),
       }))
+      const liveCities = [
+        'fukuoka',
+        'hiroshima',
+        'okayama',
+        'kobe',
+        'osaka',
+        'kyoto',
+        'nagoya',
+      ] as const
       const expected = Object.fromEntries(
-        (['fukuoka', 'hiroshima', 'okayama'] as const).map((city) => {
+        liveCities.map((city) => {
           const paws = pawsOfCity(city) as { id: string }[]
           let kanjiGroups = 0
           for (let i = 0; i < paws.length; i += PAWS_PER_STAGE) {
@@ -253,13 +267,20 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
       '/src/domain/paw02.ts',
     ],
   )
-  // Satu bank per tahap Fukuoka, Hiroshima, dan Okayama, ditambah ujian kota masing-masing.
+  // Satu bank per tahap ditambah ujian kota untuk seluruh 7 kota rilis (keputusan pemilik 19 Des 2026: paket 1+2).
+  const liveCities = [
+    'fukuoka',
+    'hiroshima',
+    'okayama',
+    'kobe',
+    'osaka',
+    'kyoto',
+    'nagoya',
+  ] as const
   expect(banks.map((bank) => bank.id).sort()).toEqual(
     [
       ...allPawStageExams.map(({ id }) => id),
-      'paw-fukuoka-ujian',
-      'paw-hiroshima-ujian',
-      'paw-okayama-ujian',
+      ...liveCities.map((city) => `paw-${city}-ujian`),
     ].sort(),
   )
   for (const bank of banks) {
@@ -267,7 +288,7 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
     expect(bank.bare, bank.id).toBeGreaterThan(0)
     expect(new Set(bank.texts).size, bank.id).toBe(bank.size)
   }
-  for (const city of ['fukuoka', 'hiroshima', 'okayama'] as const) {
+  for (const city of liveCities) {
     expect(expected[city]!.paws, city).toBe(24)
     expect(banks.find((bank) => bank.id === `paw-${city}-ujian`)?.size, city).toBe(
       expected[city]!.size,
@@ -376,6 +397,27 @@ test('tes penempatan: Paw terbuka sampai sebelum kelompok pertama yang banyak sa
   expect(partial.skippedUnitIds).toHaveLength(28)
   expect(cityPlacementOutcome(0, true, 0).startUnit).toBe('paw-25')
   expect(cityPlacementOutcome(0, false, 24).startUnit).toBe('paw-24')
+  // Keputusan pemilik 19 Desember 2026 (Paket 1): semua 7 kota aktif (N5..N3) masuk tes penempatan; N2 tetap terkunci.
+  expect(placementCities.map((c) => c.id)).toEqual([
+    'fukuoka',
+    'hiroshima',
+    'okayama',
+    'kobe',
+    'osaka',
+    'kyoto',
+    'nagoya',
+  ])
+  expect(cityPlacementOutcome(2, true, 0)).toMatchObject({
+    startUnit: 'paw-73',
+    arrivePath: '/pelajaran/paw-73',
+  })
+  expect(cityPlacementOutcome(3, true, 0).startUnit).toBe('paw-97')
+  const finishAll = cityPlacementOutcome(6, true, 0)
+  expect(finishAll).toMatchObject({ startUnit: 'paw-168', arrivePath: '/belajar' })
+  expect(finishAll.skippedUnitIds).toHaveLength(168)
+  expect(firstOpenPlacementIndex(() => false)).toBe(0)
+  expect(firstOpenPlacementIndex((id) => Number(id.slice(4)) <= 24)).toBe(1)
+  expect(firstOpenPlacementIndex((id) => Number(id.slice(4)) <= 168)).toBe(-1)
 })
 
 test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () => {

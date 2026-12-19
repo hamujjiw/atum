@@ -2,7 +2,11 @@ import { HIDDEN_CITIES } from './city'
 import {
   PAW_CITY_EXAM,
   PAW_HIROSHIMA_EXAM,
+  PAW_KOBE_EXAM,
+  PAW_KYOTO_EXAM,
+  PAW_NAGOYA_EXAM,
   PAW_OKAYAMA_EXAM,
+  PAW_OSAKA_EXAM,
   PAWS_PER_STAGE,
   pawsOfCity,
 } from './pawMap'
@@ -12,7 +16,18 @@ export const placementCities = [
   { id: 'fukuoka', name: 'Fukuoka', exam: PAW_CITY_EXAM, level: 'earlyN5' as const },
   { id: 'hiroshima', name: 'Hiroshima', exam: PAW_HIROSHIMA_EXAM, level: 'N5' as const },
   { id: 'okayama', name: 'Okayama', exam: PAW_OKAYAMA_EXAM, level: 'earlyN4' as const },
+  { id: 'kobe', name: 'Kobe', exam: PAW_KOBE_EXAM, level: 'N4' as const },
+  { id: 'osaka', name: 'Osaka', exam: PAW_OSAKA_EXAM, level: 'earlyN3' as const },
+  { id: 'kyoto', name: 'Kyoto', exam: PAW_KYOTO_EXAM, level: 'midN3' as const },
+  { id: 'nagoya', name: 'Nagoya', exam: PAW_NAGOYA_EXAM, level: 'N3' as const },
 ].filter((city) => !HIDDEN_CITIES.includes(city.id))
+
+/** Indeks kota penempatan pertama yang belum tuntas seluruh Paw-nya, atau -1 bila semua kota aktif sudah selesai. */
+export function firstOpenPlacementIndex(isPawDone: (pawId: string) => boolean): number {
+  return placementCities.findIndex((entry) =>
+    pawsOfCity(entry.id).some((paw) => !isPawDone(paw.id)),
+  )
+}
 
 /** Salah sebanyak ini di satu kelompok Paw menghentikan Paw yang dibuka tes penempatan. */
 export const PLACEMENT_GROUP_MISTAKES = 2
