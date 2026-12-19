@@ -257,7 +257,7 @@ const toKanjiNum = (raw: string) => {
 
 const COUNTER_DIGITS = /([1-9]\d?)(?=[時分日人円月年歳個枚本冊杯回番階台匹頭軒着足組通])/gu
 const MOTION_VERB =
-  '(?:いく|行く|いきます|行きます|いきません|行きません|いきました|行きました|いきたい|行きたい|いった|行った|いって|行って|くる|来る|きます|きません|きました|きませんでした|来ま|きた|来た|かえる|帰る|かえり|帰り|かえっ|帰っ)'
+  '(?:いく|行く|いきます|行きます|いきません|行きません|いきました|行きました|いきたい|行きたい|いきたが|行きたが|いった|行った|いって|行って|くる|来る|きます|きません|きました|きませんでした|来ま|きた|来た|かえる|帰る|かえり|帰り|かえっ|帰っ)'
 const HE_MOTION = new RegExp(`へ(?=${MOTION_VERB})`, 'gu')
 const NI_MOTION = new RegExp(`([^には])に(?=${MOTION_VERB})`, 'gu')
 const PURPOSE_STEMS = [
@@ -299,9 +299,14 @@ const POLITE_NEG_GROUPS: readonly (readonly string[])[] = [
   ['ではありません', 'じゃありません', 'ではないです', 'じゃないです'],
 ]
 const FIRST_PERSON_PREFIX = /^(?:わたし|私|ぼく|僕)は(.+)$/u
-const TIME_LEAD_WA =
-  /^(きょう|今日|あした|明日|きのう|昨日|こんしゅう|今週|らいしゅう|来週|せんしゅう|先週|まいにち|毎日|まいあさ|毎朝|まいばん|毎晩|らいねん|来年|きょねん|去年|ことし|今年)は(.+)$/u
-const BOUND_TIME_FOLLOW = /^(?:まで|から|の|に|も|より|じゅう|中)/u
+const TIME_TOKEN =
+  '(?:きょう|今日|あした|明日|きのう|昨日|こんしゅう|今週|らいしゅう|来週|せんしゅう|先週|まいにち|毎日|まいあさ|毎朝|まいばん|毎晩|らいねん|来年|きょねん|去年|ことし|今年)'
+const TIME_LEAD_WA = new RegExp(`^(${TIME_TOKEN})は(.+)$`, 'u')
+const ACCEPT_STANDALONE_TIME = new RegExp(
+  `^\\^(?:\\(\\?:\\(\\?:[^)]+\\)は\\)\\?)?(?:\\(\\?:${TIME_TOKEN}(?:\\|${TIME_TOKEN})*\\)|${TIME_TOKEN})(?!は|まで|から|の|に|も|より|中|じゅう(?!じ|時))`,
+  'u',
+)
+const BOUND_TIME_FOLLOW = /^(?:まで|から|の|に|も|より|中|じゅう(?!じ|時))/u
 const FIRST_PERSON_PROMPT_ID = /(?:^|[“"])Saya (?!dan\b|punya\b)/i
 const FIRST_PERSON_PROMPT_EN = /(?:^|[“"])I(?:'m|'ve|'d|'ll|\s)/i
 const TOPIC_TARGETS = new Set(['wa', 'topic', 'self', 'ha', 'mo'])
@@ -394,13 +399,15 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
     })
   }
 
-  expand((item) => {
-    const match = TIME_LEAD_WA.exec(item)
-    if (match?.[1] && match[2] && !BOUND_TIME_FOLLOW.test(match[2])) {
-      return [`${match[1]}${match[2]}`]
-    }
-    return []
-  })
+  if (question.accept.some((source) => ACCEPT_STANDALONE_TIME.test(source))) {
+    expand((item) => {
+      const match = TIME_LEAD_WA.exec(item)
+      if (match?.[1] && match[2] && !BOUND_TIME_FOLLOW.test(match[2])) {
+        return [`${match[1]}${match[2]}`]
+      }
+      return []
+    })
+  }
 
   return forms
 }

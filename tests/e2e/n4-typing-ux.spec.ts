@@ -1,3 +1,4 @@
+import paw13 from '../../content/paw-13.json' with { type: 'json' }
 import paw17 from '../../content/paw-17.json' with { type: 'json' }
 import paw25 from '../../content/paw-25.json' with { type: 'json' }
 import paw28 from '../../content/paw-28.json' with { type: 'json' }
@@ -6,11 +7,13 @@ import paw39 from '../../content/paw-39.json' with { type: 'json' }
 import paw43 from '../../content/paw-43.json' with { type: 'json' }
 import paw49 from '../../content/paw-49.json' with { type: 'json' }
 import paw66 from '../../content/paw-66.json' with { type: 'json' }
+import paw93 from '../../content/paw-93.json' with { type: 'json' }
 import paw98 from '../../content/paw-98.json' with { type: 'json' }
 import paw100 from '../../content/paw-100.json' with { type: 'json' }
 import paw102 from '../../content/paw-102.json' with { type: 'json' }
 import paw104 from '../../content/paw-104.json' with { type: 'json' }
 import paw105 from '../../content/paw-105.json' with { type: 'json' }
+import paw121 from '../../content/paw-121.json' with { type: 'json' }
 import paw135 from '../../content/paw-135.json' with { type: 'json' }
 import { CAFE_LESSON } from '../../src/domain/cafe.ts'
 import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
@@ -461,6 +464,20 @@ test('paw-25 and paw-43 write grading accept natural variations and wrapping quo
     expect(gradeCoursePawWrite(paw102Wake, politeNeg), politeNeg).toBe('correct')
   }
   expect(gradeCoursePawWrite(paw102Wake, 'ブランドのかばんが好きなわけじゃない')).toBe('pattern')
+
+  // Guard きょうと vs きょうはと, じゅうじ setelah 毎晩は, dan 行きたがっています dengan に.
+  const paw121Kyoto = findWrite(paw121, 's1-write-1')!
+  expect(gradeCoursePawWrite(paw121Kyoto, 'きょうとにきてはじめてまいこをみました')).toBe('correct')
+  expect(gradeCoursePawWrite(paw121Kyoto, 'きょうはとにきてはじめてまいこをみました')).toBe(
+    'pattern',
+  )
+
+  const paw13Bed = findWrite(paw13, 'freq-guided')!
+  expect(gradeCoursePawWrite(paw13Bed, '毎晩は十時に寝ます')).toBe('correct')
+  expect(gradeCoursePawWrite(paw13Bed, '毎晩はじゅうじに寝ます')).toBe('correct')
+
+  const paw93Kitano = findWrite(paw93, 's3-write-ikitagaru')!
+  expect(gradeCoursePawWrite(paw93Kitano, '妹は北野に行きたがっています')).toBe('correct')
 
   for (const good of [
     '明日やたいへ行く？',
