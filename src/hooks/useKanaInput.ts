@@ -94,15 +94,21 @@ export function useKanaInput(
 export function useMixedKanaInput(
   value: string,
   onChange: (value: string) => void,
-  options: { fixedScript?: KanaScriptMode; resetKey?: string | number } = {},
+  options: {
+    fixedScript?: KanaScriptMode
+    resetKey?: string | number
+    mode?: KanaScriptMode
+    onModeChange?: (mode: KanaScriptMode) => void
+  } = {},
 ) {
-  const { fixedScript, resetKey } = options
+  const { fixedScript, resetKey, mode: controlledMode, onModeChange } = options
   const [picked, setPicked] = useState<{
     key: string | number | undefined
     mode: KanaScriptMode
   }>({ key: resetKey, mode: 'hira' })
   const composingRef = useRef(false)
-  const mode: KanaScriptMode = fixedScript ?? (picked.key === resetKey ? picked.mode : 'hira')
+  const mode: KanaScriptMode =
+    fixedScript ?? controlledMode ?? (picked.key === resetKey ? picked.mode : 'hira')
   const katakana = mode === 'kata'
   const preserveKana = !fixedScript
   const inputProps = useKanaInput(onChange, katakana, { preserveKana, composingRef })
@@ -113,7 +119,8 @@ export function useMixedKanaInput(
     composingRef.current = false
     const finalized = toKana(value, { final: true, katakana, preserveKana: true })
     if (finalized !== value) onChange(finalized)
-    setPicked({ key: resetKey, mode: next })
+    if (onModeChange) onModeChange(next)
+    else setPicked({ key: resetKey, mode: next })
   }
 
   return {

@@ -279,6 +279,19 @@ test('exam mode: typed question shows romaji hint and review shows ask prompt', 
   await expect(page.getByText(HIRA_HINT, { exact: true })).toBeVisible()
   await expectNoScroll(page, 360, 640)
   await expectNoScroll(page, 375, 660)
+  // Regresi: kembali dari tinjauan bagian menjaga mode katakana dan memfinalkan ペn menjadi ペン (bukan ペん).
+  const examToggle = page.locator('[data-kana-toggle]')
+  await examToggle.getByRole('button', { name: 'Katakana', exact: true }).click()
+  await input.pressSequentially('pen')
+  await expect(input).toHaveValue('ペn')
+  await page.getByRole('button', { name: 'Cek bagian', exact: true }).first().click()
+  await page.getByRole('button', { name: /Kembali ke soal/ }).click()
+  await expect(examToggle.getByRole('button', { name: 'Katakana', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await examToggle.getByRole('button', { name: 'Hiragana', exact: true }).click()
+  await expect(input).toHaveValue('ペン')
   await input.fill('xyz')
   await page.getByRole('button', { name: 'Cek bagian', exact: true }).first().click()
   await page.getByRole('button', { name: 'Selesaikan bagian', exact: true }).click()

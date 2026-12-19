@@ -24,7 +24,8 @@ import {
 } from '@/domain/examMode'
 import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import { allMapPaws } from '@/domain/pawMap'
-import { useMixedKanaInput } from '@/hooks/useKanaInput'
+import { toKana } from '@/domain/romaji'
+import { useMixedKanaInput, type KanaScriptMode } from '@/hooks/useKanaInput'
 import { KanaScriptToggle } from '@/components/exercises/KanaScriptToggle'
 import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
@@ -220,13 +221,21 @@ function TypedAnswer({
   questionId,
   value,
   onChange,
+  scriptMode,
+  onScriptModeChange,
 }: {
   questionId: string
   value: string
   onChange: (value: string) => void
+  scriptMode: KanaScriptMode
+  onScriptModeChange: (mode: KanaScriptMode) => void
 }) {
   const inputRef = useRef<HTMLInputElement>(null)
-  const kana = useMixedKanaInput(value, onChange, { resetKey: questionId })
+  const kana = useMixedKanaInput(value, onChange, {
+    resetKey: questionId,
+    mode: scriptMode,
+    onModeChange: onScriptModeChange,
+  })
   const preview = kana.preview
   return (
     <div className={styles.typedWrap}>
@@ -290,6 +299,7 @@ export function ExamMode({
   const [leaving, setLeaving] = useState(false)
   const [timedOut, setTimedOut] = useState(false)
   const [scores, setScores] = useState<SectionScore[]>([])
+  const [typedScripts, setTypedScripts] = useState<Record<string, KanaScriptMode>>({})
   const [review, setReview] = useState(false)
   const [counting, setCounting] = useState(false)
   const { desktop } = useViewport()
@@ -342,9 +352,22 @@ export function ExamMode({
       return
     }
     finishedRef.current = true
-    const result = sections.map((entry, index) =>
-      scoreSection(entry, (index === part && latest ? latest : runs[index]!).answers),
-    )
+    const finalizeAnswers = (entry: ExamSection, raw: readonly (number | string | null)[]) =>
+      raw.map((ans, at) => {
+        const q = entry.questions[at]
+        if (typeof ans !== 'string' || !q) return ans
+        return toKana(ans, {
+          final: true,
+          katakana: typedScripts[q.id] === 'kata',
+          preserveKana: true,
+        })
+      })
+    const finalRuns = runs.map((entryRun, index) => {
+      const base = index === part && latest ? latest : entryRun
+      return { ...base, answers: finalizeAnswers(sections[index]!, base.answers) }
+    })
+    setRuns(finalRuns)
+    const result = sections.map((entry, index) => scoreSection(entry, finalRuns[index]!.answers))
     setScores(result)
     setPhase({ kind: 'result' })
     const answers = sections.flatMap((entry, index) =>
@@ -353,10 +376,7 @@ export function ExamMode({
           ? [
               {
                 itemIds: item.items,
-                correct: isRight(
-                  item,
-                  (index === part && latest ? latest : runs[index]!).answers[at] ?? null,
-                ),
+                correct: isRight(item, finalRuns[index]!.answers[at] ?? null),
               },
             ]
           : [],
@@ -365,10 +385,7 @@ export function ExamMode({
     const results = sections.flatMap((entry, index) =>
       entry.questions.map((question, at) => ({
         question,
-        correct: isRight(
-          question,
-          (index === part && latest ? latest : runs[index]!).answers[at] ?? null,
-        ),
+        correct: isRight(question, finalRuns[index]!.answers[at] ?? null),
       })),
     )
     onFinished?.(result, answers, results)
@@ -678,6 +695,10 @@ export function ExamMode({
               typeof run.answers[run.index] === 'string' ? (run.answers[run.index] as string) : ''
             }
             onChange={(value) => update(choose(run, value))}
+            scriptMode={typedScripts[question.id] ?? 'hira'}
+            onScriptModeChange={(next) =>
+              setTypedScripts((prev) => ({ ...prev, [question.id]: next }))
+            }
           />
         ) : (
           <div
