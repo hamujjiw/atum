@@ -203,7 +203,11 @@ export function EventPage() {
             {progress.unlocked &&
               (isWearing ? (
                 <div className={styles.unlockActions}>
-                  <Button block variant="secondary" onClick={() => void navigate('/lemari?tab=event')}>
+                  <Button
+                    block
+                    variant="secondary"
+                    onClick={() => void navigate('/lemari?tab=event')}
+                  >
                     {copy.wearing} · {copy.viewCloset}
                   </Button>
                 </div>

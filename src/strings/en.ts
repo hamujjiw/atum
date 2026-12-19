@@ -2775,8 +2775,7 @@ export const t: Strings = {
   },
 
   event: {
-    buttonLabel: (points: number, target: number) =>
-      `Event, ${points} of ${target} stamps`,
+    buttonLabel: (points: number, target: number) => `Event, ${points} of ${target} stamps`,
     buttonNew: ', new missions today',
     gained: (gained: number, points: number, target: number) =>
       `+${gained} event stamp${gained === 1 ? '' : 's'} · ${points}/${target}`,

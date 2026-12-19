@@ -2804,8 +2804,7 @@ export const t = {
   },
 
   event: {
-    buttonLabel: (points: number, target: number) =>
-      `Event, ${points} dari ${target} cap`,
+    buttonLabel: (points: number, target: number) => `Event, ${points} dari ${target} cap`,
     buttonNew: ', ada misi baru hari ini',
     gained: (gained: number, points: number, target: number) =>
       `+${gained} cap event · ${points}/${target}`,

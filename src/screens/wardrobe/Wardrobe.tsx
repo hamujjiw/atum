@@ -201,10 +201,7 @@ export function Wardrobe() {
     [],
   )
 
-  const eventSets = useMemo(
-    () => visibleEventSets(closet, eventToday),
-    [closet, eventToday],
-  )
+  const eventSets = useMemo(() => visibleEventSets(closet, eventToday), [closet, eventToday])
   const selected = preview ? CATALOG.find((entry) => entry.id === preview) : undefined
   const selectedLocked = Boolean(selected && !owned[selected.id] && !inShop(selected, cities))
   const price = selected ? priceOf(selected) : 0
@@ -542,8 +539,10 @@ export function Wardrobe() {
                           className={styles.eventStripFill}
                           style={{
                             width: `${Math.round(
-                              Math.max(0, Math.min(1, evProgress.points / Math.max(1, evProgress.target))) *
-                                100,
+                              Math.max(
+                                0,
+                                Math.min(1, evProgress.points / Math.max(1, evProgress.target)),
+                              ) * 100,
                             )}%`,
                           }}
                         />

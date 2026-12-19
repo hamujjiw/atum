@@ -71,7 +71,7 @@ interface EventThemeCopy {
 
 const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
   'santa-2026': {
-    titlePrefix: 'Event Desember',
+    titlePrefix: 'Event',
     titleJp: 'そりサンタ',
     until: 'Sampai 31 Des',
     untilShort: '31 Des',
@@ -98,7 +98,7 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
 
 const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
   'santa-2026': {
-    titlePrefix: 'December Event',
+    titlePrefix: 'Event',
     titleJp: 'そりサンタ',
     until: 'Until Dec 31',
     untilShort: 'Dec 31',
