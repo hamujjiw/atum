@@ -20,6 +20,8 @@ interface EventCopy {
   wearNow: string
   wearing: string
   close: string
+  statusDone: string
+  statusTodo: string
   taskShort: Record<EventTaskId, string>
   taskFull: Record<EventTaskId, string>
 }
@@ -43,6 +45,8 @@ const ID: EventCopy = {
   wearNow: 'Pakai sekarang',
   wearing: 'Sedang dipakai',
   close: 'Mengerti',
+  statusDone: 'selesai',
+  statusTodo: 'belum selesai',
   taskShort: {
     sesi: 'Sesi baru',
     target: 'Target',
@@ -74,6 +78,8 @@ const EN: EventCopy = {
   wearNow: 'Wear now',
   wearing: 'Currently worn',
   close: 'Got it',
+  statusDone: 'completed',
+  statusTodo: 'not completed',
   taskShort: {
     sesi: 'New lesson',
     target: 'Daily goal',

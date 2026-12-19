@@ -413,8 +413,16 @@ export const progressService: ProgressService = {
     store.setState((state) => {
       const kana = kanaProgress(state.progress.kana)
       if (kana.marksLesson) return state
+      const now = Date.now()
+      let user = state.user
+      if (user) {
+        const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
+        const awarded = awardEventTasks(closetNow, ['sesi'], localDate(now), now).closet
+        if (awarded !== closetNow || !user.closet) user = { ...user, closet: awarded }
+      }
       return {
         ...state,
+        user,
         progress: {
           ...state.progress,
           kana: { ...kana, marksLesson: true },

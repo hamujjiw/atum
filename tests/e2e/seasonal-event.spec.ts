@@ -384,12 +384,18 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     await expect(sheet).toBeVisible()
     await expect(sheet).toContainText('Sampai 11 Jan')
     await expect(sheet).toContainText('Set ini balik lagi tiap Tahun Baru.')
+    await expect(sheet.locator('li').first()).toContainText('belum selesai')
     await expect(eventBtn).not.toHaveAttribute('data-event-new', 'true')
     await page.getByRole('button', { name: 'Mengerti', exact: true }).click()
     await page.reload()
     await expect(page.locator('[data-tour="event"]')).not.toHaveAttribute('data-event-new', 'true')
 
-    // Desktop rail menampilkan varian rail dan menyembunyikan varian atas Belajar.
+    // Tablet (1024-1279 px) menyembunyikan rail, jadi varian atas Belajar tetap tampil di 1100 px.
+    await page.setViewportSize({ width: 1100, height: 800 })
+    await expect(page.locator('[data-event-banner="home"]')).toBeVisible()
+    await expect(page.locator('aside [data-event-banner="rail"]')).toBeHidden()
+
+    // Desktop (>= 1280 px) menampilkan varian rail dan menyembunyikan varian atas Belajar.
     await page.setViewportSize({ width: 1280, height: 800 })
     await expect(page.locator('[data-event-banner="home"]')).toBeHidden()
     await expect(page.locator('aside [data-event-banner="rail"]')).toBeVisible()
@@ -457,5 +463,44 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     await expect(page.locator('[data-event-summary]')).toContainText('Set Boneka Salju terbuka!')
     await expect(page.getByRole('heading', { name: 'Set baru!', exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Pakai sekarang', exact: true })).toBeVisible()
+
+    // completeMarksLesson memberi poin sesi saat pertama kali selesai di masa event, tidak saat diulang atau di luar event.
+    const marksIn = await page.evaluate(async (ts) => {
+      const load = (p: string) => import(/* @vite-ignore */ p)
+      const { progressService } = await load('/src/services/local/progressService.ts')
+      const { store } = await load('/src/services/local/store.ts')
+      const { kanaProgress: kp } = await load('/src/domain/kanaGate.ts')
+      const cur = store.getState()
+      store.replace({
+        ...cur,
+        progress: { ...cur.progress, kana: kp() },
+        user: { ...cur.user!, closet: { ...cur.user!.closet!, claims: {}, owned: {} } },
+      })
+      progressService.completeMarksLesson()
+      const first = { ...(store.getState().user?.closet?.claims ?? {}) }
+      progressService.completeMarksLesson()
+      const replay = { ...(store.getState().user?.closet?.claims ?? {}) }
+      return { first, replay, ts }
+    }, active)
+    expect(marksIn.first['ev:oshogatsu2027:sesi:2026-12-29']).toBe(1)
+    expect(marksIn.replay).toEqual(marksIn.first)
+
+    const outside = Date.parse('2027-01-12T10:00:00Z')
+    await page.clock.setFixedTime(outside)
+    const marksOut = await page.evaluate(async () => {
+      const load = (p: string) => import(/* @vite-ignore */ p)
+      const { progressService } = await load('/src/services/local/progressService.ts')
+      const { store } = await load('/src/services/local/store.ts')
+      const { kanaProgress: kp } = await load('/src/domain/kanaGate.ts')
+      const cur = store.getState()
+      store.replace({
+        ...cur,
+        progress: { ...cur.progress, kana: kp() },
+        user: { ...cur.user!, closet: { ...cur.user!.closet!, claims: {}, owned: {} } },
+      })
+      progressService.completeMarksLesson()
+      return store.getState().user?.closet?.claims ?? {}
+    })
+    expect(Object.keys(marksOut)).toEqual([])
   })
 })

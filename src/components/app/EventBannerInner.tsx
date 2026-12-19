@@ -119,15 +119,18 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
         </div>
         <Icon name="chevronRight" size={16} className={styles.chevron} />
       </div>
-      <div className={cx(styles.tasks, variant === 'rail' && styles.tasksRail)} aria-hidden="true">
+      <div className={cx(styles.tasks, variant === 'rail' && styles.tasksRail)}>
         {EVENT_TASKS.map((task) => {
           const done = progress.todayTasks[task]
           return (
             <span key={task} className={cx(styles.task, done && styles.taskDone)}>
-              <span className={styles.checkMark}>
+              <span className={styles.checkMark} aria-hidden="true">
                 {done && <Icon name="check" size={11} strokeWidth={3.2} />}
               </span>
-              <span className={styles.taskLabel}>{copy.taskShort[task]}</span>
+              <span className={styles.taskLabel}>
+                {copy.taskShort[task]}
+                <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
+              </span>
             </span>
           )
         })}

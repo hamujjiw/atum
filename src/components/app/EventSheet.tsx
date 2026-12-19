@@ -101,7 +101,10 @@ export function EventSheet({
                   <span className={styles.check} aria-hidden="true">
                     {done && <Icon name="check" size={14} strokeWidth={3} />}
                   </span>
-                  <span className={styles.itemText}>{copy.taskFull[task]}</span>
+                  <span className={styles.itemText}>
+                    {copy.taskFull[task]}
+                    <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
+                  </span>
                   <span className={styles.point}>+1</span>
                 </li>
               )
