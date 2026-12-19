@@ -32,10 +32,41 @@
     <title>atum</title>
     <!-- Jika isi skrip inline di bawah diubah, perbarui hash CSP sha256 di public/_headers. -->
     <script>
-      // Tema tersimpan dipasang sebelum aplikasi dimuat supaya pilihan Gelap atau Ikuti HP tidak berkedip terang.
-      // Bawaan tetap terang; kuncinya sama dengan store (src/services/local/store.ts).
+      // Baca state lokal sekali untuk dua kebutuhan pra-muat: tema gelap/sistem dan penjaga host bertitik belakang.
+      // Bawaan tema tetap terang; kuncinya sama dengan store (src/services/local/store.ts).
+      var savedState = null
       try {
-        var theme = JSON.parse(localStorage.getItem('atum:v1') || 'null').user.settings.theme
+        savedState = JSON.parse(localStorage.getItem('atum:v1') || 'null')
+      } catch (error) {
+        // Belum ada data atau penyimpanan diblokir.
+      }
+      // Alihkan host bertitik belakang FQDN (misalnya atum.pet. -> atum.pet) sebelum aplikasi dimuat
+      // agar origin browser, localStorage, sesi akun, dan callback OAuth tidak terpecah.
+      // Kecualikan origin yang sudah menyimpan sesi lokal (tamu maupun akun masuk di origin bertitik)
+      // agar progres dan sesi tidak terputus sebelum pengguna keluar.
+      try {
+        var hasLocalSession = Boolean(savedState && savedState.user)
+        if (
+          !hasLocalSession &&
+          (location.protocol === 'http:' || location.protocol === 'https:') &&
+          location.hostname.slice(-1) === '.'
+        ) {
+          var cleanHost = location.hostname.replace(/\.+$/, '')
+          if (cleanHost) {
+            var nextUrl = new URL(location.href)
+            nextUrl.hostname = cleanHost
+            if (nextUrl.href !== location.href) location.replace(nextUrl.href)
+          }
+        }
+      } catch (error) {
+        // Abaikan bila URL tidak valid atau pengalihan diblokir browser.
+      }
+      try {
+        var theme =
+          savedState &&
+          savedState.user &&
+          savedState.user.settings &&
+          savedState.user.settings.theme
         if (theme === 'dark') document.documentElement.dataset.theme = 'dark'
         else if (theme === 'system') delete document.documentElement.dataset.theme
       } catch (error) {

@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { scheduleStaleVoiceReload } from './lib/staleVoiceReload'
 import { isDashboardHost } from './domain/adminDashboardHost'
+import { hasLocalOriginSession, stripTrailingDotUrl } from './domain/canonicalHost'
 import { initInstallPrompt } from './hooks/useInstallPrompt'
 import '@fontsource/plus-jakarta-sans/latin-600.css'
 import '@fontsource/plus-jakarta-sans/latin-700.css'
@@ -12,7 +13,25 @@ import './styles/global.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemen #root tidak ditemukan')
-if (!import.meta.env.VITE_MEMORY_ROUTER) {
+const hasSessionOnDottedOrigin = (() => {
+  try {
+    return hasLocalOriginSession(localStorage.getItem('atum:v1'))
+  } catch {
+    return false
+  }
+})()
+const canonicalHref =
+  !import.meta.env.VITE_MEMORY_ROUTER && !hasSessionOnDottedOrigin
+    ? stripTrailingDotUrl(location.href)
+    : null
+if (canonicalHref) {
+  try {
+    location.replace(canonicalHref)
+  } catch {
+    // Abaikan bila pengalihan diblokir lingkungan uji.
+  }
+}
+if (!canonicalHref && !import.meta.env.VITE_MEMORY_ROUTER) {
   try {
     const current = new URL(location.href)
     if (current.searchParams.has('_r')) {
@@ -23,7 +42,7 @@ if (!import.meta.env.VITE_MEMORY_ROUTER) {
     // Abaikan bila history.replaceState diblokir browser.
   }
 }
-if (!isDashboardHost()) initInstallPrompt()
+if (!canonicalHref && !isDashboardHost()) initInstallPrompt()
 
 const RELOAD_KEY = 'atum:reload-after-deploy'
 const APP_CACHE_RE = /^atum-v\d+(?:-|$)|^atum-runtime-v\d+$/
@@ -207,7 +226,12 @@ function showBootRetry(container: HTMLElement, error: unknown) {
 
 // Service worker hanya di build produksi biasa: tidak di npm run dev dan tidak di pratinjau artifact (router memori),
 // yang tidak punya alamat situs sendiri.
-if (import.meta.env.PROD && !import.meta.env.VITE_MEMORY_ROUTER && 'serviceWorker' in navigator) {
+if (
+  !canonicalHref &&
+  import.meta.env.PROD &&
+  !import.meta.env.VITE_MEMORY_ROUTER &&
+  'serviceWorker' in navigator
+) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {})
   })
@@ -241,23 +265,25 @@ if (import.meta.env.PROD) {
 // Render pertama hanya menunggu kode aplikasi. Indeks suara (sekitar 1,7 MB) mulai diambil setelah render pertama
 // supaya tidak berebut jaringan dengan bundel aplikasi saat layar pembuka tampil.
 // scripts/check-first-load.mjs menjaga muatan sebelum render pertama tetap di bawah batas.
-try {
-  const { default: Entry } = await (__MAINTENANCE_LOCK__
-    ? import('./app/Maintenance')
-    : import('./app/NormalApp'))
+if (!canonicalHref) {
+  try {
+    const { default: Entry } = await (__MAINTENANCE_LOCK__
+      ? import('./app/Maintenance')
+      : import('./app/NormalApp'))
 
-  createRoot(root).render(
-    <StrictMode>
-      <Entry />
-    </StrictMode>,
-  )
+    createRoot(root).render(
+      <StrictMode>
+        <Entry />
+      </StrictMode>,
+    )
 
-  if (!isDashboardHost()) {
-    window.setTimeout(() => {
-      void import('./services/local/voicePack')
-    }, 0)
+    if (!isDashboardHost()) {
+      window.setTimeout(() => {
+        void import('./services/local/voicePack')
+      }, 0)
+    }
+  } catch (error) {
+    console.error('[atum] boot failed:', error)
+    if (!reloadOnceAfterDeploy()) showBootRetry(root, error)
   }
-} catch (error) {
-  console.error('[atum] boot failed:', error)
-  if (!reloadOnceAfterDeploy()) showBootRetry(root, error)
 }

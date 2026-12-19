@@ -2,8 +2,11 @@
  * Penjaga respons aset statis yang hilang di Cloudflare Workers.
  * Berkas yang ada di `dist/` serta navigasi SPA (`Sec-Fetch-Mode: navigate`) tetap dilayani langsung
  * oleh Cloudflare static assets (`not_found_handling: "single-page-application"`) tanpa memanggil
- * Worker ini. Permintaan non-navigasi ke `/assets/*` yang sudah terhapus pasca-deploy dibalas `404`
- * `no-store` agar tidak dibalas `200 text/html` dengan header `immutable` satu tahun.
+ * Worker ini (agar kuota invocation Worker tidak terpakai untuk aset statis; kanonikalisasi HTTP penuh
+ * untuk aset/PDF ditangani Redirect Rule Cloudflare, sedangkan Worker ini mengamankan permintaan yang
+ * masuk ke fallback Worker dan `index.html`/`main.tsx` mengalihkan navigasi browser). Permintaan
+ * non-navigasi ke `/assets/*` yang sudah terhapus pasca-deploy dibalas `404` `no-store` agar tidak
+ * dibalas `200 text/html` dengan header `immutable` satu tahun.
  */
 const NOT_FOUND_HEADERS = {
   'Cache-Control': 'no-store',
@@ -20,6 +23,14 @@ const notFound = (request) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    if (url.hostname.endsWith('.')) {
+      const cleanHost = url.hostname.replace(/\.+$/, '')
+      if (cleanHost) {
+        url.hostname = cleanHost
+        const status = request.method === 'GET' || request.method === 'HEAD' ? 301 : 308
+        return Response.redirect(url.toString(), status)
+      }
+    }
     if (url.pathname.startsWith('/assets/')) {
       return notFound(request)
     }
