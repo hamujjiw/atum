@@ -671,9 +671,15 @@ test('contentLocale fallback string kosong dan batas lazy loading bukuPaw/voiceP
       visit(chunk.file)
   }
   expect([...adminFiles].some((file) => /voicePack/.test(file))).toBe(false)
+  const entryFiles = new Set(graph.chunks.filter((c) => c.entry).map((c) => c.file))
   for (const file of adminFiles) {
     const code = readFileSync(`dist/${file}`, 'utf8')
-    expect(code, `${file} tidak boleh memuat atum:v1`).not.toContain('atum:v1')
+    // Entri main.tsx (PR #372) sengaja membaca localStorage.getItem('atum:v1') !== null untuk bahasa boot;
+    // pastikan store penuh (atum:sync) tetap tidak terbawa ke entri maupun potongan admin/NormalApp.
+    if (!entryFiles.has(file)) {
+      expect(code, `${file} tidak boleh memuat atum:v1`).not.toContain('atum:v1')
+    }
+    expect(code, `${file} tidak boleh memuat atum:sync`).not.toContain('atum:sync')
     expect(code, `${file} tidak boleh memuat bukuPawManifest`).not.toContain('bukuPawManifest')
   }
 })
@@ -1301,19 +1307,16 @@ test('voicePack: seluruh voice-*.bin <= 520 KB (<= 2 MB SW) dan semua klip index
 test('paw-05..07: drill L06 "Temannya tiga orang." memakai token "三人" utuh di ember fukuoka', () => {
   type Drill = { key: string; meaning?: { id?: string }; tokens?: string[] }
   type PawFile = { steps: { exercises: Drill[] }[] }
-  for (const [file, key] of [
-    ['content/paw-05.json', 'two-162-l06'],
-    ['content/paw-06.json', 'one-122-l06'],
-    ['content/paw-07.json', 'three-326-l06'],
-  ] as const) {
+  // Pasca penyeimbangan sesi PR #376 (OLD_CAP = 2) dan regenerasi klip suara (tahap 2 Hiroshima),
+  // kunci urut drill dan jumlah kemunculan L06 dapat bergeser (3 -> 2 -> 1); pastikan kalimat ini tetap
+  // muncul minimal sekali di paw-05..07 dan setiap kemunculannya menjaga token "三人" utuh.
+  let matched = 0
+  for (const file of ['content/paw-05.json', 'content/paw-06.json', 'content/paw-07.json']) {
     const paw = JSON.parse(readFileSync(file, 'utf8')) as PawFile
     const drills = paw.steps
       .flatMap((step) => step.exercises)
       .filter((exercise) => exercise.meaning?.id === 'Temannya tiga orang.' && exercise.tokens)
-    expect(
-      drills.map((drill) => drill.key),
-      file,
-    ).toEqual([key])
+    matched += drills.length
     for (const drill of drills) {
       const tokens = drill.tokens!
       expect(tokens, `${file}:${drill.key}`).toContain('三人')
@@ -1321,6 +1324,7 @@ test('paw-05..07: drill L06 "Temannya tiga orang." memakai token "三人" utuh d
       expect(hasSplit, `${file}:${drill.key}`).toBe(false)
     }
   }
+  expect(matched).toBeGreaterThanOrEqual(1)
   const index = JSON.parse(readFileSync('src/assets/voice/index.json', 'utf8')) as {
     clips: Record<string, [number, number, number]>
   }
