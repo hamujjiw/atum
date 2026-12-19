@@ -51,6 +51,7 @@ export function ticketQuestions(
     accept: item.jp === item.audioText ? [item.jp] : [item.jp, item.audioText],
     items: [item.id],
     bare: true,
+    scriptInsensitive: true,
   }))
 
   const byJp = Object.fromEntries(

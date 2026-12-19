@@ -4,7 +4,11 @@ import {
   type OrderQuestion,
   type TypeQuestion,
 } from './content'
-import { katakanaToHiragana, toKana } from './romaji'
+import { expandChoonpu, katakanaToHiragana, toKana } from './romaji'
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
 
 function normalizeTyped(text: string): string {
   return text
@@ -25,7 +29,14 @@ export function isTypedCorrect(
   const answer = fold(
     toKana(typed, { ...options, final: true, katakana: question.script === 'kata' }),
   )
-  return question.accept.some((accepted) => fold(accepted) === answer)
+  return question.accept.some((accepted) => {
+    const target = fold(accepted)
+    if (target === answer) return true
+    if (question.scriptInsensitive && target.includes('ー')) {
+      return new RegExp(`^${expandChoonpu(escapeRegExp(target))}$`, 'u').test(answer)
+    }
+    return false
+  })
 }
 
 export function isChoiceCorrect(question: ChoiceQuestion, choice: string | null): boolean {
