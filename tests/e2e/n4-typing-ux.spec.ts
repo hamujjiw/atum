@@ -2,8 +2,11 @@ import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
 
-const HIRA_HINT = 'Ketik romaji, otomatis jadi hiragana. Pakai - hanya untuk ー.'
-const KATA_HINT = 'Ketik romaji, otomatis jadi katakana. Bunyi panjang pakai -.'
+// Kontrak teks petunjuk ketik diperbarui agar menjelaskan konversi n akhir saat diperiksa atau lewat n'.
+const HIRA_HINT =
+  "Ketik romaji, jadi hiragana. n akhir jadi ん saat diperiksa (atau n'); - untuk ー."
+const KATA_HINT =
+  "Ketik romaji, jadi katakana. n akhir jadi ン saat diperiksa (atau n'); - bunyi panjang."
 const PLACEHOLDER = 'Ketik romaji di sini'
 
 function linkedAccount() {
@@ -249,4 +252,81 @@ test('exam mode: typed question shows romaji hint and review shows ask prompt', 
   const typedCard = page.locator('ol[class*="review"] > li').last()
   await expect(typedCard).toBeVisible()
   await expect(typedCard.locator('p[class*="reviewAsk"]')).toHaveText(typedPrompt)
+})
+
+test('lesson player: finalizes trailing n on check and shows handwritten ri note only for り', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await seedAccount(page, linkedAccount())
+  let current: unknown[] = []
+  await page.route('**/src/screens/lesson/pawTicket.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `export const gradePawTicketWrite = () => undefined; export const pawTicketQuestions = () => ${JSON.stringify(current)};`,
+    }),
+  )
+  const open = async (question: unknown) => {
+    current = [question]
+    await page.setViewportSize({ width: 375, height: 660 })
+    await page.goto('about:blank')
+    await page.goto('/tiket/okayama')
+  }
+
+  await open({
+    id: 'kana-test:n-hira',
+    type: 'L07',
+    items: [],
+    prompt: { id: 'buku' },
+    accept: ['ほん'],
+    script: 'hira',
+    bare: true,
+  })
+  const hiraInput = page.getByRole('textbox')
+  await expect(hiraInput).toBeVisible()
+  await hiraInput.pressSequentially('hon')
+  await expect(hiraInput).toHaveValue('ほn')
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await expect(hiraInput).toHaveValue('ほん')
+  await expect(hiraInput).toHaveAttribute('data-state', 'correct')
+
+  await open({
+    id: 'kana-test:n-kata',
+    type: 'L07',
+    items: [],
+    prompt: { id: 'pena' },
+    accept: ['ペン'],
+    script: 'kata',
+    bare: true,
+  })
+  const kataInput = page.getByRole('textbox')
+  await expect(kataInput).toBeVisible()
+  await kataInput.pressSequentially('penn')
+  await expect(kataInput).toHaveValue('ペnn')
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await expect(kataInput).toHaveValue('ペン')
+  await expect(kataInput).toHaveAttribute('data-state', 'correct')
+
+  await open({
+    id: 'kana-test:trace-ri',
+    type: 'L08',
+    items: [],
+    kana: 'り',
+    label: 'ri',
+    guided: true,
+  })
+  await expect(page.locator('[class*="traceHelp"]')).toContainText(
+    'Bentuk tulis tangan り punya 2 goresan terpisah; garis kanannya lebih panjang dari い.',
+  )
+  await expectNoScroll(page, 375, 660)
+
+  await open({
+    id: 'kana-test:trace-i',
+    type: 'L08',
+    items: [],
+    kana: 'い',
+    label: 'i',
+    guided: true,
+  })
+  await expect(page.locator('[class*="traceHelp"]')).not.toContainText('Bentuk tulis tangan り')
 })

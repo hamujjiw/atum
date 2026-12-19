@@ -469,6 +469,8 @@ export const t = {
     traceGuided: 'Mulai dari titik biru, ikuti garis putus-putus sesuai urutan goresan.',
     traceFree: 'Tulis sesuai urutan goresan. Petunjuk muncul kalau kamu kesulitan.',
     traceOrder: 'Tulis sesuai urutan goresan.',
+    traceRiNote:
+      'Bentuk tulis tangan り punya 2 goresan terpisah; garis kanannya lebih panjang dari い.',
     traceStroke: (current: number, total: number) => `Goresan ${current} dari ${total}`,
     traceHint: 'Ikuti garis putus-putus dari titik biru.',
     traceWrongOrder: 'Goresan itu nanti. Mulai dari titik biru.',
@@ -480,8 +482,9 @@ export const t = {
     answerArea: 'Area jawaban',
     wordBank: 'Potongan kata',
     typePlaceholder: 'Ketik romaji di sini',
-    typeHint: 'Ketik romaji, otomatis jadi hiragana. Pakai - hanya untuk ー.',
-    typeHintKata: 'Ketik romaji, otomatis jadi katakana. Bunyi panjang pakai -.',
+    typeHint: "Ketik romaji, jadi hiragana. n akhir jadi ん saat diperiksa (atau n'); - untuk ー.",
+    typeHintKata:
+      "Ketik romaji, jadi katakana. n akhir jadi ン saat diperiksa (atau n'); - bunyi panjang.",
     playAudio: 'Putar suara',
     pairsDone: (done: number, total: number) => `${done} dari ${total} pasangan cocok`,
     newKana: 'Huruf baru',
