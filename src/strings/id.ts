@@ -2737,6 +2737,10 @@ export const t = {
       name: 'Kaligrafer Kana',
       line: 'Baret tinta berpin ume dan haori washi. Hadiah buat yang menguasai seluruh Hiragana dan Katakana.',
     },
+    oshogatsu: {
+      name: 'Oshogatsu',
+      line: 'Furisode putih gading bermotif bangau emas, tsumami kanzashi, dan kagami mochi. Hadiah eksklusif event Tahun Baru.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {
@@ -2749,6 +2753,7 @@ export const t = {
     takeOff: 'Lepas kostum',
     placement: 'Hadiah tes awal',
     kanaMastery: 'Hadiah kana',
+    eventGift: 'Hadiah event',
     wear: (name: string) => `Pakai ${name}`,
     wearing: (name: string) => `${name}, sedang dipakai`,
     entry: 'Lemari kostum',

@@ -1,5 +1,6 @@
 import type { Session, User } from '@supabase/supabase-js'
 import { CLOSET_VERSION, mergeClosets, normalizeCloset } from '@/domain/closet'
+import { grantEarnedEventSets } from '@/domain/seasonalEvent'
 import { isSet } from '@/domain/costume'
 import { kanaPassed, mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
@@ -711,7 +712,10 @@ export function createSync(supabase: SupabaseClient) {
         const guestCloset =
           local.auth.status === 'guest' && !demo ? migrate(local).user?.closet : undefined
         const accountCloset = theirs.user?.closet
-        const mixed = guestCloset && accountCloset ? mergeClosets(accountCloset, guestCloset) : null
+        const mixed =
+          guestCloset && accountCloset
+            ? grantEarnedEventSets(mergeClosets(accountCloset, guestCloset), Date.now())
+            : null
         next =
           mixed && theirs.user ? { ...theirs, user: { ...theirs.user, closet: mixed } } : theirs
         const guestKana = local.auth.status === 'guest' && !demo ? local.progress.kana : undefined

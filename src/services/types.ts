@@ -21,6 +21,7 @@ import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
 import type { BuyResult, Closet } from '@/domain/closet'
 import type { SetId } from '@/domain/costume'
+import type { SeasonalEventId } from '@/domain/seasonalEvent'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
@@ -146,6 +147,14 @@ export interface NewItemCount {
   pattern: number
 }
 
+export interface EventOutcome {
+  eventId: SeasonalEventId
+  gained: number
+  points: number
+  target: number
+  unlockedSet?: SetId
+}
+
 export interface Outcome {
   xpGained: number
   xpTotal: number
@@ -161,6 +170,8 @@ export interface Outcome {
   kobanToday: number
   /** Total koban harian sebelum kegiatan ini. */
   kobanBefore: number
+  /** Progres event musiman bila kegiatan ini menambah poin atau membuka set hadiah. */
+  event?: EventOutcome
 }
 
 export interface LessonResult {
