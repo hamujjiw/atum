@@ -68,7 +68,7 @@ async function onboard(page: Page, kana: RegExp) {
 }
 
 async function beginPlacement(page: Page) {
-  await onboard(page, /^Hiragana$/)
+  await onboard(page, /^Hiragana\s+Lanjut belajar/)
   await seedVerifiedKana(page)
   await page.goto('/tes')
   await expect(page).toHaveURL(/\/tes$/)
@@ -361,12 +361,14 @@ test('tes penempatan: bank setiap kota menguji semua Paw kota itu saja', async (
 })
 
 test('tes penempatan: merasa bisa hiragana belum cukup untuk membuka paw', async ({ page }) => {
-  await onboard(page, /^Hiragana$/)
+  await onboard(page, /^Hiragana\s+Lanjut belajar/)
   await expect(page).toHaveURL(/\/kana$/)
   await page.goto('/pelajaran/paw-01')
   await expect(page).toHaveURL(/\/kana$/)
   await expect(
-    page.getByRole('dialog').getByRole('button', { name: 'Tes kana', exact: true }),
+    page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }),
   ).toBeVisible()
 })
 

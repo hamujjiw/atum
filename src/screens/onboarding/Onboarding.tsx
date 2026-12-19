@@ -176,11 +176,12 @@ export function Onboarding() {
                 onSelect={() => setKana(item.value)}
                 icon={<Jp>{item.glyph}</Jp>}
                 title={t.onboarding.kana[item.value]}
+                detail={t.onboarding.kanaDetail[item.value]}
               />
             ))}
           </>
         )}
-        {current === 'route' && <OnboardingRoute />}
+        {current === 'route' && <OnboardingRoute skipKana={kana === 'both'} />}
       </div>
 
       <div className={cx(styles.foot, current === 'route' && styles.routeFoot)}>

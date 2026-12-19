@@ -218,7 +218,9 @@ for (const [label, width, height] of [
 
     // Muat ulang /kana: tur tidak tampil lagi.
     await page.reload()
-    await expect(page.getByRole('button', { name: 'Tes kana', exact: true })).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }),
+    ).toBeVisible()
     await page.waitForTimeout(250)
     await expect(page.locator('[data-tour-card]')).toHaveCount(0)
 

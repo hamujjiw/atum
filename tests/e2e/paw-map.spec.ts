@@ -545,8 +545,12 @@ for (const reason of REASONS)
     await expect(recommended).toContainText(goalLabel[SUGGESTED_GOAL[reason]])
     await expect(recommended).toHaveAttribute('aria-checked', 'true')
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(
+      page.getByRole('radio', { name: /Langsung tes singkat lewati kana/ }),
+    ).toBeVisible()
     await page.getByRole('radio', { name: 'Hiragana dan katakana' }).click()
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(page.getByText('Tes singkat', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
     await expect(page).not.toHaveURL(/\/onboarding/)
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))

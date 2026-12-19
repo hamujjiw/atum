@@ -106,8 +106,9 @@ test.describe('English measured gate', () => {
       'aria-valuetext',
       `0 / ${GATE_TOTAL} kana sections passed`,
     )
-    await sheet.getByRole('button', { name: 'Kana test', exact: true }).click()
-    await throughMarksLesson(page, 'Marked letters')
+    // Keputusan pemilik 19 Desember 2026 (Opsi B): tombol tes lewati di KanaLock langsung menuju tes tanpa "Marked letters".
+    await sheet.getByRole('button', { name: 'Already know it? Test out', exact: true }).click()
+    await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
     await expect(page.getByRole('heading', { name: 'Romaji-free Check' })).toBeVisible()
     await expect(
       page.getByText(`±${FULL_MINUTES} min · ${FULL_QUESTIONS} reading & typing questions`),
@@ -160,7 +161,9 @@ for (const account of ['new', 'migrated'] as const) {
         ratio: 1,
       },
     )
-    await expect(sheet.getByRole('button', { name: 'Tes kana', exact: true })).toBeInViewport({
+    await expect(
+      sheet.getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }),
+    ).toBeInViewport({
       ratio: 1,
     })
     await page.setViewportSize({ width: 375, height: 660 })
@@ -185,9 +188,9 @@ for (const account of ['new', 'migrated'] as const) {
     await page.goto('/kana')
 
     await paw.press('Enter')
-    await sheet.getByRole('button', { name: 'Tes kana', exact: true }).click()
-    await throughMarksLesson(page)
-    await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
+    // Keputusan pemilik 19 Desember 2026 (Opsi B): tombol tes lewati di KanaLock langsung membuka tes tanpa "Huruf bertitik".
+    await sheet.getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }).click()
+    await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
     await expect(page.getByRole('heading', { name: 'Uji Bebas Romaji', exact: true })).toBeVisible()
     await expect(
       page.getByText(`±${FULL_MINUTES} menit · ${FULL_QUESTIONS} soal baca & ketik`),

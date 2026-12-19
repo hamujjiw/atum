@@ -257,12 +257,18 @@ export const t = {
     routeTitle: 'Rute belajarmu',
     routeKana: 'Kana',
     routeBasics: 'Dasar',
+    routeKanaTest: 'Tes singkat',
     routeComingSoon: 'Segera hadir',
     levelTitle: 'Mau mulai dari mana?',
     kana: {
       none: 'Belum sama sekali',
       hiragana: 'Hiragana',
       both: 'Hiragana dan katakana',
+    },
+    kanaDetail: {
+      none: 'Mulai pelan dari huruf dasar',
+      hiragana: 'Lanjut belajar, atau tes kapan saja',
+      both: 'Langsung tes singkat lewati kana',
     },
   },
 
@@ -277,18 +283,22 @@ export const t = {
   },
 
   kanaGate: {
-    lockedDetail: 'Di kota nggak ada romaji, jadi kuasai kana dulu ya.',
+    lockedDetail:
+      'Di kota nggak ada romaji, jadi kuasai kana dulu ya. Kalau sudah hafal, langsung ikut tes untuk lewati.',
     finish: 'Menuju Fukuoka',
     finishProgress: (done: number, total: number) => `${done} / ${total} bagian kana lulus`,
     nextLesson: 'Lanjut belajar',
     test: 'Tes kana',
+    skipTest: 'Sudah hafal? Tes lewati kana',
     testTitle: 'Uji Bebas Romaji',
     testEstimate: (count: number) =>
       `±${Math.max(1, Math.ceil(count / 10))} menit · ${count} soal baca & ketik`,
+    skipTestDetail: (count: number) =>
+      `±${Math.max(1, Math.ceil(count / 10))} menit · ${count} soal baca & ketik. Lulus untuk langsung lewati kana dan buka kosakata.`,
     testDetail: (count: number) => `${count} soal baca dan ketik kana`,
     onboardingTestTitle: 'Cek hiragana dan katakana dulu',
     onboardingTestDetail: (count: number) =>
-      `${count} soal baca dan ketik. Lulus untuk langsung buka Paw.`,
+      `${count} soal baca dan ketik. Lulus untuk langsung buka kosakata dan peta kota.`,
     startTest: 'Mulai tes kana',
     learnInstead: 'Belajar kana dulu saja',
     learnFirst: 'Belajar kana dulu',
@@ -2841,7 +2851,7 @@ export const t = {
     kanaSteps: [
       {
         title: 'Gerbang Kana',
-        body: 'Kuasai Hiragana dan Katakana untuk membuka peta kota.',
+        body: 'Kuasai Hiragana dan Katakana untuk membuka peta kota. Sudah hafal? Langsung ikut tes lewati kana.',
       },
       {
         title: 'Toko Koban',

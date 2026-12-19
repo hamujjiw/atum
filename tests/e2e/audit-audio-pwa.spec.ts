@@ -1367,7 +1367,9 @@ test('useDueReview: pengguna baru di /kana tanpa ulangan jatuh tempo tidak mengu
   state.srs.items = {}
   await seedAccount(page, state)
   await page.goto('/kana')
-  await expect(page.getByRole('button', { name: 'Tes kana', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }),
+  ).toBeVisible()
   await page.waitForTimeout(500)
   expect(fetched).toEqual([])
 })
@@ -1385,7 +1387,9 @@ test('useDueReview: /kana dengan ulangan kana jatuh tempo hanya memuat ember cor
   state.srs.items = { 'kana:hira:a': { lvl: 1, due: Date.now() - 60_000, ok: 1, ng: 0, last: 0 } }
   await seedAccount(page, state)
   await page.goto('/kana')
-  await expect(page.getByRole('button', { name: 'Tes kana', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }),
+  ).toBeVisible()
   await expect.poll(() => fetched.some((url) => url.includes('core'))).toBe(true)
   await page.waitForTimeout(300)
   expect(fetched.some((url) => !url.includes('core'))).toBe(false)

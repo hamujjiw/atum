@@ -243,12 +243,18 @@ export const t: Strings = {
     routeTitle: 'Your learning route',
     routeKana: 'Kana',
     routeBasics: 'Basics',
+    routeKanaTest: 'Quick test',
     routeComingSoon: 'Coming soon',
     levelTitle: 'Where do you want to start?',
     kana: {
       none: 'None yet',
       hiragana: 'Hiragana',
       both: 'Hiragana and katakana',
+    },
+    kanaDetail: {
+      none: 'Start slowly from the basics',
+      hiragana: 'Keep learning, or test out anytime',
+      both: 'Quick test to skip kana right away',
     },
   },
 
@@ -263,18 +269,22 @@ export const t: Strings = {
   },
 
   kanaGate: {
-    lockedDetail: 'City lessons have no romaji, so learn kana first.',
+    lockedDetail:
+      'City lessons have no romaji, so learn kana first. Already know it? Take a quick test to skip ahead.',
     finish: 'Next stop: Fukuoka',
     finishProgress: (done: number, total: number) => `${done} / ${total} kana sections passed`,
     nextLesson: 'Keep learning',
     test: 'Kana test',
+    skipTest: 'Already know it? Test out',
     testTitle: 'Romaji-free Check',
     testEstimate: (count: number) =>
       `±${Math.max(1, Math.ceil(count / 10))} min · ${count} reading & typing questions`,
+    skipTestDetail: (count: number) =>
+      `±${Math.max(1, Math.ceil(count / 10))} min · ${count} reading & typing questions. Pass to skip kana and unlock vocabulary right away.`,
     testDetail: (count: number) => `${count} kana reading and typing questions`,
     onboardingTestTitle: 'Quick kana check first',
     onboardingTestDetail: (count: number) =>
-      `${count} reading and typing questions. Pass to unlock Paws right away.`,
+      `${count} reading and typing questions. Pass to unlock vocabulary and the city map right away.`,
     startTest: 'Start kana test',
     learnInstead: 'Learn kana first instead',
     learnFirst: 'Learn kana first',
@@ -2812,7 +2822,7 @@ export const t: Strings = {
     kanaSteps: [
       {
         title: 'Kana Gate',
-        body: 'Learn Hiragana and Katakana to unlock the city map.',
+        body: 'Learn Hiragana and Katakana to unlock the city map. Already know them? Take a quick test to skip ahead.',
       },
       {
         title: 'Koban Shop',

@@ -75,16 +75,23 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
   if (mode === 'test') {
     // Jangan lepas hasil tes saat jawaban terakhir memperbarui ready: lencana baru belum ditampilkan.
     const script = scriptOf(location.state?.script)
-    const shortcut = location.state?.fromOnboarding === true
+    const fromOnboardingNav = location.state?.fromOnboarding === true
+    // Keputusan pemilik 19 Desember 2026 (Opsi B): tombol "Sudah hafal? Tes lewati kana" dari /kana maupun KanaLock
+    // memakai ?lewati=1 (agar bertahan melewati alur masuk/daftar tamu) untuk melewati pelajaran "Huruf bertitik"
+    // dan membuka pilihan level setelah lulus (untuk pengguna baru).
+    const skipShortcut =
+      fromOnboardingNav ||
+      location.state?.skipShortcut === true ||
+      new URLSearchParams(location.search).get('lewati') === '1'
     const fromOnboarding =
-      shortcut ||
+      fromOnboardingNav ||
       (user?.onboarding?.kana === 'both' &&
         !script &&
         Object.keys(evidence.attempts ?? {}).length === 0)
-    // Huruf bertitik diajarkan lewat pelajaran aturannya dulu; hanya jalan pintas onboarding ("sudah bisa kana")
-    // langsung ke tes.
+    // Huruf bertitik tetap diajarkan dulu saat membuka /persiapan-kana/tes secara langsung;
+    // jalan pintas onboarding maupun tombol tes lewati kana langsung menuju tes.
     if (
-      !shortcut &&
+      !skipShortcut &&
       !marksLessonDone(evidence) &&
       remaining.some((entry) => entry.family === 'marks')
     )
@@ -93,10 +100,11 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
       <KanaAttempt
         key={script ?? 'all'}
         groups={remaining}
-        back={ready || (!script && !fromOnboarding) ? KANA_STAGE_PATH : '/kana'}
+        back={ready || (!script && !skipShortcut && !fromOnboarding) ? KANA_STAGE_PATH : '/kana'}
         script={script}
         fromOnboarding={fromOnboarding}
-        shortcut={shortcut}
+        shortcut={skipShortcut}
+        replaceBack={fromOnboardingNav}
         verification
       />
     )
@@ -213,6 +221,7 @@ function KanaAttempt({
   script,
   fromOnboarding = false,
   shortcut = false,
+  replaceBack = false,
   verification = false,
 }: {
   groups: readonly KanaGroup[]
@@ -220,6 +229,7 @@ function KanaAttempt({
   script?: ReturnType<typeof scriptOf>
   fromOnboarding?: boolean
   shortcut?: boolean
+  replaceBack?: boolean
   verification?: boolean
 }) {
   const { auth, progress, user } = useAppState()
@@ -230,7 +240,7 @@ function KanaAttempt({
   const [chooseLevel, setChooseLevel] = useState(false)
   const [showLogin, setShowLogin] = useState(false)
   const answeredRef = useRef(0)
-  const onBack = () => navigate(back, { replace: shortcut, state: { script } })
+  const onBack = () => navigate(back, { replace: replaceBack, state: { script } })
   const [attempt, setAttempt] = useState(() => ({
     ids: groups.map((group) => group.id),
     questions: kanaQuestions(groups, progress.kana),
@@ -265,7 +275,8 @@ function KanaAttempt({
     }
     if (!result.length) {
       if (canStart) {
-        if (shortcut && chooseLevel) return <KanaLevelChoice />
+        const showLevelChoice = shortcut && !returning
+        if (showLevelChoice && chooseLevel) return <KanaLevelChoice />
         return (
           <Milestone
             title={copy.passed}
@@ -280,7 +291,7 @@ function KanaAttempt({
             }
           >
             <KanaMilestoneHandoff>
-              {shortcut ? (
+              {showLevelChoice ? (
                 <Button block onClick={() => setChooseLevel(true)}>
                   {t.common.continue}
                 </Button>
@@ -379,7 +390,7 @@ function KanaAttempt({
             variant="ghost"
             onClick={() => {
               audioService.stop()
-              navigate('/kana', { replace: shortcut, state: { script: learnScript } })
+              navigate('/kana', { replace: replaceBack, state: { script: learnScript } })
             }}
           >
             {copy.learnFirst}
@@ -409,14 +420,16 @@ function KanaAttempt({
         detail={
           fromOnboarding
             ? copy.onboardingTestDetail(questions.length)
-            : verification
-              ? copy.testEstimate(questions.length)
-              : copy.testDetail(questions.length)
+            : shortcut && verification
+              ? copy.skipTestDetail(questions.length)
+              : verification
+                ? copy.testEstimate(questions.length)
+                : copy.testDetail(questions.length)
         }
         mood="idle"
       >
         <Button block onClick={() => setStarted(true)}>
-          {fromOnboarding ? copy.startTest : t.common.continue}
+          {fromOnboarding || shortcut ? copy.startTest : t.common.continue}
         </Button>
         <Button block variant="ghost" onClick={onBack}>
           {fromOnboarding ? copy.learnInstead : copy.back}

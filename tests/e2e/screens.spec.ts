@@ -66,22 +66,17 @@ for (const [width, height] of SIZES) {
     await page.getByRole('radio', { name: 'Kanji', exact: true }).click({ force: true })
     // Lembar kunci kana berjudul "Menuju Fukuoka" sejak 9fd3bdc1 (gerbang kota dijelaskan).
     const lockSheet = page.getByRole('dialog', { name: 'Menuju Fukuoka', exact: true })
-    await expect(lockSheet.getByRole('button', { name: 'Tes kana', exact: true })).toBeInViewport({
+    await expect(
+      lockSheet.getByRole('button', { name: 'Sudah hafal? Tes lewati kana', exact: true }),
+    ).toBeInViewport({
       ratio: 1,
     })
     await lockSheet.getByRole('button', { name: 'Tutup', exact: true }).click()
     await expect(lockSheet).toBeHidden()
-    // Pelajaran "Huruf bertitik" (#136) dibuka sebelum tes; muatnya diperiksa kana-stage.spec, di sini dilewati.
-    await page.evaluate(() => {
-      const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
-      state.progress.kana = { version: 1, passed: {}, ...state.progress.kana, marksLesson: true }
-      localStorage.setItem('atum:v1', JSON.stringify(state))
-    })
-    await page.reload()
-    await settled(page)
-    await button(page, 'Tes kana').click()
+    // Keputusan pemilik 19 Desember 2026 (Opsi B): tombol tes lewati kana langsung membuka pengantar tes tanpa melewati "Huruf bertitik".
+    await button(page, 'Sudah hafal? Tes lewati kana').click()
     await expectFits(page, 'pengantar tes kana')
-    await button(page, 'Lanjut').click()
+    await button(page, 'Mulai tes kana').click()
     await expectFits(page, 'soal baca kana')
     await button(page, 'Kembali').click()
     await seedVerifiedKana(page)

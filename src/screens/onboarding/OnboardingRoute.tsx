@@ -26,7 +26,7 @@ function CityName({ city }: { city: CityMeta }) {
   )
 }
 
-export function OnboardingRoute() {
+export function OnboardingRoute({ skipKana = false }: { skipKana?: boolean } = {}) {
   const admin = useAdmin()
   const visibleCities = (admin ? cities : routeCities).filter(
     (city) => !isUpcomingLevel(city.jlptLevel ?? ''),
@@ -48,7 +48,9 @@ export function OnboardingRoute() {
           <Card className={cx(styles.station, styles.kanaStation)}>
             <Jp className={styles.kanaMark}>あ ア</Jp>
             <span className={styles.stationName}>{t.onboarding.routeKana}</span>
-            <span className={styles.kanaPill}>{t.onboarding.routeBasics}</span>
+            <span className={styles.kanaPill}>
+              {skipKana ? t.onboarding.routeKanaTest : t.onboarding.routeBasics}
+            </span>
           </Card>
         </li>
         {activeLevels.map(({ level, stops }) => (
