@@ -366,7 +366,7 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
     await expect(page.locator('[data-wardrobe-event-strip]')).toContainText('Belum ada event aktif')
     await expect(page.locator('[data-wardrobe-event-grid]')).toHaveCount(0)
     await expect(
-      page.getByText('Kostum event yang sudah kamu raih akan tersimpan di sini.'),
+      page.getByText('Kostum event yang kamu dapat bakal tersimpan di sini.'),
     ).toBeVisible()
     await page.goto('/lemari')
     await expect(page.getByRole('button', { name: 'Lepas kostum', exact: true })).toBeVisible()
@@ -558,7 +558,7 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
       'true',
     )
     await expect(page.locator('[data-event-banner="home"]')).toContainText(
-      'Misi hari ini selesai (3/3)',
+      'Misi hari ini beres (3/3)',
     )
 
     // Pemula yang belum membuka Paw tetap melihat kartu event di /kana.
@@ -690,7 +690,7 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
     const dailyPage = page.locator('[data-event-page="daily"]')
     await expect(dailyPage).toBeVisible()
     await expect(dailyPage).toContainText('Misi harian')
-    await expect(dailyPage).toContainText('dari 15 koban hari ini')
+    await expect(dailyPage).toContainText(/\d+\/15 koban hari ini/)
     await expect(dailyPage.locator('li').nth(0)).toContainText('selesai')
     await expect(dailyPage.locator('li').nth(2)).toContainText('belum selesai')
   })
@@ -709,9 +709,7 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
     await page.goto('/event')
     const eventPage = page.locator('[data-event-page="active"]')
     await expect(eventPage).toBeVisible()
-    await expect(eventPage.locator('li').nth(2)).toContainText(
-      'Ulang latihan Kana (minimal 5 soal)',
-    )
+    await expect(eventPage.locator('li').nth(2)).toContainText('Latihan Kana 5 soal tanpa salah')
     await eventPage.getByRole('button', { name: 'Latihan', exact: true }).click()
     await expect(page).toHaveURL(/\/kana$/)
 
