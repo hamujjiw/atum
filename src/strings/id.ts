@@ -2739,11 +2739,11 @@ export const t = {
     },
     santa: {
       name: 'Santa Kereta Salju',
-      line: 'Kereta luncur merah emas penuh kado dan cemara mini, kerah bulu awan berlonceng, dan hujan salju. Hadiah eksklusif event Desember.',
+      line: 'Kereta salju penuh kado dan kerah berlonceng.',
     },
     oshogatsu: {
       name: 'Boneka Salju',
-      line: 'Kostum yukidaruma gembul bersyal merah emas, topi ember mikan, dan hujan salju. Hadiah eksklusif event Tahun Baru.',
+      line: 'Boneka salju gembul bersyal merah dan topi ember mikan.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 

@@ -129,14 +129,56 @@ export function EventPage() {
               />
             </div>
             <div className={styles.stageMeta}>
-              <span className={styles.kicker}>
-                {copy.until} · {copy.stageKicker}
+              <span className={styles.untilChip} data-event-until>
+                <Icon name="clock" size={14} />
+                {copy.until}
               </span>
+              <span className={styles.kicker}>{copy.stageKicker}</span>
               <h2 className={styles.setName}>
                 {t.sets[setId].name} · <span lang="ja">{copy.titleJp}</span>
               </h2>
               <p className={styles.setLine}>{t.sets[setId].line}</p>
             </div>
+          </section>
+
+          <section className={styles.card}>
+            <div className={styles.cardHead}>
+              <h2 className={styles.cardTitle}>{copy.todayHeading}</h2>
+              <span className={styles.cardSub}>
+                {copy.todayDoneSub(progress.todayDone, progress.todayTotal)}
+              </span>
+            </div>
+
+            <ul className={styles.missionList}>
+              {EVENT_TASKS.map((task) => {
+                const done = progress.todayTasks[task]
+                const action = taskAction(task)
+                return (
+                  <li key={task} className={cx(styles.missionRow, done && styles.missionRowDone)}>
+                    <span className={cx(styles.check, done && styles.checkDone)} aria-hidden="true">
+                      {done && <Icon name="check" size={13} strokeWidth={3.2} />}
+                    </span>
+                    <span className={styles.missionText}>
+                      {taskLabel(task)}
+                      <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
+                    </span>
+                    <span className={cx(styles.reward, done && styles.rewardDone)}>
+                      {copy.pointReward}
+                    </span>
+                    {!done && (
+                      <button
+                        type="button"
+                        className={styles.actionLink}
+                        onClick={() => void navigate(action.to)}
+                      >
+                        {action.label}
+                        <Icon name="chevronRight" size={14} />
+                      </button>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
           </section>
 
           <section className={styles.card}>
@@ -218,46 +260,6 @@ export function EventPage() {
                   </Button>
                 </div>
               ))}
-          </section>
-
-          <section className={styles.card}>
-            <div className={styles.cardHead}>
-              <h2 className={styles.cardTitle}>{copy.todayHeading}</h2>
-              <span className={styles.cardSub}>
-                {copy.todayDoneSub(progress.todayDone, progress.todayTotal)}
-              </span>
-            </div>
-
-            <ul className={styles.missionList}>
-              {EVENT_TASKS.map((task) => {
-                const done = progress.todayTasks[task]
-                const action = taskAction(task)
-                return (
-                  <li key={task} className={cx(styles.missionRow, done && styles.missionRowDone)}>
-                    <span className={cx(styles.check, done && styles.checkDone)} aria-hidden="true">
-                      {done && <Icon name="check" size={13} strokeWidth={3.2} />}
-                    </span>
-                    <span className={styles.missionText}>
-                      {taskLabel(task)}
-                      <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
-                    </span>
-                    <span className={cx(styles.reward, done && styles.rewardDone)}>
-                      {copy.pointReward}
-                    </span>
-                    {!done && (
-                      <button
-                        type="button"
-                        className={styles.actionLink}
-                        onClick={() => void navigate(action.to)}
-                      >
-                        {action.label}
-                        <Icon name="chevronRight" size={14} />
-                      </button>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
           </section>
 
           <p className={styles.footnote}>{copy.returnsNote}</p>

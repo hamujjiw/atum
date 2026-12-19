@@ -2710,11 +2710,11 @@ export const t: Strings = {
     },
     santa: {
       name: 'Santa Sleigh',
-      line: 'A red-and-gold sleigh piled with gifts and a mini pine tree, cloud-fur bell collar, and falling snow. Exclusive December event reward.',
+      line: 'A gift-packed sleigh and a jingle-bell collar.',
     },
     oshogatsu: {
       name: 'New Year Snowman',
-      line: 'Chubby yukidaruma suit with a red-gold scarf, mikan bucket hat, and falling snow. Exclusive New Year event reward.',
+      line: 'Chubby snowman with a red scarf and a mikan bucket hat.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 
