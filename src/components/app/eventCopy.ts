@@ -75,7 +75,7 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     titleJp: 'そりサンタ',
     until: 'Sampai 31 Des',
     untilShort: '31 Des',
-    stageKicker: 'Hadiah 10 cap · Set Langka',
+    stageKicker: 'Set Langka',
     stampTitle: 'Kartu cap Desember',
     stampRewardSlot: 'Hadiah set Santa Kereta Salju',
     returnsNote:
@@ -87,7 +87,7 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     titleJp: 'お正月',
     until: 'Sampai 25 Jan',
     untilShort: '25 Jan',
-    stageKicker: 'Hadiah 12 cap · Set Langka',
+    stageKicker: 'Set Langka',
     stampTitle: 'Kartu cap Tahun Baru',
     stampRewardSlot: 'Hadiah set Boneka Salju',
     returnsNote:
@@ -102,7 +102,7 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     titleJp: 'そりサンタ',
     until: 'Until Dec 31',
     untilShort: 'Dec 31',
-    stageKicker: '10-stamp reward · Rare set',
+    stageKicker: 'Rare set',
     stampTitle: 'December stamp card',
     stampRewardSlot: 'Santa Sleigh set reward',
     returnsNote:
@@ -114,7 +114,7 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     titleJp: 'お正月',
     until: 'Until Jan 25',
     untilShort: 'Jan 25',
-    stageKicker: '12-stamp reward · Rare set',
+    stageKicker: 'Rare set',
     stampTitle: 'New Year stamp card',
     stampRewardSlot: 'New Year Snowman set reward',
     returnsNote:
