@@ -232,6 +232,7 @@ export const coursePawStepItemIds = (step: { cards: readonly (Card | CoursePawCa
   })
 
 const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・0-9]+$/u
+const IGNORED_MARKS = /[\s、,「」『』"“”]/gu
 const normalizeRaw = (text: string) =>
   katakanaToHiragana(text.normalize('NFKC'))
     .replace(
@@ -239,9 +240,9 @@ const normalizeRaw = (text: string) =>
       /([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}])nn?(?=$|[。.!！？?])/gu,
       '$1ん',
     )
-    .replace(/[\s、,]/g, '')
+    .replace(IGNORED_MARKS, '')
 export const normalizePawAnswer = (text: string) =>
-  katakanaToHiragana(toKana(text.normalize('NFKC'), { final: true })).replace(/[\s、,]/g, '')
+  katakanaToHiragana(toKana(text.normalize('NFKC'), { final: true })).replace(IGNORED_MARKS, '')
 
 const SENTENCE_SEP = /[。.!！？?]+/gu
 

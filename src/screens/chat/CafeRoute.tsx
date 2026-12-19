@@ -61,7 +61,6 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
   const target = itemsById[order.drink]
   const formId = useId()
   const [typed, setTyped] = useState('')
-  const [composing, setComposing] = useState(false)
   const kanaInput = useKanaInput(setTyped, false, { preserveKana: true })
   const [result, setResult] = useState<{ drink: string | null; text: string } | null>(null)
   const title = delayed ? t.cafe.delayedTitle : t.cafe.practiceTitle
@@ -119,7 +118,7 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!typed.trim() || composing) return
+    if (!typed.trim()) return
     const finalized = toKana(typed, { final: true, preserveKana: true }).trim()
     if (!finalized) return
     const drink =
@@ -202,14 +201,11 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
           maxLength={80}
           value={typed}
           disabled={Boolean(result)}
-          onChange={kanaInput.onChange}
-          onCompositionStart={() => {
-            setComposing(true)
-            kanaInput.onCompositionStart()
-          }}
-          onCompositionEnd={(event) => {
-            setComposing(false)
-            kanaInput.onCompositionEnd(event)
+          {...kanaInput}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229)) {
+              event.preventDefault()
+            }
           }}
         />
       </form>
@@ -244,12 +240,7 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
           className={cx(styles.foot, styles.footCafe, result !== null && styles.footHeld)}
           aria-hidden={result !== null || undefined}
         >
-          <Button
-            type="submit"
-            form={formId}
-            block
-            disabled={Boolean(result) || !typed.trim() || composing}
-          >
+          <Button type="submit" form={formId} block disabled={Boolean(result) || !typed.trim()}>
             {t.cafe.send}
           </Button>
         </div>

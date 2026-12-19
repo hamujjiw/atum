@@ -1,4 +1,9 @@
+import paw25 from '../../content/paw-25.json' with { type: 'json' }
+import paw43 from '../../content/paw-43.json' with { type: 'json' }
+import { CAFE_LESSON } from '../../src/domain/cafe.ts'
 import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
+import { gradeCoursePawWrite, type CoursePawWrite } from '../../src/domain/pawCourse.ts'
+import { pendingKanaPreview } from '../../src/hooks/useKanaInput.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
 
@@ -329,4 +334,169 @@ test('lesson player: finalizes trailing n on check and shows handwritten ri note
     guided: true,
   })
   await expect(page.locator('[class*="traceHelp"]')).not.toContainText('Bentuk tulis tangan り')
+})
+
+test('paw-25 and paw-43 write grading accept natural variations and wrapping quotes', () => {
+  const findWrite = (
+    paw: { steps: { exercises: readonly Record<string, unknown>[] }[] },
+    key: string,
+  ) =>
+    paw.steps.flatMap((step) => step.exercises).find((entry) => entry.key === key) as
+      CoursePawWrite | undefined
+
+  const palmKara = findWrite(paw25, 'palm-kara')!
+  const reviewKara = findWrite(paw25, 'review-kara')!
+  const palmFq = findWrite(paw43, 'palm-fq')!
+  const fqWhat = findWrite(paw43, 'fq-what-guided')!
+  const fqTransfer = findWrite(paw43, 'fq-transfer')!
+
+  for (const good of [
+    '有名ですから',
+    'ゆうめいですから',
+    '「有名ですから」',
+    '"ゆうめいですから"',
+    'とても有名ですから',
+    '有名だから',
+    'ゆうめいだからです',
+  ]) {
+    expect(gradeCoursePawWrite(palmKara, good), good).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(palmKara, 'ゆめいですから')).toBe('pattern')
+  expect(gradeCoursePawWrite(palmKara, '有名です')).toBe('pattern')
+
+  expect(gradeCoursePawWrite(reviewKara, '安いですから')).toBe('correct')
+  expect(gradeCoursePawWrite(reviewKara, '安いから')).toBe('correct')
+  expect(gradeCoursePawWrite(reviewKara, 'とてもやすいですから')).toBe('correct')
+
+  for (const good of [
+    '明日やたいへ行く？',
+    '明日は屋台に行く？',
+    'あしたはやたいへいく？',
+    'あしたやたいいく？',
+    '明日屋台へ行くの？',
+    'あしたはやたいいくの？',
+  ]) {
+    expect(gradeCoursePawWrite(palmFq, good), good).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(palmFq, 'あしたやたいえいく')).toBe('particle')
+
+  for (const good of [
+    'きのうなにをした？',
+    '昨日は何をした？',
+    'きのうなにした？',
+    '昨日何したの？',
+  ]) {
+    expect(gradeCoursePawWrite(fqWhat, good), good).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(fqTransfer, '妹も来る？')).toBe('correct')
+  expect(gradeCoursePawWrite(fqTransfer, 'いもうともくるの？')).toBe('correct')
+
+  expect(pendingKanaPreview('')).toBeNull()
+  expect(pendingKanaPreview('k')).toBeNull()
+  expect(pendingKanaPreview('こえ')).toBeNull()
+  expect(pendingKanaPreview('koe')).toBe('こえ')
+  expect(pendingKanaPreview('ほn')).toBe('ほん')
+  expect(pendingKanaPreview('ペnn', true)).toBe('ペン')
+})
+
+test('mobile composition preview, blur recovery, cafe submit, and audio fallback hint', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const state = linkedAccount()
+  state.progress.lessons[CAFE_LESSON] = {
+    completedAt: Date.now(),
+    sessionsDone: 3,
+    timesCompleted: 1,
+    bestAccuracy: 1,
+    xpEarned: 20,
+    cafePrepared: true,
+  }
+  await seedAccount(page, state)
+
+  let current: unknown[] = []
+  await page.route('**/src/screens/lesson/pawTicket.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `export const gradePawTicketWrite = () => undefined; export const pawTicketQuestions = () => ${JSON.stringify(current)};`,
+    }),
+  )
+  const openTicket = async (question: unknown) => {
+    current = [question]
+    await page.setViewportSize({ width: 375, height: 660 })
+    await page.goto('about:blank')
+    await page.goto('/tiket/okayama')
+  }
+
+  // Simulasi Gboard Android: compositionstart tetap aktif selama mengetik romaji Latin "koe".
+  await openTicket({
+    id: 'kana-test:mobile-comp',
+    type: 'L07',
+    items: [],
+    prompt: { id: 'koe · suara' },
+    accept: ['こえ'],
+    script: 'hira',
+    bare: true,
+  })
+  const input = page.getByRole('textbox')
+  await input.dispatchEvent('compositionstart')
+  await input.fill('koe')
+  await expect(input).toHaveValue('koe')
+  await expect(page.locator('[data-kana-preview]')).toContainText('こえ')
+  await expectNoScroll(page, 360, 640)
+  // Blur tanpa compositionend harus tetap membersihkan komposisi dan mengubah romaji jadi hiragana.
+  await input.blur()
+  await expect(input).toHaveValue('こえ')
+  await expect(page.locator('[data-kana-preview]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await expect(input).toHaveAttribute('data-state', 'correct')
+
+  // Soal dengar huruf (seperti キャ di /pelajari-kana/kata): tampilkan petunjuk lembut saat audio gagal.
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('atum:v1')!)
+    saved.user.settings.autoAudio = false
+    localStorage.setItem('atum:v1', JSON.stringify(saved))
+  })
+  await openTicket({
+    id: 'kana-test:listen-kya',
+    type: 'L02',
+    items: ['kana:kata:kya'],
+    audioText: 'キャ',
+    choices: ['キャ', 'キュ', 'キョ', 'シャ'],
+    answer: 'キャ',
+  })
+  await expect(page.getByRole('button', { name: 'Putar suara', exact: true })).toBeVisible()
+  await expect(page.locator('[data-audio-hint]')).toHaveCount(0)
+  await page.evaluate(() => window.dispatchEvent(new Event('atum:audio-failed')))
+  await expect(page.locator('[data-audio-hint]')).toBeVisible()
+  await expectNoScroll(page, 360, 640)
+
+  // Tes kana (/persiapan-kana/tes): petunjuk lembut muncul saat audio gagal diputar.
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('atum:v1')!)
+    saved.progress.kana = {
+      version: 1,
+      passed: { 'hira-marks': true, 'kata-basic': true, 'kata-marks': true },
+      marksLesson: true,
+    }
+    localStorage.setItem('atum:v1', JSON.stringify(saved))
+  })
+  await page.goto('/persiapan-kana/tes')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Putar pilihan A', exact: true })).toBeVisible()
+  await expect(page.locator('[data-audio-hint]')).toHaveCount(0)
+  await page.evaluate(() => window.dispatchEvent(new Event('atum:audio-failed')))
+  await expect(page.locator('[data-audio-hint]')).toBeVisible()
+  await expectNoScroll(page, 360, 640)
+
+  // Kafe (/ngobrol/kafe): tombol Kirim tetap aktif saat keyboard Android sedang komposisi Latin.
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/ngobrol/kafe')
+  const cafeInput = page.getByRole('textbox')
+  await cafeInput.dispatchEvent('compositionstart')
+  await cafeInput.fill('ochawokudasai')
+  const send = page.getByRole('button', { name: 'Kirim pesanan', exact: true })
+  await expect(send).toBeEnabled()
+  await send.click()
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
 })

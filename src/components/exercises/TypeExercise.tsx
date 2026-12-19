@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
-import { useKanaInput } from '@/hooks/useKanaInput'
+import { pendingKanaPreview, useKanaInput } from '@/hooks/useKanaInput'
 import { useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
@@ -117,6 +117,7 @@ export function TypeExercise({
   const input = useRef<HTMLInputElement>(null)
   const katakana = question.script === 'kata'
   const kanaInput = useKanaInput(onChange, katakana)
+  const preview = checked ? null : pendingKanaPreview(value, katakana)
 
   useEffect(() => {
     input.current?.focus({ preventScroll: true })
@@ -197,9 +198,15 @@ export function TypeExercise({
         )}
         {!review && (
           <div className={styles.chipRow}>
-            <span className={styles.typeHint}>
-              {katakana ? t.questions.typeHintKata : t.questions.typeHint}
-            </span>
+            {preview ? (
+              <span className={styles.kanaPreview} lang="ja" aria-live="polite" data-kana-preview>
+                <span aria-hidden="true">→</span> {preview}
+              </span>
+            ) : (
+              <span className={styles.typeHint}>
+                {katakana ? t.questions.typeHintKata : t.questions.typeHint}
+              </span>
+            )}
           </div>
         )}
       </div>

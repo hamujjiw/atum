@@ -485,6 +485,7 @@ export const t = {
     typeHint: "Ketik romaji, jadi hiragana. n akhir jadi ん saat diperiksa (atau n'); - untuk ー.",
     typeHintKata:
       "Ketik romaji, jadi katakana. n akhir jadi ン saat diperiksa (atau n'); - bunyi panjang.",
+    audioFallbackHint: 'Suara belum terdengar? Pastikan volume menyala lalu ketuk tombol suara.',
     playAudio: 'Putar suara',
     pairsDone: (done: number, total: number) => `${done} dari ${total} pasangan cocok`,
     newKana: 'Huruf baru',
