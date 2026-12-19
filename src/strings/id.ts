@@ -2738,8 +2738,8 @@ export const t = {
       line: 'Baret tinta berpin ume dan haori washi. Hadiah buat yang menguasai seluruh Hiragana dan Katakana.',
     },
     oshogatsu: {
-      name: 'Oshogatsu',
-      line: 'Furisode putih gading bermotif bangau emas, tsumami kanzashi, dan kagami mochi. Hadiah eksklusif event Tahun Baru.',
+      name: 'Boneka Salju',
+      line: 'Kostum yukidaruma gembul bersyal merah emas, topi ember mikan, dan hujan salju. Hadiah eksklusif event Tahun Baru.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 

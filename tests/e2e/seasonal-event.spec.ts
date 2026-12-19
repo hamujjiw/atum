@@ -311,9 +311,9 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     const withoutSet = accountState('new', after)
     await seedAccount(page, withoutSet)
     await page.goto('/lemari?tab=toko')
-    await expect(page.getByText('Oshogatsu')).toHaveCount(0)
+    await expect(page.getByText('Boneka Salju')).toHaveCount(0)
     await page.goto('/lemari')
-    await expect(page.getByText('Oshogatsu')).toHaveCount(0)
+    await expect(page.getByText('Boneka Salju')).toHaveCount(0)
 
     const withSet = accountState('new', after)
     withSet.user!.closet!.owned.oshogatsu = {
@@ -324,7 +324,7 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     withSet.user!.closet!.wear = 'oshogatsu'
     await page.evaluate((d) => localStorage.setItem('atum:v1', JSON.stringify(d)), withSet)
     await page.reload()
-    await expect(page.getByText('Oshogatsu', { exact: true })).toBeVisible()
+    await expect(page.getByText('Boneka Salju', { exact: true })).toBeVisible()
     await expect(page.getByText('Hadiah event', { exact: true })).toBeVisible()
     await expect(page.locator('[data-costume="oshogatsu"]').first()).toBeVisible()
   })

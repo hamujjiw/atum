@@ -225,22 +225,20 @@ const BASE_SET_ART: Record<Exclude<SetId, 'oshogatsu'>, SetArt> = {
 }
 
 const OSHOGATSU_HEAD =
-  '<path d="M98 46 L88 30 C94 25 104 25 110 31 Z" fill="#EAC464" stroke="#4B4146" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M74 62 Q68 78 65 92 M80 64 Q76 76 74 86" fill="none" stroke="#4B4146" stroke-width="2.4" stroke-linecap="round"/><path d="M74 62 Q68 78 65 92" fill="none" stroke="#C9242E" stroke-width="1.2" stroke-linecap="round"/><path d="M80 64 Q76 76 74 86" fill="none" stroke="#EAC464" stroke-width="1.2" stroke-linecap="round"/><circle cx="101" cy="52" r="7.5" fill="#FFFDF6" stroke="#4B4146" stroke-width="2.4"/><circle cx="101" cy="52" r="3" fill="#EAC464"/><circle cx="88" cy="56" r="11" fill="#C9242E" stroke="#4B4146" stroke-width="3"/><circle cx="88" cy="56" r="5.5" fill="#FFFDF6" stroke="#4B4146" stroke-width="1.6"/><circle cx="88" cy="56" r="2.6" fill="#EAC464"/>'
+  '<g transform="translate(120 58) rotate(8)"><path d="M-21 0 L-16 -28 L16 -28 L21 0 Z" fill="#E11D48" stroke="#4B4146" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M-18 -10 Q0 -7 18 -10 L19 -4 Q0 -1 -19 -4 Z" fill="#F7CD55" stroke="#4B4146" stroke-width="1.8"/><path d="M-23 -1 C-24 -6 -13 -7 -6 -3 C0 -7 8 -7 13 -3 C20 -6 24 -4 23 1 C20 5 -20 5 -23 -1 Z" fill="#FFFFFF" stroke="#4B4146" stroke-width="2.4" stroke-linejoin="round"/><path d="M-16 -28 C-15 -36 -5 -38 0 -35 C6 -39 16 -36 16 -28 Z" fill="#FFFFFF" stroke="#4B4146" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="0" cy="-39" rx="7" ry="5.8" fill="#FB923C" stroke="#4B4146" stroke-width="2"/><path d="M0 -44.6 Q3.5 -49 7.5 -47 Q4 -43.5 0 -44.6 Z" fill="#22C55E" stroke="#4B4146" stroke-width="1.4" stroke-linejoin="round"/></g>'
 
-const OSHOGATSU_BODY = BASE_SET_ART.kimono.body
-  .replaceAll('fill="url(#ptb)"', 'fill="none"')
-  .replaceAll('fill="url(#ptt)"', 'fill="none"')
-  .replaceAll('#FFF8EE', '#B4222B')
-  .replaceAll('#F8CFE0', '#FFFBF0')
-  .replaceAll('#F2BFD5', '#B4222B')
-  .replaceAll('#E3A2BF', '#DDB654')
-  .replaceAll('#FCE3A0', '#B4222B')
-  .replaceAll('#EFA9C6', '#E8C362')
+const OSHOGATSU_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#FFFFFF')
+  .replaceAll('#D4B392', '#E11D48')
+  .replaceAll('#DCC3A8', '#E6F4FE')
+  .replaceAll('#C7A584', '#BAE6FD')
+  .replaceAll('#F7B2A5', '#E11D48')
+  .replaceAll('#FCE3A0', '#334155')
 
 export const SET_ART: Record<SetId, SetArt> = {
   ...BASE_SET_ART,
   oshogatsu: {
-    top: 26,
+    top: 12,
     head: OSHOGATSU_HEAD,
     body: OSHOGATSU_BODY,
   },
