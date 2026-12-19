@@ -77,6 +77,14 @@ EXP_OKONOMI_EAT = L('{many-times}{okonomiyaki}を{eat-ta}{koto}が{aru-masu}',
                     'I have eaten okonomiyaki many times.', 'ta-koto')
 EXP_MANGA = L('{this-n}{manga}を{read-ta}{koto}が{aru-masu}', 'Saya pernah membaca manga ini.',
               'I have read this manga before.', 'ta-koto')
+EXP_CASTLE = L('{castle}へ{go-ta}{koto}が{aru-masu}', 'Saya pernah pergi ke kastel.',
+               'I have been to a castle.', 'ta-koto')
+EXP_TEMPLE = L('{temple}へ{go-ta}{koto}が{aru-masu}', 'Saya pernah pergi ke kuil Buddha.',
+               'I have been to a Buddhist temple.', 'ta-koto')
+EXP_PEACE_PARK = L('{peace-park}へ{go-ta}{koto}が{aru-masu}', 'Saya pernah pergi ke Taman Perdamaian.',
+                   'I have been to Peace Park.', 'ta-koto')
+EXP_RAMEN = L('{ramen}を{eat-ta}{koto}が{aru-masu}', 'Saya pernah makan ramen.',
+              'I have eaten ramen before.', 'ta-koto')
 GOOD_EXP = L('{hiroshima}の{travel}は{good}{experience}でした', 'Wisata ke Hiroshima adalah pengalaman yang bagus.',
              'The Hiroshima trip was a good experience.', None)
 
@@ -89,6 +97,15 @@ AFTER_RETURN = L('{house}へ{return-te-kara}、{homework}をします', 'Setelah
 AFTER_PEACE = L('{peace-park}へ{go-te-kara}、{castle}を{watch-masu}',
                 'Setelah pergi ke Taman Perdamaian, saya melihat kastel.',
                 'After going to Peace Park, I visit the castle.', 'te-kara')
+AFTER_RETURN_EAT = L('{house}へ{return-te-kara}、{dinner}を{eat-masu}',
+                     'Setelah pulang ke rumah, saya makan malam.',
+                     'After returning home, I eat dinner.', 'te-kara')
+AFTER_PEACE_EAT = L('{peace-park}へ{go-te-kara}、{dinner}を{eat-masu}',
+                    'Setelah pergi ke Taman Perdamaian, saya makan malam.',
+                    'After going to Peace Park, I eat dinner.', 'te-kara')
+AFTER_EAT_HW = L('{dinner}を{eat-te-kara}、{homework}をします',
+                 'Setelah makan malam, saya mengerjakan PR.',
+                 'After eating dinner, I do homework.', 'te-kara')
 TEMPLE_LINE = L('{temple}の{toki}、{front}に{line-up}', 'Saat di kuil Buddha, mengantre di depan.',
                 'When at the Buddhist temple, line up in front.', None)
 
@@ -102,6 +119,8 @@ BECOME_TEACHER = L('{friend}は{teacher}に{naru-mashita}', 'Teman saya telah me
                    'My friend became a teacher.', 'ni-naru')
 BECOME_NIGHT = L('{already}{night}に{naru-mashita}', 'Sudah menjadi malam.',
                  'It has already become night.', 'ni-naru')
+BECOME_WINTER_COLD = L('{winter}は{cold-ku}{naru-masu}', 'Pada musim dingin cuaca menjadi dingin.',
+                       'In winter it becomes cold.', 'ni-naru')
 BECOME_PLAIN = L('{autumn}は{cool}です。{cold-ku}{naru-v}', 'Musim gugur sejuk. Lalu menjadi dingin.',
                  'Autumn is cool. It gets cold.', 'ni-naru')
 
@@ -125,6 +144,14 @@ PAW30 = P.build([
         understand('exp-listen', 'listen', [EXP_MT_FUJI, YES_ONCE], [EXP_MT_FUJI, NO_NEVER], [EXP_MIYAJIMA]),
         understand('exp-read', 'read', [EXP_ONSEN], [EXP_FIREWORKS], [EXP_OKONOMI_MAKE]),
         understand('exp-more', 'read', [EXP_OKONOMI_EAT], [EXP_MANGA], [GOOD_EXP]),
+        understand('exp-read-2', 'read', [EXP_MT_FUJI, NO_NEVER],
+                   [EXP_MT_FUJI, YES_ONCE], [EXP_ONSEN, NO_NEVER]),
+        understand('exp-read-3', 'read', [EXP_FIREWORKS, EXP_OKONOMI_MAKE],
+                   [EXP_FIREWORKS, EXP_KIMONO], [EXP_MIYAJIMA, EXP_OKONOMI_MAKE]),
+        understand('exp-read-4', 'read', [EXP_CASTLE, EXP_TEMPLE],
+                   [EXP_CASTLE, EXP_MIYAJIMA], [EXP_ONSEN, EXP_TEMPLE]),
+        understand('exp-read-5', 'read', [EXP_PEACE_PARK, EXP_RAMEN],
+                   [EXP_PEACE_PARK, EXP_MANGA], [EXP_KIMONO, EXP_RAMEN]),
         P.carrier('carrier-sora', 'sky', ['sky', 'mountain', 'sea']),
         P.write('exp-miyajima-guided', 'ta-koto', [f'[{{self}}は]{{miyajima}}{p}{{go-ta}}{{koto}}が{{aru-masu}}' for p in ('へ', 'に')],
                 'Bilang: “Saya pernah pergi ke Miyajima.”', 'Say: “I have been to Miyajima.”'),
@@ -142,6 +169,9 @@ PAW30 = P.build([
     ], [
         understand('tekara-listen', 'listen', [AFTER_EAT], [AFTER_RETURN], [AFTER_WASH]),
         understand('tekara-read', 'read', [AFTER_PEACE], [TEMPLE_LINE], [AFTER_WASH]),
+        understand('tekara-read-2', 'read', [AFTER_RETURN_EAT], [AFTER_RETURN], [AFTER_EAT]),
+        understand('tekara-read-3', 'read', [AFTER_PEACE_EAT], [AFTER_PEACE], [AFTER_EAT]),
+        understand('tekara-read-4', 'read', [AFTER_EAT_HW], [AFTER_EAT], [AFTER_RETURN]),
         P.write('tekara-eat-guided', 'te-kara', '{dinner}を{eat-te-kara}{medicine}を{drink-masu}',
                 'Bilang: “Setelah makan malam, saya minum obat.”', 'Say: “After eating dinner, I take medicine.”'),
         P.write('tekara-return-guided', 'te-kara', [f'[{{self}}は]{{house}}{p}{{return-te-kara}}{{homework}}をします' for p in ('へ', 'に')],
@@ -156,6 +186,8 @@ PAW30 = P.build([
     ], [
         understand('naru-listen', 'listen', [BECOME_WARM], [BECOME_SKILLED], [BECOME_TEACHER]),
         understand('naru-read', 'read', [BECOME_COLD], [BECOME_NIGHT], [BECOME_PLAIN]),
+        understand('naru-read-2', 'read', [BECOME_WINTER_COLD, BECOME_NIGHT],
+                   [BECOME_WINTER_COLD, BECOME_WARM], [BECOME_TEACHER, BECOME_NIGHT]),
         P.write('naru-warm-guided', 'ni-naru', '{spring}は{warm-ku}{naru-masu}',
                 'Bilang: “Pada musim semi cuaca menjadi hangat.”', 'Say: “In spring it becomes warm.”'),
         P.write('naru-skilled-guided', 'ni-naru', '{japanese-lang}が{skilled-ni}{naru-mashita}',

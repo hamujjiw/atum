@@ -59,6 +59,8 @@ TOKI_CROSS = L('{crosswalk}を{cross-v}{toki}、{right}と{left}を{watch-masu}'
                'When crossing at a crosswalk, I look right and left.', 'toki-clause')
 TOKI_RETURN = L('{house}へ{return-v}{toki}、{supermarket}へ{go-masu}', 'Saat pulang ke rumah, saya mampir ke supermarket.',
                 'On my way home, I go to the supermarket.', 'toki-clause')
+TOKI_RAIN_WINDOW = L('{rain}の{toki}、{window}を{close-tr-masu}', 'Saat hujan, saya menutup jendela.',
+                     'When it rains, I close the window.', 'toki-clause')
 
 TO_BUTTON = L('{this-n}{button-n}を{push-v}と、{ticket}が{leave-masu}',
               'Kalau menekan tombol ini, tiketnya keluar.',
@@ -114,6 +116,9 @@ PAW33 = P.build([
         understand('tk-listen', 'listen', [TOKI_LONELY], [TOKI_RAIN], [TOKI_GO_OUT]),
         understand('tk-read', 'read', [TOKI_CHILD], [TOKI_FREE], [TOKI_TROUBLE]),
         understand('tk-more', 'read', [TOKI_CROSS], [TOKI_RETURN], [TOKI_LONELY]),
+        understand('tk-read-2', 'read', [TOKI_GO_OUT, TOKI_RETURN],
+                   [TOKI_GO_OUT, TOKI_CHILD], [TOKI_LONELY, TOKI_RETURN]),
+        understand('tk-read-3', 'read', [TOKI_RAIN_WINDOW], [TOKI_RAIN], [TOKI_GO_OUT]),
         P.carrier('carrier-soto', 'outside', ['outside', 'inside', 'front']),
         P.write('tk-lonely-guided', 'toki-clause', '{lonely-a}{toki}{family}に{phone-n}をします',
                 'Bilang: “Saat kesepian, saya menelepon keluarga.”', 'Say: “When I am lonely, I call my family.”'),
@@ -131,6 +136,8 @@ PAW33 = P.build([
         understand('to-listen', 'listen', [TO_BUTTON], [TO_MONEY], [TO_RIGHT]),
         understand('to-read', 'read', [TO_STRAIGHT], [TO_STOP], [TO_MOVE]),
         understand('to-more', 'read', [TO_DIAL], [TO_MONEY], [TO_BUTTON]),
+        understand('to-read-2', 'read', [TO_STOP, TO_MONEY],
+                   [TO_STOP, TO_BUTTON], [TO_RIGHT, TO_MONEY]),
         P.write('to-button-guided', 'to-cond', '{this-n}{button-n}を{push-v}と{ticket}が{leave-masu}',
                 'Bilang: “Kalau menekan tombol ini, tiketnya keluar.”', 'Say: “When you press this button, the ticket comes out.”'),
         P.write('to-right-guided', 'to-cond', [f'{{traffic-light}}を{{right}}{p}{{turn-v}}と{{bank}}が{{aru-masu}}' for p in ('へ', 'に')],

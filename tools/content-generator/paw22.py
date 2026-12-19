@@ -70,6 +70,10 @@ BABY_ADULT = L('{park}に{adult}と{baby}が{iru-masu}', 'Di taman ada orang dew
 
 FRIEND_COOKING = L('{friend}は{cooking}が{skilled}です', 'Teman saya pandai memasak.',
                    'My friend is good at cooking.', 'jouzu')
+FATHER_COOKING = L('{father}は{cooking}が{skilled}です', 'Ayah saya pandai memasak.',
+                   'My father is good at cooking.', 'jouzu')
+MANAGER_ENGLISH = L('{manager}は{english-lang}が{skilled}です', 'Kepala tokonya pandai bahasa Inggris.',
+                    'The shop manager is good at English.', 'jouzu')
 TEACHER_SONG = L('{teacher}は{song}が{very}{skilled}です', 'Guru sangat pandai menyanyi.',
                  'The teacher is very good at singing.', 'jouzu')
 SELF_UNSKILLED = L('{self}は{tennis}が{unskilled}です', 'Saya kurang mahir bermain tenis.',
@@ -115,6 +119,8 @@ PAW22 = P.build([
         understand('work-listen', 'listen', [WORK_COMPANY], [MANAGER_BUSY], [BOSS_KIND]),
         understand('work-read', 'read', [CUSTOMER_MANY], [OFFICE_WORKER_IS], [NEIGHBOR_GRANDPA]),
         understand('people-read', 'read', [BABY_ADULT], [BOSS_KIND], [CUSTOMER_MANY]),
+        understand('jouzu-read-2', 'read', [FATHER_COOKING, MANAGER_ENGLISH],
+                   [FATHER_COOKING, FRIEND_COOKING], [SELF_UNSKILLED, MANAGER_ENGLISH]),
         P.carrier('carrier-kou', 'school', ['school', 'company', 'shop']),
         P.carrier('carrier-mise', 'shop', ['shop', 'company', 'school']),
         P.write('work-guided', 'jouzu', '{father}は{cooking}が{skilled}です',
@@ -132,6 +138,8 @@ PAW22 = P.build([
     ], [
         understand('skill-listen', 'listen', [TEACHER_SONG], [FRIEND_COOKING], [SELF_MODEST]),
         understand('skill-read', 'read', [SELF_UNSKILLED], [HOBBY_MUSIC], [SING_SONG]),
+        understand('skill-read-2', 'read', [SELF_MODEST, SING_SONG],
+                   [SELF_MODEST, SELF_UNSKILLED], [TEACHER_SONG, SING_SONG]),
         P.carrier('carrier-otoko', 'man', ['man', 'woman', 'adult']),
         P.carrier('carrier-onna', 'woman', ['woman', 'man', 'adult']),
         P.write('jouzu-guided', 'jouzu', '{friend}は{cooking}が{skilled}です',
@@ -148,6 +156,8 @@ PAW22 = P.build([
     ], [
         understand('but-listen', 'listen', [SHOP_SMALL_BUSY], [WORK_HARD_FUN], [TODAY_BUSY_TOMORROW]),
         understand('but-read', 'read', [NEAR_BUT_QUIET], [LIKE_BUT_UNSKILLED], [TODAY_BUSY_TOMORROW]),
+        understand('but-read-2', 'read', [TODAY_BUSY_TOMORROW, WORK_HARD_FUN],
+                   [TODAY_BUSY_TOMORROW, LIKE_BUT_UNSKILLED], [NEAR_BUT_QUIET, WORK_HARD_FUN]),
         P.write('but-guided', 'desuga', '{work-n}は{tough-na}ですが{fun-a}です',
                 'Bilang: “Pekerjaannya berat, tetapi menyenangkan.”', 'Say: “The work is tough, but fun.”'),
         P.write('but-time', 'desuga', '{today}は{busy}ですが{tomorrow}は{free-time}です',

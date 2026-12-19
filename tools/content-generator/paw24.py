@@ -82,6 +82,10 @@ MAY_USE = L('{this-n}{pen}を{use-te}もいいですか', 'Bolehkah saya memakai
             'May I use this pen?', 'temoii')
 MAY_BORROW = L('{this-n}{book}を{borrow-te}もいいですか', 'Bolehkah saya meminjam buku ini?',
                'May I borrow this book?', 'temoii')
+MAY_USE_BOOK = L('{this-n}{book}を{use-te}もいいですか', 'Bolehkah saya memakai buku ini?',
+                 'May I use this book?', 'temoii')
+MAY_BORROW_PEN = L('{this-n}{pen}を{borrow-te}もいいですか', 'Bolehkah saya meminjam pena ini?',
+                   'May I borrow this pen?', 'temoii')
 MAY_ENTER = L('{here}に{enter-te}もいいですか', 'Bolehkah saya masuk ke sini?', 'May I enter here?', 'temoii')
 LEND_PLEASE = L('{umbrella}を{lend-te}ください', 'Tolong pinjamkan payungnya.', 'Please lend me an umbrella.', None)
 
@@ -109,6 +113,18 @@ STRAIGHT_INTERSECTION = L('{straight}{go-te}、{intersection}を{right}に{turn-
 WEST_TO_HONDORI = L('{west-exit}を{leave-te}、{hondori}へ{go-masu}',
                     'Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.',
                     'Exit the west gate, then go to Hondōri Street.', 'te-seq')
+EAST_TO_HONDORI = L('{east-exit}を{leave-te}、{hondori}へ{go-masu}',
+                    'Keluar dari pintu timur, lalu pergi ke Jalan Hondōri.',
+                    'Exit the east gate, then go to Hondōri Street.', 'te-seq')
+EXIT_TURN_LEFT = L('{east-exit}を{leave-te}、{left}に{turn-te}ください',
+                   'Keluar dari pintu timur, lalu belok kiri.',
+                   'Exit the east gate, then turn left.', 'te-seq')
+WEST_TURN_RIGHT = L('{west-exit}を{leave-te}、{right}に{turn-te}ください',
+                    'Keluar dari pintu barat, lalu belok kanan.',
+                    'Exit the west gate, then turn right.', 'te-seq')
+CROSS_TURN_RIGHT = L('{traffic-light}を{cross-te}、{right}に{turn-te}ください',
+                     'Seberangi lampu lalu lintas, lalu belok kanan.',
+                     'Cross at the traffic light, then turn right.', 'te-seq')
 NORTH_SOUTH = L('{north-exit}と{south-exit}の{middle}に{shop}が{aru-masu}',
                 'Di tengah antara pintu utara dan pintu selatan ada toko.',
                 'There is a shop right between the north exit and south exit.', None)
@@ -135,6 +151,9 @@ PAW24 = P.build([
     ], [
         understand('perm-listen', 'listen', [MAY_PHOTO, YES_FINE], [MAY_SIT, YES_FINE], [MAY_BORROW, YES_FINE]),
         understand('perm-read', 'read', [MAY_USE], [MAY_ENTER], [LEND_PLEASE]),
+        understand('perm-read-2', 'read', [MAY_BORROW], [MAY_USE_BOOK], [MAY_USE]),
+        understand('perm-read-3', 'read', [MAY_USE_BOOK], [MAY_BORROW], [MAY_BORROW_PEN]),
+        understand('perm-read-4', 'read', [MAY_BORROW_PEN], [MAY_USE], [MAY_BORROW]),
         P.write('perm-photo-guided', 'temoii', '{here}で{photo}を{take-photo-te}もいいですか',
                 'Tanya apakah boleh memotret di sini.', 'Ask if you may take photos here.'),
         P.write('perm-sit-guided', 'temoii', '{here}に{sit-te}もいいですか',
@@ -172,6 +191,11 @@ PAW24 = P.build([
     ], [
         understand('dir-listen', 'listen', [EXIT_TURN_RIGHT], [CROSS_TURN_LEFT], [WEST_TO_HONDORI]),
         understand('dir-read', 'read', [STRAIGHT_INTERSECTION], [NORTH_SOUTH], [COMPASS_FOUR]),
+        understand('dir-read-2', 'read', [EXIT_TURN_LEFT], [EXIT_TURN_RIGHT], [CROSS_TURN_LEFT]),
+        understand('dir-read-3', 'read', [CROSS_TURN_RIGHT], [CROSS_TURN_LEFT], [EXIT_TURN_RIGHT]),
+        understand('dir-read-4', 'read', [WEST_TO_HONDORI], [WEST_TURN_RIGHT], [EAST_TO_HONDORI]),
+        understand('dir-read-5', 'read', [WEST_TURN_RIGHT], [WEST_TO_HONDORI], [EXIT_TURN_RIGHT]),
+        understand('dir-read-6', 'read', [EAST_TO_HONDORI], [EXIT_TURN_RIGHT], [WEST_TO_HONDORI]),
         P.carrier('carrier-east', 'east', ['east', 'west', 'south']),
         P.carrier('carrier-west', 'west', ['west', 'east', 'north']),
         P.carrier('carrier-north', 'north', ['north', 'south', 'east']),

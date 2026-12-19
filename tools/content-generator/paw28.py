@@ -74,6 +74,18 @@ DONT_EAT_FISH = L('{that-n}{fish}を{eat-nai}でください', 'Tolong jangan ma
                   'Please do not eat that fish.', 'naide')
 DONT_FORGET_UMBRELLA = L('{umbrella}を{forget-nai}でください', 'Tolong jangan lupa payungnya.',
                          'Please do not forget your umbrella.', 'naide')
+DONT_TOUCH_FISH = L('{that-n}{fish}に{touch-nai}でください', 'Tolong jangan menyentuh ikan itu.',
+                    'Please do not touch that fish.', 'naide')
+DONT_FORGET_PHOTO = L('{photo}を{forget-nai}でください', 'Tolong jangan lupa fotonya.',
+                      'Please do not forget the photo.', 'naide')
+DONT_EAT_HERE = L('{here}で{eat-nai}でください', 'Tolong jangan makan di sini.',
+                  'Please do not eat here.', 'naide')
+DONT_DRINK_HERE = L('{here}で{drink-nai}でください', 'Tolong jangan minum di sini.',
+                    'Please do not drink here.', 'naide')
+DONT_GO_OUTSIDE = L('{outside}へ{go-nai}でください', 'Tolong jangan pergi ke luar.',
+                    'Please do not go outside.', 'naide')
+DONT_EAT_OUTSIDE = L('{outside}で{eat-nai}でください', 'Tolong jangan makan di luar.',
+                     'Please do not eat outside.', 'naide')
 CHILD_HANAMI = L('{child}と{park}で{hanami}をします', 'Saya melihat bunga sakura di taman bersama anak.',
                  'I go cherry blossom viewing in the park with the children.', None)
 
@@ -87,6 +99,8 @@ MUST_DECIDE_RULE = L('{surely}{rule-n}を{keep-rule}、{decide-v}',
                      'Always follow the rules and decide.', None)
 MUST_DRINK_WATER = L('{water}を{drink-nakereba}なりません', 'Harus minum air.',
                      'You must drink water.', 'nakereba')
+MUST_DRINK_WATER_DAY = L('{every-day}{water}を{drink-nakereba}なりません', 'Setiap hari harus minum air.',
+                         'You must drink water every day.', 'nakereba')
 MUST_RETURN_ALL = L('{all-n}{return-nakereba}なりません', 'Semuanya harus dikembalikan.',
                     'You must return everything.', 'nakereba')
 NOT_DRINK_COLD = L('{cold}{drink}を{drink-nai}でください', 'Tolong jangan minum minuman dingin.',
@@ -140,6 +154,14 @@ PAW28 = P.build([
         understand('naide-listen', 'listen', [DONT_FORGET_PASS], [DONT_WORRY], [DONT_PHOTO]),
         understand('naide-read', 'read', [DONT_TOUCH_FLOWER], [DONT_EAT_FISH], [CHILD_HANAMI]),
         understand('naide-more', 'read', [NOT_DRINK_COLD], [NOT_GO_OUT], [DONT_FORGET_UMBRELLA]),
+        understand('naide-read-2', 'read', [DONT_PHOTO], [DONT_EAT_HERE], [DONT_FORGET_PHOTO]),
+        understand('naide-read-3', 'read', [DONT_EAT_HERE], [DONT_DRINK_HERE], [DONT_PHOTO]),
+        understand('naide-read-4', 'read', [DONT_DRINK_HERE], [DONT_EAT_HERE], [DONT_PHOTO]),
+        understand('naide-read-5', 'read', [DONT_FORGET_PHOTO], [DONT_PHOTO], [DONT_EAT_HERE]),
+        understand('naide-read-6', 'read', [DONT_EAT_FISH], [DONT_TOUCH_FISH], [DONT_EAT_HERE]),
+        understand('naide-read-7', 'read', [DONT_TOUCH_FISH], [DONT_EAT_FISH], [DONT_DRINK_HERE]),
+        understand('naide-read-8', 'read', [DONT_GO_OUTSIDE], [DONT_EAT_OUTSIDE], [DONT_EAT_HERE]),
+        understand('naide-read-9', 'read', [DONT_EAT_OUTSIDE], [DONT_GO_OUTSIDE], [DONT_DRINK_HERE]),
         P.carrier('carrier-sakana', 'fish', ['fish', 'flower', 'child']),
         P.carrier('carrier-hana', 'flower', ['flower', 'sakura', 'tree']),
         P.carrier('carrier-ko', 'child', ['child', 'adult', 'friend']),
@@ -159,6 +181,9 @@ PAW28 = P.build([
     ], [
         understand('must-listen', 'listen', [MUST_MED], [MUST_RETURN_BOOK], [MUST_DRINK_WATER]),
         understand('must-read', 'read', [MUST_RETURN_ALL], [MUST_DECIDE_RULE], [NOT_REMEMBER_ALL]),
+        understand('must-read-2', 'read', [MUST_DRINK_WATER, MUST_MED],
+                   [MUST_DRINK_WATER, MUST_RETURN_ALL], [MUST_DRINK_WATER_DAY, MUST_MED]),
+        understand('must-read-3', 'read', [MUST_DRINK_WATER_DAY], [MUST_DRINK_WATER], [MUST_MED]),
         P.write('must-med-guided', 'nakereba', '{every-day}{medicine}を{drink-nakereba}なりません',
                 'Bilang: “Setiap hari harus minum obat.”', 'Say: “You must take medicine every day.”'),
         P.write('must-return-guided', 'nakereba', '{tomorrow}{by-time}{book}を{return-nakereba}なりません',
@@ -175,6 +200,8 @@ PAW28 = P.build([
                    [ASK_PAY, YES_FREE], [NEEDNT_GO]),
         understand('neednt-read', 'read', [NEEDNT_PAY], [NOT_PAY_YET], [NOT_RETURN_YET]),
         understand('neednt-more', 'read', [NOT_TAKE_OFF], [NEEDNT_SHOES], [NEEDNT_GO]),
+        understand('neednt-read-2', 'read', [NEEDNT_GO, NEEDNT_SHOES],
+                   [NEEDNT_GO, NEEDNT_PAY], [ASK_SHOES, NEEDNT_SHOES]),
         P.write('neednt-pay-guided', 'nakutemo', '{child}は[{money}を]{pay-nakutemo}いいです',
                 'Bilang: “Anak-anak tidak perlu membayar.”', 'Say: “Children do not have to pay.”'),
         P.write('neednt-shoes-guided', 'nakutemo', '{here}で{shoes}を{take-off-nakutemo}いいです',
