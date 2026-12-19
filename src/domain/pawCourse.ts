@@ -305,14 +305,18 @@ const GRAMMAR_KANJI_RULES: readonly {
   replace: string
   test?: RegExp
 }[] = [
-  { marker: 'こと', pattern: /([\p{Script=Hiragana}])事(?=[にがをはもでだ]|$)/gu, replace: '$1こと' },
+  {
+    marker: 'こと',
+    pattern: /([\p{Script=Hiragana}])事(?=さえ|から|か$|[にがをはもでだ]|$)/gu,
+    replace: '$1こと',
+  },
   { marker: 'ほう', pattern: /方(?=[がをにへ]|$)/gu, replace: 'ほう', test: /ほう[がをにへ]/u },
   { marker: 'いい', pattern: /(ても|でも|ほうが|と)(?:よい|良い)/gu, replace: '$1いい' },
   { marker: 'とき', pattern: /([\p{Script=Hiragana}])時(?=[にはがも]|$)/gu, replace: '$1とき' },
   { marker: 'わけ', pattern: /([\p{Script=Hiragana}])訳(?=[でじゃがはに]|$)/gu, replace: '$1わけ' },
   { marker: 'つもり', pattern: /積もり/gu, replace: 'つもり' },
   { marker: 'はず', pattern: /([\p{Script=Hiragana}])筈(?=[でだがは]|$)/gu, replace: '$1はず' },
-  { marker: 'でき', pattern: /出来(?=[るまてたな])/gu, replace: 'でき' },
+  { marker: 'でき', pattern: /出来(?=立て|[るまてたな])/gu, replace: 'でき' },
   { marker: 'という', pattern: /と言う/gu, replace: 'という' },
   { marker: 'もの', pattern: /([\p{Script=Hiragana}])物(?=[だで])/gu, replace: '$1もの' },
   { marker: 'ため', pattern: /([\p{Script=Hiragana}])為(?=[にだでの]|$)/gu, replace: '$1ため' },
@@ -475,9 +479,13 @@ export function gradeCoursePawWrite(
 
 const expandAccept = (source: string) => {
   const withChoonpu = source.includes('ー') ? expandChoonpu(source) : source
-  return withChoonpu.includes(')へ')
-    ? withChoonpu.replace(/\)へ(?=\(|も|い|行|お|泳|$)/gu, ')[へに]')
-    : withChoonpu
+  if (
+    !withChoonpu.includes(')へ') ||
+    /に\(\?:[^)]*(?:のる|乗る|のれ|乗れ|のり|乗り)/u.test(withChoonpu)
+  ) {
+    return withChoonpu
+  }
+  return withChoonpu.replace(/\)へ(?=\(|も|い|行|お|泳|$)/gu, ')[へに]')
 }
 
 const fitsExact = (question: CoursePawWrite, text: string) =>
