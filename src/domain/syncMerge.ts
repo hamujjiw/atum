@@ -1,4 +1,5 @@
 import { mergeClosets, type Closet } from './closet'
+import { grantEarnedEventSets } from './seasonalEvent'
 import { applyStudied, dayDiff, type DayHistory } from './goals'
 import { mergeKanaProgress } from './kanaGate'
 import type { ExamAttempt, LessonProgress, ProgressDoc, UnitProgress } from './progressModel'
@@ -218,9 +219,10 @@ function mergeCloset(
   b: Closet | undefined,
   add: (a: number, b: number, key: 'earned' | 'spent') => number,
   allowAnyWear = false,
+  now = Date.now(),
 ): Closet | undefined {
   if (!a || !b) return a ?? b
-  const merged = mergeClosets(a, b)
+  const merged = grantEarnedEventSets(mergeClosets(a, b), now)
   const shopSum = (closet: Closet) =>
     Object.values(closet.owned).reduce(
       (total, item) => total + (item?.from === 'shop' ? item.price : 0),
@@ -254,6 +256,7 @@ function mergeUser(
   b: UserDoc,
   add: (a: number, b: number, key: keyof Counters) => number,
   allowAnyWear = false,
+  now = Date.now(),
 ): UserDoc {
   const ticketFailedAt = mergeRecords(
     a.settings.ticketFailedAt,
@@ -288,7 +291,7 @@ function mergeUser(
     mascot: a.mascot ?? b.mascot,
     contentVersion: Math.max(a.contentVersion, b.contentVersion),
     createdAt: Math.min(a.createdAt, b.createdAt),
-    ...optional('closet', mergeCloset(a.closet, b.closet, add, allowAnyWear)),
+    ...optional('closet', mergeCloset(a.closet, b.closet, add, allowAnyWear, now)),
     settings,
     stats: mergeStats(a.stats, b.stats, add),
     history: mergeRecords(a.history, b.history, mergeDay),
@@ -303,7 +306,7 @@ function mergeUser(
 export function mergeAccountState(
   mine: AppState,
   theirs: AppState,
-  { preferMine, base }: { preferMine: boolean; base?: Counters },
+  { preferMine, base, now = Date.now() }: { preferMine: boolean; base?: Counters; now?: number },
 ): AppState {
   const [preferred, other] = preferMine ? [mine, theirs] : [theirs, mine]
   const add = (a: number, b: number, key: keyof Counters) => {
@@ -314,7 +317,13 @@ export function mergeAccountState(
     ...preferred,
     user:
       preferred.user && other.user
-        ? mergeUser(preferred.user, other.user, add, Boolean(mine.auth.admin || theirs.auth.admin))
+        ? mergeUser(
+            preferred.user,
+            other.user,
+            add,
+            Boolean(mine.auth.admin || theirs.auth.admin),
+            now,
+          )
         : (preferred.user ?? other.user),
     progress: mergeProgress(preferred.progress, other.progress),
     srs: mergeSrs(preferred.srs, other.srs),

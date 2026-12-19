@@ -21,6 +21,7 @@ import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
 import { completedFeedLesson } from '@/domain/feedAtum'
+import { awardEventTasks, type EventTaskId } from '@/domain/seasonalEvent'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { MATCH_PAIRS } from '@/domain/matchPairs'
 import {
@@ -173,6 +174,8 @@ interface Activity {
   extraBadges?: BadgeId[]
   /** Koban dari sumber kegiatan ini; target harian, minggu aktif, dan lencana kana ditambahkan otomatis. */
   koban?: KobanAward[]
+  /** Tugas event musiman yang sah diselesaikan kegiatan ini (`target` ditambahkan otomatis saat target harian tercapai). */
+  eventTasks?: EventTaskId[]
 }
 
 function applyActivity(state: AppState, activity: Activity, now: number) {
@@ -218,7 +221,11 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   if (newBadges.includes('penakluk-kana')) awards.push(...KANA_AWARDS)
   const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
   const given = awardKoban(closetNow, awards, today)
-  const nextCloset = grantKanaMasterySet(given.closet, Boolean(badges['penakluk-kana']), now)
+  const withKana = grantKanaMasterySet(given.closet, Boolean(badges['penakluk-kana']), now)
+  const eventTasks: EventTaskId[] = [...(activity.eventTasks ?? [])]
+  if (reachedNow) eventTasks.push('target')
+  const eventAward = awardEventTasks(withKana, eventTasks, today, now)
+  const nextCloset = eventAward.closet
 
   const nextState: AppState = {
     ...state,
@@ -258,6 +265,17 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     kobanCapped: given.capped,
     kobanToday: kobanToday(nextCloset, today),
     kobanBefore: kobanToday(closetNow, today),
+    ...(eventAward.eventId && (eventAward.gained > 0 || eventAward.unlockedSet)
+      ? {
+          event: {
+            eventId: eventAward.eventId,
+            gained: eventAward.gained,
+            points: eventAward.points,
+            target: eventAward.target,
+            ...(eventAward.unlockedSet ? { unlockedSet: eventAward.unlockedSet } : {}),
+          },
+        }
+      : {}),
   }
   return { nextState, outcome }
 }
@@ -326,6 +344,7 @@ export function finishPawStep(
         review || replay
           ? []
           : [{ key: `sesi:${lessonId}:${sessionsDone}`, amount: KOBAN.sesi, daily: true }],
+      eventTasks: review || replay ? [] : ['sesi'],
     },
     now,
   )
@@ -362,8 +381,13 @@ export const progressService: ProgressService = {
   recordKanaAttempt(ids, answers, options) {
     const groups = KANA_GROUPS.filter((group) => ids.includes(group.id))
     const state = store.getState()
+    const beforePassed = kanaProgress(state.progress.kana).passed
     const result = gradeKanaAttempt(state.progress.kana, groups, answers, options?.questions)
     const consume = !options?.verification && state.auth.status === 'guest'
+    const newlyPassed =
+      !options?.verification &&
+      groups.some((group) => !beforePassed[group.id] && result.progress.passed[group.id])
+    const now = Date.now()
     const next = {
       ...state,
       progress: {
@@ -372,7 +396,16 @@ export const progressService: ProgressService = {
         guestLessonUsed: state.progress.guestLessonUsed || consume,
       },
     }
-    store.replace(kanaPassed(result.progress) ? completeKanaPreparation(next, Date.now()) : next)
+    const prepared = kanaPassed(result.progress) ? completeKanaPreparation(next, now) : next
+    let finalState = prepared
+    if (newlyPassed && prepared.user) {
+      const closetNow = prepared.user.closet ?? emptyCloset(CLOSET_VERSION)
+      const awarded = awardEventTasks(closetNow, ['sesi'], localDate(now), now).closet
+      if (awarded !== closetNow || !prepared.user.closet) {
+        finalState = { ...prepared, user: { ...prepared.user, closet: awarded } }
+      }
+    }
+    store.replace(finalState)
     return result.missed
   },
 
@@ -515,6 +548,7 @@ export const progressService: ProgressService = {
             ? [{ key: `paw:${result.lessonId}`, amount: KOBAN.paw, daily: true }]
             : []),
         ],
+        eventTasks: wasComplete ? [] : ['sesi'],
       },
       now,
     )
@@ -584,6 +618,7 @@ export const progressService: ProgressService = {
         newItemIds: [],
         extraBadges: passed && firstUnit ? ['unit-pertama'] : [],
         koban: passed ? [{ key: `unit:${result.unitId}`, amount: KOBAN.unit, daily: false }] : [],
+        eventTasks: passed && !alreadyPassed ? ['sesi'] : [],
       },
       now,
     )
@@ -663,6 +698,7 @@ export const progressService: ProgressService = {
           due >= REVIEW_DUE_FOR_KOBAN && !result.noKoban
             ? [{ key: `ulangan:${localDate(now)}`, amount: KOBAN.ulangan, daily: true }]
             : [],
+        eventTasks: due >= REVIEW_DUE_FOR_KOBAN && !result.noKoban ? ['ulangan'] : [],
       },
       now,
     )
@@ -671,14 +707,17 @@ export const progressService: ProgressService = {
   },
 
   async completeStory(result) {
+    const beforeState = store.getState()
+    const first = !beforeState.progress.lessons[storyKey(result.unitId)]?.completedAt
     const { nextState, outcome } = applyActivity(
-      store.getState(),
+      beforeState,
       {
         xp: 0,
         lessons: 0,
         reviews: 0,
         newItemIds: [],
         koban: [{ key: `cerita:${result.unitId}`, amount: KOBAN.cerita, daily: false }],
+        eventTasks: first ? ['sesi'] : [],
       },
       Date.now(),
     )
@@ -762,6 +801,7 @@ export const progressService: ProgressService = {
         koban: result.newItemIds.length
           ? [{ key: `huruf:${[...result.newItemIds].sort()[0]}`, amount: KOBAN.huruf, daily: true }]
           : [],
+        eventTasks: result.newItemIds.length ? ['sesi'] : [],
       },
       now,
     )
@@ -801,6 +841,7 @@ export const progressService: ProgressService = {
         reviews: 0,
         newItemIds: [],
         koban: [{ key: `obrolan:${result.unitId}`, amount: KOBAN.obrolan, daily: false }],
+        eventTasks: state.progress.lessons[chatKey(result.unitId)]?.completedAt ? [] : ['sesi'],
       },
       now,
     )
@@ -893,6 +934,7 @@ export const progressService: ProgressService = {
         reviews: 0,
         newItemIds: [],
         koban: [{ key: `surat:${result.letterId}`, amount: KOBAN.surat, daily: false }],
+        eventTasks: first ? ['sesi'] : [],
       },
       now,
     )
@@ -989,6 +1031,7 @@ export const progressService: ProgressService = {
         newItemIds: [],
         extraBadges: passed && result.badge ? [result.badge] : [],
         koban: passed ? [{ key: examClaim(result.examId), amount: KOBAN.tahap, daily: false }] : [],
+        eventTasks: passed && !alreadyPassed ? ['sesi'] : [],
       },
       now,
     )
@@ -1194,6 +1237,7 @@ export const progressService: ProgressService = {
         koban: firstPass
           ? [{ key: `tiket:${result.city}`, amount: KOBAN.tiket, daily: false }]
           : [],
+        eventTasks: firstPass ? ['sesi'] : [],
       },
       now,
     )

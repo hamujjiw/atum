@@ -2708,6 +2708,10 @@ export const t: Strings = {
       name: 'Kana Calligrapher',
       line: 'An ink beret with an ume pin and a washi haori. A reward for mastering all Hiragana and Katakana.',
     },
+    oshogatsu: {
+      name: 'New Year Snowman',
+      line: 'Chubby yukidaruma suit with a red-gold scarf, mikan bucket hat, and falling snow. Exclusive New Year event reward.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {
@@ -2720,6 +2724,7 @@ export const t: Strings = {
     takeOff: 'Take off the costume',
     placement: 'Placement gift',
     kanaMastery: 'Kana gift',
+    eventGift: 'Event gift',
     wear: (name: string) => `Wear ${name}`,
     wearing: (name: string) => `${name}, currently worn`,
     entry: 'Costume wardrobe',

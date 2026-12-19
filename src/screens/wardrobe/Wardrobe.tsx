@@ -422,7 +422,9 @@ export function Wardrobe() {
                         from === 'placement'
                           ? t.wardrobe.placement
                           : from === 'achievement'
-                            ? t.wardrobe.kanaMastery
+                            ? id === 'oshogatsu'
+                              ? t.wardrobe.eventGift
+                              : t.wardrobe.kanaMastery
                             : undefined
                       return (
                         <Tile

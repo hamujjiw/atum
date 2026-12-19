@@ -27,6 +27,7 @@ import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domai
 import { newSrsItem } from '@/domain/srs'
 import { sanitizeAppState } from '@/domain/stateSafety'
 import { recordFeedMilestones } from '@/domain/feedAtum'
+import { grantEarnedEventSets } from '@/domain/seasonalEvent'
 import type { AppState, Settings } from '../types'
 import { newUser } from './defaults'
 import courseJson from '../../../content/stages.json' with { type: 'json' }
@@ -286,6 +287,10 @@ export function migrate(input: AppState, now = Date.now()): AppState {
         : normalizeCloset(rawCloset ?? emptyCloset(CLOSET_VERSION), adminOpen(state))
     const granted = grantKanaMasterySet(baseCloset, true, badges['penakluk-kana'] ?? now)
     if (granted !== user.closet) user = { ...user, closet: granted }
+  }
+  if (user.closet?.claims) {
+    const withEventSets = grantEarnedEventSets(user.closet, now)
+    if (withEventSets !== user.closet) user = { ...user, closet: withEventSets }
   }
   const migrated = user === state.user ? state : { ...state, user }
   return sanitizeAppState(migrated, VALID_UNIT_IDS, now)
