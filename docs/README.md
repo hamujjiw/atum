@@ -69,3 +69,4 @@ Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, acuan y
 | --- | --- |
 | [`Rilis_atum.md`](Rilis_atum.md) | Catatan rilis per calon deploy. |
 | [`Backup_Supabase.md`](Backup_Supabase.md) | Prosedur ekspor dan pemulihan data Supabase. |
+| [`Rencana_Mobile_atum.md`](Rencana_Mobile_atum.md) | Rencana app Android dan iOS (Capacitor): fase, risiko, dan checklist akun toko. |
