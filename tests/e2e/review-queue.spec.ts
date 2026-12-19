@@ -1,4 +1,5 @@
 import { expect, test } from './base.ts'
+import { readFileSync } from 'node:fs'
 import { accountState, seedAccount, type Account } from './accounts.ts'
 import { migrate } from '../../src/services/local/store.ts'
 import items from '../../content/items.json' with { type: 'json' }
@@ -212,3 +213,55 @@ for (const account of ['new', 'migrated'] as Account[]) {
     })
   }
 }
+
+test('kata tersimpan berarti sama (頼み dan 要望) diberi awal bacaan pembeda di soal ketik', () => {
+  const due = { lvl: 1, due: 1, ok: 0, ng: 0, last: 1 }
+  const word = (paw: string, key: string): Item => {
+    const data = JSON.parse(readFileSync(`content/${paw}.json`, 'utf8')) as {
+      words: { key: string; jp: string; meaning: { id: string }; spellings?: string[] }[]
+    }
+    const found = data.words.find((entry) => entry.key === key)!
+    return {
+      id: `vocab:${paw}:${key}`,
+      type: 'vocab',
+      jp: found.jp,
+      audioText: found.jp,
+      kanji: found.spellings?.[0],
+      meaning: found.meaning.id,
+    }
+  }
+  const tanomi = word('paw-116', 'tanomi')
+  const youbou = word('paw-158', 'youbou')
+  expect(tanomi.meaning).toBe(youbou.meaning)
+  const dictionary = { [tanomi.id]: tanomi, [youbou.id]: youbou }
+
+  const [q] = buildReviewQuestions(
+    [tanomi.id],
+    { [tanomi.id]: { ...due, savedFrom: 'latsol' } },
+    dictionary,
+  )
+  if (q?.type !== 'L07') throw new Error('Expected L07')
+  expect(q.prompt.id).toBe('permintaan')
+  expect(q.prompt.startsWith).toBe('た')
+  expect(isTypedCorrect(q, 'tanomi')).toBe(true)
+  expect(isTypedCorrect(q, '頼み')).toBe(true)
+  // Kata lain berarti sama tetap tidak dihitung sebagai jawaban kata ini.
+  expect(isTypedCorrect(q, 'youbou')).toBe(false)
+
+  const [other] = buildReviewQuestions(
+    [youbou.id],
+    { [youbou.id]: { ...due, savedFrom: 'latsol' } },
+    dictionary,
+  )
+  if (other?.type !== 'L07') throw new Error('Expected L07')
+  expect(other.prompt.startsWith).toBe('よ')
+
+  // Arti unik tidak diberi petunjuk.
+  const [unique] = buildReviewQuestions(
+    [tanomi.id],
+    { [tanomi.id]: { ...due, savedFrom: 'latsol' } },
+    { [tanomi.id]: tanomi },
+  )
+  if (unique?.type !== 'L07') throw new Error('Expected L07')
+  expect(unique.prompt.startsWith).toBeUndefined()
+})

@@ -92,6 +92,27 @@ export function distractors(
 
 type WordFormat = 'meaning' | 'pick' | 'listen' | 'type'
 
+const readingOf = (item: Item) => item.kana ?? item.audioText ?? item.jp
+
+/**
+ * Awal bacaan terpendek yang membedakan kata dari kata lain berarti sama (頼み dan 要望 sama-sama "permintaan"),
+ * supaya soal ketik dari arti tidak ambigu. Kosong kalau artinya unik.
+ */
+function distinguishingStart(item: Item, sameMeaning: readonly Item[]): string | undefined {
+  const reading = readingOf(item)
+  const others = sameMeaning
+    .filter((other) => other.id !== item.id)
+    .map(readingOf)
+    .filter((other) => other !== reading)
+  if (others.length === 0) return undefined
+  const chars = [...reading]
+  for (let n = 1; n < chars.length; n++) {
+    const prefix = chars.slice(0, n).join('')
+    if (others.every((other) => !other.startsWith(prefix))) return prefix
+  }
+  return undefined
+}
+
 /** Bentuk soal kata sesuai levelnya: makin hafal, makin banyak bentuk yang menuntut mengingat sendiri. */
 function wordFormat(
   item: Item,
@@ -170,6 +191,19 @@ export function buildReviewQuestions(
   const used = new Set<Question>()
   const kanji = learnedKanjiOf(srs)
   const cache: DistractorCache = { ranked: new Map(), pools: new Map(), quick }
+  let byMeaning: Map<string, Item[]> | undefined
+  const sameMeaning = (meaning: string): Item[] => {
+    if (!byMeaning) {
+      byMeaning = new Map()
+      for (const entry of Object.values(dictionary)) {
+        if (entry.type !== 'vocab' || !entry.meaning) continue
+        const list = byMeaning.get(entry.meaning)
+        if (list) list.push(entry)
+        else byMeaning.set(entry.meaning, [entry])
+      }
+    }
+    return byMeaning.get(meaning) ?? []
+  }
 
   const questions = itemIds.flatMap((id): Question[] => {
     const item = dictionary[id]
@@ -286,11 +320,12 @@ export function buildReviewQuestions(
           ),
         ),
       ]
+      const startsWith = distinguishingStart(item, sameMeaning(meaning))
       return [
         {
           id: qid,
           type: 'L07',
-          prompt: { id: meaning },
+          prompt: startsWith ? { id: meaning, startsWith } : { id: meaning },
           // Kata berkanji diketik dengan bacaannya, sambil tetap menerima bentuk kanji dan kana setara.
           accept,
           scriptInsensitive: true,
