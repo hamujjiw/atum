@@ -129,9 +129,11 @@ export function EventPage() {
               />
             </div>
             <div className={styles.stageMeta}>
-              <span className={styles.kicker}>
-                {copy.until} · {copy.stageKicker}
+              <span className={styles.untilChip} data-event-until>
+                <Icon name="clock" size={14} />
+                {copy.until}
               </span>
+              <span className={styles.kicker}>{copy.stageKicker}</span>
               <h2 className={styles.setName}>
                 {t.sets[setId].name} · <span lang="ja">{copy.titleJp}</span>
               </h2>
