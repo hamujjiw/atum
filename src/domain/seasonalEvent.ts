@@ -207,9 +207,12 @@ export function awardEventTasks(
 
 /** Kunci klaim tugas harian sepanjang tahun agar replay dan ulangan belum jatuh tempo tidak terhitung tuntas. */
 export function dailyTaskClaimKey(task: EventTaskId, today: string): string {
-  if (task === 'sesi') return `harian:sesi:${today}`
-  return `${task}:${today}`
+  return `harian:${task}:${today}`
 }
+
+// Kunci lama `target:` dan `ulangan:` dipakai bersama klaim koban; misi tercatat sebelum pemisahan tetap dihitung.
+const hasDailyClaim = (claims: Closet['claims'], task: EventTaskId, today: string): boolean =>
+  Boolean(claims[dailyTaskClaimKey(task, today)] || (task !== 'sesi' && claims[`${task}:${today}`]))
 
 /** Mencatat penyelesaian tugas harian yang sah sepanjang tahun tanpa memberi poin event di luar masa event. */
 export function recordDailyTasks(
@@ -221,7 +224,7 @@ export function recordDailyTasks(
   let claims: Closet['claims'] | undefined
   for (const task of tasks) {
     const key = dailyTaskClaimKey(task, today)
-    if (closet.claims[key] || claims?.[key]) continue
+    if (hasDailyClaim(closet.claims, task, today) || claims?.[key]) continue
     claims ??= { ...closet.claims }
     claims[key] = 1
   }
@@ -236,8 +239,8 @@ export function dailyTodayTasks(
 ): Record<EventTaskId, boolean> {
   const claims = closet?.claims ?? {}
   return {
-    sesi: Boolean(claims[dailyTaskClaimKey('sesi', today)]),
-    target: goalReached || Boolean(claims[dailyTaskClaimKey('target', today)]),
-    ulangan: Boolean(claims[dailyTaskClaimKey('ulangan', today)]),
+    sesi: hasDailyClaim(claims, 'sesi', today),
+    target: goalReached || hasDailyClaim(claims, 'target', today),
+    ulangan: hasDailyClaim(claims, 'ulangan', today),
   }
 }

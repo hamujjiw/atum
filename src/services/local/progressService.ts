@@ -812,7 +812,10 @@ export const progressService: ProgressService = {
     const kanji = applyAnswers(seeded, wordAnswers, now).items
     const wasPawOpen = kanaPassed(state.progress.kana)
     const kanaPracticeReview =
-      !wasPawOpen && result.newItemIds.length === 0 && result.answers.length >= REVIEW_DUE_FOR_KOBAN
+      !wasPawOpen &&
+      result.newItemIds.length === 0 &&
+      result.perfect &&
+      result.answers.length >= REVIEW_DUE_FOR_KOBAN
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items, kanji } },
       {

@@ -680,7 +680,7 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
       { ts: outside, ids: notDueIds },
     )
     expect(outsideCheck.afterIneligible['harian:sesi:2027-01-26']).toBeUndefined()
-    expect(outsideCheck.afterIneligible['ulangan:2027-01-26']).toBeUndefined()
+    expect(outsideCheck.afterIneligible['harian:ulangan:2027-01-26']).toBeUndefined()
     expect(
       Object.keys(outsideCheck.afterMarks).filter((k) => k.startsWith('ev:santa2026:')),
     ).toEqual([])
@@ -750,6 +750,59 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
 
     await page.goto('/event')
     await expect(page.locator('[data-event-page="active"]')).toContainText('3/3')
+  })
+
+  test('latihan Kana sebelum Paw: hanya sesi sempurna mengisi ulangan, dan koban ulangan jatuh tempo tetap dibayar', async ({
+    page,
+  }) => {
+    const day = Date.parse('2026-12-22T10:00:00Z')
+    await page.clock.setFixedTime(day)
+    const state = accountState('new', day)
+    state.progress.kana = kanaProgress()
+    const { pawItemIds } = await import('../../src/domain/pawMap')
+    const dueIds = pawItemIds(['paw-01']).slice(0, 5)
+    for (const id of dueIds) {
+      state.srs.items[id] = { ...newSrsItem(day - 86_400_000), due: day - 60_000, ok: 1 }
+    }
+    state.progress.lessons['paw-01:one'] = {
+      completedAt: day - 86_400_000,
+      sessionsDone: 1,
+      timesCompleted: 1,
+      bestAccuracy: 1,
+      xpEarned: 10,
+    }
+    await seedAccount(page, state)
+    await page.goto('/kana')
+
+    const res = await page.evaluate(
+      async ({ dueIds }) => {
+        const load = (p: string) => import(/* @vite-ignore */ p)
+        const { progressService } = await load('/src/services/local/progressService.ts')
+        const { store } = await load('/src/services/local/store.ts')
+        const claims = () => ({ ...(store.getState().user?.closet?.claims ?? {}) })
+        const answers = Array.from({ length: 6 }, () => ({ itemIds: [], correct: true }))
+        await progressService.completeKanaSession({ newItemIds: [], answers, perfect: false })
+        const afterImperfect = claims()
+        await progressService.completeKanaSession({ newItemIds: [], answers, perfect: true })
+        const afterPerfect = claims()
+        const before = store.getState().user?.closet?.today?.n ?? 0
+        await progressService.completeReview({
+          answers: dueIds.map((itemId: string) => ({ itemId, correct: true })),
+          durationMs: 1000,
+        })
+        const afterReview = claims()
+        const after = store.getState().user?.closet?.today?.n ?? 0
+        return { afterImperfect, afterPerfect, afterReview, gained: after - before }
+      },
+      { dueIds },
+    )
+    expect(res.afterImperfect['ev:santa2026:ulangan:2026-12-22']).toBeUndefined()
+    expect(res.afterImperfect['harian:ulangan:2026-12-22']).toBeUndefined()
+    expect(res.afterPerfect['ev:santa2026:ulangan:2026-12-22']).toBe(1)
+    expect(res.afterPerfect['harian:ulangan:2026-12-22']).toBe(1)
+    expect(res.afterPerfect['ulangan:2026-12-22']).toBeUndefined()
+    expect(res.afterReview['ulangan:2026-12-22']).toBe(1)
+    expect(res.gained).toBeGreaterThan(0)
   })
 
   test('event Oshogatsu aktif: 12 cap, sampai 25 Jan, dan strip Lemari', async ({ page }) => {
