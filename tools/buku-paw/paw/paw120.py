@@ -87,7 +87,7 @@ BOOK = Book(
     final=[
         read('おおさかはこうつうが便利なうえに、食べ物が安いです'),
         read('決めたからには、最後までやるつもりです'),
-        write('Tulis: "Karena sudah datang ke Jepang, saya belajar bahasa Jepang."', 'にほんに来たからには、日本語を勉強します'),
+        write('Tulis: "Karena sudah datang ke Jepang, saya belajar bahasa Jepang."', '日本に来たからには、日本語を勉強します'),
         kanji_write(('いっしょ', '一緒'), ('くさとり', '草取り'), ('ひとりぐらし', '一人暮らし'), ('なれる', '慣れる'), ('およぐ', '泳ぐ')),
     ],
     can=[

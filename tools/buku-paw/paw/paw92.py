@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('早く寝ようとしましたが、ねむれませんでした', '寝よう', lead='Lengkapi:', hint='mencoba tidur'),
         fill('映画を見るとしたら、洋画がいいです', 'としたら', lead='Lengkapi:', hint='seandainya'),
-        order('写真をとろうとしましたが、雨がふりだしました', ['写真', 'を', 'とろう', 'としましたが、', '雨', 'が', 'ふりだしました']),
+        order('写真をとろうとしましたが、雨が降り出しました', ['写真', 'を', 'とろう', 'としましたが、', '雨', 'が', '降り出しました']),
     ],
     vocab=[
         ('Kebiasaan pribadi dan hiburan', ['kotonishiteimasu', 'karaoke']),
@@ -78,7 +78,7 @@ BOOK = Book(
             ('Rina', '毎日歩くことにしています'),
             ('Tanaka', '夜はコーヒーを飲まないことにしています'),
             ('Rina', 'カラオケで歌うとしたら、有名な歌がいいです'),
-            ('Tanaka', '写真をとろうとしましたが、雨がふりだしました'),
+            ('Tanaka', '写真をとろうとしましたが、雨が降り出しました'),
         ],
         'questions': [
             ask('Apa kebiasaan pribadi yang dijaga Rina dan yang dijaga Tanaka?', 'Rina membiasakan diri jalan kaki tiap hari (毎日歩くことにしています), sedangkan Tanaka membiasakan diri tidak minum kopi malam hari.'),

@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('煮物ならともかく、しおやきはすぐできます', 'ならともかく', lead='Lengkapi:', hint='lain soal'),
-        fill('静岡はにほんにとどまらず世界で有名です', 'にとどまらず', lead='Lengkapi:', hint='tak hanya di'),
-        fill('この米はちいきにとどまらず町にもとどきます', 'にとどまらず', lead='Lengkapi:', hint='tak hanya ke'),
+        fill('静岡は日本にとどまらず世界で有名です', 'にとどまらず', lead='Lengkapi:', hint='tak hanya di'),
+        fill('この米は町にとどまらず東京にもとどきます', 'にとどまらず', lead='Lengkapi:', hint='tak hanya ke'),
     ],
     vocab=[
         ('Biji-bijian dan kacang-kacangan', ['mugi', 'komugi', 'mame', 'daizu', 'edamame', 'kokumotsu']),

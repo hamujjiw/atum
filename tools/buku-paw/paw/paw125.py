@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('きよみずでらをちゅうしんに歩きます', 'をちゅうしんに', lead='Lengkapi:', hint='berpusat di'),
         fill('あらしやまをはじめきれいな所が多いです', 'をはじめ', lead='Lengkapi:', hint='mulai dari'),
-        fill('にほんの文化をちゅうしんに研究をします', '文化', lead='Lengkapi:', hint='budaya'),
+        fill('日本の文化をちゅうしんに研究をします', '文化', lead='Lengkapi:', hint='budaya'),
     ],
     vocab=[
         ('Asal-usul dan penamaan', ['tera', 'yobaremasu', 'nite-iru', 'na-n', 'yurai', 'densetsu', 'hyougen']),

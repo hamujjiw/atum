@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 4 kanji: 明 集 建 公',
     ],
     warmup=[
-        fill('急に雨がふりだしました', 'ふりだしました', lead='Lengkapi:', hint='tiba-tiba turun'),
+        fill('急に雨が降り出しました', '降り出しました', lead='Lengkapi:', hint='tiba-tiba turun'),
         fill('だんだん寒くなってきました', 'なってきました', lead='Lengkapi:', hint='makin dingin'),
-        order('急に空がくらくなってきました', ['急に', '空', 'が', 'くらく', 'なってきました']),
+        order('急に空が暗くなってきました', ['急に', '空', 'が', '暗く', 'なってきました']),
     ],
     vocab=[
         ('Balai warga dan kegiatan', ['kouminkan', 'keijiban', 'oshirase', 'juumin', 'atsumaru-v', 'sanka-suru']),

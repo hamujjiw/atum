@@ -25,14 +25,14 @@ BOOK = Book(
             'koso',
             'Nこそ: justru N-lah yang paling utama',
             'N + こそ (menggantikan は / が)',
-            examples=['漆塗りこそにほんの伝統です', '今日こそふろしきを買います'],
+            examples=['漆塗りこそ日本の伝統です', '今日こそふろしきを買います'],
             body='Partikel penegas *こそ* menonjolkan bahwa *justru N-lah* yang paling tepat, utama, atau ditunggu-tunggu ("hari inilah", "seni pernis inilah"). Saat menempel pada subjek atau objek utama, *こそ* menggantikan partikel *は* dan *が*.',
             tips=[
                 'Sering dipakai untuk menegaskan tekad pada waktu tertentu (今日こそ = hari inilah!) atau memuji nilai inti suatu hal.',
                 'Jangan tulis ✗{今日はこそ}; langsung ganti partikelnya menjadi 今日こそ. Namun partikel seperti で atau から boleh tetap ada sebelumnya.',
             ],
             exercise=[
-                fill('漆塗りこそにほんの伝統です', 'こそ', hint='justru ...-lah'),
+                fill('漆塗りこそ日本の伝統です', 'こそ', hint='justru ...-lah'),
                 order('今日こそふろしきを買います', ['今日こそ', 'ふろしきを', '買います']),
                 write('Tulis: "Hari inilah saya akan membeli furoshiki."', '今日こそふろしきを買います'),
             ],
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Mengunjungi bengkel kerajinan Suruga',
         'intro': 'Di pusat kriya tradisional Shizuoka, Rina dan Tanaka mengagumi pernis urushi serta kain furoshiki sambil memilih oleh-oleh.',
         'lines': [
-            ('Tanaka', '漆塗りこそにほんの伝統です'),
+            ('Tanaka', '漆塗りこそ日本の伝統です'),
             ('Rina', '職人のぎじゅつこそ大切です'),
             ('Tanaka', '今日こそふろしきを買います'),
             ('Rina', 'この縫い目は直すまでもありません'),

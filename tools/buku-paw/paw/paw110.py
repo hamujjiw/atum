@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 収 番 術 配 声',
     ],
     warmup=[
-        fill('土曜日にかいゆうかんへ行くつもりでした', 'つもりでした', lead='Lengkapi:', hint='tadinya berniat'),
+        fill('土曜日に海遊館へ行くつもりでした', 'つもりでした', lead='Lengkapi:', hint='tadinya berniat'),
         fill('5分遅れてもかまいません', 'かまいません', lead='Lengkapi:', hint='tidak apa-apa'),
         fill('早く起きるつもりでした', '起きる', lead='Lengkapi:', hint='bangun'),
     ],

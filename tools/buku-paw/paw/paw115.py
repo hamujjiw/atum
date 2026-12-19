@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 込 顔 宿 覚 留',
     ],
     warmup=[
-        fill('外に出たとたん、雨がふりだしました', 'とたん', lead='Lengkapi:', hint='begitu'),
+        fill('外に出たとたん、雨が降り出しました', 'とたん', lead='Lengkapi:', hint='begitu'),
         fill('会議の最中に電話がかかってきました', '最中', lead='Lengkapi:', hint='tengah-tengah'),
-        fill('試合の最中に雨がふりだしました', '試合', lead='Lengkapi:', hint='pertandingan'),
+        fill('試合の最中に雨が降り出しました', '試合', lead='Lengkapi:', hint='pertandingan'),
     ],
     vocab=[
         ('Tujuan agar tidak lalai', ['okurenai', 'memo', 'ookiku', 'hikanai', 'joutai', 'kouritsu', 'meikaku']),

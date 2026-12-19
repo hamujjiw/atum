@@ -25,13 +25,13 @@ BOOK = Book(
             'dokoro-ka',
             '〜どころか: jangankan / bukannya ..., malah ...',
             'N / A / V(biasa) + どころか + kenyataan berlawanan tajam',
-            examples=['交通費は安いどころか、しんかんせんより高いです', '太陽が出るどころか、雨がふりだしました'],
+            examples=['交通費は安いどころか、しんかんせんより高いです', '太陽が出るどころか、雨が降り出しました'],
             body='Gunakan *〜どころか* untuk membantah keras anggapan di depan dan menunjukkan kenyataan yang jauh lebih ekstrem atau justru berkebalikan ("bukannya murah, malah lebih mahal dari Shinkansen").',
             tips=[
                 'Bagian di belakang どころか harus jauh lebih ekstrem atau berlawanan penuh (安い ↔ 高い, 貧しい ↔ 金持ち, 恐怖 ↔ おもしろい).',
             ],
             exercise=[
-                fill('太陽が出るどころか、雨がふりだしました', 'どころか', hint='bukannya ..., malah'),
+                fill('太陽が出るどころか、雨が降り出しました', 'どころか', hint='bukannya ..., malah'),
                 order('交通費は安いどころか、しんかんせんより高いです', ['交通費は', '安いどころか、', 'しんかんせんより', '高いです']),
                 write('Tulis: "Dia bukannya miskin, malah kaya."', '彼は貧しいどころか、金持ちです'),
             ],
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Rina', 'おおすは安いばかりか、種類も多いです'),
             ('Yuki', 'まねきねこはかわいいばかりか、幸福も呼ぶそうです'),
-            ('Rina', '太陽が出るどころか、雨がふりだしました'),
+            ('Rina', '太陽が出るどころか、雨が降り出しました'),
             ('Yuki', '彼は貧しいどころか、金持ちです'),
             ('Rina', '彼は私を招待してくれたばかりか、ご飯もおごってくれました'),
         ],
@@ -87,7 +87,7 @@ BOOK = Book(
     final=[
         read('交通費は安いどころか、しんかんせんより高いです'),
         read('おおすは安いばかりか、種類も多いです'),
-        write('Tulis: "Bukannya matahari keluar, malah hujan turun."', '太陽が出るどころか、雨がふりだしました'),
+        write('Tulis: "Bukannya matahari keluar, malah hujan turun."', '太陽が出るどころか、雨が降り出しました'),
         kanji_write(('こうつうひ', '交通費'), ('しょうたい', '招待'), ('まずしい', '貧しい'), ('きょうふ', '恐怖'), ('たいよう', '太陽')),
     ],
     can=[

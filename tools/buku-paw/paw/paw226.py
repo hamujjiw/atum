@@ -25,7 +25,7 @@ BOOK = Book(
             'kara-mireba',
             'Nからみれば: dilihat dari pandangan N',
             'N + からみれば + penilaian atau kesimpulan',
-            examples=['国際条約からみれば、この問題は協力が必要です', '外国人からみれば、にほんの法律は面白いです'],
+            examples=['国際条約からみれば、この問題は協力が必要です', '外国人からみれば、日本の法律は面白いです'],
             body='Pola *Nからみれば* menunjukkan sudut pandang orang, kelompok, atau aturan yang dipakai untuk menilai suatu persoalan. Nuansanya serupa dengan からいうと, tetapi lebih menekankan "mata yang memandang" suatu keadaan.',
             tips=[
                 'N bisa berupa orang (外国人からみれば) maupun aturan atau sudut pandang (国際条約からみれば, 憲法のしてんからみれば).',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('国際条約からみれば、この問題は協力が必要です', 'からみれば', hint='dilihat dari'),
-                order('外国人からみれば、にほんの法律は面白いです', ['外国人', 'からみれば、', 'にほんの法律は', '面白いです']),
-                write('Tulis: "Dilihat dari orang asing, undang-undang Jepang itu menarik."', '外国人からみれば、にほんの法律は面白いです'),
+                order('外国人からみれば、日本の法律は面白いです', ['外国人', 'からみれば、', '日本の法律は', '面白いです']),
+                write('Tulis: "Dilihat dari orang asing, undang-undang Jepang itu menarik."', '外国人からみれば、日本の法律は面白いです'),
             ],
         ),
         Pattern(
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Berkunjung ke kawasan peradilan Tokyo',
         'intro': 'Setelah mengikuti kunjungan umum ke gedung pengadilan di Kasumigaseki, Rina dan Tanaka berbincang tentang hukum Jepang, konstitusi, dan tugas pembelaan.',
         'lines': [
-            ('Rina', '外国人からみれば、にほんの法律は面白いです'),
+            ('Rina', '外国人からみれば、日本の法律は面白いです'),
             ('Tanaka', '憲法のしてんからみれば、権利と責任はどちらも大切です'),
             ('Rina', '裁判をつうじて、憲法の大切さが分かります'),
             ('Tanaka', '訴訟をつうじて、弁護の仕事を調べました'),

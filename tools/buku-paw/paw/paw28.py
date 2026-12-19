@@ -55,7 +55,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('先生に日本語を習います', 'に', hint='dari guru'),
-                write('Tulis: "Saya belajar memasak dari ibu."', 'ははに料理を習います'),
+                write('Tulis: "Saya belajar memasak dari ibu."', '母に料理を習います'),
             ],
         ),
         Pattern(

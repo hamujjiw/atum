@@ -98,7 +98,7 @@ BOOK = Book(
     final=[
         read('店にお客さんがたくさんいます'),
         read('駅に近いですが、静かです'),
-        write('Tulis: "Hobi saya musik."', '私のしゅみは音楽です'),
+        write('Tulis: "Ayah saya pandai memasak."', '父は料理が上手です'),
         kanji_write(('がっこう', '学校'), ('みせ', '店'), ('おとこ', '男'), ('おんな', '女')),
     ],
     can=[

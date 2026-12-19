@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('部屋をあたたかくします', 'あたたかく', lead='Lengkapi:', hint='menjadi hangat'),
         fill('電気をつけたまま寝ます', 'つけたまま', lead='Lengkapi:', hint='tetap menyala'),
-        order('夜は部屋をしずかにします', ['夜', 'は', '部屋', 'を', 'しずかに', 'します']),
+        order('夜は部屋を静かにします', ['夜', 'は', '部屋', 'を', '静かに', 'します']),
     ],
     vocab=[
         ('Keadaan di kamar', ['tsuketeimasu', 'neteiru', 'kanki', 'madogiwa', 'nemurenai']),
@@ -27,18 +27,18 @@ BOOK = Book(
             'Nの / Vている + 間 + (ずっと) + kegiatan yang berlangsung terus',
             examples=[
                 '夜の間ずっとだんぼうをつけています',
-                'ねている間ずっとかしつきをつけています',
+                '寝ている間ずっとかしつきをつけています',
             ],
             body='Berbeda dari 〜間に (Paw 72, untuk satu kejadian singkat di tengah rentang), pola *〜間* *tanpa に* '
                  'dipakai ketika kegiatan kedua berlangsung *terus-menerus sepanjang rentang waktu itu*, sering '
                  'dipertegas dengan kata *ずっと* (*夜の間ずっとだんぼうをつけています*).',
             tips=[
                 'Ingat perbedaannya: 〜間に = satu aksi singkat di tengah jalan; 〜間 (tanpa に) = terus-menerus dari awal sampai akhir (sering bersama ずっと).',
-                'Setelah kata benda pakai の (夜の間); setelah kata kerja pakai bentuk ている (ねている間).',
+                'Setelah kata benda pakai の (夜の間); setelah kata kerja pakai bentuk ている (寝ている間).',
             ],
             exercise=[
                 fill('夜の間ずっとだんぼうをつけています', '間', hint='sepanjang (tanpa に)'),
-                order('ねている間ずっとかしつきをつけています', ['ねている', '間', 'ずっと', 'かしつき', 'を', 'つけています']),
+                order('寝ている間ずっとかしつきをつけています', ['寝ている', '間', 'ずっと', 'かしつき', 'を', 'つけています']),
                 write('Tulis: "Sepanjang malam saya terus menyalakan pemanas."', '夜の間ずっとだんぼうをつけています'),
             ],
         ),
@@ -79,7 +79,7 @@ BOOK = Book(
             ('Rina', '夜に熱が出ることがあります'),
             ('Rina', '夜にせきが出ることがあります'),
             ('Dokter', 'そうなんですか'),
-            ('Rina', 'ねている間ずっとかしつきをつけています'),
+            ('Rina', '寝ている間ずっとかしつきをつけています'),
             ('Dokter', '熱がありますから、むりしないほうがいいです'),
         ],
         'questions': [
@@ -100,7 +100,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('ねている間ずっとかしつきをつけています'),
+        read('寝ている間ずっとかしつきをつけています'),
         read('夜に熱が出ることがあります'),
         write('Tulis: "Kadang saya tidak bisa tidur di malam hari."', '夜にねむれないことがあります'),
         kanji_write(('いたい', '痛い'), ('わるい', '悪い'), ('げんき', '元気')),

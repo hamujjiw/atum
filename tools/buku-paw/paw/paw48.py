@@ -114,7 +114,7 @@ BOOK = Book(
     final=[
         read('駅に着いたら、れんらくします'),
         read('つかれても、毎日勉強します'),
-        write('Tulis: "Sesudah makan nasi, ayo pergi."', 'ご飯を食べたら行きましょう'),
+        write('Tulis: "Sesudah makan, ayo berangkat."', 'ご飯を食べたら、行きましょう'),
         kanji_write(('ひ', '火'), ('つち', '土')),
     ],
     can=[

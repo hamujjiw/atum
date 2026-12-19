@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 講 義 仮 検 証',
     ],
     warmup=[
-        fill('温暖化ゆえに、夏の東京はとても暑いです', 'ゆえに', lead='Lengkapi:', hint='oleh karena'),
+        fill('温暖化ゆえに、夏の東京はひじょうに暑いです', 'ゆえに', lead='Lengkapi:', hint='oleh karena'),
         fill('寒いひは、温泉に入るにかぎります', 'にかぎります', lead='Lengkapi:', hint='paling mantap'),
         fill('ごみの排出をへらすには、再生にかぎります', 'にかぎります', lead='Lengkapi:', hint='paling mantap'),
     ],

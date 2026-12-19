@@ -63,7 +63,7 @@ BOOK = Book(
             'Grup + の中で + X + が + いちばん + sifat + です',
             examples=[
                 'きせつの中で春がいちばんすきです',
-                'にほんの料理の中でおこのみやきがいちばんおいしいです',
+                '日本の料理の中でおこのみやきがいちばんおいしいです',
             ],
             body='Untuk tiga pilihan atau lebih, sebut cakupannya dengan *の中で* lalu sorot yang paling unggul '
                  'memakai *がいちばん*.',
@@ -110,7 +110,7 @@ BOOK = Book(
     ],
     final=[
         read('この部屋はせまいですが、明るいです'),
-        read('にほんの料理の中でおこのみやきがいちばんおいしいです'),
+        read('日本の料理の中でおこのみやきがいちばんおいしいです'),
         write('Tulis: "Tokyo lebih banyak orangnya daripada Hiroshima."', 'とうきょうはひろしまより人が多いです'),
         kanji_write(('おおい', '多い'), ('すくない', '少ない'), ('あかい', '赤い'), ('やすい', '安い')),
     ],

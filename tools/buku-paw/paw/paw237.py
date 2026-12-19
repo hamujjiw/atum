@@ -25,16 +25,16 @@ BOOK = Book(
             'tokoro-e',
             '〜ところへ: tepat saat ..., mendadak datang ...',
             'V(kamus / ている / た) + ところへ + kejadian yang tiba',
-            examples=['衰退の原因を相談しているところへ、社長が来ました', '新宿へ出るところへ、雨がふりだしました'],
+            examples=['衰退の原因を相談しているところへ、社長が来ました', '新宿へ出るところへ、雨が降り出しました'],
             body='Pola *〜ところへ* dipakai ketika seseorang tepat akan, sedang, atau baru saja melakukan sesuatu, lalu hal lain (orang, kabar, atau cuaca) tiba-tiba datang pada saat yang sama. Kejadian kedua biasanya di luar dugaan.',
             tips=[
-                'Berbeda dari ところを (dilihat/dibantu), ところへ selalu diikuti sesuatu yang "datang menuju" pembicara (来ました, 届きました, ふりだしました).',
+                'Berbeda dari ところを (dilihat/dibantu), ところへ selalu diikuti sesuatu yang "datang menuju" pembicara (来ました, 届きました, 降り出しました).',
                 'Pola ini bisa dipakai untuk kejutan kurang enak (hujan turun) maupun kabar baik (berita perkembangan tiba).',
             ],
             exercise=[
                 fill('衰退の原因を相談しているところへ、社長が来ました', 'ところへ', hint='tepat saat'),
-                order('新宿へ出るところへ、雨がふりだしました', ['新宿へ', '出るところへ、', '雨が', 'ふりだしました']),
-                write('Tulis: "Tepat saat mau berangkat ke Shinjuku, hujan tiba-tiba turun."', '新宿へ出るところへ、雨がふりだしました'),
+                order('新宿へ出るところへ、雨が降り出しました', ['新宿へ', '出るところへ、', '雨が', '降り出しました']),
+                write('Tulis: "Tepat saat mau berangkat ke Shinjuku, hujan tiba-tiba turun."', '新宿へ出るところへ、雨が降り出しました'),
             ],
         ),
         Pattern(
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Kabar perkembangan di tengah diskusi',
         'intro': 'Sambil melihat pameran foto perubahan arsitektur kota, Tanaka dan Rina bercerita tentang momen mendadak di kantor dan sikap realistis menghadapi masalah.',
         'lines': [
-            ('Rina', '新宿へ出るところへ、雨がふりだしました'),
+            ('Rina', '新宿へ出るところへ、雨が降り出しました'),
             ('Tanaka', '衰退の原因を相談しているところへ、社長が来ました'),
             ('Rina', '停滞を心配しているところへ、発展のニュースが届きました'),
             ('Tanaka', '停滞を批判したところで、復興ははじまりません'),

@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 3 kanji: 会 長 青',
     ],
     warmup=[
-        fill('きのうのラーメンはおいしかった', 'おいしかった', lead='Lengkapi bentuk biasa:', hint='dulu enak'),
+        fill('きのうのラーメンは美味しかった', '美味しかった', lead='Lengkapi bentuk biasa:', hint='dulu enak'),
         fill('きのうは雨だった', 'だった', lead='Lengkapi:', hint='lampau biasa'),
     ],
     vocab=[
@@ -45,7 +45,7 @@ BOOK = Book(
             'V(ている) + N: menunjuk orang lewat pakaian atau keadaan',
             '[anak kalimat Vている] + 人 / 家',
             examples=[
-                '着物を着ている人はいもうとです',
+                '着物を着ている人は妹です',
                 'めがねをかけている人はしゃちょうです',
             ],
             body='Pakai bentuk biasa *ている* di depan *人* untuk menunjuk orang: baju *きている*, topi *かぶっている*, '
@@ -89,7 +89,7 @@ BOOK = Book(
             ('Rina', 'これはみやじまでとった写真です'),
             ('Tanaka', '青いぼうしをかぶっている人はだれですか'),
             ('Rina', 'ひろしまのかいしゃの友だちです'),
-            ('Rina', '着物を着ている人はいもうとです'),
+            ('Rina', '着物を着ている人は妹です'),
             ('Tanaka', 'どなたですか'),
             ('Rina', 'めがねをかけている人はしゃちょうです'),
         ],

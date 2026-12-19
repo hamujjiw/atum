@@ -20,7 +20,7 @@ BOOK = Book(
         ('Cuaca dan laut', ['kosame', 'arashi', 'ooame', 'tsuyu', 'nami']),
     ],
     trace=[],
-    spell=['kosame', 'nami'],
+    spell=['kosame'],
     patterns=[
         Pattern(
             'sa',
@@ -39,8 +39,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('山のたかさにびっくりしました', 'たかさ', hint='tingginya'),
-                order('ちょうじょうのさむさにびっくりしました', ['ちょうじょう', 'の', 'さむさ', 'に', 'びっくりしました']),
-                write('Tulis: "Saya kaget dengan indahnya pemandangan malam."', '夜景のうつくしさにびっくりしました'),
+                order('ちょうじょうの寒さにびっくりしました', ['ちょうじょう', 'の', '寒さ', 'に', 'びっくりしました']),
+                write('Tulis: "Saya kaget dengan indahnya pemandangan malam."', '夜景の美しさにびっくりしました'),
             ],
         ),
         Pattern(
@@ -48,20 +48,20 @@ BOOK = Book(
             'V(pangkal ます) + はじめます／つづけています／おわりました: mulai, terus, selesai',
             'V(pangkal ます) + はじめました (mulai) / つづけています (terus) / おわりました (selesai)',
             examples=[
-                '夜から雨がふりはじめました',
-                'ずっと雪がふりつづけています',
+                '夜から雨が降り始めました',
+                'ずっと雪が降り続けています',
             ],
             body='Tempelkan *はじめました* (mulai), *つづけています* (terus berlangsung), atau *おわりました* '
                  '(selesai tuntas) langsung di belakang pangkal kata kerja ます untuk menandai fase sebuah kegiatan '
-                 'atau cuaca (*ふりはじめました*, *ふりつづけています*, *たべおわりました*).',
+                 'atau cuaca (*降り始めました*, *降り続けています*, *たべおわりました*).',
             tips=[
                 'Gunakan pangkal ます tanpa ます (ふり + はじめました), bukan bentuk kamus (✗{ふるはじめました}).',
-                'Untuk cuaca yang masih terus turun sampai sekarang, pakai bentuk sedang: ずっと雨がふりつづけています.',
+                'Untuk cuaca yang masih terus turun sampai sekarang, pakai bentuk sedang: ずっと雨が降り続けています.',
             ],
             exercise=[
-                fill('夜から雨がふりはじめました', 'ふりはじめました', hint='mulai turun'),
-                order('ずっと雨がふりつづけています', ['ずっと', '雨', 'が', 'ふりつづけています']),
-                write('Tulis: "Salju mulai turun sejak malam."', '夜から雪がふりはじめました'),
+                fill('夜から雨が降り始めました', '降り始めました', hint='mulai turun'),
+                order('ずっと雨が降り続けています', ['ずっと', '雨', 'が', '降り続けています']),
+                write('Tulis: "Salju mulai turun sejak malam."', '夜から雪が降り始めました'),
             ],
         ),
     ],
@@ -78,20 +78,19 @@ BOOK = Book(
             ('Rina', '山のたかさにびっくりしました'),
             ('Tanaka', '海のひろさにびっくりしました'),
             ('Rina', '雲が多いし、風が強いみたいです'),
-            ('Tanaka', '夜から雨がふりはじめました'),
-            ('Rina', 'ずっと雪がふりつづけています'),
+            ('Tanaka', '夜から雨が降り始めました'),
+            ('Rina', 'ずっと雪が降り続けています'),
         ],
         'questions': [
             ask('Dua hal apa yang membuat Rina dan Tanaka terkejut?', 'Tingginya gunung (山のたかさ) dan luasnya laut (海のひろさ).'),
-            ask('Sejak kapan hujan mulai turun menurut Tanaka?', 'Sejak malam hari (夜から雨がふりはじめました).'),
-            ask('Apa arti pola ふりつづけています di baris terakhir?', 'Salju terus turun tanpa henti.'),
+            ask('Sejak kapan hujan mulai turun, dan apa arti 降り続けています?', 'Hujan mulai turun sejak malam (夜から雨が降り始めました); 降り続けています berarti salju terus turun tanpa henti.'),
         ],
     },
     culture=[
         (
             'Musim hujan つゆ di Jepang',
             'Antara Juni hingga pertengahan Juli, sebagian besar wilayah Jepang termasuk Kobe memasuki つゆ (musim '
-            'hujan). Hujan rintik (こさめ) maupun hujan lebat (おおあめ) sering turun berhari-hari (ふりつづけています).',
+            'hujan). Hujan rintik (こさめ) maupun hujan lebat (おおあめ) sering turun berhari-hari (降り続けています).',
         ),
         (
             'Beda suhu kota pelabuhan dan puncak Rokko',
@@ -101,8 +100,8 @@ BOOK = Book(
     ],
     final=[
         read('海のひろさにびっくりしました'),
-        read('夜から雨がふりはじめました'),
-        fill('ちょうじょうのさむさにびっくりしました', 'さむさ', lead='Lengkapi:', hint='dinginnya'),
+        read('夜から雨が降り始めました'),
+        fill('ちょうじょうの寒さにびっくりしました', '寒さ', lead='Lengkapi:', hint='dinginnya'),
         kanji_write(('うごく', '動く'), ('とまる', '止まる'), ('たいへん', '大変'), ('くらい', '暗い')),
     ],
     can=[

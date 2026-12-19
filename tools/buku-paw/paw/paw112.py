@@ -25,7 +25,7 @@ BOOK = Book(
             'furi',
             'V(た/ない)ふりをする: berpura-pura',
             'V(biasa) + ふりをします',
-            examples=['知らないふりをしました', 'ねているふりをしました'],
+            examples=['知らないふりをしました', '寝ているふりをしました'],
             body='Gunakan *ふりをします* di belakang kata kerja bentuk biasa (*知らない*, *ねている*, *怒った*) untuk menyatakan seseorang berakting atau berpura-pura melakukan sesuatu.',
             tips=[
                 'Untuk kata benda, pakai の di depan ふり, sedangkan kata kerja langsung menempel tanpa の (seperti 知らないふり atau ねているふり).',
@@ -67,7 +67,7 @@ BOOK = Book(
             ('Kenji', '知らないふりをしました'),
             ('Yuki', '知っているくせに言わない'),
             ('Kenji', '何もしないくせにもんくを言う'),
-            ('Yuki', 'ねているふりをしました'),
+            ('Yuki', '寝ているふりをしました'),
         ],
         'questions': [
             ask('Peran pura-pura apa yang sering muncul di panggung manzai menurut Yuki?', 'Pura-pura tidak mengerti (分からないふりをします).'),
@@ -87,7 +87,7 @@ BOOK = Book(
     final=[
         read('まんざいでは分からないふりをします'),
         read('知っているくせに言わない'),
-        write('Tulis: "Saya pura-pura tidur."', 'ねているふりをしました'),
+        write('Tulis: "Saya pura-pura tidur."', '寝ているふりをしました'),
         kanji_write(('しつれいします', '失礼します'), ('さす', '差す'), ('よこ', '横'), ('よぶ', '呼ぶ'), ('はいたつ', '配達')),
     ],
     can=[

@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 在 王 抱 組 演',
     ],
     warmup=[
-        fill('太陽が出るどころか、雨がふりだしました', 'どころか', lead='Lengkapi:', hint='bukannya ..., malah'),
+        fill('太陽が出るどころか、雨が降り出しました', 'どころか', lead='Lengkapi:', hint='bukannya ..., malah'),
         fill('おおすは安いばかりか、種類も多いです', 'ばかりか', lead='Lengkapi:', hint='bukan cuma'),
         fill('彼は貧しいどころか、金持ちです', '金持ち', lead='Lengkapi:', hint='orang kaya'),
     ],

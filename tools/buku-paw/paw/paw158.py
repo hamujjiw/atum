@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('名前と住所を書き込みます', '書き込みます', hint='mengisi tulisan'),
                 order('彼は責任が私にあると思い込んでいました', ['彼は', '責任が私にあると', '思い込んで', 'いました']),
-                write('Tulis: "Saya melompat masuk ke kereta."', '電車に飛び込みました'),
+                write('Tulis: "Saya melompat masuk ke kolam renang."', 'プールに飛び込みました'),
             ],
         ),
     ],
@@ -80,8 +80,8 @@ BOOK = Book(
             'Pabrik-pabrik di Aichi memopulerkan filosofi perbaikan terus-menerus (Kaizen): masukan kecil dari pekerja maupun 要望 pelanggan dicatat dan langsung dipakai menyempurnakan produk serta kantin kerja.',
         ),
         (
-            'Larangan 電車に飛び込みました di stasiun Jepang',
-            'Di peron kereta Jepang sering terdengar pengumuman agar penumpang tidak berlari dan melompat masuk (飛び込み) tepat saat pintu kereta mulai menutup demi keselamatan bersama.',
+            'Nuansa gerak masuk pada kata kerja 込む',
+            'Di Jepang, akhiran 込む sering membentuk kata kerja sehari-hari yang konkret: 書き込みます dipakai saat mengisi formulir pendaftaran atau layanan, sedangkan 飛び込みました (seperti プールに飛び込みました) menggambarkan gerakan melompat masuk ke dalam air.',
         ),
     ],
     final=[

@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('山のたかさにびっくりしました', 'たかさ', lead='Lengkapi:', hint='tingginya'),
-        fill('夜から雨がふりはじめました', 'ふりはじめました', lead='Lengkapi:', hint='mulai turun'),
-        order('ずっと雨がふりつづけています', ['ずっと', '雨', 'が', 'ふりつづけています']),
+        fill('夜から雨が降り始めました', '降り始めました', lead='Lengkapi:', hint='mulai turun'),
+        order('ずっと雨が降り続けています', ['ずっと', '雨', 'が', '降り続けています']),
     ],
     vocab=[
         ('Mulai tiba-tiba (〜出す)', ['kyuuni', 'furidashimashita', 'fukidashimashita', 'nakidashimashita', 'yuudachi']),
@@ -26,20 +26,20 @@ BOOK = Book(
             'V(pangkal ます) + だす: sesuatu yang tiba-tiba mulai',
             '急に + subjek + が + V(pangkal ます) + だしました',
             examples=[
-                '急に雨がふりだしました',
+                '急に雨が降り出しました',
                 '急に赤ちゃんがなきだしました',
             ],
             body='Beda dari 〜はじめる yang bersifat netral atau terencana, pola *V(pangkal ます) + だす* menekankan '
-                 'bahwa sesuatu *mulai secara tiba-tiba dan tak terduga* (*急に雨がふりだしました*, *急に風がふきだしました*, '
+                 'bahwa sesuatu *mulai secara tiba-tiba dan tak terduga* (*急に雨が降り出しました*, *急に風がふきだしました*, '
                  '*急に赤ちゃんがなきだしました*). Kata *急に* ("tiba-tiba") sering muncul bersamanya.',
             tips=[
-                'Bedakan nuansanya: ふりはじめました (mulai turun secara umum) vs 急に雨がふりだしました (mendadak turun hujan di luar dugaan).',
+                'Bedakan nuansanya: 降り始めました (mulai turun secara umum) vs 急に雨が降り出しました (mendadak turun hujan di luar dugaan).',
                 'Pola ini umumnya dipakai untuk fenomena alam atau reaksi spontan, jarang untuk kegiatan yang dijadwalkan sengaja.',
             ],
             exercise=[
-                fill('急に雨がふりだしました', 'ふりだしました', hint='tiba-tiba turun'),
+                fill('急に雨が降り出しました', '降り出しました', hint='tiba-tiba turun'),
                 order('急に風がふきだしました', ['急に', '風', 'が', 'ふきだしました']),
-                write('Tulis: "Tiba-tiba hujan deras sore turun."', '急にゆうだちがふりだしました'),
+                write('Tulis: "Tiba-tiba hujan deras sore turun."', '急にゆうだちが降り出しました'),
             ],
         ),
         Pattern(
@@ -48,18 +48,18 @@ BOOK = Book(
             'だんだん + Vてきました (sampai sekarang) · これから + Vていきます (ke depan)',
             examples=[
                 'だんだん寒くなってきました',
-                '急に空がくらくなってきました',
+                '急に空が暗くなってきました',
             ],
             body='Pola *〜てきました* menggambarkan perubahan yang *bergerak mendekat hingga keadaan sekarang* '
                  '(*だんだん寒くなってきました* = makin lama makin dingin sampai sekarang). Sebaliknya, *〜ていきます* '
-                 'menggambarkan perubahan yang *berlanjut dari sekarang ke masa depan* (*これからあつくなっていきます*).',
+                 'menggambarkan perubahan yang *berlanjut dari sekarang ke masa depan* (*これから暑くなっていきます*).',
             tips=[
                 'Pasangkan kata kuncinya: だんだん sering menemani 〜てきました (perubahan menuju sekarang), sedangkan これから cocok dengan 〜ていきます (mulai sekarang ke depan).',
             ],
             exercise=[
                 fill('だんだん寒くなってきました', 'なってきました', hint='makin menjadi'),
-                order('だんだん空がはれてきました', ['だんだん', '空', 'が', 'はれてきました']),
-                write('Tulis: "Mulai sekarang cuaca akan makin panas."', 'これからあつくなっていきます'),
+                order('だんだん空が晴れてきました', ['だんだん', '空', 'が', '晴れてきました']),
+                write('Tulis: "Mulai sekarang cuaca akan makin panas."', 'これから暑くなっていきます'),
             ],
         ),
     ],
@@ -73,15 +73,15 @@ BOOK = Book(
         'title': 'Hujan mendadak saat sore hari di Kobe',
         'intro': 'Langit di atas pelabuhan Kobe tiba-tiba berubah mendung. Rina dan Tanaka segera berteduh.',
         'lines': [
-            ('Tanaka', '急に空がくらくなってきました'),
-            ('Rina', '急に雨がふりだしました'),
+            ('Tanaka', '急に空が暗くなってきました'),
+            ('Rina', '急に雨が降り出しました'),
             ('Tanaka', '急に赤ちゃんがなきだしました'),
             ('Rina', 'だんだん寒くなってきました'),
             ('Tanaka', '雲が多いし、風が強いみたいです'),
         ],
         'questions': [
-            ask('Perubahan apa yang pertama kali dilihat Tanaka di langit?', 'Langit tiba-tiba menjadi gelap (急に空がくらくなってきました).'),
-            ask('Dua hal mendadak apa yang langsung terjadi sesudahnya?', 'Hujan tiba-tiba turun (雨がふりだしました) dan bayi tiba-tiba menangis (赤ちゃんがなきだしました).'),
+            ask('Perubahan apa yang pertama kali dilihat Tanaka di langit?', 'Langit tiba-tiba menjadi gelap (急に空が暗くなってきました).'),
+            ask('Dua hal mendadak apa yang langsung terjadi sesudahnya?', 'Hujan tiba-tiba turun (雨が降り出しました) dan bayi tiba-tiba menangis (赤ちゃんがなきだしました).'),
             ask('Apa yang dirasakan Rina terhadap suhu udara?', 'Cuacanya makin lama makin dingin (だんだん寒くなってきました).'),
         ],
     },
@@ -93,14 +93,14 @@ BOOK = Book(
         ),
         (
             'Payung lipat di kota pesisir dan gunung',
-            'Karena Kobe diapit gunung dan laut, cuaca dapat berubah cepat (急に空がくらくなってきました). Membawa payung '
+            'Karena Kobe diapit gunung dan laut, cuaca dapat berubah cepat (急に空が暗くなってきました). Membawa payung '
             'lipat kecil di tas dan mengecek radar hujan di ponsel adalah kebiasaan harian warga Kobe.',
         ),
     ],
     final=[
-        read('急に雨がふりだしました'),
+        read('急に雨が降り出しました'),
         read('だんだん寒くなってきました'),
-        write('Tulis: "Tiba-tiba langit jadi gelap."', '急に空がくらくなってきました'),
+        write('Tulis: "Tiba-tiba langit jadi gelap."', '急に空が暗くなってきました'),
         kanji_write(('あんないじょ', '案内所'), ('よてい', '予定')),
     ],
     can=[

@@ -10,8 +10,8 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 宵 陰 瞬 刀 弓',
     ],
     warmup=[
-        fill('窓をあけたかないかのうちに、霜がみえました', 'かないかのうちに', lead='Lengkapi:', hint='belum sempat penuh'),
-        fill('太陽がでたかないかのうちに、霜がとけました', 'かないかのうちに', lead='Lengkapi:', hint='baru saja'),
+        fill('窓をあけたかあけないかのうちに、霜がみえました', 'かあけないかのうちに', lead='Lengkapi:', hint='belum sempat penuh'),
+        fill('太陽がでたかでないかのうちに、霜がとけました', 'かでないかのうちに', lead='Lengkapi:', hint='baru saja'),
         fill('雪はふったそばから、太陽の光でとけます', 'そばから', lead='Lengkapi:', hint='baru saja ... langsung'),
     ],
     vocab=[
@@ -25,7 +25,7 @@ BOOK = Book(
             'nari-sugu',
             'V(kamus)なり: begitu V, seketika langsung ...',
             'V1(kamus) + なり、 + V2(lampau) — subjek sama',
-            examples=['友達は家に帰るなり、暖炉のまえにすわりました', '子供は窓を開けるなり、さむさですぐにしめました'],
+            examples=['友達は家に帰るなり、暖炉のまえにすわりました', '子供は窓を開けるなり、寒さですぐにしめました'],
             body='Pola *なり* menunjukkan *pelaku yang sama* melakukan aksi kedua *seketika itu juga* tepat sesudah aksi pertama, biasanya karena dorongan spontan atau terasa sedikit mengejutkan bagi pengamat. Kalimatnya hampir selalu berbentuk lampau.',
             tips=[
                 'Hubungkan なり ke bentuk kamus (帰るなり, 開けるなり), bukan bentuk lampau.',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('友達は家に帰るなり、暖炉のまえにすわりました', 'なり', hint='begitu ... langsung'),
-                order('子供は窓を開けるなり、さむさですぐにしめました', ['子供は', '窓を開けるなり、', 'さむさで', 'すぐにしめました']),
-                write('Tulis: "Begitu buka jendela, anak itu langsung menutupnya."', '子供は窓を開けるなり、さむさですぐにしめました'),
+                order('子供は窓を開けるなり、寒さですぐにしめました', ['子供は', '窓を開けるなり、', '寒さで', 'すぐにしめました']),
+                write('Tulis: "Begitu buka jendela, anak itu langsung menutupnya."', '子供は窓を開けるなり、寒さですぐにしめました'),
             ],
         ),
         Pattern(

@@ -25,13 +25,13 @@ BOOK = Book(
             'tsumori-datta',
             'V(kamus)つもりだった: tadinya berniat (tapi batal)',
             'V(kamus / ない) + つもりでした',
-            examples=['土曜日にかいゆうかんへ行くつもりでした', 'ユーエスジェーのチケットを買うつもりでした'],
+            examples=['土曜日に海遊館へ行くつもりでした', 'ユーエスジェーのチケットを買うつもりでした'],
             body='Jika *つもりです* menyatakan rencana yang masih akan dijalankan, bentuk lampau *つもりでした* menunjukkan niat yang sudah direncanakan sebelumnya tetapi akhirnya batal atau tidak jadi dilakukan.',
             tips=[
                 'Pakai bentuk kamus sebelum つもりでした (行くつもりでした), bukan bentuk lampau ✗{行ったつもりでした} (yang artinya berbeda: "merasa seolah sudah pergi").',
             ],
             exercise=[
-                fill('土曜日にかいゆうかんへ行くつもりでした', 'つもりでした', hint='tadinya mau'),
+                fill('土曜日に海遊館へ行くつもりでした', 'つもりでした', hint='tadinya mau'),
                 order('ユーエスジェーのチケットを買うつもりでした', ['ユーエスジェーの', 'チケットを', '買う', 'つもりでした']),
                 write('Tulis: "Rencananya saya mau bangun pagi."', '早く起きるつもりでした'),
             ],
@@ -67,7 +67,7 @@ BOOK = Book(
             ('Tanaka', '5分遅れてもかまいません'),
             ('Rina', 'ユーエスジェーのチケットを買うつもりでした'),
             ('Tanaka', 'カードを使ってもかまいません'),
-            ('Rina', '土曜日にかいゆうかんへ行くつもりでした'),
+            ('Rina', '土曜日に海遊館へ行くつもりでした'),
             ('Tanaka', '明日晴れるといいですね'),
         ],
         'questions': [
@@ -86,7 +86,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('土曜日にかいゆうかんへ行くつもりでした'),
+        read('土曜日に海遊館へ行くつもりでした'),
         read('カードを使ってもかまいません'),
         write('Tulis: "Telat lima menit juga tidak apa-apa."', '5分遅れてもかまいません'),
         kanji_write(('やくしょ', '役所'), ('うけつけ', '受付'), ('りゆう', '理由'), ('むずかしい', '難しい'), ('やさしそう', '優しそう')),

@@ -27,20 +27,20 @@ BOOK = Book(
             'objek + を + いA(く) / なA(に) + します',
             examples=[
                 '部屋をあたたかくします',
-                '夜は部屋をしずかにします',
+                '夜は部屋を静かにします',
                 'エアコンで部屋をあたたかくします',
                 'だんぼうで部屋をあたたかくします',
             ],
             body='Beda dari 〜くなります / 〜になります (berubah dengan sendirinya), pola *〜くします* (kata sifat い, '
                  'ganti い jadi く) dan *〜にします* (kata sifat な, tambah に) menyatakan *tindakan sengaja* mengubah '
-                 'keadaan suatu hal (*部屋をあたたかくします*, *部屋をしずかにします*).',
+                 'keadaan suatu hal (*部屋をあたたかくします*, *部屋を静かにします*).',
             tips=[
                 'Karena ini tindakan sengaja, benda yang diubah memakai partikel を: 部屋をあたたかくします.',
                 'Perhatikan bedanya: kata sifat い memakai く (あたたかくします, すずしく), kata sifat な memakai に (しずかにします).',
             ],
             exercise=[
                 fill('部屋をあたたかくします', 'あたたかくします', hint='menghangatkan'),
-                order('夜は部屋をしずかにします', ['夜', 'は', '部屋', 'を', 'しずかに', 'します']),
+                order('夜は部屋を静かにします', ['夜', 'は', '部屋', 'を', '静かに', 'します']),
                 write('Tulis: "Saya menghangatkan kamar dengan pemanas."', 'だんぼうで部屋をあたたかくします'),
             ],
         ),
@@ -49,8 +49,8 @@ BOOK = Book(
             'Vたまま: dibiarkan tetap dalam keadaan semula',
             'V(bentuk た) + まま + です / tindakan berikutnya',
             examples=[
-                '窓をあけたままです',
-                '窓をしめたままです',
+                '窓を開けたままです',
+                '窓を閉めたままです',
                 '電気をつけたまま寝ます',
             ],
             body='Tempelkan *まま* sesudah kata kerja bentuk *た* (*あけたまま*, *つけたまま*, *しめたまま*) untuk '
@@ -58,10 +58,10 @@ BOOK = Book(
                  '(*電気をつけたまま寝ます* = tidur dengan lampu tetap menyala).',
             tips=[
                 'Di depan まま selalu bentuk た (あけたまま, つけたまま), bukan bentuk て (✗{あけてまま}).',
-                'Pola ini bisa ditutup です (窓をあけたままです) atau diikuti kegiatan lain (エアコンをつけたまま寝ます).',
+                'Pola ini bisa ditutup です (窓を開けたままです) atau diikuti kegiatan lain (エアコンをつけたまま寝ます).',
             ],
             exercise=[
-                fill('窓をあけたままです', 'まま', hint='dibiarkan tetap'),
+                fill('窓を開けたままです', 'まま', hint='dibiarkan tetap'),
                 order('電気をつけたまま寝ます', ['電気', 'を', 'つけた', 'まま', '寝ます']),
                 write('Tulis: "Saya tidur dengan AC tetap menyala."', 'エアコンをつけたまま寝ます'),
             ],
@@ -78,15 +78,15 @@ BOOK = Book(
         'intro': 'Suhu malam di Kobe mulai turun. Rina dan Tanaka membahas cara menghangatkan kamar sebelum tidur.',
         'lines': [
             ('Rina', 'だんぼうで部屋をあたたかくします'),
-            ('Tanaka', '窓をあけたままです'),
-            ('Rina', '窓をしめたままです'),
-            ('Tanaka', '夜は部屋をしずかにします'),
+            ('Tanaka', '窓を開けたままです'),
+            ('Rina', '窓を閉めたままです'),
+            ('Tanaka', '夜は部屋を静かにします'),
             ('Rina', '電気をつけたまま寝ます'),
         ],
         'questions': [
             ask('Dengan apa Rina menghangatkan kamarnya?', 'Dengan pemanas ruangan (だんぼうで部屋をあたたかくします).'),
             ask('Kebiasaan apa yang dilakukan Rina saat tidur?', 'Tidur dengan lampu tetap menyala (電気をつけたまま寝ます).'),
-            ask('Apa yang dilakukan Tanaka terhadap suasana kamar di malam hari?', 'Membuat kamar tenang (夜は部屋をしずかにします).'),
+            ask('Apa yang dilakukan Tanaka terhadap suasana kamar di malam hari?', 'Membuat kamar tenang (夜は部屋を静かにします).'),
         ],
     },
     culture=[
@@ -104,7 +104,7 @@ BOOK = Book(
     final=[
         read('エアコンで部屋をあたたかくします'),
         read('電気をつけたまま寝ます'),
-        write('Tulis: "Jendelanya masih dibiarkan terbuka."', '窓をあけたままです'),
+        write('Tulis: "Jendelanya masih dibiarkan terbuka."', '窓を開けたままです'),
         kanji_write(('ねる', '寝る'), ('まど', '窓'), ('いしゃ', '医者')),
     ],
     can=[

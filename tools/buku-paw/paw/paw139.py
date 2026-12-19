@@ -25,7 +25,7 @@ BOOK = Book(
             'bakari-de-naku',
             '〜ばかりでなく: bukan hanya ..., tapi juga ...',
             'N / A / V(biasa) + ばかりでなく + ... も',
-            examples=['ぎおんまつりは京都ばかりでなくにほんでも有名です', 'やまぼこは大きいばかりでなくきれいです'],
+            examples=['ぎおんまつりは京都ばかりでなく日本でも有名です', 'やまぼこは大きいばかりでなくきれいです'],
             body='Gunakan *〜ばかりでなく* untuk memperluas cakupan dari satu hal ke hal lain ("bukan hanya di Kyoto, di seluruh Jepang juga terkenal", "bukan hanya besar, tapi juga indah"). Nuansanya rapi dan cocok untuk tulisan maupun presentasi.',
             tips=[
                 'Perhatikan beda arti: ばかりいます (melulu) vs ばかりでなく (bukan hanya ..., tapi juga ...).',
@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('やまぼこは大きいばかりでなくきれいです', 'ばかりでなく', hint='bukan hanya'),
                 order('住民ばかりでなく観光客も参加できます', ['住民', 'ばかりでなく', '観光客も', '参加できます']),
-                write('Tulis: "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang."', 'ぎおんまつりは京都ばかりでなくにほんでも有名です'),
+                write('Tulis: "Gion Matsuri terkenal bukan hanya di Kyoto, tapi juga di Jepang."', 'ぎおんまつりは京都ばかりでなく日本でも有名です'),
             ],
         ),
         Pattern(
@@ -63,7 +63,7 @@ BOOK = Book(
         'title': 'Kemeriahan Gion Matsuri di pusat Kyoto',
         'intro': 'Sambil menyaksikan parade kereta hias Gion Matsuri, Tanaka dan Rina mengagumi warisan budaya Kyoto.',
         'lines': [
-            ('Tanaka', 'ぎおんまつりは京都ばかりでなくにほんでも有名です'),
+            ('Tanaka', 'ぎおんまつりは京都ばかりでなく日本でも有名です'),
             ('Rina', 'やまぼこは大きいばかりでなくきれいです'),
             ('Tanaka', '住民ばかりでなく観光客も参加できます'),
             ('Rina', '観光はもちろん勉強にもいいです'),
@@ -85,7 +85,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('ぎおんまつりは京都ばかりでなくにほんでも有名です'),
+        read('ぎおんまつりは京都ばかりでなく日本でも有名です'),
         read('大人はもちろん子どもも好きです'),
         write('Tulis: "Bukan hanya warga setempat, wisatawan juga bisa ikut."', '住民ばかりでなく観光客も参加できます'),
         kanji_write(('でんとう', '伝統'), ('かんこうきゃく', '観光客'), ('ねだん', '値段'), ('ねびき', '値引き')),

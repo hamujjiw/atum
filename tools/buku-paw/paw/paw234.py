@@ -41,7 +41,7 @@ BOOK = Book(
             'mono-dewa-nai',
             '〜ものではない: tidak sepantasnya ...',
             'V(kamus) + ものではない / ものではありません',
-            examples=['公共の場所でマナーに違反するものではありません', '反省せずにうそを言うものではありません'],
+            examples=['公共の場所でマナーに違反するものではありません', '反省せずにうそをつくものではありません'],
             body='Pola *〜ものではない* menyampaikan larangan moral, norma sosial, atau nasihat umum ("secara akal sehat tidak sepantasnya melakukan ..."). Nuansanya lebih lembut dan mendidik dibandingkan べからず.',
             tips=[
                 'Cocok untuk mengingatkan orang lain tentang etika umum seperti マナー, akal sehat, atau kejujuran.',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('公共の場所でマナーに違反するものではありません', 'ものではありません', hint='tidak sepantasnya'),
-                order('反省せずにうそを言うものではありません', ['反省せずに', 'うそを言う', 'ものでは', 'ありません']),
-                write('Tulis: "Tidak sepantasnya berbohong tanpa mau berintrospeksi."', '反省せずにうそを言うものではありません'),
+                order('反省せずにうそをつくものではありません', ['反省せずに', 'うそをつく', 'ものでは', 'ありません']),
+                write('Tulis: "Tidak sepantasnya berbohong tanpa mau berintrospeksi."', '反省せずにうそをつくものではありません'),
             ],
         ),
     ],

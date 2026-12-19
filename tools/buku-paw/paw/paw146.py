@@ -40,15 +40,15 @@ BOOK = Book(
             'ni-kagirazu',
             'Nにかぎらず: tidak terbatas pada N / bukan hanya N',
             'N + にかぎらず + N lain + も',
-            examples=['名古屋城はにほんじんにかぎらず外国人にも人気があります', 'しゃちほこは名古屋城にかぎらず他のお城にもあります'],
+            examples=['名古屋城は日本人にかぎらず外国人にも人気があります', 'しゃちほこは名古屋城にかぎらず他のお城にもあります'],
             body='Pola *Nにかぎらず* berasal dari bentuk negatif kata kerja membatasi, artinya "bukan hanya terbatas pada N, melainkan berlaku luas juga untuk yang lain". Gaya bahasanya rapi dan resmi.',
             tips=[
-                'Nにかぎらず menempel langsung pada kata benda (にほんじんにかぎらず, 名古屋城にかぎらず) dan selalu diikuti も di klausa lanjutan.',
+                'Nにかぎらず menempel langsung pada kata benda (日本人にかぎらず, 名古屋城にかぎらず) dan selalu diikuti も di klausa lanjutan.',
             ],
             exercise=[
-                fill('名古屋城はにほんじんにかぎらず外国人にも人気があります', 'にかぎらず', hint='bukan hanya'),
+                fill('名古屋城は日本人にかぎらず外国人にも人気があります', 'にかぎらず', hint='bukan hanya'),
                 order('しゃちほこは名古屋城にかぎらず他のお城にもあります', ['しゃちほこは', '名古屋城にかぎらず', '他のお城にも', 'あります']),
-                write('Tulis: "Kastil Nagoya populer bukan hanya bagi orang Jepang, tapi juga orang asing."', '名古屋城はにほんじんにかぎらず外国人にも人気があります'),
+                write('Tulis: "Kastil Nagoya populer bukan hanya bagi orang Jepang, tapi juga orang asing."', '名古屋城は日本人にかぎらず外国人にも人気があります'),
             ],
         ),
     ],
@@ -67,11 +67,11 @@ BOOK = Book(
             ('Yuki', 'かさを忘れたひにかぎって雨が降る'),
             ('Kenji', 'テストのひにかぎってねぼうしてしまいます'),
             ('Yuki', '明日晴れるといいですね'),
-            ('Yuki', '名古屋城はにほんじんにかぎらず外国人にも人気があります'),
+            ('Yuki', '名古屋城は日本人にかぎらず外国人にも人気があります'),
         ],
         'questions': [
             ask('Kejadian sial apa saja yang diceritakan Kenji dan Yuki dengan 〜にかぎって?', 'Kereta telat pas buru-buru, hujan pas lupa payung, dan kesiangan pas hari ujian.'),
-            ask('Bagi siapa saja Kastil Nagoya populer menurut Yuki?', 'Bukan hanya bagi orang Jepang, tetapi juga orang asing (にほんじんにかぎらず外国人にも人気があります).'),
+            ask('Bagi siapa saja Kastil Nagoya populer menurut Yuki?', 'Bukan hanya bagi orang Jepang, tetapi juga orang asing (日本人にかぎらず外国人にも人気があります).'),
         ],
     },
     culture=[
@@ -86,7 +86,7 @@ BOOK = Book(
     ],
     final=[
         read('かさを忘れたひにかぎって雨が降る'),
-        read('名古屋城はにほんじんにかぎらず外国人にも人気があります'),
+        read('名古屋城は日本人にかぎらず外国人にも人気があります'),
         write('Tulis: "Justru di hari saya buru-buru, keretanya terlambat."', '急いでいるひにかぎって電車が遅れました'),
         kanji_write(('ていど', '程度'), ('せいげん', '制限'), ('ちかてつ', '地下鉄'), ('すわない', '吸わない'), ('かみ', '髪')),
     ],

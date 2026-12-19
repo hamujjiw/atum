@@ -66,13 +66,13 @@ BOOK = Book(
         'intro': 'Rina dan Tanaka singgah di Air Terjun Shiraito di Fujinomiya sebelum melanjutkan perjalanan menuju pusat kota Shizuoka yang menjaga kawasan kastilnya.',
         'lines': [
             ('Rina', 'けいこくに着くやいなや、しぶきがみえました'),
-            ('Tanaka', '滝に着くやいなや、写真をとりました'),
+            ('Tanaka', '滝に着くやいなや、雨がふりだしました'),
             ('Rina', '春が来るやいなや、雪解けがはじまりました'),
             ('Tanaka', '静岡は町をあげて城をまもります'),
             ('Rina', 'ちいきをあげて堀といしがきをまもります'),
         ],
         'questions': [
-            ask('Apa yang langsung dilakukan Tanaka begitu tiba di air terjun?', 'Ia langsung memotret (滝に着くやいなや、写真をとりました).'),
+            ask('Apa yang langsung terjadi begitu tiba di air terjun menurut Tanaka?', 'Hujan langsung mulai turun (滝に着くやいなや、雨がふりだしました).'),
             ask('Apa yang dijaga bersama oleh seluruh wilayah menurut Rina?', 'Parit dan dinding batu kastil (ちいきをあげて堀といしがきをまもります).'),
         ],
     },
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('滝に着くやいなや、写真をとりました'),
+        read('滝に着くやいなや、雨がふりだしました'),
         read('ちいきをあげて堀といしがきをまもります'),
         write('Tulis: "Seluruh kota bersama-sama menggelar festival."', '町をあげて祭りをひらきます'),
         kanji_write(('さわ', '沢'), ('しずく', '滴'), ('しずむ', '沈む'), ('ごてん', '御殿'), ('はんしゅ', '藩主')),

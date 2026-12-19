@@ -29,7 +29,7 @@ BOOK = Book(
             examples=[
                 'ぶたにくが食べられません',
                 'からい料理がぜんぜん食べられません',
-                'わさびが食べられません',
+                '車は運転できません',
             ],
             body='Untuk menyatakan "tidak bisa" atau pantangan makanan, cukup ubah akhir *ます* pada bentuk potensial '
                  'menjadi *ません* (*食べられます → 食べられません*, *読めます → 読めません*). Kamu bisa menambahkan '

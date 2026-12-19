@@ -62,11 +62,25 @@ def main(args):
         print(f'{name}: {path}')
     if manifest_path and not failed:
         manifests.sort(key=lambda entry: entry['number'])
-        os.makedirs(os.path.dirname(os.path.abspath(manifest_path)), exist_ok=True)
-        with open(manifest_path, 'w', encoding='utf-8') as f:
-            json.dump(manifests, f, ensure_ascii=False, indent=2)
-            f.write('\n')
-        print(f'manifest: {manifest_path} ({len(manifests)} Paw)')
+        rendered = json.dumps(manifests, ensure_ascii=False, indent=2) + '\n'
+        if only_check:
+            if not os.path.exists(manifest_path):
+                print(f'manifest: {manifest_path} belum ada')
+                sys.exit(1)
+            with open(manifest_path, encoding='utf-8') as f:
+                existing = f.read()
+            if existing != rendered:
+                print(
+                    f'manifest: {manifest_path} tidak sinkron dengan materi terbaru; '
+                    'jalankan build.py --manifest untuk memperbarui.'
+                )
+                sys.exit(1)
+            print(f'manifest: {manifest_path} sinkron ({len(manifests)} Paw)')
+        else:
+            os.makedirs(os.path.dirname(os.path.abspath(manifest_path)), exist_ok=True)
+            with open(manifest_path, 'w', encoding='utf-8') as f:
+                f.write(rendered)
+            print(f'manifest: {manifest_path} ({len(manifests)} Paw)')
     sys.exit(1 if failed else 0)
 
 

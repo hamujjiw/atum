@@ -25,15 +25,15 @@ BOOK = Book(
             'shidai',
             'V(ます)しだい: begitu ... selesai, langsung ...',
             'V(akar ます) + しだい + tindakan segera',
-            examples=['旅館につきしだいれんらくします', '仕事がおわりしだい帰ります'],
-            body='Tempelkan *しだい* di belakang akar *ます* untuk berjanji atau menyampaikan rencana resmi bahwa begitu V terjadi, kamu akan segera melakukan tindakan berikutnya (*つきしだい* = begitu tiba, *おわりしだい* = begitu selesai).',
+            examples=['旅館に着きしだいれんらくします', '仕事が終わりしだい帰ります'],
+            body='Tempelkan *しだい* di belakang akar *ます* untuk berjanji atau menyampaikan rencana resmi bahwa begitu V terjadi, kamu akan segera melakukan tindakan berikutnya (*着きしだい* = begitu tiba, *終わりしだい* = begitu selesai).',
             tips=[
                 'しだい selalu dipakai untuk rencana di masa depan, bukan untuk kejadian lampau (untuk kejadian mendadak di masa lalu pakai とたん).',
             ],
             exercise=[
-                fill('仕事がおわりしだい帰ります', 'しだい', hint='begitu selesai'),
-                order('駅につきしだい電話をします', ['駅に', 'つきしだい', '電話を', 'します']),
-                write('Tulis: "Begitu tiba di penginapan, saya tunjukkan fotonya."', '旅館につきしだい写真を見せます'),
+                fill('仕事が終わりしだい帰ります', 'しだい', hint='begitu selesai'),
+                order('駅に着きしだい電話をします', ['駅に', '着きしだい', '電話を', 'します']),
+                write('Tulis: "Begitu tiba di penginapan, saya tunjukkan fotonya."', '旅館に着きしだい写真を見せます'),
             ],
         ),
         Pattern(
@@ -63,9 +63,9 @@ BOOK = Book(
         'title': 'Kerja sambilan di ryokan Kyoto',
         'intro': 'Rina bekerja paruh waktu di penginapan tradisional Kyoto dan berkoordinasi jadwal dengan Tanaka.',
         'lines': [
-            ('Rina', '旅館につきしだいれんらくします'),
-            ('Tanaka', '駅につきしだい電話をします'),
-            ('Rina', '仕事がおわりしだい帰ります'),
+            ('Rina', '旅館に着きしだいれんらくします'),
+            ('Tanaka', '駅に着きしだい電話をします'),
+            ('Rina', '仕事が終わりしだい帰ります'),
             ('Tanaka', '皆で助け合うことが大切です'),
             ('Rina', '店長と話し合うことにしました'),
         ],
@@ -85,7 +85,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('旅館につきしだいれんらくします'),
+        read('旅館に着きしだいれんらくします'),
         read('店長と話し合うことにしました'),
         write('Tulis: "Saling membantu bersama itu penting."', '皆で助け合うことが大切です'),
         kanji_write(('ぜったい', '絶対'), ('ぜったい', '絶対')),

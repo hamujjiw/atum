@@ -41,14 +41,14 @@ BOOK = Book(
             'mai',
             'Vまい: tekad "tidak akan pernah ... lagi"',
             'Grup 1: V(kamus) + まい · Grup 2: V(akar ない) + まい',
-            examples=['二度とうそは言うまい', '名古屋のことはわすれまい'],
-            body='Akhiran *まい* menyatakan tekad batin yang tegas dan bergaya tertulis untuk *tidak akan melakukan* sesuatu lagi (*二度とうそは言うまい* = aku tidak akan bohong lagi). Pada kaidah baku, Grup 1 memakai bentuk kamus (*言う* + *まい*), Grup 2 memakai akar ない (*忘れ* + *まい*, *見* + *まい*), sedangkan kata tak beraturan *する* menjadi *sumai / しまい* dan *来る* menjadi *komai*.',
+            examples=['二度とうそはつくまい', '名古屋のことはわすれまい'],
+            body='Akhiran *まい* menyatakan tekad batin yang tegas dan bergaya tertulis untuk *tidak akan melakukan* sesuatu lagi (*二度とうそはつくまい* = aku tidak akan bohong lagi). Pada kaidah baku, Grup 1 memakai bentuk kamus (*つく* + *まい*), Grup 2 memakai akar ない (*忘れ* + *まい*, *見* + *まい*), sedangkan kata tak beraturan *する* menjadi *sumai / しまい* dan *来る* menjadi *komai*.',
             tips=[
                 'まい sering berpasangan dengan 二度と ("tidak akan untuk kedua kalinya") untuk memperkuat sumpah atau tekad pribadi.',
                 'Untuk Grup 2, bentuk baku memakai akar ない seperti わすれまい dan 見まい (bukan bentuk kamus).',
             ],
             exercise=[
-                fill('二度とうそは言うまい', 'まい', hint='tidak akan'),
+                fill('二度とうそはつくまい', 'まい', hint='tidak akan'),
                 order('名古屋のことはわすれまい', ['名古屋の', 'ことは', 'わすれまい']),
                 write('Tulis: "Aku tidak akan melupakan Nagoya."', '名古屋のことはわすれまい'),
             ],

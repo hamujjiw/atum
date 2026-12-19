@@ -44,7 +44,7 @@ BOOK = Book(
             'Bentuk biasa sifat dan benda: lepas です, pakai だ・だった・じゃない',
             'sifat い: lepas です · sifat な / kata benda: だ / じゃない / だった',
             examples=[
-                'きのうのラーメンはおいしかった',
+                'きのうのラーメンは美味しかった',
                 'きのうは雨だった',
             ],
             body='Sifat *い* cukup lepas です (*かわいい*, *おいしかった*, *いそがしくない*). Sifat *な* dan benda '
@@ -54,7 +54,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('きのうは雨だった', 'だった', hint='lampau biasa'),
-                order('きのうのラーメンはおいしかった', ['きのうの', 'ラーメンは', 'おいしかった']),
+                order('きのうのラーメンは美味しかった', ['きのうの', 'ラーメンは', '美味しかった']),
             ],
         ),
         Pattern(

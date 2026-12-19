@@ -25,14 +25,14 @@ BOOK = Book(
             'ni-watatte',
             'Nにわたって: sepanjang / selama N penuh',
             'N (durasi / luas / jumlah besar) + にわたって',
-            examples=['長い間にわたってこの祭りが開かれています', '十年にわたって京都の歴史を研究しています'],
+            examples=['長い間にわたってこの祭りが開かれています', '10年にわたって京都の歴史を研究しています'],
             body='Gunakan *Nにわたって* untuk menekankan betapa panjang rentang waktu atau betapa luas cakupan wilayah suatu kejadian, festival, atau proyek ("dalam kurun waktu panjang").',
             tips=[
                 'にわたって menekankan skala besar atau panjang, jadi terasa kurang pas untuk durasi singkat atau sekadar lama tinggal pribadi.',
             ],
             exercise=[
                 fill('長い間にわたってこの祭りが開かれています', 'にわたって', hint='selama ... penuh'),
-                order('十年にわたって京都の歴史を研究しています', ['十年に', 'わたって', '京都の歴史を', '研究しています']),
+                order('10年にわたって京都の歴史を研究しています', ['10年に', 'わたって', '京都の歴史を', '研究しています']),
                 write('Tulis: "Festival ini berlangsung selama waktu yang lama."', '長い間にわたってこの祭りが開かれています'),
             ],
         ),
@@ -67,11 +67,11 @@ BOOK = Book(
             ('Rina', '道にそって小さい店がならんでいます'),
             ('Sato', '長い間にわたってこの祭りが開かれています'),
             ('Rina', 'ほんとうにすごいと思います'),
-            ('Sato', '十年にわたって京都の歴史を研究しています'),
+            ('Sato', '10年にわたって京都の歴史を研究しています'),
         ],
         'questions': [
             ask('Mereka berjalan kaki menyusuri sungai apa, dan apa yang berjajar di sepanjang jalan?', 'Menyusuri Sungai Kamo (かもがわ), dan toko-toko kecil berjajar di sepanjang jalan (道にそって小さい店がならんでいます).'),
-            ask('Berapa lama Sato meneliti sejarah Kyoto?', 'Selama sepuluh tahun (十年にわたって京都の歴史を研究しています).'),
+            ask('Berapa lama Sato meneliti sejarah Kyoto?', 'Selama sepuluh tahun (10年にわたって京都の歴史を研究しています).'),
         ],
     },
     culture=[

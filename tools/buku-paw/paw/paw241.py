@@ -41,7 +41,7 @@ BOOK = Book(
             'to-ie-domo',
             'Nといえども: meskipun / sekalipun N',
             'N + といえども + kenyataan yang tidak dikecualikan',
-            examples=['東北といえども、夏の昼は暑いです', '仙台といえども、冬の朝は寒いです'],
+            examples=['東北といえども、夏の昼は暑いです', '春といえども、仙台の朝は寒いです'],
             body='Pola *といえども* menyatakan *"meskipun N"* atau *"sekalipun N"* dalam nada tegas dan agak resmi. Kalimat ini menegaskan bahwa sifat atau aturan tertentu tetap berlaku tanpa pengecualian bagi N, termasuk bagi tempat atau profesi khusus.',
             tips=[
                 'Nuansanya lebih tegas dan resmi daripada bentuk biasa; sering dipakai dalam pidato, tulisan, atau pengamatan umum.',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('東北といえども、夏の昼は暑いです', 'といえども', hint='meskipun'),
-                order('仙台といえども、冬の朝は寒いです', ['仙台', 'といえども、', '冬の朝は', '寒いです']),
-                write('Tulis: "Walau di Sendai, pagi musim dingin tetap dingin."', '仙台といえども、冬の朝は寒いです'),
+                order('春といえども、仙台の朝は寒いです', ['春', 'といえども、', '仙台の朝は', '寒いです']),
+                write('Tulis: "Walau sudah musim semi, pagi di Sendai tetap dingin."', '春といえども、仙台の朝は寒いです'),
             ],
         ),
     ],

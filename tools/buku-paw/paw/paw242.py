@@ -66,7 +66,7 @@ BOOK = Book(
         'intro': 'Setelah beberapa hari tinggal di Sendai, Rina bercerita kepada Tanaka tentang hawa dingin di sekitar Gunung Aoba dan kunjungannya ke pabrik sake tradisional.',
         'lines': [
             ('Tanaka', '仙台は寒いですが、青葉山にいたっては雪がのこります'),
-            ('Rina', '仙台といえども、冬の朝は寒いです'),
+            ('Rina', '春といえども、仙台の朝は寒いです'),
             ('Tanaka', 'すぎなみきは静かですが、朝にいたっては鳥の声だけです'),
             ('Rina', '仙台への引っ越しをきに、酒蔵をたずねました'),
             ('Tanaka', 'みやぎの米はおいしいですが、この製法にいたっては特別です'),

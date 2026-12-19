@@ -25,13 +25,13 @@ BOOK = Book(
             'kurai',
             '〜くらい: sampai-sampai (tingkat keadaan)',
             'V(biasa) / A + くらい + gambaran keadaan',
-            examples=['花火はなきたいくらいきれいでした', '人込みで前がみえないくらいでした'],
+            examples=['花火はなきたいくらいきれいでした', '人込みで前が見えないくらいでした'],
             body='Selain berarti "kira-kira" untuk jumlah, *くらい* di belakang kata kerja atau kata sifat menggambarkan seberapa ekstrem suatu keadaan lewat perumpamaan ("indah sampai mau menangis", "sampai depan tidak kelihatan").',
             tips=[
                 'Bagian di depan くらい memakai bentuk biasa (なきたいくらい, みえないくらい), bukan bentuk sopan ✗{みえませんくらい}.',
             ],
             exercise=[
-                fill('人込みで前がみえないくらいでした', 'くらい', hint='sampai-sampai'),
+                fill('人込みで前が見えないくらいでした', 'くらい', hint='sampai-sampai'),
                 order('花火はなきたいくらいきれいでした', ['花火は', 'なきたい', 'くらい', 'きれいでした']),
                 write('Tulis: "Saya terharu sampai suara tidak keluar."', 'かんどうで声が出ないくらいでした'),
             ],
@@ -64,7 +64,7 @@ BOOK = Book(
         'intro': 'Selesai menonton kembang api Festival Tenjin, Kenji dan Rina berjalan pulang sambil bercerita tentang suasana malam itu.',
         'lines': [
             ('Rina', '花火はなきたいくらいきれいでした'),
-            ('Kenji', '人込みで前がみえないくらいでした'),
+            ('Kenji', '人込みで前が見えないくらいでした'),
             ('Rina', '公園はごみだらけです'),
             ('Kenji', 'くつがどろだらけになりました'),
         ],
