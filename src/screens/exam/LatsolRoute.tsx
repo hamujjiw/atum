@@ -25,6 +25,7 @@ import {
   type LatsolQuestion,
   type LatsolType,
 } from '@/domain/latsol'
+import { coursePawWordId, coursePawWords } from '@/domain/pawCourse'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
@@ -35,7 +36,7 @@ import { LoginPrompt } from '@/screens/login/LoginPrompt'
 import { LoadFailed, Loading } from '@/screens/lesson/NotReady'
 import { Sparkburst } from '@/screens/lesson/Summary'
 import { audioService, contentService, localeService, progressService } from '@/services'
-import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
+import { displayGlossary, itemsById, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './LatsolRoute.module.css'
 
@@ -70,6 +71,30 @@ function LatsolLoader({ level, type }: { level: LatsolLevel; type: LatsolType })
 const pawPath = (paw: number) => `/pelajaran/paw-${String(paw).padStart(2, '0')}`
 const spokenOf = (question: LatsolQuestion) =>
   (question.audio ?? []).map((line) => line.jp).join('')
+
+const VOCAB_QUESTION_RE = /^n[2-5]-(?:baca|tulis)-(.+)$/
+
+const SAVE_LABELS = {
+  id: {
+    save: 'Simpan ke ulangan',
+    saved: 'Tersimpan di ulangan',
+    already: 'Sudah di ulangan',
+  },
+  en: {
+    save: 'Save to review',
+    saved: 'Saved to review',
+    already: 'Already in review',
+  },
+} as const
+
+/** Id butir SRS kata Paw untuk soal kosakata Latsol, atau null jika bukan soal kata yang valid. */
+function latsolWordId(question: Pick<LatsolQuestion, 'id' | 'kind'>): string | null {
+  if (question.kind !== 'baca' && question.kind !== 'tulis') return null
+  const key = VOCAB_QUESTION_RE.exec(question.id)?.[1]
+  if (!key || !(key in coursePawWords)) return null
+  const id = coursePawWordId(key)
+  return id in itemsById ? id : null
+}
 
 function LatsolPlayer({
   level,
@@ -237,10 +262,22 @@ function Explain({
 }) {
   const navigate = useNavigate()
   const admin = useAdmin()
-  const { progress } = useAppState()
+  const { progress, srs } = useAppState()
+  const [savedId, setSavedId] = useState<string | null>(null)
   const why = localeService.locale === 'en' ? (question.whyEn ?? question.why) : question.why
   // Sebelum lulus huruf, Paw masih terkunci: tautannya hanya akan membuka layar huruf.
   const paw = admin || kanaPassed(progress.kana) ? question.paws[0] : undefined
+  const wordId = latsolWordId(question)
+  const inSrs = wordId !== null && Boolean(srs.items[wordId] || srs.words?.[wordId])
+  const justSaved = wordId !== null && savedId === wordId
+  const saveLabels = SAVE_LABELS[localeService.locale]
+
+  const saveToReview = () => {
+    if (!wordId || inSrs) return
+    setSavedId(wordId)
+    void progressService.saveWord(wordId, 'latsol')
+  }
+
   return (
     <span className={cx(styles.explain, compact && styles.explainCompact)}>
       {showAnswer && (
@@ -250,11 +287,27 @@ function Explain({
         </span>
       )}
       {!compact && <span>{why}</span>}
-      {paw !== undefined && (
-        <button type="button" className={styles.paw} onClick={() => navigate(pawPath(paw))}>
-          {t.latsol.learn(paw)}
-          <Icon name="chevronRight" size={16} />
-        </button>
+      {(paw !== undefined || wordId !== null) && (
+        <span className={styles.explainActions}>
+          {paw !== undefined && (
+            <button type="button" className={styles.paw} onClick={() => navigate(pawPath(paw))}>
+              {t.latsol.learn(paw)}
+              <Icon name="chevronRight" size={16} />
+            </button>
+          )}
+          {wordId !== null && (
+            <button
+              type="button"
+              className={cx(styles.save, inSrs && styles.saveDone)}
+              disabled={inSrs}
+              aria-pressed={inSrs}
+              onClick={saveToReview}
+            >
+              <Icon name={inSrs ? 'check' : 'star'} size={16} />
+              {justSaved ? saveLabels.saved : inSrs ? saveLabels.already : saveLabels.save}
+            </button>
+          )}
+        </span>
       )}
     </span>
   )

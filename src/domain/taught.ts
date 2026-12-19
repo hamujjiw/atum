@@ -124,6 +124,7 @@ export function activeSrs(
         id.startsWith('kana:') ||
         id.startsWith('kanji:') ||
         item.savedFrom === 'letter' ||
+        item.savedFrom === 'latsol' ||
         words[id] !== undefined
       )
     }),

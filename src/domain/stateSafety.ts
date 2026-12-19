@@ -56,7 +56,8 @@ function sanitizeSrsRecord(
     const ng = typeof entry.ng === 'number' && Number.isFinite(entry.ng) ? Math.max(0, entry.ng) : 0
     const last =
       typeof entry.last === 'number' && Number.isFinite(entry.last) ? entry.last : fallbackNow
-    const savedFrom = entry.savedFrom === 'letter' ? 'letter' : undefined
+    const savedFrom =
+      entry.savedFrom === 'letter' || entry.savedFrom === 'latsol' ? entry.savedFrom : undefined
     if (
       lvl !== entry.lvl ||
       due !== entry.due ||

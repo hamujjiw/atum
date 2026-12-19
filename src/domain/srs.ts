@@ -1,12 +1,14 @@
 import { HOUR } from './dates'
 
+export type SavedFrom = 'letter' | 'latsol'
+
 export interface SrsItem {
   lvl: number
   due: number
   ok: number
   ng: number
   last: number
-  savedFrom?: 'letter'
+  savedFrom?: SavedFrom
 }
 
 export function isKanjiLearned(items: Readonly<Record<string, SrsItem>>, char: string): boolean {
