@@ -30,18 +30,21 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
         data-event-banner="streak"
         onClick={onOpen}
       >
-        <span className={styles.streakIcon} aria-hidden="true">
-          <Icon name="star" size={20} />
-        </span>
-        <span className={styles.streakBody}>
-          <span className={styles.title}>
-            {copy.streakTitle} <span lang="ja">{copy.titleJp}</span>
+        <span className={styles.accent} aria-hidden="true" />
+        <span className={styles.rowBody}>
+          <span className={styles.streakIcon} aria-hidden="true">
+            <Icon name="star" size={18} />
           </span>
-          <span className={styles.meta}>
-            {countText} · {copy.until}
+          <span className={styles.streakBody}>
+            <span className={styles.title}>
+              {copy.streakTitle} <span lang="ja">{copy.titleJp}</span>
+            </span>
+            <span className={styles.meta}>
+              {countText} · {copy.until}
+            </span>
           </span>
+          <Icon name="chevronRight" size={18} className={styles.chevron} />
         </span>
-        <Icon name="chevronRight" size={18} className={styles.chevron} />
       </button>
     )
   }
@@ -54,19 +57,22 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
         data-event-banner="shop"
         onClick={onOpen}
       >
-        <span className={styles.thumbLg} aria-hidden="true">
-          <Cat wear={progress.event.rewardSet} size={56} animated={false} label="" />
-        </span>
-        <span className={styles.shopBody}>
-          <span className={styles.kicker}>{copy.shopKicker}</span>
-          <span className={styles.title}>
-            {t.sets[progress.event.rewardSet].name} · <span lang="ja">{copy.titleJp}</span>
+        <span className={styles.accent} aria-hidden="true" />
+        <span className={styles.rowBody}>
+          <span className={styles.thumbLg} aria-hidden="true">
+            <Cat wear={progress.event.rewardSet} size={52} animated={false} label="" />
           </span>
-          <span className={styles.meta}>
-            {progress.unlocked ? copy.unlockedInCloset : `${countText} · ${copy.until}`}
+          <span className={styles.shopBody}>
+            <span className={styles.kicker}>{copy.shopKicker}</span>
+            <span className={styles.title}>
+              {t.sets[progress.event.rewardSet].name} · <span lang="ja">{copy.titleJp}</span>
+            </span>
+            <span className={styles.meta}>
+              {progress.unlocked ? copy.unlockedInCloset : `${countText} · ${copy.until}`}
+            </span>
           </span>
+          <Icon name="chevronRight" size={18} className={styles.chevron} />
         </span>
-        <Icon name="chevronRight" size={18} className={styles.chevron} />
       </button>
     )
   }
@@ -80,14 +86,17 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
         data-collapsed="true"
         onClick={onOpen}
       >
-        <span className={styles.doneBadge} aria-hidden="true">
-          <Icon name="check" size={14} strokeWidth={3} />
+        <span className={cx(styles.accent, styles.accentDone)} aria-hidden="true" />
+        <span className={styles.collapsedBody}>
+          <span className={styles.doneBadge} aria-hidden="true">
+            <Icon name="check" size={13} strokeWidth={3} />
+          </span>
+          <span className={styles.collapsedText}>
+            {copy.collapsedDone} ({progress.todayDone}/{progress.todayTotal})
+          </span>
+          <span className={styles.countChip}>{countText}</span>
+          <Icon name="chevronRight" size={16} className={styles.chevron} />
         </span>
-        <span className={styles.collapsedText}>
-          {copy.collapsedDone} ({progress.todayDone}/{progress.todayTotal})
-        </span>
-        <span className={styles.countChip}>{countText}</span>
-        <Icon name="chevronRight" size={16} className={styles.chevron} />
       </button>
     )
   }
@@ -99,42 +108,48 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
       data-event-banner={variant}
       onClick={onOpen}
     >
-      <div className={styles.head}>
-        <span className={styles.thumb} aria-hidden="true">
-          <Cat wear={progress.event.rewardSet} size={42} animated={false} label="" />
-        </span>
-        <div className={styles.headText}>
-          <div className={styles.titleRow}>
+      <span className={styles.accent} aria-hidden="true" />
+      <span className={styles.inner}>
+        <span className={styles.row1}>
+          <span className={styles.thumb} aria-hidden="true">
+            <Cat wear={progress.event.rewardSet} size={36} animated={false} label="" />
+          </span>
+          <span className={styles.head}>
             <span className={styles.title}>
               {copy.titlePrefix} <span lang="ja">{copy.titleJp}</span>
             </span>
-            <span className={styles.until}>{copy.until}</span>
-          </div>
-          <div className={styles.meterRow}>
-            <span className={styles.track} aria-hidden="true">
-              <span className={styles.fill} style={{ width: `${Math.round(ratio * 100)}%` }} />
+            <span className={styles.metaInline}>
+              {progress.unlocked ? countText : `${countText} · ${copy.untilShort}`}
             </span>
-            <span className={styles.count}>{countText}</span>
-          </div>
-        </div>
-        <Icon name="chevronRight" size={16} className={styles.chevron} />
-      </div>
-      <div className={cx(styles.tasks, variant === 'rail' && styles.tasksRail)}>
-        {EVENT_TASKS.map((task) => {
-          const done = progress.todayTasks[task]
-          return (
-            <span key={task} className={cx(styles.task, done && styles.taskDone)}>
-              <span className={styles.checkMark} aria-hidden="true">
-                {done && <Icon name="check" size={11} strokeWidth={3.2} />}
+          </span>
+          <Icon name="chevronRight" size={16} className={styles.chevron} />
+        </span>
+
+        <span className={styles.track} aria-hidden="true">
+          <span className={styles.fill} style={{ width: `${Math.round(ratio * 100)}%` }} />
+        </span>
+
+        <span className={cx(styles.checks, variant === 'rail' && styles.checksRail)}>
+          {EVENT_TASKS.map((task) => {
+            const done = progress.todayTasks[task]
+            return (
+              <span key={task} className={cx(styles.checkItem, done && styles.checkItemDone)}>
+                <span className={styles.checkGlyph} aria-hidden="true">
+                  {done ? (
+                    <Icon name="check" size={12} strokeWidth={3} />
+                  ) : (
+                    <span className={styles.checkDot} />
+                  )}
+                </span>
+                <span className={styles.checkLabel}>
+                  {copy.taskShort[task]}
+                  <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
+                </span>
               </span>
-              <span className={styles.taskLabel}>
-                {copy.taskShort[task]}
-                <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
-              </span>
-            </span>
-          )
-        })}
-      </div>
+            )
+          })}
+        </span>
+      </span>
     </button>
   )
 }

@@ -1,14 +1,11 @@
-import { lazy, Suspense, useCallback, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useMemo, useState, type ReactNode } from 'react'
+import { useNavigate } from 'react-router'
 import { localDate } from '@/domain/dates'
 import { eventProgress } from '@/domain/seasonalEvent'
 import { useAppState } from '@/hooks/useAppState'
 import { EventSheetContext } from '@/hooks/useEventSheet'
 
 const SEEN_STORAGE_KEY = 'atum:event-seen'
-
-const LazyEventSheet = lazy(() =>
-  import('./EventSheet').then((module) => ({ default: module.EventSheet })),
-)
 
 function readSeen(): string {
   try {
@@ -27,11 +24,10 @@ function writeSeen(stamp: string) {
 }
 
 export function EventSheetProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate()
   const closet = useAppState().user?.closet
   const today = localDate()
   const progress = useMemo(() => eventProgress(closet, today), [closet, today])
-  const [open, setOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
   const [seenStamp, setSeenStamp] = useState(readSeen)
 
   const seenKey = progress ? `${progress.event.id}:${today}` : ''
@@ -42,29 +38,21 @@ export function EventSheetProvider({ children }: { children: ReactNode }) {
     seenStamp !== seenKey,
   )
 
-  const openEvent = useCallback(() => {
+  const markSeen = useCallback(() => {
     if (!seenKey) return
     writeSeen(seenKey)
     setSeenStamp(seenKey)
-    setMounted(true)
-    setOpen(true)
   }, [seenKey])
 
-  const closeEvent = useCallback(() => setOpen(false), [])
+  const openEvent = useCallback(() => {
+    markSeen()
+    void navigate('/event')
+  }, [markSeen, navigate])
 
   const value = useMemo(
-    () => ({ progress, today, hasNew, openEvent }),
-    [progress, today, hasNew, openEvent],
+    () => ({ progress, today, hasNew, openEvent, markSeen }),
+    [progress, today, hasNew, openEvent, markSeen],
   )
 
-  return (
-    <EventSheetContext value={value}>
-      {children}
-      {mounted && progress && (
-        <Suspense fallback={null}>
-          <LazyEventSheet open={open} onClose={closeEvent} progress={progress} />
-        </Suspense>
-      )}
-    </EventSheetContext>
-  )
+  return <EventSheetContext value={value}>{children}</EventSheetContext>
 }

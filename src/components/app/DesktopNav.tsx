@@ -115,6 +115,7 @@ export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
   const stats = useStats()
   const catName = useCatName()
   const onProfile = pathname.startsWith('/profil') || pathname.startsWith('/lemari')
+  const onEvent = pathname.startsWith('/event')
   const due = stats.due.length
   const goalReached = stats.goalDone >= stats.goal
   return (
@@ -137,7 +138,7 @@ export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
             </span>
           </section>
         )}
-        {!pathname.startsWith('/profil') && <EventBanner variant="rail" />}
+        {!pathname.startsWith('/profil') && !onEvent && <EventBanner variant="rail" />}
         {!pathname.startsWith('/ulangan') && (
           <section className={cx(styles.card, styles.column)}>
             <span className={styles.cardTitle}>{t.desktop.reviewTitle}</span>
@@ -149,7 +150,7 @@ export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
             )}
           </section>
         )}
-        {!onProfile && (
+        {!onProfile && !onEvent && (
           <section className={cx(styles.card, styles.column, styles.catCard)}>
             <span className={styles.catHalo}>
               <Cat size={112} className={styles.catFigure} label={t.cat.mood.idle} />

@@ -26,7 +26,6 @@ import { ReviewSession } from '@/screens/review/ReviewSession'
 import { FlashChallenge } from '@/screens/review/FlashChallenge'
 import { StoryRoute } from '@/screens/story/StoryRoute'
 import { Settings } from '@/screens/settings/Settings'
-import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
 import { WordBoard } from '@/screens/words/WordBoard'
 import { WordSession } from '@/screens/words/WordSession'
@@ -164,7 +163,18 @@ const routes: RouteObject[] = [
               { path: 'kata', element: <WordBoard /> },
               { path: 'profil', element: <Profile /> },
               { path: 'pengaturan', element: <Settings /> },
-              { path: 'lemari', element: <Wardrobe /> },
+              {
+                path: 'lemari',
+                lazy: async () => ({
+                  Component: (await import('@/screens/wardrobe/Wardrobe')).Wardrobe,
+                }),
+              },
+              {
+                path: 'event',
+                lazy: async () => ({
+                  Component: (await import('@/screens/event/EventPage')).EventPage,
+                }),
+              },
               { path: 'kota', element: <CityPicker /> },
             ],
           },

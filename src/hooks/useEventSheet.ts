@@ -6,6 +6,7 @@ export interface EventSheetValue {
   today: string
   hasNew: boolean
   openEvent: () => void
+  markSeen: () => void
 }
 
 export const EventSheetContext = createContext<EventSheetValue | null>(null)
