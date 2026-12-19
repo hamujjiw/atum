@@ -25,14 +25,14 @@ BOOK = Book(
             'ta-tokoro',
             'Vたところ: waktu mencoba ..., ternyata hasilnya ...',
             'V(た) + ところ、+ hasil yang baru ketahuan',
-            examples=['抜け道をとおったところ、早くおおすに着きました', '髪を切ったところ、あにに似ていると言われました'],
+            examples=['抜け道をとおったところ、早くおおすに着きました', '髪を切ったところ、兄に似ていると言われました'],
             body='Gunakan *V(た)ところ* untuk menceritakan hasil yang baru kamu ketahui atau temukan tepat setelah mencoba melakukan sesuatu ("waktu lewat jalan pintas, ternyata cepat sampai", "waktu potong rambut, dibilang mirip kakak").',
             tips=[
                 'Bedakan V(た)ところです di akhir kalimat ("baru saja selesai") dengan V(た)ところ、 di tengah kalimat ("ketika dicoba, ternyata hasilnya ...").',
             ],
             exercise=[
                 fill('抜け道をとおったところ、早くおおすに着きました', 'ところ', hint='waktu dicoba, ternyata'),
-                order('髪を切ったところ、あにに似ていると言われました', ['髪を切った', 'ところ、', 'あにに似ている', 'と言われました']),
+                order('髪を切ったところ、兄に似ていると言われました', ['髪を切った', 'ところ、', '兄に似ている', 'と言われました']),
                 write('Tulis: "Waktu tanya ke penjaga toko, ternyata dia kasih tahu beberapa."', '店の人に聞いたところ、幾つか教えてくれました'),
             ],
         ),
@@ -65,13 +65,13 @@ BOOK = Book(
         'lines': [
             ('Rina', '抜け道をとおったところ、早くおおすに着きました'),
             ('Kenji', '店の人に聞いたところ、幾つか教えてくれました'),
-            ('Kenji', '髪を切ったところ、あにに似ていると言われました'),
+            ('Kenji', '髪を切ったところ、兄に似ていると言われました'),
             ('Rina', '寒いけど、コートを着るほどではありません'),
             ('Kenji', '彼は日本語が上手だけど、天才ほどではありません'),
         ],
         'questions': [
             ask('Apa hasil yang didapat Rina setelah melewati jalan pintas?', 'Ia sampai di Osu lebih cepat (早くおおすに着きました).'),
-            ask('Seberapa dingin cuaca hari itu menurut Rina?', 'Memang dingin, tetapi tidak sampai harus memakai mantel (コートを着るほどではありません).'),
+            ask('Seberapa dingin cuaca hari itu menurut Rina?', 'Dingin, tapi tidak sampai pakai mantel (コートを着るほどではありません).'),
         ],
     },
     culture=[
@@ -85,10 +85,10 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('髪を切ったところ、あにに似ていると言われました'),
+        read('髪を切ったところ、兄に似ていると言われました'),
         read('寒いけど、コートを着るほどではありません'),
         write('Tulis: "Waktu lewat jalan pintas, ternyata cepat sampai di Osu."', '抜け道をとおったところ、早くおおすに着きました'),
-        kanji_write(('すごす', '過ごす'), ('いくつか', '幾つか'), ('にている', '似ている'), ('かけずに', '掛けずに'), ('てんさい', '天才')),
+        kanji_write(('すごす', '過ごす'), ('いくつか', '幾つか'), ('てんさい', '天才')),
     ],
     can=[
         'menceritakan hasil temuan setelah mencoba sesuatu memakai Vたところ',

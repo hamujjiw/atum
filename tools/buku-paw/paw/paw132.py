@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('やきたてのパンはおいしいです', 'たて', lead='Lengkapi:', hint='baru dipanggang'),
         fill('教授の指示にしたがって研究します', 'にしたがって', lead='Lengkapi:', hint='mengikuti'),
-        fill('とれたての野菜を買いました', '野菜', lead='Lengkapi:', hint='sayur'),
+        fill('取れたての野菜を買いました', '野菜', lead='Lengkapi:', hint='sayur'),
     ],
     vocab=[
         ('Perubahan kota dan lingkungan', ['kankyou', 'jidai', 'kaihatsu', 'gakubu', 'gakka', 'tougi', 'hatsumei', 'kaishaku']),

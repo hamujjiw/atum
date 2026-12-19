@@ -25,15 +25,15 @@ BOOK = Book(
             'te-hajimete',
             'V(て)はじめて: baru setelah ..., (baru tahu/mengalami)',
             'V(て) + はじめて + kesadaran / pengalaman pertama',
-            examples=['京都に来てはじめてまいこを見ました', '町家に住んではじめてふとんでねました'],
+            examples=['京都に来てはじめてまいこを見ました', '町家に住んではじめてふとんで寝ました'],
             body='Gunakan *V(て)はじめて* untuk menekankan bahwa sebelum V dilakukan, hal di belakang belum pernah terjadi atau belum benar-benar terasa ("baru setelah datang ke Kyoto, saya melihat maiko").',
             tips=[
                 'Kata kerja sebelum はじめて selalu berbentuk て (来てはじめて, 住んではじめて), bukan bentuk た seperti ✗{来たはじめて}.',
             ],
             exercise=[
                 fill('京都に来てはじめてまいこを見ました', 'はじめて', hint='baru setelah'),
-                order('町家に住んではじめてふとんでねました', ['町家に', '住んで', 'はじめて', 'ふとんでねました']),
-                write('Tulis: "Baru setelah datang ke Jepang, saya melihat salju."', 'にほんに来てはじめて雪を見ました'),
+                order('町家に住んではじめてふとんで寝ました', ['町家に', '住んで', 'はじめて', 'ふとんで寝ました']),
+                write('Tulis: "Baru setelah datang ke Jepang, saya melihat salju."', '日本に来てはじめて雪を見ました'),
             ],
         ),
         Pattern(
@@ -64,7 +64,7 @@ BOOK = Book(
         'intro': 'Baru pindah dari Osaka ke rumah kayu tradisional di Kyoto, Rina berbagi kesan pertamanya dengan Yuki.',
         'lines': [
             ('Rina', '京都に来てはじめてまいこを見ました'),
-            ('Rina', '町家に住んではじめてふとんでねました'),
+            ('Rina', '町家に住んではじめてふとんで寝ました'),
             ('Yuki', '京都に引っ越していらい毎日お茶を飲んでいます'),
             ('Rina', '町家に住んでいらい近所の人とよく話します'),
         ],
@@ -86,7 +86,7 @@ BOOK = Book(
     final=[
         read('京都に来てはじめてまいこを見ました'),
         read('京都に引っ越していらい毎日お茶を飲んでいます'),
-        write('Tulis: "Baru setelah tinggal di rumah kayu, saya tidur di futon."', '町家に住んではじめてふとんでねました'),
+        write('Tulis: "Baru setelah tinggal di rumah kayu, saya tidur di futon."', '町家に住んではじめてふとんで寝ました'),
         kanji_write(('とうきょう', '東京'), ('きょうと', '京都'), ('とくい', '得意'), ('かんさい', '関西'), ('はっぴょう', '発表')),
     ],
     can=[

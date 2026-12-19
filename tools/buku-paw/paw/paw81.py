@@ -47,20 +47,20 @@ BOOK = Book(
             'Vないで: melakukan sesuatu "tanpa melakukan ..."',
             'V(bentuk ない) + で + kegiatan utama',
             examples=[
-                'しんさつけんをもたないで来ました',
-                '薬をのまないでねました',
+                'しんさつけんを持たないで来ました',
+                '薬を飲まないで寝ました',
             ],
             body='Tambahkan *で* langsung sesudah bentuk *ない* (*もたないで*, *のまないで*, *たべないで*) untuk '
                  'menyatakan bahwa kegiatan utama dilakukan *tanpa* melakukan hal pertama terlebih dulu '
-                 '(*薬をのまないでねました* = tidur tanpa minum obat).',
+                 '(*薬を飲まないで寝ました* = tidur tanpa minum obat).',
             tips=[
-                'Jangan tertukar dengan なくて (yang menyatakan sebab negatif): 薬をのまないでねました berarti "tidur tanpa minum obat", bukan "karena tidak minum obat".',
+                'Jangan tertukar dengan なくて (yang menyatakan sebab negatif): 薬を飲まないで寝ました berarti "tidur tanpa minum obat", bukan "karena tidak minum obat".',
                 'Perhatikan bentuk ない sebelum で: 持つ → もたないで, 飲む → のまないで, 食べる → たべないで.',
             ],
             exercise=[
-                fill('しんさつけんをもたないで来ました', 'もたないで', hint='tanpa membawa'),
-                order('薬をのまないでねました', ['薬', 'を', 'のまないで', 'ねました']),
-                write('Tulis: "Saya datang tanpa membawa kartu asuransi."', 'ほけんしょうをもたないで来ました'),
+                fill('しんさつけんを持たないで来ました', '持たないで', hint='tanpa membawa'),
+                order('薬を飲まないで寝ました', ['薬', 'を', '飲まないで', '寝ました']),
+                write('Tulis: "Saya datang tanpa membawa kartu asuransi."', 'ほけんしょうを持たないで来ました'),
             ],
         ),
     ],
@@ -78,12 +78,12 @@ BOOK = Book(
             ('Rina', 'はきけがします'),
             ('Rina', 'めまいがします'),
             ('Dokter', 'そうなんですか'),
-            ('Rina', '薬をのまないでねました'),
+            ('Rina', '薬を飲まないで寝ました'),
             ('Dokter', '今日はゆっくり休んだほうがいいです'),
         ],
         'questions': [
             ask('Dua gejala apa yang dirasakan Rina?', 'Ia merasa mual (はきけがします) dan pusing (めまいがします).'),
-            ask('Apa yang terlewat tidak dilakukan Rina semalam, dan apa saran dokter?', 'Ia tidur tanpa minum obat (薬をのまないでねました); dokter menyarankan beristirahat pelan-pelan hari ini.'),
+            ask('Apa yang terlewat tidak dilakukan Rina semalam, dan apa saran dokter?', 'Ia tidur tanpa minum obat (薬を飲まないで寝ました); dokter menyarankan beristirahat pelan-pelan hari ini.'),
         ],
     },
     culture=[
@@ -100,8 +100,8 @@ BOOK = Book(
     ],
     final=[
         read('薬のにおいがします'),
-        read('しんさつけんをもたないで来ました'),
-        write('Tulis: "Saya tidur tanpa minum obat."', '薬をのまないでねました'),
+        read('しんさつけんを持たないで来ました'),
+        write('Tulis: "Saya tidur tanpa minum obat."', '薬を飲まないで寝ました'),
         kanji_write(('うみ', '海'), ('みなと', '港'), ('のぼる', '登る')),
     ],
     can=[

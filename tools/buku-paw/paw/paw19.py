@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 3 kanji transportasi: 電 車 駅',
     ],
     warmup=[
-        fill('インドネシアから来ます', 'から', lead='Isi partikel:', hint='dari Indonesia'),
+        fill('駅から来ます', 'から', lead='Isi partikel:', hint='dari stasiun'),
         fill('友だちは駅から来ます', '来ます', lead='Lengkapi:', hint='datang'),
         fill('八時に駅に着きます', 'に', lead='Isi partikel:', hint='di jam delapan'),
     ],
@@ -26,7 +26,7 @@ BOOK = Book(
             'de-tool',
             'NでV: menyebut kendaraan atau sarana',
             'kendaraan + で + (tujuan + に) + 行きます / 帰ります · なにで行きますか',
-            examples=['電車で学校に行きます', 'ひこうきでにほんに行きます', 'タクシーで家に帰ります', 'なにで行きますか'],
+            examples=['電車で学校に行きます', 'ひこうきで日本に行きます', 'タクシーで家に帰ります', 'なにで行きますか'],
             body='Partikel *で* di belakang nama kendaraan berarti "naik / menggunakan ...". Polanya: *kendaraan + で + tujuan + に + 行きます*. '
                  'Untuk bertanya "pergi naik apa?", pakai *なにで行きますか*.',
             tips=[
@@ -60,16 +60,16 @@ BOOK = Book(
             'to',
             'NとV: melakukan kegiatan bersama seseorang',
             'orang + と + kegiatan · だれと行きますか',
-            examples=['友だちと公園に行きます', 'ははと店に行きます', 'かぞくと食べます', 'だれと行きますか'],
+            examples=['友だちと公園に行きます', '母と店に行きます', 'かぞくと食べます', 'だれと行きますか'],
             body='Untuk menyatakan "bersama / dengan (seseorang)", tempelkan partikel *と* tepat di belakang orangnya: '
-                 '*友だちと* ("bersama teman"), *ははと* ("bersama ibu"), *かぞくと* ("bersama keluarga"). Tanya dengan '
+                 '*友だちと* ("bersama teman"), *母と* ("bersama ibu"), *かぞくと* ("bersama keluarga"). Tanya dengan '
                  '*だれと行きますか* ("Pergi dengan siapa?").',
             tips=[
                 'Jangan tertukar: orang (bersama siapa) memakai と, sedangkan kendaraan memakai で.',
             ],
             exercise=[
                 fill('友だちと公園に行きます', 'と', hint='bersama'),
-                order('ははと店に行きます', ['ははと', '店に', '行きます']),
+                order('母と店に行きます', ['母と', '店に', '行きます']),
                 write('Tulis: "Saya belajar bersama teman."', '友だちと勉強します'),
             ],
         ),
@@ -109,7 +109,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('しんかんせんで行きます'),
+        read('ひこうきで日本に行きます'),
         read('かぞくと食べます'),
         write('Tulis: "Saya naik mobil."', '車で行きます'),
         kanji_write(('でんしゃ', '電車'), ('くるま', '車'), ('えき', '駅')),

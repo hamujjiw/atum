@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 志 忍 耐 栄 誉',
     ],
     warmup=[
-        fill('新宿へ出るところへ、雨がふりだしました', 'ところへ', lead='Lengkapi:', hint='tepat saat'),
+        fill('新宿へ出るところへ、雨が降り出しました', 'ところへ', lead='Lengkapi:', hint='tepat saat'),
         fill('今から心配したところで、けっかはかわりません', 'ところで', lead='Lengkapi:', hint='kalaupun sudah'),
         fill('停滞を批判したところで、復興ははじまりません', 'ところで', lead='Lengkapi:', hint='kalaupun sudah'),
     ],

@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 到 愛 県 更 求',
     ],
     warmup=[
-        fill('東京へいくとしても京都を忘れません', 'としても', lead='Lengkapi:', hint='kalaupun'),
+        fill('東京へ行くとしても京都を忘れません', 'としても', lead='Lengkapi:', hint='kalaupun'),
         fill('日記をもとに小説を書きます', 'をもとに', lead='Lengkapi:', hint='berdasarkan'),
         fill('じじつをもとに映画を作りました', '映画', lead='Lengkapi:', hint='film'),
     ],

@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('朝ご飯を食べずに会社へ行きました', 'ずに', lead='Lengkapi:', hint='tanpa'),
-        fill('けんしゅうせいとしてにほんに来ました', 'として', lead='Lengkapi:', hint='sebagai'),
+        fill('けんしゅうせいとして日本に来ました', 'として', lead='Lengkapi:', hint='sebagai'),
         fill('きのうは寝ずに勉強をしました', '寝ずに', lead='Lengkapi:', hint='tanpa tidur'),
     ],
     vocab=[

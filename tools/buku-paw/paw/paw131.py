@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('やきたてのパンはおいしいです', 'やきたて', hint='baru dipanggang'),
                 order('でき立ての和菓子を食べました', ['でき立ての', '和菓子を', '食べました']),
-                write('Tulis: "Saya membeli sayur yang baru dipetik."', 'とれたての野菜を買いました'),
+                write('Tulis: "Saya membeli sayur yang baru dipetik."', '取れたての野菜を買いました'),
             ],
         ),
         Pattern(

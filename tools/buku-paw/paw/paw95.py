@@ -29,7 +29,7 @@ BOOK = Book(
                 '手を洗った後で、野菜を切ります',
                 '野菜を切った後で、なべに入れます',
                 'なべを食べた後で、さらを洗います',
-                '昼ご飯を食べた後で、買い物に行く',
+                '昼ご飯を食べた後で、買い物に行きます',
             ],
             body='Pola *Vた後で* menjelaskan urutan dua kegiatan dengan jelas: *setelah langkah pertama tuntas, baru '
                  'melakukan langkah kedua* (*手を洗った後で、野菜を切ります*, *食べた後で、さらを洗います*). Di depan 後で '

@@ -25,7 +25,7 @@ BOOK = Book(
             'yue-ni',
             'Nゆえに: oleh karena / disebabkan N',
             'N + (の)ゆえに + akibat (ragam resmi / tulisan)',
-            examples=['資源の不足ゆえに、再生の技術が大切です', '温暖化ゆえに、夏の東京はとても暑いです'],
+            examples=['資源の不足ゆえに、再生の技術が大切です', '温暖化ゆえに、夏の東京はひじょうに暑いです'],
             body='Pola *Nゆえに* adalah cara resmi dan bergaya tertulis untuk menyatakan alasan atau penyebab, setara dengan *tame ni* atau ので. Pola ini sering muncul di berita, esai, dan pernyataan hukum maupun sastra.',
             tips=[
                 'Kata benda dapat menempel langsung (温暖化ゆえに, 不足ゆえに) atau memakai の sebelum ゆえに.',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('資源の不足ゆえに、再生の技術が大切です', 'ゆえに', hint='oleh karena'),
-                order('温暖化ゆえに、夏の東京はとても暑いです', ['温暖化', 'ゆえに、', '夏の東京は', 'とても暑いです']),
-                write('Tulis: "Oleh karena pemanasan global, musim panas Tokyo amat terik."', '温暖化ゆえに、夏の東京はとても暑いです'),
+                order('温暖化ゆえに、夏の東京はひじょうに暑いです', ['温暖化', 'ゆえに、', '夏の東京は', 'ひじょうに暑いです']),
+                write('Tulis: "Oleh karena pemanasan global, musim panas Tokyo amat terik."', '温暖化ゆえに、夏の東京はひじょうに暑いです'),
             ],
         ),
         Pattern(
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Berjalan santai di kebun raya Tokyo',
         'intro': 'Mengunjungi kebun raya di akhir pekan, Rina dan Tanaka berbincang tentang cuaca panas Tokyo, pentingnya daur ulang, serta cara favorit melepas lelah.',
         'lines': [
-            ('Rina', '温暖化ゆえに、夏の東京はとても暑いです'),
+            ('Rina', '温暖化ゆえに、夏の東京はひじょうに暑いです'),
             ('Tanaka', '資源の不足ゆえに、再生の技術が大切です'),
             ('Rina', 'ごみの排出をへらすには、再生にかぎります'),
             ('Tanaka', '廃棄の問題ゆえに、新しい法律をじっしします'),

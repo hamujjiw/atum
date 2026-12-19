@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('薬のにおいがします', 'がします', lead='Lengkapi:', hint='tercium'),
-        fill('薬をのまないでねました', 'のまないで', lead='Lengkapi:', hint='tanpa minum'),
-        order('しんさつけんをもたないで来ました', ['しんさつけん', 'を', 'もたないで', '来ました']),
+        fill('薬を飲まないで寝ました', '飲まないで', lead='Lengkapi:', hint='tanpa minum'),
+        order('しんさつけんを持たないで来ました', ['しんさつけん', 'を', '持たないで', '来ました']),
     ],
     vocab=[
         ('Gunung Rokko dan pemandangan', ['rokkousan', 'choujou', 'kiri', 'tenboudai', 'kaigan', 'suiheisen', 'tooku', 'yakei']),

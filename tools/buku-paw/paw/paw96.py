@@ -50,11 +50,11 @@ BOOK = Book(
             examples=[
                 '神戸になれたのに、ひっこすことになりました',
                 'やくそくしたのに、友だちは来ませんでした',
-                '天気がよかったのに、雨がふりだしました',
+                '天気がよかったのに、雨が降り出しました',
             ],
             body='Partikel sambung *のに* berarti *"padahal"* — menyambungkan kenyataan dengan hasil yang *tidak sesuai '
                  'harapan*, sehingga terasa rasa *kecewa, kaget, atau sayang sekali* (*神戸になれたのに、ひっこすことになりました*, '
-                 '*天気がよかったのに、雨がふりだしました*). Berbeda dari ても ("walaupun", netral), のに selalu membawa emosi.',
+                 '*天気がよかったのに、雨が降り出しました*). Berbeda dari ても ("walaupun", netral), のに selalu membawa emosi.',
             tips=[
                 'Kata benda dan kata sifat な memakai な sebelum のに (bukan だ). Kata kerja dan kata sifat い langsung menempel (なれたのに, 天気がよかったのに).',
                 'Bedakan dua fungsi のに di N4: V(kamus)のに + 便利 (Paw 60, "untuk kegunaan ...") vs kalimat + のに、hasil tak terduga ("padahal ...").',
@@ -77,7 +77,7 @@ BOOK = Book(
         'intro': 'Tiba waktunya Rina pindah dari Kobe ke kota berikutnya. Ia berpamitan hangat dengan Tanaka.',
         'lines': [
             ('Rina', '神戸になれたのに、ひっこすことになりました'),
-            ('Tanaka', '天気がよかったのに、雨がふりだしました'),
+            ('Tanaka', '天気がよかったのに、雨が降り出しました'),
             ('Tanaka', '新しい町でも友だちができるといいですね'),
             ('Rina', '明日晴れるといいですね'),
             ('Rina', 'お世話になりました。また会えるといいですね'),
@@ -103,7 +103,7 @@ BOOK = Book(
     final=[
         read('神戸になれたのに、ひっこすことになりました'),
         read('お世話になりました。また会えるといいですね'),
-        fill('天気がよかったのに、雨がふりだしました', 'のに', lead='Lengkapi:', hint='padahal'),
+        fill('天気がよかったのに、雨が降り出しました', 'のに', lead='Lengkapi:', hint='padahal'),
         kanji_write(('ざんねん', '残念'), ('おせわになりました', 'お世話になりました'), ('むかえる', '迎える')),
     ],
     can=[

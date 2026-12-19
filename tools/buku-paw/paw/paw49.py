@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('かんじはむずかしくても、おもしろいです', 'くても', lead='Lengkapi:', hint='walaupun sulit'),
-        fill('岡山で新しいゆめにがんばります', 'がんばります', lead='Lengkapi:', hint='berusaha keras'),
+        fill('岡山で新しいゆめのためにがんばります', 'がんばります', lead='Lengkapi:', hint='berusaha keras'),
         order('母にもらいました', ['母', 'に', 'もらいました']),
     ],
     vocab=[

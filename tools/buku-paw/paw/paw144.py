@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N3: 主 期 代 備 財',
     ],
     warmup=[
-        fill('留学をきっかけににほんが好きになりました', 'をきっかけに', lead='Lengkapi:', hint='berawal dari'),
-        fill('帰るときめたもののさびしいです', 'ものの', lead='Lengkapi:', hint='meskipun sudah'),
-        fill('じしんはないもののがんばります', 'がんばります', lead='Lengkapi:', hint='berusaha'),
+        fill('留学をきっかけに日本が好きになりました', 'をきっかけに', lead='Lengkapi:', hint='berawal dari'),
+        fill('帰ると決めたもののさびしいです', 'ものの', lead='Lengkapi:', hint='meskipun sudah'),
+        fill('自信はないもののがんばります', 'がんばります', lead='Lengkapi:', hint='berusaha'),
     ],
     vocab=[
         ('Perpisahan dan hati', ['iku-toshitemo', 'kokoro', 'kesshite', 'yuuki', 'tsuini', 'akogare']),
@@ -25,14 +25,14 @@ BOOK = Book(
             'to-shitemo',
             '〜としても: kalaupun / seandainya pun ...',
             'bentuk biasa (N / なA + だ) + としても + hasil tetap sama',
-            examples=['東京へいくとしても京都を忘れません', '雨だとしても祭りに行きます'],
+            examples=['東京へ行くとしても京都を忘れません', '雨だとしても祭りに行きます'],
             body='Gunakan *〜としても* untuk membuat pengandaian sementara ("kalaupun pergi ke Tokyo", "kalaupun hujan") lalu menegaskan bahwa keputusan atau sikap kita di belakang tetap tidak berubah.',
             tips=[
-                'Kata benda memakai だとしても (雨だとしても), sedangkan kata kerja langsung としても (いくとしても, はなれるとしても).',
+                'Kata benda memakai だとしても (雨だとしても), sedangkan kata kerja langsung としても (行くとしても, はなれるとしても).',
             ],
             exercise=[
                 fill('雨だとしても祭りに行きます', 'だとしても', hint='kalaupun'),
-                order('東京へいくとしても京都を忘れません', ['東京へ', 'いくとしても', '京都を', '忘れません']),
+                order('東京へ行くとしても京都を忘れません', ['東京へ', '行くとしても', '京都を', '忘れません']),
                 write('Tulis: "Kalaupun berpisah jauh, hati kita tetap bersama."', '遠くにはなれるとしても、心は一緒です'),
             ],
         ),
@@ -63,7 +63,7 @@ BOOK = Book(
         'title': 'Pamit dari Kyoto menuju Nagoya',
         'intro': 'Sebelum naik Shinkansen dari Stasiun Kyoto menuju Nagoya, Rina berpamitan kepada Sato dan menceritakan buku hariannya.',
         'lines': [
-            ('Rina', '東京へいくとしても京都を忘れません'),
+            ('Rina', '東京へ行くとしても京都を忘れません'),
             ('Sato', '雨だとしても祭りに行きます'),
             ('Rina', '遠くにはなれるとしても、心は一緒です'),
             ('Rina', '日記をもとに小説を書きます'),
@@ -85,7 +85,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('東京へいくとしても京都を忘れません'),
+        read('東京へ行くとしても京都を忘れません'),
         read('日記をもとに小説を書きます'),
         write('Tulis: "Film dibuat berdasarkan fakta."', 'じじつをもとに映画を作りました'),
         kanji_write(('しゅじんこう', '主人公'), ('だいひょう', '代表')),

@@ -38,7 +38,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('この店でカードを使うことができます', 'ことができます', hint='bisa ...'),
-                write('Tulis: "Ayah saya bisa menyetir mobil."', 'ちちは車の運転ができます'),
+                write('Tulis: "Ayah saya bisa menyetir mobil."', '父は車の運転ができます'),
             ],
         ),
         Pattern(

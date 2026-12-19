@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('やまぼこは大きいばかりでなくきれいです', 'ばかりでなく', lead='Lengkapi:', hint='bukan hanya'),
         fill('大人はもちろん子どもも好きです', 'もちろん', lead='Lengkapi:', hint='sudah pasti'),
-        fill('ぎおんまつりは京都ばかりでなくにほんでも有名です', '有名', lead='Lengkapi:', hint='terkenal'),
+        fill('ぎおんまつりは京都ばかりでなく日本でも有名です', '有名', lead='Lengkapi:', hint='terkenal'),
     ],
     vocab=[
         ('Keluarga dan acara', ['kekkonshiki', 'musume', 'sofu', 'sakunen', 'shakaiteki', 'kifu']),

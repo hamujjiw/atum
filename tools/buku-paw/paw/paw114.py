@@ -25,15 +25,15 @@ BOOK = Book(
             'totan',
             'V(た)とたん: begitu ..., langsung ...',
             'V(た) + とたん（に）+ kejadian mendadak',
-            examples=['外に出たとたん、雨がふりだしました', '席に座ったとたん、ねました'],
+            examples=['外に出たとたん、雨が降り出しました', '席に座ったとたん、寝ました'],
             body='Gunakan *V(た)とたん* saat tepat sesaat setelah kejadian pertama, hal kedua langsung terjadi secara mendadak atau di luar kendali ("begitu keluar, langsung hujan turun").',
             tips=[
                 'Klausa belakang tidak memakai kalimat ajakan, perintah, atau rencana sengaja seperti ✗{家に着いたとたん、勉強しましょう}.',
             ],
             exercise=[
-                fill('外に出たとたん、雨がふりだしました', 'とたん', hint='begitu (langsung)'),
-                order('席に座ったとたん、ねました', ['席に', '座った', 'とたん、', 'ねました']),
-                write('Tulis: "Begitu jendela dibuka, angin masuk."', '窓をあけたとたん、風が入ってきました'),
+                fill('外に出たとたん、雨が降り出しました', 'とたん', hint='begitu (langsung)'),
+                order('席に座ったとたん、寝ました', ['席に', '座った', 'とたん、', '寝ました']),
+                write('Tulis: "Begitu jendela dibuka, angin masuk."', '窓を開けたとたん、風が入ってきました'),
             ],
         ),
         Pattern(
@@ -48,7 +48,7 @@ BOOK = Book(
             exercise=[
                 fill('会議の最中に電話がかかってきました', '最中に', hint='di tengah-tengah'),
                 order('食事の最中にていでんになりました', ['食事の', '最中に', 'ていでんに', 'なりました']),
-                write('Tulis: "Di tengah pertandingan, hujan mulai turun."', '試合の最中に雨がふりだしました'),
+                write('Tulis: "Di tengah pertandingan, hujan mulai turun."', '試合の最中に雨が降り出しました'),
             ],
         ),
     ],
@@ -63,14 +63,14 @@ BOOK = Book(
         'title': 'Hari penuh kejadian mendadak',
         'intro': 'Kenji dan Rina bertukar cerita tentang hari yang serba tak terduga saat hujan turun di Osaka.',
         'lines': [
-            ('Kenji', '外に出たとたん、雨がふりだしました'),
+            ('Kenji', '外に出たとたん、雨が降り出しました'),
             ('Rina', '会議の最中に電話がかかってきました'),
             ('Kenji', '食事の最中にていでんになりました'),
-            ('Rina', '席に座ったとたん、ねました'),
-            ('Kenji', '窓をあけたとたん、風が入ってきました'),
+            ('Rina', '席に座ったとたん、寝ました'),
+            ('Kenji', '窓を開けたとたん、風が入ってきました'),
         ],
         'questions': [
-            ask('Apa yang terjadi begitu Kenji melangkah keluar rumah?', 'Hujan langsung mulai turun (雨がふりだしました).'),
+            ask('Apa yang terjadi begitu Kenji melangkah keluar rumah?', 'Hujan langsung mulai turun (雨が降り出しました).'),
             ask('Kejadian apa yang menyela rapat Rina dan waktu makan Kenji?', 'Telepon masuk di tengah rapat Rina, dan listrik padam di tengah makan Kenji.'),
         ],
     },
@@ -85,7 +85,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('外に出たとたん、雨がふりだしました'),
+        read('外に出たとたん、雨が降り出しました'),
         read('食事の最中にていでんになりました'),
         write('Tulis: "Di tengah rapat, ada telepon masuk."', '会議の最中に電話がかかってきました'),
         kanji_write(('はやい', '速い'), ('ごうしつ', '号室'), ('にがい', '苦い'), ('かぐ', '家具'), ('じしょ', '辞書')),

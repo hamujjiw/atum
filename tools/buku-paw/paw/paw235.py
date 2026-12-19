@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('処罰なしで規律をまもれないものでしょうか', 'ものでしょうか', lead='Lengkapi:', hint='tidak bisakah ya'),
-        fill('反省せずにうそを言うものではありません', 'ものではありません', lead='Lengkapi:', hint='tidak sepantasnya'),
+        fill('反省せずにうそをつくものではありません', 'ものではありません', lead='Lengkapi:', hint='tidak sepantasnya'),
         fill('皆が道徳を守るようにならないものでしょうか', 'ものでしょうか', lead='Lengkapi:', hint='tidak bisakah ya'),
     ],
     vocab=[

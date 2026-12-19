@@ -40,14 +40,14 @@ BOOK = Book(
             'toshite',
             'Nとして: sebagai (peran atau kedudukan)',
             'N + として + predikat',
-            examples=['つうやくとしておおさかの会社で働きます', 'けんしゅうせいとしてにほんに来ました'],
+            examples=['つうやくとしておおさかの会社で働きます', 'けんしゅうせいとして日本に来ました'],
             body='Pakai *Nとして* untuk menegaskan status, profesi, atau posisi seseorang maupun suatu benda dalam konteks tertentu ("sebagai penerjemah", "sebagai peserta pelatihan kerja").',
             tips=[
                 'として menempel langsung pada kata benda tanpa partikel の: けんしゅうせいとして, bukan ✗{けんしゅうせいのとして}.',
             ],
             exercise=[
                 fill('つうやくとしておおさかの会社で働きます', 'として', hint='sebagai'),
-                order('けんしゅうせいとしてにほんに来ました', ['けんしゅうせい', 'として', 'にほんに', '来ました']),
+                order('けんしゅうせいとして日本に来ました', ['けんしゅうせい', 'として', '日本に', '来ました']),
                 write('Tulis: "Saya bekerja sebagai penerjemah di perusahaan di Osaka."', 'つうやくとしておおさかの会社で働きます'),
             ],
         ),
@@ -65,7 +65,7 @@ BOOK = Book(
         'lines': [
             ('Kenji', '朝ご飯を食べずに会社へ行きました'),
             ('Rina', 'つうやくとしておおさかの会社で働きます'),
-            ('Kenji', 'けんしゅうせいとしてにほんに来ました'),
+            ('Kenji', 'けんしゅうせいとして日本に来ました'),
             ('Rina', 'ごみは朝出すことになっています'),
             ('Kenji', 'もっと日本語を勉強すればよかったです'),
         ],
@@ -86,7 +86,7 @@ BOOK = Book(
     ],
     final=[
         read('朝ご飯を食べずに会社へ行きました'),
-        read('けんしゅうせいとしてにほんに来ました'),
+        read('けんしゅうせいとして日本に来ました'),
         write('Tulis: "Saya bekerja sebagai penerjemah di perusahaan di Osaka."', 'つうやくとしておおさかの会社で働きます'),
         kanji_write(('ふべん', '不便'), ('ようじ', '用事'), ('いちど', '一度'), ('いがい', '以外'), ('せかい', '世界')),
     ],

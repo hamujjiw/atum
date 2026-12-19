@@ -28,19 +28,19 @@ BOOK = Book(
             examples=[
                 '早く寝ようとしましたが、ねむれませんでした',
                 '友だちに電話しようとしましたが、友だちは出ませんでした',
-                '写真をとろうとしましたが、雨がふりだしました',
+                '写真をとろうとしましたが、雨が降り出しました',
                 'カフェから友だちに電話しようとしました',
             ],
             body='Pola *V(volisional)としました* menyatakan bahwa kamu *berusaha melakukan sesuatu* atau *baru saja '
                  'hendak melakukannya*, lalu sering disambung *が* dengan hasil yang gagal atau terhalang '
-                 '(*早く寝ようとしましたが、ねむれませんでした*, *写真をとろうとしましたが、雨がふりだしました*).',
+                 '(*早く寝ようとしましたが、ねむれませんでした*, *写真をとろうとしましたが、雨が降り出しました*).',
             tips=[
                 'Beda Vてみます ("mencoba untuk tahu rasanya/hasilnya") vs V(volisional)としました ("berusaha melakukan, tetapi tidak berhasil atau terganggu").',
                 'Pastikan memakai bentuk volisional sebelum としました: 寝ようとしました, 電話しようとしました, とろうとしました.',
             ],
             exercise=[
                 fill('早く寝ようとしましたが、ねむれませんでした', '寝よう', hint='mencoba tidur'),
-                order('写真をとろうとしましたが、雨がふりだしました', ['写真', 'を', 'とろう', 'としましたが、', '雨', 'が', 'ふりだしました']),
+                order('写真をとろうとしましたが、雨が降り出しました', ['写真', 'を', 'とろう', 'としましたが、', '雨', 'が', '降り出しました']),
                 write('Tulis: "Saya mencoba menelepon teman, tapi dia tidak mengangkat."', '友だちに電話しようとしましたが、友だちは出ませんでした'),
             ],
         ),
@@ -77,7 +77,7 @@ BOOK = Book(
         'lines': [
             ('Rina', '早く寝ようとしましたが、ねむれませんでした'),
             ('Tanaka', '友だちに電話しようとしましたが、友だちは出ませんでした'),
-            ('Rina', '写真をとろうとしましたが、雨がふりだしました'),
+            ('Rina', '写真をとろうとしましたが、雨が降り出しました'),
             ('Tanaka', '外国に行くとしたら、どこに行きたいですか'),
             ('Rina', '映画を見るとしたら、洋画がいいです'),
         ],

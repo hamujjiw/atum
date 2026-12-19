@@ -41,14 +41,14 @@ BOOK = Book(
             'dake-no-koto-wa-aru',
             '〜だけのことはある: memang sepadan',
             'N / V・いA(biasa) / なA(な) + だけのことはある',
-            examples=['東京はにほんの首都だけのことはあります', '渋谷は最先端の町だけのことはあります'],
+            examples=['東京は日本の首都だけのことはあります', '渋谷は最先端の町だけのことはあります'],
             body='Pola *〜だけのことはある* mengungkapkan kekaguman bahwa mutu atau hasil sesuatu memang pantas dengan status, ketenaran, atau usaha besarnya. Kamu bisa menerjemahkannya sebagai "memang bukan main" atau "sepadan dengan namanya sebagai ...".',
             tips=[
                 'Kata benda menempel langsung tanpa の (首都だけのことはあります), sedangkan kata sifat な memakai な (有名なだけのことはあります).',
                 'Pola ini khusus untuk pujian atau kesan kagum yang masuk akal, bukan untuk mengeluhkan hal buruk.',
             ],
             exercise=[
-                fill('東京はにほんの首都だけのことはあります', 'だけのことはあります', hint='memang sepadan'),
+                fill('東京は日本の首都だけのことはあります', 'だけのことはあります', hint='memang sepadan'),
                 order('渋谷は最先端の町だけのことはあります', ['渋谷は', '最先端の町', 'だけのことは', 'あります']),
                 write('Tulis: "Shibuya memang sepadan sebagai kota paling mutakhir."', '渋谷は最先端の町だけのことはあります'),
             ],
@@ -68,7 +68,7 @@ BOOK = Book(
             ('Tanaka', '他の予定はさておき、まずあさくさへ行きます'),
             ('Rina', '昼ご飯はさておき、上野の美術館へ行きます'),
             ('Tanaka', '丘をのぞいて、この公園は静かです'),
-            ('Rina', '東京はにほんの首都だけのことはあります'),
+            ('Rina', '東京は日本の首都だけのことはあります'),
             ('Tanaka', '銀座は世界で有名なだけのことはあります'),
         ],
         'questions': [
@@ -89,7 +89,7 @@ BOOK = Book(
     final=[
         read('昼ご飯はさておき、上野の美術館へ行きます'),
         read('銀座は世界で有名なだけのことはあります'),
-        write('Tulis: "Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang."', '東京はにほんの首都だけのことはあります'),
+        write('Tulis: "Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang."', '東京は日本の首都だけのことはあります'),
         kanji_write(('まつばやし', '松林'), ('うめ', '梅'), ('やなぎ', '柳'), ('こうそう', '高層'), ('せんたん', '先端')),
     ],
     can=[

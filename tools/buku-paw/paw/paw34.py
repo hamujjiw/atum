@@ -29,7 +29,7 @@ BOOK = Book(
                 '今てがみを書いています',
                 '今雨が降っています',
                 'おとうとは部屋でまんがを読んでいます',
-                'はははお茶を飲んでいます',
+                '母はお茶を飲んでいます',
                 '今昼ご飯を食べています',
             ],
             body='Gabungkan kata kerja bentuk *て* dengan *います* untuk menyatakan kegiatan yang *sedang* terjadi '
@@ -58,7 +58,7 @@ BOOK = Book(
             ('Rina', '今雨が降っています'),
             ('Tanaka', '今昼ご飯を食べています'),
             ('Rina', '今てがみを書いています'),
-            ('Tanaka', 'はははお茶を飲んでいます'),
+            ('Tanaka', '母はお茶を飲んでいます'),
             ('Tanaka', 'おとうとは部屋でまんがを読んでいます'),
         ],
         'questions': [
@@ -81,8 +81,8 @@ BOOK = Book(
     ],
     final=[
         read('外は雪が降っています'),
-        read('はははお茶を飲んでいます'),
-        write('Tulis: "Ayah sedang membaca koran."', 'ちちは新聞を読んでいます'),
+        read('母はお茶を飲んでいます'),
+        write('Tulis: "Ayah sedang membaca koran."', '父は新聞を読んでいます'),
         kanji_write(('かく', '書く'), ('よむ', '読む')),
     ],
     can=[

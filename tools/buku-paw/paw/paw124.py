@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('京都の歴史をちゅうしんに勉強しています', 'をちゅうしんに', hint='berfokus pada'),
                 order('きよみずでらをちゅうしんに歩きます', ['きよみずでらを', 'ちゅうしんに', '歩きます']),
-                write('Tulis: "Saya meneliti dengan fokus pada budaya Jepang."', 'にほんの文化をちゅうしんに研究をします'),
+                write('Tulis: "Saya meneliti dengan fokus pada budaya Jepang."', '日本の文化をちゅうしんに研究をします'),
             ],
         ),
         Pattern(

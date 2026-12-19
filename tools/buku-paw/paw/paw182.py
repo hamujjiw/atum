@@ -25,7 +25,7 @@ BOOK = Book(
             'tokoro-ga-aru',
             '〜ところがある: punya sisi / kecenderungan ...',
             'V / いA(biasa) · なAな + ところがある',
-            examples=['彼はすこししんちょうなところがあります', 'このおんせんはすこし熱いところがあります'],
+            examples=['彼はすこししんちょうなところがあります', 'このおんせんはすこし不便なところがあります'],
             body='Pola *ところがある* (sopan: *ところがあります*) menyatakan bahwa seseorang atau sesuatu memiliki *sisi, bagian, atau kecenderungan* tertentu. Di sini *ところ* tidak merujuk tempat fisik, melainkan aspek sifat yang diungkapkan secara halus.',
             tips=[
                 'Sering dipadukan dengan すこし ("sedikit/agak") agar komentar tentang sifat orang atau tempat terdengar lembut dan sopan.',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('彼はすこししんちょうなところがあります', 'ところがあります', hint='punya sisi'),
-                order('このおんせんはすこし熱いところがあります', ['このおんせんは', 'すこし熱い', 'ところがあります']),
-                write('Tulis: "Onsen ini cenderung agak panas airnya."', 'このおんせんはすこし熱いところがあります'),
+                order('このおんせんはすこし不便なところがあります', ['このおんせんは', 'すこし不便な', 'ところがあります']),
+                write('Tulis: "Onsen ini punya sisi yang agak tidak praktis."', 'このおんせんはすこし不便なところがあります'),
             ],
         ),
         Pattern(
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Dari hangatnya onsen ke cerita musik',
         'intro': 'Sambil menikmati teh pagi sebelum berpindah ke arah barat menuju Hamamatsu, Rina dan Tanaka mengobrol tentang ryokan dan seruling buatan Hamamatsu.',
         'lines': [
-            ('Rina', 'このおんせんはすこし熱いところがあります'),
+            ('Rina', 'このおんせんはすこし不便なところがあります'),
             ('Tanaka', 'この旅館はすこし古いところがあります'),
             ('Rina', '彼はすこししんちょうなところがあります'),
             ('Tanaka', 'はままつで笛をつくりあげました'),

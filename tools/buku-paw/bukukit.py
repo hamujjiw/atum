@@ -326,8 +326,8 @@ def _extract_paw(n, words_so_far):
                     meaning = None
                     if (isinstance(prompt, dict) and isinstance(prompt.get('id'), str)
                             and prompt['id'].startswith('Katakan: ')):
-                        mid = prompt['id'][len('Katakan: '):].strip()
-                        men = (prompt.get('en') or '').removeprefix('Say: ').strip()
+                        mid = prompt['id'][len('Katakan: '):].strip().strip('“”"')
+                        men = (prompt.get('en') or '').removeprefix('Say: ').strip().strip('“”"')
                         if mid:
                             mid = mid[0].upper() + mid[1:]
                             men = (men[0].upper() + men[1:]) if men else mid

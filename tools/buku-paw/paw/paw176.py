@@ -41,16 +41,16 @@ BOOK = Book(
             'ni-todomarazu',
             'Nにとどまらず: tidak hanya terbatas pada N',
             'N + にとどまらず + cakupan lebih luas',
-            examples=['静岡はお茶にとどまらず米もつくります', '静岡はにほんにとどまらず世界で有名です'],
+            examples=['静岡はお茶にとどまらず米もつくります', '静岡は日本にとどまらず世界で有名です'],
             body='Pola *Nにとどまらず* menyatakan bahwa suatu hal *tidak berhenti* pada *N* saja, melainkan meluas ke cakupan yang lebih besar ("tak hanya di Jepang, juga di dunia"). Kalimat sesudahnya sering memakai partikel *も* untuk menambah unsur lain.',
             tips=[
-                'にとどまらず berarti harfiah "tidak berhenti di". Jadi urutan yang wajar adalah dari lingkup kecil ke besar (ちいき → 町, にほん → 世界).',
+                'にとどまらず berarti harfiah "tidak berhenti di". Jadi urutan yang wajar adalah dari lingkup kecil ke besar (町 → 東京, 日本 → 世界).',
                 'Nuansanya lebih formal dan kuat dibanding *dake de naku*, sering dijumpai di artikel berita, buku panduan, dan presentasi.',
             ],
             exercise=[
                 fill('静岡はお茶にとどまらず米もつくります', 'にとどまらず', hint='tak terbatas pada'),
-                order('静岡はにほんにとどまらず世界で有名です', ['静岡は', 'にほん', 'にとどまらず', '世界で有名です']),
-                write('Tulis: "Shizuoka tak hanya dikenal di Jepang, juga dunia."', '静岡はにほんにとどまらず世界で有名です'),
+                order('静岡は日本にとどまらず世界で有名です', ['静岡は', '日本', 'にとどまらず', '世界で有名です']),
+                write('Tulis: "Shizuoka tak hanya dikenal di Jepang, juga dunia."', '静岡は日本にとどまらず世界で有名です'),
             ],
         ),
     ],
@@ -69,7 +69,7 @@ BOOK = Book(
             ('Tanaka', 'ひものならともかく、鮮魚は鮮度が大切です'),
             ('Rina', '煮物ならともかく、しおやきはすぐできます'),
             ('Tanaka', '静岡はお茶にとどまらず米もつくります'),
-            ('Rina', 'この米はちいきにとどまらず町にもとどきます'),
+            ('Rina', 'この米は町にとどまらず東京にもとどきます'),
         ],
         'questions': [
             ask('Apa yang harus dimakan hari ini menurut Rina?', 'Sashimi harus dimakan hari ini (かんづめならともかく、さしみは今日たべます).'),
@@ -88,7 +88,7 @@ BOOK = Book(
     ],
     final=[
         read('煮物ならともかく、しおやきはすぐできます'),
-        read('この米はちいきにとどまらず町にもとどきます'),
+        read('この米は町にとどまらず東京にもとどきます'),
         write('Tulis: "Shizuoka tak hanya menanam teh, juga beras."', '静岡はお茶にとどまらず米もつくります'),
         kanji_write(('しお', '塩'), ('かん', '缶'), ('にる', '煮る'), ('のうか', '農家'), ('はたけ', '畑')),
     ],

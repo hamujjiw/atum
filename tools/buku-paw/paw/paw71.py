@@ -48,11 +48,11 @@ BOOK = Book(
             'V(kamus)ところ (baru akan) · Vているところ (sedang) · Vたところ (baru saja selesai)',
             examples=[
                 '今、しんかんせんに乗るところです',
-                '今、ひっこしのにづくりしているところです',
+                '今、ひっこしのにづくりをしているところです',
                 'さっきにづくりが終わったところです',
             ],
             body='Kata *ところ* (dalam hiragana) menyorot *titik momen* sebuah kegiatan: *乗るところです* = tepat baru '
-                 'akan naik; *にづくりしているところです* = tepat sedang di tengah berkemas; *終わったところです* = baru saja '
+                 'akan naik; *にづくりをしているところです* = tepat sedang di tengah berkemas; *終わったところです* = baru saja '
                  'selesai beberapa saat lalu. Sering ditemani kata *今*, *ちょうど* ("pas"), atau *さっき* ("tadi").',
             tips=[
                 'Perhatikan bentuk kata kerjanya karena maknanya berubah total: 乗るところ (belum naik) vs 終わったところ (sudah selesai barusan).',
@@ -61,7 +61,7 @@ BOOK = Book(
             exercise=[
                 fill('今、しんかんせんに乗るところです', '乗るところ', hint='baru akan naik'),
                 order('さっきにづくりが終わったところです', ['さっき', 'にづくり', 'が', '終わった', 'ところ', 'です']),
-                write('Tulis: "Sekarang saya sedang di tengah-tengah berkemas untuk pindahan."', '今、ひっこしのにづくりしているところです'),
+                write('Tulis: "Sekarang saya sedang di tengah-tengah berkemas untuk pindahan."', '今、ひっこしのにづくりをしているところです'),
             ],
         ),
     ],

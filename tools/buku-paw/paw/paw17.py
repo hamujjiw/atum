@@ -52,7 +52,7 @@ BOOK = Book(
                  'menekankan arah tujuannya ("menuju ke ...").',
             tips=[
                 'Partikel arah ditulis へ tetapi dibaca "e": jangan ditulis ✗{病院え行きます} → 病院へ行きます.',
-                'Untuk tujuan pergi dan pulang, 病院に行きます dan 病院へ行きます sama-sama benar.',
+                'Untuk tujuan pergi dan pulang, partikel に (明日駅に行きます) dan へ (病院へ行きます) sama-sama benar.',
             ],
             exercise=[
                 fill('病院へ行きます', 'へ', hint='partikel arah (dibaca e)'),
@@ -97,7 +97,7 @@ BOOK = Book(
     final=[
         read('ゆうびんきょくに行きます'),
         read('むらへ帰ります'),
-        write('Tulis: "Besok saya pergi ke kedutaan."', '明日大使館に行きます'),
+        write('Tulis: "Besok saya pergi ke kedutaan."', '明日大使館へ行きます'),
         kanji_write(('いく', '行く'), ('いきます', '行きます')),
     ],
     can=[
