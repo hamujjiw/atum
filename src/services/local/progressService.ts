@@ -382,12 +382,19 @@ export const progressService: ProgressService = {
   recordKanaAttempt(ids, answers, options) {
     const groups = KANA_GROUPS.filter((group) => ids.includes(group.id))
     const state = store.getState()
+    const wasPawOpen = kanaPassed(state.progress.kana)
     const beforePassed = kanaProgress(state.progress.kana).passed
     const result = gradeKanaAttempt(state.progress.kana, groups, answers, options?.questions)
     const consume = !options?.verification && state.auth.status === 'guest'
     const newlyPassed =
       !options?.verification &&
       groups.some((group) => !beforePassed[group.id] && result.progress.passed[group.id])
+    const kanaPracticeReview =
+      !options?.verification &&
+      !wasPawOpen &&
+      !newlyPassed &&
+      result.missed.length === 0 &&
+      answers.length >= REVIEW_DUE_FOR_KOBAN
     const now = Date.now()
     const next = {
       ...state,
@@ -400,13 +407,17 @@ export const progressService: ProgressService = {
     const prepared = kanaPassed(result.progress) ? completeKanaPreparation(next, now) : next
     let finalState = prepared
     if (newlyPassed && prepared.user) {
-      const closetNow = prepared.user.closet ?? emptyCloset(CLOSET_VERSION)
-      const today = localDate(now)
-      const withDaily = recordDailyTasks(closetNow, ['sesi'], today)
-      const awarded = awardEventTasks(withDaily, ['sesi'], today, now).closet
-      if (awarded !== closetNow || !prepared.user.closet) {
-        finalState = { ...prepared, user: { ...prepared.user, closet: awarded } }
-      }
+      finalState = applyActivity(
+        prepared,
+        { xp: 0, lessons: 1, reviews: 0, newItemIds: [], eventTasks: ['sesi'] },
+        now,
+      ).nextState
+    } else if (kanaPracticeReview && prepared.user) {
+      finalState = applyActivity(
+        prepared,
+        { xp: 0, lessons: 0, reviews: answers.length, newItemIds: [], eventTasks: ['ulangan'] },
+        now,
+      ).nextState
     }
     store.replace(finalState)
     return result.missed
@@ -417,23 +428,20 @@ export const progressService: ProgressService = {
       const kana = kanaProgress(state.progress.kana)
       if (kana.marksLesson) return state
       const now = Date.now()
-      let user = state.user
-      if (user) {
-        const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
-        const today = localDate(now)
-        const withDaily = recordDailyTasks(closetNow, ['sesi'], today)
-        const awarded = awardEventTasks(withDaily, ['sesi'], today, now).closet
-        if (awarded !== closetNow || !user.closet) user = { ...user, closet: awarded }
-      }
-      return {
+      const nextBase: AppState = {
         ...state,
-        user,
         progress: {
           ...state.progress,
           kana: { ...kana, marksLesson: true },
           guestLessonUsed: state.progress.guestLessonUsed || state.auth.status === 'guest',
         },
       }
+      if (!nextBase.user) return nextBase
+      return applyActivity(
+        nextBase,
+        { xp: 0, lessons: 1, reviews: 0, newItemIds: [], eventTasks: ['sesi'] },
+        now,
+      ).nextState
     })
   },
 
@@ -802,6 +810,12 @@ export const progressService: ProgressService = {
     const seeded = { ...(state.srs.kanji ?? {}) }
     for (const id of wordAnswers.flatMap((answer) => answer.itemIds)) seeded[id] ??= newSrsItem(now)
     const kanji = applyAnswers(seeded, wordAnswers, now).items
+    const wasPawOpen = kanaPassed(state.progress.kana)
+    const kanaPracticeReview =
+      !wasPawOpen &&
+      result.newItemIds.length === 0 &&
+      result.perfect &&
+      result.answers.length >= REVIEW_DUE_FOR_KOBAN
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items, kanji } },
       {
@@ -814,7 +828,7 @@ export const progressService: ProgressService = {
         koban: result.newItemIds.length
           ? [{ key: `huruf:${[...result.newItemIds].sort()[0]}`, amount: KOBAN.huruf, daily: true }]
           : [],
-        eventTasks: result.newItemIds.length ? ['sesi'] : [],
+        eventTasks: result.newItemIds.length ? ['sesi'] : kanaPracticeReview ? ['ulangan'] : [],
       },
       now,
     )

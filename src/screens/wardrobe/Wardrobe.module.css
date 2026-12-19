@@ -750,3 +750,85 @@ button.tile:active {
   background: linear-gradient(135deg, var(--color-done), var(--color-done-edge));
   color: var(--color-done-ink);
 }
+
+/* Strip progres 1 baris ringkas untuk Tab Event di Lemari (tanpa kartu panjang bertumpuk). */
+.eventStrip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 2px 0 var(--color-border);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.eventStrip:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+.eventStripRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.eventStripTitle {
+  color: var(--color-text);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--type-label-leading);
+  white-space: nowrap;
+}
+
+.eventStripMeta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eventStripGo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-primary-ink);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-heavy);
+  white-space: nowrap;
+}
+
+.eventStripTrack {
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+.eventStripFill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-done);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eventStrip:active {
+    transform: none;
+  }
+}

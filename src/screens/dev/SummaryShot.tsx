@@ -74,15 +74,15 @@ export function SummaryShot() {
     kobanBefore: capped ? 15 : 0,
     kobanCapped: capped,
     ...(params.get('event') === 'gain'
-      ? { event: { eventId: 'oshogatsu-2027' as const, gained: 2, points: 5, target: 10 } }
+      ? { event: { eventId: 'santa-2026' as const, gained: 2, points: 5, target: 10 } }
       : params.get('event') === 'unlock'
         ? {
             event: {
-              eventId: 'oshogatsu-2027' as const,
+              eventId: 'santa-2026' as const,
               gained: 1,
               points: 10,
               target: 10,
-              unlockedSet: 'oshogatsu' as const,
+              unlockedSet: 'santa' as const,
             },
           }
         : {}),

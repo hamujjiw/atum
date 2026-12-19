@@ -65,11 +65,10 @@ export function EventPage() {
   const state = useAppState()
   const stats = useStats()
   const eventCtx = useEventSheet()
-  const copy = eventCopy()
-
   const today = eventCtx?.today ?? localDate()
   const closet = state.user?.closet ?? emptyCloset(CLOSET_VERSION)
   const progress = eventCtx?.progress ?? eventProgress(closet, today)
+  const copy = eventCopy(progress?.event.id)
   const markSeen = eventCtx?.markSeen
 
   const pawOpen = kanaPassed(state.progress.kana)
@@ -86,9 +85,14 @@ export function EventPage() {
     else void navigate(learnPath)
   }
 
+  const taskLabel = (task: EventTaskId): string =>
+    task === 'ulangan' && !pawOpen ? copy.taskKanaReviewFull : copy.taskFull[task]
+
   const taskAction = (task: EventTaskId): { label: string; to: string } =>
     task === 'ulangan'
-      ? { label: copy.actionReview, to: '/ulangan?bagian=ulangan' }
+      ? pawOpen
+        ? { label: copy.actionReview, to: '/ulangan?bagian=ulangan' }
+        : { label: copy.actionKanaReview, to: '/kana' }
       : { label: copy.actionLearn, to: learnPath }
 
   if (progress) {
@@ -151,7 +155,7 @@ export function EventPage() {
             </div>
 
             <div
-              className={styles.stampGrid}
+              className={cx(styles.stampGrid, progress.target === 12 && styles.stampGridSix)}
               data-event-stamps
               role="progressbar"
               aria-valuenow={progress.points}
@@ -199,7 +203,11 @@ export function EventPage() {
             {progress.unlocked &&
               (isWearing ? (
                 <div className={styles.unlockActions}>
-                  <Button block variant="secondary" onClick={() => void navigate('/lemari')}>
+                  <Button
+                    block
+                    variant="secondary"
+                    onClick={() => void navigate('/lemari?tab=event')}
+                  >
                     {copy.wearing} · {copy.viewCloset}
                   </Button>
                 </div>
@@ -230,7 +238,7 @@ export function EventPage() {
                       {done && <Icon name="check" size={13} strokeWidth={3.2} />}
                     </span>
                     <span className={styles.missionText}>
-                      {copy.taskFull[task]}
+                      {taskLabel(task)}
                       <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
                     </span>
                     <span className={cx(styles.reward, done && styles.rewardDone)}>
@@ -308,7 +316,7 @@ export function EventPage() {
                     {done && <Icon name="check" size={13} strokeWidth={3.2} />}
                   </span>
                   <span className={styles.missionText}>
-                    {copy.taskFull[task]}
+                    {taskLabel(task)}
                     <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
                   </span>
                   <span className={cx(styles.reward, done && styles.rewardDone)}>

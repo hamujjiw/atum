@@ -14,13 +14,16 @@ import {
 } from '../../src/domain/closet'
 import {
   OSHOGATSU_EVENT,
+  SANTA_EVENT,
   activeEvent,
   awardEventTasks,
   eventClaimKey,
   eventPoints,
   eventProgress,
   grantEarnedEventSets,
+  isEventRewardSet,
   isSetVisible,
+  visibleEventSets,
 } from '../../src/domain/seasonalEvent'
 import { mergeAccountState } from '../../src/domain/syncMerge'
 import { kanaProgress } from '../../src/domain/kanaGate'
@@ -28,80 +31,107 @@ import { newSrsItem } from '../../src/domain/srs'
 import { newUser } from '../../src/services/local/defaults'
 import { initialState, migrate } from '../../src/services/local/store'
 
-test('event oshogatsu: batas tanggal, katalog eksklusif, dan visibilitas non-pemilik', () => {
-  expect(activeEvent('2026-12-28')).toBeNull()
-  expect(activeEvent('2026-12-29')?.id).toBe('oshogatsu-2027')
-  expect(activeEvent('2027-01-11')?.id).toBe('oshogatsu-2027')
-  expect(activeEvent('2027-01-12')).toBeNull()
-
-  const entry = catalogEntry('oshogatsu')
-  expect(entry).toMatchObject({ id: 'oshogatsu', tier: 'eksklusif', available: true })
-  expect(priceOf(entry!)).toBe(0)
-  expect(inShop(entry!, ['fukuoka', 'kyoto'])).toBe(false)
+test('event bulanan: batas tanggal Santa dan Oshogatsu, katalog eksklusif, dan visibilitas', () => {
+  expect(activeEvent('2026-12-19')).toBeNull()
+  expect(activeEvent('2026-12-20')?.id).toBe('santa-2026')
+  expect(activeEvent('2026-12-31')?.id).toBe('santa-2026')
+  expect(activeEvent('2027-01-01')?.id).toBe('oshogatsu-2027')
+  expect(activeEvent('2027-01-25')?.id).toBe('oshogatsu-2027')
+  expect(activeEvent('2027-01-26')).toBeNull()
+  expect(SANTA_EVENT).toMatchObject({ target: 10, rewardSet: 'santa', rewardScale: 'langka' })
+  expect(OSHOGATSU_EVENT).toMatchObject({
+    target: 12,
+    rewardSet: 'oshogatsu',
+    rewardScale: 'langka',
+  })
+  expect(isEventRewardSet('santa')).toBe(true)
+  expect(isEventRewardSet('oshogatsu')).toBe(true)
+  expect(isEventRewardSet('kerja')).toBe(false)
 
   const rich = { ...emptyCloset(CLOSET_VERSION), earned: 5000 }
-  expect(canBuy(rich, 'oshogatsu', ['fukuoka'])).toEqual({ ok: false, reason: 'notForSale' })
+  for (const id of ['santa', 'oshogatsu'] as const) {
+    const entry = catalogEntry(id)
+    expect(entry).toMatchObject({ id, tier: 'eksklusif', available: true })
+    expect(priceOf(entry!)).toBe(0)
+    expect(inShop(entry!, ['fukuoka', 'kyoto'])).toBe(false)
+    expect(canBuy(rich, id, ['fukuoka'])).toEqual({ ok: false, reason: 'notForSale' })
+  }
 
-  // Disembunyikan sepenuhnya di luar masa event bagi yang belum punya; pemilik tetap menyimpan selamanya.
-  expect(isSetVisible('oshogatsu', rich, '2026-12-28')).toBe(false)
-  expect(isSetVisible('oshogatsu', rich, '2026-12-29')).toBe(true)
-  expect(isSetVisible('oshogatsu', rich, '2027-01-11')).toBe(true)
-  expect(isSetVisible('oshogatsu', rich, '2027-01-12')).toBe(false)
+  // Disembunyikan di luar masa event bagi yang belum punya; pemilik tetap menyimpan selamanya.
+  expect(isSetVisible('santa', rich, '2026-12-19')).toBe(false)
+  expect(isSetVisible('santa', rich, '2026-12-20')).toBe(true)
+  expect(isSetVisible('santa', rich, '2027-01-01')).toBe(false)
+  expect(isSetVisible('oshogatsu', rich, '2026-12-31')).toBe(false)
+  expect(isSetVisible('oshogatsu', rich, '2027-01-01')).toBe(true)
+  expect(isSetVisible('oshogatsu', rich, '2027-01-26')).toBe(false)
 
   const owned = {
     ...rich,
-    owned: { oshogatsu: { at: 1000, price: 0, from: 'achievement' as const } },
+    owned: {
+      santa: { at: 1000, price: 0, from: 'achievement' as const },
+      oshogatsu: { at: 2000, price: 0, from: 'achievement' as const },
+    },
   }
+  expect(isSetVisible('santa', owned, '2027-02-01')).toBe(true)
   expect(isSetVisible('oshogatsu', owned, '2027-02-01')).toBe(true)
 
+  // Tab Event Lemari: hadiah event aktif dulu, lalu set event milik sendiri; non-pemilik di luar event kosong.
+  expect(visibleEventSets(rich, '2026-12-21')).toEqual(['santa'])
+  expect(visibleEventSets(rich, '2027-01-02')).toEqual(['oshogatsu'])
+  expect(visibleEventSets(rich, '2027-01-26')).toEqual([])
+  expect(visibleEventSets(owned, '2027-01-26')).toEqual(['santa', 'oshogatsu'])
+  expect(visibleEventSets(owned, '2027-01-02')[0]).toBe('oshogatsu')
+
   // Fallback SVG rig lama tetap valid untuk kucing berbulu panjang.
-  expect(Number.isFinite(SET_ART.oshogatsu.top)).toBe(true)
+  for (const id of ['santa', 'oshogatsu'] as const) {
+    expect(Number.isFinite(SET_ART[id].top)).toBe(true)
+    expect(SET_ART[id].body).toContain('data-arm="l"')
+    expect(SET_ART[id].body).toContain('data-arm="r"')
+  }
   expect(SET_ART.oshogatsu.head).toContain('#4B4146')
-  expect(SET_ART.oshogatsu.body).toContain('data-arm="l"')
-  expect(SET_ART.oshogatsu.body).toContain('data-arm="r"')
 })
 
-test('event oshogatsu: poin idempoten per hari, buka otomatis di 10 poin, dan abaikan luar rentang', () => {
+test('event santa: poin idempoten per hari, buka otomatis di 10 cap, dan abaikan luar rentang', () => {
   let closet = emptyCloset(CLOSET_VERSION)
   // Di luar masa event tidak menambah poin atau klaim.
-  const before = awardEventTasks(closet, ['sesi', 'target'], '2026-12-28', 100)
+  const before = awardEventTasks(closet, ['sesi', 'target'], '2026-12-19', 100)
   expect(before.closet).toBe(closet)
   expect(before.gained).toBe(0)
   expect(before.eventId).toBeNull()
 
   // Duplikat di hari yang sama tetap +1.
-  const d1a = awardEventTasks(closet, ['sesi', 'sesi'], '2026-12-29', 100)
+  const d1a = awardEventTasks(closet, ['sesi', 'sesi'], '2026-12-20', 100)
   expect(d1a.gained).toBe(1)
   expect(d1a.points).toBe(1)
   expect(d1a.unlockedSet).toBeNull()
-  const d1b = awardEventTasks(d1a.closet, ['sesi', 'target', 'ulangan'], '2026-12-29', 200)
+  const d1b = awardEventTasks(d1a.closet, ['sesi', 'target', 'ulangan'], '2026-12-20', 200)
   expect(d1b.gained).toBe(2)
   expect(d1b.points).toBe(3)
   expect(d1b.unlockedSet).toBeNull()
   closet = d1b.closet
 
   // Hari 2 dan 3 (+3 +3 = 9), belum terbuka.
-  closet = awardEventTasks(closet, ['sesi', 'target', 'ulangan'], '2026-12-30', 300).closet
-  const d3 = awardEventTasks(closet, ['sesi', 'target', 'ulangan'], '2026-12-31', 400)
+  closet = awardEventTasks(closet, ['sesi', 'target', 'ulangan'], '2026-12-21', 300).closet
+  const d3 = awardEventTasks(closet, ['sesi', 'target', 'ulangan'], '2026-12-22', 400)
   expect(d3.points).toBe(9)
   expect(d3.unlockedSet).toBeNull()
-  expect(d3.closet.owned.oshogatsu).toBeUndefined()
+  expect(d3.closet.owned.santa).toBeUndefined()
   closet = d3.closet
 
-  // Hari 4 poin ke-10 membuka set otomatis dan langsung masuk lemari.
-  const d4a = awardEventTasks(closet, ['sesi'], '2027-01-01', 500)
+  // Hari 4 cap ke-10 membuka set otomatis dan langsung masuk lemari.
+  const d4a = awardEventTasks(closet, ['sesi'], '2026-12-23', 500)
   expect(d4a.gained).toBe(1)
   expect(d4a.points).toBe(10)
-  expect(d4a.unlockedSet).toBe('oshogatsu')
-  expect(d4a.closet.owned.oshogatsu).toEqual({ at: 500, price: 0, from: 'achievement' })
+  expect(d4a.unlockedSet).toBe('santa')
+  expect(d4a.closet.owned.santa).toEqual({ at: 500, price: 0, from: 'achievement' })
 
   // Setelah 10/10, tugas harian tetap tercatat agar 3 centang terisi, tanpa duplikasi atau poin 11/10.
-  const d4b = awardEventTasks(d4a.closet, ['target', 'ulangan'], '2027-01-01', 600)
+  const d4b = awardEventTasks(d4a.closet, ['target', 'ulangan'], '2026-12-23', 600)
   expect(d4b.gained).toBe(0)
   expect(d4b.points).toBe(10)
   expect(d4b.unlockedSet).toBeNull()
-  expect(d4b.closet.owned.oshogatsu?.at).toBe(500)
-  const prog = eventProgress(d4b.closet, '2027-01-01')
+  expect(d4b.closet.owned.santa?.at).toBe(500)
+  const prog = eventProgress(d4b.closet, '2026-12-23')
   expect(prog?.todayDone).toBe(3)
   expect(prog?.todayTotal).toBe(3)
   expect(prog?.unlocked).toBe(true)
@@ -110,27 +140,42 @@ test('event oshogatsu: poin idempoten per hari, buka otomatis di 10 poin, dan ab
   const dirty = {
     ...emptyCloset(CLOSET_VERSION),
     claims: {
-      [eventClaimKey(OSHOGATSU_EVENT, 'sesi', '2026-12-28')]: 1 as const,
-      [eventClaimKey(OSHOGATSU_EVENT, 'sesi', '2027-01-12')]: 1 as const,
-      'ev:oshogatsu2027:bogus:2026-12-29': 1 as const,
-      [eventClaimKey(OSHOGATSU_EVENT, 'sesi', '2026-12-29')]: 1 as const,
+      [eventClaimKey(SANTA_EVENT, 'sesi', '2026-12-19')]: 1 as const,
+      [eventClaimKey(SANTA_EVENT, 'sesi', '2027-01-01')]: 1 as const,
+      'ev:santa2026:bogus:2026-12-29': 1 as const,
+      [eventClaimKey(SANTA_EVENT, 'sesi', '2026-12-20')]: 1 as const,
     },
   }
-  expect(eventPoints(normalizeCloset(dirty), OSHOGATSU_EVENT)).toBe(1)
+  expect(eventPoints(normalizeCloset(dirty), SANTA_EVENT)).toBe(1)
+
+  // Oshogatsu butuh 12 cap: 11 belum membuka, ke-12 membuka set.
+  let osh = emptyCloset(CLOSET_VERSION)
+  const oshDays = ['2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04']
+  for (const day of oshDays.slice(0, 3)) {
+    osh = awardEventTasks(osh, ['sesi', 'target', 'ulangan'], day, 100).closet
+  }
+  const o11 = awardEventTasks(osh, ['sesi', 'target'], '2027-01-04', 200)
+  expect(o11.points).toBe(11)
+  expect(o11.unlockedSet).toBeNull()
+  const o12 = awardEventTasks(o11.closet, ['ulangan'], '2027-01-04', 300)
+  expect(o12.points).toBe(12)
+  expect(o12.unlockedSet).toBe('oshogatsu')
+  // Cap Santa tidak terbawa ke Oshogatsu.
+  expect(eventPoints(d4b.closet, OSHOGATSU_EVENT)).toBe(0)
 })
 
-test('event oshogatsu: gabung lintas perangkat, tamu ke akun, dan migrate membuka set di 10 poin', () => {
+test('event santa: gabung lintas perangkat, tamu ke akun, dan migrate membuka set di 10 cap', () => {
   const keys = [
-    eventClaimKey(OSHOGATSU_EVENT, 'sesi', '2026-12-29'),
-    eventClaimKey(OSHOGATSU_EVENT, 'target', '2026-12-29'),
-    eventClaimKey(OSHOGATSU_EVENT, 'ulangan', '2026-12-29'),
-    eventClaimKey(OSHOGATSU_EVENT, 'sesi', '2026-12-30'),
-    eventClaimKey(OSHOGATSU_EVENT, 'target', '2026-12-30'),
-    eventClaimKey(OSHOGATSU_EVENT, 'ulangan', '2026-12-30'),
-    eventClaimKey(OSHOGATSU_EVENT, 'sesi', '2026-12-31'),
-    eventClaimKey(OSHOGATSU_EVENT, 'target', '2026-12-31'),
-    eventClaimKey(OSHOGATSU_EVENT, 'ulangan', '2026-12-31'),
-    eventClaimKey(OSHOGATSU_EVENT, 'sesi', '2027-01-01'),
+    eventClaimKey(SANTA_EVENT, 'sesi', '2026-12-20'),
+    eventClaimKey(SANTA_EVENT, 'target', '2026-12-20'),
+    eventClaimKey(SANTA_EVENT, 'ulangan', '2026-12-20'),
+    eventClaimKey(SANTA_EVENT, 'sesi', '2026-12-21'),
+    eventClaimKey(SANTA_EVENT, 'target', '2026-12-21'),
+    eventClaimKey(SANTA_EVENT, 'ulangan', '2026-12-21'),
+    eventClaimKey(SANTA_EVENT, 'sesi', '2026-12-22'),
+    eventClaimKey(SANTA_EVENT, 'target', '2026-12-22'),
+    eventClaimKey(SANTA_EVENT, 'ulangan', '2026-12-22'),
+    eventClaimKey(SANTA_EVENT, 'sesi', '2026-12-23'),
   ]
   const deviceA = {
     ...emptyCloset(CLOSET_VERSION),
@@ -142,14 +187,14 @@ test('event oshogatsu: gabung lintas perangkat, tamu ke akun, dan migrate membuk
     claims: Object.fromEntries(keys.slice(4, 10).map((k) => [k, 1 as const])),
   }
   const mergedCloset = grantEarnedEventSets(mergeClosets(deviceA, deviceB), 777)
-  expect(eventPoints(mergedCloset, OSHOGATSU_EVENT)).toBe(10)
-  expect(mergedCloset.owned.oshogatsu).toEqual({ at: 777, price: 0, from: 'achievement' })
+  expect(eventPoints(mergedCloset, SANTA_EVENT)).toBe(10)
+  expect(mergedCloset.owned.santa).toEqual({ at: 777, price: 0, from: 'achievement' })
 
   // mergeAccountState otomatis memberi set saat gabungan dua perangkat menembus 10 poin.
   const stateA = { ...initialState(), user: { ...newUser(1), closet: deviceA } }
   const stateB = { ...initialState(), user: { ...newUser(1), closet: deviceB } }
   const synced = mergeAccountState(stateA, stateB, { preferMine: true, now: 888 })
-  expect(synced.user?.closet?.owned.oshogatsu).toEqual({ at: 888, price: 0, from: 'achievement' })
+  expect(synced.user?.closet?.owned.santa).toEqual({ at: 888, price: 0, from: 'achievement' })
 
   // migrate() juga merekonsiliasi set bila klaim sudah 10 tetapi owned belum terisi.
   const ungranted = {
@@ -160,16 +205,16 @@ test('event oshogatsu: gabung lintas perangkat, tamu ke akun, dan migrate membuk
     },
   }
   const migrated = migrate(ungranted, 999)
-  expect(migrated.user?.closet?.owned.oshogatsu).toEqual({ at: 999, price: 0, from: 'achievement' })
+  expect(migrated.user?.closet?.owned.santa).toEqual({ at: 999, price: 0, from: 'achievement' })
 })
 
-test.describe('event oshogatsu: alur progressService dan Lemari', () => {
+test.describe('event bulanan: alur progressService dan Lemari', () => {
   test.use({ timezoneId: 'UTC', viewport: { width: 375, height: 660 } })
 
   test('kredit sesi baru, kana, target, ulangan; replay, verifikasi, dan penempatan tidak dihitung', async ({
     page,
   }) => {
-    const day1 = Date.parse('2026-12-29T10:00:00Z')
+    const day1 = Date.parse('2026-12-21T10:00:00Z')
     await page.clock.setFixedTime(day1)
     const state = accountState('new', day1)
     state.user!.onboarding!.dailyGoal = 1
@@ -203,11 +248,11 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
       const afterPass = { ...(store.getState().user?.closet?.claims ?? {}) }
       return { afterVerify, afterPass }
     })
-    expect(res1.afterVerify['ev:oshogatsu2027:sesi:2026-12-29']).toBeUndefined()
-    expect(res1.afterPass['ev:oshogatsu2027:sesi:2026-12-29']).toBe(1)
+    expect(res1.afterVerify['ev:santa2026:sesi:2026-12-21']).toBeUndefined()
+    expect(res1.afterPass['ev:santa2026:sesi:2026-12-21']).toBe(1)
 
     // Hari 2: replay Paw tidak memberi `sesi`; sesi baru + target harian + ulangan >= 5 memberi poin.
-    const day2 = Date.parse('2026-12-30T10:00:00Z')
+    const day2 = Date.parse('2026-12-22T10:00:00Z')
     await page.clock.setFixedTime(day2)
     const state2 = accountState('new', day2)
     state2.user!.onboarding!.dailyGoal = 1
@@ -274,15 +319,15 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
       },
       { dueIds },
     )
-    expect(res2.afterReplay['ev:oshogatsu2027:sesi:2026-12-30']).toBeUndefined()
-    expect(res2.afterNew['ev:oshogatsu2027:sesi:2026-12-30']).toBe(1)
-    expect(res2.afterNew['ev:oshogatsu2027:target:2026-12-30']).toBe(1)
+    expect(res2.afterReplay['ev:santa2026:sesi:2026-12-22']).toBeUndefined()
+    expect(res2.afterNew['ev:santa2026:sesi:2026-12-22']).toBe(1)
+    expect(res2.afterNew['ev:santa2026:target:2026-12-22']).toBe(1)
     expect(res2.outNew?.event?.gained).toBe(1)
-    expect(res2.afterRev4['ev:oshogatsu2027:ulangan:2026-12-30']).toBeUndefined()
-    expect(res2.afterRev5['ev:oshogatsu2027:ulangan:2026-12-30']).toBe(1)
+    expect(res2.afterRev4['ev:santa2026:ulangan:2026-12-22']).toBeUndefined()
+    expect(res2.afterRev5['ev:santa2026:ulangan:2026-12-22']).toBe(1)
 
     // Hari 3: applyPlacement tidak memberi poin event.
-    const day3 = Date.parse('2026-12-31T10:00:00Z')
+    const day3 = Date.parse('2026-12-23T10:00:00Z')
     await page.clock.setFixedTime(day3)
     const state3 = accountState('new', day3)
     await page.evaluate((d) => localStorage.setItem('atum:v1', JSON.stringify(d)), state3)
@@ -299,15 +344,15 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
       })
       return store.getState().user?.closet?.claims ?? {}
     })
-    expect(
-      Object.keys(claimsAfterPlacement).filter((k) => k.startsWith('ev:oshogatsu2027:')),
-    ).toEqual([])
+    expect(Object.keys(claimsAfterPlacement).filter((k) => k.startsWith('ev:santa2026:'))).toEqual(
+      [],
+    )
   })
 
-  test('setelah 11 Januari: hilang dari Toko/Lemari non-pemilik, tetap ada bagi pemilik', async ({
+  test('setelah event: Toko tanpa set event, Tab Event kosong bagi non-pemilik, tetap ada bagi pemilik', async ({
     page,
   }) => {
-    const after = Date.parse('2027-01-12T10:00:00Z')
+    const after = Date.parse('2027-01-26T10:00:00Z')
     await page.clock.setFixedTime(after)
     const withoutSet = accountState('new', after)
     await seedAccount(page, withoutSet)
@@ -315,12 +360,25 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     await expect(page.getByRole('heading', { name: 'Lemari', exact: true })).toBeVisible()
     await expect(page.getByRole('radio', { name: 'Toko', exact: true })).toBeChecked()
     await expect(page.getByText('Boneka Salju')).toHaveCount(0)
+    await expect(page.getByText('Santa Kereta Salju')).toHaveCount(0)
+    await page.goto('/lemari?tab=event')
+    await expect(page.getByRole('radio', { name: 'Event', exact: true })).toBeChecked()
+    await expect(page.locator('[data-wardrobe-event-strip]')).toContainText('Belum ada event aktif')
+    await expect(page.locator('[data-wardrobe-event-grid]')).toHaveCount(0)
+    await expect(
+      page.getByText('Kostum event yang sudah kamu raih akan tersimpan di sini.'),
+    ).toBeVisible()
     await page.goto('/lemari')
     await expect(page.getByRole('button', { name: 'Lepas kostum', exact: true })).toBeVisible()
     await expect(page.getByText('Boneka Salju')).toHaveCount(0)
     await page.goto('about:blank')
 
     const withSet = accountState('new', after)
+    withSet.user!.closet!.owned.santa = {
+      at: after - 2 * 86_400_000,
+      price: 0,
+      from: 'achievement',
+    }
     withSet.user!.closet!.owned.oshogatsu = {
       at: after - 86_400_000,
       price: 0,
@@ -336,8 +394,14 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     }, withSet)
     await ownerPage.goto('/lemari')
     await expect(ownerPage.getByText('Boneka Salju', { exact: true })).toBeVisible()
-    await expect(ownerPage.getByText('Hadiah event', { exact: true })).toBeVisible()
+    await expect(ownerPage.getByText('Santa Kereta Salju', { exact: true })).toBeVisible()
+    await expect(ownerPage.getByText('Hadiah event', { exact: true }).first()).toBeVisible()
     await expect(ownerPage.locator('[data-costume="oshogatsu"]').first()).toBeVisible()
+    // Tab Event menyimpan kedua set milik sendiri walau event sudah lewat.
+    await ownerPage.goto('/lemari?tab=event')
+    const grid = ownerPage.locator('[data-wardrobe-event-grid]')
+    await expect(grid).toContainText('Santa Kereta Salju')
+    await expect(grid).toContainText('Boneka Salju')
     // Di luar masa event, tombol bar atas dan banner event tidak tampil.
     await expect(ownerPage.locator('[data-tour="event"]')).toHaveCount(0)
     await expect(ownerPage.locator('[data-event-banner]')).toHaveCount(0)
@@ -350,7 +414,7 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
   test('antarmuka aktif: tombol bar atas, kartu Belajar, ringkas 3/3, rail desktop, Huruf pemula, Toko, Streak, dan ringkasan', async ({
     page,
   }) => {
-    const active = Date.parse('2026-12-29T10:00:00Z')
+    const active = Date.parse('2026-12-21T10:00:00Z')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.clock.setFixedTime(active)
 
@@ -388,9 +452,9 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     await expect(page).toHaveURL(/\/event$/)
     const eventPage = page.locator('[data-event-page="active"]')
     await expect(eventPage).toBeVisible()
-    await expect(eventPage).toContainText('Sampai 11 Jan')
-    await expect(eventPage).toContainText('Boneka Salju')
-    await expect(eventPage).toContainText('Set ini balik lagi tiap Tahun Baru.')
+    await expect(eventPage).toContainText('Sampai 31 Des')
+    await expect(eventPage).toContainText('Santa Kereta Salju')
+    await expect(eventPage).toContainText('Set ini balik lagi tiap Desember.')
     await expect(eventPage.locator('[data-event-stamps] > span')).toHaveCount(10)
     await expect(eventPage.locator('li').first()).toContainText('belum selesai')
     await expect(eventPage.getByRole('button', { name: 'Ulangan', exact: true })).toBeVisible()
@@ -426,19 +490,34 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     await expect(page.locator('[data-event-banner="home"]')).toBeHidden()
     await expect(page.locator('aside [data-event-banner="rail"]')).toBeVisible()
 
-    // Toko menampilkan kartu event (tanpa aria-pressed) yang menavigasi ke halaman /event,
-    // dan Kembali tetap balik ke Toko walau window.history.state kosong (seperti di MemoryRouter pratinjau).
+    // Toko tidak lagi memuat banner event; Tab Event Lemari punya strip progres, petak hadiah, dan pratinjau di panggung.
     await page.setViewportSize({ width: 375, height: 660 })
     await page.goto('/lemari?tab=toko')
-    const shopBanner = page.locator('[data-event-banner="shop"]')
-    await expect(shopBanner).toBeVisible()
-    await expect(shopBanner).not.toHaveAttribute('aria-pressed')
-    await shopBanner.click()
+    await expect(page.getByRole('radio', { name: 'Toko', exact: true })).toBeChecked()
+    await expect(page.locator('[data-event-banner]')).toHaveCount(0)
+    await expect(page.getByText('Santa Kereta Salju')).toHaveCount(0)
+    await page.getByRole('radio', { name: 'Event', exact: true }).click()
+    await expect(page).toHaveURL(/\/lemari\?tab=event$/)
+    const strip = page.locator('[data-wardrobe-event-strip]')
+    await expect(strip).toContainText('Event Desember')
+    await expect(strip).toContainText('0/10')
+    const eventGrid = page.locator('[data-wardrobe-event-grid]')
+    await expect(eventGrid).toContainText('Santa Kereta Salju')
+    await expect(eventGrid).toContainText('0/10 cap')
+    await eventGrid.getByRole('button').first().click()
+    await expect(page.locator('footer')).toContainText('0/10 cap · Sampai 31 Des')
+    await expect(page.locator('[data-costume="santa"]').first()).toBeVisible()
+    const tabMetrics = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+    }))
+    expect(tabMetrics.sw).toBeLessThanOrEqual(tabMetrics.cw)
+    await strip.click()
     await expect(page).toHaveURL(/\/event$/)
     await expect(page.locator('[data-event-page="active"]')).toBeVisible()
     await page.evaluate(() => window.history.replaceState(null, ''))
     await page.getByRole('button', { name: 'Kembali', exact: true }).click()
-    await expect(page).toHaveURL(/\/lemari\?tab=toko$/)
+    await expect(page).toHaveURL(/\/lemari\?tab=event$/)
 
     // Aksi Ulangan di /event selalu membuka bagian Ulangan walau preferensi terakhir Ujian,
     // tanpa menimpa preferensi tab normal.
@@ -468,9 +547,9 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
 
     // Saat 3/3 tugas hari ini selesai, kartu Belajar meringkas sendiri menjadi satu baris.
     const doneToday = accountState('new', active)
-    doneToday.user!.closet!.claims['ev:oshogatsu2027:sesi:2026-12-29'] = 1
-    doneToday.user!.closet!.claims['ev:oshogatsu2027:target:2026-12-29'] = 1
-    doneToday.user!.closet!.claims['ev:oshogatsu2027:ulangan:2026-12-29'] = 1
+    doneToday.user!.closet!.claims['ev:santa2026:sesi:2026-12-21'] = 1
+    doneToday.user!.closet!.claims['ev:santa2026:target:2026-12-21'] = 1
+    doneToday.user!.closet!.claims['ev:santa2026:ulangan:2026-12-21'] = 1
     await page.evaluate((d) => localStorage.setItem('atum:v1', JSON.stringify(d)), doneToday)
     await page.goto('/belajar')
     await page.reload()
@@ -492,7 +571,7 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
 
     // Set yang sudah terbuka menampilkan tombol Pakai sekarang di halaman /event.
     const unlocked = accountState('new', active)
-    unlocked.user!.closet!.owned.oshogatsu = { at: active, price: 0, from: 'achievement' }
+    unlocked.user!.closet!.owned.santa = { at: active, price: 0, from: 'achievement' }
     await page.evaluate((d) => localStorage.setItem('atum:v1', JSON.stringify(d)), unlocked)
     await page.goto('/belajar')
     await page.reload()
@@ -502,14 +581,16 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     const worn = await page.evaluate(
       () => JSON.parse(localStorage.getItem('atum:v1')!).user.closet.wear,
     )
-    expect(worn).toBe('oshogatsu')
+    expect(worn).toBe('santa')
 
     // Ringkasan sesi menampilkan baris progres event saat ada poin, dan CostumeReward saat terbuka.
     await page.goto('/_ringkasan?mode=empty&step=rewards&event=gain')
-    await expect(page.locator('[data-event-summary]')).toContainText('+2 poin event · 5/10')
+    await expect(page.locator('[data-event-summary]')).toContainText('+2 cap event · 5/10')
 
     await page.goto('/_ringkasan?mode=empty&step=rewards&event=unlock')
-    await expect(page.locator('[data-event-summary]')).toContainText('Set Boneka Salju terbuka!')
+    await expect(page.locator('[data-event-summary]')).toContainText(
+      'Set Santa Kereta Salju terbuka!',
+    )
     await expect(page.getByRole('heading', { name: 'Set baru!', exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Pakai sekarang', exact: true })).toBeVisible()
 
@@ -531,12 +612,12 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
       const replay = { ...(store.getState().user?.closet?.claims ?? {}) }
       return { first, replay, ts }
     }, active)
-    expect(marksIn.first['ev:oshogatsu2027:sesi:2026-12-29']).toBe(1)
+    expect(marksIn.first['ev:santa2026:sesi:2026-12-21']).toBe(1)
     expect(marksIn.replay).toEqual(marksIn.first)
 
     // Di luar masa event: replay Paw dan ulangan belum jatuh tempo tidak mencentang misi harian,
     // sedangkan completeMarksLesson mencatat misi harian (tanpa poin event musiman).
-    const outside = Date.parse('2027-01-12T10:00:00Z')
+    const outside = Date.parse('2027-01-26T10:00:00Z')
     await page.clock.setFixedTime(outside)
     const { pawItemIds } = await import('../../src/domain/pawMap')
     const notDueIds = pawItemIds(['paw-01']).slice(0, 6)
@@ -598,12 +679,12 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
       },
       { ts: outside, ids: notDueIds },
     )
-    expect(outsideCheck.afterIneligible['harian:sesi:2027-01-12']).toBeUndefined()
-    expect(outsideCheck.afterIneligible['ulangan:2027-01-12']).toBeUndefined()
+    expect(outsideCheck.afterIneligible['harian:sesi:2027-01-26']).toBeUndefined()
+    expect(outsideCheck.afterIneligible['harian:ulangan:2027-01-26']).toBeUndefined()
     expect(
-      Object.keys(outsideCheck.afterMarks).filter((k) => k.startsWith('ev:oshogatsu2027:')),
+      Object.keys(outsideCheck.afterMarks).filter((k) => k.startsWith('ev:santa2026:')),
     ).toEqual([])
-    expect(outsideCheck.afterMarks['harian:sesi:2027-01-12']).toBe(1)
+    expect(outsideCheck.afterMarks['harian:sesi:2027-01-26']).toBe(1)
 
     await page.goto('/event')
     const dailyPage = page.locator('[data-event-page="daily"]')
@@ -612,6 +693,138 @@ test.describe('event oshogatsu: alur progressService dan Lemari', () => {
     await expect(dailyPage).toContainText('dari 15 koban hari ini')
     await expect(dailyPage.locator('li').nth(0)).toContainText('selesai')
     await expect(dailyPage.locator('li').nth(2)).toContainText('belum selesai')
+  })
+
+  test('misi gerbang Kana: lulus grup mengisi sesi dan target, latihan ulang Kana mengisi ulangan, tombol ke /kana', async ({
+    page,
+  }) => {
+    const day = Date.parse('2026-12-21T10:00:00Z')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.clock.setFixedTime(day)
+    const state = accountState('new', day)
+    state.user!.onboarding!.dailyGoal = 1
+    state.progress.kana = kanaProgress()
+    await seedAccount(page, state)
+
+    await page.goto('/event')
+    const eventPage = page.locator('[data-event-page="active"]')
+    await expect(eventPage).toBeVisible()
+    await expect(eventPage.locator('li').nth(2)).toContainText(
+      'Ulang latihan Kana (minimal 5 soal)',
+    )
+    await eventPage.getByRole('button', { name: 'Latihan', exact: true }).click()
+    await expect(page).toHaveURL(/\/kana$/)
+
+    const res = await page.evaluate(async () => {
+      const load = (p: string) => import(/* @vite-ignore */ p)
+      const { progressService } = await load('/src/services/local/progressService.ts')
+      const { store } = await load('/src/services/local/store.ts')
+      const { KANA_GROUPS, kanaProgress, kanaQuestions } = await load('/src/domain/kanaGate.ts')
+      const claims = () => ({ ...(store.getState().user?.closet?.claims ?? {}) })
+      const groups = [KANA_GROUPS[0]!, KANA_GROUPS[1]!]
+      const pass = kanaQuestions([groups[0]], kanaProgress(store.getState().progress.kana))
+      progressService.recordKanaAttempt(
+        [groups[0].id],
+        pass.map((q: { answer: string }) => q.answer),
+        { questions: pass },
+      )
+      const afterPass = claims()
+      const lessons = store.getState().user?.history?.[new Date().toISOString().slice(0, 10)]
+      // Latihan ulang grup yang sudah lulus (tanpa grup baru) dengan minimal 5 soal.
+      const again = kanaQuestions([groups[0]], kanaProgress(store.getState().progress.kana))
+      const practice = again.length >= 5 ? again : [...again, ...again].slice(0, 5)
+      progressService.recordKanaAttempt(
+        [groups[0].id],
+        practice.map((q: { answer: string }) => q.answer),
+        { questions: practice },
+      )
+      const afterPractice = claims()
+      return { afterPass, afterPractice, lessons, practiceCount: practice.length }
+    })
+    expect(res.practiceCount).toBeGreaterThanOrEqual(5)
+    expect(res.afterPass['ev:santa2026:sesi:2026-12-21']).toBe(1)
+    expect(res.afterPass['ev:santa2026:target:2026-12-21']).toBe(1)
+    expect(res.afterPass['ev:santa2026:ulangan:2026-12-21']).toBeUndefined()
+    expect(res.lessons?.lessons).toBe(1)
+    expect(res.afterPractice['ev:santa2026:ulangan:2026-12-21']).toBe(1)
+
+    await page.goto('/event')
+    await expect(page.locator('[data-event-page="active"]')).toContainText('3/3')
+  })
+
+  test('latihan Kana sebelum Paw: hanya sesi sempurna mengisi ulangan, dan koban ulangan jatuh tempo tetap dibayar', async ({
+    page,
+  }) => {
+    const day = Date.parse('2026-12-22T10:00:00Z')
+    await page.clock.setFixedTime(day)
+    const state = accountState('new', day)
+    state.progress.kana = kanaProgress()
+    const { pawItemIds } = await import('../../src/domain/pawMap')
+    const dueIds = pawItemIds(['paw-01']).slice(0, 5)
+    for (const id of dueIds) {
+      state.srs.items[id] = { ...newSrsItem(day - 86_400_000), due: day - 60_000, ok: 1 }
+    }
+    state.progress.lessons['paw-01:one'] = {
+      completedAt: day - 86_400_000,
+      sessionsDone: 1,
+      timesCompleted: 1,
+      bestAccuracy: 1,
+      xpEarned: 10,
+    }
+    await seedAccount(page, state)
+    await page.goto('/kana')
+
+    const res = await page.evaluate(
+      async ({ dueIds }) => {
+        const load = (p: string) => import(/* @vite-ignore */ p)
+        const { progressService } = await load('/src/services/local/progressService.ts')
+        const { store } = await load('/src/services/local/store.ts')
+        const claims = () => ({ ...(store.getState().user?.closet?.claims ?? {}) })
+        const answers = Array.from({ length: 6 }, () => ({ itemIds: [], correct: true }))
+        await progressService.completeKanaSession({ newItemIds: [], answers, perfect: false })
+        const afterImperfect = claims()
+        await progressService.completeKanaSession({ newItemIds: [], answers, perfect: true })
+        const afterPerfect = claims()
+        const before = store.getState().user?.closet?.today?.n ?? 0
+        await progressService.completeReview({
+          answers: dueIds.map((itemId: string) => ({ itemId, correct: true })),
+          durationMs: 1000,
+        })
+        const afterReview = claims()
+        const after = store.getState().user?.closet?.today?.n ?? 0
+        return { afterImperfect, afterPerfect, afterReview, gained: after - before }
+      },
+      { dueIds },
+    )
+    expect(res.afterImperfect['ev:santa2026:ulangan:2026-12-22']).toBeUndefined()
+    expect(res.afterImperfect['harian:ulangan:2026-12-22']).toBeUndefined()
+    expect(res.afterPerfect['ev:santa2026:ulangan:2026-12-22']).toBe(1)
+    expect(res.afterPerfect['harian:ulangan:2026-12-22']).toBe(1)
+    expect(res.afterPerfect['ulangan:2026-12-22']).toBeUndefined()
+    expect(res.afterReview['ulangan:2026-12-22']).toBe(1)
+    expect(res.gained).toBeGreaterThan(0)
+  })
+
+  test('event Oshogatsu aktif: 12 cap, sampai 25 Jan, dan strip Lemari', async ({ page }) => {
+    const day = Date.parse('2027-01-02T10:00:00Z')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.clock.setFixedTime(day)
+    await seedAccount(page, accountState('new', day))
+    await page.goto('/event')
+    const eventPage = page.locator('[data-event-page="active"]')
+    await expect(eventPage).toContainText('Sampai 25 Jan')
+    await expect(eventPage).toContainText('Boneka Salju')
+    await expect(eventPage.locator('[data-event-stamps] > span')).toHaveCount(12)
+    const metrics = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+    }))
+    expect(metrics.sw).toBeLessThanOrEqual(metrics.cw)
+    await page.goto('/lemari?tab=event')
+    await expect(page.locator('[data-wardrobe-event-strip]')).toContainText('Event Tahun Baru')
+    await expect(page.locator('[data-wardrobe-event-strip]')).toContainText('0/12')
+    await expect(page.locator('[data-wardrobe-event-grid]')).toContainText('Boneka Salju')
+    await expect(page.locator('[data-wardrobe-event-grid]')).not.toContainText('Santa Kereta Salju')
   })
 
   test('dist/sw.js precache memuat rute malas Wardrobe, EventPage, dan EventBannerInner', () => {

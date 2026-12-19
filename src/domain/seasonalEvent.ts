@@ -7,7 +7,10 @@ export type EventTaskId = 'sesi' | 'target' | 'ulangan'
 
 export const EVENT_TASKS: readonly EventTaskId[] = ['sesi', 'target', 'ulangan']
 
-export type SeasonalEventId = 'oshogatsu-2027'
+export type SeasonalEventId = 'santa-2026' | 'oshogatsu-2027'
+
+/** Skala kostum hadiah event bulanan (4 bulan Langka + 8 bulan Spesial per tahun). */
+export type EventRewardScale = 'spesial' | 'langka'
 
 export interface SeasonalEvent {
   id: SeasonalEventId
@@ -16,21 +19,33 @@ export interface SeasonalEvent {
   start: string
   /** Tanggal selesai inklusif (YYYY-MM-DD, waktu lokal perangkat). */
   end: string
-  /** Jumlah poin yang dibutuhkan untuk membuka set hadiah (sekitar 5 hari aktif dari 14). */
+  /** Jumlah cap yang dibutuhkan untuk membuka set hadiah. */
   target: number
   rewardSet: SetId
+  rewardScale: EventRewardScale
+}
+
+export const SANTA_EVENT: SeasonalEvent = {
+  id: 'santa-2026',
+  claimPrefix: 'ev:santa2026',
+  start: '2026-12-20',
+  end: '2026-12-31',
+  target: 10,
+  rewardSet: 'santa',
+  rewardScale: 'langka',
 }
 
 export const OSHOGATSU_EVENT: SeasonalEvent = {
   id: 'oshogatsu-2027',
   claimPrefix: 'ev:oshogatsu2027',
-  start: '2026-12-29',
-  end: '2027-01-11',
-  target: 10,
+  start: '2027-01-01',
+  end: '2027-01-25',
+  target: 12,
   rewardSet: 'oshogatsu',
+  rewardScale: 'langka',
 }
 
-export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [OSHOGATSU_EVENT]
+export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [SANTA_EVENT, OSHOGATSU_EVENT]
 
 const EVENT_TASK_SET: ReadonlySet<string> = new Set(EVENT_TASKS)
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
@@ -44,11 +59,26 @@ export const activeEvent = (today: string): SeasonalEvent | null =>
 export const eventForReward = (setId: SetId): SeasonalEvent | undefined =>
   SEASONAL_EVENTS.find((event) => event.rewardSet === setId)
 
+export const isEventRewardSet = (setId: SetId): boolean => eventForReward(setId) !== undefined
+
 /** Set hadiah event disembunyikan sepenuhnya untuk non-pemilik di luar masa event (tanpa siluet terkunci). */
 export function isSetVisible(setId: SetId, closet: Closet | undefined, today: string): boolean {
   if (closet?.owned[setId]) return true
   const event = eventForReward(setId)
   return !event || isEventActive(event, today)
+}
+
+/** Urutan set event yang tampil di Tab Event Lemari: hadiah event aktif di depan, lalu koleksi event milik pengguna. */
+export function visibleEventSets(closet: Closet | undefined, today: string): SetId[] {
+  const current = activeEvent(today)
+  const list: SetId[] = []
+  if (current) list.push(current.rewardSet)
+  for (const event of SEASONAL_EVENTS) {
+    if (closet?.owned[event.rewardSet] && !list.includes(event.rewardSet)) {
+      list.push(event.rewardSet)
+    }
+  }
+  return list
 }
 
 export const eventClaimKey = (event: SeasonalEvent, task: EventTaskId, today: string): string =>
@@ -177,9 +207,12 @@ export function awardEventTasks(
 
 /** Kunci klaim tugas harian sepanjang tahun agar replay dan ulangan belum jatuh tempo tidak terhitung tuntas. */
 export function dailyTaskClaimKey(task: EventTaskId, today: string): string {
-  if (task === 'sesi') return `harian:sesi:${today}`
-  return `${task}:${today}`
+  return `harian:${task}:${today}`
 }
+
+// Kunci lama `target:` dan `ulangan:` dipakai bersama klaim koban; misi tercatat sebelum pemisahan tetap dihitung.
+const hasDailyClaim = (claims: Closet['claims'], task: EventTaskId, today: string): boolean =>
+  Boolean(claims[dailyTaskClaimKey(task, today)] || (task !== 'sesi' && claims[`${task}:${today}`]))
 
 /** Mencatat penyelesaian tugas harian yang sah sepanjang tahun tanpa memberi poin event di luar masa event. */
 export function recordDailyTasks(
@@ -191,7 +224,7 @@ export function recordDailyTasks(
   let claims: Closet['claims'] | undefined
   for (const task of tasks) {
     const key = dailyTaskClaimKey(task, today)
-    if (closet.claims[key] || claims?.[key]) continue
+    if (hasDailyClaim(closet.claims, task, today) || claims?.[key]) continue
     claims ??= { ...closet.claims }
     claims[key] = 1
   }
@@ -206,8 +239,8 @@ export function dailyTodayTasks(
 ): Record<EventTaskId, boolean> {
   const claims = closet?.claims ?? {}
   return {
-    sesi: Boolean(claims[dailyTaskClaimKey('sesi', today)]),
-    target: goalReached || Boolean(claims[dailyTaskClaimKey('target', today)]),
-    ulangan: Boolean(claims[dailyTaskClaimKey('ulangan', today)]),
+    sesi: hasDailyClaim(claims, 'sesi', today),
+    target: goalReached || hasDailyClaim(claims, 'target', today),
+    ulangan: hasDailyClaim(claims, 'ulangan', today),
   }
 }
