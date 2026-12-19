@@ -229,6 +229,14 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
             : question.guided
               ? t.questions.traceGuided
               : t.questions.traceFree}
+          {question.kana === 'り' && (
+            <>
+              <br />
+              {t.questions.traceRiNote
+                .split(/([りい])/)
+                .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))}
+            </>
+          )}
         </p>
       </Header>
       {paths ? (

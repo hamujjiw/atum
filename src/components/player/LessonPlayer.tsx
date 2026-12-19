@@ -26,6 +26,7 @@ import { comboPageFor, type ComboPage } from '@/domain/combo'
 import type { Card, Item, Question, RomajiMode, TypeQuestion } from '@/domain/content'
 import { isChoiceQuestion } from '@/domain/content'
 import { describeQuestion } from '@/domain/questionReport'
+import { toKana } from '@/domain/romaji'
 import {
   createRun,
   currentEntry,
@@ -383,9 +384,11 @@ export function LessonPlayer({
     if (isChoiceQuestion(question)) grade(isChoiceCorrect(question, choice))
     else if (question.type === 'L06') grade(isOrderCorrect(question, words))
     else if (question.type === 'L07') {
-      const result = gradeTyped?.(question, typed)
+      const finalized = toKana(typed, { final: true, katakana: question.script === 'kata' })
+      if (finalized !== typed) setTyped(finalized)
+      const result = gradeTyped?.(question, finalized)
       setTypedGrade(result)
-      grade(result?.correct ?? isTypedCorrect(question, typed))
+      grade(result?.correct ?? isTypedCorrect(question, finalized))
     }
   }
 
