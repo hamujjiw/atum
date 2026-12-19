@@ -257,7 +257,7 @@ const toKanjiNum = (raw: string) => {
 
 const COUNTER_DIGITS = /([1-9]\d?)(?=[時分日人円月年歳個枚本冊杯回番階台匹頭軒着足組通])/gu
 const MOTION_VERB =
-  '(?:いく|行く|いき|行き|いっ|行っ|くる|来る|きま|来ま|きた|来た|かえる|帰る|かえり|帰り|かえっ|帰っ)'
+  '(?:いく|行く|いきます|行きます|いきません|行きません|いきました|行きました|いきたい|行きたい|いった|行った|いって|行って|くる|来る|きます|きません|きました|きませんでした|来ま|きた|来た|かえる|帰る|かえり|帰り|かえっ|帰っ)'
 const HE_MOTION = new RegExp(`へ(?=${MOTION_VERB})`, 'gu')
 const NI_MOTION = new RegExp(`([^には])に(?=${MOTION_VERB})`, 'gu')
 const PURPOSE_STEMS = [
@@ -292,19 +292,16 @@ const PURPOSE_STEMS = [
   '散歩',
   'さんぽ',
 ]
-const POLITE_NEG_PAIRS: readonly (readonly [RegExp, string])[] = [
-  [/くありませんでした/gu, 'くなかったです'],
-  [/くなかったです/gu, 'くありませんでした'],
-  [/くありません(?!でした)/gu, 'くないです'],
-  [/くないです/gu, 'くありません'],
-  [/(?:では|じゃ)ありませんでした|ではなかったです/gu, 'じゃなかったです'],
-  [/じゃなかったです/gu, 'ではありませんでした'],
-  [/(?:では|じゃ)ありません(?!でした)|ではないです/gu, 'じゃないです'],
-  [/じゃないです/gu, 'ではありません'],
+const POLITE_NEG_GROUPS: readonly (readonly string[])[] = [
+  ['くありませんでした', 'くなかったです'],
+  ['くありません', 'くないです'],
+  ['ではありませんでした', 'じゃありませんでした', 'ではなかったです', 'じゃなかったです'],
+  ['ではありません', 'じゃありません', 'ではないです', 'じゃないです'],
 ]
 const FIRST_PERSON_PREFIX = /^(?:わたし|私|ぼく|僕)は(.+)$/u
 const TIME_LEAD_WA =
   /^(きょう|今日|あした|明日|きのう|昨日|こんしゅう|今週|らいしゅう|来週|せんしゅう|先週|まいにち|毎日|まいあさ|毎朝|まいばん|毎晩|らいねん|来年|きょねん|去年|ことし|今年)は(.+)$/u
+const BOUND_TIME_FOLLOW = /^(?:まで|から|の|に|も|より|じゅう|中)/u
 const FIRST_PERSON_PROMPT_ID = /(?:^|[“"])Saya (?!dan\b|punya\b)/i
 const FIRST_PERSON_PROMPT_EN = /(?:^|[“"])I(?:'m|'ve|'d|'ll|\s)/i
 const TOPIC_TARGETS = new Set(['wa', 'topic', 'self', 'ha', 'mo'])
@@ -339,7 +336,15 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
 
   expand((item) => {
     const out: string[] = []
-    if (HE_MOTION.test(item)) out.push(item.replace(HE_MOTION, 'に'))
+    if (HE_MOTION.test(item)) {
+      HE_MOTION.lastIndex = 0
+      const swapped = item.replace(HE_MOTION, (match, offset: number) => {
+        const before = item.slice(0, offset)
+        if (PURPOSE_STEMS.some((stem) => before.endsWith(stem))) return match
+        return 'に'
+      })
+      if (swapped !== item) out.push(swapped)
+    }
     HE_MOTION.lastIndex = 0
     if (NI_MOTION.test(item)) {
       NI_MOTION.lastIndex = 0
@@ -356,9 +361,17 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
 
   expand((item) => {
     const out: string[] = []
-    for (const [pattern, replacement] of POLITE_NEG_PAIRS) {
-      if (pattern.test(item)) out.push(item.replace(pattern, replacement))
-      pattern.lastIndex = 0
+    for (const group of POLITE_NEG_GROUPS) {
+      for (const source of group) {
+        const re = source.endsWith('ありません')
+          ? new RegExp(`${source}(?!でした)`, 'gu')
+          : new RegExp(source, 'gu')
+        if (!re.test(item)) continue
+        re.lastIndex = 0
+        for (const target of group) {
+          if (target !== source) out.push(item.replace(re, target))
+        }
+      }
     }
     return out
   })
@@ -383,7 +396,9 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
 
   expand((item) => {
     const match = TIME_LEAD_WA.exec(item)
-    if (match?.[1] && match[2] && !match[2].includes('は')) return [`${match[1]}${match[2]}`]
+    if (match?.[1] && match[2] && !BOUND_TIME_FOLLOW.test(match[2])) {
+      return [`${match[1]}${match[2]}`]
+    }
     return []
   })
 

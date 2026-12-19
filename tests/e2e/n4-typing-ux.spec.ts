@@ -1,12 +1,17 @@
 import paw17 from '../../content/paw-17.json' with { type: 'json' }
 import paw25 from '../../content/paw-25.json' with { type: 'json' }
 import paw28 from '../../content/paw-28.json' with { type: 'json' }
+import paw36 from '../../content/paw-36.json' with { type: 'json' }
+import paw39 from '../../content/paw-39.json' with { type: 'json' }
 import paw43 from '../../content/paw-43.json' with { type: 'json' }
 import paw49 from '../../content/paw-49.json' with { type: 'json' }
+import paw66 from '../../content/paw-66.json' with { type: 'json' }
 import paw98 from '../../content/paw-98.json' with { type: 'json' }
 import paw100 from '../../content/paw-100.json' with { type: 'json' }
+import paw102 from '../../content/paw-102.json' with { type: 'json' }
 import paw104 from '../../content/paw-104.json' with { type: 'json' }
 import paw105 from '../../content/paw-105.json' with { type: 'json' }
+import paw135 from '../../content/paw-135.json' with { type: 'json' }
 import { CAFE_LESSON } from '../../src/domain/cafe.ts'
 import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
 import { gradeCoursePawWrite, type CoursePawWrite } from '../../src/domain/pawCourse.ts'
@@ -428,6 +433,34 @@ test('paw-25 and paw-43 write grading accept natural variations and wrapping quo
 
   const paw105Jog = findWrite(paw105, 's3-write-2')!
   expect(gradeCoursePawWrite(paw105Jog, '1日おきにジョギングをします')).toBe('correct')
+
+  // Guard partikel tujuan 買い物に, にきまっています, sambungan までに, kata berawalan は (はやく), dan 4 negatif sopan.
+  const paw36Shop = findWrite(paw36, 'purpose-shop-guided')!
+  expect(gradeCoursePawWrite(paw36Shop, 'デパートへ買い物に行きます')).toBe('correct')
+  expect(gradeCoursePawWrite(paw36Shop, 'デパートへ買い物へ行きます')).toBe('pattern')
+
+  const paw135Kima = findWrite(paw135, 's2-write-1')!
+  expect(gradeCoursePawWrite(paw135Kima, 'その話はうそにきまっています')).toBe('correct')
+  expect(gradeCoursePawWrite(paw135Kima, 'その話はうそへきまっています')).toBe('pattern')
+
+  const paw39Made = findWrite(paw39, 'must-return-guided')!
+  expect(gradeCoursePawWrite(paw39Made, '明日までに本を返さなければなりません')).toBe('correct')
+  expect(gradeCoursePawWrite(paw39Made, '明日はまでに本を返さなければなりません')).toBe('pattern')
+
+  const paw66Hayaku = findWrite(paw66, 's2-write-polite')!
+  expect(gradeCoursePawWrite(paw66Hayaku, '明日は早く帰らせていただけませんか')).toBe('correct')
+  expect(gradeCoursePawWrite(paw66Hayaku, '明日ははやく帰らせていただけませんか')).toBe('correct')
+
+  const paw102Wake = findWrite(paw102, 's2-write-1')!
+  for (const politeNeg of [
+    'ブランドのかばんが好きなわけではありません',
+    'ブランドのかばんが好きなわけじゃありません',
+    'ブランドのかばんが好きなわけではないです',
+    'ブランドのかばんが好きなわけじゃないです',
+  ]) {
+    expect(gradeCoursePawWrite(paw102Wake, politeNeg), politeNeg).toBe('correct')
+  }
+  expect(gradeCoursePawWrite(paw102Wake, 'ブランドのかばんが好きなわけじゃない')).toBe('pattern')
 
   for (const good of [
     '明日やたいへ行く？',
