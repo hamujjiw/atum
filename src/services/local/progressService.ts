@@ -1002,7 +1002,7 @@ export const progressService: ProgressService = {
     return outcome
   },
 
-  async saveWord(itemId) {
+  async saveWord(itemId, source = 'letter') {
     const now = Date.now()
     const state = store.getState()
     store.replace({
@@ -1011,13 +1011,13 @@ export const progressService: ProgressService = {
         ...state.srs,
         items: {
           ...state.srs.items,
-          [itemId]: { ...markDue(state.srs.items, itemId, now), savedFrom: 'letter' },
+          [itemId]: { ...markDue(state.srs.items, itemId, now), savedFrom: source },
         },
         ...(state.srs.words?.[itemId]
           ? {
               words: {
                 ...state.srs.words,
-                [itemId]: markDue(state.srs.words, itemId, now),
+                [itemId]: { ...markDue(state.srs.words, itemId, now), savedFrom: source },
               },
             }
           : {}),

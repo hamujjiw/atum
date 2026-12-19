@@ -168,11 +168,15 @@ export function TypeExercise({
     <>
       {question.speakerLine ? (
         <Utterance title={title} text={question.speakerLine} />
-      ) : question.prompt.hint ? (
+      ) : question.prompt.hint || question.prompt.startsWith ? (
         <div className={styles.headText}>
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.muted} id={`${id}-hint`}>
-            {question.prompt.hint}
+            {question.prompt.hint ?? (
+              <>
+                {t.questions.L07StartsWith} <Jp>{`${question.prompt.startsWith}…`}</Jp>
+              </>
+            )}
           </p>
         </div>
       ) : (
@@ -214,7 +218,9 @@ export function TypeExercise({
               lang="ja"
               aria-label={question.instruction}
               aria-describedby={
-                question.prompt.hint && !question.speakerLine ? `${id}-hint` : undefined
+                (question.prompt.hint || question.prompt.startsWith) && !question.speakerLine
+                  ? `${id}-hint`
+                  : undefined
               }
               value={value}
               placeholder={t.questions.typePlaceholder}

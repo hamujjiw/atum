@@ -124,7 +124,8 @@ export interface OrderQuestion extends QuestionBase {
 
 export interface TypeQuestion extends QuestionBase {
   type: 'L07'
-  prompt: { id: string; hint?: string }
+  /** `startsWith`: awal bacaan kana, membedakan kata yang artinya sama dengan kata lain. */
+  prompt: { id: string; hint?: string; startsWith?: string }
   speakerLine?: string
   audioText?: string
   accept: string[]

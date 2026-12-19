@@ -23,7 +23,7 @@ import type { BuyResult, Closet } from '@/domain/closet'
 import type { SetId } from '@/domain/costume'
 import type { SeasonalEventId } from '@/domain/seasonalEvent'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
-import type { SrsItem } from '@/domain/srs'
+import type { SavedFrom, SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
 import type { FeedPromptState } from '@/domain/feedAtum'
 import type { FeedbackAskState } from '@/domain/feedback'
@@ -469,8 +469,8 @@ export interface ProgressService {
   openLetter(letterId: string): Promise<void>
   /** Surat selesai dibaca: XP, target harian, nilai soal paham, dan waktu baca di `progress.lessons[<id surat>]`. */
   completeLetter(result: LetterResult): Promise<Outcome>
-  /** Simpan kata dari surat: butirnya jatuh tempo sekarang di SRS. */
-  saveWord(itemId: string): Promise<void>
+  /** Simpan kata dari surat atau latihan soal: butirnya jatuh tempo sekarang di SRS. */
+  saveWord(itemId: string, source?: SavedFrom): Promise<void>
   /** Membatalkan Simpan selama surat masih terbuka: butir kembali ke keadaan sebelumnya (null berarti dihapus). */
   restoreWord(itemId: string, previous: SrsItem | null, previousWord: SrsItem | null): Promise<void>
   updateSettings(settings: Partial<Settings>): Promise<void>
