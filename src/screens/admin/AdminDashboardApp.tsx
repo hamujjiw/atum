@@ -17,6 +17,7 @@ import { HealthSection } from './sections/HealthSection'
 import { LatsolSection } from './sections/LatsolSection'
 import { LoginSection } from './sections/LoginSection'
 import { OverviewSection } from './sections/OverviewSection'
+import { PollSection } from './sections/PollSection'
 import { ProgressSection } from './sections/ProgressSection'
 import { SaweriaSection } from './sections/SaweriaSection'
 
@@ -83,6 +84,7 @@ export default function AdminDashboardApp() {
               { path: 'latsol', element: <LatsolSection /> },
               { path: 'saweria', element: <SaweriaSection /> },
               { path: 'buku-paw', element: <BukuPawSection /> },
+              { path: 'polling', element: <PollSection /> },
               { path: 'kesehatan', element: <HealthSection /> },
               { path: '*', element: <Navigate to="/" replace /> },
             ],

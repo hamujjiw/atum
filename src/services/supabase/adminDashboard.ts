@@ -12,6 +12,7 @@ import type {
   LatsolData,
   LoginsData,
   OverviewData,
+  PollData,
   ProgressData,
   SaweriaData,
   TableQuery,
@@ -191,6 +192,21 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
       const { data, error } = await supabase.rpc('admin_dash_buku_paw', { p_days: days })
       if (error || !data) throw error ?? new Error('Data Buku Paw tidak tersedia')
       return data as unknown as BukuPawData
+    },
+
+    async getPoll(slug: string): Promise<PollData> {
+      const { data, error } = await supabase.rpc('admin_dash_poll', { p_slug: slug })
+      if (error || !data) throw error ?? new Error('Data polling tidak tersedia')
+      return data as unknown as PollData
+    },
+
+    async setPollWindow(slug: string, startsAt: string | null, endsAt: string | null) {
+      const { error } = await supabase.rpc('admin_set_poll_window', {
+        p_slug: slug,
+        p_starts_at: startsAt,
+        p_ends_at: endsAt,
+      })
+      if (error) throw error
     },
 
     async getHealth(query: TableQuery): Promise<HealthData> {

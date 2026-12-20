@@ -27,6 +27,7 @@ import type { SavedFrom, SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
 import type { FeedPromptState } from '@/domain/feedAtum'
 import type { FeedbackAskState } from '@/domain/feedback'
+import type { PollAnswer } from '@/domain/poll'
 
 export type { ProgressDoc } from '@/domain/progressModel'
 export type { Reason } from '@/domain/focus'
@@ -403,6 +404,20 @@ export interface FeedbackItem {
 export interface FeedbackPage {
   items: FeedbackItem[]
   hasMore: boolean
+}
+
+/** Polling sekali isi untuk akun yang masuk (keputusan pemilik, 20 Desember 2026). */
+export interface PollService {
+  /** Jawaban dikirim ke Supabase; tanpa itu (dev, pratinjau) akun simulasi dipakai. */
+  readonly cloud: boolean
+  /** Polling buka dan akun ini belum menjawab (jam server). */
+  pending(account: string): Promise<boolean>
+  /** Mengirim jawaban; gagal disimpan di perangkat dan dicoba lagi lewat `retry`. */
+  submit(account: string, answer: PollAnswer): Promise<'ok' | 'failed'>
+  /** Mengirim ulang jawaban yang tertunda. */
+  retry(account: string): Promise<void>
+  /** Sudah menjawab dari perangkat ini. */
+  answered(account: string): boolean
 }
 
 export interface ReportService {

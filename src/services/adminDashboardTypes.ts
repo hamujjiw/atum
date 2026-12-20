@@ -196,6 +196,32 @@ export interface BukuPawData {
   byPaw: BukuPawDownloadRow[]
 }
 
+export interface PollCountRow {
+  question: 'feature' | 'price' | 'chat'
+  option: string
+  level: string
+  count: number
+}
+
+export interface PollTextRow {
+  createdAt: string
+  level: string
+  locale: string
+  kind: 'lainnya' | 'pesan'
+  text: string
+}
+
+export interface PollData {
+  generated: string
+  slug: string
+  startsAt: string | null
+  endsAt: string | null
+  total: number
+  byLevel: Record<string, number>
+  counts: PollCountRow[]
+  texts: PollTextRow[]
+}
+
 export interface HealthErrorRow {
   createdAt: string
   kind: 'error' | 'unhandledrejection' | 'preload' | 'sync'
@@ -247,4 +273,7 @@ export interface AdminDashboardService {
   getSaweria(query: TableQuery): Promise<SaweriaData>
   getBukuPaw(days: DaysRange): Promise<BukuPawData>
   getHealth(query: TableQuery): Promise<HealthData>
+  getPoll(slug: string): Promise<PollData>
+  /** Mengatur jendela buka polling (null menutupnya). */
+  setPollWindow(slug: string, startsAt: string | null, endsAt: string | null): Promise<void>
 }
