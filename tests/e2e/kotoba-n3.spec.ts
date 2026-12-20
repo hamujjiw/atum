@@ -5,6 +5,8 @@ import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 import { canAccessKotobaN3 } from '../../src/domain/kotobaN3Gate.ts'
 import { ticketId } from '../../src/domain/city.ts'
+import latsolN3Json from '../../content/latsol-n3.json' with { type: 'json' }
+import { applyAnswers, newSrsItem } from '../../src/domain/srs.ts'
 
 const SHOTS = process.env.KOTOBA_N3_SHOTS
 const VIEWPORT = { width: 375, height: 660 }
@@ -55,6 +57,26 @@ test('gerbang tunggal canAccessKotobaN3 terbuka mulai Osaka ke atas', () => {
   expect(canAccessKotobaN3(new Set(['fukuoka', 'osaka']))).toBe(true)
   expect(canAccessKotobaN3(new Set(['kyoto']))).toBe(true)
   expect(canAccessKotobaN3(new Set(['nagoya']))).toBe(true)
+})
+
+test('regresi review: Latsol N3 Kotoba N3 bebas pengecoh ambigu dan SRS kata baru mencatat salah pertama', () => {
+  const kosakata = latsolN3Json.pools.kosakata
+  const omakeni = kosakata.find((q) => q.id === 'n3-kn3-pilih-omakeni')
+  expect(omakeni).toBeTruthy()
+  expect(omakeni!.choices).not.toContain('その上')
+  expect(omakeni!.choices).not.toContain('しかも')
+
+  const fairu = kosakata.find((q) => q.id === 'n3-kn3-pilih-fairu')
+  expect(fairu).toBeTruthy()
+  expect(fairu!.choices).not.toContain('データ')
+
+  // Kata baru yang diinisialisasi sebelum applyAnswers mulai di level 1 sambil mencatat ng=1 bila salah.
+  const now = 1_000_000
+  const seeded = { 'kn3-awateru': newSrsItem(now) }
+  const afterMiss = applyAnswers(seeded, [{ itemIds: ['kn3-awateru'], correct: false }], now).items
+  expect(afterMiss['kn3-awateru']).toMatchObject({ lvl: 1, ok: 0, ng: 1 })
+  const afterHit = applyAnswers(seeded, [{ itemIds: ['kn3-awateru'], correct: true }], now).items
+  expect(afterHit['kn3-awateru']).toMatchObject({ lvl: 1, ok: 1, ng: 0 })
 })
 
 test('keadaan terkunci sebelum Osaka tampil ringkas di ID dan EN tanpa luapan horizontal', async ({

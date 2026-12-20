@@ -620,39 +620,24 @@ class Bank:
                                     )
                                     out.append({'id': qid, 'kind': 'tulis', 'text': shown, 'mark': kana,
                                                 'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
-                # 2. Soal isi rumpang konteks (文脈規定) untuk penghubung, adverbia, katakana, dan kata sifat/kerja utuh.
-                if ('pilih', ex_jp) not in used and not KANJI_RE.match(before) and not KANJI_RE.match(after):
-                    # Pilih 3 pengecoh satu tema dan satu kelas kata yang kanjinya juga diajarkan.
-                    peers = [
-                        other for other in words
-                        if other['key'] != key
-                        and other['wordClass'] == word['wordClass']
-                        and other['jp'] != jp
-                        and other['meaning'] != mid
-                        and self.bare(other['jp'])
-                        and not other['jp'].startswith(jp)
-                        and not jp.startswith(other['jp'])
-                        and not _too_similar(mid, other['meaning'])
-                    ]
-                    rng = random.Random(f'kn3-pilih:{key}')
-                    rng.shuffle(peers)
-                    wrong_choices = []
-                    for other in peers:
-                        if all(not _too_similar(other['meaning'], prev['meaning']) for prev in wrong_choices):
-                            wrong_choices.append(other)
-                        if len(wrong_choices) == 3:
-                            break
-                    if len(wrong_choices) == 3:
-                        used.add(('pilih', ex_jp))
-                        qid = f'n3-kn3-pilih-{key}'
-                        blank_text = ex_jp.replace(jp, BLANK, 1)
-                        choices, answer = shuffled([jp, *[o['jp'] for o in wrong_choices]], 0, qid)
-                        why = self.explain(
-                            f'{jp} artinya “{mid}”. Artinya: {ex_id}',
-                            f'{jp} means “{men}”. It means: {ex_en}',
-                        )
-                        out.append({'id': qid, 'kind': 'pilih', 'text': blank_text,
-                                    'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
+                # 2. Soal isi rumpang konteks (文脈規定) terkurasi (n3/kotoba_n3_latsol.py) agar hanya 1 jawaban benar (G44).
+                from n3.kotoba_n3_latsol import CURATED_PILIH
+                curated_wrong = CURATED_PILIH.get(key)
+                if (curated_wrong and ('pilih', ex_jp) not in used
+                        and not KANJI_RE.match(before) and not KANJI_RE.match(after)
+                        and len(curated_wrong) == 3
+                        and all(self.bare(c) and c != jp for c in curated_wrong)
+                        and len(set([jp, *curated_wrong])) == 4):
+                    used.add(('pilih', ex_jp))
+                    qid = f'n3-kn3-pilih-{key}'
+                    blank_text = ex_jp.replace(jp, BLANK, 1)
+                    choices, answer = shuffled([jp, *curated_wrong], 0, qid)
+                    why = self.explain(
+                        f'{jp} artinya “{mid}”. Artinya: {ex_id}',
+                        f'{jp} means “{men}”. It means: {ex_en}',
+                    )
+                    out.append({'id': qid, 'kind': 'pilih', 'text': blank_text,
+                                'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
         return out
 
     def vocab(self, kind, n, word, sentences, used):

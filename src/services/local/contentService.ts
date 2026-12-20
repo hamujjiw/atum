@@ -260,6 +260,15 @@ export function wordReadingOf(word: string): string | undefined {
   return glossary.get(word)?.kana
 }
 
+/**
+ * Mendaftarkan bacaan kata paket malas (seperti Kotoba N3) ke glosarium suara (`kanaOf`) dan tampilan
+ * (`displayGlossary`) tanpa menimpa entri kurikulum inti yang sudah ada.
+ */
+export function registerWordReading(jp: string, gloss: Gloss): void {
+  if (!glossary.has(jp)) glossary.set(jp, gloss)
+  if (!displayGlossary.has(jp)) displayGlossary.set(jp, gloss)
+}
+
 /** Bacaan on dan kun tiap kanji, untuk membagi furigana kelompok kanji per huruf. */
 export const kanjiReadings = kanjiReadingMap(itemList)
 

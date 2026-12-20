@@ -839,13 +839,14 @@ export const progressService: ProgressService = {
   async completeWordSession(result) {
     const now = Date.now()
     const state = store.getState()
-    // Latihan tab Kata memakai kata Paw yang sudah dikenalkan di peta, jadi dicatat di SRS yang sama.
-    // Bila kata masih punya catatan lama di `srs.words` (dibaca `useActiveSrs`), ikut diperbarui agar tidak basi.
-    const items = applyAnswers(state.srs.items, result.answers, now).items
+    // Latihan tab Kata memakai kata Paw atau Kotoba N3. Kata baru diinisialisasi sebelum applyAnswers
+    // supaya salah/benar pertama tetap tercatat di ok/ng sambil mulai dari level 1.
+    const seeded = { ...state.srs.items }
+    for (const id of result.newItemIds) seeded[id] ??= newSrsItem(now)
+    const items = applyAnswers(seeded, result.answers, now).items
     const words = state.srs.words
       ? applyAnswers(state.srs.words, result.answers, now).items
       : undefined
-    for (const id of result.newItemIds) items[id] ??= newSrsItem(now)
     const srs = words ? { ...state.srs, items, words } : { ...state.srs, items }
     const { nextState, outcome } = applyActivity(
       { ...state, srs },

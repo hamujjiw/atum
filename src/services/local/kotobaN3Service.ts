@@ -1,6 +1,6 @@
 import type { Item } from '@/domain/content'
 import { kotobaN3ToItem, type KotobaN3Pack, type KotobaN3Word } from '@/domain/kotobaN3'
-import { displayGlossary, ensureEnDict, translateContentText } from './contentService'
+import { ensureEnDict, registerWordReading, translateContentText } from './contentService'
 
 let cachedPack: KotobaN3Pack | null = null
 let cachedItems: Record<string, Item> | null = null
@@ -33,15 +33,13 @@ function populateCaches(pack: KotobaN3Pack) {
       const item = kotobaN3ToItem(word)
       items[item.id] = item
       byKey.set(word.key, word)
-      // Daftarkan ke kamus tampilan agar HintText di Ulangan/Daftar Kata menampilkan furigana G45.
-      if (!displayGlossary.has(word.jp)) {
-        displayGlossary.set(word.jp, {
-          romaji: '',
-          meaning: word.meaning,
-          id: word.id,
-          ...(word.kana && word.kana !== word.jp ? { kana: word.kana } : {}),
-        })
-      }
+      // Daftarkan ke glosarium suara (kanaOf) dan tampilan (displayGlossary) agar soal pasangkan & HintText memakai klip Azure + furigana G45.
+      registerWordReading(word.jp, {
+        romaji: '',
+        meaning: word.meaning,
+        id: word.id,
+        ...(word.kana && word.kana !== word.jp ? { kana: word.kana } : {}),
+      })
     }
   }
   cachedPack = pack
