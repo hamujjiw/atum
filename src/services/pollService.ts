@@ -30,7 +30,8 @@ function write(key: string, value: string | null) {
   }
 }
 
-type InsertResult = 'ok' | 'closed' | 'failed'
+/** `dup`: akun ini sudah punya jawaban di server, dari perangkat lain atau kiriman sebelumnya yang balasannya hilang. */
+type InsertResult = 'ok' | 'dup' | 'closed' | 'failed'
 
 async function insert(answer: PollAnswer, locale: string): Promise<InsertResult> {
   if (!supabase) return 'ok'
@@ -47,8 +48,8 @@ async function insert(answer: PollAnswer, locale: string): Promise<InsertResult>
     locale,
     app_version: __APP_VERSION__.slice(0, 20),
   })
-  // 23505: jawaban akun ini sudah ada (misalnya dari perangkat lain), anggap selesai.
-  if (!error || error.code === '23505') return 'ok'
+  if (!error) return 'ok'
+  if (error.code === '23505') return 'dup'
   // 42501: kebijakan baris menolak. Kalau jendela polling sudah tutup, dicoba lagi pun tetap ditolak; selain itu
   // (misalnya lencana kana belum tersinkron ke server) jawaban disimpan untuk dicoba lagi.
   if (error.code === '42501') {
@@ -56,6 +57,20 @@ async function insert(answer: PollAnswer, locale: string): Promise<InsertResult>
     if (data === false) return 'closed'
   }
   return 'failed'
+}
+
+/** Koban polling, sekali per akun lewat kunci klaim (ikut tersinkron), di luar batas harian. */
+function claimReward() {
+  const state = store.getState()
+  const user = state.user
+  if (!user) return 0
+  const { closet, gained } = awardKoban(
+    user.closet ?? emptyCloset(CLOSET_VERSION),
+    [{ key: `polling:${POLL_SLUG}`, amount: POLL_KOBAN, daily: false }],
+    localDate(Date.now()),
+  )
+  if (closet !== user.closet) store.replace({ ...state, user: { ...user, closet } })
+  return gained
 }
 
 export const pollService: PollService = {
@@ -81,37 +96,27 @@ export const pollService: PollService = {
       write(doneKey(account), '1')
       write(queueKey(account), null)
     }
-    return result
-  },
-
-  claimReward() {
-    const state = store.getState()
-    const user = state.user
-    if (!user) return 0
-    const { closet, gained } = awardKoban(
-      user.closet ?? emptyCloset(CLOSET_VERSION),
-      [{ key: `polling:${POLL_SLUG}`, amount: POLL_KOBAN, daily: false }],
-      localDate(Date.now()),
-    )
-    if (closet !== user.closet) store.replace({ ...state, user: { ...user, closet } })
-    return gained
+    // Jawaban yang sudah ada dari perangkat lain tidak diberi hadiah lagi: hadiahnya ikut dari perangkat itu.
+    if (result === 'ok') return { status: 'ok', reward: claimReward() }
+    return { status: result === 'dup' ? 'ok' : result, reward: 0 }
   },
 
   async retry(account) {
     const saved = read(queueKey(account))
-    if (!saved) return null
+    if (!saved) return 0
     let payload: { answer: PollAnswer; locale: string }
     try {
       payload = JSON.parse(saved) as { answer: PollAnswer; locale: string }
     } catch {
       write(queueKey(account), null)
-      return null
+      return 0
     }
     const result = await insert(payload.answer, payload.locale).catch((): InsertResult => 'failed')
-    if (result !== 'failed') {
-      write(doneKey(account), '1')
-      write(queueKey(account), null)
-    }
-    return result
+    if (result === 'failed') return 0
+    write(doneKey(account), '1')
+    write(queueKey(account), null)
+    // Antrean berarti perangkat ini mengirim saat polling buka. `dup` biasanya kiriman sendiri yang sudah
+    // tersimpan tapi balasannya hilang, dan `closed` bisa jadi kiriman yang tersimpan sebelum polling tutup.
+    return claimReward()
   },
 }

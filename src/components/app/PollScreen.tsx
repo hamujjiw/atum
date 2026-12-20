@@ -54,7 +54,7 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
     if (!feature || !price || !chat || sending) return
     setSending(true)
     const context = pollContext(progress)
-    const result = await pollService.submit(account, {
+    const { status, reward: gained } = await pollService.submit(account, {
       feature,
       featureOther: other,
       price,
@@ -63,8 +63,8 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
       ...context,
       streak: user ? displayStreak(user.stats, localDate()) : 0,
     })
-    if (result === 'ok') setReward(pollService.claimReward())
-    setClosed(result === 'closed')
+    setReward(gained)
+    setClosed(status === 'closed')
     setStep('thanks')
   }
 
