@@ -333,12 +333,17 @@ const GRAMMAR_KANJI_RULES: readonly {
 const SYNONYM_RULES: readonly { test: RegExp; skip?: RegExp; pattern: RegExp; replace: string }[] =
   [
     // お店 sama sopannya dengan 店 di kalimat です/ます.
-    { test: /みせ|店/u, skip: /お\(\?:みせ|お店|おみせ/u, pattern: /お(店|みせ)/gu, replace: '$1' },
+    {
+      test: /みせ|店/u,
+      skip: /お\(\?:みせ|お店|おみせ/u,
+      pattern: /お(店|みせ)(?=[はがをにでもへのやと]|$)/gu,
+      replace: '$1',
+    },
     // 大好き = とても好き; すごく/とっても = とても.
     { test: /とても/u, pattern: /(?:だいすき|大好き)/gu, replace: 'とてもすき' },
     {
       test: /とても/u,
-      pattern: /(?:すごく|とっても)(?=[\p{Script=Han}\p{Script=Hiragana}])/gu,
+      pattern: /(?:すごく|凄く|とっても)(?=[\p{Script=Han}\p{Script=Hiragana}])/gu,
       replace: 'とても',
     },
     { test: /もみじ/u, pattern: /紅葉(?=饅頭|まんじゅう)/gu, replace: 'もみじ' },

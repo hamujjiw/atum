@@ -334,6 +334,7 @@ test('soal tulis menerima padanan wajar: お店, 大好き, すごく, 紅葉饅
     'もみじまんじゅうがだいすきです',
     '私はもみじまんじゅうが大好きです。',
     'もみじまんじゅうがすごくすきです',
+    'もみじまんじゅうが凄く好きです',
     '紅葉饅頭がとても好きです',
   ])
     expect(gradeCoursePawWrite(suki, text), text).toBe('correct')
@@ -343,4 +344,11 @@ test('soal tulis menerima padanan wajar: お店, 大好き, すごく, 紅葉饅
     expect(gradeCoursePawWrite(neg, text), text).toBe('correct')
   for (const text of ['この店はあまり高くないです', 'この店は安いです', 'このおみせはたかいです'])
     expect(gradeCoursePawWrite(neg, text), text).not.toBe('correct')
+  const manager = pawCourse
+    .find(({ id }) => id === 'paw-65')!
+    .steps.flatMap((step) => step.exercises)
+    .find((q) => q.key === 'palm-write-b2')!
+  if (manager.kind !== 'write') throw new Error('bukan soal tulis')
+  expect(gradeCoursePawWrite(manager, '店長はスタッフにお店をそうじさせます')).toBe('correct')
+  expect(gradeCoursePawWrite(manager, 'お店長はスタッフに店をそうじさせます')).not.toBe('correct')
 })
