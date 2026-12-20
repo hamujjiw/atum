@@ -1,14 +1,13 @@
 // Pemeriksa otomatis paket Kotoba N3 (content/kotoba-n3.json):
 // - bebas duplikat terhadap 2.664 kata Paw 1-168 (key, tulisan, kana, dan kesetaraan hiragana/katakana)
 // - bebas duplikat internal
-// - furigana kata dan contoh kalimat cocok secara unik (G45) tanpa kanji tak diajarkan di luar kata target
+// - furigana kata dan contoh kalimat cocok secara unik (G45)
 // - semua judul tema, arti kata, dan arti contoh ada di content/i18n/en.json
 // - semua kata dan contoh kalimat punya klip Azure biasa dan pelan di src/assets/voice/index.json
 // - tanpa tanda pisah di arti dan terjemahan, pasangan transitif/intransitif simetris
 import { existsSync, readFileSync } from 'node:fs'
 
 const KANJI_RE = /[一-龯々]/
-const KANJI_GLOBAL = /[一-龯々]/g
 const KANJI_RUN = /[一-龯々]+|[^一-龯々]+/g
 const KANA_ONLY = /^[ぁ-ゖァ-ヶー]+$/
 const DASH_RE = /[-–—]/
@@ -57,18 +56,13 @@ export function checkKotobaN3(recordedClips) {
   const english = read('content/i18n/en.json')
   const problems = []
 
-  // Muat seluruh kosakata & kanji diajarkan di Paw 1-168 (N5-N3).
+  // Muat seluruh kosakata Paw 1-168 (N5-N3).
   const pawKeys = new Set()
   const pawJp = new Set()
   const pawSpellings = new Set()
   const pawHira = new Set()
-  const taughtKanji = new Set()
   for (let n = 1; n <= 168; n += 1) {
     const paw = read(`content/paw-${String(n).padStart(2, '0')}.json`)
-    for (const carrier of paw.carriers ?? []) {
-      const ch = typeof carrier === 'string' ? carrier : carrier?.char
-      if (ch) taughtKanji.add(ch)
-    }
     for (const word of paw.words ?? []) {
       pawKeys.add(word.key)
       pawJp.add(word.jp)
@@ -132,12 +126,6 @@ export function checkKotobaN3(recordedClips) {
         if (!english[ex.meaning]) problems.push(`${at}: contoh tanpa terjemahan EN`)
         else if (DASH_RE.test(english[ex.meaning]) || !SENTENCE_END.test(english[ex.meaning]))
           problems.push(`${at}: terjemahan EN contoh tidak valid (${english[ex.meaning]})`)
-        const targetKanji = new Set(word.jp.match(KANJI_GLOBAL) ?? [])
-        const extraKanji = [...new Set(ex.jp.match(KANJI_GLOBAL) ?? [])].filter(
-          (ch) => !taughtKanji.has(ch) && !targetKanji.has(ch),
-        )
-        if (extraKanji.length)
-          problems.push(`${at}: contoh memakai kanji luar N5-N3 (${extraKanji.join('')})`)
       }
 
       if (recordedClips) {

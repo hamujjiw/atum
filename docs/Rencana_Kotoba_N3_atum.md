@@ -1,6 +1,6 @@
 # Rencana Penambahan Kotoba N3 atum
 
-Status: **keputusan pemilik final (20 Desember 2026) — Gelombang 1 (400 kata) siap review, Gelombang 2 (400 kata) menunggu Gelombang 1 digabung.**
+Status: **keputusan pemilik final (20 Desember 2026) — Gelombang 1 (400 kata) sudah digabung, Gelombang 2 (400 kata, total 800 kata) siap review.**
 
 Dokumen ini memetakan kekurangan kosakata JLPT N3 pada kurikulum aktif (`paw-01` sampai `paw-168`), menghitung kapasitas ruang kosong G10 di Paw N3, membandingkan jalur penambahan alternatif (Tab Kata, Ulangan/SRS, dan Latihan Soal), lalu memberi rekomendasi bertahap yang tidak merusak progres pengguna maupun batas muatan awal (`check:load`).
 
@@ -147,5 +147,5 @@ Keputusan pemilik (20 Desember 2026):
 
 | Gelombang | Branch | Cakupan | Jumlah kata | Status |
 | --- | --- | --- | ---: | --- |
-| **Gelombang 1** | `feat/kotoba-n3-gelombang-1` | 14 tema: penghubung wacana (30), keterangan waktu (30), keterangan cara (30), katakana kerja (30), katakana harian (30), katakana media (30), kata kerja gerak (28), kata kerja pikiran (28), kata kerja keseharian (26), pasangan transitif/intransitif 1 (24), pasangan transitif/intransitif 2 (24), kata sifat い perasaan (30), kata sifat い sifat & keadaan (30), kata sifat な sikap & keadaan (30); plus +116 soal kosakata Latsol N3 terkurasi dan klip suara Azure penuh (`kotoba-n3`) | **400** | **Selesai (menunggu review & merge pemilik)** |
-| **Gelombang 2** | `feat/kotoba-n3-gelombang-2` | Kata benda sosial, kerja, berita & layanan, plus sisa kategori N3 hingga total 800 kata tambahan | **400** | **Menunggu Gelombang 1 digabung** |
+| **Gelombang 1** | `feat/kotoba-n3-gelombang-1` | 14 tema: penghubung wacana (30), keterangan waktu (30), keterangan cara (30), katakana kerja (30), katakana harian (30), katakana media (30), kata kerja gerak (28), kata kerja pikiran (28), kata kerja keseharian (26), pasangan transitif/intransitif 1 (24), pasangan transitif/intransitif 2 (24), kata sifat い perasaan (30), kata sifat い sifat & keadaan (30), kata sifat な sikap & keadaan (30); plus soal kosakata Latsol N3 terkurasi dan klip suara Azure penuh (`kotoba-n3`) | **400** | **Sudah digabung (PR #423)** |
+| **Gelombang 2** | `feat/kotoba-n3-gelombang-2` | 14 tema: masyarakat & berita (30), kerja/kantor/bisnis (30), layanan & prosedur (30), kehidupan/rumah/kesehatan (30), hubungan & komunikasi (28), belajar/ilmu/informasi (28), alam/tempat/transportasi (28), waktu/urutan/ukuran (28), konsep/tujuan/keadaan (28), kata kerja sosial & layanan (30), kata kerja proses & perubahan (28), kata sifat N3 lanjutan (28), keterangan & ungkapan N3 (26), katakana teknologi & gaya hidup (28); plus perapian terjemahan & kanji G45 gelombang 1, soal Latsol N3 terkurasi, dan klip suara Azure penuh | **400** *(total 800)* | **Selesai (siap review & merge pemilik)** |

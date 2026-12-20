@@ -8,7 +8,7 @@ import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
 import { flashAvailable } from '@/domain/flash'
 import { hasKanji } from '@/domain/hints'
 import { canAccessKotobaN3 } from '@/domain/kotobaN3Gate'
-import { KOTOBA_N3_WAVE1_TOTAL, countLearnedKotobaN3 } from '@/domain/kotobaN3'
+import { KOTOBA_N3_TOTAL, countLearnedKotobaN3 } from '@/domain/kotobaN3'
 import {
   pawWordCount,
   pawWordSections,
@@ -163,7 +163,7 @@ export function WordBoard() {
                     <span className={styles.n3Badge}>{t.words.n3Badge}</span>
                   </span>
                   <span className={styles.n3Sub}>
-                    {t.words.n3EntryCount(n3Learned, KOTOBA_N3_WAVE1_TOTAL)}
+                    {t.words.n3EntryCount(n3Learned, KOTOBA_N3_TOTAL)}
                   </span>
                 </span>
                 <Icon name="chevronRight" size={20} className={styles.n3Arrow} />

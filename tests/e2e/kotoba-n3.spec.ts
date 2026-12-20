@@ -61,14 +61,18 @@ test('gerbang tunggal canAccessKotobaN3 terbuka mulai Osaka ke atas', () => {
 
 test('regresi review: Latsol N3 Kotoba N3 bebas pengecoh ambigu dan SRS kata baru mencatat salah pertama', () => {
   const kosakata = latsolN3Json.pools.kosakata
-  const omakeni = kosakata.find((q) => q.id === 'n3-kn3-pilih-omakeni')
-  expect(omakeni).toBeTruthy()
-  expect(omakeni!.choices).not.toContain('その上')
-  expect(omakeni!.choices).not.toContain('しかも')
+  const sonoue = kosakata.find((q) => q.id === 'n3-kn3-pilih-sonoue')
+  expect(sonoue).toBeTruthy()
+  expect(sonoue!.choices).not.toContain('おまけに')
+  expect(sonoue!.choices).not.toContain('しかも')
 
-  const fairu = kosakata.find((q) => q.id === 'n3-kn3-pilih-fairu')
-  expect(fairu).toBeTruthy()
-  expect(fairu!.choices).not.toContain('データ')
+  const kiji = kosakata.find((q) => q.id === 'n3-kn3-pilih-kiji')
+  expect(kiji).toBeTruthy()
+  expect(kiji!.choices).toContain('記事')
+
+  const gurafu = kosakata.find((q) => q.id === 'n3-kn3-pilih-gurafu')
+  expect(gurafu).toBeTruthy()
+  expect(gurafu!.choices).toContain('グラフ')
 
   // Kata baru yang diinisialisasi sebelum applyAnswers mulai di level 1 sambil mencatat ng=1 bila salah.
   const now = 1_000_000
@@ -120,14 +124,16 @@ test('terbuka di Osaka: daftar tema, isi tema, kartu kata bercontoh + furigana, 
   await page.goto('/kata')
   const entry = page.getByRole('button', { name: /Kotoba N3/ })
   await expect(entry).toBeVisible()
-  await expect(entry).toContainText('4/400')
+  await expect(entry).toContainText('4/800')
   await entry.click()
 
   // 2. Daftar tema (/kata/n3)
   await expect(page).toHaveURL(/\/kata\/n3$/)
   await expect(page.getByRole('heading', { name: 'Kotoba N3' })).toBeVisible()
-  await expect(page.getByText('4 dari 400 kata dipelajari')).toBeVisible()
+  await expect(page.getByText('4 dari 800 kata dipelajari')).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Kata benda' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Penghubung Wacana/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Masyarakat & Berita/ })).toBeVisible()
   await expect(
     page.getByRole('button', { name: /Pasangan Transitif & Intransitif 1/ }),
   ).toBeVisible()
@@ -178,8 +184,10 @@ test('tampilan EN: daftar tema, isi tema, dan kartu kata terjemahan Inggris penu
 
   await page.goto('/kata/n3')
   await expect(page.getByRole('heading', { name: 'N3 Vocabulary' })).toBeVisible()
-  await expect(page.getByText('1 of 400 words learned')).toBeVisible()
+  await expect(page.getByText('1 of 800 words learned')).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Nouns' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Discourse Connectors/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Society & News/ })).toBeVisible()
   await expectNoHorizontalScroll(page)
   await maybeShot(page, 'kotoba-n3-hub-en')
 
