@@ -3,7 +3,7 @@
 import { Mp3Encoder } from '@breezystack/lamejs'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { midMarks, needsKatakanaHaHe } from './shared.mjs'
+import { midMarks, sentInKatakana } from './shared.mjs'
 
 export const RATE = 24000
 const KBPS = 40
@@ -95,7 +95,7 @@ export function writePacks(texts, clipHash, speaker) {
     packs.set(id, pack)
     clips[entry.key] = [id, pack.size, data.length]
     if (midMarks(entry).length) paused.push(entry.key)
-    if (needsKatakanaHaHe(entry)) katakana.push(entry.key)
+    if (sentInKatakana(entry)) katakana.push(entry.key)
     pack.chunks.push(data)
     pack.size += data.length
   }
@@ -139,8 +139,9 @@ export function fillCacheFromPacks(texts, clipHash) {
     if (!at || existsSync(target)) continue
     // Klip bertanda baca di tengah hanya cocok kalau paketnya dibuat dengan jeda eksplisit (daftar `paused`).
     if (midMarks(entry).length && !withPauses.has(entry.key)) continue
-    // Klip kata は/へ yang direkam dari hiragana terbaca "wa"/"e"; hanya salin yang sudah direkam dari Katakana.
-    if (needsKatakanaHaHe(entry) && !inKatakana.has(entry.key)) continue
+    // Klip kata は/へ yang direkam dari hiragana terbaca "wa"/"e" (atau partikelnya terbaca "ha"); hanya salin
+    // yang sudah direkam dari Katakana.
+    if (sentInKatakana(entry) && !inKatakana.has(entry.key)) continue
     const [pack, offset, length] = at
     if (!packs.has(pack)) {
       const path = join(OUT, `voice-${pack}.bin`)
