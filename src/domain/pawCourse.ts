@@ -329,6 +329,20 @@ const GRAMMAR_KANJI_RULES: readonly {
   { marker: 'てお', pattern: /て置(?=[きくいけこ])/gu, replace: 'てお' },
   { marker: 'でお', pattern: /で置(?=[きくいけこ])/gu, replace: 'でお' },
 ]
+/** Kata yang setara makna: berlaku bila jawaban soal memuat `test` tapi tidak memuat `skip`. */
+const SYNONYM_RULES: readonly { test: RegExp; skip?: RegExp; pattern: RegExp; replace: string }[] =
+  [
+    // お店 sama sopannya dengan 店 di kalimat です/ます.
+    { test: /みせ|店/u, skip: /お\(\?:みせ|お店|おみせ/u, pattern: /お(店|みせ)/gu, replace: '$1' },
+    // 大好き = とても好き; すごく/とっても = とても.
+    { test: /とても/u, pattern: /(?:だいすき|大好き)/gu, replace: 'とてもすき' },
+    {
+      test: /とても/u,
+      pattern: /(?:すごく|とっても)(?=[\p{Script=Han}\p{Script=Hiragana}])/gu,
+      replace: 'とても',
+    },
+    { test: /もみじ/u, pattern: /紅葉(?=饅頭|まんじゅう)/gu, replace: 'もみじ' },
+  ]
 const FIRST_PERSON_PREFIX = /^(?:わたし|私|ぼく|僕)は(.+)$/u
 const TIME_TOKEN =
   '(?:きょう|今日|あした|明日|きのう|昨日|こんしゅう|今週|らいしゅう|来週|せんしゅう|先週|まいにち|毎日|まいあさ|毎朝|まいばん|毎晩|らいねん|来年|きょねん|去年|ことし|今年)'
@@ -361,6 +375,11 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
   let seed = text.replace(/下さい/gu, 'ください')
   for (const rule of GRAMMAR_KANJI_RULES) {
     if (rule.test ? rule.test.test(acceptJoined) : acceptJoined.includes(rule.marker)) {
+      seed = seed.replace(rule.pattern, rule.replace)
+    }
+  }
+  for (const rule of SYNONYM_RULES) {
+    if (rule.test.test(acceptJoined) && !rule.skip?.test(acceptJoined)) {
       seed = seed.replace(rule.pattern, rule.replace)
     }
   }
