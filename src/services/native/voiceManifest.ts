@@ -1,7 +1,7 @@
 import type { VoiceBucketModule } from 'virtual:atum-voice-loader'
 import type { VoiceBucket } from '@/domain/voiceBuckets'
 import { remoteAssetUrl } from '../platform'
-import { nativeFetchBytes } from './http'
+import { nativeFetchJson } from './http'
 
 interface VoiceManifest {
   version: number
@@ -41,11 +41,7 @@ async function fetchManifest(forceRefresh = false): Promise<VoiceManifest | null
         const base = remoteAssetUrl('/voice-manifest.json', 'voice')
         if (!/^https?:\/\//i.test(base)) return null
         const url = forceRefresh ? `${base}?_=${Date.now()}` : base
-        const res = await nativeFetchBytes(url, { 'Cache-Control': 'no-cache' })
-        const contentType = (res.headers.get('content-type') ?? '').toLowerCase()
-        if (!res.ok || contentType.includes('text/html')) return null
-        const text = new TextDecoder().decode(await res.arrayBuffer())
-        const parsed = JSON.parse(text) as VoiceManifest
+        const parsed = await nativeFetchJson<VoiceManifest>(url, { 'Cache-Control': 'no-cache' })
         if (
           parsed &&
           parsed.version === 1 &&
@@ -92,15 +88,14 @@ export async function loadRemoteVoiceBucket(
   }
 
   try {
-    const res = await nativeFetchBytes(fullUrl)
-    const contentType = (res.headers.get('content-type') ?? '').toLowerCase()
-    if (!res.ok || contentType.includes('text/html')) return null
-    const text = new TextDecoder().decode(await res.arrayBuffer())
-    const parsed: unknown = JSON.parse(text)
+    const parsed = await nativeFetchJson<unknown>(fullUrl)
     if (!isVoiceBucketModule(parsed)) return null
     if (cache) {
       void cache
-        .put(fullUrl, new Response(text, { headers: { 'Content-Type': 'application/json' } }))
+        .put(
+          fullUrl,
+          new Response(JSON.stringify(parsed), { headers: { 'Content-Type': 'application/json' } }),
+        )
         .catch(() => undefined)
     }
     return parsed

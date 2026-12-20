@@ -72,3 +72,29 @@ export async function nativeFetchBytes(
     },
   }
 }
+
+/**
+ * Ambil JSON jarak jauh lewat HTTP native Capacitor (`responseType: 'json'`).
+ * Menangani respons yang sudah diparse otomatis oleh Capacitor (`application/json`) maupun teks JSON mentah.
+ */
+export async function nativeFetchJson<T>(
+  url: string,
+  headers?: Record<string, string>,
+): Promise<T | null> {
+  const res = await CapacitorHttp.get({
+    url,
+    headers,
+    responseType: 'json',
+  })
+  if (res.status < 200 || res.status >= 300) return null
+  const contentType = (headerLookup(res.headers).get('content-type') ?? '').toLowerCase()
+  if (contentType.includes('text/html')) return null
+  const data: unknown = res.data
+  if (typeof data === 'string') {
+    return JSON.parse(data) as T
+  }
+  if (data !== null && typeof data === 'object') {
+    return data as T
+  }
+  return null
+}
