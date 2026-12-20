@@ -53,7 +53,7 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
   const send = async () => {
     if (!feature || !price || !chat || sending) return
     setSending(true)
-    const context = pollContext(progress)
+    const context = pollContext(progress, user?.badges['penakluk-kana'] !== undefined)
     const { status, reward: gained } = await pollService.submit(account, {
       feature,
       featureOther: other,
