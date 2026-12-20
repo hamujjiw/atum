@@ -28,7 +28,7 @@ await page.pdf({
   displayHeaderFooter: true,
   headerTemplate: '<span></span>',
   // Templat kaki halaman Playwright tidak membaca CSS halaman, jadi warnanya ditulis langsung (abu-abu sumi-3).
-  footerTemplate: `<div style="width:100%;font-size:7px;color:#6b7280;font-family:sans-serif;padding:0 15mm;display:flex;justify-content:space-between"><span>atum · Buku Paw · Paw ${number}</span><span class="pageNumber"></span></div>`,
+  footerTemplate: `<div style="width:100%;font-size:7px;color:#6b7280;font-family:sans-serif;padding:0 15mm;display:flex;justify-content:space-between"><span>atum, Buku Paw ${number}</span><span class="pageNumber"></span></div>`,
 })
 await browser.close()
 let pages = 0
