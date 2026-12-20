@@ -94,7 +94,7 @@ async function worker() {
         preferCSSPageSize: true,
         displayHeaderFooter: true,
         headerTemplate: '<span></span>',
-        footerTemplate: `<div style="width:100%;font-size:7px;color:#6b7280;font-family:sans-serif;padding:0 15mm;display:flex;justify-content:space-between"><span>atum · Buku Paw · Paw ${number}</span><span class="pageNumber"></span></div>`,
+        footerTemplate: `<div style="width:100%;font-size:7px;color:#6b7280;font-family:sans-serif;padding:0 15mm;display:flex;justify-content:space-between"><span>atum, Buku Paw ${number}</span><span class="pageNumber"></span></div>`,
       })
 
       const doc = await PDFDocument.load(readFileSync(target))
