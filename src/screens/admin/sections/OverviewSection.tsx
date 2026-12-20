@@ -79,6 +79,12 @@ export function OverviewSection() {
   }
 
   const { d1, d7, d30 } = data.retention
+  // Titik terakhir deret adalah hari ini yang belum selesai, jadi rata-rata hanya memakai hari penuh.
+  const today = data.dailySeries.at(-1)
+  const fullDays = data.dailySeries.slice(0, -1).slice(-7)
+  const avgActive = fullDays.length
+    ? Math.round(fullDays.reduce((sum, point) => sum + point.active, 0) / fullDays.length)
+    : data.dau
 
   return (
     <>
@@ -102,11 +108,20 @@ export function OverviewSection() {
               featured: true,
             },
             {
-              label: 'Aktif harian (DAU)',
-              value: fmtNum(data.dau),
+              label: 'Aktif hari ini',
+              value: fmtNum(today?.active ?? data.dau),
               sub: `WAU ${fmtNum(data.wau)}, MAU ${fmtNum(data.mau)}`,
               icon: 'flame',
               tone: 'streak',
+            },
+            {
+              label: 'Rata-rata aktif',
+              value: fmtNum(avgActive),
+              sub: fullDays.length
+                ? `Per hari, ${fullDays.length} hari terakhir`
+                : 'Belum ada hari penuh',
+              icon: 'clock',
+              tone: 'accent',
             },
             {
               label: 'Pendaftar baru',
@@ -117,16 +132,9 @@ export function OverviewSection() {
             {
               label: 'Retensi D1',
               value: fmtRatioPct(d1.returned, d1.eligible),
-              sub: `${fmtNum(d1.returned)} / ${fmtNum(d1.eligible)}`,
+              sub: `D7 ${fmtRatioPct(d7.returned, d7.eligible)}, D30 ${fmtRatioPct(d30.returned, d30.eligible)}`,
               icon: 'check',
               tone: 'success',
-            },
-            {
-              label: 'Retensi D7 / D30',
-              value: fmtRatioPct(d7.returned, d7.eligible),
-              sub: `D30 ${fmtRatioPct(d30.returned, d30.eligible)}`,
-              icon: 'clock',
-              tone: 'accent',
             },
           ]}
         />
