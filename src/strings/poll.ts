@@ -15,7 +15,7 @@ const id = {
   step: (n: number, total: number) => `${n} dari ${total}`,
   feature: 'Mau fitur apa berikutnya?',
   features: {
-    ngobrol: 'Ngobrol sama kucing',
+    ngobrol: 'Latihan kaiwa sama kucing',
     pelafalan: 'Latihan pelafalan',
     n2: 'Materi N2',
     latsol: 'Latihan soal JLPT',
@@ -32,7 +32,7 @@ const id = {
     gt75: '> Rp75 rb',
     gratis: 'Aku pakai yang gratis aja',
   } satisfies Record<PollPrice, string>,
-  chat: 'Seberapa sering mau latihan ngobrol?',
+  chat: 'Seberapa sering mau latihan kaiwa?',
   chats: {
     harian: 'Tiap hari',
     mingguan: 'Beberapa kali seminggu',
@@ -56,7 +56,7 @@ const en: PollStrings = {
   step: (n, total) => `${n} of ${total}`,
   feature: 'What feature do you want next?',
   features: {
-    ngobrol: 'Chat with the cats',
+    ngobrol: 'Conversation with the cats',
     pelafalan: 'Pronunciation practice',
     n2: 'N2 lessons',
     latsol: 'JLPT practice tests',
@@ -73,7 +73,7 @@ const en: PollStrings = {
     gt75: '> Rp75k',
     gratis: 'I’ll stick with the free part',
   },
-  chat: 'How often would you practice chatting?',
+  chat: 'How often would you practice conversation?',
   chats: {
     harian: 'Every day',
     mingguan: 'A few times a week',

@@ -95,7 +95,8 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
           aria-pressed={selected === value}
           onClick={() => pick(value)}
         >
-          {labels[value]}
+          <span className={styles.radio} aria-hidden="true" />
+          <span className={styles.optionLabel}>{labels[value]}</span>
         </button>
       ))}
     </div>

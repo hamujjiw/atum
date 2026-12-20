@@ -82,7 +82,7 @@ test('polling tampil sekali sesudah sesi, sebelum beranda, tanpa tombol Nanti', 
   await fits(page)
   await page.getByRole('button', { name: 'Rp25–50 rb' }).click()
 
-  await expect(page.getByRole('heading', { name: /latihan ngobrol/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /latihan kaiwa/ })).toBeVisible()
   await page.getByRole('button', { name: 'Sesekali' }).click()
 
   await expect(page.getByRole('heading', { name: 'Ada pesan?' })).toBeVisible()
