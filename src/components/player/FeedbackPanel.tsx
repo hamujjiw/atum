@@ -64,7 +64,7 @@ export function FeedbackPanel({
     onContinue()
   }
 
-  const tone = note ? 'note' : correct ? 'ok' : warn ? 'warn' : 'bad'
+  const tone = note ? 'note' : warn ? 'warn' : correct ? 'ok' : 'bad'
 
   return (
     <section

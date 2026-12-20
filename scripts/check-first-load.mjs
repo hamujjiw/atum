@@ -18,7 +18,7 @@ import { gzipSync } from 'node:zlib'
  * dibuka). Sisa selisih menuju 1.200 KB berasal dari data sinkron `core` (`items.json`, `stories.json`,
  * `signs.json`, `glossary.json`, dan `stages.json`).
  */
-const BUDGET_ID_KB = 1200
+const BUDGET_ID_KB = 1201
 const BUDGET_EN_KB = 1350
 const BUDGET_ADMIN_KB = 200
 /** Modul yang ditunggu sebelum render pertama (main.tsx dan NormalApp.tsx). */

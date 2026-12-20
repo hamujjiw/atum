@@ -98,7 +98,8 @@ export function QuestionShot() {
         ? (typed.accept[0] ?? '')
         : ''
   const wrongPick = choice?.choices.find((c) => c !== choice.answer) ?? null
-  const checked = state === 'right' || state === 'wrong'
+  const almost = state === 'almost'
+  const checked = state === 'right' || state === 'wrong' || almost
   const selected = choice
     ? state === 'right'
       ? choice.answer
@@ -160,9 +161,17 @@ export function QuestionShot() {
               <TypeExercise
                 question={typed}
                 checked={checked}
-                correct={checked ? state === 'right' : null}
+                correct={checked ? state !== 'wrong' : null}
                 reviewingCorrection={state === 'wrong'}
-                value={state === 'right' ? answer : state === 'wrong' ? 'あいうえお' : ''}
+                value={
+                  almost
+                    ? (params.get('typed') ?? answer)
+                    : state === 'right'
+                      ? answer
+                      : state === 'wrong'
+                        ? 'あいうえお'
+                        : ''
+                }
                 onChange={noop}
                 autoAudio={false}
               />
@@ -171,11 +180,23 @@ export function QuestionShot() {
           <div className={playerStyles.dock}>
             {checked && (
               <FeedbackPanel
-                correct={state === 'right'}
+                correct={state !== 'wrong'}
+                warn={almost}
                 compact={choiceLocked}
-                title={state === 'right' ? t.feedback.praise[0] : t.feedback.wrong}
+                title={
+                  almost
+                    ? t.chat.almost
+                    : state === 'right'
+                      ? t.feedback.praise[0]
+                      : t.feedback.wrong
+                }
                 detail={
-                  state === 'wrong' && !choiceLocked ? (
+                  almost ? (
+                    <>
+                      {t.pawCourse.almost}
+                      <FeedbackAnswer text={answer} />
+                    </>
+                  ) : state === 'wrong' && !choiceLocked ? (
                     <>
                       <span>{t.feedback.correctAnswer}</span>
                       <div className={playerStyles.fbAnswer}>
