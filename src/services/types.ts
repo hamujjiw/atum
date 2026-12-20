@@ -412,8 +412,8 @@ export interface PollService {
   readonly cloud: boolean
   /** Polling buka dan akun ini belum menjawab (jam server). */
   pending(account: string): Promise<boolean>
-  /** Mengirim jawaban; gagal disimpan di perangkat dan dicoba lagi lewat `retry`. */
-  submit(account: string, answer: PollAnswer): Promise<'ok' | 'failed'>
+  /** Mengirim jawaban; gagal disimpan di perangkat dan dicoba lagi lewat `retry`, `closed` bila polling sudah tutup. */
+  submit(account: string, answer: PollAnswer): Promise<'ok' | 'closed' | 'failed'>
   /** Mengirim ulang jawaban yang tertunda. */
   retry(account: string): Promise<void>
   /** Sudah menjawab dari perangkat ini. */

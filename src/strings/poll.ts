@@ -42,6 +42,7 @@ const id = {
   note: 'Ada pesan?',
   notePlaceholder: 'Boleh kosong',
   thanks: 'Makasih! 🐾',
+  closed: 'Polling udah ditutup. Makasih udah mau bantu! 🐾',
 }
 
 export type PollStrings = typeof id
@@ -83,6 +84,7 @@ const en: PollStrings = {
   note: 'Anything to tell us?',
   notePlaceholder: 'Optional',
   thanks: 'Thanks! 🐾',
+  closed: 'This poll has closed. Thanks for wanting to help! 🐾',
 }
 
 /** Label bahasa Indonesia untuk dasbor admin. */

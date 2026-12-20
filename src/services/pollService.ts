@@ -27,8 +27,10 @@ function write(key: string, value: string | null) {
   }
 }
 
-async function insert(answer: PollAnswer, locale: string): Promise<boolean> {
-  if (!supabase) return true
+type InsertResult = 'ok' | 'closed' | 'failed'
+
+async function insert(answer: PollAnswer, locale: string): Promise<InsertResult> {
+  if (!supabase) return 'ok'
   const { error } = await supabase.from('poll_answers').insert({
     poll: POLL_SLUG,
     feature: answer.feature,
@@ -43,7 +45,10 @@ async function insert(answer: PollAnswer, locale: string): Promise<boolean> {
     app_version: __APP_VERSION__.slice(0, 20),
   })
   // 23505: jawaban akun ini sudah ada (misalnya dari perangkat lain), anggap selesai.
-  return !error || error.code === '23505'
+  if (!error || error.code === '23505') return 'ok'
+  // 42501: kebijakan baris menolak karena jendela polling sudah tutup; dicoba lagi pun tetap ditolak.
+  if (error.code === '42501') return 'closed'
+  return 'failed'
 }
 
 export const pollService: PollService = {
@@ -61,11 +66,15 @@ export const pollService: PollService = {
   },
 
   async submit(account, answer) {
-    write(doneKey(account), '1')
+    // Jawaban disimpan dulu, supaya aplikasi yang ditutup di tengah kiriman masih bisa mengirim ulang.
     const payload = { answer, locale: localeService.locale }
-    if (await insert(answer, payload.locale).catch(() => false)) return 'ok'
     write(queueKey(account), JSON.stringify(payload))
-    return 'failed'
+    const result = await insert(answer, payload.locale).catch((): InsertResult => 'failed')
+    if (result !== 'failed') {
+      write(doneKey(account), '1')
+      write(queueKey(account), null)
+    }
+    return result
   },
 
   async retry(account) {
@@ -73,7 +82,10 @@ export const pollService: PollService = {
     if (!saved) return
     try {
       const { answer, locale } = JSON.parse(saved) as { answer: PollAnswer; locale: string }
-      if (await insert(answer, locale)) write(queueKey(account), null)
+      if ((await insert(answer, locale)) !== 'failed') {
+        write(doneKey(account), '1')
+        write(queueKey(account), null)
+      }
     } catch {
       write(queueKey(account), null)
     }

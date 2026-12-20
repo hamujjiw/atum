@@ -47,12 +47,13 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
   const [note, setNote] = useState('')
   const [sending, setSending] = useState(false)
   const [chat, setChat] = useState<PollChat | null>(null)
+  const [closed, setClosed] = useState(false)
 
   const send = async () => {
     if (!feature || !price || !chat || sending) return
     setSending(true)
     const context = pollContext(progress)
-    await pollService.submit(account, {
+    const result = await pollService.submit(account, {
       feature,
       featureOther: other,
       price,
@@ -61,6 +62,7 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
       ...context,
       streak: user ? displayStreak(user.stats, localDate()) : 0,
     })
+    setClosed(result === 'closed')
     setStep('thanks')
   }
 
@@ -216,7 +218,7 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
       <>
         <PollCat />
         <h1 className={styles.thanks} role="status">
-          {p.thanks}
+          {closed ? p.closed : p.thanks}
         </h1>
         <Button block autoFocus onClick={onDone}>
           {p.next}
