@@ -86,6 +86,36 @@ export function needsKatakanaHaHe(entry) {
   return standaloneHaHeVocab().has(plain)
 }
 
+// Kata berhuruf は/へ di dalam kalimat yang langsung diikuti partikel は/へ (はこはいくつですか, はははせんせいです,
+// へやはどうしますか): kalimat full hiragana membuat Azure Speech salah memenggal, sehingga partikelnya terbaca
+// "ha". Kata itu saja yang dikirim dalam Katakana (ハコはいくつですか); teks tampilan dan kunci klip tidak berubah.
+const WORD_START = '(?<=^|[、，。？！\\sのとをにでがもや])'
+let haHeTopic = null
+function haHeTopicPattern() {
+  if (haHeTopic) return haHeTopic
+  const words = [...standaloneHaHeVocab()].filter(
+    // Kata keterangan dan sifat (はやく, はい, やはり) jarang diikuti partikel; は sesudahnya biasanya awal kata lain
+    // (はやくはまなこへ).
+    (word) => word !== 'かれは' && !/[いくり]$/.test(word),
+  )
+  words.sort((a, b) => b.length - a.length)
+  haHeTopic = words.length ? new RegExp(`${WORD_START}(${words.join('|')})(?=[はへ])`, 'g') : null
+  return haHeTopic
+}
+
+/** Teks kalimat dengan kata は/へ sebelum partikel は/へ ditulis Katakana, atau null kalau tidak ada yang diubah. */
+export function katakanaHaHeTopic(entry) {
+  if (needsKatakanaHaHe(entry)) return null
+  const pattern = haHeTopicPattern()
+  if (!pattern) return null
+  const out = entry.text.replace(pattern, (word) => toKatakana(word))
+  return out === entry.text ? null : out
+}
+
+/** Klip yang bacaannya dikirim ke Azure dengan sebagian huruf Katakana (kata tunggal atau kata sebelum partikel). */
+export const sentInKatakana = (entry) =>
+  needsKatakanaHaHe(entry) || katakanaHaHeTopic(entry) !== null
+
 export const voiceOf = (entry) => VOICES[entry.speaker ?? 'guide']
 
 /** Tanda baca asli di tengah teks (yang di ujung dibuang), berurutan; 、 buatan di versi pelan tidak dihitung. */
@@ -97,13 +127,20 @@ export function midMarks(entry) {
 /**
  * Versi hash cache:
  * 1 = teks biasa, 2 = jeda tanda baca eksplisit, 4 = kata tunggal は/へ dikirim dalam Katakana (versi 3 dulu
- * terisi rekaman hiragana dari paket lama, jadi cache versi 3 di komputer mana pun tidak boleh dipakai lagi).
+ * terisi rekaman hiragana dari paket lama, jadi cache versi 3 di komputer mana pun tidak boleh dipakai lagi),
+ * 5 = kata は/へ sebelum partikel は/へ di dalam kalimat dikirim dalam Katakana (katakanaHaHeTopic).
  */
 export const clipHash = (entry) =>
   createHash('sha1')
     .update(
       JSON.stringify([
-        needsKatakanaHaHe(entry) ? 4 : midMarks(entry).length ? 2 : 1,
+        needsKatakanaHaHe(entry)
+          ? 4
+          : katakanaHaHeTopic(entry)
+            ? 5
+            : midMarks(entry).length
+              ? 2
+              : 1,
         'azure',
         voiceOf(entry),
         entry.text,
@@ -117,7 +154,9 @@ export const escapeXml = (text) =>
 
 /** Isi SSML satu teks: tanda baca di tengah diganti break eksplisit (？ dan ！ tetap ditulis demi intonasi). */
 export function spoken(entry) {
-  const source = needsKatakanaHaHe(entry) ? toKatakana(entry.text) : entry.text
+  const source = needsKatakanaHaHe(entry)
+    ? toKatakana(entry.text)
+    : (katakanaHaHeTopic(entry) ?? entry.text)
   const trail = source.match(TRAILING)?.[0] ?? ''
   const lead = source.match(LEADING)?.[0] ?? ''
   const body = source.slice(lead.length, source.length - trail.length)
