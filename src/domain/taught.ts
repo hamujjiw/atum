@@ -123,6 +123,7 @@ export function activeSrs(
         taught.has(id) ||
         id.startsWith('kana:') ||
         id.startsWith('kanji:') ||
+        id.startsWith('kn3-') ||
         item.savedFrom === 'letter' ||
         item.savedFrom === 'latsol' ||
         words[id] !== undefined

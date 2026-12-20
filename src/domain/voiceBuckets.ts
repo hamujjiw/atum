@@ -15,6 +15,7 @@ const CITY_BUCKET_ORDER: readonly VoiceBucket[] = [
   'osaka',
   'kyoto',
   'nagoya',
+  'kotoba-n3',
   'n2',
 ]
 

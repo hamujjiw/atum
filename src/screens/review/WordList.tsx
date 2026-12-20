@@ -4,9 +4,12 @@ import { Segmented } from '@/components/app/Segmented'
 import page from '@/components/app/Page.module.css'
 import { Icon } from '@/components/ui'
 import { allUnits } from '@/domain/courseView'
+import { bucketsForLevel } from '@/domain/voiceBuckets'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
+import { useSrsDictionary } from '@/hooks/useSrsDictionary'
 import { audioService } from '@/services'
-import { course, itemsById } from '@/services/local/contentService'
+import { course } from '@/services/local/contentService'
+import { ensureVoiceBuckets } from '@/services/local/voicePack'
 import { t } from '@/strings'
 import { HintText } from '@/components/exercises/HintText'
 import styles from './Review.module.css'
@@ -26,6 +29,7 @@ const PRELOADED = 40
 
 export function WordList() {
   const srs = useActiveSrs(true)
+  const dict = useSrsDictionary(srs.items)
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState(false)
@@ -34,18 +38,25 @@ export function WordList() {
     () =>
       Object.entries(srs.items)
         .flatMap(([id, entry]) => {
-          const item = itemsById[id]
+          const item = dict[id]
           return item && item.type !== 'kana' ? [{ item, level: entry.lvl }] : []
         })
         .sort(
           (a, b) =>
             (courseOrder.get(a.item.id) ?? Infinity) - (courseOrder.get(b.item.id) ?? Infinity),
         ),
-    [srs.items],
+    [srs.items, dict],
   )
   // Kata di bagian atas daftar diunduh suaranya lebih awal supaya tombol dengar langsung berbunyi.
   useEffect(() => {
-    audioService.preload(words.slice(0, PRELOADED).map(({ item }) => item.audioText))
+    const hasKn3 = words.some(({ item }) => item.id.startsWith('kn3-'))
+    const preload = () =>
+      audioService.preload(words.slice(0, PRELOADED).map(({ item }) => item.audioText))
+    if (hasKn3) {
+      void ensureVoiceBuckets(bucketsForLevel('N3', 'kotoba-n3')).then(preload)
+    } else {
+      preload()
+    }
   }, [words])
   if (words.length === 0) return null
 
@@ -118,7 +129,7 @@ export function WordList() {
                 <Icon name="volume" size={20} />
               </button>
               <span className={page.grow}>
-                <HintText text={item.jp} hints={false} className={styles.wordJp} />
+                <HintText text={item.jp} kana={item.kana} hints={false} className={styles.wordJp} />
                 <span className={page.small}>{item.meaning}</span>
               </span>
               <Mastery level={level} size={24} label={t.review.levelOf(level)} />

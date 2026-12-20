@@ -30,6 +30,7 @@ const EN_DICT_BUCKETS = new Set<EnDictBucketName>([
   'latsol-n4',
   'latsol-n3',
   'latsol-n2',
+  'kotoba-n3',
 ])
 
 /**

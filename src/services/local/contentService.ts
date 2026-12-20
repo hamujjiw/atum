@@ -33,7 +33,7 @@ import { localeService } from './localeService'
 const unitFiles = import.meta.glob<{ default: UnitContent }>('../../../content/units/*.json')
 const examFiles = import.meta.glob<{ default: ExamContent }>('../../../content/exams/*.json')
 
-type EnDictBucket =
+export type EnDictBucket =
   | 'units'
   | 'exams'
   | 'tickets'
@@ -43,6 +43,7 @@ type EnDictBucket =
   | 'latsol-n4'
   | 'latsol-n3'
   | 'latsol-n2'
+  | 'kotoba-n3'
 
 /** Isi pelajaran ditulis dalam bahasa Indonesia; bahasa lain diterjemahkan dari kamusnya saat dimuat. */
 const mergedDict: Record<string, string> | null =
@@ -72,10 +73,12 @@ function loadEnDictBucket(bucket: EnDictBucket): Promise<{ default: Dictionary }
       return import('virtual:atum-en-dict/latsol-n3')
     case 'latsol-n2':
       return import('virtual:atum-en-dict/latsol-n2')
+    case 'kotoba-n3':
+      return import('virtual:atum-en-dict/kotoba-n3')
   }
 }
 
-async function ensureEnDict(bucket: EnDictBucket): Promise<boolean> {
+export async function ensureEnDict(bucket: EnDictBucket): Promise<boolean> {
   if (!mergedDict) return false
   if (loadedBuckets.has(bucket)) return true
   const pending = loadingBuckets.get(bucket)
@@ -92,6 +95,11 @@ async function ensureEnDict(bucket: EnDictBucket): Promise<boolean> {
     })
   loadingBuckets.set(bucket, work)
   return work
+}
+
+export function translateContentText(text: string): string {
+  if (!mergedDict) return text
+  return Object.hasOwn(mergedDict, text) ? mergedDict[text] || text : text
 }
 
 export async function translateExam(
@@ -250,6 +258,15 @@ export function plainOf(text: string): string {
 
 export function wordReadingOf(word: string): string | undefined {
   return glossary.get(word)?.kana
+}
+
+/**
+ * Mendaftarkan bacaan kata paket malas (seperti Kotoba N3) ke glosarium suara (`kanaOf`) dan tampilan
+ * (`displayGlossary`) tanpa menimpa entri kurikulum inti yang sudah ada.
+ */
+export function registerWordReading(jp: string, gloss: Gloss): void {
+  if (!glossary.has(jp)) glossary.set(jp, gloss)
+  if (!displayGlossary.has(jp)) displayGlossary.set(jp, gloss)
 }
 
 /** Bacaan on dan kun tiap kanji, untuk membagi furigana kelompok kanji per huruf. */

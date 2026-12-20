@@ -543,6 +543,101 @@ class Bank:
                     question = self.vocab(kind, n, word, sentences, used)
                     if question:
                         out.append(question)
+        if self.level == 'N3':
+            out.extend(self.kotoba_n3_kosakata(used))
+        return out
+
+    def kotoba_n3_kosakata(self, used):
+        """Soal kosakata N3 tambahan dari content/kotoba-n3.json (baca, tulis, dan isi rumpang konteks)."""
+        path = os.path.join(ROOT, 'kotoba-n3.json')
+        if not os.path.exists(path):
+            return []
+        with open(path, encoding='utf-8') as f:
+            data = json.load(f)
+        # Daftarkan bacaan & ejaan Kotoba N3 agar pengecoh baca/tulis tidak pernah kebetulan kata sungguhan.
+        for theme in data.get('themes', []):
+            for word in theme.get('words', []):
+                jp, kana = word['jp'], word['kana']
+                self.readings.add(kana)
+                if jp != kana:
+                    self.spellings.add(jp)
+                    self.readings_of.setdefault(jp, set()).add(kana)
+                    self.spellings_of.setdefault(kana, set()).add(jp)
+        out = []
+        for theme in data.get('themes', []):
+            words = theme.get('words', [])
+            for word in words:
+                key, jp, kana = word['key'], word['jp'], word['kana']
+                ex = word['example']
+                ex_jp, ex_id = ex['jp'], ex['meaning']
+                mid = word['meaning']
+                men = self.en.get(mid) or KNOWN_EN.get(mid) or mid
+                ex_en = self.en.get(ex_id) or KNOWN_EN.get(ex_id) or ex_id
+                if not self.bare(ex_jp) or not self.bare(jp) or LATIN_RE.search(ex_jp) or '{' in ex_jp:
+                    continue
+                if ex_jp.count(jp) != 1:
+                    continue
+                at = ex_jp.find(jp)
+                before = ex_jp[at - 1] if at else ''
+                after = ex_jp[at + len(jp)] if at + len(jp) < len(ex_jp) else ''
+                # 1. Soal baca & tulis kanji untuk kata berkanji yang semua kanjinya diajarkan di N5-N3.
+                if KANJI_RE.search(jp) and KANA_RE.match(kana) and len(jp) <= MAX_VOCAB_SPELLING:
+                    tail = tail_of(jp, kana)
+                    stem = jp[:len(jp) - tail]
+                    reading_stem = kana[:len(kana) - tail]
+                    if (stem and all(KANJI_RE.match(c) for c in stem) and reading_stem
+                            and not KANJI_RE.match(before) and not (tail == 0 and KANJI_RE.match(after))):
+                        if ('baca', ex_jp) not in used:
+                            rtail = kana[len(reading_stem):]
+                            wrong = [w + rtail for w in misreadings(reading_stem, rtail, len(stem))
+                                     if valid_kana(w + rtail)]
+                            blocked = set(self.readings_of.get(jp, ())) | REAL_READINGS.get(jp, frozenset())
+                            wrong = [w for w in dict.fromkeys(wrong)
+                                     if w != kana and w not in self.readings and w not in blocked]
+                            if len(wrong) >= 3:
+                                used.add(('baca', ex_jp))
+                                qid = f'n3-kn3-baca-{key}'
+                                choices, answer = shuffled([kana, *wrong[:3]], 0, qid)
+                                why = self.explain(
+                                    f'{jp} dibaca {kana}, artinya “{mid}”.',
+                                    f'{jp} is read {kana} and means “{men}”.',
+                                )
+                                out.append({'id': qid, 'kind': 'baca', 'text': ex_jp, 'mark': jp,
+                                            'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
+                        if ('tulis', ex_jp) not in used:
+                            wrong = [w for w in dict.fromkeys(miswritings(jp, len(stem), kana, reading_stem))
+                                     if w != jp and w not in self.spellings
+                                     and w not in self.spellings_of.get(kana, ()) and w not in REAL_SPELLINGS]
+                            if len(wrong) >= 3:
+                                shown = ex_jp.replace(jp, kana, 1)
+                                if shown.find(kana) == at:
+                                    used.add(('tulis', ex_jp))
+                                    qid = f'n3-kn3-tulis-{key}'
+                                    choices, answer = shuffled([jp, *wrong[:3]], 0, qid)
+                                    why = self.explain(
+                                        f'{kana} ditulis {jp}, artinya “{mid}”.',
+                                        f'{kana} is written {jp} and means “{men}”.',
+                                    )
+                                    out.append({'id': qid, 'kind': 'tulis', 'text': shown, 'mark': kana,
+                                                'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
+                # 2. Soal isi rumpang konteks (文脈規定) terkurasi (n3/kotoba_n3_latsol.py) agar hanya 1 jawaban benar (G44).
+                from n3.kotoba_n3_latsol import CURATED_PILIH
+                curated_wrong = CURATED_PILIH.get(key)
+                if (curated_wrong and ('pilih', ex_jp) not in used
+                        and not KANJI_RE.match(before) and not KANJI_RE.match(after)
+                        and len(curated_wrong) == 3
+                        and all(self.bare(c) and c != jp for c in curated_wrong)
+                        and len(set([jp, *curated_wrong])) == 4):
+                    used.add(('pilih', ex_jp))
+                    qid = f'n3-kn3-pilih-{key}'
+                    blank_text = ex_jp.replace(jp, BLANK, 1)
+                    choices, answer = shuffled([jp, *curated_wrong], 0, qid)
+                    why = self.explain(
+                        f'{jp} artinya “{mid}”. Artinya: {ex_id}',
+                        f'{jp} means “{men}”. It means: {ex_en}',
+                    )
+                    out.append({'id': qid, 'kind': 'pilih', 'text': blank_text,
+                                'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
         return out
 
     def vocab(self, kind, n, word, sentences, used):

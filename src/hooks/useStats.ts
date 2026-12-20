@@ -3,15 +3,16 @@ import { localDate } from '@/domain/dates'
 import { REST_EARN_DAYS, streakView } from '@/domain/goals'
 import { inCourse } from '@/domain/practice'
 import { MASTERED_LEVEL } from '@/domain/srs'
-import { itemsById } from '@/services/local/contentService'
 import { useActiveSrs } from './useActiveSrs'
 import { useAppState } from './useAppState'
 import { useNow } from './useNow'
 import { useDueReview } from './useDueReview'
+import { useSrsDictionary } from './useSrsDictionary'
 
 export function useStats() {
   const { user } = useAppState()
   const srs = useActiveSrs()
+  const dict = useSrsDictionary(srs.items)
   const now = useNow()
   const due = useDueReview(srs.items, srs.taught, now)
   return useMemo(() => {
@@ -19,7 +20,7 @@ export function useStats() {
     const stats = user?.stats
     const xp = stats?.xpTotal ?? 0
     const goal = user?.onboarding?.dailyGoal ?? 2
-    const items = inCourse(srs.items, itemsById)
+    const items = inCourse(srs.items, dict)
     const view = stats ? streakView(stats, today) : null
     return {
       today,
@@ -38,5 +39,5 @@ export function useStats() {
       mastered: Object.values(items).filter((item) => item.lvl >= MASTERED_LEVEL).length,
       now,
     }
-  }, [user, srs.items, now, due])
+  }, [user, srs.items, dict, now, due])
 }

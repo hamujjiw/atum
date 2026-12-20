@@ -7,6 +7,8 @@ import { ReadingWord } from '@/components/exercises/HintText'
 import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
 import { flashAvailable } from '@/domain/flash'
 import { hasKanji } from '@/domain/hints'
+import { canAccessKotobaN3 } from '@/domain/kotobaN3Gate'
+import { KOTOBA_N3_WAVE1_TOTAL, countLearnedKotobaN3 } from '@/domain/kotobaN3'
 import {
   pawWordCount,
   pawWordSections,
@@ -88,6 +90,8 @@ export function WordBoard() {
     [activeSrs.items],
   )
   const canFlash = useMemo(() => flashAvailable(activeSrs.items, itemsById), [activeSrs.items])
+  const n3Open = canAccessKotobaN3(openCities)
+  const n3Learned = useMemo(() => countLearnedKotobaN3(srs.items), [srs.items])
 
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
   const shownKey = shown.map((section) => section.pawId).join()
@@ -148,6 +152,36 @@ export function WordBoard() {
                 onClick={() => go('/ulangan/kilat', { state: { from: '/kata' } })}
               />
             </DrillGrid>
+            {n3Open ? (
+              <button type="button" className={styles.n3Card} onClick={() => go('/kata/n3')}>
+                <span className={styles.n3Icon} aria-hidden="true">
+                  <Icon name="book" size={20} />
+                </span>
+                <span className={styles.n3Text}>
+                  <span className={styles.n3TitleRow}>
+                    <span className={styles.n3Title}>{t.words.n3Title}</span>
+                    <span className={styles.n3Badge}>{t.words.n3Badge}</span>
+                  </span>
+                  <span className={styles.n3Sub}>
+                    {t.words.n3EntryCount(n3Learned, KOTOBA_N3_WAVE1_TOTAL)}
+                  </span>
+                </span>
+                <Icon name="chevronRight" size={20} className={styles.n3Arrow} />
+              </button>
+            ) : (
+              <div className={cx(styles.n3Card, styles.n3CardLocked)} aria-label={t.words.n3Title}>
+                <span className={cx(styles.n3Icon, styles.n3IconLocked)} aria-hidden="true">
+                  <Icon name="lock" size={20} />
+                </span>
+                <span className={styles.n3Text}>
+                  <span className={styles.n3TitleRow}>
+                    <span className={styles.n3Title}>{t.words.n3Title}</span>
+                    <span className={styles.n3Badge}>{t.words.n3Badge}</span>
+                  </span>
+                  <span className={styles.n3Sub}>{t.words.n3Locked}</span>
+                </span>
+              </div>
+            )}
           </>
         )}
       </section>

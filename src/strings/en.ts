@@ -1876,6 +1876,11 @@ export const t: Strings = {
     practiceDone: 'Practice done!',
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
     showMore: (paws: number) => (paws === 1 ? 'Show the next Paw' : `Show the next ${paws} Paws`),
+    n3Title: 'N3 Vocabulary',
+    n3Badge: 'N3',
+    n3EntryCount: (learned: number, total: number) =>
+      learned > 0 ? `${learned}/${total} words learned` : `${total} themed words`,
+    n3Locked: 'Unlocks when you reach Osaka.',
   },
 
   kana: {

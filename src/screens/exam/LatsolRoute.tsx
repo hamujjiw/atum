@@ -73,6 +73,7 @@ const spokenOf = (question: LatsolQuestion) =>
   (question.audio ?? []).map((line) => line.jp).join('')
 
 const VOCAB_QUESTION_RE = /^n[2-5]-(?:baca|tulis)-(.+)$/
+const KOTOBA_N3_QUESTION_RE = /^n3-kn3-(?:baca|tulis|pilih)-(.+)$/
 
 const SAVE_LABELS = {
   id: {
@@ -87,8 +88,10 @@ const SAVE_LABELS = {
   },
 } as const
 
-/** Id butir SRS kata Paw untuk soal kosakata Latsol, atau null jika bukan soal kata yang valid. */
+/** Id butir SRS kata Paw atau Kotoba N3 untuk soal kosakata Latsol, atau null jika bukan soal kata. */
 function latsolWordId(question: Pick<LatsolQuestion, 'id' | 'kind'>): string | null {
+  const kn3Key = KOTOBA_N3_QUESTION_RE.exec(question.id)?.[1]
+  if (kn3Key) return `kn3-${kn3Key}`
   if (question.kind !== 'baca' && question.kind !== 'tulis') return null
   const key = VOCAB_QUESTION_RE.exec(question.id)?.[1]
   if (!key || !(key in coursePawWords)) return null
@@ -266,7 +269,8 @@ function Explain({
   const [savedId, setSavedId] = useState<string | null>(null)
   const why = localeService.locale === 'en' ? (question.whyEn ?? question.why) : question.why
   // Sebelum lulus huruf, Paw masih terkunci: tautannya hanya akan membuka layar huruf.
-  const paw = admin || kanaPassed(progress.kana) ? question.paws[0] : undefined
+  const isKotobaN3 = KOTOBA_N3_QUESTION_RE.test(question.id)
+  const paw = !isKotobaN3 && (admin || kanaPassed(progress.kana)) ? question.paws[0] : undefined
   const wordId = latsolWordId(question)
   const inSrs = wordId !== null && Boolean(srs.items[wordId] || srs.words?.[wordId])
   const justSaved = wordId !== null && savedId === wordId

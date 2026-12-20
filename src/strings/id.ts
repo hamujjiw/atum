@@ -1902,6 +1902,11 @@ export const t = {
     practiceDone: 'Latihan selesai!',
     practiceCount: (count: number) => `${count} soal latihan`,
     showMore: (paws: number) => `Lihat ${paws} Paw berikutnya`,
+    n3Title: 'Kotoba N3',
+    n3Badge: 'N3',
+    n3EntryCount: (learned: number, total: number) =>
+      learned > 0 ? `${learned}/${total} kata dipelajari` : `${total} kata tematik`,
+    n3Locked: 'Terbuka saat tiba di Osaka.',
   },
 
   kana: {

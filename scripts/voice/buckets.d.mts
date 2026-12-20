@@ -9,6 +9,7 @@ export type VoiceBucket =
   | 'osaka'
   | 'kyoto'
   | 'nagoya'
+  | 'kotoba-n3'
   | 'n2'
   | 'exams'
   | 'simulasi'

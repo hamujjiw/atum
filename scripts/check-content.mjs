@@ -15,6 +15,7 @@ import { checkG47, loadFit } from './check-g47.mjs'
 import { checkFillReading, loadFillReading } from './check-fill-reading.mjs'
 import { checkG45, loadKanaOf } from './check-g45.mjs'
 import { checkLatsol } from './check-latsol.mjs'
+import { checkKotobaN3 } from './check-kotoba-n3.mjs'
 import { checkPractice, loadPractice } from './check-practice.mjs'
 
 const read = (path) =>
@@ -976,6 +977,14 @@ if (latsolProblems.length) {
   process.exitCode = 1
 }
 
+const kotobaN3Problems = checkKotobaN3(recordedClips)
+if (kotobaN3Problems.length) {
+  console.error(
+    `Galat Kotoba N3 (${kotobaN3Problems.length}):\n  ${kotobaN3Problems.slice(0, 20).join('\n  ')}`,
+  )
+  process.exitCode = 1
+}
+
 // Klip suara: hanya peringatan, karena membuat klip butuh kunci Azure Speech (npm run voice).
 // Aturan kunci sama dengan voiceKey di src/domain/voice.ts.
 const voiceIndex = 'src/assets/voice/index.json'
@@ -1076,6 +1085,7 @@ if (existsSync(voiceIndex)) {
       !file.endsWith('kana.json') &&
       !file.endsWith('paw-01.json') &&
       !file.endsWith('kana-loanwords.json') &&
+      !file.endsWith('kotoba-n3.json') &&
       !/\/(?:simulasi|latsol)-n\d\.json$/.test(file)
     )
       walk(JSON.parse(readFileSync(file, 'utf8')))

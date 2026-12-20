@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs'
 
 const LEVELS = { N5: [1, 48], N4: [49, 96], N3: [97, 168], N2: [169, 264] }
 const KINDS = {
-  kosakata: ['baca', 'tulis'],
+  kosakata: ['baca', 'tulis', 'pilih'],
   tatabahasa: ['pilih'],
   membaca: ['bacaArti'],
   mendengar: ['dengarArti'],
@@ -94,6 +94,16 @@ export function checkLatsol() {
     spellingsOf.set(reading, (spellingsOf.get(reading) ?? new Set()).add(spelling))
   }
   for (const item of read('content/items.json')) know(item.jp, item.kana)
+  const kotobaN3Words = new Set()
+  if (existsSync(new URL('../content/kotoba-n3.json', import.meta.url))) {
+    const kn3 = read('content/kotoba-n3.json')
+    for (const theme of kn3.themes ?? []) {
+      for (const word of theme.words ?? []) {
+        know(word.jp, word.kana)
+        kotobaN3Words.add(word.jp)
+      }
+    }
+  }
   const sentences = new Set()
   for (let n = 1; n <= LEVELS.N2[1]; n += 1) {
     const paw = read(`content/paw-${String(n).padStart(2, '0')}.json`)
@@ -147,9 +157,14 @@ export function checkLatsol() {
             else if (!english[choice]) problems.push(`${at}: pilihan "${choice}" tanpa terjemahan`)
         if (q.mark && !q.text.includes(q.mark)) problems.push(`${at}: bagian bergaris tidak ada`)
         if (q.kind === 'pilih' && !q.text.includes(BLANK))
-          problems.push(`${at}: kalimat tata bahasa tanpa kurung`)
-        else if (q.kind === 'pilih' && POLA_LEVELS.has(level))
+          problems.push(`${at}: kalimat isian tanpa kurung`)
+        else if (type === 'tatabahasa' && q.kind === 'pilih' && POLA_LEVELS.has(level))
           problems.push(...polaProblems(q, at, sentences, readingsOf, spellingsOf, [first, last]))
+        else if (type === 'kosakata' && q.kind === 'pilih') {
+          if (q.choices?.length !== 4) problems.push(`${at}: soal isi kosakata harus 4 pilihan`)
+          const ans = q.choices?.[q.answer]
+          if (!kotobaN3Words.has(ans)) problems.push(`${at}: jawaban ${ans} bukan kata Kotoba N3`)
+        }
         if (q.kind === 'dengarArti' && (q.text || !q.audio?.length))
           problems.push(`${at}: soal mendengar harus rekaman tanpa teks`)
         if (q.kind === 'bacaArti' && !q.text) problems.push(`${at}: soal membaca tanpa kalimat`)

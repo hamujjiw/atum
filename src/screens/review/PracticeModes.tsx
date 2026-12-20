@@ -5,8 +5,8 @@ import { MIN_WORDS, practiceSize, type PracticeKind } from '@/domain/practice'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAppState } from '@/hooks/useAppState'
+import { useSrsDictionary } from '@/hooks/useSrsDictionary'
 import { cx } from '@/lib/cx'
-import { itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Review.module.css'
 
@@ -29,7 +29,8 @@ export function PracticeModes({
   const { go, prompt: guestPrompt } = useGuestGate()
   const { progress } = useAppState()
   const srs = useActiveSrs(true)
-  const flash = flashAvailable(srs.items, itemsById)
+  const dict = useSrsDictionary(srs.items)
+  const flash = flashAvailable(srs.items, dict)
   const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
 
   return (
@@ -43,7 +44,7 @@ export function PracticeModes({
         {hasItems && (
           <>
             {MODES.map((mode) => {
-              const size = practiceSize(mode.kind, srs.items, itemsById, now)
+              const size = practiceSize(mode.kind, srs.items, dict, now)
               const copy = t.review.modes[mode.kind]
               return (
                 <Button
