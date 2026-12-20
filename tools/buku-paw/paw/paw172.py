@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-172',
-    series='Shizuoka · Tahap 2 · Teh & Sungai',
+    series='Shizuoka, Tahap 2: Teh & Sungai',
     goals=[
         'membuat perumpamaan hidup ("seakan-akan ...") memakai 〜かのように',
         'menyatakan perubahan mendadak tepat setelah kejadian dengan Vたかとおもうと',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'ka-no-you-ni',
             '〜かのように: seakan-akan / seolah-olah',
-            'V / いA(biasa) · N / なA + である + かのように',
+            'V / いA(biasa); N / なA + である + かのように',
             examples=['しらいとの水は雪であるかのように白いです', '滝は光がふるかのようにみえます'],
             body='Pola *かのように* menggambarkan sesuatu *seakan-akan* seperti hal lain, padahal kenyataannya bukan. Sebelum kata benda atau kata sifat *な*, sisipkan *である* (*雪であるかのように*, *絵であるかのように*) untuk memberi kesan hidup dan resmi.',
             tips=[

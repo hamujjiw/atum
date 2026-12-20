@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-237',
-    series='Tokyo · Tahap 11 · Perubahan zaman',
+    series='Tokyo, Tahap 11: Perubahan zaman',
     goals=[
         'menyatakan kejadian mendadak yang datang tepat saat beraksi memakai 〜ところへ',
         'menyatakan usaha yang tetap percuma ("kalaupun sudah ...") memakai Vたところで',

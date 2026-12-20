@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-254',
-    series='Sendai · Tahap 7 · Geologi & Kriya',
+    series='Sendai, Tahap 7: Geologi & Kriya',
     goals=[
         'menyatakan tindakan yang diulang kembali atau dibalas memakai V(ます)かえす',
         'menyatakan batas tertinggi jumlah yang tergolong kecil memakai せいぜい〜',

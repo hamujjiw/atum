@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-257',
-    series='Sendai · Tahap 9 · Pustaka & Media',
+    series='Sendai, Tahap 9: Pustaka & Media',
     goals=[
         'menegaskan penyangkalan kuat ("sama sekali tidak / takkan pernah") memakai けっして〜ない',
         'mengungkapkan kenyataan yang berbalik di luar dugaan memakai 〜とおもいきや',

@@ -15,7 +15,7 @@ export const t: Strings = {
     entry: 'Help atum go mobile',
     heading: 'Help atum grow',
     body: 'Your support helps bring new lessons.',
-    freeBadge: '100% free · no ads',
+    freeBadge: '100% free, no ads',
     purposes: [
       'Servers & native Japanese audio',
       'Free printable Paw Book PDFs',
@@ -234,9 +234,9 @@ export const t: Strings = {
     goalTitle: 'How much do you want to study each day?',
     goalHint: 'You can change this anytime in Settings.',
     goals: {
-      1: { name: 'Chill', detail: '1 lesson · about 5 min' },
-      2: { name: 'Regular', detail: '2 lessons · about 10 min' },
-      4: { name: 'Serious', detail: '4 lessons · about 20 min' },
+      1: { name: 'Chill', detail: '1 lesson, about 5 min' },
+      2: { name: 'Regular', detail: '2 lessons, about 10 min' },
+      4: { name: 'Serious', detail: '4 lessons, about 20 min' },
     },
     recommended: 'Recommended',
     kanaTitle: 'Which kana do you know?',
@@ -278,9 +278,9 @@ export const t: Strings = {
     skipTest: 'Already know it? Test out',
     testTitle: 'Romaji-free Check',
     testEstimate: (count: number) =>
-      `±${Math.max(1, Math.ceil(count / 10))} min · ${count} reading & typing questions`,
+      `±${Math.max(1, Math.ceil(count / 10))} min, ${count} reading & typing questions`,
     skipTestDetail: (count: number) =>
-      `±${Math.max(1, Math.ceil(count / 10))} min · ${count} reading & typing questions. Pass to skip kana and unlock vocabulary right away.`,
+      `±${Math.max(1, Math.ceil(count / 10))} min, ${count} reading & typing questions. Pass to skip kana and unlock vocabulary right away.`,
     testDetail: (count: number) => `${count} kana reading and typing questions`,
     onboardingTestTitle: 'Quick kana check first',
     onboardingTestDetail: (count: number) =>
@@ -334,21 +334,21 @@ export const t: Strings = {
       progress: (n: number, total: number) => `Question ${n} of ${total}`,
     },
     examples: {
-      'hira-marks': 'か → が · は → ば → ぱ',
-      'kata-marks': 'カ → ガ · ハ → バ → パ',
+      'hira-marks': 'か → が, は → ば → ぱ',
+      'kata-marks': 'カ → ガ, ハ → バ → パ',
       'hira-small': 'sha → しゃ',
       'kata-small': 'sha → シャ',
       'hira-double': 'kitte → きって',
       'kata-double': 'kappu → カップ',
       'hira-long': 'えい・おう・おお',
       'kata-long': 'ko-hi- → コーヒー',
-      'kata-loan': 'fe → フェ · thi → ティ · we → ウェ',
+      'kata-loan': 'fe → フェ, thi → ティ, we → ウェ',
     },
   },
   placement: {
     cityTest: (city: string) => `${city} test`,
     cityTestDetail: (count: number) =>
-      `Up to ${count} questions (±${Math.max(3, Math.ceil(count / 6))} min) · stops automatically once we find your level.`,
+      `Up to ${count} questions (±${Math.max(3, Math.ceil(count / 6))} min), stops automatically once we find your level.`,
     cityPassed: (city: string) => `You passed ${city}!`,
     cityStart: (city: string) => `Start at the beginning of ${city}`,
     cityScore: (correct: number, total: number) => `${correct} of ${total} correct`,
@@ -556,7 +556,7 @@ export const t: Strings = {
     target: 'Daily goal',
     targetDone: 'Goal reached',
     score: 'Score',
-    newItems: (parts: string[]) => `${parts.join(' · ')} new`,
+    newItems: (parts: string[]) => `${parts.join(', ')} new`,
     itemCount: (count: number, label: string) => `${count} ${label}`,
     itemLabel: { kana: 'characters', kanji: 'kanji', vocab: 'words', pattern: 'patterns' },
     leveledUp: (count: number) => `${count} ${plural(count, 'item', 'items')} leveled up`,
@@ -599,7 +599,7 @@ export const t: Strings = {
 
   city: {
     sign: (kanji: string, name: string, level?: string) =>
-      `${name} station sign (${kanji})${level ? ` · ${level}` : ''}`,
+      `${name} station sign (${kanji})${level ? `, ${level}` : ''}`,
     change: 'Change city',
     pickerTitle: 'Cities',
     levelPickerTitle: 'JLPT level',
@@ -677,7 +677,7 @@ export const t: Strings = {
     saved: 'Saved',
     listenWord: 'Hear the word',
     newWord: 'New word',
-    origin: (city: string, unit: string) => `${city} · Unit ${unit}`,
+    origin: (city: string, unit: string) => `${city}, Unit ${unit}`,
     quizTitle: 'Did you get the letter?',
     quizStep: (n: number, total: number) => `Question ${n} of ${total}`,
     rereadLetter: 'See the letter again',
@@ -717,7 +717,7 @@ export const t: Strings = {
     cafe: 'Café',
     chats: 'Chats',
     stories: 'Stories',
-    chatItem: (label: string, place: string) => `${label} · ${place}`,
+    chatItem: (label: string, place: string) => `${label}, ${place}`,
     chatNumber: (n: number) => `Chat ${n}`,
     locked: 'Finish Paws in this city to unlock chats and stories.',
   },
@@ -804,7 +804,7 @@ export const t: Strings = {
     newBest: (points: number) =>
       points < 0.05
         ? 'New best'
-        : `New best · +${Number(points.toFixed(1)).toLocaleString('en-US')} points`,
+        : `New best: +${Number(points.toFixed(1)).toLocaleString('en-US')} points`,
     best: (score: number) => `Best stays at ${score}%`,
     sameBest: 'Best unchanged',
     review: (count: number) => `Review ${count} mistakes`,
@@ -830,7 +830,7 @@ export const t: Strings = {
   },
 
   fingerDone: {
-    chip: (code: string) => `Unit ${code} · paw toe done`,
+    chip: (code: string) => `Unit ${code}, paw toe done`,
     title: (finger: number) => `Toe ${finger} done!`,
     xp: (xp: number) => `+${xp} XP`,
   },
@@ -1095,12 +1095,12 @@ export const t: Strings = {
       'Health & Economy',
       'Tanabata & Finale',
     ],
-    unitBarKicker: (stage: number, code: string) => `Stage ${stage} · Unit ${code}`,
+    unitBarKicker: (stage: number, code: string) => `Stage ${stage}, Unit ${code}`,
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
     jumpToCurrent: 'Back to your lesson',
     guide: (code: string) => `Unit ${code} guide`,
     unitPassed: 'Passed',
-    pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
+    pawTopic: (n: number, title: string) => `Paw ${n}: ${title}`,
     padTitle: 'Unit test',
     padPassed: 'Passed',
     padFromHome: 'Passed at home',
@@ -1122,13 +1122,13 @@ export const t: Strings = {
 
   lessonCard: {
     position: (code: string, index: number, total: number) =>
-      `Unit ${code} · Lesson ${index} of ${total}`,
+      `Unit ${code}, Lesson ${index} of ${total}`,
     session: (current: number, total: number) => `Session ${current} of ${total}`,
     pickSession: 'Pick a session',
     sessionNumber: (value: number) => `Session ${value}`,
     minutes: (value: number) => `about ${value} min`,
-    start: (xp: number) => `Start · +${xp} XP`,
-    replay: 'Replay · +10 XP',
+    start: (xp: number) => `Start (+${xp} XP)`,
+    replay: 'Replay (+10 XP)',
     example: 'Example:',
     canDoList: 'Steps along the way',
     testTitle: 'Unit test',
@@ -1154,8 +1154,8 @@ export const t: Strings = {
     restedYesterday: 'Rest day yesterday. Your streak is safe.',
     restCard: (remaining: number, max: number, toEarn: number) =>
       remaining >= max
-        ? `Rest days left ${remaining} of ${max} · full`
-        : `Rest days left ${remaining} of ${max} · refills after ${toEarn} study ${plural(toEarn, 'day', 'days')}`,
+        ? `Rest days left ${remaining} of ${max}, full`
+        : `Rest days left ${remaining} of ${max}, refills after ${toEarn} study ${plural(toEarn, 'day', 'days')}`,
     keepLearning: 'Keep learning',
     title: (days: number) =>
       days > 0 ? `${days} ${plural(days, 'day', 'days')} in a row` : 'No streak yet',
@@ -1172,7 +1172,7 @@ export const t: Strings = {
     readyNow: 'Ready to review now',
     count: (count: number) => `${count} ${plural(count, 'item', 'items')}`,
     dueMeta: (weak: number) =>
-      weak > 0 ? `${weak} weak · 15 questions per session` : 'Ready now · 15 questions per session',
+      weak > 0 ? `${weak} weak, 15 questions per session` : 'Ready now, 15 questions per session',
     doneTitle: 'All caught up',
     emptyTitle: 'No reviews yet',
     emptyHint: 'Finish one lesson first.',
@@ -1243,7 +1243,7 @@ export const t: Strings = {
     title: 'Practice sets',
     hubTitle: 'JLPT practice sets',
     openTag: 'Open to everyone',
-    subtitle: '10 questions · untimed',
+    subtitle: '10 questions, untimed',
     soon: (level: string) => `${level} practice sets are coming soon.`,
     types: {
       kosakata: 'Vocabulary',
@@ -1285,12 +1285,12 @@ export const t: Strings = {
     segmentLabel: 'Review or exam',
     segments: { ulangan: 'Review', pola: 'Patterns', ujian: 'Exam' },
     simTitle: (level: string) => `${level} simulation`,
-    simMeta: (minutes: number) => `${minutes} minutes · 3 parts · no hints`,
+    simMeta: (minutes: number) => `${minutes} minutes, 3 parts, no hints`,
     simLocked: (level: string, done: number, total: number) =>
-      `Finish the ${level} Paws first · ${done} / ${total}`,
+      `Finish the ${level} Paws first (${done}/${total})`,
     simStart: 'Start simulation',
     practiceStart: 'Start practice',
-    simPassed: (score: number) => `Passed · ${score}%`,
+    simPassed: (score: number) => `Passed (${score}%)`,
     simPractice: 'Practice mode now.',
     simCooling: (hours: number) =>
       `Next official attempt in ${hours} hours. You can practice freely meanwhile.`,
@@ -1360,8 +1360,8 @@ export const t: Strings = {
       ketik: 'Write it in Japanese.',
     },
     partOf: (part: number, total: number) => `Part ${part} of ${total}`,
-    sectionMeta: (count: number, minutes: number) => `${count} questions · ${minutes} minutes`,
-    sampleMetaShort: (count: number) => `${count} questions · no timer`,
+    sectionMeta: (count: number, minutes: number) => `${count} questions, ${minutes} minutes`,
+    sampleMetaShort: (count: number) => `${count} questions, no timer`,
     rules: {
       time: 'Blank answers count as wrong when time runs out.',
       bare: "No hints. You can't retake this part.",
@@ -1405,7 +1405,7 @@ export const t: Strings = {
     typePlaceholder: 'Type in Japanese',
     cityExam: (city: string) => `${city} city exam`,
     practiceTitle: 'Stage exam practice',
-    practiceCity: (city: string, count: number) => `${city} · ${count} exams`,
+    practiceCity: (city: string, count: number) => `${city}, ${count} exams`,
     practiceNone: 'Nothing to practice yet. Clear a stage on the map first.',
     practiceLocked: (count: number) => (count ? `${count} more locked` : 'All open'),
     stageExam: (stage: number, city: string) => `${city} stage ${stage} exam`,
@@ -1428,7 +1428,7 @@ export const t: Strings = {
     next: 'Next',
     listTitle: 'Question list',
     listSummary: (answered: number, left: number, flagged: number) =>
-      `${answered} answered · ${left} left · ${flagged} flagged`,
+      `${answered} answered, ${left} left, ${flagged} flagged`,
     legend: { answered: 'Answered', open: 'Not yet', flagged: 'Flagged' },
     numberLabel: (number: number, state: string, flagged: boolean) =>
       `Question ${number}, ${state}${flagged ? ', flagged' : ''}`,
@@ -1456,7 +1456,7 @@ export const t: Strings = {
     wrongSkipped: (wrong: number, skipped: number) =>
       [wrong ? `${wrong} wrong` : '', skipped ? `${skipped} skipped` : '']
         .filter(Boolean)
-        .join(' · '),
+        .join(', '),
     pawLine: (paw: number) => `Paw ${paw}`,
     openPaw: 'Open Paw',
     showAnswers: 'See questions',
@@ -1479,16 +1479,16 @@ export const t: Strings = {
       'Pass and the Paw is marked on the map.',
     ],
     levelLabel: 'Pick a level',
-    level: (level: string, first: number, last: number) => `${level} · Paw ${first} to ${last}`,
+    level: (level: string, first: number, last: number) => `${level}: Paw ${first} to ${last}`,
     levelLocked: 'Opens once every N5 Paw is done',
     next: 'Continue',
     pickTitle: 'Which Paws have you studied?',
     group: (stage: number) => `Stage ${stage}`,
     cityLabel: 'Choose a city',
-    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw}: ${title}`,
     tags: { app: 'Done in app', home: 'Passed at home', wait: 'Try again tomorrow' },
     summary: (questions: number, listen: number, read: number, write: number) =>
-      `${questions} questions · listen ${listen} · read ${read} · write ${write}`,
+      `${questions} questions, listen ${listen}, read ${read}, write ${write}`,
     minutes: (minutes: number) => `About ${minutes} minutes`,
     none: 'Tick at least one Paw.',
     start: 'Start test',
@@ -1514,7 +1514,7 @@ export const t: Strings = {
     guestCta: 'Sign in or create account',
     stageGroup: (stage: number) => `Stage ${stage}`,
     cityLabel: 'Choose a city',
-    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw}: ${title}`,
     download: 'Download PDF',
     downloading: 'Preparing...',
     redownload: 'Download again',
@@ -1566,7 +1566,7 @@ export const t: Strings = {
     badgesCount: (got: number, total: number) => `${got} of ${total}`,
     badgeLocked: 'not earned yet',
     journeyTitle: 'Learning path',
-    levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
+    levelProgress: (level: string, percent: number) => `${level}: ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>
       `${level}: ${done} of ${total} units completed`,
     levelPaws: (level: string, done: number, total: number) =>
@@ -1858,7 +1858,7 @@ export const t: Strings = {
     heading: 'Word collection',
     count: (count: number, total: number) => `${count} of ${total} words introduced`,
     practice: 'Word practice',
-    section: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    section: (paw: number, title: string) => `Paw ${paw}: ${title}`,
     cellLabel: (word: string, meaning: string, status: string) => `${word}, ${meaning}, ${status}`,
     notLearned: 'Not introduced yet',
     introduced: 'Just introduced',
@@ -1888,9 +1888,9 @@ export const t: Strings = {
     title: 'Characters',
     tabs: { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' },
     sections: {
-      gojuon: 'Basic · Gojūon',
+      gojuon: 'Basic (Gojūon)',
       dakuten: 'Dakuten and handakuten',
-      yoon: 'Combined sounds · Yōon',
+      yoon: 'Combined sounds (Yōon)',
     },
     notLearned: 'Not learned yet',
     level: (level: number) => (level >= 6 ? 'Mastered' : `Level ${level} of 6`),
@@ -1902,7 +1902,7 @@ export const t: Strings = {
     learnedCount: (count: number, total: number) => `${count} of ${total} characters learned`,
     pawProgress: (count: number, total: number) =>
       `${count} of ${total} basic characters to unlock Paw`,
-    pawProgressShort: (count: number, total: number) => `To unlock Paw · ${count} / ${total}`,
+    pawProgressShort: (count: number, total: number) => `To unlock Paw (${count}/${total})`,
     learn: 'Learn characters',
     practiceTitle: 'Practice',
     confusableTitle: 'Look-alikes',
@@ -2494,7 +2494,7 @@ export const t: Strings = {
     jlptTitle: 'JLPT N5 Slow Sheen',
     jlptBody: 'Gentle glass sheen across level badges and journey cards.',
     jlptBadge: 'JLPT N5',
-    jlptJourney: 'Fukuoka · N5 Journey',
+    jlptJourney: 'Fukuoka, N5 journey',
     scenesTitle: 'Post-Session & Celebration Screens',
     scenesBody: 'Pick any scene to launch the real full-screen component with a Replay control.',
     openScene: 'Play',
@@ -2779,7 +2779,7 @@ export const t: Strings = {
     buttonLabel: (points: number, target: number) => `Event, ${points} of ${target} stamps`,
     buttonNew: ', new missions today',
     gained: (gained: number, points: number, target: number) =>
-      `+${gained} event stamp${gained === 1 ? '' : 's'} · ${points}/${target}`,
+      `+${gained} event stamp${gained === 1 ? '' : 's'} (${points}/${target})`,
     unlocked: (name: string) => `${name} set unlocked!`,
   },
 

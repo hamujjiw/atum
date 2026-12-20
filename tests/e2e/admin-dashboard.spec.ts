@@ -113,7 +113,7 @@ test.describe('Dashboard Admin (1280 & 375)', () => {
     await page.goto('/admin/dashboard/progres')
 
     await expect(page.getByRole('heading', { level: 1, name: 'Progres' })).toBeVisible()
-    await expect(page.getByText('Okayama, Kobe · Osaka, Kyoto, Nagoya')).toBeVisible()
+    await expect(page.getByText('Okayama, Kobe / Osaka, Kyoto, Nagoya')).toBeVisible()
 
     const paw21Row = page.locator('table:not(.sr-only) tbody tr', { hasText: 'Paw 21' })
     await expect(paw21Row).toContainText('Fukuoka')
@@ -129,7 +129,7 @@ test.describe('Dashboard Admin (1280 & 375)', () => {
 
     await page.getByRole('radio', { name: 'Soal tersulit' }).click()
     await expect(
-      page.getByRole('heading', { name: /Butir tersulit \(kumulatif SRS · aktif 30 hari\)/ }),
+      page.getByRole('heading', { name: /Butir tersulit \(kumulatif SRS, aktif 30 hari\)/ }),
     ).toBeVisible()
     await page.getByRole('radio', { name: 'Paw ditinggalkan' }).click()
 

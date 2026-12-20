@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-30',
-    series='Hiroshima · Tahap 3 · Keahlian dan minta tolong',
+    series='Hiroshima, Tahap 3: Keahlian dan minta tolong',
     goals=[
         'membentuk kata kerja bentuk て untuk Grup 2 dan Grup 3 (あけて, しめて, みて, して, きて)',
         'meminta tolong atau mempersilakan dengan sopan memakai Vてください',

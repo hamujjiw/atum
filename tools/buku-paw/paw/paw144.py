@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-144',
-    series='Kyoto · Tahap 12 · Pamit dari Kyoto',
+    series='Kyoto, Tahap 12: Pamit dari Kyoto',
     goals=[
         'menyatakan pengandaian ekstrem ("kalaupun / seandainya pun ...") memakai 〜としても',
         'menyatakan bahan dasar atau sumber pembuatan sesuatu dengan Nをもとに',

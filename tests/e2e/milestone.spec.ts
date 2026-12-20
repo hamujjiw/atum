@@ -42,7 +42,7 @@ for (const viewport of [
         await expect(page.getByText('100%', { exact: true })).toBeVisible()
         // Owner review (30 Nov): retain achievement and daily koban on the result itself.
         const receipt = page.locator('[data-koban-receipt]')
-        await expect(receipt).toHaveText('Pencapaian: +30 koban · 8/15 koban hari ini')
+        await expect(receipt).toHaveText('Pencapaian: +30 koban, 8/15 koban hari ini')
         expect(await receipt.evaluate((el) => el.scrollHeight)).toBeLessThan(30)
       }
       let sawRewards = false

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-55',
-    series='Okayama · Tahap 4 · Rencana dan mencoba',
+    series='Okayama, Tahap 4: Rencana dan mencoba',
     goals=[
         'mengajak dengan santai memakai bentuk volisional (〜よう / 〜おう) dan menyatakan niat dengan 〜ようと思っています',
         'menyatakan rencana yang sudah lebih mantap memakai V(kamus/ない)つもりです',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'ikou',
             '〜よう・〜ようと思っています: ajakan santai & menyatakan niat',
-            'V(volisional) · V(volisional) + と思っています',
+            'V(volisional); V(volisional) + と思っています',
             examples=[
                 '明日くらしきへ行こう',
             ],

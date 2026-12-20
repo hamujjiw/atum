@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-41',
-    series='Hiroshima · Tahap 9 · Pengalaman dan perubahan',
+    series='Hiroshima, Tahap 9: Pengalaman dan perubahan',
     goals=[
         'mengubah kata kerja ke bentuk た dengan aturan yang sejajar dengan bentuk て',
         'menceritakan pengalaman ("pernah ...") memakai Vたことがあります',

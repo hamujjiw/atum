@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-158',
-    series='Nagoya · Tahap 7 · Pabrik mobil',
+    series='Nagoya, Tahap 7: Pabrik mobil',
     goals=[
         'menyatakan tindakan yang memenuhi harapan atau permintaan memakai Nにこたえて',
         'membentuk kata kerja bermakna "masuk ke dalam" atau "mendalam" dengan V(ます)こむ',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-40',
-    series='Hiroshima · Tahap 8 · Aturan dan kemampuan',
+    series='Hiroshima, Tahap 8: Aturan dan kemampuan',
     goals=[
         'menyatakan kemampuan atau kemungkinan memakai V(kamus)ことができます dan Nができます',
         'menjelaskan hobi berupa kegiatan memakai しゅみはV(kamus)ことです',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'koto-dekiru',
             'V(kamus)ことができます・Nができます: menyatakan kemampuan',
-            'V bentuk kamus + ことができます · N + が + できます',
+            'V bentuk kamus + ことができます; N + が + できます',
             examples=[
                 '私は海でおよぐことができます',
                 'この店でカードを使うことができます',
@@ -62,7 +62,7 @@ BOOK = Book(
         Pattern(
             'mae-ni',
             'V(kamus)まえに・Nのまえに: menyatakan "sebelum ..."',
-            'V bentuk kamus + まえに · N + の + まえに',
+            'V bentuk kamus + まえに; N + の + まえに',
             examples=[
                 '寝る前に本を読みます',
                 '食事の前に薬を飲みます',

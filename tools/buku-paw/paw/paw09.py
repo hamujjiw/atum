@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-09',
-    series='Fukuoka · Tahap 5 · Sekitarmu',
+    series='Fukuoka, Tahap 5: Sekitarmu',
     goals=[
         'menyebut keberadaan benda mati dan ruangan dengan あります',
         'menyebut keberadaan orang dan hewan dengan います',

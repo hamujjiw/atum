@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-98',
-    series='Osaka · Tahap 1 · Tiba di Osaka',
+    series='Osaka, Tahap 1: Tiba di Osaka',
     goals=[
         'menyatakan melakukan sesuatu tanpa melakukan hal lain memakai V(ない)ずに',
         'menyebut peran atau kedudukan seseorang dengan Nとして',

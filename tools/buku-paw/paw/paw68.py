@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-68',
-    series='Okayama · Tahap 10 · Museum dan tamu',
+    series='Okayama, Tahap 10: Museum dan tamu',
     goals=[
         'menjelaskan alasan secara halus dan sopan memakai (biasa / Nな)ので、〜',
         'mengenal kata kerja hormat khusus (sonkeigo) seperti いらっしゃる, めしあがる, dan おっしゃいました',
@@ -46,7 +46,7 @@ BOOK = Book(
         Pattern(
             'sonkeigo-tokushu',
             'Kata kerja hormat khusus: meninggikan tindakan tamu atau guru',
-            'いらっしゃいます (datang/pergi/ada) · めしあがります (makan/minum) · おっしゃいました (berkata)',
+            'いらっしゃいます (datang/pergi/ada); めしあがります (makan/minum); おっしゃいました (berkata)',
             examples=[
                 '先生はきびだんごがおいしいとおっしゃいました',
                 'しゃちょうは旅館にいらっしゃいました',

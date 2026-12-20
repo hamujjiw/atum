@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-71',
-    series='Okayama · Tahap 12 · Pamit dari Okayama',
+    series='Okayama, Tahap 12: Pamit dari Okayama',
     goals=[
         'meminta tolong dengan sangat sopan memakai Vていただけませんか',
         'menandai titik waktu kegiatan (baru akan / sedang / baru selesai) dengan ところ',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'tokoro',
             'V(kamus)ところ・Vているところ・Vたところです: tepat di momen mana',
-            'V(kamus)ところ (baru akan) · Vているところ (sedang) · Vたところ (baru saja selesai)',
+            'V(kamus)ところ (baru akan); Vているところ (sedang); Vたところ (baru saja selesai)',
             examples=[
                 '今、しんかんせんに乗るところです',
                 '今、ひっこしのにづくりをしているところです',

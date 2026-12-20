@@ -241,7 +241,7 @@ test('exam mode: typed question shows romaji hint and review shows ask prompt', 
   await page.goto('/buku-paw')
   await page.getByRole('button', { name: 'Cek hasil belajar', exact: true }).click()
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-  await page.getByRole('checkbox', { name: /Paw 3 ·/ }).check()
+  await page.getByRole('checkbox', { name: /Paw 3:/ }).check()
   await page.getByRole('button', { name: 'Mulai tes', exact: true }).click()
 
   for (const part of [1, 2]) {
@@ -710,7 +710,7 @@ test('mobile composition preview, blur recovery, cafe submit, and audio fallback
     id: 'kana-test:mobile-comp',
     type: 'L07',
     items: [],
-    prompt: { id: 'koe · suara' },
+    prompt: { id: 'koe (suara)' },
     accept: ['こえ'],
     script: 'hira',
     bare: true,

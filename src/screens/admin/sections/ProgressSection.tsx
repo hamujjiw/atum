@@ -202,7 +202,7 @@ export function ProgressSection() {
             {
               label: 'Pengguna N5',
               value: fmtNum(data.n5Learners),
-              sub: 'Fukuoka · Hiroshima',
+              sub: 'Fukuoka, Hiroshima',
               icon: 'map',
               tone: 'info',
             },
@@ -210,15 +210,15 @@ export function ProgressSection() {
               label: 'Drop-off tertinggi',
               value: topDropped ? `Paw ${topDropped.pawNum}` : '-',
               sub: topDropped
-                ? `${fmtNum(topDropped.stoppedUsers)} berhenti · ${topDropped.cityName}`
+                ? `${fmtNum(topDropped.stoppedUsers)} berhenti, ${topDropped.cityName}`
                 : 'Belum ada data',
               icon: 'flag',
               tone: 'warn',
             },
             {
-              label: 'Pengguna N4 · N3',
-              value: `${fmtNum(data.n4Learners)} · ${fmtNum(data.n3Learners)}`,
-              sub: 'Okayama, Kobe · Osaka, Kyoto, Nagoya',
+              label: 'Pengguna N4 / N3',
+              value: `${fmtNum(data.n4Learners)} / ${fmtNum(data.n3Learners)}`,
+              sub: 'Okayama, Kobe / Osaka, Kyoto, Nagoya',
               icon: 'star',
               tone: 'success',
               wide: true,
@@ -231,7 +231,7 @@ export function ProgressSection() {
           layout="horizontal"
           data={data.byCity.map((row) => ({
             key: row.cityId,
-            label: row.level === 'Kana' ? 'Kana' : `${row.level} · ${row.cityName}`,
+            label: row.level === 'Kana' ? 'Kana' : `${row.level}, ${row.cityName}`,
             value: row.users,
             tone:
               row.level === 'N4'
@@ -259,7 +259,7 @@ export function ProgressSection() {
       ) : (
         <DataTable
           key="hardest"
-          title={`Butir tersulit (kumulatif SRS · aktif ${days} hari)`}
+          title={`Butir tersulit (kumulatif SRS, aktif ${days} hari)`}
           headerExtra={modeToggle}
           columns={HARDEST_COLUMNS}
           rows={data.hardestItems}

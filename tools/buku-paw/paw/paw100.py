@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-100',
-    series='Osaka · Tahap 2 · Kerja di Osaka',
+    series='Osaka, Tahap 2: Kerja di Osaka',
     goals=[
         'mengungkapkan perbandingan bertingkat "makin ..., makin ..." dengan V(ば) V(kamus)ほど',
         'membandingkan dua hal dengan N1はN2ほど〜ない ("tidak se-... N2")',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-102',
-    series='Osaka · Tahap 3 · Kota kuliner',
+    series='Osaka, Tahap 3: Kota kuliner',
     goals=[
         'membantah kesimpulan secara halus ("bukan berarti ...") dengan 〜わけではない',
         'menyatakan sesuatu mustahil ("tidak mungkin ...") memakai 〜わけがない',

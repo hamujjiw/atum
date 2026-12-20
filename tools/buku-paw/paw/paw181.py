@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-181',
-    series='Shizuoka · Tahap 7 · Onsen Atami',
+    series='Shizuoka, Tahap 7: Onsen Atami',
     goals=[
         'menyatakan dua kegiatan yang diulang bergantian memakai VてはV',
         'menyebut beberapa hal atau perasaan yang bercampur aduk dengan 〜やら〜やら',

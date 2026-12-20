@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-61',
-    series='Okayama · Tahap 7 · Oleh-oleh dan kabar',
+    series='Okayama, Tahap 7: Oleh-oleh dan kabar',
     goals=[
         'menyatakan kesan dari tampilan luar ("kelihatannya ...") dengan 〜そうです',
         'menyatakan keadaan berlebih ("terlalu ...") memakai 〜すぎます',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'sou-mitame',
             '〜そうです (kelihatannya): menyampaikan kesan dari tampilan',
-            'pangkal kata sifat い (buang い) / kata sifat な + そうです · いい → よさそうです',
+            'pangkal kata sifat い (buang い) / kata sifat な + そうです; いい → よさそうです',
             examples=[
                 'この桃は甘そうです',
                 'びぜんやきのデザインがよさそうです',

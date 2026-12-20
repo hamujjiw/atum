@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-110',
-    series='Osaka · Tahap 7 · Musim festival',
+    series='Osaka, Tahap 7: Musim festival',
     goals=[
         'menenangkan lawan bicara ("tidak perlu ...") dengan V(kamus)ことはない',
         'menyatakan perbedaan atau sebab bergantung pada sesuatu memakai Nによって',

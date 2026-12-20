@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-03',
-    series='Fukuoka · Tahap 2 · Benda dan angka',
+    series='Fukuoka, Tahap 2: Benda dan angka',
     goals=[
         'menunjuk benda dengan これ・それ・あれ sesuai letaknya',
         'bertanya "ini apa?" dengan 何ですか dan "yang mana?" dengan どれですか',
@@ -42,7 +42,7 @@ BOOK = Book(
             ],
         ),
         Pattern(
-            'ask', '何ですか・どれですか: "apa?" dan "yang mana?"', 'それは何ですか · じしょはどれですか',
+            'ask', '何ですか・どれですか: "apa?" dan "yang mana?"', 'それは何ですか; じしょはどれですか',
             examples=['それは何ですか', 'これはじしょです', '消しゴムはどれですか', 'じしょはどれですか'],
             body='*何* (なん) menanyakan benda yang belum kamu tahu namanya. *どれ* dipakai kalau ada beberapa benda dan kamu '
                  'mau tahu yang mana. Perhatikan jawabannya: yang ditanya pakai それ, yang menjawab pakai これ, karena '

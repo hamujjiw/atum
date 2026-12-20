@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-221',
-    series='Tokyo · Tahap 3 · Tradisi dan Akihabara',
+    series='Tokyo, Tahap 3: Tradisi dan Akihabara',
     goals=[
         'menyatakan pertentangan antara niat atau kesadaran dan kenyataan memakai V(ます)つつも',
         'memuji hal yang sungguh layak dinilai tinggi memakai Nにたる / Vにたる',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-02',
-    series='Fukuoka · Tahap 1 · Kenalan',
+    series='Fukuoka, Tahap 1: Kenalan',
     goals=[
         'bertanya dengan か di akhir kalimat dan menjawab はい atau いいえ',
         'menanyakan "siapa?" secara sopan dengan どなたですか',
@@ -28,7 +28,7 @@ BOOK = Book(
         Pattern(
             'ask',
             '〜ですか dan どなたですか: bertanya sopan',
-            'kalimat + か · どなたですか',
+            'kalimat + か; どなたですか',
             examples=['がくせいですか', 'はい、がくせいです', 'はい、せんせいです', 'どなたですか'],
             body='Untuk mengubah pernyataan jadi pertanyaan, cukup tambahkan *か* di ujung kalimat. Tidak perlu mengubah '
                  'urutan kata. Untuk menanyakan "siapa?" secara sopan ke orang yang belum akrab, pakai *どなたですか*.',

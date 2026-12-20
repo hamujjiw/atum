@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-96',
-    series='Kobe · Tahap 12 · Pamit dari Kobe',
+    series='Kobe, Tahap 12: Pamit dari Kobe',
     goals=[
         'menyampaikan harapan baik bagi diri sendiri atau lawan bicara memakai V(kamus)といいですね',
         'menyatakan kontras yang mengecewakan ("padahal ...") memakai 〜のに',

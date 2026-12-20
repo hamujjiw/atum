@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-84',
-    series='Kobe · Tahap 6 · Cuaca berubah',
+    series='Kobe, Tahap 6: Cuaca berubah',
     goals=[
         'menyatakan kejadian yang mendadak mulai terjadi memakai V(pangkal ます) + だす',
         'menyatakan perubahan bertahap sampai sekarang (〜てきました) dan ke depan (〜ていきます)',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'te-kuru',
             'Vて + くる／いく: perubahan yang makin terasa',
-            'だんだん + Vてきました (sampai sekarang) · これから + Vていきます (ke depan)',
+            'だんだん + Vてきました (sampai sekarang); これから + Vていきます (ke depan)',
             examples=[
                 'だんだん寒くなってきました',
                 '急に空が暗くなってきました',

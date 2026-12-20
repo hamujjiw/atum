@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-188',
-    series='Shizuoka · Tahap 10 · Kereta & Kriya',
+    series='Shizuoka, Tahap 10: Kereta & Kriya',
     goals=[
         'menyatakan tidak ada pilihan lain selain melakukan V memakai V(kamus)ほかない',
         'menjelaskan sesuatu dari sudut pandang atau alasan tertentu dengan Nじょう',

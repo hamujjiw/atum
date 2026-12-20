@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-56',
-    series='Okayama · Tahap 4 · Rencana dan mencoba',
+    series='Okayama, Tahap 4: Rencana dan mencoba',
     goals=[
         'menyatakan ingin mencoba melakukan sesuatu dengan Vてみます dan penekanan せっかく',
         'memberi saran "sebaiknya lakukan ..." memakai Vたほうがいいです',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'te-mimasu',
             'Vてみます・せっかく: mencoba melakukan sesuatu',
-            'Vて + みます · せっかくだから、〜てみます',
+            'Vて + みます; せっかくだから、〜てみます',
             examples=[
                 'きびだんごを作ってみます',
                 'せっかくだから、なおしまへ行ってみます',

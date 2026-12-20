@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-140',
-    series='Kyoto · Tahap 10 · Fushimi Inari',
+    series='Kyoto, Tahap 10: Fushimi Inari',
     goals=[
         'menyebut dua hal yang sama-sama ada atau berlaku memakai N1も〜ばN2も',
         'menyebut sasaran pembuat/pengguna suatu produk dengan Nむけ',

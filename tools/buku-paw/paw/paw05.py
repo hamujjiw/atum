@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-05',
-    series='Fukuoka · Tahap 3 · Satuan dan pesan makan',
+    series='Fukuoka, Tahap 3: Satuan dan pesan makan',
     goals=[
         'memilih satuan hitung sesuai bentuk benda seperti まい dan 本',
         'mengingat perubahan bunyi pada 一本 (いっぽん) dan 三本 (さんぼん)',

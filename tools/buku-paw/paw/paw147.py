@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-147',
-    series='Nagoya · Tahap 2 · Kastil dan kuil',
+    series='Nagoya, Tahap 2: Kastil dan kuil',
     goals=[
         'mendefinisikan atau menjelaskan arti sebuah istilah memakai Nというのは',
         'menyebut hal pertama yang langsung teringat dari suatu topik dengan Nといえば',

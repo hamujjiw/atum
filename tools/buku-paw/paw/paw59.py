@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-59',
-    series='Okayama · Tahap 6 · Supaya dan menabung',
+    series='Okayama, Tahap 6: Supaya dan menabung',
     goals=[
         'menanggapi topik lawan bicara dan memberi rekomendasi memakai N / (biasa)なら、〜',
         'menyatakan tujuan "supaya bisa / supaya tidak ..." memakai V(potensial/ない)ように、〜',

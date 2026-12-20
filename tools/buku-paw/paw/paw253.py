@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-253',
-    series='Sendai · Tahap 7 · Geologi & Kriya',
+    series='Sendai, Tahap 7: Geologi & Kriya',
     goals=[
         'menyatakan tindakan yang terus dipertahankan sampai tuntas memakai V(ます)とおす',
         'menyatakan kegiatan yang sengaja dikerjakan telah selesai seluruhnya memakai V(ます)おえる',

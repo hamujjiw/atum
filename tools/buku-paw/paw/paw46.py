@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-46',
-    series='Hiroshima · Tahap 11 · Waktu dan saling bantu',
+    series='Hiroshima, Tahap 11: Waktu dan saling bantu',
     goals=[
         'membedakan arah memberi dan menerima memakai あげる, もらう, dan くれる',
         'menyatakan membantu atau meminta bantuan memakai Vてあげる dan Vてもらう',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'give-receive',
             'あげる・もらう・くれる: arah memberi dan menerima',
-            'pemberiは/が + (penerimaに) + bendaを + あげる / くれる · penerimaは + pemberiに + bendaを + もらう',
+            'pemberiは/が + (penerimaに) + bendaを + あげる / くれる; penerimaは + pemberiに + bendaを + もらう',
             examples=[
                 '私は母にはなたばをあげました',
                 '私は父にカメラをもらいました',

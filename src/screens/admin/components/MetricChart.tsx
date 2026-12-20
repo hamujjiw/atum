@@ -46,7 +46,7 @@ export function MetricChart({
   const readoutText = activeItem
     ? (activeItem.tooltip ??
       (hasSecondary && activeItem.secondaryValue !== undefined
-        ? `${activeItem.label}: ${primaryLabel ?? 'Utama'} ${valueFormatter(activeItem.value)} · ${secondaryLabel ?? 'Kedua'} ${valueFormatter(activeItem.secondaryValue)}`
+        ? `${activeItem.label}: ${primaryLabel ?? 'Utama'} ${valueFormatter(activeItem.value)}, ${secondaryLabel ?? 'Kedua'} ${valueFormatter(activeItem.secondaryValue)}`
         : `${activeItem.label}: ${valueFormatter(activeItem.value)}`))
     : caption
 

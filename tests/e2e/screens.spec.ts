@@ -127,7 +127,7 @@ async function answerLetter(page: Page, fit: boolean, reread = false) {
   await button(page, 'Lanjut').click()
   await expect(page.locator('[data-summary-step="progress"]')).toBeVisible()
   await expect(page.getByText('Tersimpan di Profil', { exact: true })).toBeVisible()
-  await expect(page.getByText(/\d\/3 benar · \d kata disimpan/)).toBeVisible()
+  await expect(page.getByText(/\d\/3 benar, \d kata disimpan/)).toBeVisible()
   if (fit) await expectFits(page, 'kemajuan surat', 450)
   const summary = page.locator('[data-summary-step]')
   if (!reread) {

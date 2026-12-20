@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-136',
-    series='Kyoto · Tahap 8 · Kampus Kyoto',
+    series='Kyoto, Tahap 8: Kampus Kyoto',
     goals=[
         'mengungkapkan perasaan atau sensasi tak tertahankan memakai V(て)／A(くて)しょうがない',
         'menyatakan dorongan spontan yang tak bisa ditahan dengan V(ない)ずにはいられない',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-65',
-    series='Okayama · Tahap 9 · Kena dan kerja',
+    series='Okayama, Tahap 9: Kena dan kerja',
     goals=[
         'menyatakan fakta umum, produk, atau acara tanpa menyebut pelakunya dengan Nは(tempat)でV(pasif)ています',
         'menyatakan menyuruh orang lain melakukan sesuatu memakai bentuk kausatif Nに/をVさせます',

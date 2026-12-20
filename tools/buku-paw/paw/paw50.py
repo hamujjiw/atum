@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-50',
-    series='Okayama · Tahap 1 · Tiba dan minta tolong',
+    series='Okayama, Tahap 1: Tiba dan minta tolong',
     goals=[
         'membuka pertanyaan atau permintaan secara halus dengan 〜んですが、〜',
         'menyatakan kemampuan melakukan sesuatu memakai bentuk potensial V(potensial)ます dan partikel が',

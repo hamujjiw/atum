@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-183',
-    series='Shizuoka · Tahap 8 · Hamamatsu',
+    series='Shizuoka, Tahap 8: Hamamatsu',
     goals=[
         'menyatakan sesuatu dilakukan sampai habis tanpa sisa memakai V(ます)つくす',
         'menegaskan tekad kuat untuk membuktikan suatu hal dengan Vてみせる',

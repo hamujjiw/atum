@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-135',
-    series='Kyoto · Tahap 8 · Kampus Kyoto',
+    series='Kyoto, Tahap 8: Kampus Kyoto',
     goals=[
         'menyatakan keyakinan pribadi ("sudah pasti ...") dengan nada lebih santai memakai 〜にきまっている',
         'menyatakan firasat atau kesan samar ("rasanya ...") dengan 〜きがする',

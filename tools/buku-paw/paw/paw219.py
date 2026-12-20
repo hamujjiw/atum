@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-219',
-    series='Tokyo · Tahap 2 · Shibuya dan Asakusa',
+    series='Tokyo, Tahap 2: Shibuya dan Asakusa',
     goals=[
         'mengungkapkan rasa sedikit lega ("setidaknya masih mending") memakai 〜だけましだ',
         'menenangkan atau merendah ("bukan hal besar sampai ...") memakai 〜ほどのことではない',

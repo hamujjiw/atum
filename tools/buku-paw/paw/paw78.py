@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-78',
-    series='Kobe · Tahap 3 · Pesan dan paket',
+    series='Kobe, Tahap 3: Pesan dan paket',
     goals=[
         'menyangkal keras suatu dugaan ("tidak mungkin ...") dengan V(kamus)はずがありません',
         'menyatakan "hanya / cuma ..." dengan nuansa kurang memakai Nしか〜ない',

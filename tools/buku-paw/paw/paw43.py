@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-43',
-    series='Hiroshima · Tahap 10 · Bentuk biasa dan penjelas',
+    series='Hiroshima, Tahap 10: Bentuk biasa dan penjelas',
     goals=[
         'menggunakan bentuk biasa kata kerja (kamus, ない, た) saat mengobrol santai',
         'menggunakan bentuk biasa kata sifat い, sifat な, dan kata benda (だ・だった・じゃない)',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'futsuu-v',
             'Bentuk biasa kata kerja: gaya santai bersama teman dekat',
-            'positif: bentuk kamus · negatif: Vない · lampau: Vた',
+            'positif: bentuk kamus; negatif: Vない; lampau: Vた',
             examples=[
                 'かわいいぬいぐるみを買った',
                 'ううん、来ない',
@@ -42,7 +42,7 @@ BOOK = Book(
         Pattern(
             'futsuu-adj',
             'Bentuk biasa sifat dan benda: lepas です, pakai だ・だった・じゃない',
-            'sifat い: lepas です · sifat な / kata benda: だ / じゃない / だった',
+            'sifat い: lepas です; sifat な / kata benda: だ / じゃない / だった',
             examples=[
                 'きのうのラーメンは美味しかった',
                 'きのうは雨だった',
@@ -60,7 +60,7 @@ BOOK = Book(
         Pattern(
             'futsuu-q',
             'Tanya jawab santai: tanpa か, jawab うん / ううん',
-            'kalimat biasa + ？ (nada naik) · うん (iya) / ううん (nggak)',
+            'kalimat biasa + ？ (nada naik); うん (iya) / ううん (nggak)',
             examples=[
                 '明日、ひま？',
                 'うん、ひまだ',

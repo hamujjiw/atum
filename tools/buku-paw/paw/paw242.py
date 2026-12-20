@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-242',
-    series='Sendai · Tahap 1 · Tiba di Sendai',
+    series='Sendai, Tahap 1: Tiba di Sendai',
     goals=[
         'menyoroti contoh yang paling mencolok atau ekstrem memakai Nにいたっては',
         'menyatakan peristiwa yang menjadi titik awal perubahan memakai Nをきに',

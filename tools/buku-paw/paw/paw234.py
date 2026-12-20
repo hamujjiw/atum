@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-234',
-    series='Tokyo · Tahap 9 · Aturan publik',
+    series='Tokyo, Tahap 9: Aturan publik',
     goals=[
         'mengungkapkan harapan tulus yang terasa sulit terwujud memakai 〜ないものか',
         'menyampaikan nasihat umum atau norma moral memakai 〜ものではない',

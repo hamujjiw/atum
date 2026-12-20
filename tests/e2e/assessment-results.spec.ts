@@ -87,7 +87,7 @@ test('N5 compares raw records even when changed exam lengths round to the same p
   page,
 }) => {
   for (const [before, record] of [
-    [(29 / 36) * 100, 'Rekor baru · +0,4 poin'],
+    [(29 / 36) * 100, 'Rekor baru: +0,4 poin'],
     [(34 / 42) * 100, 'Rekor tetap'],
     [81.05, 'Rekor tetap 81%'],
   ] as const) {

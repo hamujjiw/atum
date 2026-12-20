@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-95',
-    series='Kobe · Tahap 12 · Pamit dari Kobe',
+    series='Kobe, Tahap 12: Pamit dari Kobe',
     goals=[
         'menjelaskan urutan langkah ("sesudah melakukan ..., lalu ...") memakai Vた後で',
         'mengungkapkan penyesalan atas hal yang tidak dilakukan ("seharusnya tadi ...") memakai Vばよかったです',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-44',
-    series='Hiroshima · Tahap 10 · Bentuk biasa dan penjelas',
+    series='Hiroshima, Tahap 10: Bentuk biasa dan penjelas',
     goals=[
         'menerangkan kata benda dengan anak kalimat lampau memakai V(た) + N',
         'menunjuk orang atau rumah lewat pakaian dan keadaan memakai V(ている) + N',

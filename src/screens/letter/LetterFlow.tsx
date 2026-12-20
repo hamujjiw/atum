@@ -201,7 +201,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
         }}
         items={
           <span>
-            {t.letters.quizScore(summary.correct, summary.total)} ·{' '}
+            {t.letters.quizScore(summary.correct, summary.total)},{' '}
             {t.letters.savedCount(summary.saved)}
           </span>
         }

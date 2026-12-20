@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-72',
-    series='Okayama · Tahap 12 · Pamit dari Okayama',
+    series='Okayama, Tahap 12: Pamit dari Okayama',
     goals=[
         'menyatakan "baru saja" menurut perasaan pembicara memakai Vたばかりです',
         'menyatakan kejadian singkat di tengah rentang kegiatan lain dengan Vている間に',

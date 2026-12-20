@@ -117,15 +117,15 @@ for (const viewport of [
     // Simulasi JLPT: N5, N4, dan N3 terkunci dengan progres Paw; contoh soal terbuka untuk semua level.
     await page.getByRole('button', { name: 'Pilih level' }).click()
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)
-    await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 48')).toBeVisible()
+    await expect(page.getByText('Selesaikan Paw N5 dulu (0/48)')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await page.getByRole('radio', { name: 'N4' }).click()
-    await expect(page.getByText('Selesaikan Paw N4 dulu · 0 / 48')).toBeVisible()
+    await expect(page.getByText('Selesaikan Paw N4 dulu (0/48)')).toBeVisible()
     await expect(page.getByText('Simulasi N4 segera hadir.')).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Coba contoh soal' })).toBeVisible()
     await page.getByRole('radio', { name: 'N3' }).click()
-    await expect(page.getByText('Selesaikan Paw N3 dulu · 0 / 72')).toBeVisible()
+    await expect(page.getByText('Selesaikan Paw N3 dulu (0/72)')).toBeVisible()
     await expect(page.getByText('Simulasi N3 segera hadir.')).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Coba contoh soal' })).toBeVisible()
@@ -170,11 +170,11 @@ for (const viewport of [
     if (viewport.width < 1024) {
       await page.getByRole('button', { name: /^Soal 1 dari 5/ }).click()
       const sheet = page.getByRole('dialog', { name: 'Daftar soal' })
-      await expect(sheet.getByText('1 dijawab · 4 belum · 1 ditandai')).toBeVisible()
+      await expect(sheet.getByText('1 dijawab, 4 belum, 1 ditandai')).toBeVisible()
       await sheet.getByRole('button', { name: 'Soal 5, Belum' }).click()
     } else {
       const panel = page.getByRole('complementary', { name: 'Daftar soal' })
-      await expect(panel.getByText('1 dijawab · 4 belum · 1 ditandai')).toBeVisible()
+      await expect(panel.getByText('1 dijawab, 4 belum, 1 ditandai')).toBeVisible()
       await panel.getByRole('button', { name: 'Soal 5, Belum' }).click()
     }
     await atQuestion(page, 5, 5)
@@ -201,7 +201,7 @@ for (const viewport of [
     await page.getByRole('button', { name: 'Mulai simulasi' }).click()
 
     await expect(page.getByRole('heading', { name: 'Kosakata dan huruf' })).toBeVisible()
-    await expect(page.getByText('13 soal · 10 menit')).toBeVisible()
+    await expect(page.getByText('13 soal, 10 menit')).toBeVisible()
     await fitsWithoutScroll(page)
     await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
 
@@ -230,7 +230,7 @@ for (const viewport of [
 
     // Bagian 2 Tata bahasa dan membaca (Rancangan Ujian bagian 2): 20 soal, 20 menit, dengan teks bacaan.
     await expect(page.getByRole('heading', { name: 'Tata bahasa dan membaca' })).toBeVisible()
-    await expect(page.getByText('20 soal · 20 menit')).toBeVisible()
+    await expect(page.getByText('20 soal, 20 menit')).toBeVisible()
     await fitsWithoutScroll(page)
     await page.getByRole('button', { name: 'Mulai bagian 2' }).click()
     await expect(page.getByRole('timer')).toHaveText(/^(20:00|19:5\d)$/)
@@ -254,7 +254,7 @@ for (const viewport of [
     // Bagian 3 Mendengar (Rancangan Ujian bagian 2a): rekaman diputar sekali, maju saja tanpa tandai dan tanpa
     // kembali, dan "Nggak tahu, lanjut" melewati soal.
     await expect(page.getByRole('heading', { name: 'Mendengar' })).toBeVisible()
-    await expect(page.getByText('13 soal · 10 menit')).toBeVisible()
+    await expect(page.getByText('13 soal, 10 menit')).toBeVisible()
     await fitsWithoutScroll(page)
     await page.getByRole('button', { name: 'Mulai bagian 3' }).click()
     await expect(page.getByRole('timer')).toHaveText(/^(10:00|09:5\d)$/)
@@ -306,7 +306,7 @@ for (const viewport of [
     await page.goto('/ujian/jlpt')
     await page.getByRole('radio', { name: 'N4' }).click()
     await expect(page.getByRole('heading', { name: 'Simulasi N4' })).toBeVisible()
-    await expect(page.getByText('52 menit · 3 bagian · tanpa petunjuk')).toBeVisible()
+    await expect(page.getByText('52 menit, 3 bagian, tanpa petunjuk')).toBeVisible()
     await page.getByRole('button', { name: 'Mulai simulasi' }).click()
 
     const parts = [
@@ -316,7 +316,7 @@ for (const viewport of [
     ]
     for (const [part, { title, count, minutes }] of parts.entries()) {
       await expect(page.getByRole('heading', { name: title })).toBeVisible()
-      await expect(page.getByText(`${count} soal · ${minutes} menit`)).toBeVisible()
+      await expect(page.getByText(`${count} soal, ${minutes} menit`)).toBeVisible()
       await page.getByRole('button', { name: `Mulai bagian ${part + 1}` }).click()
       for (let index = 0; index < count; index += 1) {
         await atQuestion(page, index + 1, count)

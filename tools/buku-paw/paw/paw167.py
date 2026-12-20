@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-167',
-    series='Nagoya · Tahap 12 · Pamit dari Nagoya',
+    series='Nagoya, Tahap 12: Pamit dari Nagoya',
     goals=[
         'menyatakan seseorang sama sekali tidak mau / tidak berusaha melakukan sesuatu memakai V(よう)としない',
         'menolak atau menyatakan sulit melakukan sesuatu secara sopan dengan V(ます)かねる',

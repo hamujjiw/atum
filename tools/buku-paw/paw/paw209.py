@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-209',
-    series='Yokohama · Tahap 9 · Gaya hidup dan rapat',
+    series='Yokohama, Tahap 9: Gaya hidup dan rapat',
     goals=[
         'menyatakan "tidak hanya ..., melainkan juga ..." secara resmi memakai Nのみならず',
         'menandai titik awal sesuatu yang lalu menyebar luas dengan Nをかわきりに',

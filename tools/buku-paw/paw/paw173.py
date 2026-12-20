@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-173',
-    series='Shizuoka · Tahap 3 · Shiraito & Sunpu',
+    series='Shizuoka, Tahap 3: Shiraito & Sunpu',
     goals=[
         'menyatakan peristiwa yang terjadi seketika begitu V berlangsung dengan V(kamus)やいなや',
         'mengungkapkan kerja sama seluruh kota atau wilayah memakai Nをあげて',

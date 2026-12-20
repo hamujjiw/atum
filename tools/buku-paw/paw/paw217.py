@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-217',
-    series='Tokyo · Tahap 1 · Tiba di Tokyo',
+    series='Tokyo, Tahap 1: Tiba di Tokyo',
     goals=[
         'mengecualikan satu hal dari keseluruhan ("kecuali ...") memakai Nをのぞいて',
         'mengesampingkan satu hal sementara ("terlepas dari ...") memakai Nはべつとして',

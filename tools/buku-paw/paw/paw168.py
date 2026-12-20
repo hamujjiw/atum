@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-168',
-    series='Nagoya · Tahap 12 · Pamit dari Nagoya',
+    series='Nagoya, Tahap 12: Pamit dari Nagoya',
     goals=[
         'mengungkapkan pertentangan dalam satu subjek ("meskipun ..., tetap ...") memakai 〜ながらも',
         'menyatakan tekad kuat tidak akan mengulangi sesuatu ("tidak akan ...") dengan 〜まい',
@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'mai',
             'Vまい: tekad "tidak akan pernah ... lagi"',
-            'Grup 1: V(kamus) + まい · Grup 2: V(akar ない) + まい',
+            'Grup 1: V(kamus) + まい; Grup 2: V(akar ない) + まい',
             examples=['二度とうそはつくまい', '名古屋のことはわすれまい'],
             body='Akhiran *まい* menyatakan tekad batin yang tegas dan bergaya tertulis untuk *tidak akan melakukan* sesuatu lagi (*二度とうそはつくまい* = aku tidak akan bohong lagi). Pada kaidah baku, Grup 1 memakai bentuk kamus (*つく* + *まい*), Grup 2 memakai akar ない (*忘れ* + *まい*, *見* + *まい*), sedangkan kata tak beraturan *する* menjadi *sumai / しまい* dan *来る* menjadi *komai*.',
             tips=[

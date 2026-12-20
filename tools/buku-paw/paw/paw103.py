@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-103',
-    series='Osaka · Tahap 4 · Pasar dan obrolan',
+    series='Osaka, Tahap 4: Pasar dan obrolan',
     goals=[
         'memastikan ulang informasi yang lupa dalam obrolan santai memakai 〜っけ',
         'memberi contoh santai atau merendahkan sesuatu dengan Nなんか',

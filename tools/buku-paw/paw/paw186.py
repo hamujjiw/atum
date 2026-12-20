@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-186',
-    series='Shizuoka · Tahap 9 · Danau Hamana',
+    series='Shizuoka, Tahap 9: Danau Hamana',
     goals=[
         'menyatakan terlambat melakukan sesuatu sehingga melewatkan waktunya memakai V(ます)おくれる',
         'memperingatkan agar bertindak sebelum V terlanjur terjadi dengan Vてからではおそい',

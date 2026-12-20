@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-127',
-    series='Kyoto · Tahap 4 · Upacara teh',
+    series='Kyoto, Tahap 4: Upacara teh',
     goals=[
         'menyatakan perubahan yang terjadi bersamaan dengan perubahan lain memakai V(kamus)／Nにつれて',
         'menyebut rentang waktu atau lokasi secara umum dengan N1からN2にかけて',

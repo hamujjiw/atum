@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-52',
-    series='Okayama · Tahap 2 · Kedai dan kafe',
+    series='Okayama, Tahap 2: Kedai dan kafe',
     goals=[
         'menceritakan dua kegiatan sekaligus dengan pola V(pangkal ます)ながら、V2',
         'menyebut beberapa alasan atau keunggulan sekaligus memakai 〜し、〜し',

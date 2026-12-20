@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-14',
-    series='Fukuoka · Tahap 7 · Hari-harimu',
+    series='Fukuoka, Tahap 7: Hari-harimu',
     goals=[
         'mengubah kata kerja bentuk ます menjadi bentuk negatif ません ("tidak melakukan")',
         'memakai kata keterangan frekuensi いつも, よく, ときどき, dan あまり dengan tepat',

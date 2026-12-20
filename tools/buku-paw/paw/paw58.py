@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-58',
-    series='Okayama · Tahap 5 · Klinik dan jalan',
+    series='Okayama, Tahap 5: Klinik dan jalan',
     goals=[
         'menyatakan syarat "kalau ..." dan "kalau tidak ..." memakai bentuk ば dan なければ',
         'menanyakan cara atau pilihan terbaik dengan pola (kata tanya) + Vばいいですか',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'ba',
             'V(ば)、〜・Vなければ、〜: syarat "kalau ..." / "kalau tidak ..."',
-            'V(ば)、hasil · Vなければ、akibat',
+            'V(ば)、hasil; Vなければ、akibat',
             examples=[
                 'つきあたりを右へまがれば、城が見えます',
             ],

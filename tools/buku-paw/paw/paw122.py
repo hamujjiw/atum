@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-122',
-    series='Kyoto · Tahap 1 · Tiba di Kyoto',
+    series='Kyoto, Tahap 1: Tiba di Kyoto',
     goals=[
         'menyatakan tidak ada pilihan lain ("terpaksa ...") memakai V(kamus)しかない',
         'menyatakan melakukan sesuatu persis sesuai arahan/tulisan dengan V(た)／Nのとおりに',
@@ -39,7 +39,7 @@ BOOK = Book(
         Pattern(
             'toori',
             'V(た)／Nのとおりに: sesuai dengan ...',
-            'V(kamus / た) + とおりに · N + のとおりに',
+            'V(kamus / た) + とおりに; N + のとおりに',
             examples=['大家さんが言ったとおりにごみを出しました', '説明書のとおりに作りました'],
             body='Pakai *とおりに* untuk menyatakan bahwa kamu melakukan sesuatu sama persis mengikuti petunjuk, perkataan, atau tulisan (*言ったとおりに*, *説明書のとおりに*, *書いてあるとおりに*).',
             tips=[

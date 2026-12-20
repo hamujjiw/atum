@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-70',
-    series='Okayama · Tahap 11 · Sopan di kafe',
+    series='Okayama, Tahap 11: Sopan di kafe',
     goals=[
         'merendahkan tindakan diri sendiri dengan kenjougo khusus (申します, 参ります, おります, いたします, いただきます)',
         'menawarkan bantuan dengan sopan memakai おV(pangkal ます)します dan ごNします',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'kenjougo-tokushu',
             'まいります・おります・いたします・申します・いただきます: kenjougo khusus',
-            '申します (bernama) · 参ります (pergi/datang) · おります (ada) · いたします (melakukan) · うかがいます (berkunjung)',
+            '申します (bernama); 参ります (pergi/datang); おります (ada); いたします (melakukan); うかがいます (berkunjung)',
             examples=[
                 '私は岡山から参りました。じこしょうかいをいたします',
                 '私は岡山におります。どうぞよろしくおねがいします',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'o-shimasu',
             'おV(pangkal ます)します・ごNします: menawarkan bantuan dengan sopan',
-            'お + V(pangkal ます) + します · ご + kata benda する + します',
+            'お + V(pangkal ます) + します; ご + kata benda する + します',
             examples=[
                 'お客様の荷物をお持ちします',
                 'こちらの部屋へご案内します',

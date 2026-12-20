@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-184',
-    series='Shizuoka · Tahap 8 · Hamamatsu',
+    series='Shizuoka, Tahap 8: Hamamatsu',
     goals=[
         'menekankan contoh paling sederhana atau ekstrem ("bahkan ... pun") memakai Nすら',
         'menyatakan "jangankan N, hal yang lebih mudah pun tidak" dengan Nはおろか',

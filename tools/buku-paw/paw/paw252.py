@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-252',
-    series='Sendai · Tahap 6 · Zao & Satwa',
+    series='Sendai, Tahap 6: Zao & Satwa',
     goals=[
         'menekankan hanya N yang mampu mencapainya memakai Nにしてはじめて',
         'menyatakan situasi V yang tak tertahankan memakai Vてはかなわない',

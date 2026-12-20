@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-129',
-    series='Kyoto · Tahap 5 · Daun merah',
+    series='Kyoto, Tahap 5: Daun merah',
     goals=[
         'menyatakan perantara atau media mendapatkan sesuatu memakai Nをとおして',
         'menyatakan pengulangan di setiap satuan waktu/tempat dengan Nごとに',

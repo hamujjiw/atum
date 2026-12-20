@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-211',
-    series='Yokohama · Tahap 10 · Kereta dan layanan',
+    series='Yokohama, Tahap 10: Kereta dan layanan',
     goals=[
         'menyatakan kesiapan melakukan apa pun demi sesuatu ("kalau demi ...") memakai N・V(biasa)とあれば',
         'menarik kesimpulan logis dari satu asumsi ("kalau benar begitu ...") dengan 〜とすると',

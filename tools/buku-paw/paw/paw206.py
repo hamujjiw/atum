@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-206',
-    series='Yokohama · Tahap 7 · Pantai dan cuaca teluk',
+    series='Yokohama, Tahap 7: Pantai dan cuaca teluk',
     goals=[
         'menyatakan akibat ekstrem karena perasaan meluap ("karena terlalu ...") memakai Nのあまり',
         'menyatakan keadaan yang tetap tak berubah sejak suatu kejadian dengan Vたきり',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-179',
-    series='Shizuoka · Tahap 6 · Pesisir Izu',
+    series='Shizuoka, Tahap 6: Pesisir Izu',
     goals=[
         'menyatakan dua tindakan oleh subjek yang sama secara bersamaan memakai V(ます)つつ',
         'mengungkapkan arti melintasi tempat atau melampaui batas dengan Nをこえて',

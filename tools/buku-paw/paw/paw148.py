@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-148',
-    series='Nagoya · Tahap 2 · Kastil dan kuil',
+    series='Nagoya, Tahap 2: Kastil dan kuil',
     goals=[
         'mengungkapkan rasa haru atau kagum yang mendalam ("betapa ...!") memakai 〜ことか',
         'merendahkan atau membatasi tingkat sesuatu ("hanya ... saja") dengan Nにすぎない',

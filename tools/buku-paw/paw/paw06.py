@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-06',
-    series='Fukuoka · Tahap 3 · Satuan dan pesan makan',
+    series='Fukuoka, Tahap 3: Satuan dan pesan makan',
     goals=[
         'menanyakan harga dengan いくらですか dan menyebut harga dalam 円',
         'memesan makanan atau minuman memakai Nをください',
@@ -26,7 +26,7 @@ BOOK = Book(
         Pattern(
             'price',
             '〜円・いくらですか: menanyakan dan menyebut harga',
-            'benda + は + いくらですか · angka + 円です',
+            'benda + は + いくらですか; angka + 円です',
             examples=['さいふはいくらですか', 'さいふは千円です', 'カップは五百円です', 'ぎゅうにゅうはいくらですか', '二百円です'],
             body='Tanya harga dengan *いくらですか* ("berapa?"). Jawab dengan angka + *円です* (えんです). Perhatikan perubahan '
                  'bunyi ratusan: 200 adalah *にひゃく* (二百), tapi 300 berubah jadi *さんびゃく* (三百).',

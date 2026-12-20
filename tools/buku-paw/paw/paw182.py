@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-182',
-    series='Shizuoka · Tahap 7 · Onsen Atami',
+    series='Shizuoka, Tahap 7: Onsen Atami',
     goals=[
         'menyatakan seseorang atau sesuatu punya sisi atau kecenderungan tertentu memakai 〜ところがある',
         'menegaskan suatu pekerjaan diselesaikan sampai tuntas dengan V(ます)あげる',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'tokoro-ga-aru',
             '〜ところがある: punya sisi / kecenderungan ...',
-            'V / いA(biasa) · なAな + ところがある',
+            'V / いA(biasa); なAな + ところがある',
             examples=['彼はすこししんちょうなところがあります', 'このおんせんはすこし不便なところがあります'],
             body='Pola *ところがある* (sopan: *ところがあります*) menyatakan bahwa seseorang atau sesuatu memiliki *sisi, bagian, atau kecenderungan* tertentu. Di sini *ところ* tidak merujuk tempat fisik, melainkan aspek sifat yang diungkapkan secara halus.',
             tips=[

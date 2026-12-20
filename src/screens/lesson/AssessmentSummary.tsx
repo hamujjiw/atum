@@ -121,11 +121,10 @@ export function AssessmentSummary({
           ]}
           scoreDetail={
             <p className={cx(styles.scoreDetail, !outcome.passed && styles.scoreDetailWait)}>
-              <strong>{t.assessment.correct(evidence.correct, evidence.total)}</strong>
-              <span className={styles.scoreDot} aria-hidden="true">
-                ·
+              <span>
+                <strong>{t.assessment.correct(evidence.correct, evidence.total)}</strong>,{' '}
+                {t.assessment.target(passPercent)}
               </span>
-              <span>{t.assessment.target(passPercent)}</span>
             </p>
           }
           progress={

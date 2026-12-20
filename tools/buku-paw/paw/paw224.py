@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-224',
-    series='Tokyo · Tahap 4 · Marunouchi',
+    series='Tokyo, Tahap 4: Marunouchi',
     goals=[
         'meluruskan kesimpulan ("hanya karena ..., bukan berarti ...") memakai 〜ことにはならない',
         'menyatakan sikap atau pandangan dari posisi tertentu memakai Nとしては',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-116',
-    series='Osaka · Tahap 10 · Cuaca dan kejadian',
+    series='Osaka, Tahap 10: Cuaca dan kejadian',
     goals=[
         'menyatakan tidak bisa melakukan/menolak sesuatu karena tuntutan sosial memakai V(kamus/ない)わけにはいかない',
         'mengenang kebiasaan masa lalu ("dulu sering ...") dengan V(た)ものだ',

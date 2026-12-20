@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-54',
-    series='Okayama · Tahap 3 · Kamar dan ryokan',
+    series='Okayama, Tahap 3: Kamar dan ryokan',
     goals=[
         'menyatakan tindakan persiapan lebih dulu dengan Vておきます',
         'menyatakan penyesalan karena telanjur terjadi atau selesai tuntas dengan Vてしまいました',

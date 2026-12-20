@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-143',
-    series='Kyoto · Tahap 12 · Pamit dari Kyoto',
+    series='Kyoto, Tahap 12: Pamit dari Kyoto',
     goals=[
         'menyatakan pemicu atau awal mula sebuah perubahan memakai Nをきっかけに',
         'menyatakan pertentangan lembut ("meskipun ..., tapi ...") dengan 〜ものの',

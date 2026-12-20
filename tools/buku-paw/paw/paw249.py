@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-249',
-    series='Sendai · Tahap 5 · Aoba & Kimono',
+    series='Sendai, Tahap 5: Aoba & Kimono',
     goals=[
         'menyatakan latar visual foto atau latar belakang peristiwa memakai Nをはいけいに',
         'mengungkapkan sesuatu dilakukan lebih dulu sebelum N berlangsung memakai Nにさきんじて',

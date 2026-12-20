@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-203',
-    series='Yokohama · Tahap 6 · Taman Yamashita',
+    series='Yokohama, Tahap 6: Taman Yamashita',
     goals=[
         'mengakui satu hal lalu menambahkan catatan ("memang ... sih, tapi ...") memakai 〜ことは〜が',
         'menyatakan perasaan alami yang sangat kuat dan tak tertahankan dengan 〜てならない',

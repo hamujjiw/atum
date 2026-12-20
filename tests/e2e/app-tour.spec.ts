@@ -273,9 +273,9 @@ test('rute belajarmu: muat tanpa gulir di 360x640 & 375x660 dengan kota dan Atum
     const route = page.getByRole('list', { name: 'Rute belajarmu' })
     await expect(route.getByRole('listitem')).toHaveText([
       /Kana.*Dasar/,
-      /JLPT N5.*Fukuoka · Hiroshima/,
-      /JLPT N4.*Okayama · Kobe/,
-      /JLPT N3.*Osaka · Kyoto · Nagoya/,
+      /JLPT N5.*Fukuoka, Hiroshima/,
+      /JLPT N4.*Okayama, Kobe/,
+      /JLPT N3.*Osaka, Kyoto, Nagoya/,
       /Segera hadir.*N2/,
     ])
     await expect(next).toBeInViewport({ ratio: 1 })

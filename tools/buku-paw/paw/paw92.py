@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-92',
-    series='Kobe · Tahap 10 · Kafe dan kebiasaan',
+    series='Kobe, Tahap 10: Kafe dan kebiasaan',
     goals=[
         'menyatakan aturan atau kebiasaan pribadi yang sengaja dijaga memakai V(kamus/ない)ことにしています',
         'membedakan NみたいなN ("mirip / seperti ...") dan Nらしい ("khas / benar-benar seperti ...")',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'mitaina-rashii',
             'NみたいなN・Nらしい: "mirip ..." dan "khas ..."',
-            'N1 + みたいな + N2 ("N2 yang mirip N1") · N + らしい + N2 ("khas / sangat N")',
+            'N1 + みたいな + N2 ("N2 yang mirip N1"); N + らしい + N2 ("khas / sangat N")',
             examples=[
                 '北野にはヨーロッパみたいな建物が多いです',
                 '神戸らしい景色です',

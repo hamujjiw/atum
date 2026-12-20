@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-83',
-    series='Kobe · Tahap 6 · Cuaca berubah',
+    series='Kobe, Tahap 6: Cuaca berubah',
     goals=[
         'mengubah kata sifat い menjadi kata benda ukuran atau tingkat memakai akhiran さ (たかさ, ひろさ, さむさ)',
         'menyatakan awal, kelanjutan, dan akhir suatu kejadian dengan V(pangkal ます) + はじめます・つづけています・おわりました',

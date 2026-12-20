@@ -257,7 +257,7 @@ export function HomeCheckRoute() {
         <div className={styles.footer}>
           <p className={styles.meta}>
             {picked.length
-              ? `${t.homeCheck.summary(total, count('dengar'), count('baca'), count('tulis'))} · ${t.homeCheck.minutes(minutes)}`
+              ? `${t.homeCheck.summary(total, count('dengar'), count('baca'), count('tulis'))}, ${t.homeCheck.minutes(minutes)}`
               : t.homeCheck.none}
           </p>
           <Button block disabled={!picked.length || !total} onClick={() => setStep('test')}>

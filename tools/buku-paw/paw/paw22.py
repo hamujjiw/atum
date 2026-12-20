@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-22',
-    series='Fukuoka · Tahap 11 · Tawaran dan cerita',
+    series='Fukuoka, Tahap 11: Tawaran dan cerita',
     goals=[
         'mengubah kata kerja sopan ます menjadi bentuk lampau ました ("sudah dilakukan")',
         'menceritakan kegiatan yang sudah dilakukan kemarin memakai きのう + Vました',

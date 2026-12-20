@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-109',
-    series='Osaka · Tahap 7 · Musim festival',
+    series='Osaka, Tahap 7: Musim festival',
     goals=[
         'menyatakan rencana atau niat yang batal terlaksana memakai V(kamus)つもりだった',
         'memberi izin dengan sopan ("tidak apa-apa ...") memakai V(て)もかまいません',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-20',
-    series='Fukuoka · Tahap 10 · Jalan bareng',
+    series='Fukuoka, Tahap 10: Jalan bareng',
     goals=[
         'mengajak teman secara sopan memakai pola Vませんか ("maukah kamu ...?")',
         'mengajak langsung atau menyambut ajakan memakai Vましょう ("ayo ...")',

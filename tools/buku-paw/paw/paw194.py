@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-194',
-    series='Yokohama · Tahap 1 · Pelabuhan Yokohama',
+    series='Yokohama, Tahap 1: Pelabuhan Yokohama',
     goals=[
         'menyatakan persiapan tepat sebelum acara resmi ("menjelang ...") memakai Nにさきだって',
         'menyatakan sesuatu berlaku tanpa memandang perbedaan dengan Nをとわず',

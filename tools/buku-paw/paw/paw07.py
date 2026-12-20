@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-07',
-    series='Fukuoka · Tahap 4 · Makan dan rasa',
+    series='Fukuoka, Tahap 4: Makan dan rasa',
     goals=[
         'menggunakan bentuk sopan kata kerja ます (食べます, 飲みます)',
         'menyebut objek makan dan minum dengan partikel を',
@@ -62,7 +62,7 @@ BOOK = Book(
         Pattern(
             'ask',
             'Vますか: bertanya kebiasaan atau tawaran makan',
-            'benda + を + Vますか · はい、Vます',
+            'benda + を + Vますか; はい、Vます',
             examples=['カレーを食べますか', 'はい、食べます', 'コーヒーを飲みますか', 'はい、飲みます', 'ラーメンを食べますか'],
             body='Tambahkan *か* di belakang bentuk ます untuk bertanya. Saat menjawab "ya", kamu tidak perlu mengulang '
                  'objeknya: cukup *はい、食べます* atau *はい、飲みます*.',

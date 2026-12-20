@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-38',
-    series='Hiroshima · Tahap 7 · Bandingkan dan larangan',
+    series='Hiroshima, Tahap 7: Bandingkan dan larangan',
     goals=[
         'mengubah kata kerja ke bentuk ない dasar (たべない, のまない, いかない, わすれない)',
         'menyampaikan permintaan larangan lembut dengan Vないでください',

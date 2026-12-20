@@ -810,7 +810,7 @@ export function ExamMode({
             <h2 className={styles.cardTitle}>{t.exam.flagged(summary.flagged.length)}</h2>
             <p className={styles.meta}>
               {summary.flagged
-                .map((index) => `${index + 1} · ${t.exam.kinds[section.questions[index]!.kind]}`)
+                .map((index) => `${index + 1}. ${t.exam.kinds[section.questions[index]!.kind]}`)
                 .join(', ')}
             </p>
           </div>
@@ -903,7 +903,7 @@ export function ExamMode({
             >
               <span>
                 <b>{t.exam.pawLine(paw)}</b>
-                {pawTitle(paw) && ` · ${pawTitle(paw)}`}
+                {pawTitle(paw) && `: ${pawTitle(paw)}`}
               </span>
               <span className={styles.pawLink}>
                 {t.exam.openPaw}
@@ -922,7 +922,7 @@ export function ExamMode({
                   <li key={item.id} className={styles.card}>
                     <span className={cx(styles.verdict, right ? styles.ok : styles.low)}>
                       <Icon name={right ? 'check' : 'close'} size={16} />
-                      {index + 1} · {right ? t.exam.right : t.exam.wrong}
+                      {index + 1}. {right ? t.exam.right : t.exam.wrong}
                     </span>
                     {item.ask && <p className={styles.reviewAsk}>{item.ask}</p>}
                     {(item.passage || item.text) && <Sentence question={item} />}

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-10',
-    series='Fukuoka · Tahap 5 · Sekitarmu',
+    series='Fukuoka, Tahap 5: Sekitarmu',
     goals=[
         'menjelaskan letak benda dengan pola TempatにNがあります / います',
         'menyebut posisi suatu benda atau orang dengan NはTempatにあります / います',
@@ -61,7 +61,7 @@ BOOK = Book(
         Pattern(
             'doko',
             'Nはどこですか: bertanya "di mana?"',
-            'N + は + どこですか · ここ / そこ / あそこ + です',
+            'N + は + どこですか; ここ / そこ / あそこ + です',
             examples=['トイレはどこですか', 'あそこです', '出口はどこですか', 'ここです', 'エレベーターはどこですか'],
             body='Tanya lokasi dengan *どこですか*. Jawaban singkatnya memakai seri dekat-jauh yang sama dengan これ・それ・あれ: '
                  '*ここ* (di sini), *そこ* (di situ, dekat lawan bicara), dan *あそこ* (di sana, jauh dari berdua).',

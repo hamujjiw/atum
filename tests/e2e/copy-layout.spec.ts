@@ -80,14 +80,14 @@ for (const account of ['new', 'migrated'] as const) {
         await expect(stat.getByText(label, { exact: true })).toBeVisible()
         await expect(stat.locator('dd')).toHaveText(/^[\d.]+$/)
       }
-      await expect(main.getByText(/^Paket fokus ·|^Target normal$/)).toHaveCount(0)
+      await expect(main.getByText(/^Paket fokus,|^Target normal$/)).toHaveCount(0)
       await expect(main.getByText(/^Semua unit selesai sekitar/)).toHaveCount(0)
       await expect(page.getByRole('heading', { name: 'Target hari ini', exact: true })).toHaveCount(
         1,
       )
       const journey = main.getByRole('region', { name: 'Perjalanan belajar' })
       await expect(journey.getByRole('progressbar')).toHaveCount(1)
-      await expect(journey.getByRole('progressbar', { name: /^N5 · \d+%$/ })).toBeVisible()
+      await expect(journey.getByRole('progressbar', { name: /^N5: \d+%$/ })).toBeVisible()
       await expect(journey.getByRole('heading', { name: 'N5', exact: true })).toBeVisible()
       await expect(main.getByRole('button', { name: 'Buat akun', exact: true })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(

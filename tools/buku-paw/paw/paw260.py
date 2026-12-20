@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-260',
-    series='Sendai · Tahap 10 · Sastra & Kampus',
+    series='Sendai, Tahap 10: Sastra & Kampus',
     goals=[
         'memperingatkan akibat buruk jika keadaan sekarang dibiarkan memakai 〜ようでは',
         'menyetujui secara tidak langsung ("bisa saja / bukan tidak mungkin") memakai Vないこともない',

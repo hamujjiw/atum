@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-35',
-    series='Hiroshima · Tahap 6 · Keadaan dan keinginan',
+    series='Hiroshima, Tahap 6: Keadaan dan keinginan',
     goals=[
         'menggunakan Vています untuk menyatakan keadaan menetap (tinggal, punya, memakai, menikah)',
         'bertanya dan menjawab soal pengetahuan memakai しっています dan しりません',
@@ -44,7 +44,7 @@ BOOK = Book(
         Pattern(
             'shitte',
             'しっています・しりません: menyatakan tahu dan tidak tahu',
-            'N + を + しっていますか · はい、しっています / いいえ、しりません',
+            'N + を + しっていますか; はい、しっています / いいえ、しりません',
             examples=[
                 'その本屋を知っていますか',
                 'はい、知っています',

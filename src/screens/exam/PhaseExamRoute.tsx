@@ -113,7 +113,7 @@ export function PhaseExam({
     )
   return (
     <ExamMode
-      title={official ? target.title : `${target.title} · ${t.exam.practice}`}
+      title={official ? target.title : `${target.title} (${t.exam.practice})`}
       badge={{ kind: 'city', kanji: target.cityKanji, name: target.cityName }}
       sections={sections}
       rule={rule}

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-130',
-    series='Kyoto · Tahap 5 · Daun merah',
+    series='Kyoto, Tahap 5: Daun merah',
     goals=[
         'menyatakan sesuatu yang baru setengah jalan / belum tuntas memakai V(ます)かけ',
         'menyatakan melakukan sesuatu sampai tuntas/habis sepenuhnya dengan V(ます)きる',

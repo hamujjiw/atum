@@ -3,7 +3,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 BOOK = Book(
     'paw-01',
     title='Kenalkan diri',
-    series='Fukuoka · Tahap 1 · Kenalan',
+    series='Fukuoka, Tahap 1: Kenalan',
     goals=[
         'memperkenalkan diri dengan pola わたしは…です',
         'menyangkal dengan sopan memakai じゃないです',

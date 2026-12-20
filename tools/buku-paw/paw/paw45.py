@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-45',
-    series='Hiroshima · Tahap 11 · Waktu dan saling bantu',
+    series='Hiroshima, Tahap 11: Waktu dan saling bantu',
     goals=[
         'menjelaskan waktu terjadinya sesuatu ("saat / ketika ...") memakai 〜とき',
         'menjelaskan akibat otomatis mesin atau petunjuk jalan memakai V(kamus)と、〜',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'toki-clause',
             '〜とき: menyatakan "ketika / saat ..."',
-            'V(kamus/た) + とき · いA + とき · なAな + とき · Nの + とき',
+            'V(kamus/た) + とき; いA + とき; なAな + とき; Nの + とき',
             examples=[
                 'さびしい時、かぞくに電話をします',
                 '子どもの時、外でよくあそびました',

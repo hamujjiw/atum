@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-121',
-    series='Kyoto · Tahap 1 · Tiba di Kyoto',
+    series='Kyoto, Tahap 1: Tiba di Kyoto',
     goals=[
         'menyatakan hal yang baru terjadi atau baru disadari setelah aksi memakai V(て)はじめて',
         'menyatakan keadaan yang terus berlangsung sejak suatu kejadian dengan V(て)いらい',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-120',
-    series='Osaka · Tahap 12 · Pamit dari Osaka',
+    series='Osaka, Tahap 12: Pamit dari Osaka',
     goals=[
         'menambahkan kelebihan atau kekurangan yang searah memakai 〜うえに',
         'menyatakan tekad kuat karena suatu hal sudah dilakukan dengan V(た)からには',

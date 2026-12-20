@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-16',
-    series='Fukuoka · Tahap 8 · Jadwal dan ciri',
+    series='Fukuoka, Tahap 8: Jadwal dan ciri',
     goals=[
         'menjelaskan benda dengan kata sifat い langsung di depan kata benda (赤いシャツ)',
         'menghubungkan kata sifat な ke kata benda memakai な (きれいな服, 静かな部屋)',
@@ -64,7 +64,7 @@ BOOK = Book(
         Pattern(
             'iro',
             'みどりのN: menyebut warna memakai の',
-            'nama warna + の + kata benda + です · 色は何ですか',
+            'nama warna + の + kata benda + です; 色は何ですか',
             examples=['色は赤です', 'みどりのシャツです', 'これは茶色のくつです', '色は何ですか'],
             body='Tidak semua warna punya bentuk kata sifat い. Warna seperti *みどり* (hijau) dan *茶色* (cokelat) '
                  'adalah *kata benda*, jadi saat menjelaskan barang harus dihubungkan dengan partikel *の*: '

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-32',
-    series='Hiroshima · Tahap 4 · Arah dan izin',
+    series='Hiroshima, Tahap 4: Arah dan izin',
     goals=[
         'meminta izin dengan sopan memakai pola Vてもいいですか',
         'memberi izin dengan はい、いいですよ atau menolak halus',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'temoii',
             'Vてもいいですか: meminta dan memberi izin',
-            'V bentuk て + もいいですか · はい、いいですよ',
+            'V bentuk て + もいいですか; はい、いいですよ',
             examples=[
                 'ここで写真をとってもいいですか',
                 'ここに座ってもいいですか',

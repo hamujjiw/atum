@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-132',
-    series='Kyoto · Tahap 6 · Sungai Kamo',
+    series='Kyoto, Tahap 6: Sungai Kamo',
     goals=[
         'menyatakan "bersama" atau "seiring" dalam gaya lebih resmi memakai Nとともに',
         'menambahkan hal lain di atas hal yang sudah ada dengan Nにくわえて',

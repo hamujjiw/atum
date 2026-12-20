@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-23',
-    series='Fukuoka · Tahap 12 · Kemarin',
+    series='Fukuoka, Tahap 12: Kemarin',
     goals=[
         'menyatakan kegiatan yang tidak dilakukan di masa lalu memakai Vませんでした',
         'bertanya dan menjawab soal kegiatan kemarin dengan Vましたか dan いいえ、Vませんでした',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'kara-kimashita',
             'Tempatから来ました: menyebut asal kedatangan',
-            'negara / tempat + から + 来ました · どこから来ましたか',
+            'negara / tempat + から + 来ました; どこから来ましたか',
             examples=['どこから来ましたか', 'インドネシアから来ました', '外国から来ました', '空港から来ました'],
             body='Saat mengenalkan asal negara atau kota tempat kamu datang ke Jepang, orang Jepang memakai bentuk lampau '
                  '*来ました* ("sudah datang") bersama partikel *から*: *インドネシアから来ました* ("Saya datang dari Indonesia"). '

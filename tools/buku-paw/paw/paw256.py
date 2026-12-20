@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-256',
-    series='Sendai · Tahap 8 · Standar & Festival',
+    series='Sendai, Tahap 8: Standar & Festival',
     goals=[
         'menyatakan nada pasrah atau realistis bahwa hasilnya sama saja memakai どうせ〜',
         'mengungkapkan rasa sayang atau kecewa karena usaha tak terbayar memakai せっかく〜のに',

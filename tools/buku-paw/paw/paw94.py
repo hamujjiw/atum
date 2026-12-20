@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-94',
-    series='Kobe · Tahap 11 · Kitano dan nabe',
+    series='Kobe, Tahap 11: Kitano dan nabe',
     goals=[
         'menyatakan melakukan sesuatu selagi kondisi belum berubah memakai 〜うちに',
         'menyatakan pengganti benda, orang, atau kegiatan memakai Nのかわりに dan V(kamus)かわりに',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'kawari-ni',
             'Nのかわりに・V(kamus)かわりに: "sebagai ganti ..."',
-            'N + のかわりに · V(kamus) + かわりに',
+            'N + のかわりに; V(kamus) + かわりに',
             examples=[
                 '肉のかわりにとうふを入れます',
                 '友だちのかわりに私が切ります',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-25',
-    series='Hiroshima · Tahap 1 · Kesukaan dan badan',
+    series='Hiroshima, Tahap 1: Kesukaan dan badan',
     goals=[
         'menyatakan suka dan tidak suka dengan pola Nがすきです・きらいです',
         'mengubah kata sifat い dan な ke bentuk negatif (〜くないです・〜じゃないです)',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'adj-neg',
             'いAくないです・なAじゃないです: negatif kata sifat',
-            'sifat い: ganti い → くないです · sifat な: + じゃないです',
+            'sifat い: ganti い → くないです; sifat な: + じゃないです',
             examples=[
                 'このカレーはからくないです',
                 'この町は静かじゃないです',
@@ -63,7 +63,7 @@ BOOK = Book(
         Pattern(
             'kara-why',
             'どうして・〜から: menanyakan dan memberi alasan',
-            'どうして〜ですか · [alasan] + から (、[hasil])',
+            'どうして〜ですか; [alasan] + から (、[hasil])',
             examples=[
                 'どうしておこのみやきがすきですか',
                 'とてもおいしいですから',

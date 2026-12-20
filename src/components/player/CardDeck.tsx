@@ -57,7 +57,7 @@ function CardView({
       <>
         <span className={styles.micro}>
           {t.lesson.newKana}
-          {position && ` · ${position}`}
+          {position && ` (${position})`}
         </span>
         <section className={styles.card}>
           <div className={styles.cardHero}>
@@ -92,7 +92,7 @@ function CardView({
       <>
         <span className={styles.micro}>
           {t.lesson.newPattern}
-          {position && ` · ${position}`}
+          {position && ` (${position})`}
         </span>
         <PatternCard card={card} items={items} exampleIndex={exampleIndex} />
       </>

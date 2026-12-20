@@ -100,7 +100,7 @@ export function HealthSection() {
 
   const deployTitle = data.buildInfo ? `v${data.buildInfo.version}` : `v${__APP_VERSION__}`
   const deploySub = data.buildInfo?.builtAt
-    ? `${data.buildInfo.commit} · ${fmtWib(data.buildInfo.builtAt)}`
+    ? `${data.buildInfo.commit}, ${fmtWib(data.buildInfo.builtAt)}`
     : 'Info build lokal'
 
   return (

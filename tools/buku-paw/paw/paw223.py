@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-223',
-    series='Tokyo · Tahap 4 · Marunouchi',
+    series='Tokyo, Tahap 4: Marunouchi',
     goals=[
         'menyatakan hal yang berlaku menurut aturan atau di atas kertas memakai Nのうえでは',
         'menyatakan tekad kuat setelah memutuskan sesuatu memakai V(た)うえは',

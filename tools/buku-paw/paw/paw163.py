@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-163',
-    series='Nagoya · Tahap 10 · Dragons',
+    series='Nagoya, Tahap 10: Dragons',
     goals=[
         'menyatakan tidak terpengaruh oleh syarat atau kondisi apa pun memakai Nにかかわらず',
         'menyatakan hasil mengejutkan yang berlawanan dengan keadaan ("meskipun ...") dengan Nにもかかわらず',

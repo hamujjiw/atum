@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-138',
-    series='Kyoto · Tahap 9 · Bahasa halus',
+    series='Kyoto, Tahap 9: Bahasa halus',
     goals=[
         'menyatakan tanda awal kondisi kurang baik ("agak ...") memakai N／V(ます)ぎみ',
         'menyatakan dugaan sebab yang belum pasti ("mungkin karena ...") dengan 〜せいか',

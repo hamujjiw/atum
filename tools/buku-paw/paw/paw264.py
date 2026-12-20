@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-264',
-    series='Sendai · Tahap 12 · Tanabata & Puncak',
+    series='Sendai, Tahap 12: Tanabata & Puncak',
     goals=[
         'mengungkapkan batas maksimal tenaga, suara, atau perasaan amat dalam memakai Nのかぎり',
         'mengakui hal sebelumnya lalu menambahkan kesan baru di awal kalimat memakai それにしても',

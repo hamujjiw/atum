@@ -152,7 +152,7 @@ test('reset rilis N5: sesudah klik Mulai lagi, streak, XP, koban, SRS, dan ulang
   // Buka tab Huruf (/kana): 0 huruf menuju Paw (bilahnya mengikuti gerbang Paw sejak 2813a871, bukan 104 huruf dasar),
   // tab Ulangan tanpa lencana angka (seperti 99+), dan Miko tetap tampil.
   await page.goto('/kana')
-  await expect(page.getByText(/^Menuju Paw · 0 \/ \d+$/)).toBeVisible()
+  await expect(page.getByText(/^Menuju Paw \(0\/\d+\)$/)).toBeVisible()
   await expect(page.getByRole('status').getByText('Miko', { exact: true })).toBeVisible()
   const reviewTab = page.getByRole('navigation').getByRole('link', { name: /Ulangan/ })
   await expect(reviewTab).toBeVisible()

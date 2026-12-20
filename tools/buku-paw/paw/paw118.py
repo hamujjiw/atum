@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-118',
-    series='Osaka · Tahap 11 · Tetangga dan kenangan',
+    series='Osaka, Tahap 11: Tetangga dan kenangan',
     goals=[
         'membandingkan dua hal secara langsung memakai Nにくらべて',
         'menyatakan hasil yang di luar perbandingan wajar ("untuk ukuran ...") dengan 〜わりに',

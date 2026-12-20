@@ -143,7 +143,7 @@ export function BukuPawSection() {
           layout="horizontal"
           data={data.byPaw.slice(0, 12).map((row) => ({
             key: row.pawId,
-            label: `Paw ${row.pawNum} · ${row.cityName}`,
+            label: `Paw ${row.pawNum}, ${row.cityName}`,
             value: row.downloads,
             tone:
               row.level === 'N4'

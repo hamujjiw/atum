@@ -223,7 +223,7 @@ export function ListenBookScreen() {
 
         <section id="percakapan" className={styles.section}>
           <h2 className={styles.sectionTitle}>
-            {copy.listenNav.dialog} · {entry.dialog.title}
+            {copy.listenNav.dialog}: {entry.dialog.title}
           </h2>
           <ul className={styles.cards}>
             {entry.dialog.lines.map((line, index) => (

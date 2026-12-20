@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-85',
-    series='Kobe · Tahap 7 · Balai warga',
+    series='Kobe, Tahap 7: Balai warga',
     goals=[
         'menyampaikan pandangan atau julukan yang umum dikatakan orang banyak dengan 〜と言われています',
         'meneruskan isi pengumuman atau kabar yang diterima memakai 〜ということです',

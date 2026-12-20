@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-62',
-    series='Okayama · Tahap 7 · Oleh-oleh dan kabar',
+    series='Okayama, Tahap 7: Oleh-oleh dan kabar',
     goals=[
         'menilai kemudahan atau kesulitan melakukan sesuatu dengan V(pangkal ます)やすい dan にくい',
         'menyampaikan kabar dari sumber lain ("katanya ...") memakai (bentuk biasa)そうです',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'yasui-nikui',
             'V(pangkal ます)やすい・にくい: mudah atau sulit dilakukan',
-            'V(pangkal ます) + やすい (mudah / nyaman) · V(pangkal ます) + にくい (sulit)',
+            'V(pangkal ます) + やすい (mudah / nyaman); V(pangkal ます) + にくい (sulit)',
             examples=[
                 'このはこは軽いし、持ちやすいです',
                 '重いはこは持ちにくいです',

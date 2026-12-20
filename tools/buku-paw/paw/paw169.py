@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-169',
-    series='Shizuoka · Tahap 1 · Tiba & Fuji',
+    series='Shizuoka, Tahap 1: Tiba & Fuji',
     goals=[
         'mengungkapkan daya tarik khas yang hanya dimiliki sesuatu memakai Nならでは',
         'menyatakan dugaan sangat kuat ("pasti ...") dengan 〜にそういない',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'nara-dewa',
             'Nならでは: khas dan hanya ada di N',
-            'N + ならでは(です) · N + ならではの + N',
+            'N + ならでは(です); N + ならではの + N',
             examples=['この景色は静岡ならではです', '静岡ならではの朝日の景色です'],
             body='Pola *Nならでは* menyoroti keistimewaan atau daya tarik yang *hanya* dimiliki *N* ("khas Shizuoka"). Saat menerangkan kata benda di belakangnya, tambahkan *の* menjadi *ならではの* (*静岡ならではの朝日の景色*), dan nuansanya hampir selalu positif.',
             tips=[
@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'ni-soui-nai',
             '〜にそういない: pasti demikian (dugaan kuat)',
-            'V / いA(biasa) · なA / N + にそういない',
+            'V / いA(biasa); なA / N + にそういない',
             examples=['山頂は寒いにそういありません', '山頂の輝きはきれいにそういありません'],
             body='Pola *にそういない* (sopan: *にそういありません*) menyatakan dugaan yang sangat kuat ("pasti ...") dalam ragam agak resmi. Bentuk ini menempel pada bentuk biasa kata kerja dan kata sifat *い* (*寒いにそういありません*), serta langsung pada akar kata sifat *な* dan kata benda (*きれいにそういありません*).',
             tips=[

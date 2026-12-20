@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-201',
-    series='Yokohama · Tahap 5 · Prestasi dan ekonomi',
+    series='Yokohama, Tahap 5: Prestasi dan ekonomi',
     goals=[
         'menyangkal anggapan sempit ("tidak berarti asal ...") memakai 〜というものではない',
         'mengungkapkan kesan mendalam yang sulit diungkapkan biasa dengan 〜ものがある',

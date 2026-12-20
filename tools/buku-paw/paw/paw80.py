@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-80',
-    series='Kobe · Tahap 4 · Rumah hangat dan klinik',
+    series='Kobe, Tahap 4: Rumah hangat dan klinik',
     goals=[
         'menyatakan kegiatan yang berlangsung sepanjang suatu rentang waktu memakai 〜間 (tanpa に)',
         'menyatakan hal yang kadang-kadang terjadi memakai V(kamus/ない)ことがあります',

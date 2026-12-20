@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-174',
-    series='Shizuoka · Tahap 3 · Shiraito & Sunpu',
+    series='Shizuoka, Tahap 3: Shiraito & Sunpu',
     goals=[
         'menyatakan kegiatan di bawah bimbingan atau pengaruh seseorang memakai Nのもとで',
         'menerangkan peran atau kedudukan suatu kata benda dengan NとしてのN',

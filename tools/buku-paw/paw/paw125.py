@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-125',
-    series='Kyoto · Tahap 3 · Kuil dan sejarah',
+    series='Kyoto, Tahap 3: Kuil dan sejarah',
     goals=[
         'menjelaskan asal-usul nama atau alasan suatu fakta memakai 〜ことから',
         'menyatakan aksi yang dilakukan setelah menyelesaikan persiapan dengan V(た)うえで',

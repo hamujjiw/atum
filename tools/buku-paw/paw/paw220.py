@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-220',
-    series='Tokyo · Tahap 2 · Shibuya dan Asakusa',
+    series='Tokyo, Tahap 2: Shibuya dan Asakusa',
     goals=[
         'membandingkan dua hal yang bertolak belakang memakai Nにひきかえ',
         'mengakui fakta lalu menyebut kenyataan tak terduga memakai 〜とはいえ',

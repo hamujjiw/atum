@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-259',
-    series='Sendai · Tahap 10 · Sastra & Kampus',
+    series='Sendai, Tahap 10: Sastra & Kampus',
     goals=[
         'menyampaikan dugaan resmi atau perkiraan beralasan memakai 〜ものとおもわれる',
         'mengajukan dugaan atau pendapat halus bergaya tulis memakai 〜ではあるまいか',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-29',
-    series='Hiroshima · Tahap 3 · Keahlian dan minta tolong',
+    series='Hiroshima, Tahap 3: Keahlian dan minta tolong',
     goals=[
         'menyebut keahlian atau kekurangan memakai N + が + じょうず・へた + です',
         'menyambung dua pernyataan yang kontras dengan 〜ですが、〜',

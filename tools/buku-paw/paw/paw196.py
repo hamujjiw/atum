@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-196',
-    series='Yokohama · Tahap 2 · Pecinan dan Gudang Bata',
+    series='Yokohama, Tahap 2: Pecinan dan Gudang Bata',
     goals=[
         'menjelaskan akibat yang makin terasa kuat karena alasan tertentu memakai 〜だけに',
         'mengungkapkan penyesalan akibat satu sebab kecil dengan 〜ばかりに',

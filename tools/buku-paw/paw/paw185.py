@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-185',
-    series='Shizuoka · Tahap 9 · Danau Hamana',
+    series='Shizuoka, Tahap 9: Danau Hamana',
     goals=[
         'menyatakan aturan berlaku bagi siapa pun atau apa pun memakai Nであれ',
         'mengungkapkan kegagalan atau terlewatnya kesempatan dengan V(ます)そこなう',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'de-are',
             'Nであれ: siapa pun / apa pun N-nya',
-            'Kata tanya / N + であれ · N1であれN2であれ',
+            'Kata tanya / N + であれ; N1であれN2であれ',
             examples=['だれであれ、野鳥にはさわってはいけません', '白鳥であれかめであれ、えさはあげません'],
             body='Pola *Nであれ* adalah bentuk agak resmi dari *Nでも* ("siapa pun / apa pun / baik A maupun B") yang menegaskan bahwa aturan atau fakta tetap berlaku tanpa pengecualian. Bisa dipakai tunggal (*だれであれ*, *どの季節であれ*) atau berpasangan (*AであれBであれ*).',
             tips=[

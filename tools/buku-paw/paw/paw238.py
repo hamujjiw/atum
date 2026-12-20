@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-238',
-    series='Tokyo · Tahap 11 · Perubahan zaman',
+    series='Tokyo, Tahap 11: Perubahan zaman',
     goals=[
         'menyatakan tanpa melewati proses tertentu hasil takkan tercapai memakai 〜ことなしに',
         'menyatakan batasan tegas ragam resmi ("hanya ... semata") memakai Nのみ',

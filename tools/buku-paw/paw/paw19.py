@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-19',
-    series='Fukuoka · Tahap 10 · Jalan bareng',
+    series='Fukuoka, Tahap 10: Jalan bareng',
     goals=[
         'menyebut kendaraan atau sarana perjalanan memakai partikel で (電車で行きます)',
         'menandai tempat dilakukannya kegiatan dengan partikel で (としょかんで勉強します)',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'de-tool',
             'NでV: menyebut kendaraan atau sarana',
-            'kendaraan + で + (tujuan + に) + 行きます / 帰ります · なにで行きますか',
+            'kendaraan + で + (tujuan + に) + 行きます / 帰ります; なにで行きますか',
             examples=['電車で学校に行きます', 'ひこうきで日本に行きます', 'タクシーで家に帰ります', 'なにで行きますか'],
             body='Partikel *で* di belakang nama kendaraan berarti "naik / menggunakan ...". Polanya: *kendaraan + で + tujuan + に + 行きます*. '
                  'Untuk bertanya "pergi naik apa?", pakai *なにで行きますか*.',
@@ -59,7 +59,7 @@ BOOK = Book(
         Pattern(
             'to',
             'NとV: melakukan kegiatan bersama seseorang',
-            'orang + と + kegiatan · だれと行きますか',
+            'orang + と + kegiatan; だれと行きますか',
             examples=['友だちと公園に行きます', '母と店に行きます', 'かぞくと食べます', 'だれと行きますか'],
             body='Untuk menyatakan "bersama / dengan (seseorang)", tempelkan partikel *と* tepat di belakang orangnya: '
                  '*友だちと* ("bersama teman"), *母と* ("bersama ibu"), *かぞくと* ("bersama keluarga"). Tanya dengan '

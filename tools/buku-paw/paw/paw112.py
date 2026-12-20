@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-112',
-    series='Osaka · Tahap 8 · Rencana dan rapat',
+    series='Osaka, Tahap 8: Rencana dan rapat',
     goals=[
         'menyatakan berpura-pura melakukan sesuatu memakai V(biasa)ふりをする',
         'mengungkapkan sindiran atau kekesalan ("padahal ..., kok ...") dengan 〜くせに',

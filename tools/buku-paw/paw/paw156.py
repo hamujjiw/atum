@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-156',
-    series='Nagoya · Tahap 6 · Menara TV',
+    series='Nagoya, Tahap 6: Menara TV',
     goals=[
         'menyatakan kecocokan alami sesuatu bagi kelompok tertentu memakai Nむき',
         'mendefinisikan istilah atau mengungkapkan rasa tak menyangka dengan 〜とは',
@@ -39,7 +39,7 @@ BOOK = Book(
         Pattern(
             'to-wa',
             'Nとは: definisi resmi / rasa tak menyangka',
-            'N + とは + definisi · V(biasa) + とは、+ rasa kaget',
+            'N + とは + definisi; V(biasa) + とは、+ rasa kaget',
             examples=['放送とは、テレビやラジオで伝えることです', '君が番組に出演するとは、おどろきました'],
             body='Pola *とは* punya dua peran penting di N3: (1) versi lebih ringkas dan resmi dari *というのは* untuk mendefinisikan istilah (*放送とは...*), dan (2) di belakang klausa kejadian untuk menyatakan rasa kaget tak menyangka (*出演するとは、おどろきました*).',
             tips=[

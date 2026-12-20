@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-155',
-    series='Nagoya · Tahap 6 · Menara TV',
+    series='Nagoya, Tahap 6: Menara TV',
     goals=[
         'menyatakan konsesi ("biarpun / meskipun ... sekalipun") memakai Nにしても',
         'menyatakan dua pilihan yang ujungnya sama ("mau ... atau ..., tetap ...") dengan Nにしろ',

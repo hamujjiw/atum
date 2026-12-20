@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-207',
-    series='Yokohama · Tahap 8 · Harapan dan sejarah',
+    series='Yokohama, Tahap 8: Harapan dan sejarah',
     goals=[
         'menyatakan sesuatu terjadi tanpa pernah V memakai V(kamus)ことなく',
         'menyatakan hal yang pasti menggugah orang dengan V(ない)ずにはおかない',

@@ -790,7 +790,7 @@ export function CityHeader({
       <StationSign city={city.meta} />
       <div className={styles.headerRow}>
         <span className={styles.headerSub}>
-          {t.city.number(index + 1, total)} · {t.city.paws(city.unitsDone, city.unitsTotal)}
+          {t.city.number(index + 1, total)}, {t.city.paws(city.unitsDone, city.unitsTotal)}
         </span>
         <button type="button" className={styles.change} onClick={onChange}>
           <Icon name="map" size={18} strokeWidth={2.2} />

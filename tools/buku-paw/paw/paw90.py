@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-90',
-    series='Kobe · Tahap 9 · Kerja bakti',
+    series='Kobe, Tahap 9: Kerja bakti',
     goals=[
         'menyatakan mengerjakan ulang sesuatu supaya lebih benar memakai V(pangkal ます)なおします',
         'membedakan Nについて ("tentang ...") dan Nによると ("menurut ...")',
@@ -46,7 +46,7 @@ BOOK = Book(
         Pattern(
             'nitsuite-niyoruto',
             'Nについて・Nによると: "tentang ..." & "menurut ..."',
-            'topik + について + 説明します / 質問 · sumber + によると、 + ...だそうです',
+            'topik + について + 説明します / 質問; sumber + によると、 + ...だそうです',
             examples=[
                 'ごみの分け方について説明します',
                 '天気予報によると、午後は雨だそうです',

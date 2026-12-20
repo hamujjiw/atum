@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-124',
-    series='Kyoto · Tahap 2 · Rumah kayu',
+    series='Kyoto, Tahap 2: Rumah kayu',
     goals=[
         'menyatakan fokus atau titik pusat suatu tempat/kegiatan memakai Nをちゅうしんに',
         'menyebut contoh utama dari sekumpulan hal sejenis dengan Nをはじめ',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-74',
-    series='Kobe · Tahap 1 · Mulai tinggal di Kobe',
+    series='Kobe, Tahap 1: Mulai tinggal di Kobe',
     goals=[
         'menyampaikan jadwal atau rencana yang sudah tersusun memakai V(kamus) / Nの + よていです',
         'menceritakan kebiasaan baik yang terus diusahakan tiap hari dengan V(kamus/ない)ようにしています',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'yotei-da',
             'V(kamus)よていです・Nの + よていです: jadwal yang sudah direncanakan',
-            'V(kamus) + よていです · kata benda + の + よていです',
+            'V(kamus) + よていです; kata benda + の + よていです',
             examples=[
                 'しんきょでは毎日じすいする予定です',
                 'らいしゅうひっこす予定です',

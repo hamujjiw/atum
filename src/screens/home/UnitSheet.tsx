@@ -40,7 +40,7 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
     <BottomSheet
       open={unit !== null}
       onClose={onClose}
-      title={unit ? `${unit.meta.code} · ${unit.meta.title}` : ''}
+      title={unit ? `${unit.meta.code}: ${unit.meta.title}` : ''}
       footer={
         unit && unit.status === 'current' ? (
           <>
@@ -120,7 +120,7 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
                   <span className={styles.small}>
                     {t.lessonCard.status[lesson.status]}
                     {lesson.meta.sessions > 1 &&
-                      ` · ${t.summary.sessionProgress(lesson.sessionsDone, lesson.meta.sessions)}`}
+                      `, ${t.summary.sessionProgress(lesson.sessionsDone, lesson.meta.sessions)}`}
                   </span>
                 </span>
               </li>

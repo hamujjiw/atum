@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-27',
-    series='Hiroshima · Tahap 2 · Kesan dan belajar',
+    series='Hiroshima, Tahap 2: Kesan dan belajar',
     goals=[
         'menceritakan kesan masa lampau memakai kata sifat い (〜かったです・〜くなかったです)',
         'menggabungkan dua kata sifat dalam satu kalimat dengan 〜くて dan 〜で',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'i-past',
             'いAかったです・いAくなかったです: lampau kata sifat い',
-            'positif: ganti い → かったです · negatif: ganti い → くなかったです',
+            'positif: ganti い → かったです; negatif: ganti い → くなかったです',
             examples=[
                 'きのうは暑かったです',
                 'きのうは寒くなかったです',
@@ -46,7 +46,7 @@ BOOK = Book(
         Pattern(
             'adj-link',
             'いAくて〜・なAで〜: menggabungkan dua kata sifat',
-            'sifat い: ganti い → くて + sifat 2 · sifat な: + で + sifat 2',
+            'sifat い: ganti い → くて + sifat 2; sifat な: + で + sifat 2',
             examples=[
                 'このおこのみやきは安くておいしいです',
                 'この部屋は静かできれいです',

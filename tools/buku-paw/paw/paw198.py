@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-198',
-    series='Yokohama · Tahap 3 · Seni dan bisnis',
+    series='Yokohama, Tahap 3: Seni dan bisnis',
     goals=[
         'menyebut topik pusat diskusi atau perdebatan ("seputar ...") memakai Nをめぐって',
         'menyatakan keputusan berdasarkan pertimbangan fakta dengan Nをふまえて',

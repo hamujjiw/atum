@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-142',
-    series='Kyoto · Tahap 11 · Perasaan',
+    series='Kyoto, Tahap 11: Perasaan',
     goals=[
         'menyatakan tindakan segera begitu syarat selesai ("begitu ..., langsung ...") memakai V(ます)しだい',
         'menyatakan aksi timbal balik ("saling ...") dengan V(ます)あう',

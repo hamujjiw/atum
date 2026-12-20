@@ -682,7 +682,7 @@ export function Profile() {
       <BottomSheet
         open={sheet === 'badges'}
         onClose={() => setSheet(null)}
-        title={`${t.profile.badgesTitle} · ${t.profile.badgesCount(earned.length, badges.length)}`}
+        title={`${t.profile.badgesTitle} (${t.profile.badgesCount(earned.length, badges.length)})`}
       >
         <ul className={styles.badgeList}>
           {badges.map((id) => {
@@ -708,7 +708,7 @@ export function Profile() {
                   <span className={styles.badgeName}>{t.badges[id].name}</span>
                   <span className={page.micro}>
                     {t.badges[id].requirement}
-                    {!got && ` · ${t.profile.badgeLocked}`}
+                    {!got && `, ${t.profile.badgeLocked}`}
                   </span>
                 </span>
               </li>

@@ -271,7 +271,7 @@ for (const [viewportWidth, viewportHeight] of [
     const gateQuestions = kanaQuestions(PAW_KANA_GROUPS)
     await expect(
       page.getByText(
-        `±${Math.ceil(gateQuestions.length / 10)} menit · ${gateQuestions.length} soal baca & ketik`,
+        `±${Math.ceil(gateQuestions.length / 10)} menit, ${gateQuestions.length} soal baca & ketik`,
       ),
     ).toBeVisible()
     await fits()
@@ -307,7 +307,7 @@ for (const [viewportWidth, viewportHeight] of [
     await expect(audio).toBeInViewport({ ratio: 1 })
     const dictation = gateQuestions[1]!
     if (dictation.kind !== 'type') throw new Error('Expected typing second')
-    await expect(page.getByText(`Hiragana · ${dictation.meaning[0]}`)).toBeInViewport({ ratio: 1 })
+    await expect(page.getByText(`Hiragana: ${dictation.meaning[0]}`)).toBeInViewport({ ratio: 1 })
     const input = page.getByRole('textbox')
     await expect(input).toBeEnabled()
     await expectTypingLayout(page)
@@ -343,9 +343,9 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveText([
     kanaLabel.test('Hiragana dan katakana') ? /Kana.*Tes singkat/ : /Kana.*Dasar/,
-    /JLPT N5.*Fukuoka · Hiroshima/,
-    /JLPT N4.*Okayama · Kobe/,
-    /JLPT N3.*Osaka · Kyoto · Nagoya/,
+    /JLPT N5.*Fukuoka, Hiroshima/,
+    /JLPT N4.*Okayama, Kobe/,
+    /JLPT N3.*Osaka, Kyoto, Nagoya/,
     /Segera hadir.*N2/,
   ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)
@@ -648,7 +648,7 @@ test('kana pacing: ~12-question learn session, short words, look-alikes, and 1-m
   await seedAccount(page, state)
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/kana')
-  await expect(page.getByText('Menuju Paw · 4 / 142')).toBeVisible()
+  await expect(page.getByText('Menuju Paw (4/142)')).toBeVisible()
   await expect(tap(page, 'Huruf mirip')).toBeVisible()
   await expect(tap(page, 'Kilat 1 menit')).toBeVisible()
 

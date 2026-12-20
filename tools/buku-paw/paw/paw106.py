@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-106',
-    series='Osaka · Tahap 5 · Jalan-jalan kota',
+    series='Osaka, Tahap 5: Jalan-jalan kota',
     goals=[
         'mengkritik kebiasaan melakukan satu hal terus-menerus memakai V(て)ばかりいる',
         'menjelaskan keadaan yang dibiarkan begitu saja dengan V(ます)っぱなし',

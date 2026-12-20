@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-75',
-    series='Kobe · Tahap 2 · Sampah dan tetangga',
+    series='Kobe, Tahap 2: Sampah dan tetangga',
     goals=[
         'meminta orang lain membiasakan suatu hal dengan sopan memakai V(kamus/ない)ようにしてください',
         'menyatakan batas waktu penyelesaian ("paling lambat ...") memakai N / V(kamus)までに',

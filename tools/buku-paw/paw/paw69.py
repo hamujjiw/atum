@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-69',
-    series='Okayama · Tahap 11 · Sopan di kafe',
+    series='Okayama, Tahap 11: Sopan di kafe',
     goals=[
         'mempersilakan tamu atau lawan bicara dengan sangat sopan memakai おV(pangkal ます)ください',
         'menghormati tindakan tamu atau atasan memakai bentuk hormat teratur おV(pangkal ます)になります',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'o-kudasai',
             'おV(pangkal ます)ください: mempersilakan tamu dengan sangat sopan',
-            'お + V(pangkal ます) + ください · ごらんください ("silakan lihat")',
+            'お + V(pangkal ます) + ください; ごらんください ("silakan lihat")',
             examples=[
                 'どうぞ、こちらの席にお座りください',
                 'フロントでしょうしょうお待ちください',

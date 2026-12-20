@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-190',
-    series='Shizuoka · Tahap 11 · Tekstil & Mesin',
+    series='Shizuoka, Tahap 11: Tekstil & Mesin',
     goals=[
         'menyatakan keadaan mendesak sehingga bukan waktunya melakukan V memakai Vているばあいではない',
         'mengungkapkan tidak bisa terus diam atau berlama-lama dengan Vてはいられない',

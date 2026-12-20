@@ -64,7 +64,7 @@ function SimulationLoader({ level }: { level: SimulationLevel }) {
   const title = t.exam.simTitle(level)
   return (
     <ExamMode
-      title={state.official ? title : `${title} · ${t.exam.practice}`}
+      title={state.official ? title : `${title} (${t.exam.practice})`}
       badge={{ kind: 'jlpt', level }}
       sections={sections}
       resultTitle={t.exam.simResultTitle(level)}

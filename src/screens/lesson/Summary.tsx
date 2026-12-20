@@ -469,7 +469,7 @@ function LearningGain({ progress }: { progress: LearningProgress }) {
       <div className={styles.learningTrack}>
         <ProgressBar
           value={count / total}
-          label={`${label} · ${metric}`}
+          label={`${label}, ${metric}`}
           valueText={valueText}
           segments={kind !== 'accuracy' && total <= 12 ? total : 1}
           className={styles.learningBar}

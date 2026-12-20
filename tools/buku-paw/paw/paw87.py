@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-87',
-    series='Kobe · Tahap 8 · Kereta dan siaga bencana',
+    series='Kobe, Tahap 8: Kereta dan siaga bencana',
     goals=[
         'membedakan sebab yang menguntungkan (Nのおかげで "berkat") dan sebab yang merugikan (Nのせいで "gara-gara")',
         'menyatakan sebab kejadian secara ringkas memakai Vて dan Nで',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'okage-sei',
             'Nのおかげで・Nのせいで: "berkat ..." dan "gara-gara ..."',
-            'N + のおかげで + hasil baik · N + のせいで + hasil buruk',
+            'N + のおかげで + hasil baik; N + のせいで + hasil buruk',
             examples=[
                 'えきいんのおかげで間に合いました',
                 '事故のせいで電車が遅れました',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'te-de-riyuu',
             'Vて・Nで (sebab): menyebut sebab dengan ringkas',
-            'N + で + kejadian/akibat · Vて + keadaan/akibat',
+            'N + で + kejadian/akibat; Vて + keadaan/akibat',
             examples=[
                 '事故で電車が止まりました',
                 '走ってつかれました',
