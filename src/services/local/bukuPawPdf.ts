@@ -1,4 +1,5 @@
 import { bukuPawUrl } from '@/domain/bukuPaw'
+import { isNativeApp, remoteAssetUrl } from '../platform'
 
 /**
  * Menempelkan watermark nama/email dan tanggal unduh pada setiap halaman PDF secara lokal di browser.
@@ -50,9 +51,18 @@ export async function stampBukuPawPdf(
  * lalu memicu unduhan berkas PDF.
  */
 export async function downloadBukuPawPdf(pawId: string, watermark: string): Promise<void> {
-  const response = await fetch(bukuPawUrl(pawId))
-  if (!response.ok) throw new Error(`Gagal memuat ${pawId} (${response.status})`)
-  const raw = new Uint8Array(await response.arrayBuffer())
+  const assetUrl = remoteAssetUrl(bukuPawUrl(pawId))
+  let raw: Uint8Array
+  if (import.meta.env.MODE === 'mobile' && isNativeApp() && /^https?:\/\//i.test(assetUrl)) {
+    const { nativeFetchBytes } = await import('../native/http')
+    const response = await nativeFetchBytes(assetUrl)
+    if (!response.ok) throw new Error(`Gagal memuat ${pawId} (${response.status})`)
+    raw = new Uint8Array(await response.arrayBuffer())
+  } else {
+    const response = await fetch(assetUrl)
+    if (!response.ok) throw new Error(`Gagal memuat ${pawId} (${response.status})`)
+    raw = new Uint8Array(await response.arrayBuffer())
+  }
   const stamped = await stampBukuPawPdf(raw, watermark)
   const copy = new Uint8Array(stamped.byteLength)
   copy.set(stamped)

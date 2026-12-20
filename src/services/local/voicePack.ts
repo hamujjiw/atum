@@ -5,6 +5,7 @@ import {
 } from 'virtual:atum-voice-loader'
 import { speechStart, voiceKey, type VoiceSpeaker } from '@/domain/voice'
 import { VOICE_BUCKETS, type VoiceBucket } from '@/domain/voiceBuckets'
+import { isNativeApp, remoteAssetUrl } from '../platform'
 
 /** Indeks klip: kunci teks → [nomor paket, posisi byte, panjang byte]. Satu paket per tahap. */
 interface VoiceIndex {
@@ -46,7 +47,8 @@ function mergeBucket(bucket: VoiceBucket, mod: VoiceBucketModule) {
   } else {
     for (const [rawPack, url] of Object.entries(mod.urls)) {
       const pack = Number(rawPack)
-      if (Number.isInteger(pack)) packUrls.set(pack, url)
+      if (Number.isInteger(pack))
+        packUrls.set(pack, import.meta.env.MODE === 'mobile' ? remoteAssetUrl(url, 'voice') : url)
     }
   }
   sizes.clear()
@@ -68,15 +70,26 @@ export function setVoiceIndex(data: VoiceIndex) {
   }
 }
 
-const isHtml = (response: Response) =>
+type ByteResponse = Pick<Response, 'status' | 'ok' | 'arrayBuffer'> & {
+  headers: Pick<Headers, 'get'>
+  body?: ReadableStream<Uint8Array> | null
+}
+
+const isHtml = (response: Pick<ByteResponse, 'headers'>) =>
   (response.headers.get('content-type') ?? '').toLowerCase().includes('text/html')
-const isStaleAsset = (response: Response) => response.status === 404 || isHtml(response)
+const isStaleAsset = (response: Pick<ByteResponse, 'status' | 'headers'>) =>
+  response.status === 404 || isHtml(response)
 
 /** Dipicu saat berkas suara berhash (voice-index-*.js / voice-*.bin) dibalas HTML fallback SPA setelah deploy baru. */
 export const STALE_VOICE_ASSET_EVENT = 'atum:stale-voice-asset'
 
 function notifyStaleAsset() {
-  if (typeof window === 'undefined' || navigator.onLine === false) return
+  if (
+    import.meta.env.MODE === 'mobile' ||
+    typeof window === 'undefined' ||
+    navigator.onLine === false
+  )
+    return
   window.dispatchEvent(new Event(STALE_VOICE_ASSET_EVENT))
 }
 
@@ -267,8 +280,11 @@ function loadPack(pack: number): Promise<ArrayBuffer | null> {
     const url = packUrls.get(pack)
     const expected = packSize(pack)
     data = url
-      ? fetch(url)
-          .then(async (response) => {
+      ? (import.meta.env.MODE === 'mobile' && isNativeApp() && /^https?:\/\//i.test(url)
+          ? import('../native/http').then(({ nativeFetchBytes }) => nativeFetchBytes(url))
+          : fetch(url)
+        )
+          .then(async (response: ByteResponse) => {
             if (isStaleAsset(response)) {
               notifyStaleAsset()
               return null
@@ -386,9 +402,16 @@ async function clipBytes(
     if (ready.has(pack) || noRangePacks.has(pack) || (originIgnoresRange && isSameOriginHttp))
       return whole(needsSliceCache())
     try {
-      const response = await fetch(url, {
-        headers: { Range: `bytes=${offset}-${offset + length - 1}` },
-      })
+      const response: ByteResponse =
+        import.meta.env.MODE === 'mobile' && isNativeApp() && /^https?:\/\//i.test(url)
+          ? await (
+              await import('../native/http')
+            ).nativeFetchBytes(url, {
+              Range: `bytes=${offset}-${offset + length - 1}`,
+            })
+          : await fetch(url, {
+              headers: { Range: `bytes=${offset}-${offset + length - 1}` },
+            })
       // Fallback SPA (text/html) atau 404 setelah deploy baru tidak boleh mematikan Range atau meracuni cache klip.
       if (isStaleAsset(response)) {
         notifyStaleAsset()

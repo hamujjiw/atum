@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
 import { execSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
@@ -416,7 +416,58 @@ function swPrecache(): Plugin {
   }
 }
 
+const MOBILE_CSP =
+  "default-src 'self' capacitor: https://localhost; " +
+  "script-src 'self' 'sha256-ek0BW4sMVi56vMsa46WbgxVFFOPfX8owyZHfKdAw2mQ='; " +
+  "style-src 'self' 'unsafe-inline'; " +
+  "img-src 'self' data: blob: https://atum.pet; " +
+  "font-src 'self' data:; " +
+  "media-src 'self' blob: https://atum.pet; " +
+  "connect-src 'self' https://atum.pet https://*.supabase.co wss://*.supabase.co https://accounts.google.com; " +
+  "object-src 'none'; base-uri 'self'; form-action 'self'"
+
+/**
+ * Penyesuaian khusus build mobile (`vite build --mode mobile` ke `dist-mobile/`):
+ * 1. Sisipkan `<meta http-equiv="Content-Security-Policy">` karena `_headers` tidak berlaku di WebView.
+ * 2. Buang paket suara `voice-*.bin` (~350 MB) dari bundel sambil menjaga nama berhash persis sama dengan atum.pet.
+ * 3. Hapus `sw.js`, `_headers`, `buku/` (PDF), dan `email/` dari `dist-mobile/` agar ukuran app tetap ramping.
+ */
+function mobileBundle(mode: string): Plugin {
+  let outDir = 'dist-mobile'
+  return {
+    name: 'atum-mobile-bundle',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir
+    },
+    transformIndexHtml(html) {
+      if (mode !== 'mobile') return html
+      return html
+        .replace(
+          '<meta charset="UTF-8" />',
+          `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${MOBILE_CSP}" />`,
+        )
+        .replace(', viewport-fit=cover', '')
+    },
+    generateBundle(_options, bundle) {
+      if (mode !== 'mobile') return
+      for (const fileName of Object.keys(bundle)) {
+        if (/^assets\/voice-\d+-[^/]+\.bin$/.test(fileName)) {
+          delete bundle[fileName]
+        }
+      }
+    },
+    closeBundle() {
+      if (mode !== 'mobile') return
+      for (const rel of ['sw.js', '_headers', 'buku', 'email']) {
+        rmSync(join(outDir, rel), { recursive: true, force: true })
+      }
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
+  const isMobile = mode === 'mobile'
   const modeEnv =
     mode === 'artifact'
       ? {
@@ -433,7 +484,19 @@ export default defineConfig(({ mode }) => {
             'import.meta.env.VITE_DEMO': JSON.stringify(process.env.VITE_DEMO ?? '1'),
             'import.meta.env.VITE_DEMO_MODE': JSON.stringify(process.env.VITE_DEMO_MODE ?? 'true'),
           }
-        : {}
+        : isMobile
+          ? {
+              'import.meta.env.VITE_VOICE_ORIGIN': JSON.stringify(
+                process.env.VITE_VOICE_ORIGIN ?? 'https://atum.pet',
+              ),
+              'import.meta.env.VITE_ASSET_ORIGIN': JSON.stringify(
+                process.env.VITE_ASSET_ORIGIN ?? 'https://atum.pet',
+              ),
+              'import.meta.env.VITE_PUBLIC_ORIGIN': JSON.stringify(
+                process.env.VITE_PUBLIC_ORIGIN ?? 'https://atum.pet',
+              ),
+            }
+          : {}
 
   return {
     plugins: [
@@ -441,7 +504,8 @@ export default defineConfig(({ mode }) => {
       enDictSplit(),
       voiceIndexSplit(mode),
       emitBuildInfo(mode),
-      ...(mode === 'artifact' ? [] : [chunkGraph(), swPrecache()]),
+      ...(mode === 'artifact' || isMobile ? [] : [chunkGraph(), swPrecache()]),
+      ...(isMobile ? [mobileBundle(mode)] : []),
     ],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
@@ -468,6 +532,7 @@ export default defineConfig(({ mode }) => {
             rolldownOptions: { output: { codeSplitting: false } },
           }
         : {
+            ...(isMobile ? { outDir: 'dist-mobile' } : {}),
             rolldownOptions: {
               output: {
                 // Beri awalan `en-dict-` dan `voice-index-` agar potongan kamus EN dan indeks suara mudah dikenali
