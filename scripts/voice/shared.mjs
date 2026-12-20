@@ -34,6 +34,9 @@ const WA_PARTICLE_WORDS = new Set([
   'では',
   'または',
   'あるいは',
+  'もしくは',
+  'とはいえ',
+  'まずは',
   'じつは',
 ])
 
@@ -59,6 +62,24 @@ function standaloneHaHeVocab() {
     addPaw(JSON.parse(readFileSync('content/paw-02.json', 'utf8')))
     const index = JSON.parse(readFileSync('content/paw-index.json', 'utf8'))
     for (const paw of index.paws ?? []) addPaw(paw)
+    try {
+      const kn3 = JSON.parse(readFileSync('content/kotoba-n3.json', 'utf8'))
+      for (const theme of kn3.themes ?? []) {
+        for (const word of theme.words ?? []) {
+          const kana = word.audioText ?? word.kana
+          if (
+            /^[ぁ-ゖー]+$/.test(kana) &&
+            kana.length >= 2 &&
+            /[はへ]/.test(kana) &&
+            !WA_PARTICLE_WORDS.has(kana)
+          ) {
+            set.add(kana)
+          }
+        }
+      }
+    } catch {
+      // content/kotoba-n3.json opsional saat dipanggil dari luar root.
+    }
   } catch {
     // Jika dipanggil dari luar root repo, daftar kosong tanpa mengganggu kalimat lain.
   }

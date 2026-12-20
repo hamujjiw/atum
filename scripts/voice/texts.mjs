@@ -3,7 +3,7 @@
 // paket 1 sampai 16 untuk unit tempat teks itu pertama kali dipakai, 100 + tahap untuk kalimat yang hanya ada
 // di ujian tahap, dan 200 ke atas untuk paket fokus. Keluaran: scripts/voice/texts.json, dipakai
 // scripts/voice/synth.mjs.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createServer } from 'vite'
 import { classifyVoicePack } from './buckets.mjs'
@@ -59,11 +59,12 @@ const BUCKET_RANK = {
   osaka: 5,
   kyoto: 6,
   nagoya: 7,
-  n2: 8,
-  focus: 9,
-  exams: 10,
-  simulasi: 11,
-  latsol: 12,
+  'kotoba-n3': 8,
+  n2: 9,
+  focus: 10,
+  exams: 11,
+  simulasi: 12,
+  latsol: 13,
 }
 const earlierPack = (a, b) => {
   const rankA = BUCKET_RANK[classifyVoicePack(a)] ?? 99
@@ -456,6 +457,21 @@ for (const entry of read('src/domain/bukuPawManifest.json')) {
       [false, true].forEach((slow) => add(example.jp, slow, pack, true, city))
   for (const line of entry.dialog?.lines ?? [])
     [false, true].forEach((slow) => add(line.jp, slow, pack, true, city))
+}
+// Paket Kotoba N3 tematik (paket 350..399, ember 'kotoba-n3'): setiap kata dan contoh kalimat, biasa dan pelan.
+const KOTOBA_N3_PACK = 350
+if (existsSync('content/kotoba-n3.json')) {
+  const kn3 = read('content/kotoba-n3.json')
+  ;(kn3.themes ?? []).forEach((theme, index) => {
+    const pack = KOTOBA_N3_PACK + index
+    for (const word of theme.words ?? []) {
+      const spokenWord = word.audioText ?? word.kana
+      ;[false, true].forEach((slow) => add(spokenWord, slow, pack, false, 'osaka'))
+      if (word.example?.kana) {
+        ;[false, true].forEach((slow) => add(word.example.kana, slow, pack, false, 'osaka'))
+      }
+    }
+  })
 }
 // Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.
 walk(read('content/glossary.json'), undefined, 1, true)

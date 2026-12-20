@@ -10,6 +10,7 @@ export type EnDictBucketName =
   | 'latsol-n3'
   | 'latsol-n2'
   | 'placement'
+  | 'kotoba-n3'
 
 export function collectContentBuckets(root?: string): Record<EnDictBucketName, Set<string>>
 export function collectContentStrings(root?: string): Map<string, Set<string>>

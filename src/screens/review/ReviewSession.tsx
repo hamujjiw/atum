@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { buildPractice, buildUnitPractice, isPracticeKind, practiceUnits } from '@/domain/practice'
+import { bucketsForLevel } from '@/domain/voiceBuckets'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAsync } from '@/hooks/useAsync'
 import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
+import { ensureVoiceBuckets } from '@/services/local/voicePack'
 import type { ReviewOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { resultStats } from '../lesson/format'
@@ -39,23 +41,34 @@ function ReviewSessionInner({
   const srs = kind === 'due' || unitMeta ? real : shown
   const [start] = useState(() => ({ srs: srs.items, taught: srs.taught, now: Date.now() }))
   const pool = useAsync(async () => {
+    const hasKn3 = Object.keys(start.srs).some((id) => id.startsWith('kn3-'))
+    let dict = itemsById
+    if (hasKn3) {
+      const [kn3] = await Promise.all([
+        import('@/services/local/kotobaN3Service').then((mod) => mod.loadKotobaN3Items()),
+        ensureVoiceBuckets(bucketsForLevel('N3', 'kotoba-n3')),
+      ])
+      dict = { ...itemsById, ...kn3 }
+    }
     const unitIds = unitMeta
       ? [unitMeta.id]
-      : practiceUnits(kind, start.srs, itemsById, start.now, course)
+      : practiceUnits(kind, start.srs, dict, start.now, course)
     const units = await Promise.all(unitIds.map((id) => contentService.getUnit(id)))
-    return units.flatMap(
+    const questionsPool = units.flatMap(
       (unit) =>
         unit?.lessons.flatMap((lesson) =>
           lesson.sessions.flatMap((session) => session.questions),
         ) ?? [],
     )
+    return { dict, questionsPool }
   }, [kind, start, unitMeta])
   const questions = useMemo(() => {
-    if (pool.status !== 'ready') return null
+    if (pool.status !== 'ready' || !pool.data) return null
     const voiced = audioService.hasVoice
+    const { dict, questionsPool } = pool.data
     return unitMeta
-      ? buildUnitPractice(unitMeta.items, start.srs, itemsById, pool.data ?? [], start.now, voiced)
-      : buildPractice(kind, start.srs, itemsById, start.now, voiced, pool.data ?? [], start.taught)
+      ? buildUnitPractice(unitMeta.items, start.srs, dict, questionsPool, start.now, voiced)
+      : buildPractice(kind, start.srs, dict, start.now, voiced, questionsPool, start.taught)
   }, [kind, start, unitMeta, pool.status, pool.data])
   const backPath = unitMeta ? '/belajar' : '/ulangan'
   const back = () => navigate(backPath)
@@ -81,7 +94,7 @@ function ReviewSessionInner({
     return (
       <LessonPlayer
         questions={questions}
-        items={itemsById}
+        items={pool.data?.dict ?? itemsById}
         mode="review"
         label={
           unitMeta

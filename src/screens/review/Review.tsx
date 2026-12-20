@@ -12,7 +12,7 @@ import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useDevicePref } from '@/hooks/useDevicePref'
 import { ExamHub } from '@/screens/exam/ExamHub'
 import { useStats } from '@/hooks/useStats'
-import { itemsById } from '@/services/local/contentService'
+import { useSrsDictionary } from '@/hooks/useSrsDictionary'
 import { t } from '@/strings'
 import { PatternBoard } from './PatternBoard'
 import { PracticeModes } from './PracticeModes'
@@ -74,8 +74,9 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
   const navigate = useNavigate()
   const { go, prompt: guestPrompt } = useGuestGate()
   const srs = useActiveSrs(true)
+  const dict = useSrsDictionary(srs.items)
   const { due, now } = useStats()
-  const items = inCourse(srs.items, itemsById)
+  const items = inCourse(srs.items, dict)
   const all = Object.values(items)
   const weakCount = all.filter((item) => item.lvl <= 2).length
   const upcoming = nextReview(items, now)

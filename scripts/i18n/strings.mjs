@@ -1,6 +1,6 @@
 // Mengumpulkan semua teks bahasa Indonesia di content/ yang diterjemahkan untuk versi bahasa lain.
 // Bidangnya harus sama dengan yang diterjemahkan src/services/local/contentLocale.ts.
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 const JAPANESE = /[぀-ヿ一-鿿]/
@@ -169,6 +169,18 @@ function walkContentStrings(root, visit) {
     }
     letters.add(letter.reply?.prompt, 'prompt')
   }
+
+  // Paket Kotoba N3 tematik: judul tema, arti kata, dan arti contoh kalimat (dimuat malas).
+  if (existsSync(join(root, 'kotoba-n3.json'))) {
+    const kn3 = inBucket('kotoba-n3')
+    for (const theme of read('kotoba-n3.json').themes ?? []) {
+      kn3.add(theme.title, 'title')
+      for (const word of theme.words ?? []) {
+        kn3.add(word.meaning, 'meaning')
+        kn3.add(word.example?.meaning, 'example')
+      }
+    }
+  }
 }
 
 /** Teks bahasa Indonesia di content/ yang dikelompokkan menurut ember fitur untuk pemecahan kamus. */
@@ -185,6 +197,7 @@ export function collectContentBuckets(root = 'content') {
     'latsol-n3': new Set(),
     'latsol-n2': new Set(),
     placement: new Set(),
+    'kotoba-n3': new Set(),
   }
   walkContentStrings(root, (bucket, text) => {
     buckets[bucket].add(text)

@@ -73,6 +73,14 @@ for (const chat of read('content/chats.json').chats)
   }
 for (const item of read('content/items.json'))
   if (item.type === 'kanji') add('papan kanji', item.words?.[0]?.kana ?? item.audioText, item.id)
+if (existsSync('content/kotoba-n3.json')) {
+  for (const theme of read('content/kotoba-n3.json').themes ?? []) {
+    for (const word of theme.words ?? []) {
+      add('kotoba-n3 kata', word.audioText ?? word.kana, `${theme.id}/${word.key}`)
+      if (word.example?.kana) add('kotoba-n3 contoh', word.example.kana, `${theme.id}/${word.key}`)
+    }
+  }
+}
 for (const entry of read('src/domain/bukuPawManifest.json')) {
   for (const word of entry.vocab ?? []) {
     const speaker =
@@ -241,6 +249,17 @@ for (const item of read('content/items.json')) {
     ...(item.words ?? []).map((w) => w.kana ?? w.jp),
   ])
     checkBucket(`kana:${item.id}`, ['core'], text)
+}
+if (existsSync('content/kotoba-n3.json')) {
+  const kn3Allowed = bucketsForLevel('N3', 'kotoba-n3')
+  for (const theme of read('content/kotoba-n3.json').themes ?? []) {
+    for (const word of theme.words ?? []) {
+      const spokenWord = word.audioText ?? word.kana
+      checkBucket(`kotoba-n3:${theme.id}/${word.key}`, kn3Allowed, spokenWord)
+      if (word.example?.kana)
+        checkBucket(`kotoba-n3:${theme.id}/${word.key}:ex`, kn3Allowed, word.example.kana)
+    }
+  }
 }
 
 // texts.json hanya ada setelah npm run voice (tidak ikut git), jadi bagian ini dilewati di CI.

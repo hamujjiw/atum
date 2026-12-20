@@ -11,6 +11,7 @@ export const VOICE_BUCKETS = [
   'osaka',
   'kyoto',
   'nagoya',
+  'kotoba-n3',
   'n2',
   'exams',
   'simulasi',
@@ -32,6 +33,7 @@ export function classifyVoicePack(pack) {
   if (base === 150 || base === 151 || base === 154 || base === 156) return 'simulasi'
   if (base === 152 || base === 153 || base === 155 || base === 157) return 'latsol'
   if (base >= 200 && base <= 299) return 'focus'
+  if (base >= 350 && base <= 399) return 'kotoba-n3'
   if (base >= 400 && base <= 499) return 'osaka'
   if (base >= 500 && base <= 599) return 'kyoto'
   if (base >= 600 && base <= 649) return 'nagoya'
@@ -80,6 +82,7 @@ export const VOICE_CLIP_BUCKET_OVERRIDES = Object.freeze({
   'slow:とてもおいしいですよ': 'hiroshima',
   'slow:はい、がんばります': 'hiroshima',
   'slow:はなびはなんじからですか': 'hiroshima',
+  'slow:すると': 'hiroshima',
   'slow:ひろしまのおこのみやきはおいしいですね': 'hiroshima',
   'slow:またあいましょう': 'hiroshima',
   'slow:らいしゅう、みやじまへいきましょう': 'hiroshima',
@@ -103,6 +106,7 @@ export const VOICE_CLIP_BUCKET_OVERRIDES = Object.freeze({
   'となりのひとのおかげで、とてもたすかります': 'kobe',
   'わたしにとって、おおさかはとくべつなまちです': 'osaka',
   なごやへいくとしてもきょうとをわすれません: 'kyoto',
+  'slow:いらい': 'kyoto',
   なごやのことをわすれまい: 'nagoya',
 })
 

@@ -24,10 +24,10 @@ import type { ChoiceQuestion } from '@/domain/content'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAppState } from '@/hooks/useAppState'
 import { useGuestGate } from '@/hooks/useGuestGate'
+import { useSrsDictionary } from '@/hooks/useSrsDictionary'
 import { AidContext, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
-import { itemsById } from '@/services/local/contentService'
 import type { FlashOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { HabitScreen } from '../lesson/Summary'
@@ -73,7 +73,8 @@ export function FlashChallenge() {
   const { blocked: guestBlocked, go, prompt: guestPrompt } = useGuestGate()
   const autoAudio = user?.settings.autoAudio ?? true
   const srs = useActiveSrs(true)
-  const available = useMemo(() => flashAvailable(srs.items, itemsById), [srs.items])
+  const dict = useSrsDictionary(srs.items)
+  const available = useMemo(() => flashAvailable(srs.items, dict), [srs.items, dict])
   const [scope, setScope] = useState<FlashScope>('recent')
   const [run, setRun] = useState<Run | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -187,7 +188,7 @@ export function FlashChallenge() {
   }, [run, outcome, actualLeft])
 
   const start = () => {
-    const nextDeck = buildFlashDeck(srs.items, itemsById, scope, audioService.hasVoice)
+    const nextDeck = buildFlashDeck(srs.items, dict, scope, audioService.hasVoice)
     if (nextDeck.length === 0) return
     window.clearTimeout(revealTimer.current)
     audioService.stop()

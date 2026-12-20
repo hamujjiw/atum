@@ -3,6 +3,7 @@ import { accountState, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 import latsolN3Json from '../../content/latsol-n3.json' with { type: 'json' }
+import kotobaN3Json from '../../content/kotoba-n3.json' with { type: 'json' }
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import type { Course } from '../../src/domain/content.ts'
 import { latsolSeed, latsolSet, type LatsolContent } from '../../src/domain/latsol.ts'
@@ -12,6 +13,19 @@ import { pawWordClass } from '../../src/domain/wordClass.ts'
 
 const course = stagesJson as unknown as Course
 const latsolN3 = latsolN3Json as unknown as LatsolContent
+const kotobaN3ByKey = new Map(
+  kotobaN3Json.themes.flatMap((theme) => theme.words.map((word) => [word.key, word] as const)),
+)
+const latsolSrsWord = (questionId: string) => {
+  const kn3 = /^n3-kn3-(?:baca|tulis|pilih)-(.+)$/.exec(questionId)?.[1]
+  if (kn3) {
+    const word = kotobaN3ByKey.get(kn3)!
+    return { id: word.id, jp: word.kana, meaningId: word.meaning }
+  }
+  const key = /^n3-(?:baca|tulis)-(.+)$/.exec(questionId)![1]!
+  const word = coursePawWords[key]!
+  return { id: coursePawWordId(key), jp: word.jp, meaningId: word.meaning.id }
+}
 const choices = (page: Page) => page.locator('main button:not([aria-label])')
 
 test('latsol-n3: 100% kanji N3 ada di LOOKALIKE dan bank tulis melonjak drastis', () => {
@@ -88,8 +102,7 @@ test('latsol: Simpan ke ulangan menyimpan kata kosakata ke SRS secara idempoten 
   const state = accountState('new')
   const seed = latsolSeed('N3', 'kosakata', String(state.user!.createdAt))
   const set0 = latsolSet(latsolN3.pools.kosakata, 0, seed)
-  const wordIdOf = (index: number) =>
-    coursePawWordId(/^n3-(?:baca|tulis)-(.+)$/.exec(set0[index]!.id)![1]!)
+  const wordIdOf = (index: number) => latsolSrsWord(set0[index]!.id).id
   const firstWordId = wordIdOf(0)
   const secondIdx = set0.findIndex((_, index) => index > 0 && wordIdOf(index) !== firstWordId)
   const secondWordId = wordIdOf(secondIdx)
@@ -175,9 +188,8 @@ test('latsol: kata pertama yang disimpan di akun baru langsung bisa diulang di /
   const state = accountState('new')
   const seed = latsolSeed('N3', 'kosakata', String(state.user!.createdAt))
   const set0 = latsolSet(latsolN3.pools.kosakata, 0, seed)
-  const firstKey = /^n3-(?:baca|tulis)-(.+)$/.exec(set0[0]!.id)![1]!
-  const firstWord = coursePawWords[firstKey]!
-  const firstWordId = coursePawWordId(firstKey)
+  const first = latsolSrsWord(set0[0]!.id)
+  const firstWordId = first.id
 
   await seedAccount(page, state)
   await page.goto('/ujian/latsol/n3/kosakata')
@@ -198,10 +210,10 @@ test('latsol: kata pertama yang disimpan di akun baru langsung bisa diulang di /
   await expect(page).toHaveURL(/\/ulangan\/sesi$/)
 
   // Sesi menampilkan soal ketik L07 dengan arti kata yang disimpan dan menerima jawabannya.
-  await expect(page.getByText(firstWord.meaning.id, { exact: true })).toBeVisible()
+  await expect(page.getByText(first.meaningId, { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
   const input = page.getByRole('textbox')
-  await input.fill(firstWord.jp)
+  await input.fill(first.jp)
   await page.getByRole('button', { name: 'Periksa', exact: true }).click()
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
 

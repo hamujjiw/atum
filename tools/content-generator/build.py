@@ -94,6 +94,7 @@ from n3.kanji_nagoya import KANJI as N3_NAGOYA_KANJI, apply as apply_n3_nagoya_k
 from n3.nagoya24 import build_nagoya24  # noqa: E402
 from n3.kegiatan_nagoya import build_activities as build_nagoya_activities  # noqa: E402
 from n3.ticket_nagoya import build_ticket_nagoya  # noqa: E402
+from n3 import kotoba_n3  # noqa: E402
 from n2.kanji_shizuoka import KANJI as N2_SHIZUOKA_KANJI, apply as apply_n2_shizuoka_kanji  # noqa: E402
 from n2.shizuoka24 import build_shizuoka24  # noqa: E402
 from n2.kegiatan_shizuoka import build_activities as build_shizuoka_activities  # noqa: E402
@@ -881,7 +882,9 @@ def write(root):
     n4exam.write(root)
     n3exam.write(root)
     n2exam.write(root)
-    # Latihan soal JLPT N5 dan N4: bank soal per jenis, penjelasan Inggrisnya masuk kamus di bawah.
+    # Paket Kotoba N3 tematik (Tab Kata + SRS, lazy) ditulis sebelum latsol agar Latsol N3 dapat memakainya.
+    kotoba_n3.write(root, core.EN)
+    # Latihan soal JLPT N5, N4, N3, dan N2: bank soal per jenis, penjelasan Inggrisnya masuk kamus di bawah.
     latsol.write(root, core.EN)
 
     # Surat dari kucing teman (Tegami), satu per tahap pemicu.
