@@ -96,13 +96,14 @@ export function midMarks(entry) {
 
 /**
  * Versi hash cache:
- * 1 = teks biasa, 2 = jeda tanda baca eksplisit, 3 = kata tunggal は/へ dikirim dalam Katakana.
+ * 1 = teks biasa, 2 = jeda tanda baca eksplisit, 4 = kata tunggal は/へ dikirim dalam Katakana (versi 3 dulu
+ * terisi rekaman hiragana dari paket lama, jadi cache versi 3 di komputer mana pun tidak boleh dipakai lagi).
  */
 export const clipHash = (entry) =>
   createHash('sha1')
     .update(
       JSON.stringify([
-        needsKatakanaHaHe(entry) ? 3 : midMarks(entry).length ? 2 : 1,
+        needsKatakanaHaHe(entry) ? 4 : midMarks(entry).length ? 2 : 1,
         'azure',
         voiceOf(entry),
         entry.text,
