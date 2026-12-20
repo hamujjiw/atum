@@ -351,4 +351,15 @@ test('soal tulis menerima padanan wajar: お店, 大好き, すごく, 紅葉饅
   if (manager.kind !== 'write') throw new Error('bukan soal tulis')
   expect(gradeCoursePawWrite(manager, '店長はスタッフにお店をそうじさせます')).toBe('correct')
   expect(gradeCoursePawWrite(manager, 'お店長はスタッフに店をそうじさせます')).not.toBe('correct')
+  for (const [id, key, text] of [
+    ['paw-101', 's1-write-1', '人気のお店だから、行列が長いわけですね'],
+    ['paw-168', 's2-write-3', '小さなお店ながらも、町を支えるお店です'],
+  ] as const) {
+    const q = pawCourse
+      .find((paw) => paw.id === id)!
+      .steps.flatMap((step) => step.exercises)
+      .find((item) => item.key === key)!
+    if (q.kind !== 'write') throw new Error('bukan soal tulis')
+    expect(gradeCoursePawWrite(q, text), text).toBe('correct')
+  }
 })

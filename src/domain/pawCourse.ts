@@ -336,7 +336,7 @@ const SYNONYM_RULES: readonly { test: RegExp; skip?: RegExp; pattern: RegExp; re
     {
       test: /みせ|店/u,
       skip: /お\(\?:みせ|お店|おみせ/u,
-      pattern: /お(店|みせ)(?=[はがをにでもへのやと]|$)/gu,
+      pattern: /お(店|みせ)(?=[はがをにでもへのやとだな]|$)/gu,
       replace: '$1',
     },
     // 大好き = とても好き; すごく/とっても = とても.
