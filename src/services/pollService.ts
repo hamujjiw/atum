@@ -46,8 +46,12 @@ async function insert(answer: PollAnswer, locale: string): Promise<InsertResult>
   })
   // 23505: jawaban akun ini sudah ada (misalnya dari perangkat lain), anggap selesai.
   if (!error || error.code === '23505') return 'ok'
-  // 42501: kebijakan baris menolak karena jendela polling sudah tutup; dicoba lagi pun tetap ditolak.
-  if (error.code === '42501') return 'closed'
+  // 42501: kebijakan baris menolak. Kalau jendela polling sudah tutup, dicoba lagi pun tetap ditolak; selain itu
+  // (misalnya lencana kana belum tersinkron ke server) jawaban disimpan untuk dicoba lagi.
+  if (error.code === '42501') {
+    const { data } = await supabase.rpc('_poll_open', { p_slug: POLL_SLUG })
+    if (data === false) return 'closed'
+  }
   return 'failed'
 }
 

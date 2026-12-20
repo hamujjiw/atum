@@ -333,6 +333,7 @@ export type Database = {
       delete_account: { Args: never; Returns: undefined }
       email_signup_open: { Args: never; Returns: boolean }
       poll_pending: { Args: { p_slug: string }; Returns: boolean }
+      _poll_open: { Args: { p_slug: string }; Returns: boolean }
     }
     Enums: { [_ in never]: never }
     CompositeTypes: { [_ in never]: never }
