@@ -415,7 +415,9 @@ export interface PollService {
   /** Mengirim jawaban; gagal disimpan di perangkat dan dicoba lagi lewat `retry`, `closed` bila polling sudah tutup. */
   submit(account: string, answer: PollAnswer): Promise<'ok' | 'closed' | 'failed'>
   /** Mengirim ulang jawaban yang tertunda. */
-  retry(account: string): Promise<void>
+  /** Hadiah koban sekali per akun untuk jawaban yang diterima server; mengembalikan koban yang didapat. */
+  claimReward(): number
+  retry(account: string): Promise<'ok' | 'closed' | 'failed' | null>
   /** Sudah menjawab dari perangkat ini. */
   answered(account: string): boolean
 }

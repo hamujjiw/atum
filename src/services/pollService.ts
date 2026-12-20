@@ -1,5 +1,8 @@
-import { POLL_SLUG, type PollAnswer } from '@/domain/poll'
+import { awardKoban, CLOSET_VERSION, emptyCloset } from '@/domain/closet'
+import { localDate } from '@/domain/dates'
+import { POLL_KOBAN, POLL_SLUG, type PollAnswer } from '@/domain/poll'
 import { localeService } from './local/localeService'
+import { store } from './local/store'
 import { supabase } from './supabase/client'
 import type { PollService } from './types'
 
@@ -81,17 +84,34 @@ export const pollService: PollService = {
     return result
   },
 
+  claimReward() {
+    const state = store.getState()
+    const user = state.user
+    if (!user) return 0
+    const { closet, gained } = awardKoban(
+      user.closet ?? emptyCloset(CLOSET_VERSION),
+      [{ key: `polling:${POLL_SLUG}`, amount: POLL_KOBAN, daily: false }],
+      localDate(Date.now()),
+    )
+    if (closet !== user.closet) store.replace({ ...state, user: { ...user, closet } })
+    return gained
+  },
+
   async retry(account) {
     const saved = read(queueKey(account))
-    if (!saved) return
+    if (!saved) return null
+    let payload: { answer: PollAnswer; locale: string }
     try {
-      const { answer, locale } = JSON.parse(saved) as { answer: PollAnswer; locale: string }
-      if ((await insert(answer, locale)) !== 'failed') {
-        write(doneKey(account), '1')
-        write(queueKey(account), null)
-      }
+      payload = JSON.parse(saved) as { answer: PollAnswer; locale: string }
     } catch {
       write(queueKey(account), null)
+      return null
     }
+    const result = await insert(payload.answer, payload.locale).catch((): InsertResult => 'failed')
+    if (result !== 'failed') {
+      write(doneKey(account), '1')
+      write(queueKey(account), null)
+    }
+    return result
   },
 }

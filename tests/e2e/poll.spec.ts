@@ -90,6 +90,8 @@ test('polling tampil sekali sesudah sesi, sebelum beranda, tanpa tombol Nanti', 
   await page.getByRole('button', { name: 'Kirim' }).click()
 
   await expect(page.getByRole('status')).toHaveText('Makasih! 🐾')
+  await expect(page.getByText('+50 koban')).toBeVisible()
+  await fits(page)
   await next(page).click()
   await expect(poll(page)).toHaveCount(0)
   await expect(page.getByRole('navigation').first()).toBeVisible()

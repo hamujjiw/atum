@@ -40,7 +40,10 @@ export default function PollGate({
   const before = useRef({ lessons, kanaDone, pathname })
 
   useEffect(() => {
-    if (account) void pollService.retry(account)
+    if (!account) return
+    void pollService.retry(account).then((result) => {
+      if (result === 'ok') pollService.claimReward()
+    })
   }, [account])
 
   useEffect(() => {

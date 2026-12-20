@@ -1,5 +1,7 @@
 /** Polling sekali isi "langkah berikutnya" (keputusan pemilik, 20 Desember 2026). */
 export const POLL_SLUG = 'langkah-2026-12'
+/** Koban untuk jawaban yang diterima server, sekali per akun, di luar batas harian. */
+export const POLL_KOBAN = 50
 
 export const POLL_FEATURES = [
   'ngobrol',
