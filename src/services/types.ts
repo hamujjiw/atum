@@ -412,12 +412,13 @@ export interface PollService {
   readonly cloud: boolean
   /** Polling buka dan akun ini belum menjawab (jam server). */
   pending(account: string): Promise<boolean>
-  /** Mengirim jawaban; gagal disimpan di perangkat dan dicoba lagi lewat `retry`, `closed` bila polling sudah tutup. */
-  submit(account: string, answer: PollAnswer): Promise<'ok' | 'closed' | 'failed'>
-  /** Mengirim ulang jawaban yang tertunda. */
-  /** Hadiah koban sekali per akun untuk jawaban yang diterima server; mengembalikan koban yang didapat. */
-  claimReward(): number
-  retry(account: string): Promise<'ok' | 'closed' | 'failed' | null>
+  /** Mengirim jawaban dan memberi koban hadiah bila baru diterima; gagal disimpan di perangkat dan dicoba lagi lewat `retry`, `closed` bila polling sudah tutup. */
+  submit(
+    account: string,
+    answer: PollAnswer,
+  ): Promise<{ status: 'ok' | 'closed' | 'failed'; reward: number }>
+  /** Mengirim ulang jawaban yang tertunda; mengembalikan koban hadiah yang didapat (sekali per akun). */
+  retry(account: string): Promise<number>
   /** Sudah menjawab dari perangkat ini. */
   answered(account: string): boolean
 }

@@ -41,9 +41,7 @@ export default function PollGate({
 
   useEffect(() => {
     if (!account) return
-    void pollService.retry(account).then((result) => {
-      if (result === 'ok') pollService.claimReward()
-    })
+    void pollService.retry(account)
   }, [account])
 
   useEffect(() => {
