@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
 import type { Card, Item, TypeQuestion } from '@/domain/content'
@@ -9,6 +9,7 @@ import {
   coursePawStepItemIds,
   coursePawWordId,
   gradeCoursePawWrite,
+  normalizePawAnswer,
   particleSlip,
   nextPaw,
   type CoursePaw,
@@ -17,8 +18,9 @@ import {
 import { useAdmin } from '@/hooks/useAdmin'
 import { nextIncompletePawId, PAW_MAP_CITIES, pawCityPaws, pawReleased } from '@/domain/pawMap'
 import { useAppState } from '@/hooks/useAppState'
-import { itemsById } from '@/services/local/contentService'
+import { itemsById, kanaOf } from '@/services/local/contentService'
 import { sessionQuestions, stepSessions } from '@/domain/pawDrill'
+import { katakanaToHiragana } from '@/domain/romaji'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { NotReady } from './NotReady'
@@ -26,6 +28,13 @@ import { PawFlow } from './PawFlow'
 import { coursePawQuestions } from './pawQuestions'
 
 const copy = t.pawCourse
+
+// Penilai hampir benar dimuat terpisah saat pelajaran Paw dibuka, jauh sebelum soal ketik pertama.
+let nearMiss: typeof import('@/domain/nearMissWrite').isNearMissWrite | undefined
+const loadNearMiss = () =>
+  import('@/domain/nearMissWrite').then((module) => {
+    nearMiss = module.isNearMissWrite
+  })
 const local = (text: { id: string; en: string }) => text[localeService.locale]
 const pawNumber = (id: string) => Number(id.replace('paw-', ''))
 const titleOf = (id: string) =>
@@ -102,12 +111,32 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
         : [],
     [canBuild, paw],
   )
+  useEffect(() => {
+    void loadNearMiss()
+  }, [])
   const gradeTyped = useCallback(
     (index: number, question: TypeQuestion, value: string) => {
       const entry = paw.steps[index]?.exercises.find(({ key }) => key === question.id)
       if (entry?.kind !== 'write') return { correct: false }
       const grade = gradeCoursePawWrite(entry, value)
       if (grade === 'correct') return { correct: true }
+      if (grade === 'pattern') {
+        const readings = paw.words
+          .filter(({ key }) => entry.words.includes(key))
+          .flatMap(({ jp, spellings }) => [jp, ...(spellings ?? [])])
+        const hiragana = (text: string) => katakanaToHiragana(kanaOf(text))
+        if (nearMiss?.(entry.example, normalizePawAnswer(value), readings, hiragana))
+          return {
+            correct: true,
+            almost: true,
+            detail: (
+              <>
+                {copy.almost}
+                <FeedbackAnswer text={entry.example} />
+              </>
+            ),
+          }
+      }
       return {
         correct: false,
         detail: (

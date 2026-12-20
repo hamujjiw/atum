@@ -61,6 +61,8 @@ export interface PlayerAnswer {
   questionId: string
   itemIds: string[]
   correct: boolean
+  /** Benar dengan salah ketik kecil: dihitung benar, tetapi butirnya diulang lebih cepat di SRS. */
+  almost?: boolean
   itemResults?: boolean[]
 }
 
@@ -88,6 +90,7 @@ interface LessonPlayerProps {
     value: string,
   ) => {
     correct: boolean
+    almost?: boolean
     fragment?: string
     detail?: ReactNode
   }
@@ -361,9 +364,9 @@ export function LessonPlayer({
     [cardSchedule, finish, questions, silent],
   )
 
-  const grade = (correct: boolean) => {
+  const grade = (correct: boolean, almost?: boolean) => {
     if (!question) return
-    answers.current.push({ questionId: question.id, itemIds: question.items, correct })
+    answers.current.push({ questionId: question.id, itemIds: question.items, correct, almost })
     setLastCorrect(correct)
     setCombo((value) => (correct ? value + 1 : 0))
     if (silent) {
@@ -398,7 +401,7 @@ export function LessonPlayer({
       if (finalized !== typed) setTyped(finalized)
       const result = gradeTyped?.(question, finalized)
       setTypedGrade(result)
-      grade(result?.correct ?? isTypedCorrect(question, finalized))
+      grade(result?.correct ?? isTypedCorrect(question, finalized), result?.almost)
     }
   }
 
@@ -550,6 +553,7 @@ export function LessonPlayer({
           ? t.feedback.traceOrderFixed
           : t.feedback.traceDone
         : t.feedback.traceRetry
+    if (lastCorrect && typedGrade?.almost) return typedGrade.detail
     if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
     if (typedGrade) return typedGrade.detail
     // Semua soal pilihan: pilihan tetap tampil dengan jawaban benar hijau dan pilihan salah merah, jadi lembar
@@ -778,13 +782,15 @@ export function LessonPlayer({
                 {phase === 'checked' && lastCorrect !== null && (
                   <FeedbackPanel
                     correct={lastCorrect}
-                    warn={question.type === 'L05' && !lastCorrect}
+                    warn={lastCorrect ? typedGrade?.almost : question.type === 'L05'}
                     compact={choiceLocked}
                     title={
                       lastCorrect
                         ? question.type === 'L05'
                           ? t.feedback.sweep
-                          : praise
+                          : typedGrade?.almost
+                            ? t.chat.almost
+                            : praise
                         : question.type === 'L05'
                           ? t.feedback.matchSlip
                           : t.feedback.wrong

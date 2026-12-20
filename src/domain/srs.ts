@@ -64,7 +64,7 @@ export function markDue(items: Record<string, SrsItem>, id: string, now: number)
 /** Menerapkan jawaban pertama tiap butir. Butir yang belum ada di SRS dilewati. */
 export function applyAnswers(
   items: Record<string, SrsItem>,
-  answers: { itemIds: string[]; correct: boolean; production?: boolean }[],
+  answers: { itemIds: string[]; correct: boolean; almost?: boolean; production?: boolean }[],
   now: number,
 ): { items: Record<string, SrsItem>; leveledUp: number } {
   const next = { ...items }
@@ -81,6 +81,11 @@ export function applyAnswers(
       if (!item || seen.has(id)) continue
       seen.add(id)
       const produced = production.get(id)
+      if (answer.almost && !produced) {
+        // Hampir benar (salah ketik kecil): level tetap, butirnya diulang lagi secepat level 1.
+        next[id] = { ...item, due: Math.min(item.due, now + hoursFor(1) * HOUR), last: now }
+        continue
+      }
       next[id] = answerItem(item, produced?.correct ?? answer.correct, now)
       if (
         id.startsWith('kanji:') &&

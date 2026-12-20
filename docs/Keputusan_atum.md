@@ -83,6 +83,10 @@ Setiap sesi pelajaran, ulangan unit, dan ujian tahap diakhiri bagian "Tanpa bant
 
 Tamu yang membuka pelajaran kedua melihat modal S09 tanpa tombol "Nanti saja". Tombol di modal itu membawa ke S10.
 
+### Hampir benar di soal tulis Paw
+
+Hampir benar (feedback pengguna 20 Desember 2026, "terjemahin rada mirip tapi disalahin"): soal tulis Paw ("Katakan:", "Bilang:", "Tulis:") yang hanya salah ketik di kata benda atau kata lain yang bentuknya tetap (はごはいくつですか untuk はこはいくつですか, たこやこ untuk たこやき) dihitung benar untuk XP, kombo, dan akurasi sesi, dengan banner kuning "Hampir benar!", "Cek lagi ejaannya.", dan kalimat contohnya. Di SRS butirnya tidak naik level dan dijadwalkan ulang secepat level 1 (`almost` di `applyAnswers`). Aturannya `isNearMissWrite` di `src/domain/nearMissWrite.ts`, dimuat terpisah saat pelajaran Paw dibuka: jawaban dan contoh dibandingkan dalam hiragana, paling banyak 1 huruf berbeda (2 untuk kalimat 10 huruf atau lebih), dan setiap huruf yang berbeda harus berada di dalam bacaan kata soal yang bentuknya tetap. Salah partikel, salah akhiran, dan salah ketik di kata kerja atau sifat (たべれば, たべませんでした, ゆうめい) tetap salah karena di situlah pola yang dilatih. Berlaku di pelajaran Paw 3 ke atas; ujian, tiket, tes kana, tab Kata, dan Kafe tetap tanpa hampir benar. Batas muat pertama ID naik dari 1.200 ke 1.201 KB untuk fitur ini (sisa sebelumnya 126 byte).
+
 ## 2. Kurikulum dan konten
 
 ### Informasi JLPT

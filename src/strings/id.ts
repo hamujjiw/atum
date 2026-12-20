@@ -96,6 +96,7 @@ export const t = {
     mastered: (n: number) => `Paw ${String(n).padStart(2, '0')} selesai!`,
     productionRetry: 'Coba lagi tugas ketiknya.',
     clarify: 'Tulis satu kalimat pendek.',
+    almost: 'Cek lagi ejaannya.',
     particle: ({ right, wrong }: { right: string; wrong: string }) =>
       `Tulis ${right}, bukan ${wrong}.`,
   },
