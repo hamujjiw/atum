@@ -48,6 +48,7 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
   const [sending, setSending] = useState(false)
   const [chat, setChat] = useState<PollChat | null>(null)
   const [closed, setClosed] = useState(false)
+  const [reward, setReward] = useState(0)
 
   const send = async () => {
     if (!feature || !price || !chat || sending) return
@@ -62,6 +63,7 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
       ...context,
       streak: user ? displayStreak(user.stats, localDate()) : 0,
     })
+    if (result === 'ok') setReward(pollService.claimReward())
     setClosed(result === 'closed')
     setStep('thanks')
   }
@@ -220,6 +222,7 @@ export function PollScreen({ account, onDone }: { account: string; onDone: () =>
         <h1 className={styles.thanks} role="status">
           {closed ? p.closed : p.thanks}
         </h1>
+        {reward > 0 && <p className={styles.reward}>{p.reward(reward)}</p>}
         <Button block autoFocus onClick={onDone}>
           {p.next}
         </Button>

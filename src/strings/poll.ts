@@ -1,4 +1,4 @@
-import type { PollChat, PollFeature, PollPrice } from '@/domain/poll'
+import { POLL_KOBAN, type PollChat, type PollFeature, type PollPrice } from '@/domain/poll'
 import { localeService } from '@/services/local/localeService'
 
 /**
@@ -7,7 +7,7 @@ import { localeService } from '@/services/local/localeService'
  */
 const id = {
   cardTitle: 'Bantu atum pilih langkah berikutnya?',
-  cardBody: 'Empat pertanyaan singkat.',
+  cardBody: `Empat pertanyaan singkat, dapat ${POLL_KOBAN} koban.`,
   start: 'Mulai',
   introBody: 'Kana dan N5 tetap gratis. Materi yang udah kamu buka tetap punyamu.',
   next: 'Lanjut',
@@ -42,6 +42,7 @@ const id = {
   note: 'Ada pesan?',
   notePlaceholder: 'Boleh kosong',
   thanks: 'Makasih! 🐾',
+  reward: (n: number) => `+${n} koban`,
   closed: 'Polling udah ditutup. Makasih udah mau bantu! 🐾',
 }
 
@@ -49,7 +50,7 @@ export type PollStrings = typeof id
 
 const en: PollStrings = {
   cardTitle: 'Help atum pick what comes next?',
-  cardBody: 'Four quick questions.',
+  cardBody: `Four quick questions, ${POLL_KOBAN} koban for you.`,
   start: 'Start',
   introBody: 'Kana and N5 stay free. Anything you’ve unlocked stays yours.',
   next: 'Next',
@@ -84,6 +85,7 @@ const en: PollStrings = {
   note: 'Anything to tell us?',
   notePlaceholder: 'Optional',
   thanks: 'Thanks! 🐾',
+  reward: (n: number) => `+${n} koban`,
   closed: 'This poll has closed. Thanks for wanting to help! 🐾',
 }
 
