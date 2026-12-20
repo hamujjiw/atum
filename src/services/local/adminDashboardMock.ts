@@ -9,6 +9,7 @@ import type {
   LoginRow,
   LoginsData,
   OverviewData,
+  PollData,
   ProgressData,
   SaweriaData,
   SaweriaRow,
@@ -581,6 +582,52 @@ export function createLocalAdminDashboard(): AdminDashboardService {
         byPaw,
       }
     },
+
+    async getPoll(slug: string): Promise<PollData> {
+      const levels = ['N5', 'N4', 'N3']
+      const options = {
+        feature: ['ngobrol', 'pelafalan', 'n2', 'latsol', 'belum-tahu', 'lainnya'],
+        price: ['lt25', '25-50', '50-75', 'gt75', 'gratis'],
+        chat: ['harian', 'mingguan', 'sesekali', 'tidak'],
+      } as const
+      const counts = (Object.keys(options) as (keyof typeof options)[]).flatMap((question) =>
+        options[question].flatMap((option, i) =>
+          levels.map((level, j) => ({
+            question,
+            option,
+            level,
+            count: ((i + 2) * (3 - j) * 7) % 23,
+          })),
+        ),
+      )
+      return {
+        generated: new Date(BASE_UTC).toISOString(),
+        slug,
+        startsAt: isoHoursAgo(72),
+        endsAt: isoHoursAgo(-264),
+        total: 128,
+        byLevel: { N5: 74, N4: 39, N3: 15 },
+        counts,
+        texts: [
+          {
+            createdAt: isoHoursAgo(3),
+            level: 'N5',
+            locale: 'id',
+            kind: 'lainnya',
+            text: 'Kuis kanji harian',
+          },
+          {
+            createdAt: isoHoursAgo(9),
+            level: 'N4',
+            locale: 'en',
+            kind: 'pesan',
+            text: 'Love the cats!',
+          },
+        ],
+      }
+    },
+
+    async setPollWindow() {},
 
     async getHealth(query: TableQuery): Promise<HealthData> {
       const days = query.days

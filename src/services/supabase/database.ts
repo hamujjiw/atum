@@ -147,6 +147,39 @@ export type Database = {
         Update: Partial<Database['public']['Tables']['saweria_donations']['Insert']>
         Relationships: []
       }
+      poll_answers: {
+        Row: {
+          app_version: string
+          chat: string
+          created_at: string
+          feature: string
+          feature_other: string
+          id: string
+          last_paw: string | null
+          level: string
+          locale: string
+          note: string
+          poll: string
+          price: string
+          streak: number
+          user_id: string | null
+        }
+        Insert: {
+          app_version?: string
+          chat: string
+          feature: string
+          feature_other?: string
+          last_paw?: string | null
+          level: string
+          locale?: string
+          note?: string
+          poll: string
+          price: string
+          streak?: number
+        }
+        Update: Partial<Database['public']['Tables']['poll_answers']['Insert']>
+        Relationships: []
+      }
       support_milestone_public: {
         Row: {
           percent: number
@@ -255,6 +288,11 @@ export type Database = {
         Returns: number
       }
       admin_dash_buku_paw: { Args: { p_days?: number }; Returns: Json }
+      admin_dash_poll: { Args: { p_slug: string }; Returns: Json }
+      admin_set_poll_window: {
+        Args: { p_ends_at: string | null; p_slug: string; p_starts_at: string | null }
+        Returns: undefined
+      }
       admin_dash_health: {
         Args: {
           p_days?: number
@@ -294,6 +332,8 @@ export type Database = {
       admin_retention: { Args: never; Returns: Json }
       delete_account: { Args: never; Returns: undefined }
       email_signup_open: { Args: never; Returns: boolean }
+      poll_pending: { Args: { p_slug: string }; Returns: boolean }
+      _poll_open: { Args: { p_slug: string }; Returns: boolean }
     }
     Enums: { [_ in never]: never }
     CompositeTypes: { [_ in never]: never }

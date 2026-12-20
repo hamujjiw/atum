@@ -393,6 +393,12 @@ const routes: RouteObject[] = [
                 }),
               },
               {
+                path: '_polling',
+                lazy: async () => ({
+                  Component: (await import('@/screens/dev/PollShot')).PollShot,
+                }),
+              },
+              {
                 path: '_bacaan',
                 lazy: async () => ({
                   Component: (await import('@/screens/dev/ReadingSweep')).ReadingSweep,
