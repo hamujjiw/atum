@@ -13,9 +13,9 @@ const PollGate = lazy(() => import('@/components/app/PollGate'))
 export function AppShell() {
   const { pathname } = useLocation()
   useTheme()
-  // Polling dipasang gerbang malas setelah sesi selesai; beranda ditahan sampai polling diisi.
+  // Polling dipasang gerbang malas; beranda (atau tab Kana, tempat sesi kana kembali) ditahan sampai polling diisi.
   const [pollArmed, setPollArmed] = useState(false)
-  const pollHeld = pollArmed && pathname === '/belajar'
+  const pollHeld = pollArmed && (pathname === '/belajar' || pathname === '/kana')
   useLayoutEffect(() => {
     flushStaleVoiceReload(pathname)
     window.scrollTo(0, 0)

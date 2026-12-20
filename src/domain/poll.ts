@@ -16,7 +16,8 @@ export const POLL_PRICES = ['lt25', '25-50', '50-75', 'gt75', 'gratis'] as const
 export type PollPrice = (typeof POLL_PRICES)[number]
 export const POLL_CHAT = ['harian', 'mingguan', 'sesekali', 'tidak'] as const
 export type PollChat = (typeof POLL_CHAT)[number]
-export const POLL_LEVELS = ['N5', 'N4', 'N3', 'N2'] as const
+/** `Kana`: belum memegang lencana `penakluk-kana` (mayoritas pengguna, keputusan pemilik 20 Desember 2026). */
+export const POLL_LEVELS = ['Kana', 'N5', 'N4', 'N3', 'N2'] as const
 export type PollLevel = (typeof POLL_LEVELS)[number]
 
 export const POLL_OTHER_MAX = 120

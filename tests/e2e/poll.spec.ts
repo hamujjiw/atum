@@ -105,9 +105,37 @@ test('polling tampil sekali sesudah sesi, sebelum beranda, tanpa tombol Nanti', 
   await expect(poll(page)).toHaveCount(0)
 })
 
-test('polling tidak tampil untuk akun yang belum selesai kana', async ({ page }) => {
+test('polling juga tampil untuk akun yang belum selesai kana', async ({ page }) => {
   await seedAccount(page, learner({ kana: false }))
   await finishSession(page)
+  await expect(poll(page)).toBeVisible()
+})
+
+test('polling tampil saat beranda dibuka untuk akun yang pernah belajar', async ({ page }) => {
+  const state = learner({ kana: false })
+  state.user!.stats.lessonsCompleted = 1
+  await seedAccount(page, state)
+  await page.addInitScript(() => localStorage.setItem('atum:poll-sim', '1'))
+  await page.goto('/belajar')
+  await expect(poll(page)).toBeVisible()
+})
+
+test('polling tampil di tab Kana untuk akun yang pernah belajar', async ({ page }) => {
+  const state = learner({ kana: false })
+  state.user!.stats.lessonsCompleted = 1
+  await seedAccount(page, state)
+  await page.addInitScript(() => localStorage.setItem('atum:poll-sim', '1'))
+  await page.goto('/kana')
+  await expect(poll(page)).toBeVisible()
+})
+
+test('polling tidak tampil saat beranda dibuka untuk akun yang belum pernah belajar', async ({
+  page,
+}) => {
+  await seedAccount(page, learner({ kana: false }))
+  await page.addInitScript(() => localStorage.setItem('atum:poll-sim', '1'))
+  await page.goto('/belajar')
+  await expect(page.getByRole('navigation').first()).toBeVisible()
   await page.waitForTimeout(800)
   await expect(poll(page)).toHaveCount(0)
 })
