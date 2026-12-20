@@ -322,3 +322,44 @@ for (const paw of only) {
     await capture('07-complete')
   })
 }
+
+test('soal tulis menerima padanan wajar: お店, 大好き, すごく, 紅葉饅頭', () => {
+  const paw25 = pawCourse.find(({ id }) => id === 'paw-25')!
+  const write = (key: string) =>
+    paw25.steps.flatMap((step) => step.exercises).find((q) => q.key === key)!
+  const suki = write('palm-suki')
+  const neg = write('palm-neg')
+  if (suki.kind !== 'write' || neg.kind !== 'write') throw new Error('bukan soal tulis')
+  for (const text of [
+    'もみじまんじゅうがだいすきです',
+    '私はもみじまんじゅうが大好きです。',
+    'もみじまんじゅうがすごくすきです',
+    'もみじまんじゅうが凄く好きです',
+    '紅葉饅頭がとても好きです',
+  ])
+    expect(gradeCoursePawWrite(suki, text), text).toBe('correct')
+  for (const text of ['もみじまんじゅうがすきです', 'もみじまんじゅうがきらいです'])
+    expect(gradeCoursePawWrite(suki, text), text).not.toBe('correct')
+  for (const text of ['このおみせはたかくないです', 'このお店は高くありません。'])
+    expect(gradeCoursePawWrite(neg, text), text).toBe('correct')
+  for (const text of ['この店はあまり高くないです', 'この店は安いです', 'このおみせはたかいです'])
+    expect(gradeCoursePawWrite(neg, text), text).not.toBe('correct')
+  const manager = pawCourse
+    .find(({ id }) => id === 'paw-65')!
+    .steps.flatMap((step) => step.exercises)
+    .find((q) => q.key === 'palm-write-b2')!
+  if (manager.kind !== 'write') throw new Error('bukan soal tulis')
+  expect(gradeCoursePawWrite(manager, '店長はスタッフにお店をそうじさせます')).toBe('correct')
+  expect(gradeCoursePawWrite(manager, 'お店長はスタッフに店をそうじさせます')).not.toBe('correct')
+  for (const [id, key, text] of [
+    ['paw-101', 's1-write-1', '人気のお店だから、行列が長いわけですね'],
+    ['paw-168', 's2-write-3', '小さなお店ながらも、町を支えるお店です'],
+  ] as const) {
+    const q = pawCourse
+      .find((paw) => paw.id === id)!
+      .steps.flatMap((step) => step.exercises)
+      .find((item) => item.key === key)!
+    if (q.kind !== 'write') throw new Error('bukan soal tulis')
+    expect(gradeCoursePawWrite(q, text), text).toBe('correct')
+  }
+})
