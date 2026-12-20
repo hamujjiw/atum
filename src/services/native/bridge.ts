@@ -99,6 +99,13 @@ export async function initNativeShell(): Promise<void> {
         topDialog.close()
         return
       }
+      // Tutup popover/overlay non-<dialog> yang terbuka (mis. LessonPopover, AppTour, lembar Surat).
+      const roleDialogs = document.querySelectorAll<HTMLElement>('[role="dialog"]')
+      const topRoleDialog = roleDialogs[roleDialogs.length - 1]
+      if (topRoleDialog) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+        return
+      }
       const exitTrigger = document.querySelector<HTMLButtonElement>(
         'button[data-native-back="exit"]',
       )

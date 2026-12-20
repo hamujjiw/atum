@@ -1,11 +1,17 @@
 // Membuat ikon dan layar pembuka (splash) Android & iOS dari aset paw atum lewat Playwright:
 //   PW_CHROMIUM="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node scripts/mobile/assets.mjs
-import { copyFileSync, mkdirSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const FONT_B64 = readFileSync(
+  resolve(
+    ROOT,
+    'node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2',
+  ),
+).toString('base64')
 
 const PAW =
   '<path d="M32 30C38.5 30 43.5 33.5 47 38.5 49.5 42 51.5 45 51.5 49 51.5 53.5 48.5 56.5 44.5 56.5 41.5 56.5 40 55 37.8 55 36.3 56.8 34.3 57.8 32 57.8S27.7 56.8 26.2 55C24 55 22.5 56.5 19.5 56.5 15.5 56.5 12.5 53.5 12.5 49 12.5 45 14.5 42 17 38.5 20.5 33.5 25.5 30 32 30z"/>' +
@@ -21,12 +27,22 @@ const iconSvg = (mode, scale) => {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">${bg}<g fill="#FFFFFF" transform="translate(32 33.5) scale(${scale}) translate(-32 -34)">${PAW}</g></svg>`
 }
 
+/** Serasi dengan layar pembuka web (.boot di index.html & BootSplash.tsx): paw biru + wordmark atum di atas #FAF7F0. */
 const splashHtml = (width, height) => {
   const pawSize = Math.round(Math.min(width, height) * 0.22)
-  return `<html><body style="margin:0;width:${width}px;height:${height}px;background:#FAF7F0;display:flex;align-items:center;justify-content:center;">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="6 10 52 50" width="${pawSize}" height="${pawSize}">
+  const wordSize = Math.round(pawSize * 0.67)
+  const gap = Math.round(pawSize * 0.1)
+  return `<html><head><style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-weight: 800;
+      src: url('data:font/woff2;base64,${FONT_B64}') format('woff2');
+    }
+  </style></head><body style="margin:0;width:${width}px;height:${height}px;background:#FAF7F0;display:flex;align-items:center;justify-content:center;gap:${gap}px;padding-right:${gap}px;box-sizing:border-box;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="6 10 52 50" width="${pawSize}" height="${pawSize}" style="flex-shrink:0;display:block">
       <g fill="#3A5BC7">${PAW}</g>
     </svg>
+    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:${wordSize}px;font-weight:800;line-height:1;letter-spacing:-0.04em;color:#2E4AA6;">atum</span>
   </body></html>`
 }
 

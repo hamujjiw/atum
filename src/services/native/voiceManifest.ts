@@ -36,7 +36,7 @@ function isVoiceBucketModule(value: unknown): value is VoiceBucketModule {
 async function fetchManifest(forceRefresh = false): Promise<VoiceManifest | null> {
   if (forceRefresh) manifestPromise = null
   if (!manifestPromise) {
-    manifestPromise = (async () => {
+    const pending = (async () => {
       try {
         const base = remoteAssetUrl('/voice-manifest.json', 'voice')
         if (!/^https?:\/\//i.test(base)) return null
@@ -55,6 +55,11 @@ async function fetchManifest(forceRefresh = false): Promise<VoiceManifest | null
         return null
       }
     })()
+    manifestPromise = pending
+    // Bila gagal (mis. luring), bersihkan cache promise agar permintaan setelah daring kembali mencoba ulang.
+    void pending.then((result) => {
+      if (!result && manifestPromise === pending) manifestPromise = null
+    })
   }
   return manifestPromise
 }
