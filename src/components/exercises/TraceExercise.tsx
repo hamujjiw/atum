@@ -216,10 +216,23 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
       <Header {...(kanji ? { className: styles.headText } : {})}>
         <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
         <div className={cx(styles.traceHead, !question.guided && kanji && styles.headText)}>
-          {(question.guided || !kanji) && (
-            <Jp glyph className={styles.traceKana}>
-              {question.kana}
-            </Jp>
+          {!kanji && paths ? (
+            // Bentuk huruf digambar dari goresan yang sama dengan area menulis, karena huruf cetak seperti さ dan き
+            // menyambung goresan yang di tulisan tangan terpisah.
+            <span lang="ja" className={styles.traceKanaStrokes}>
+              <svg viewBox={data.data?.viewBox ?? '0 0 109 109'} aria-hidden="true">
+                {paths.map((d, index) => (
+                  <path key={index} d={d} />
+                ))}
+              </svg>
+              <span className="sr-only">{question.kana}</span>
+            </span>
+          ) : (
+            (question.guided || !kanji) && (
+              <Jp glyph className={styles.traceKana}>
+                {question.kana}
+              </Jp>
+            )
           )}
           {question.label && <span className={styles.traceLabel}>{question.label}</span>}
         </div>
