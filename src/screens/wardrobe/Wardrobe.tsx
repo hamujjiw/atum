@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { CostumeReward } from '@/components/app/CostumeReward'
-import { eventCopy } from '@/components/app/eventCopy'
+import { eventCopy, lowerFirst } from '@/components/app/eventCopy'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
@@ -524,8 +524,8 @@ export function Wardrobe() {
                       <span className={styles.eventStripMeta}>
                         {evProgress
                           ? evProgress.unlocked
-                            ? `${evProgress.points}/${evProgress.target} · ${evCopy.unlockedShort}`
-                            : `${evProgress.points}/${evProgress.target} · ${evCopy.untilShort}`
+                            ? `${evProgress.points}/${evProgress.target}, ${lowerFirst(evCopy.unlockedShort)}`
+                            : `${evProgress.points}/${evProgress.target}, ${evCopy.untilShort}`
                           : evCopy.wardrobeStripEmptyMeta}
                       </span>
                       <span className={styles.eventStripGo}>

@@ -460,7 +460,7 @@ export function PatternBoard() {
           <div className={styles.sheetBody}>
             <div className={styles.formulaHero}>
               <span className={styles.originPill}>
-                Paw {open.pawNumber} · {city?.name ?? open.city}
+                Paw {open.pawNumber}, {city?.name ?? open.city}
               </span>
               <Jp className={styles.heroFormula}>{open.title}</Jp>
               {detail?.use?.[locale] && <p className={styles.useNote}>{detail.use[locale]}</p>}

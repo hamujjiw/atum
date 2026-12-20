@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-151',
-    series='Nagoya · Tahap 4 · Rasa Nagoya',
+    series='Nagoya, Tahap 4: Rasa Nagoya',
     goals=[
         'memberikan alasan pribadi sambil meminta maklum memakai 〜ものだから',
         'membandingkan dua sisi berlawanan dari satu hal dengan 〜はんめん',

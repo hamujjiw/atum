@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-82',
-    series='Kobe · Tahap 5 · Pelabuhan dan Rokko',
+    series='Kobe, Tahap 5: Pelabuhan dan Rokko',
     goals=[
         'menyatakan sesuatu yang terlihat dengan sendirinya di depan mata memakai Nが見えます',
         'menyatakan hasil yang langsung muncul "hanya dengan ..." memakai V(kamus)だけで',

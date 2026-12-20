@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-241',
-    series='Sendai · Tahap 1 · Tiba di Sendai',
+    series='Sendai, Tahap 1: Tiba di Sendai',
     goals=[
         'menyatakan sifat hakiki atau kebenaran umum tentang sesuatu memakai Nというものは',
         'mengungkapkan arti "meskipun N" dalam nada tegas atau resmi memakai Nといえども',

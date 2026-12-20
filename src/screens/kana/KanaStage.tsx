@@ -142,7 +142,7 @@ function GroupLink({ group }: { group: KanaGroup }) {
   return (
     <Link className={cx(page.row, page.rowButton)} to={groupPath(group)}>
       <span className={styles.grow}>
-        {`${copy.script[group.script]} · `}
+        {`${copy.script[group.script]}: `}
         <span>
           <MixedText text={copy.groups[group.family]} />
         </span>
@@ -618,7 +618,7 @@ function KanaPrompt({
             <Speech>
               <ListenButton text={question.answer} label={copy.hear} />
               <span className={exercise.bubbleText}>
-                {copy.script[question.script]} ·{' '}
+                {copy.script[question.script]}:{' '}
                 {question.meaning[localeService.locale === 'en' ? 1 : 0]}
               </span>
             </Speech>
@@ -645,7 +645,7 @@ function KanaPrompt({
             <Speech>
               <ListenButton text={question.answer} label={copy.hear} />
               <span className={exercise.bubbleText}>
-                {copy.script[question.script]} ·{' '}
+                {copy.script[question.script]}:{' '}
                 {question.meaning[localeService.locale === 'en' ? 1 : 0]}
               </span>
             </Speech>

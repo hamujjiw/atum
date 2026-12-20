@@ -104,7 +104,7 @@ export function OverviewSection() {
             {
               label: 'Aktif harian (DAU)',
               value: fmtNum(data.dau),
-              sub: `WAU ${fmtNum(data.wau)} · MAU ${fmtNum(data.mau)}`,
+              sub: `WAU ${fmtNum(data.wau)}, MAU ${fmtNum(data.mau)}`,
               icon: 'flame',
               tone: 'streak',
             },
@@ -122,7 +122,7 @@ export function OverviewSection() {
               tone: 'success',
             },
             {
-              label: 'Retensi D7 · D30',
+              label: 'Retensi D7 / D30',
               value: fmtRatioPct(d7.returned, d7.eligible),
               sub: `D30 ${fmtRatioPct(d30.returned, d30.eligible)}`,
               icon: 'clock',

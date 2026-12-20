@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-250',
-    series='Sendai · Tahap 5 · Aoba & Kimono',
+    series='Sendai, Tahap 5: Aoba & Kimono',
     goals=[
         'menegaskan bahwa suatu unsur ikut masuk dalam hitungan keseluruhan memakai Nをふくめて',
         'menyatakan sesuatu datang berurutan atau menyambung tepat sesudah N memakai Nにつづいて',

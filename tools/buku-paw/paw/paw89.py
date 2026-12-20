@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-89',
-    series='Kobe · Tahap 9 · Kerja bakti',
+    series='Kobe, Tahap 9: Kerja bakti',
     goals=[
         'mengenali bentuk perintah tegas (逃げろ, 止まれ, 守れ, 行け) pada rambu jalan dan seruan darurat',
         'menyatakan hal yang terpaksa dilakukan karena disuruh orang lain memakai kausatif-pasif Vさせられました',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'meireikei',
             'Bentuk perintah (逃げろ・止まれ): seruan darurat dan rambu',
-            'golongan I: bunyi u → e (止まる → 止まれ, 行く → 行け) · golongan II: る → ろ (逃げる → 逃げろ)',
+            'golongan I: bunyi u → e (止まる → 止まれ, 行く → 行け); golongan II: る → ろ (逃げる → 逃げろ)',
             examples=[
                 '早く逃げろ',
                 '高い所へ逃げろ',

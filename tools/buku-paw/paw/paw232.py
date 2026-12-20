@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-232',
-    series='Tokyo · Tahap 8 · Sastra dan keseharian',
+    series='Tokyo, Tahap 8: Sastra dan keseharian',
     goals=[
         'menggambarkan sesuatu yang sekujur permukaannya berlumuran memakai Nまみれ',
         'menggambarkan keadaan yang semuanya serba satu hal memakai Nづくめ',

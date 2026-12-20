@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-157',
-    series='Nagoya · Tahap 7 · Pabrik mobil',
+    series='Nagoya, Tahap 7: Pabrik mobil',
     goals=[
         'menyebut lokasi, waktu, atau bidang dalam gaya resmi memakai Nにおいて',
         'menyatakan persiapan menjelang momen penting ("dalam rangka ...") dengan Nにあたって',

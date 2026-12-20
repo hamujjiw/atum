@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-04',
-    series='Fukuoka · Tahap 2 · Benda dan angka',
+    series='Fukuoka, Tahap 2: Benda dan angka',
     goals=[
         'menyebut angka 0 sampai 10 dalam bahasa Jepang',
         'menghitung benda umum dari 1 sampai 10 dengan ひとつ sampai とお',
@@ -28,7 +28,7 @@ BOOK = Book(
         Pattern(
             'tsu',
             'いくつ・〜つ: menghitung benda umum (1–10)',
-            'benda + は + いくつですか · ひとつ〜とお + です',
+            'benda + は + いくつですか; ひとつ〜とお + です',
             examples=['はこはいくつですか', 'はこは三つです', 'コップは二つです', 'はこは四つです'],
             body='Saat menghitung benda umum dari 1 sampai 10 seperti kotak (*はこ*), gelas (*コップ*), atau piring (*さら*), '
                  'pakai seri hitungan asli Jepang: *ひとつ, ふたつ, 三つ, 四つ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお*. '

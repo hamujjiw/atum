@@ -202,7 +202,7 @@ function build(word: KanjiWord, known: Map<string, Item>, spare: Item[]): OrderQ
   return {
     id: nextId(),
     type: 'L06',
-    prompt: { id: `${word.kana} · ${word.meaning}` },
+    prompt: { id: `${word.kana} (${word.meaning})` },
     tokens: chars,
     distractors: distractors.slice(0, 2),
     items: [...new Set(ids as string[]), kanjiWordId(word.jp)],

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-119',
-    series='Osaka · Tahap 12 · Pamit dari Osaka',
+    series='Osaka, Tahap 12: Pamit dari Osaka',
     goals=[
         'menyatakan penilaian mengejutkan ("untuk ukuran N ...") memakai Nにしては',
         'menyatakan tekad tak tergoyahkan ("sekalipun ..., tetap ...") dengan たとえ〜ても',

@@ -62,7 +62,7 @@ export function OnboardingRoute({ skipKana = false }: { skipKana?: boolean } = {
               <span className={styles.stationCopy}>
                 <span className={styles.stationName}>{`JLPT ${level}`}</span>
                 <span className={styles.stationCities}>
-                  {stops.map((city) => city.name).join(' · ')}
+                  {stops.map((city) => city.name).join(', ')}
                 </span>
               </span>
             </Card>

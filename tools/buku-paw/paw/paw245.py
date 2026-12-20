@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-245',
-    series='Sendai · Tahap 3 · Teluk Matsushima',
+    series='Sendai, Tahap 3: Teluk Matsushima',
     goals=[
         'menarik kesimpulan logis dari ucapan atau kenyataan sebelumnya memakai 〜ということは',
         'menyatakan tetap maju tanpa gentar menghadapi rintangan memakai Nをものともせず',

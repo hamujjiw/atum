@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-31',
-    series='Hiroshima · Tahap 4 · Arah dan izin',
+    series='Hiroshima, Tahap 4: Arah dan izin',
     goals=[
         'mengubah kata kerja Grup 1 ke bentuk て sesuai bunyi akhirannya',
         'meminta tolong memakai kata kerja Grup 1 + ください (まって, かいて, てつだって, けして)',
@@ -26,7 +26,7 @@ BOOK = Book(
         Pattern(
             'te-form',
             'Bentuk Vて Grup 1: aturan perubahan bunyi',
-            'い/ち/り→って · み/び/に→んで · き→いて · ぎ→いで · し→して',
+            'い/ち/り→って; み/び/に→んで; き→いて; ぎ→いで; し→して',
             examples=[
                 'テレビを消してください',
                 'ここに名前を書いてください',

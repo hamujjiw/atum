@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-11',
-    series='Fukuoka · Tahap 6 · Jam dan tanggal',
+    series='Fukuoka, Tahap 6: Jam dan tanggal',
     goals=[
         'menyebut jam dan menit dengan pola 〜時・〜分 serta setengah dengan 〜時半',
         'menanyakan jam dengan 何時ですか dan menyebut waktu kegiatan dengan 〜時に',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'ji',
             '〜時・〜分: menyebut jam dan menit',
-            'angka + 時 (じ) + angka + 分 (ふん / ぷん) + です · 何時ですか',
+            'angka + 時 (じ) + angka + 分 (ふん / ぷん) + です; 何時ですか',
             examples=['何時ですか', '一時です', '六時半です', '十時五分です'],
             body='Tambahkan *時* (じ) di belakang angka untuk menyebut jam dan *分* (ふん atau ぷん) untuk menit. '
                  'Untuk setengah jam (lewat 30 menit), cukup tambahkan *半* (はん) tepat sesudah 時. '
@@ -44,7 +44,7 @@ BOOK = Book(
         Pattern(
             'when',
             '〜時にVます: menyebut waktu kegiatan',
-            'jam + に + kegiatan · 今日 / 明日 (tanpa に) + kegiatan',
+            'jam + に + kegiatan; 今日 / 明日 (tanpa に) + kegiatan',
             examples=['六時に食べます', '八時にばんごはんを食べます', '今日コーヒーを飲みます', '明日カレーを食べます'],
             body='Saat menyebut jam pasti sebuah kegiatan, tempelkan partikel *に* tepat setelah jamnya (*六時に食べます*). '
                  'Namun kata waktu relatif seperti *今日* (hari ini) dan *明日* (besok) *tidak memakai に* sebelum kata kerja.',

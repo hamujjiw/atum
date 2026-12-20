@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-177',
-    series='Shizuoka · Tahap 5 · Panen & Kebun',
+    series='Shizuoka, Tahap 5: Panen & Kebun',
     goals=[
         'menyebut salah satu alasan di antara beberapa penyebab memakai 〜こともあって',
         'menekankan bahwa justru karena melakukan V, hasil terwujud dengan V(ば)こそ',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'koto-mo-atte',
             '〜こともあって: antara lain karena ...',
-            'V / いA(biasa) · なAな · Nの + こともあって',
+            'V / いA(biasa); なAな; Nの + こともあって',
             examples=['天気が良いこともあって、麦がそだちます', '今年は暖かいこともあって、たうえがはやいです'],
             body='Pola *こともあって* menyebutkan *satu alasan* di antara beberapa faktor lain yang memicu suatu hasil ("antara lain karena cuaca baik, gandum tumbuh"). Partikel *も* memberi kesan halus bahwa ada penyebab pendukung lain yang tidak semuanya disebut.',
             tips=[

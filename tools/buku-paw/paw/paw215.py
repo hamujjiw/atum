@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-215',
-    series='Yokohama · Tahap 12 · Menuju Tokyo',
+    series='Yokohama, Tahap 12: Menuju Tokyo',
     goals=[
         'menandai batas terakhir sebelum sesuatu berhenti atau berakhir memakai Nをかぎりに',
         'menekankan nilai sejati baru terasa justru setelah melakukan V dengan Vてこそ',

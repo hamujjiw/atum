@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-113',
-    series='Osaka · Tahap 9 · Tawa Osaka',
+    series='Osaka, Tahap 9: Tawa Osaka',
     goals=[
         'menyatakan tidak ada jalan atau cara untuk melakukan sesuatu memakai V(ます)ようがない',
         'menyatakan perubahan yang terus bergerak ke satu arah dengan V(kamus)一方だ',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-153',
-    series='Nagoya · Tahap 5 · Jalan-jalan di Osu',
+    series='Nagoya, Tahap 5: Jalan-jalan di Osu',
     goals=[
         'menyatakan hasil yang baru ketahuan setelah mencoba sesuatu memakai Vたところ',
         'membatasi tingkat suatu hal ("tidak sampai ...") dengan 〜ほどではない',

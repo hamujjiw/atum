@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-37',
-    series='Hiroshima · Tahap 7 · Bandingkan dan larangan',
+    series='Hiroshima, Tahap 7: Bandingkan dan larangan',
     goals=[
         'membandingkan dua hal memakai pola AはBより〜です',
         'bertanya dan memilih satu dari dua pilihan dengan どちらが dan Aのほうが〜です',
@@ -41,7 +41,7 @@ BOOK = Book(
         Pattern(
             'dochira',
             'AとBとどちらが〜ですか・Aのほうが〜です: memilih dari dua hal',
-            'AとBと + どちらが + sifat + ですか · Aのほうが + sifat + です',
+            'AとBと + どちらが + sifat + ですか; Aのほうが + sifat + です',
             examples=[
                 '夏と冬とどちらがすきですか',
                 '冬のほうがすきです',

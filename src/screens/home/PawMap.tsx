@@ -395,7 +395,7 @@ function UnitBlock({
 
       <section
         className={cx(styles.paw, side === 'left' ? styles.left : styles.right)}
-        aria-label={`${meta.code} · ${meta.title}`}
+        aria-label={`${meta.code}: ${meta.title}`}
         style={openHere ? { zIndex: 3 } : undefined}
       >
         {unit.lessons.map((lesson) => {

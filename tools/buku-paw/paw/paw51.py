@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-51',
-    series='Okayama · Tahap 2 · Kedai dan kafe',
+    series='Okayama, Tahap 2: Kedai dan kafe',
     goals=[
         'menyatakan ketidakmampuan atau pantangan makan memakai bentuk potensial negatif V(potensial)ません',
         'menyatakan sudah tidak sanggup lagi dengan もうV(potensial)ません dan menawarkan dengan よかったら',
@@ -47,7 +47,7 @@ BOOK = Book(
         Pattern(
             'mou-kanou-neg',
             'もうV(potensial)ません・よかったら: sudah tak sanggup & tawaran ramah',
-            'もう + V(potensial)ません · よかったら + kalimat tawaran',
+            'もう + V(potensial)ません; よかったら + kalimat tawaran',
             examples=[
                 'おなかいっぱいです。もう食べられません',
                 'よかったら、きびだんごを食べませんか',

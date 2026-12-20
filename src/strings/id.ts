@@ -30,7 +30,7 @@ export const t = {
     entry: 'Bantu atum jadi aplikasi mobile',
     heading: 'Temani atum tumbuh',
     body: 'Dukunganmu bantu hadirkan materi baru.',
-    freeBadge: '100% gratis · tanpa iklan',
+    freeBadge: '100% gratis, tanpa iklan',
     purposes: [
       'Server & suara asli Jepang',
       'Buku Paw PDF cetak gratis',
@@ -248,9 +248,9 @@ export const t = {
     goalTitle: 'Mau belajar berapa banyak tiap hari?',
     goalHint: 'Bisa diubah kapan saja di Pengaturan.',
     goals: {
-      1: { name: 'Santai', detail: '1 pelajaran · ±5 menit' },
-      2: { name: 'Normal', detail: '2 pelajaran · ±10 menit' },
-      4: { name: 'Serius', detail: '4 pelajaran · ±20 menit' },
+      1: { name: 'Santai', detail: '1 pelajaran, ±5 menit' },
+      2: { name: 'Normal', detail: '2 pelajaran, ±10 menit' },
+      4: { name: 'Serius', detail: '4 pelajaran, ±20 menit' },
     },
     recommended: 'Disarankan',
     kanaTitle: 'Kana apa yang sudah kamu bisa?',
@@ -292,9 +292,9 @@ export const t = {
     skipTest: 'Sudah hafal? Tes lewati kana',
     testTitle: 'Uji Bebas Romaji',
     testEstimate: (count: number) =>
-      `±${Math.max(1, Math.ceil(count / 10))} menit · ${count} soal baca & ketik`,
+      `±${Math.max(1, Math.ceil(count / 10))} menit, ${count} soal baca & ketik`,
     skipTestDetail: (count: number) =>
-      `±${Math.max(1, Math.ceil(count / 10))} menit · ${count} soal baca & ketik. Lulus untuk langsung lewati kana dan buka kosakata.`,
+      `±${Math.max(1, Math.ceil(count / 10))} menit, ${count} soal baca & ketik. Lulus untuk langsung lewati kana dan buka kosakata.`,
     testDetail: (count: number) => `${count} soal baca dan ketik kana`,
     onboardingTestTitle: 'Cek hiragana dan katakana dulu',
     onboardingTestDetail: (count: number) =>
@@ -348,21 +348,21 @@ export const t = {
       progress: (n: number, total: number) => `Soal ${n} dari ${total}`,
     },
     examples: {
-      'hira-marks': 'か → が · は → ば → ぱ',
-      'kata-marks': 'カ → ガ · ハ → バ → パ',
+      'hira-marks': 'か → が, は → ば → ぱ',
+      'kata-marks': 'カ → ガ, ハ → バ → パ',
       'hira-small': 'sha → しゃ',
       'kata-small': 'sha → シャ',
       'hira-double': 'kitte → きって',
       'kata-double': 'kappu → カップ',
       'hira-long': 'えい・おう・おお',
       'kata-long': 'ko-hi- → コーヒー',
-      'kata-loan': 'fe → フェ · thi → ティ · we → ウェ',
+      'kata-loan': 'fe → フェ, thi → ティ, we → ウェ',
     },
   },
   placement: {
     cityTest: (city: string) => `Tes ${city}`,
     cityTestDetail: (count: number) =>
-      `Maks ${count} soal (±${Math.max(3, Math.ceil(count / 6))} menit) · otomatis berhenti begitu levelmu ketemu.`,
+      `Maks ${count} soal (±${Math.max(3, Math.ceil(count / 6))} menit), otomatis berhenti begitu levelmu ketemu.`,
     cityPassed: (city: string) => `Kamu lulus ${city}!`,
     cityStart: (city: string) => `Mulai dari awal ${city}`,
     cityScore: (correct: number, total: number) => `${correct} dari ${total} benar`,
@@ -575,7 +575,7 @@ export const t = {
     target: 'Target harian',
     targetDone: 'Target tercapai',
     score: 'Skor',
-    newItems: (parts: string[]) => `${parts.join(' · ')} baru`,
+    newItems: (parts: string[]) => `${parts.join(', ')} baru`,
     itemCount: (count: number, label: string) => `${count} ${label}`,
     itemLabel: { kana: 'huruf', kanji: 'kanji', vocab: 'kata', pattern: 'pola' },
     leveledUp: (count: number) => `${count} item naik level`,
@@ -621,7 +621,7 @@ export const t = {
 
   city: {
     sign: (kanji: string, name: string, level?: string) =>
-      `Papan stasiun ${name} (${kanji})${level ? ` · ${level}` : ''}`,
+      `Papan stasiun ${name} (${kanji})${level ? `, ${level}` : ''}`,
     change: 'Ganti kota',
     pickerTitle: 'Kota',
     levelPickerTitle: 'Tingkat JLPT',
@@ -699,7 +699,7 @@ export const t = {
     saved: 'Disimpan',
     listenWord: 'Dengar kata',
     newWord: 'Kata baru',
-    origin: (city: string, unit: string) => `${city} · Unit ${unit}`,
+    origin: (city: string, unit: string) => `${city}, Unit ${unit}`,
     quizTitle: 'Paham suratnya?',
     quizStep: (n: number, total: number) => `Soal ${n} dari ${total}`,
     rereadLetter: 'Lihat surat lagi',
@@ -739,7 +739,7 @@ export const t = {
     cafe: 'Kafe',
     chats: 'Obrolan',
     stories: 'Cerita',
-    chatItem: (label: string, place: string) => `${label} · ${place}`,
+    chatItem: (label: string, place: string) => `${label}, ${place}`,
     chatNumber: (n: number) => `Obrolan ${n}`,
     locked: 'Selesaikan Paw di kota ini untuk membuka obrolan dan cerita.',
   },
@@ -826,7 +826,7 @@ export const t = {
     newBest: (points: number) =>
       points < 0.05
         ? 'Rekor baru'
-        : `Rekor baru · +${Number(points.toFixed(1)).toLocaleString('id-ID')} poin`,
+        : `Rekor baru: +${Number(points.toFixed(1)).toLocaleString('id-ID')} poin`,
     best: (score: number) => `Rekor tetap ${score}%`,
     sameBest: 'Rekor tetap',
     review: (count: number) => `Tinjau ${count} kesalahan`,
@@ -852,7 +852,7 @@ export const t = {
   },
 
   fingerDone: {
-    chip: (code: string) => `Unit ${code} · jari paw selesai`,
+    chip: (code: string) => `Unit ${code}, jari paw selesai`,
     title: (finger: number) => `Jari ke-${finger} selesai!`,
     xp: (xp: number) => `+${xp} XP`,
   },
@@ -1125,12 +1125,12 @@ export const t = {
       'Sehat & Ekonomi',
       'Tanabata & Puncak',
     ],
-    unitBarKicker: (stage: number, code: string) => `Tahap ${stage} · Unit ${code}`,
+    unitBarKicker: (stage: number, code: string) => `Tahap ${stage}, Unit ${code}`,
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
     jumpToCurrent: 'Kembali ke pelajaranmu',
     guide: (code: string) => `Panduan unit ${code}`,
     unitPassed: 'Lulus',
-    pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
+    pawTopic: (n: number, title: string) => `Paw ${n}: ${title}`,
     padTitle: 'Ulangan unit',
     padPassed: 'Lulus',
     padFromHome: 'Lolos dari rumah',
@@ -1152,13 +1152,13 @@ export const t = {
 
   lessonCard: {
     position: (code: string, index: number, total: number) =>
-      `Unit ${code} · Pelajaran ${index} dari ${total}`,
+      `Unit ${code}, Pelajaran ${index} dari ${total}`,
     session: (current: number, total: number) => `Sesi ${current} dari ${total}`,
     pickSession: 'Pilih sesi',
     sessionNumber: (value: number) => `Sesi ${value}`,
     minutes: (value: number) => `±${value} menit`,
-    start: (xp: number) => `Mulai · +${xp} XP`,
-    replay: 'Ulangi · +10 XP',
+    start: (xp: number) => `Mulai (+${xp} XP)`,
+    replay: 'Ulangi (+10 XP)',
     example: 'Contoh:',
     canDoList: 'Langkah-langkahnya',
     testTitle: 'Ulangan unit',
@@ -1184,8 +1184,8 @@ export const t = {
     restedYesterday: 'Kemarin hari istirahat. Harimu aman.',
     restCard: (remaining: number, max: number, toEarn: number) =>
       remaining >= max
-        ? `Istirahat tersisa ${remaining} dari ${max} · penuh`
-        : `Istirahat tersisa ${remaining} dari ${max} · terisi lagi setelah ${toEarn} hari belajar`,
+        ? `Istirahat tersisa ${remaining} dari ${max}, penuh`
+        : `Istirahat tersisa ${remaining} dari ${max}, terisi lagi setelah ${toEarn} hari belajar`,
     keepLearning: 'Lanjut belajar',
     title: (days: number) => (days > 0 ? `${days} hari beruntun` : 'Belum ada hari belajar'),
     week: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
@@ -1201,7 +1201,7 @@ export const t = {
     readyNow: 'Siap diulang sekarang',
     count: (count: number) => `${count} item`,
     dueMeta: (weak: number) =>
-      weak > 0 ? `${weak} butuh latihan · 15 soal per sesi` : 'Siap diulang · 15 soal per sesi',
+      weak > 0 ? `${weak} butuh latihan, 15 soal per sesi` : 'Siap diulang, 15 soal per sesi',
     doneTitle: 'Semua beres',
     emptyTitle: 'Belum ada ulangan',
     emptyHint: 'Selesaikan satu pelajaran dulu.',
@@ -1270,7 +1270,7 @@ export const t = {
     title: 'Latihan soal',
     hubTitle: 'Latihan soal JLPT',
     openTag: 'Terbuka untuk semua',
-    subtitle: '10 soal · tanpa batas waktu',
+    subtitle: '10 soal, tanpa batas waktu',
     soon: (level: string) => `Latihan soal ${level} segera hadir.`,
     types: {
       kosakata: 'Kosakata',
@@ -1312,12 +1312,12 @@ export const t = {
     segmentLabel: 'Ulangan atau ujian',
     segments: { ulangan: 'Ulangan', pola: 'Pola', ujian: 'Ujian' },
     simTitle: (level: string) => `Simulasi ${level}`,
-    simMeta: (minutes: number) => `${minutes} menit · 3 bagian · tanpa petunjuk`,
+    simMeta: (minutes: number) => `${minutes} menit, 3 bagian, tanpa petunjuk`,
     simLocked: (level: string, done: number, total: number) =>
-      `Selesaikan Paw ${level} dulu · ${done} / ${total}`,
+      `Selesaikan Paw ${level} dulu (${done}/${total})`,
     simStart: 'Mulai simulasi',
     practiceStart: 'Mulai latihan',
-    simPassed: (score: number) => `Lulus · ${score}%`,
+    simPassed: (score: number) => `Lulus (${score}%)`,
     simPractice: 'Sekarang jadi latihan.',
     simCooling: (hours: number) =>
       `Percobaan resmi lagi dalam ${hours} jam. Sementara itu, latihan bebas.`,
@@ -1387,8 +1387,8 @@ export const t = {
       ketik: 'Tulis dalam bahasa Jepang.',
     },
     partOf: (part: number, total: number) => `Bagian ${part} dari ${total}`,
-    sectionMeta: (count: number, minutes: number) => `${count} soal · ${minutes} menit`,
-    sampleMetaShort: (count: number) => `${count} soal · tanpa waktu`,
+    sectionMeta: (count: number, minutes: number) => `${count} soal, ${minutes} menit`,
+    sampleMetaShort: (count: number) => `${count} soal, tanpa waktu`,
     rules: {
       time: 'Waktu habis, yang kosong dihitung salah.',
       bare: 'Tanpa petunjuk. Tidak bisa diulang setelah selesai.',
@@ -1432,7 +1432,7 @@ export const t = {
     typePlaceholder: 'Ketik dalam bahasa Jepang',
     cityExam: (city: string) => `Ujian kota ${city}`,
     practiceTitle: 'Latihan ujian tahap',
-    practiceCity: (city: string, count: number) => `${city} · ${count} ujian`,
+    practiceCity: (city: string, count: number) => `${city}, ${count} ujian`,
     practiceNone: 'Belum ada yang bisa dilatih. Tuntaskan satu tahap di peta dulu.',
     practiceLocked: (count: number) => (count ? `${count} lagi terkunci` : 'Semua terbuka'),
     stageExam: (stage: number, city: string) => `Ujian tahap ${stage} ${city}`,
@@ -1454,7 +1454,7 @@ export const t = {
     next: 'Berikutnya',
     listTitle: 'Daftar soal',
     listSummary: (answered: number, left: number, flagged: number) =>
-      `${answered} dijawab · ${left} belum · ${flagged} ditandai`,
+      `${answered} dijawab, ${left} belum, ${flagged} ditandai`,
     legend: { answered: 'Dijawab', open: 'Belum', flagged: 'Ditandai' },
     numberLabel: (number: number, state: string, flagged: boolean) =>
       `Soal ${number}, ${state}${flagged ? ', ditandai' : ''}`,
@@ -1484,7 +1484,7 @@ export const t = {
     wrongSkipped: (wrong: number, skipped: number) =>
       [wrong ? `${wrong} salah` : '', skipped ? `${skipped} dilewati` : '']
         .filter(Boolean)
-        .join(' · '),
+        .join(', '),
     pawLine: (paw: number) => `Paw ${paw}`,
     openPaw: 'Buka Paw',
     showAnswers: 'Lihat soal',
@@ -1507,16 +1507,16 @@ export const t = {
       'Lolos, Paw tercatat di peta.',
     ],
     levelLabel: 'Pilih level',
-    level: (level: string, first: number, last: number) => `${level} · Paw ${first} sampai ${last}`,
+    level: (level: string, first: number, last: number) => `${level}: Paw ${first} sampai ${last}`,
     levelLocked: 'Terbuka setelah semua Paw N5 tuntas',
     next: 'Lanjut',
     pickTitle: 'Paw mana yang sudah kamu pelajari?',
     group: (stage: number) => `Tahap ${stage}`,
     cityLabel: 'Pilih kota',
-    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw}: ${title}`,
     tags: { app: 'Lewat app', home: 'Lolos dari rumah', wait: 'Coba lagi besok' },
     summary: (questions: number, listen: number, read: number, write: number) =>
-      `${questions} soal · dengar ${listen} · baca ${read} · tulis ${write}`,
+      `${questions} soal, dengar ${listen}, baca ${read}, tulis ${write}`,
     minutes: (minutes: number) => `Sekitar ${minutes} menit`,
     none: 'Centang minimal satu Paw.',
     start: 'Mulai tes',
@@ -1542,7 +1542,7 @@ export const t = {
     guestCta: 'Masuk atau buat akun',
     stageGroup: (stage: number) => `Tahap ${stage}`,
     cityLabel: 'Pilih kota',
-    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw}: ${title}`,
     download: 'Unduh PDF',
     downloading: 'Menyiapkan...',
     redownload: 'Unduh lagi',
@@ -1594,7 +1594,7 @@ export const t = {
     badgesCount: (got: number, total: number) => `${got} dari ${total}`,
     badgeLocked: 'belum didapat',
     journeyTitle: 'Perjalanan belajar',
-    levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
+    levelProgress: (level: string, percent: number) => `${level}: ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>
       `${level}: ${done} dari ${total} unit selesai`,
     levelPaws: (level: string, done: number, total: number) =>
@@ -1884,7 +1884,7 @@ export const t = {
     heading: 'Koleksi kata',
     count: (count: number, total: number) => `${count} dari ${total} kata dikenalkan`,
     practice: 'Latihan kata',
-    section: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    section: (paw: number, title: string) => `Paw ${paw}: ${title}`,
     cellLabel: (word: string, meaning: string, status: string) => `${word}, ${meaning}, ${status}`,
     notLearned: 'Belum dikenalkan',
     introduced: 'Baru dikenalkan',
@@ -1914,9 +1914,9 @@ export const t = {
     title: 'Huruf',
     tabs: { hira: 'Hiragana', kata: 'Katakana', kanji: 'Kanji' },
     sections: {
-      gojuon: 'Dasar · Gojūon',
+      gojuon: 'Dasar (Gojūon)',
       dakuten: 'Dakuten dan handakuten',
-      yoon: 'Bunyi gabungan · Yōon',
+      yoon: 'Bunyi gabungan (Yōon)',
     },
     notLearned: 'Belum dipelajari',
     level: (level: number) => (level >= 6 ? 'Dikuasai' : `Level ${level} dari 6`),
@@ -1927,7 +1927,7 @@ export const t = {
     heading: (script: string) => `Ayo belajar ${script.toLowerCase()}!`,
     learnedCount: (count: number, total: number) => `${count} dari ${total} huruf dipelajari`,
     pawProgress: (count: number, total: number) => `${count} dari ${total} huruf dasar menuju Paw`,
-    pawProgressShort: (count: number, total: number) => `Menuju Paw · ${count} / ${total}`,
+    pawProgressShort: (count: number, total: number) => `Menuju Paw (${count}/${total})`,
     learn: 'Pelajari huruf',
     practiceTitle: 'Latihan',
     confusableTitle: 'Huruf mirip',
@@ -2525,7 +2525,7 @@ export const t = {
     jlptTitle: 'Kilau Lencana JLPT N5',
     jlptBody: 'Efek kaca berkilau lambat pada lencana tingkat dan kartu perjalanan.',
     jlptBadge: 'Tingkat N5',
-    jlptJourney: 'Fukuoka · Persiapan N5',
+    jlptJourney: 'Fukuoka, persiapan N5',
     scenesTitle: 'Layar Selesai Sesi & Perayaan',
     scenesBody:
       'Pilih satu adegan untuk memutar komponen asli layar penuh beserta tombol Putar ulang.',

@@ -67,15 +67,15 @@ test('latihan ujian tahap dari segmen Ujian: 12 soal tiga fase, ketik di Tulis, 
   await page.getByRole('radio', { name: 'Ujian' }).click()
   await expect(page.getByRole('heading', { name: 'Latihan ujian tahap' })).toBeVisible()
   // Daftar dikelompokkan per kota; hanya kota terakhir yang terbuka.
-  await page.getByText(/^Fukuoka · \d+ ujian$/).click()
+  await page.getByText(/^Fukuoka, \d+ ujian$/).click()
   await page.getByRole('button', { name: 'Ujian tahap 1 Fukuoka' }).click()
-  await expect(page.getByText('Ujian tahap 1 Fukuoka · Latihan')).toBeVisible()
-  await expect(page.getByText('4 soal · 4 menit')).toBeVisible()
+  await expect(page.getByText('Ujian tahap 1 Fukuoka (Latihan)')).toBeVisible()
+  await expect(page.getByText('4 soal, 4 menit')).toBeVisible()
   await fits(page, 'pembuka')
   await playPhase(page, 1, 4)
-  await expect(page.getByText('5 soal · 5 menit')).toBeVisible()
+  await expect(page.getByText('5 soal, 5 menit')).toBeVisible()
   await playPhase(page, 2, 5)
-  await expect(page.getByText('3 soal · 6 menit')).toBeVisible()
+  await expect(page.getByText('3 soal, 6 menit')).toBeVisible()
   await playPhase(page, 3, 3, true)
   await expect(page.getByRole('heading', { name: 'Hasil Ujian tahap 1 Fukuoka' })).toBeVisible()
   await fits(page, 'hasil')
@@ -88,7 +88,7 @@ test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam 
   await applyPreset(page, /Mulai Hiroshima/)
   await completeCityPaws(page, 25, 48)
   await page.goto('/ujian-tahap/2012')
-  await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
+  await expect(page.getByText('8 soal, 8 menit')).toBeVisible()
   await expect(page.getByText('Latihan', { exact: false })).toHaveCount(0)
   await playPhase(page, 1, 8)
   await playPhase(page, 2, 9)
@@ -104,7 +104,7 @@ test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam 
   expect(unit.attempts[0]).toMatchObject({ official: true, passed: false })
   await page.getByRole('button', { name: 'Selesai', exact: true }).click()
   await page.goto('/ujian-tahap/2012')
-  await expect(page.getByText('Ujian Hiroshima · Latihan')).toBeVisible()
+  await expect(page.getByText('Ujian Hiroshima (Latihan)')).toBeVisible()
 })
 
 test('soal di semua ujian tahap dan kota: Dengar dan Baca kalimat utuh tanpa gloss dengan jumlah penuh, Tulis punya contoh jawaban', async ({
@@ -187,7 +187,7 @@ test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', 
   await applyPreset(page, /Mulai Hiroshima/)
   await completeCityPaws(page, 25, 48)
   await page.goto('/ujian-tahap/2012')
-  await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
+  await expect(page.getByText('8 soal, 8 menit')).toBeVisible()
   // Kunci jawaban dari set soal percobaan pertama, dihitung di halaman dengan fungsi yang sama.
   const key = await page.evaluate(async () => {
     const served = (path: string) => path
@@ -350,7 +350,7 @@ test('rolling: latihan ujian kota berganti set, tes lompat Paw mengacak bank, da
   // Mode latihan ujian kota dibuka dua kali: set soal bergeser tanpa mengubah progress.units.
   const firstChoices = async () => {
     await page.goto('/ujian-tahap/2012?latihan=1')
-    await expect(page.getByText('Ujian Hiroshima · Latihan')).toBeVisible()
+    await expect(page.getByText('Ujian Hiroshima (Latihan)')).toBeVisible()
     await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
     await expect(page.getByText('Soal 1/8').first()).toBeVisible()
     const texts = await page.getByRole('group').getByRole('button').allInnerTexts()

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-180',
-    series='Shizuoka · Tahap 6 · Pesisir Izu',
+    series='Shizuoka, Tahap 6: Pesisir Izu',
     goals=[
         'menyatakan hal yang berlaku pada kedua sisi berlawanan memakai 〜につけ〜につけ',
         'mengungkapkan keadaan khusus saat mencapai musim atau tahap tertentu dengan Nともなると',

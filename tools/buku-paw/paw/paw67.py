@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-67',
-    series='Okayama · Tahap 10 · Museum dan tamu',
+    series='Okayama, Tahap 10: Museum dan tamu',
     goals=[
         'menyisipkan pertanyaan di dalam kalimat memakai 〜か dan 〜かどうか',
         'mengubah kegiatan menjadi frasa kata benda dengan V(kamus)のは dan V(kamus)のが',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'no-wa-ga',
             '〜のは〜です・〜のがすき: menjadikan kegiatan sebagai kata benda',
-            'V(kamus) + のは + kata sifat + です · V(kamus) + のが + すきです',
+            'V(kamus) + のは + kata sifat + です; V(kamus) + のが + すきです',
             examples=[
                 'びじゅつかんでえを見るのがすきです',
             ],

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-26',
-    series='Hiroshima · Tahap 1 · Kesukaan dan badan',
+    series='Hiroshima, Tahap 1: Kesukaan dan badan',
     goals=[
         'menyebut nama bagian tubuh dasar dalam bahasa Jepang',
         'menanyakan kondisi teman yang tampak sakit dengan どうしましたか',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'itai',
             '〜が いたい です・どうしましたか: mengeluhkan rasa sakit',
-            'どうしましたか · bagian tubuh + が + いたい + です',
+            'どうしましたか; bagian tubuh + が + いたい + です',
             examples=[
                 'あたまが痛いです',
                 'のどが痛いです',

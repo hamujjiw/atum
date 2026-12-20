@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-149',
-    series='Nagoya · Tahap 3 · Cuaca Nagoya',
+    series='Nagoya, Tahap 3: Cuaca Nagoya',
     goals=[
         'menyatakan perasaan tulus yang dimasukkan ke dalam tindakan memakai Nをこめて',
         'menyatakan menggantikan peran atau tugas pihak lain dengan Nにかわって',

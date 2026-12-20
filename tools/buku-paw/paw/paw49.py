@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-49',
-    series='Okayama · Tahap 1 · Tiba dan minta tolong',
+    series='Okayama, Tahap 1: Tiba dan minta tolong',
     goals=[
         'menjelaskan keadaan atau alasan secara lembut dengan 〜んです dan Nなんです',
         'menanyakan keadaan atau sebab kepada lawan bicara dengan 〜んですか dan どうしたんですか',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'ndesu',
             '〜んです・Nなんです: menjelaskan keadaan atau alasan',
-            'bentuk biasa (V / いA) + んです · kata benda / なA + なんです',
+            'bentuk biasa (V / いA) + んです; kata benda / なA + なんです',
             examples=[
                 'おなかが空いたんです',
                 '道にまよったんです',
@@ -48,7 +48,7 @@ BOOK = Book(
         Pattern(
             'ndesuka',
             '〜んですか・どうしたんですか: bertanya ada apa atau kenapa',
-            'bentuk biasa + んですか · どうしたんですか ("Ada apa?")',
+            'bentuk biasa + んですか; どうしたんですか ("Ada apa?")',
             examples=[
                 'どうしたんですか',
                 'どこへ行くんですか',

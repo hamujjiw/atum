@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-146',
-    series='Nagoya · Tahap 1 · Tiba di Nagoya',
+    series='Nagoya, Tahap 1: Tiba di Nagoya',
     goals=[
         'menyatakan kejadian sial yang terjadi tepat di saat tertentu ("justru saat ...") memakai Nにかぎって',
         'menyatakan cakupan luas ("bukan hanya N, tapi juga ...") dengan Nにかぎらず',

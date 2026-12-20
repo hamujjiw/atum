@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-178',
-    series='Shizuoka · Tahap 5 · Panen & Kebun',
+    series='Shizuoka, Tahap 5: Panen & Kebun',
     goals=[
         'menyatakan tingkat yang bahkan lebih besar dibanding pembanding memakai Nにもまして',
         'mengungkapkan dua peristiwa atau sifat yang hadir bersamaan dengan 〜とどうじに',
@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'to-douji-ni',
             '〜とどうじに: bersamaan dengan / sekaligus',
-            'V(kamus) / いA(biasa) · N + とどうじに',
+            'V(kamus) / いA(biasa); N + とどうじに',
             examples=['春が来るとどうじに、つぼみがひらきます', 'みかんは甘いとどうじに酸味もあります'],
             body='Pola *とどうじに* memiliki dua fungsi: (1) dua kejadian berlangsung *pada saat bersamaan* (*春が来るとどうじに* = bersamaan musim semi tiba), dan (2) satu benda memiliki *dua sifat sekaligus* (*甘いとどうじに酸味もあります* = manis sekaligus asam).',
             tips=[

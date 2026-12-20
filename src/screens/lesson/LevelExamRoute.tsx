@@ -83,7 +83,7 @@ function LevelExamInner({ simLevel }: { simLevel: SimulationLevel }) {
   const title = t.jlpt.exam(simLevel)
   return (
     <ExamMode
-      title={state.official ? title : `${title} · ${t.exam.practice}`}
+      title={state.official ? title : `${title} (${t.exam.practice})`}
       badge={{ kind: 'jlpt', level: simLevel }}
       sections={sections}
       resultTitle={t.exam.simResultTitle(simLevel)}

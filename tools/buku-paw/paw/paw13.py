@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-13',
-    series='Fukuoka · Tahap 7 · Hari-harimu',
+    series='Fukuoka, Tahap 7: Hari-harimu',
     goals=[
         'menceritakan kebiasaan harian dengan 毎日, 毎朝, dan まいばん',
         'menggunakan kata kerja bangun (起きます) dan tidur (寝ます) dalam bentuk sopan',

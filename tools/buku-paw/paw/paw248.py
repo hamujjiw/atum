@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-248',
-    series='Sendai · Tahap 4 · Musim Tohoku',
+    series='Sendai, Tahap 4: Musim Tohoku',
     goals=[
         'menyatakan pelaku yang sama seketika melakukan aksi berikutnya memakai V(kamus)なり',
         'mengungkapkan tindakan atau penilaian yang berpegang pada fakta/aturan memakai Nにそくして',

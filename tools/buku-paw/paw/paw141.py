@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-141',
-    series='Kyoto · Tahap 11 · Perasaan',
+    series='Kyoto, Tahap 11: Perasaan',
     goals=[
         'mengesampingkan satu hal dulu untuk menyoroti poin utama memakai Nはともかく',
         'mengungkapkan rasa kaget, tak menyangka, atau meremehkan dengan 〜なんて',

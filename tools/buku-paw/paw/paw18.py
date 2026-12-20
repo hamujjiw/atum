@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-18',
-    series='Fukuoka · Tahap 9 · Arah dan tujuan',
+    series='Fukuoka, Tahap 9: Arah dan tujuan',
     goals=[
         'menyebut tempat asal datang atau berangkat dengan partikel から (駅から来ます)',
         'menggunakan kata kerja 来ます (datang) dan 出ます (berangkat/keluar) dengan tepat',

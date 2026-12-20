@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-204',
-    series='Yokohama · Tahap 6 · Taman Yamashita',
+    series='Yokohama, Tahap 6: Taman Yamashita',
     goals=[
         'menyatakan doa atau harapan tulus yang tiada henti memakai 〜てやまない',
         'mengungkapkan rasa terima kasih mendalam atau tak tertahan dengan N／V(kamus)にたえない',

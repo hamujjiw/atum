@@ -193,7 +193,7 @@ export function watermarkText(
   email: string | null | undefined,
   date: Date = new Date(),
 ): string {
-  return `${watermarkIdentity(displayName, email)} · ${formatDownloadDate(date)}`
+  return `${watermarkIdentity(displayName, email)}, ${formatDownloadDate(date)}`
 }
 
 const DOWNLOADED_KEY = 'atum:buku-downloaded'

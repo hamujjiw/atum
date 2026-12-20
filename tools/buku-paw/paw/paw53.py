@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-53',
-    series='Okayama · Tahap 3 · Kamar dan ryokan',
+    series='Okayama, Tahap 3: Kamar dan ryokan',
     goals=[
         'menambah informasi dengan それに dan menjelaskan sebab memakai (biasa)から',
         'menjelaskan kondisi benda yang sengaja disiapkan dengan pola NがV(transitif)てあります',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'soreni-kara',
             'それに・(biasa)から・そうなんだ: menambah alasan & sebab',
-            'kalimat 1。それに kalimat 2 · (biasa)から、hasil',
+            'kalimat 1。それに kalimat 2; (biasa)から、hasil',
             examples=[
                 '駅から近いです。それに静かです',
                 '静かだから、このカフェで勉強します',

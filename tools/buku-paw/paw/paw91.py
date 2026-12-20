@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-91',
-    series='Kobe · Tahap 10 · Kafe dan kebiasaan',
+    series='Kobe, Tahap 10: Kafe dan kebiasaan',
     goals=[
         'menceritakan usaha yang sudah dicoba tetapi terhalang atau gagal memakai V(volisional)としました',
         'berandai-andai dan menanyakan pilihan memakai V(kamus)としたら',

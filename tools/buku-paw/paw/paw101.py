@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-101',
-    series='Osaka · Tahap 3 · Kota kuliner',
+    series='Osaka, Tahap 3: Kota kuliner',
     goals=[
         'mengungkapkan perasaan atau keinginan yang sangat kuat memakai 〜くてたまらない',
         'menyimpulkan sebab yang masuk akal dengan 〜わけだ',

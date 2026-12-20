@@ -75,7 +75,7 @@ test('Profile N5 includes Paw-only progress across Fukuoka and Hiroshima', async
   }
   await seedAccount(page, state)
   await page.goto('/profil')
-  const bar = page.getByRole('progressbar', { name: 'N5 · 6%' })
+  const bar = page.getByRole('progressbar', { name: 'N5: 6%' })
   await expect(bar).toHaveAttribute('aria-valuenow', '6')
   await expect(bar).toHaveAttribute(
     'aria-valuetext',
@@ -90,7 +90,7 @@ test('Profile N5 includes Paw-only progress across Fukuoka and Hiroshima', async
   for (const unit of units.slice(0, 4)) state.progress.units[unit.id] = { status: 'completed' }
   await page.evaluate((state) => localStorage.setItem('atum:v1', JSON.stringify(state)), state)
   await page.reload()
-  await expect(page.getByRole('progressbar', { name: 'N5 · 17%' })).toHaveAttribute(
+  await expect(page.getByRole('progressbar', { name: 'N5: 17%' })).toHaveAttribute(
     'aria-valuetext',
     'Fukuoka: 3 dari 24 Paw selesai; Hiroshima: 4 dari 18 unit selesai',
   )
@@ -160,9 +160,9 @@ for (const account of ['new', 'migrated'] as const) {
     await expect(learned.getByText('Kata', { exact: true })).toBeInViewport()
     await expect(learned.getByText('Kanji', { exact: true })).toBeInViewport()
     const journey = page.getByRole('region', { name: 'Perjalanan belajar' })
-    await expect(journey.getByRole('progressbar', { name: /^N5 ·/ })).toBeInViewport()
+    await expect(journey.getByRole('progressbar', { name: /^N5:/ })).toBeInViewport()
     await expect(journey.getByRole('progressbar')).toHaveCount(1)
-    await expect(journey.getByRole('progressbar', { name: /^N4 ·/ })).toHaveCount(0)
+    await expect(journey.getByRole('progressbar', { name: /^N4:/ })).toHaveCount(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
     await page.getByRole('button', { name: 'Pengaturan', exact: true }).first().click()
     await expect(page).toHaveURL(/\/pengaturan$/)
@@ -301,7 +301,7 @@ for (const city of ['hiroshima', 'okayama'].filter((id) => !HIDDEN_CITIES.includ
     await expect(journey.getByRole('progressbar')).toHaveCount(1)
     await expect(
       journey.getByRole('progressbar', {
-        name: `${level} · ${percent}%`,
+        name: `${level}: ${percent}%`,
       }),
     ).toHaveAttribute('aria-valuenow', String(percent))
     await expect(journey.getByRole('progressbar')).toHaveAttribute(

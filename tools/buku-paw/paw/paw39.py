@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-39',
-    series='Hiroshima · Tahap 8 · Aturan dan kemampuan',
+    series='Hiroshima, Tahap 8: Aturan dan kemampuan',
     goals=[
         'menyatakan kewajiban memakai Vなければなりません ("harus ...")',
         'menyatakan pengecualian memakai Vなくてもいいです ("tidak perlu ...")',

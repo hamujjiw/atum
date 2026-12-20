@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-170',
-    series='Shizuoka · Tahap 1 · Tiba & Fuji',
+    series='Shizuoka, Tahap 1: Tiba & Fuji',
     goals=[
         'menyatakan sesuatu terasa jauh lebih dari dugaan memakai ことのほか〜',
         'menjelaskan hasil setelah melewati waktu atau proses dengan Nをへて',

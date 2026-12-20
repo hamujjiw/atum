@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-176',
-    series='Shizuoka · Tahap 4 · Shimizu & Kuliner',
+    series='Shizuoka, Tahap 4: Shimizu & Kuliner',
     goals=[
         'mengesampingkan satu hal untuk menyoroti hal lain memakai Nならともかく',
         'menyatakan cakupan yang meluas dan tidak berhenti di N dengan Nにとどまらず',

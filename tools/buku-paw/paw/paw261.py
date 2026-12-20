@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-261',
-    series='Sendai · Tahap 11 · Sehat & Ekonomi',
+    series='Sendai, Tahap 11: Sehat & Ekonomi',
     goals=[
         'memberi nasihat atau larangan halus ("sebaiknya tidak ...") memakai V(kamus)べきではない',
         'menggambarkan tingkat perasaan atau keadaan yang tinggi lewat perbandingan memakai 〜ほどだ',

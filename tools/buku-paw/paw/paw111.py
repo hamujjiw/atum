@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-111',
-    series='Osaka · Tahap 8 · Rencana dan rapat',
+    series='Osaka, Tahap 8: Rencana dan rapat',
     goals=[
         'menyatakan sikap atau tindakan yang ditujukan ke seseorang/hal memakai Nにたいして',
         'menyatakan topik bahasan secara lebih resmi dengan Nにかんして',

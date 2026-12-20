@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-187',
-    series='Shizuoka · Tahap 10 · Kereta & Kriya',
+    series='Shizuoka, Tahap 10: Kereta & Kriya',
     goals=[
         'menonjolkan bahwa justru N-lah yang paling utama memakai Nこそ',
         'menyatakan tidak perlu repot-repot sampai melakukan V dengan V(kamus)までもない',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-239',
-    series='Tokyo · Tahap 12 · Puncak Tokyo',
+    series='Tokyo, Tahap 12: Puncak Tokyo',
     goals=[
         'menekankan kontras kuat ("memang A, sama sekali tidak B") memakai 〜こそすれ',
         'menandai batas akhir atau cara resmi dalam pengumuman memakai Nをもって',

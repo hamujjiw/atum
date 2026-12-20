@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-243',
-    series='Sendai · Tahap 2 · Sake & Gyutan',
+    series='Sendai, Tahap 2: Sake & Gyutan',
     goals=[
         'menyatakan sesuatu dilakukan tanpa menyertakan unsur N memakai Nぬきで',
         'mengungkapkan keadaan yang bertahan sejak dulu atau cara lama memakai Nながらに',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-233',
-    series='Tokyo · Tahap 9 · Aturan publik',
+    series='Tokyo, Tahap 9: Aturan publik',
     goals=[
         'menyatakan perubahan yang terus berjalan makin parah memakai 〜ばかりだ',
         'memahami dan memakai larangan keras bergaya papan aturan V(kamus)べからず',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-162',
-    series='Nagoya · Tahap 9 · Akuarium',
+    series='Nagoya, Tahap 9: Akuarium',
     goals=[
         'menyatakan kejadian yang nyaris/hampir terjadi memakai V(ます)そうになる',
         'menyatakan sesuatu susah atau tidak nyaman dilakukan dengan V(ます)づらい',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-262',
-    series='Sendai · Tahap 11 · Sehat & Ekonomi',
+    series='Sendai, Tahap 11: Sehat & Ekonomi',
     goals=[
         'menyatakan keadaan sudah terlanjur berubah sehingga sulit diubah memakai Nとなっては',
         'mengkritik atau heran terhadap tindakan ekstrem demi tujuan memakai Vてまで',

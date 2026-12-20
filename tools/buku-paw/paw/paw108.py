@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-108',
-    series='Osaka · Tahap 6 · Kebiasaan sehari-hari',
+    series='Osaka, Tahap 6: Kebiasaan sehari-hari',
     goals=[
         'mengungkapkan tingkat keadaan ekstrem ("sampai-sampai ...") memakai 〜くらい',
         'menyebut benda atau tempat yang penuh hal tak nyaman dengan Nだらけ',

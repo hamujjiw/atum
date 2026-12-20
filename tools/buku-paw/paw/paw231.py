@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-231',
-    series='Tokyo · Tahap 8 · Sastra dan keseharian',
+    series='Tokyo, Tahap 8: Sastra dan keseharian',
     goals=[
         'menyatakan jumlah terlalu banyak hingga tak habis dikerjakan memakai V(ます)きれない',
         'menggambarkan kesan perasaan dari tampilan luar ("tampak ...") memakai 〜げ',

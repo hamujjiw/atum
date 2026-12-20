@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-57',
-    series='Okayama · Tahap 5 · Klinik dan jalan',
+    series='Okayama, Tahap 5: Klinik dan jalan',
     goals=[
         'memberi saran larangan "sebaiknya jangan ..." memakai Vないほうがいいです',
         'menyatakan dugaan kuat dengan 〜でしょう dan kemungkinan dengan 〜かもしれません',
@@ -46,7 +46,7 @@ BOOK = Book(
         Pattern(
             'deshou-kamo',
             '〜でしょう・〜かもしれません・たしかに: dugaan dan kemungkinan',
-            'bentuk biasa + でしょう (dugaan kuat) · bentuk biasa + かもしれません (mungkin)',
+            'bentuk biasa + でしょう (dugaan kuat); bentuk biasa + かもしれません (mungkin)',
             examples=[
                 'もしかしたら雨が降るかもしれません',
                 '旅行はえんきかもしれません',

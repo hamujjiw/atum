@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-24',
-    series='Fukuoka · Tahap 12 · Kemarin',
+    series='Fukuoka, Tahap 12: Kemarin',
     goals=[
         'menjelaskan keadaan atau cuaca yang lalu memakai Nでした ("dulu adalah ...")',
         'menyangkal keadaan di masa lalu memakai Nじゃなかったです ("dulu bukan / tidak ...")',
@@ -26,7 +26,7 @@ BOOK = Book(
         Pattern(
             'deshita',
             'Nでした: menyatakan keadaan yang sudah lewat',
-            'waktu lalu + は + kata benda + でした · どうでしたか',
+            'waktu lalu + は + kata benda + でした; どうでしたか',
             examples=['きのうは雨でした', 'きのうは休みでした', 'きのうの天気は雨でした', '天気はどうでしたか', '寒い冬でした'],
             body='Kalau kata kerja memakai ました, maka *kata benda* (termasuk cuaca seperti 雨, 晴れ, 雪, dan hari libur 休み) '
                  'mengubah *です* menjadi *でした* untuk waktu lampau: *雨＋です → 雨でした* ("kemarin hujan"), '

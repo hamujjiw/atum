@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-12',
-    series='Fukuoka · Tahap 6 · Jam dan tanggal',
+    series='Fukuoka, Tahap 6: Jam dan tanggal',
     goals=[
         'menyebut nama bulan dengan angka + 月 (がつ) dan bertanya 何月ですか',
         'mengenal kata waktu minggu, bulan, dan tahun (こんしゅう, らいげつ, きょねん)',
@@ -26,7 +26,7 @@ BOOK = Book(
         Pattern(
             'date',
             '〜月: menyebut dan menanyakan nama bulan',
-            'angka (1–12) + 月 (がつ) + です · 何月ですか',
+            'angka (1–12) + 月 (がつ) + です; 何月ですか',
             examples=['たんじょうびは何月ですか', 'たんじょうびは三月です', 'たんじょうびは十月です', '六月です'],
             body='Nama bulan dalam bahasa Jepang sangat teratur: cukup angka 1 sampai 12 + *月* (がつ). Januari adalah '
                  '*一月* (いちがつ), Maret adalah *三月* (さんがつ), Oktober adalah *十月* (じゅうがつ). Untuk bertanya '
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'age',
             '〜さい・はたち: menanyakan dan menyebut umur',
-            'なんさいですか · angka + さい + です · はたちです',
+            'なんさいですか; angka + さい + です; はたちです',
             examples=['なんさいですか', '私ははたちです', '子どもは五さいです', '六さいです'],
             body='Untuk menyebut umur, tambahkan *さい* di belakang angka: *五さい* (5 tahun), *六さい* (6 tahun). '
                  'Khusus untuk umur 20 tahun, bahasa Jepang punya kata sendiri yang sangat sering dipakai, yaitu *はたち*.',

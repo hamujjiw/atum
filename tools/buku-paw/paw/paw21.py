@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-21',
-    series='Fukuoka · Tahap 11 · Tawaran dan cerita',
+    series='Fukuoka, Tahap 11: Tawaran dan cerita',
     goals=[
         'mengusulkan rencana atau menawarkan sesuatu memakai pola Vましょうか',
         'membedakan daftar lengkap memakai NとN dan daftar contoh memakai NやN',
@@ -42,7 +42,7 @@ BOOK = Book(
         Pattern(
             'to-ya',
             'NとN dan NやN: daftar lengkap vs daftar contoh',
-            'benda A + と + benda B (lengkap) · benda A + や + benda B (dan lain-lain)',
+            'benda A + と + benda B (lengkap); benda A + や + benda B (dan lain-lain)',
             examples=['パンとたまごを食べます', 'おかしとジュースです', 'おかしやジュースを買います', '映画館やレストランに行きます'],
             body='Keduanya menghubungkan kata benda seperti "dan", tetapi maknanya berbeda. *と* dipakai saat kamu menyebut '
                  '*semua* barangnya (*パンとたまご* = hanya roti dan telur). *や* dipakai saat kamu hanya menyebut *beberapa '

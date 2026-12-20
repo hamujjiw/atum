@@ -24,7 +24,7 @@ for (const account of ['new', 'migrated'] as const) {
         await page.goto('/pelajaran/h-u1-l3')
         const title = page.getByRole('heading', { name: 'N1からN2まで', exact: true })
         await expect(title).toBeVisible()
-        await expect(page.getByText('Pola baru · 1 / 2', { exact: true })).toBeVisible()
+        await expect(page.getByText('Pola baru (1 / 2)', { exact: true })).toBeVisible()
         await page.evaluate(() => document.fonts.ready)
         if (browserName === 'webkit') {
           expect(isMobile).toBe(true)

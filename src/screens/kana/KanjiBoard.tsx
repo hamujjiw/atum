@@ -334,7 +334,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                     <li key={sign.jp} className={styles.signChip}>
                       <WithReading word={sign} />
                       <span className={page.micro}>
-                        {sign.place} · {sign.meaning}
+                        {sign.place}: {sign.meaning}
                       </span>
                     </li>
                   ))}

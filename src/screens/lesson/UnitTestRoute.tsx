@@ -171,7 +171,7 @@ function UnitTestInner({ unitId, skip }: { unitId: string; skip: boolean }) {
         title={t.unitPassed.title(meta.code)}
         coverage={t.assessment.lessons(meta.lessons.length)}
         canDo={meta.goal || undefined}
-        destination={next ? `${next.code} · ${next.title}` : undefined}
+        destination={next ? `${next.code}: ${next.title}` : undefined}
         nextLabel={next ? t.unitPassed.nextUnit : t.common.continue}
         outcome={outcome}
         result={result}

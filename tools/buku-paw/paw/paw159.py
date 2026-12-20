@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-159',
-    series='Nagoya · Tahap 8 · Kereta masa depan',
+    series='Nagoya, Tahap 8: Kereta masa depan',
     goals=[
         'menyatakan keadaan sedang tidak memungkinkan ("bukan saatnya ...") memakai 〜どころではない',
         'menyatakan kekhawatiran akibat buruk ("bisa-bisa ...") dengan V(ます)かねない',

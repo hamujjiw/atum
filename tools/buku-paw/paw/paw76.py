@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-76',
-    series='Kobe · Tahap 2 · Sampah dan tetangga',
+    series='Kobe, Tahap 2: Sampah dan tetangga',
     goals=[
         'menyatakan keinginan agar orang lain melakukan atau tidak melakukan sesuatu dengan Vてほしい dan Vないでほしい',
         'meminta tolong secara santai kepada teman atau tetangga akrab memakai Vてくれない dan Vてもらえない',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'te-hoshii',
             'Vてほしい・Vないでほしい: ingin orang lain melakukan / tidak melakukan',
-            'Vて + ほしいです (ingin dia melakukan) · Vない + でほしいです (ingin dia tidak melakukan)',
+            'Vて + ほしいです (ingin dia melakukan); Vない + でほしいです (ingin dia tidak melakukan)',
             examples=[
                 'かさを貸してほしいです',
                 '明日本を返してほしいです',
@@ -46,7 +46,7 @@ BOOK = Book(
         Pattern(
             'te-kurenai',
             'Vてくれない・Vてもらえない: minta tolong santai ke teman akrab',
-            'Vて + くれない ("mau ... nggak?") · Vて + もらえない ("bisa ... nggak?")',
+            'Vて + くれない ("mau ... nggak?"); Vて + もらえない ("bisa ... nggak?")',
             examples=[
                 'はしごを貸してくれない？',
             ],

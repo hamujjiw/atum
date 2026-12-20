@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-235',
-    series='Tokyo · Tahap 10 · Opini kritis',
+    series='Tokyo, Tahap 10: Opini kritis',
     goals=[
         'menyatakan keraguan kritis ("belum tentu selalu ...") memakai 〜ともかぎらない',
         'menyatakan kemungkinan yang tetap terbuka ("bukan tidak mungkin") memakai 〜ないともかぎらない',

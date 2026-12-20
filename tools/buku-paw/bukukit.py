@@ -91,14 +91,14 @@ CITY_STAGES = [
 
 
 def series_of(number):
-    """Label seri baku Buku Paw: `<Kota> · Tahap <1..12> · <Judul Tahap>`."""
+    """Label seri baku Buku Paw: `<Kota>, Tahap <1..12>: <Judul Tahap>`."""
     city_idx = (number - 1) // 24
     city_pos = (number - 1) % 24
     stage = city_pos // 2 + 1
     if 0 <= city_idx < len(CITY_STAGES):
         city_name, stages = CITY_STAGES[city_idx]
         stage_title = stages[stage - 1] if 0 <= stage - 1 < len(stages) else f'Tahap {stage}'
-        return f'{city_name} · Tahap {stage} · {stage_title}'
+        return f'{city_name}, Tahap {stage}: {stage_title}'
     return f'Tahap {stage}'
 
 
@@ -1213,7 +1213,7 @@ class Renderer:
             listed = ''.join(f'<li>{ja_ruby(jp, reading)} {esc(meaning)}</li>' for jp, reading, meaning in words)
             extra = self.b.kanji_extra.get(char, 0) if isinstance(self.b.kanji_extra, dict) else self.b.kanji_extra
             out.append(f'''<div class="{card_class}"><div class="kbig" lang="ja">{char}</div><div>
-  <div class="kmeta">dibaca {ja(info["reading"])} di {ja(info["jp"])} · {len(self.m.strokes[char])} goresan</div>
+  <div class="kmeta">dibaca {ja(info["reading"])} di {ja(info["jp"])}, {len(self.m.strokes[char])} goresan</div>
   <ul class="kwords">{listed}</ul>
   <div class="steps">{self.stroke_steps(char)}</div>
   {self.write_boxes(char, box_count, extra)}</div></div>''')
@@ -1317,10 +1317,10 @@ class Renderer:
         elif b.kana_practice:
             toc_items.append('<li>Latihan tulis kana dari kata perkenalan</li>')
         vocab_toc_tail = ', lalu latihan menulisnya' if (b.trace or b.spell) else ''
-        toc_items.append(f'<li>Kosakata · {len(m.own_words)} kata{vocab_toc_tail}</li>')
-        toc_items.append(f'<li>Pola kalimat · {self._rich(pattern_titles)}</li>')
+        toc_items.append(f'<li>Kosakata: {len(m.own_words)} kata{vocab_toc_tail}</li>')
+        toc_items.append(f'<li>Pola kalimat: {self._rich(pattern_titles)}</li>')
         if cards:
-            toc_items.append(f'<li>Kanji · {ja(kanji_list)}</li>')
+            toc_items.append(f'<li>Kanji: {ja(kanji_list)}</li>')
         toc_items.append('<li>Percakapan dan budaya</li>')
         toc_items.append('<li>Cek akhir bab dan kunci jawaban</li>')
 
@@ -1375,7 +1375,7 @@ class Renderer:
 
   {kanji_html}
 
-  <div class="keep"><div class="h2row"><h2><span class="num">{num_dialog}</span>Percakapan · {esc(b.dialog["title"])}</h2>{self.listen('percakapan', 'Pindai untuk mendengar percakapan.')}</div>
+  <div class="keep"><div class="h2row"><h2><span class="num">{num_dialog}</span>Percakapan: {esc(b.dialog["title"])}</h2>{self.listen('percakapan', 'Pindai untuk mendengar percakapan.')}</div>
   <p class="hint">{self._rich(b.dialog["intro"])}</p>
   <div class="dialog">{dialog}</div></div>
   {understand}

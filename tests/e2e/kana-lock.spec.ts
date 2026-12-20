@@ -87,7 +87,7 @@ for (const admin of [false, true]) {
       const questions = kanaQuestions(remaining, state.progress.kana).length
       await expect(page.getByRole('heading', { name: 'Uji Bebas Romaji' })).toBeVisible()
       await expect(
-        page.getByText(`±${Math.ceil(questions / 10)} menit · ${questions} soal baca & ketik`),
+        page.getByText(`±${Math.ceil(questions / 10)} menit, ${questions} soal baca & ketik`),
       ).toBeVisible()
     })
   }
@@ -111,7 +111,7 @@ test.describe('English measured gate', () => {
     await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
     await expect(page.getByRole('heading', { name: 'Romaji-free Check' })).toBeVisible()
     await expect(
-      page.getByText(`±${FULL_MINUTES} min · ${FULL_QUESTIONS} reading & typing questions`),
+      page.getByText(`±${FULL_MINUTES} min, ${FULL_QUESTIONS} reading & typing questions`),
     ).toBeVisible()
   })
 })
@@ -193,7 +193,7 @@ for (const account of ['new', 'migrated'] as const) {
     await expect(page).toHaveURL(/\/persiapan-kana\/tes\?lewati=1$/)
     await expect(page.getByRole('heading', { name: 'Uji Bebas Romaji', exact: true })).toBeVisible()
     await expect(
-      page.getByText(`±${FULL_MINUTES} menit · ${FULL_QUESTIONS} soal baca & ketik`),
+      page.getByText(`±${FULL_MINUTES} menit, ${FULL_QUESTIONS} soal baca & ketik`),
     ).toBeVisible()
     for (const route of ['/pelajari-kana/kanji', '/latihan-kana/kanji', '/pelajaran/paw-01']) {
       await page.goto(route)

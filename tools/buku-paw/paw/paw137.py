@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-137',
-    series='Kyoto · Tahap 9 · Bahasa halus',
+    series='Kyoto, Tahap 9: Bahasa halus',
     goals=[
         'membuka kalimat dengan ungkapan perasaan ("yang bikin kaget/sayang sekali ...") memakai A／V(た)ことに',
         'menyatakan kekhawatiran atau risiko kejadian buruk dengan 〜おそれがある',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-228',
-    series='Tokyo · Tahap 6 · Alam dan sains',
+    series='Tokyo, Tahap 6: Alam dan sains',
     goals=[
         'menyatakan sebab resmi atau puitis ("oleh karena ...") memakai Nゆえに',
         'menyatakan pilihan terbaik yang tegas ("paling mantap ...") memakai N・Vにかぎる',

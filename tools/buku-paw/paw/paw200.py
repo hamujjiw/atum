@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-200',
-    series='Yokohama · Tahap 4 · Pasar dan kerja tim',
+    series='Yokohama, Tahap 4: Pasar dan kerja tim',
     goals=[
         'menyatakan capaian di usia muda atau dua peran sekaligus memakai Nにして',
         'menyimpulkan sifat umum atau hakikat sesuatu ("begitulah ...") dengan 〜というものだ',

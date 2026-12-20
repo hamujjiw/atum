@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-105',
-    series='Osaka · Tahap 5 · Jalan-jalan kota',
+    series='Osaka, Tahap 5: Jalan-jalan kota',
     goals=[
         'menyatakan melakukan sesuatu "sekalian" memakai V(kamus/た)／Nのついでに',
         'menyatakan selang waktu teratur dengan angka + おきに',

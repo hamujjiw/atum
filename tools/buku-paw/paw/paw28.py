@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-28',
-    series='Hiroshima · Tahap 2 · Kesan dan belajar',
+    series='Hiroshima, Tahap 2: Kesan dan belajar',
     goals=[
         'menyatakan pemahaman bahasa atau kata memakai N + が + わかります・わかりません',
         'menjelaskan belajar dari dan mengajar seseorang memakai partikel に',

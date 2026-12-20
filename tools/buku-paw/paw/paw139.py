@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-139',
-    series='Kyoto · Tahap 10 · Fushimi Inari',
+    series='Kyoto, Tahap 10: Fushimi Inari',
     goals=[
         'menyatakan "bukan hanya ..., tapi juga ..." memakai 〜ばかりでなく',
         'menekankan "sudah pasti ..., ... pun juga" dengan N1はもちろんN2も',

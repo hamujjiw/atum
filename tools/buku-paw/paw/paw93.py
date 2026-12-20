@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-93',
-    series='Kobe · Tahap 11 · Kitano dan nabe',
+    series='Kobe, Tahap 11: Kitano dan nabe',
     goals=[
         'menyampaikan kesan tampilan luar ("kelihatan seperti ...") memakai Nに見えます dan いAく見えます',
         'menceritakan perasaan atau keinginan orang lain yang terlihat dari luar memakai 〜がっています dan 〜たがっています',
@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'ni-mieru',
             'Nに見えます・いAく見えます: "kelihatan seperti ..."',
-            'N + に見えます · いA(く) + 見えます',
+            'N + に見えます; いA(く) + 見えます',
             examples=[
                 'あの人は先生に見えます',
                 'このいじんかんは新しく見えます',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'garu-tagaru',
             'Aがる・Vたがる: perasaan atau keinginan orang lain',
-            'A(buang い) + がっています · V(pangkal ます) + たがっています',
+            'A(buang い) + がっています; V(pangkal ます) + たがっています',
             examples=[
                 '妹は北野へ行きたがっています',
                 '子どもが寒がっています',

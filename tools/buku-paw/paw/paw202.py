@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-202',
-    series='Yokohama · Tahap 5 · Prestasi dan ekonomi',
+    series='Yokohama, Tahap 5: Prestasi dan ekonomi',
     goals=[
         'menyatakan keinginan kuat yang sulit terwujud ("kalau memang bisa ...") memakai V(potensial)ものなら',
         'mengungkapkan penyesalan atau keluhan ("padahal kalau tadi ...") dengan 〜ものを',

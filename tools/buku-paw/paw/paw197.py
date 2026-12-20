@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-197',
-    series='Yokohama · Tahap 3 · Seni dan bisnis',
+    series='Yokohama, Tahap 3: Seni dan bisnis',
     goals=[
         'menilai keseluruhan dari satu detail awal ("dilihat dari ... saja") memakai Nからして',
         'menyatakan perasaan yang selalu muncul tiap melakukan sesuatu dengan 〜につけて',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-212',
-    series='Yokohama · Tahap 10 · Kereta dan layanan',
+    series='Yokohama, Tahap 10: Kereta dan layanan',
     goals=[
         'menyatakan "baik ... maupun ..., tetap sama" secara formal memakai Nにせよ',
         'menyampaikan kabar resmi dari pihak lain ("menurut kabar ...") dengan 〜とのことだ',

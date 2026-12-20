@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-88',
-    series='Kobe · Tahap 8 · Kereta dan siaga bencana',
+    series='Kobe, Tahap 8: Kereta dan siaga bencana',
     goals=[
         'menyatakan panduan atau aturan "kalau terjadi ..." memakai Nの場合は dan V(kamus)場合は',
         'menyatakan kewajiban atau keperluan dengan V(kamus)必要があります dan ketidakharsan dengan 必要はありません',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'hitsuyou-ga-aru',
             'V(kamus)必要があります: "perlu / tidak perlu melakukan ..."',
-            'V(kamus) + 必要があります (perlu) · V(kamus) + 必要はありません (tidak perlu)',
+            'V(kamus) + 必要があります (perlu); V(kamus) + 必要はありません (tidak perlu)',
             examples=[
                 '水をじゅんびする必要があります',
                 'ひなんばしょをかくにんする必要があります',

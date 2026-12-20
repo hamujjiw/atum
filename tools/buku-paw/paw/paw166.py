@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-166',
-    series='Nagoya · Tahap 11 · Inuyama',
+    series='Nagoya, Tahap 11: Inuyama',
     goals=[
         'menebak perilaku seseorang berdasarkan sifatnya yang sudah dikenal memakai Nのことだから',
         'menyatakan tekad penolakan kuat ("mana mungkin aku ...!") dengan V(kamus)ものか',

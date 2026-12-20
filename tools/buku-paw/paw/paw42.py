@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, order, read, write
 
 BOOK = Book(
     'paw-42',
-    series='Hiroshima · Tahap 9 · Pengalaman dan perubahan',
+    series='Hiroshima, Tahap 9: Pengalaman dan perubahan',
     goals=[
         'menyatakan urutan tegas "setelah V1, lalu V2" memakai V1てから、V2',
         'menyatakan perubahan keadaan ("menjadi ...") memakai 〜くなります dan 〜になります',
@@ -44,7 +44,7 @@ BOOK = Book(
         Pattern(
             'ni-naru',
             'いAくなります・なA/Nになります: perubahan keadaan ("menjadi ...")',
-            'sifat い: ganti い → くなります · sifat な / kata benda: + になります',
+            'sifat い: ganti い → くなります; sifat な / kata benda: + になります',
             examples=[
                 '春はあたたかくなります',
                 '日本語が上手になりました',

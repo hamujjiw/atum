@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-165',
-    series='Nagoya · Tahap 11 · Inuyama',
+    series='Nagoya, Tahap 11: Inuyama',
     goals=[
         'menyatakan lupa melakukan suatu aksi memakai V(ます)わすれる',
         'menyatakan perasaan mengira sudah melakukan padahal ternyata belum/salah dengan Vたつもり',

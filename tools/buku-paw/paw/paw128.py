@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-128',
-    series='Kyoto · Tahap 4 · Upacara teh',
+    series='Kyoto, Tahap 4: Upacara teh',
     goals=[
         'menyatakan kejadian yang mencakup keseluruhan rentang panjang memakai Nにわたって',
         'menyatakan gerakan atau barisan yang mengikuti jalur panjang dengan Nにそって',

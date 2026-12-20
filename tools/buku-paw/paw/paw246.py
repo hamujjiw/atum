@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-246',
-    series='Sendai · Tahap 3 · Teluk Matsushima',
+    series='Sendai, Tahap 3: Teluk Matsushima',
     goals=[
         'menyatakan suatu hal wajar sehingga tak perlu sampai V memakai V(kamus)にあたらない',
         'menggambarkan dua unsur yang saling berpadu menghasilkan kesan kuat memakai Nとあいまって',

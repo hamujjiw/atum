@@ -137,7 +137,7 @@ export function EventPage() {
                 <span className={styles.kicker}>{copy.stageKicker}</span>
               </span>
               <h2 className={styles.setName}>
-                {t.sets[setId].name} · <span lang="ja">{copy.titleJp}</span>
+                {t.sets[setId].name} (<span lang="ja">{copy.titleJp}</span>)
               </h2>
               <p className={styles.setLine}>{t.sets[setId].line}</p>
             </div>
@@ -252,7 +252,7 @@ export function EventPage() {
                     variant="secondary"
                     onClick={() => void navigate('/lemari?tab=event')}
                   >
-                    {copy.wearing} · {copy.viewCloset}
+                    {copy.wearing}, {copy.viewCloset}
                   </Button>
                 </div>
               ) : (

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-15',
-    series='Fukuoka · Tahap 8 · Jadwal dan ciri',
+    series='Fukuoka, Tahap 8: Jadwal dan ciri',
     goals=[
         'menyebut rentang waktu dan hari dengan pola 〜から〜まで',
         'membedakan perkiraan titik jam (〜ごろ) dan perkiraan durasi (〜くらい)',
@@ -42,7 +42,7 @@ BOOK = Book(
         Pattern(
             'goro',
             '〜ごろ・〜くらい: "sekitar" untuk jam vs lama waktu',
-            'titik jam + ごろ · lama waktu (時間) + くらい',
+            'titik jam + ごろ; lama waktu (時間) + くらい',
             examples=['六時ごろ起きます', '店は午後八時ごろ閉まります', '一時間くらい勉強します'],
             body='Keduanya berarti "sekitar", tetapi pemakaiannya berbeda jelas: *ごろ* untuk *titik waktu* (sekitar jam 6), '
                  'sedangkan *くらい* untuk *durasi atau lamanya waktu* (sekitar 1 jam). Perhatikan bahwa sesudah ごろ '
@@ -59,7 +59,7 @@ BOOK = Book(
         Pattern(
             'itsu',
             'いつですか: bertanya "kapan?"',
-            'acara / topik + は + いつですか · いつ + Vますか',
+            'acara / topik + は + いつですか; いつ + Vますか',
             examples=['休みはいつですか', 'いつ始まりますか', '夏休みはいつからですか'],
             body='Pakai *いつ* untuk menanyakan "kapan?" secara umum, baik hari, tanggal, maupun bulan. Kamu juga bisa '
                  'menggabungkannya dengan から (*いつからですか* = "mulai kapan?"). Kata いつ *tidak memakai partikel に*.',

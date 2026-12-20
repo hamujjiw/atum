@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-123',
-    series='Kyoto · Tahap 2 · Rumah kayu',
+    series='Kyoto, Tahap 2: Rumah kayu',
     goals=[
         'menyatakan syarat mutlak urutan ("kalau belum ..., tidak bisa ...") dengan V(て)からでないと',
         'menyatakan lega karena tidak perlu melakukan hal merepotkan memakai V(ない)ずにすむ',

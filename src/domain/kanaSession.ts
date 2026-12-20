@@ -201,7 +201,7 @@ function buildWord(word: ReadingWord, pool: Item[]): OrderQuestion {
   return {
     id: nextId(),
     type: 'L06',
-    prompt: { id: `${word.romaji} · ${word.meaning}` },
+    prompt: { id: `${word.romaji} (${word.meaning})` },
     tokens: chars,
     distractors: extra,
     items: word.kanaIds,
@@ -236,7 +236,7 @@ function typeWord(word: ReadingWord, script: KanaScript): TypeQuestion {
   return {
     id: nextId(),
     type: 'L07',
-    prompt: { id: `${word.romaji} · ${word.meaning}` },
+    prompt: { id: `${word.romaji} (${word.meaning})` },
     script,
     accept: [word.jp],
     items: word.kanaIds,

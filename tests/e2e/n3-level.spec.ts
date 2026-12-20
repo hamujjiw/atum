@@ -182,7 +182,7 @@ test('pengguna biasa melihat Simulasi N3, contoh soal N3, dan kesiapan N3 di Pro
   await page.getByRole('radio', { name: 'N3', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Simulasi N3' })).toBeVisible()
   await expect(page.getByText(/segera hadir/i)).toHaveCount(0)
-  await expect(page.getByText('Selesaikan Paw N3 dulu · 0 / 72')).toBeVisible()
+  await expect(page.getByText('Selesaikan Paw N3 dulu (0/72)')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
   await expectNoHorizontalScroll(page)
 
@@ -193,7 +193,7 @@ test('pengguna biasa melihat Simulasi N3, contoh soal N3, dan kesiapan N3 di Pro
   // Contoh soal N3 terbuka untuk pengguna biasa.
   await page.goto('/ujian/contoh-n3')
   await expect(page).toHaveURL(/\/ujian\/contoh-n3$/)
-  await expect(page.getByText('4 soal · tanpa waktu')).toBeVisible()
+  await expect(page.getByText('4 soal, tanpa waktu')).toBeVisible()
   await page.getByRole('button', { name: 'Mulai', exact: true }).click()
   await expect(page.getByRole('button', { name: /Soal 1 dari 4/i })).toBeVisible()
   await expectNoHorizontalScroll(page)
@@ -230,7 +230,7 @@ test('admin dapat membuka Simulasi N3, contoh soal N3, kesiapan N3 di Profil, da
 
   await page.getByRole('button', { name: 'Coba contoh soal' }).click()
   await expect(page).toHaveURL(/\/ujian\/contoh-n3$/)
-  await expect(page.getByText('4 soal · tanpa waktu')).toBeVisible()
+  await expect(page.getByText('4 soal, tanpa waktu')).toBeVisible()
   await page.getByRole('button', { name: 'Mulai', exact: true }).click()
   await expect(page.getByRole('button', { name: /Soal 1 dari 4/i })).toBeVisible()
 

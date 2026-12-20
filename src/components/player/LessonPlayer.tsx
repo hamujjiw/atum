@@ -613,7 +613,7 @@ export function LessonPlayer({
           {label && (
             <span className={cx(styles.topLabel, labelTone === 'gold' && styles.goldLabel)}>
               {label}
-              {showQuestionCount && entry && ` · ${entry.index + 1}/${questions.length}`}
+              {showQuestionCount && entry && ` (${entry.index + 1}/${questions.length})`}
             </span>
           )}
           {question &&

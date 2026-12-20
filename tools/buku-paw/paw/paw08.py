@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-08',
-    series='Fukuoka · Tahap 4 · Makan dan rasa',
+    series='Fukuoka, Tahap 4: Makan dan rasa',
     goals=[
         'menjelaskan rasa dan ciri benda dengan kata sifat い dan な',
         'bertanya "seperti apa?" memakai どんなNですか',

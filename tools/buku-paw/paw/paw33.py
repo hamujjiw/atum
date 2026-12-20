@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-33',
-    series='Hiroshima · Tahap 5 · Urutan dan aksi',
+    series='Hiroshima, Tahap 5: Urutan dan aksi',
     goals=[
         'merangkai dua kegiatan berurutan dalam satu kalimat memakai V1て、V2',
         'memahami dan memberi petunjuk arah jalan dengan pintu mata angin',

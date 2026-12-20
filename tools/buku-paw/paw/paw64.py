@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-64',
-    series='Okayama · Tahap 8 · Cuaca dan hari sial',
+    series='Okayama, Tahap 8: Cuaca dan hari sial',
     goals=[
         'menceritakan tindakan orang lain yang ditujukan padamu memakai bentuk pasif NにVられました',
         'menceritakan kejadian tak enak yang merugikan (pasif meiwaku) seperti 雨に降られました dan あしをふまれました',

@@ -41,7 +41,7 @@ for (const viewport of [
     await openJlpt(page)
     await expect(page.getByRole('heading', { name: 'JLPT', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Latihan soal' })).toBeVisible()
-    await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 48')).toBeVisible()
+    await expect(page.getByText('Selesaikan Paw N5 dulu (0/48)')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await page.goto('/ujian/simulasi-n5')
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)

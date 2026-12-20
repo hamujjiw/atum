@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-107',
-    series='Osaka · Tahap 6 · Kebiasaan sehari-hari',
+    series='Osaka, Tahap 6: Kebiasaan sehari-hari',
     goals=[
         'menyatakan kecenderungan buruk yang sering terjadi memakai N／V(ます)がち',
         'menekankan contoh ekstrem ("bahkan ... pun") dengan Nさえ',

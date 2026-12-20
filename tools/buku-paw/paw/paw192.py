@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-192',
-    series='Shizuoka · Tahap 12 · Sehat & Pamit',
+    series='Shizuoka, Tahap 12: Sehat & Pamit',
     goals=[
         'menyatakan perkiraan jumlah atau waktu ("kira-kira ...") memakai 〜というところだ',
         'membuat penyangkalan sebagian ("tidak selalu ...") dengan かならずしも〜ない',

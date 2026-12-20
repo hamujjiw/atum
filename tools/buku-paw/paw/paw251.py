@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-251',
-    series='Sendai · Tahap 6 · Zao & Satwa',
+    series='Sendai, Tahap 6: Zao & Satwa',
     goals=[
         'menyatakan kelanjutan acara atau laporan tepat setelah N secara resmi memakai Nにひきつづき',
         'menyatakan suatu tempat atau hal selalu berlimpah dan tak pernah kurang N memakai Nにことかかない',

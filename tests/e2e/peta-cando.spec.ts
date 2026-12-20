@@ -145,7 +145,7 @@ for (const lang of ['id', 'en'] as const) {
         clone.style.visibility = 'hidden'
         tip.parentElement?.append(clone)
         const rows = titles.map((title, i) => {
-          clone.textContent = `Paw ${(i % 4) + 1} · ${lang === 'en' ? (en[title] ?? title) : title}`
+          clone.textContent = `Paw ${(i % 4) + 1}: ${lang === 'en' ? (en[title] ?? title) : title}`
           const box = clone.getBoundingClientRect()
           return {
             title,

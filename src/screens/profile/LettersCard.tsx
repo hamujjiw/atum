@@ -128,7 +128,7 @@ export function LettersCard() {
       <BottomSheet
         open={open}
         onClose={() => setOpen(false)}
-        title={`${t.letters.profileTitle} · ${t.letters.count(unlocked.length)}`}
+        title={`${t.letters.profileTitle} (${t.letters.count(unlocked.length)})`}
       >
         <div className={styles.sheet}>
           {letterCities.length > 1 && (
@@ -175,12 +175,12 @@ export function LettersCard() {
                   <span className={page.grow}>
                     <span className={styles.badgeName}>{letter.title}</span>
                     <span className={page.micro}>
-                      {t.letters.from(senderName(letter))} ·{' '}
+                      {t.letters.from(senderName(letter))},{' '}
                       {t.letters.stageLabel(tahapNumber(letter))}
                       {locked
-                        ? ` · ${t.letters.locked(tahapNumber(letter))}`
+                        ? `, ${t.letters.locked(tahapNumber(letter))}`
                         : best !== undefined
-                          ? ` · ${t.letters.bestShort(t.letters.duration(best))}`
+                          ? `, ${t.letters.bestShort(t.letters.duration(best))}`
                           : ''}
                     </span>
                   </span>

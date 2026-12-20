@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-191',
-    series='Shizuoka · Tahap 12 · Sehat & Pamit',
+    series='Shizuoka, Tahap 12: Sehat & Pamit',
     goals=[
         'menyatakan tindakan yang tetap jalan tanpa peduli N memakai Nをよそに',
         'mengungkapkan sikap tanpa memedulikan sekitar dengan Nもかまわず',

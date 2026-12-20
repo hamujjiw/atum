@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-63',
-    series='Okayama · Tahap 8 · Cuaca dan hari sial',
+    series='Okayama, Tahap 8: Cuaca dan hari sial',
     goals=[
         'menyampaikan dugaan berdasarkan kabar atau informasi dengan 〜らしいです dan 〜らしいよ',
         'menyatakan dugaan dari tanda yang dilihat atau dirasakan dengan 〜ようです dan 〜みたいです',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'you-mitai',
             '〜ようです・〜みたいです: "sepertinya" dari tanda langsung',
-            'bentuk biasa + ようです (Nの / なAな) · bentuk biasa + みたいです (N / なA langsung)',
+            'bentuk biasa + ようです (Nの / なAな); bentuk biasa + みたいです (N / なA langsung)',
             examples=[
                 '雲が多いし、風が強いみたいです',
                 'どうやら夜に雪が降ったようです',

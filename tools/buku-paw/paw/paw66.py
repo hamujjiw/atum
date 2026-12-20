@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-66',
-    series='Okayama · Tahap 9 · Kena dan kerja',
+    series='Okayama, Tahap 9: Kena dan kerja',
     goals=[
         'memakai bentuk kausatif untuk makna mengizinkan atau membiarkan orang lain melakukan sesuatu',
         'meminta izin secara sopan dengan V(kausatif)てください dan V(kausatif)ていただけませんか',
@@ -44,7 +44,7 @@ BOOK = Book(
         Pattern(
             'sasete-kudasai',
             'V(kausatif)てください・ていただけませんか: meminta izin dengan sopan',
-            'V(kausatif)て + ください ("izinkan saya ...") · 〜ていただけませんか (sangat sopan)',
+            'V(kausatif)て + ください ("izinkan saya ..."); 〜ていただけませんか (sangat sopan)',
             examples=[
                 '今日は早く帰らせてください',
             ],

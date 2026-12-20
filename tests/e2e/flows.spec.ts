@@ -167,7 +167,7 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
     return answers(page)
   }
   await button(page, 'Lanjut').click()
-  await expect(page.getByText(`Fukuoka · 1/${expectedSize}`, { exact: true })).toBeVisible()
+  await expect(page.getByText(`Fukuoka (1/${expectedSize})`, { exact: true })).toBeVisible()
   await playUntil(page, /Kamu lulus Fukuoka!/, answer)
   await expect(page.getByText('Setara N5 awal', { exact: true })).toBeVisible()
   await expect(

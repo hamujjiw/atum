@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-133',
-    series='Kyoto · Tahap 7 · Kerajinan Kyoto',
+    series='Kyoto, Tahap 7: Kerajinan Kyoto',
     goals=[
         'menyatakan penyangkalan umum ("belum tentu ...") memakai 〜とはかぎらない',
         'meluruskan gambaran agar lebih tepat ("lebih tepatnya ...") dengan 〜というより',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-79',
-    series='Kobe · Tahap 4 · Rumah hangat dan klinik',
+    series='Kobe, Tahap 4: Rumah hangat dan klinik',
     goals=[
         'menyatakan sengaja mengubah keadaan sesuatu memakai kata sifat い(く) / な(に) + します',
         'menyatakan sesuatu yang dibiarkan tetap dalam keadaan semula dengan Vたまま',

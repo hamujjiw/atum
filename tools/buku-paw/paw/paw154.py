@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-154',
-    series='Nagoya · Tahap 5 · Jalan-jalan di Osu',
+    series='Nagoya, Tahap 5: Jalan-jalan di Osu',
     goals=[
         'menyatakan kenyataan yang jauh bertolak belakang ("jangankan ..., malah ...") memakai 〜どころか',
         'memperkuat penambahan ("bukan cuma ..., bahkan ...") dengan Nばかりか',

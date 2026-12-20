@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-213',
-    series='Yokohama · Tahap 11 · Media dan festival',
+    series='Yokohama, Tahap 11: Media dan festival',
     goals=[
         'menyatakan sesuatu diakui atau dianggap secara umum memakai 〜とされている',
         'menyatakan dugaan kuat dari tanda yang terlihat ("tampaknya ...") dengan 〜とみえる',

@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-161',
-    series='Nagoya · Tahap 9 · Akuarium',
+    series='Nagoya, Tahap 9: Akuarium',
     goals=[
         'menarik penilaian berdasarkan tanda atau sudut pandang memakai Nからすると',
         'menyatakan tanggung jawab setelah memutuskan/melakukan sesuatu dengan V(biasa)いじょうは',

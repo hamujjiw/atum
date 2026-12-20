@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-171',
-    series='Shizuoka · Tahap 2 · Teh & Sungai',
+    series='Shizuoka, Tahap 2: Teh & Sungai',
     goals=[
         'menjelaskan unsur pembentuk suatu keseluruhan memakai Nからなる',
         'menyatakan hal yang sudah jelas tanpa perlu dilakukan dengan V(kamus)までもなく',

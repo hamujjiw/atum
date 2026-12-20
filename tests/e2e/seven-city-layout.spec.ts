@@ -110,8 +110,8 @@ test('7 kota (admin): 6 layar dikelompokkan per level JLPT tanpa menumpuk di HP 
     await expect(practiceCard.getByRole('radio', { name: 'N4', exact: true })).toBeVisible()
     await expect(practiceCard.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
     await expect(practiceCard.getByRole('radio', { name: 'N2', exact: true })).toHaveCount(0)
-    await expect(practiceCard.getByText(/^Osaka ·/)).toBeVisible()
-    await expect(practiceCard.getByText(/^Fukuoka ·/)).toHaveCount(0)
+    await expect(practiceCard.getByText(/^Osaka,/)).toBeVisible()
+    await expect(practiceCard.getByText(/^Fukuoka,/)).toHaveCount(0)
     await expectNoHorizontalScroll(page)
   }
 })

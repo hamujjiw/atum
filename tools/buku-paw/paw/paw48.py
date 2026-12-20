@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-48',
-    series='Hiroshima · Tahap 12 · Pendapat dan rencana',
+    series='Hiroshima, Tahap 12: Pendapat dan rencana',
     goals=[
         'membuat kalimat syarat atau urutan "kalau / sesudah ..." memakai 〜たら',
         'menyatakan pertentangan "walaupun ..." memakai 〜ても dan 〜くても',
@@ -25,7 +25,7 @@ BOOK = Book(
         Pattern(
             'tara-cond',
             'Vたら・いAかったら・なA/Nだったら: syarat ("kalau / sesudah ...")',
-            '(もし) + Vた + ら、〜 · なA / N + だったら、〜',
+            '(もし) + Vた + ら、〜; なA / N + だったら、〜',
             examples=[
                 '岡山に着いたら、れんらくしますね',
                 '雨が降ったら、家で映画を見ましょう',
@@ -45,7 +45,7 @@ BOOK = Book(
         Pattern(
             'temo-conc',
             'Vても・いAくても・なA/Nでも: pertentangan ("walaupun ...")',
-            'Vて + も、〜 · sifat い: ganti い → くても、〜',
+            'Vて + も、〜; sifat い: ganti い → くても、〜',
             examples=[
                 '雨が降っても、岡山へ行きます',
                 'かんじはむずかしくても、おもしろいです',

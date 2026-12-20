@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-222',
-    series='Tokyo · Tahap 3 · Tradisi dan Akihabara',
+    series='Tokyo, Tahap 3: Tradisi dan Akihabara',
     goals=[
         'menyatakan ingin melakukan aksi tapi terhalang kendala memakai V(よう)にも〜ない',
         'menyatakan "tidak perlu sampai ..." atau "tak sebanding" memakai V・Nにはおよばない',
@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'ni-wa-oyobanai',
             'V・Nにはおよばない: tak perlu / tak sebanding',
-            'V(kamus) + にはおよばない (tak perlu) · N + にはおよばない (tak sebanding)',
+            'V(kamus) + にはおよばない (tak perlu); N + にはおよばない (tak sebanding)',
             examples=['試作の測定は心配するにはおよびません', '私の設計は名匠の技術にはおよびません'],
             body='Pola *にはおよばない* punya dua arti utama sesuai kata di depannya. Setelah kata kerja kamus, artinya "tidak perlu sampai melakukan itu"; setelah kata benda, artinya tingkat atau mutunya "belum sebanding dengan N".',
             tips=[

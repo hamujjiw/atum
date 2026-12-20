@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-263',
-    series='Sendai · Tahap 12 · Tanabata & Puncak',
+    series='Sendai, Tahap 12: Tanabata & Puncak',
     goals=[
         'menyatakan suatu hasil sepenuhnya bergantung pada kondisi atau keputusan N memakai Nいかんで',
         'menyatakan sesuatu dipakai sebagai pengganti atau ditukar dengan N memakai Nにかえて',

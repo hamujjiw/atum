@@ -328,7 +328,7 @@ test('ringkasan: akurasi terbaca sebelum XP dan waktu, Lanjut tidak menunggu per
   await expect(page.getByLabel('7 hari beruntun', { exact: true })).toHaveCount(0)
   await expect(page.getByText('+7 koban', { exact: true })).toHaveCount(0)
   await expect(
-    page.getByRole('progressbar', { name: 'Kenalkan diri · Bagian selesai' }),
+    page.getByRole('progressbar', { name: 'Kenalkan diri, Bagian selesai' }),
   ).toHaveAttribute('aria-valuenow', '17')
   await next(page).click()
   await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()

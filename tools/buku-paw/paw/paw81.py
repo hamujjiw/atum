@@ -2,7 +2,7 @@ from bukukit import Book, Pattern, ask, fill, kanji_write, order, read, write
 
 BOOK = Book(
     'paw-81',
-    series='Kobe · Tahap 5 · Pelabuhan dan Rokko',
+    series='Kobe, Tahap 5: Pelabuhan dan Rokko',
     goals=[
         'menyatakan sensasi indra atau gejala di tubuh (bau, pusing, mual) memakai Nがします',
         'menyatakan melakukan sesuatu tanpa melakukan hal lain dulu memakai Vないで',

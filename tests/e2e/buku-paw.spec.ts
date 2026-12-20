@@ -42,7 +42,7 @@ test('domain buku paw: manifest malas Paw 1-264, 168 PDF rilis, grup tahap, dan 
   expect(watermarkIdentity('', '')).toBe('Pengguna atum')
   expect(formatDownloadDate(new Date(2026, 11, 4))).toBe('2026-12-04')
   expect(watermarkText('リナ', 'rina@example.com', new Date(2026, 11, 4))).toBe(
-    'rina@example.com · 2026-12-04',
+    'rina@example.com, 2026-12-04',
   )
 
   const course = stagesJson as unknown as Course
@@ -86,8 +86,8 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await expectNoHorizontalScroll(page)
   await expect(page.getByRole('heading', { name: 'Masuk untuk mengunduh Buku Paw' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Masuk atau buat akun' })).toBeVisible()
-  await expect(page.getByText('Paw 1 · Kenalkan diri')).toBeVisible()
-  await expect(page.getByText(/^Paw 24 ·/)).toBeVisible()
+  await expect(page.getByText('Paw 1: Kenalkan diri')).toBeVisible()
+  await expect(page.getByText(/^Paw 24:/)).toBeVisible()
   await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('radio', { name: 'Hiroshima', exact: true })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
