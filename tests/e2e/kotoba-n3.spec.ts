@@ -61,18 +61,32 @@ test('gerbang tunggal canAccessKotobaN3 terbuka mulai Osaka ke atas', () => {
 
 test('regresi review: Latsol N3 Kotoba N3 bebas pengecoh ambigu dan SRS kata baru mencatat salah pertama', () => {
   const kosakata = latsolN3Json.pools.kosakata
+  const omakeni = kosakata.find((q) => q.id === 'n3-kn3-pilih-omakeni')
+  expect(omakeni).toBeTruthy()
+  expect(omakeni!.choices).not.toContain('その上')
+  expect(omakeni!.choices).not.toContain('しかも')
+
+  const fairu = kosakata.find((q) => q.id === 'n3-kn3-pilih-fairu')
+  expect(fairu).toBeTruthy()
+  expect(fairu!.choices).not.toContain('データ')
+
   const sonoue = kosakata.find((q) => q.id === 'n3-kn3-pilih-sonoue')
   expect(sonoue).toBeTruthy()
   expect(sonoue!.choices).not.toContain('おまけに')
-  expect(sonoue!.choices).not.toContain('しかも')
 
-  const kiji = kosakata.find((q) => q.id === 'n3-kn3-pilih-kiji')
-  expect(kiji).toBeTruthy()
-  expect(kiji!.choices).toContain('記事')
+  // Soal tulis 最小 tidak boleh menawarkan homofon sah 最少 sebagai pengecoh.
+  const saishou = kosakata.find((q) => q.id === 'n3-kn3-tulis-saishou')
+  expect(saishou?.choices ?? []).not.toContain('最少')
 
-  const gurafu = kosakata.find((q) => q.id === 'n3-kn3-pilih-gurafu')
-  expect(gurafu).toBeTruthy()
-  expect(gurafu!.choices).toContain('グラフ')
+  // Soal baca/tulis G1 tetap dipertahankan meski kartu memakai kanji G45 di luar carrier.
+  expect(kosakata.find((q) => q.id === 'n3-kn3-baca-tadachini')).toBeTruthy()
+  expect(kosakata.find((q) => q.id === 'n3-kn3-baca-izen')).toBeTruthy()
+
+  // Soal pilih kosakata membawa bacaan kana ber-rumpang akurat (mis. 職場 -> しょくば).
+  const comm = kosakata.find((q) => q.id === 'n3-kn3-pilih-komyunikeeshon') as
+    { kana?: string } | undefined
+  expect(comm?.kana).toContain('しょくばでは')
+  expect(comm?.kana).toContain('かせません')
 
   // Kata baru yang diinisialisasi sebelum applyAnswers mulai di level 1 sambil mencatat ng=1 bila salah.
   const now = 1_000_000

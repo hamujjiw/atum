@@ -4,7 +4,7 @@ import { BootSplash } from '@/app/BootSplash'
 import { FeedNote } from '@/components/app/FeedNote'
 import { JpPhrases } from '@/components/exam/JpPhrases'
 import exam from '@/components/exam/ExamMode.module.css'
-import { HintText } from '@/components/exercises/HintText'
+import { HintText, ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import player from '@/components/player/Player.module.css'
@@ -352,8 +352,14 @@ function Prompt({ question, filled }: { question: LatsolQuestion; filled?: strin
     )
   // Kurung kosong ditulis di luar HintText, yang membaca teksnya per kata dan tidak mengenal kurung soal.
   const parts = question.text.split(BLANK)
+  const kanaParts = question.kana ? question.kana.split(BLANK) : null
+  const useAuthoredKana = Boolean(kanaParts && kanaParts.length === parts.length)
   return (
-    <p className={exam.sentence} lang="ja">
+    <p
+      className={exam.sentence}
+      style={useAuthoredKana ? { fontSize: `var(${JP_TOKEN[size]})` } : undefined}
+      lang="ja"
+    >
       {parts.map((part, index) => (
         <Fragment key={index}>
           {index > 0 &&
@@ -362,16 +368,19 @@ function Prompt({ question, filled }: { question: LatsolQuestion; filled?: strin
             ) : (
               <span className={styles.blank}>{BLANK}</span>
             ))}
-          {part && (
-            <HintText
-              text={part}
-              hints={false}
-              size={size}
-              balance
-              reading={FURIGANA}
-              dictionary={words}
-            />
-          )}
+          {part &&
+            (useAuthoredKana && kanaParts?.[index] ? (
+              <ReadingWord text={part} kana={kanaParts[index]} />
+            ) : (
+              <HintText
+                text={part}
+                hints={false}
+                size={size}
+                balance
+                reading={FURIGANA}
+                dictionary={words}
+              />
+            ))}
         </Fragment>
       ))}
     </p>

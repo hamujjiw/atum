@@ -15,6 +15,8 @@ export type LatsolLevel = (typeof LATSOL_LEVELS)[number]
 export const LATSOL_SET_SIZE = 10
 
 export interface LatsolQuestion extends ExamQuestion {
+  /** Bacaan kana kalimat ber-rumpang (opsional, untuk furigana akurat pada soal isi kosakata). */
+  kana?: string
   /** Penjelasan singkat sesudah menjawab (diterjemahkan lewat content/i18n). */
   why: string
   /** Penjelasan bahasa Inggris dari content/i18n/en.json; ditampilkan bersama penjelasan Indonesia. */
