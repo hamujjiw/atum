@@ -29,16 +29,9 @@ const QUESTIONS: { key: Question; title: string; labels: Record<string, string> 
   { key: 'chat', title: pollTextId.chat, labels: pollTextId.chats },
 ]
 
+// Total di kolom kedua: kartu HP menaruh kolom kedua di samping judul tanpa label.
 const OPTION_COLUMNS: DataColumn<OptionRow>[] = [
   { key: 'label', label: 'Pilihan', render: (row) => row.label },
-  ...POLL_LEVELS.map((level): DataColumn<OptionRow> => ({
-    key: level,
-    label: level,
-    align: 'right',
-    sortable: true,
-    sortValue: (row) => row.byLevel[level] ?? 0,
-    render: (row) => fmtNum(row.byLevel[level] ?? 0),
-  })),
   {
     key: 'total',
     label: 'Total',
@@ -47,6 +40,14 @@ const OPTION_COLUMNS: DataColumn<OptionRow>[] = [
     sortValue: (row) => row.total,
     render: (row) => fmtNum(row.total),
   },
+  ...POLL_LEVELS.map((level): DataColumn<OptionRow> => ({
+    key: level,
+    label: level,
+    align: 'right',
+    sortable: true,
+    sortValue: (row) => row.byLevel[level] ?? 0,
+    render: (row) => fmtNum(row.byLevel[level] ?? 0),
+  })),
 ]
 
 const TEXT_COLUMNS: DataColumn<PollTextRow>[] = [
