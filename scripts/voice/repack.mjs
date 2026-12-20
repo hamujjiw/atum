@@ -29,6 +29,7 @@ const oldClips = oldIndex.clips ?? {}
 const oldKeys = Object.keys(oldClips)
 const speaker = oldIndex.speaker
 const paused = Array.isArray(oldIndex.paused) ? oldIndex.paused : []
+const katakana = Array.isArray(oldIndex.katakana) ? oldIndex.katakana : []
 
 const textsList = JSON.parse(readFileSync(TEXTS_PATH, 'utf8'))
 const targetPackByKey = new Map()
@@ -121,7 +122,7 @@ for (const key of [...placed.keys()].sort(compareKeys)) {
   newClips[key] = placed.get(key)
 }
 
-const serializedIndex = `${JSON.stringify({ speaker, clips: newClips, paused })}\n`
+const serializedIndex = `${JSON.stringify({ speaker, clips: newClips, paused, katakana })}\n`
 
 mkdirSync(OUT, { recursive: true })
 for (const name of oldBinNames) rmSync(join(OUT, name))
@@ -142,6 +143,9 @@ if (verifyIndex.speaker !== speaker) {
 }
 if (JSON.stringify(verifyIndex.paused) !== JSON.stringify(paused)) {
   throw new Error('Daftar paused berubah saat repack')
+}
+if (JSON.stringify(verifyIndex.katakana ?? []) !== JSON.stringify(katakana)) {
+  throw new Error('Daftar katakana berubah saat repack')
 }
 
 const verifyPackBuffers = new Map()
