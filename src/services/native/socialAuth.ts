@@ -33,7 +33,7 @@ function classifyError(error: unknown): AuthError {
 async function ensureInitialized(): Promise<void> {
   if (initPromise) return initPromise
   const webClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || undefined
-  const iOSClientId = import.meta.env.VITE_GOOGLE_IOS_CLIENT_ID || webClientId
+  const iOSClientId = import.meta.env.VITE_GOOGLE_IOS_CLIENT_ID || undefined
   const platform = nativePlatform()
   const google =
     platform === 'ios'
@@ -71,7 +71,7 @@ export async function nativeGoogleSignIn(): Promise<NativeSocialResult> {
     const response = await SocialLogin.login({
       provider: 'google',
       options: {
-        scopes: ['email', 'profile'],
+        ...(nativePlatform() === 'ios' ? { scopes: ['email', 'profile'] } : {}),
         nonce: hashedNonce,
         style: 'standard',
         forcePrompt: true,

@@ -270,6 +270,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
                 type="button"
                 className={styles.round}
                 aria-label={t.chat.close}
+                data-native-back={import.meta.env.MODE === 'mobile' ? 'exit' : undefined}
                 onClick={() => setExitOpen(true)}
               >
                 <Icon name="close" size={22} strokeWidth={2.6} />

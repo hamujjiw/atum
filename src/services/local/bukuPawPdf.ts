@@ -64,6 +64,12 @@ export async function downloadBukuPawPdf(pawId: string, watermark: string): Prom
     raw = new Uint8Array(await response.arrayBuffer())
   }
   const stamped = await stampBukuPawPdf(raw, watermark)
+  const fileName = `atum-${pawId}.pdf`
+  if (import.meta.env.MODE === 'mobile' && isNativeApp()) {
+    const { saveNativePdf } = await import('../native/files')
+    await saveNativePdf(fileName, stamped)
+    return
+  }
   const copy = new Uint8Array(stamped.byteLength)
   copy.set(stamped)
   const blob = new Blob([copy], { type: 'application/pdf' })
@@ -71,7 +77,7 @@ export async function downloadBukuPawPdf(pawId: string, watermark: string): Prom
   try {
     const link = document.createElement('a')
     link.href = url
-    link.download = `atum-${pawId}.pdf`
+    link.download = fileName
     document.body.appendChild(link)
     link.click()
     link.remove()

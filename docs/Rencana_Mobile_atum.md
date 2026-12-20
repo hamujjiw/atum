@@ -31,7 +31,7 @@ Setiap PR: `typecheck`, `lint`, prettier untuk berkas yang berubah, `check:conte
 ### Fase 1: Kerangka (PR M1)
 
 - [x] Pasang `@capacitor/core`, `@capacitor/cli`, `@capacitor/android`, `@capacitor/ios`; `capacitor.config.ts` (appId `pet.atum.app`, nama `atum`, `webDir: dist-mobile`).
-- [x] Mode build `vite build --mode mobile` ke `dist-mobile/`: tanpa service worker, tanpa paket suara maupun PDF Buku Paw, URL suara dan Buku Paw absolut ke `https://atum.pet`, CSP `<meta>`, dan pengambilan biner lintas asal via `CapacitorHttp` di shell native.
+- [x] Mode build `vite build --mode mobile` ke `dist-mobile/`: tanpa service worker, tanpa paket suara maupun PDF Buku Paw, URL suara dan Buku Paw absolut ke `https://atum.pet`, CSP `<meta>` dengan hash sha256 otomatis dari skrip inline `index.html`, pengambilan biner lintas asal via `CapacitorHttp` di shell native, penyimpanan PDF Buku Paw lewat `@capacitor/filesystem` + `@capacitor/share`, dan resolusi paket suara stabil lewat `https://atum.pet/voice-manifest.json`.
 - [x] Penanda native di satu tempat (`src/services/platform.ts`) yang dipakai layanan, bukan komponen.
 - [x] Ikon dan splash dari aset SVG paw atum (`scripts/mobile/assets.mjs`), warna status bar dari token atum, safe area (notch dan Android 15–17 edge-to-edge), tombol back Android mengikuti router.
 - [x] `.gitignore`: keystore, `google-services.json`, `GoogleService-Info.plist`, sertifikat dan profil Apple, `android/app/release/`, `dist-mobile/`.
@@ -63,7 +63,7 @@ Setiap PR: `typecheck`, `lint`, prettier untuk berkas yang berubah, `check:conte
 
 | Kode | Risiko | Mitigasi |
 | --- | --- | --- |
-| R1 | **Nama paket suara berhash berganti saat isi suara berubah, dan atum.pet hanya menyimpan berkas deploy terbaru.** App yang belum diperbarui bisa meminta berkas suara yang sudah tidak ada. | Jangka pendek: paket yang isinya tidak berubah tetap bernama sama; kalau gagal dimuat, app memakai suara perangkat sebagai cadangan dan meminta pembaruan. Jangka panjang: lokasi suara yang stabil dan tidak ikut terhapus saat deploy (di sini R2 jadi masuk akal). Perlu keputusan pemilik sebelum rilis publik. |
+| R1 | **Nama paket suara berhash berganti saat isi suara berubah, dan atum.pet hanya menyimpan berkas deploy terbaru.** App yang belum diperbarui bisa meminta berkas suara yang sudah tidak ada. | **Dipilih: manifest suara dinamis di `atum.pet` (`voice-manifest.json` + indeks JSON per ember).** Setiap build produksi web menerbitkan `/voice-manifest.json` yang menunjuk ke berkas `assets/voice-index-<ember>-<hash>.json` (memuat pasangan offset klip dan URL `voice-*.bin` terbaru dari deploy yang sama). App mobile mengambil manifest ini lewat `CapacitorHttp` (dicache di `atum-voice-index-v1`), jatuh mulus ke indeks bawaan saat luring/sebelum deploy pertama, dan otomatis menyegarkan manifest bila menemui 404/HTML setelah deploy baru. Dengan begitu, app versi lama tidak ikut rusak saat `npm run voice` dan deploy web berjalan, tanpa perlu menumpuk paket `.bin` lama di hosting. |
 | R2 | Closed testing Play butuh 12 tester aktif selama 14 hari berturut-turut (akun pribadi baru). | Rekrut 20–30 tester dari pengguna atum lewat Google Group yang mereka ikuti sendiri. Mulai paling lambat 28 Desember. |
 | R3 | Review Apple menolak app yang dianggap sekadar situs web. | Aset di dalam app, login native, getar, dan perilaku offline dasar. Siapkan catatan review dan akun demo. |
 | R4 | Login Google native berbeda per platform (client ID Android, iOS, dan web). | Client ID dibuat pemilik di Google Cloud; nonce tetap dicek Supabase. Tes di emulator dengan akun Google uji. |
@@ -88,11 +88,12 @@ Setiap PR: `typecheck`, `lint`, prettier untuk berkas yang berubah, `check:conte
 
 ## 6. Yang perlu diputuskan pemilik
 
-1. Mitigasi R1 (lokasi suara untuk app) sebelum rilis publik.
+1. ~~Mitigasi R1 (lokasi suara untuk app) sebelum rilis publik.~~ *(Sudah dipilih dan dipasang: `/voice-manifest.json` + indeks JSON per ember di `atum.pet` dengan refresh otomatis di app mobile.)*
 2. Tombol senyap iPhone: suara atum ikut mati saat mode senyap, atau tetap berbunyi seperti app belajar pada umumnya.
 3. Nama app di toko dan ID paket (misalnya `pet.atum.app`).
 
 ## 7. Log
 
 - 20 Desember 2026: rancangan pertama ditulis dari kode di `claude/new-session-2823kr` (`77f1094`).
-- 20 Desember 2026: M1 + M2 selesai di branch `feat/mobile-capacitor-m1-m2` (Capacitor 9, proyek `android/` dan `ios/` SwiftPM, build `dist-mobile/` tanpa SW/suara/PDF, `CapacitorHttp` untuk suara & Buku Paw dari `https://atum.pet` plus header CORS di `public/_headers` dan `vercel.json`, ikon + splash + `SystemBars` safe area + hardware back Android, login Google native + Sign in with Apple di balik `VITE_APPLE_SIGN_IN=1`). Teruji langsung di emulator Android API 37 (tamu sampai Paw 1, klip suara jarak jauh terunduh tanpa galat CORS, tombol back berjalan, `check:load` web lulus tanpa tambahan byte). Uji simulator iOS menunggu unduhan runtime iOS Simulator di Xcode.
+- 20 Desember 2026: M1 + M2 selesai di branch `feat/mobile-capacitor-m1-m2` (Capacitor 9, proyek `android/` dan `ios/` SwiftPM, build `dist-mobile/` tanpa SW/suara/PDF, `CapacitorHttp` untuk suara & Buku Paw dari `https://atum.pet`, ikon + splash + `SystemBars` safe area + hardware back Android, login Google native + Sign in with Apple di balik `VITE_APPLE_SIGN_IN=1`). Teruji langsung di emulator Android API 37 (tamu sampai Paw 1, klip suara jarak jauh terunduh tanpa galat CORS, tombol back berjalan, `check:load` web lulus tanpa tambahan byte). Uji simulator iOS menunggu unduhan runtime iOS Simulator di Xcode.
+- 20 Desember 2026: perbaikan review PR #416: tambah `android/` & `ios/` ke `.prettierignore`; buang header CORS & `/buku/*` dari `public/_headers` dan `vercel.json`; hitung hash sha256 CSP mobile otomatis dari skrip inline `index.html`; hapus `scopes` Google Sign-In di Android; daftarkan `CFBundleURLTypes` iOS lewat `GoogleSignIn.xcconfig` yang disinkron otomatis dari `VITE_GOOGLE_IOS_CLIENT_ID`; simpan & bagikan PDF Buku Paw lewat `@capacitor/filesystem` + `@capacitor/share`; arahkan tombol Back Android di tengah sesi ke konfirmasi keluar `LessonPlayer`/`ChatPlayer`; dan tambahkan `voice-manifest.json` + indeks JSON per ember agar app versi lama tetap tahan deploy suara baru.

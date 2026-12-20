@@ -599,6 +599,7 @@ export function LessonPlayer({
           <IconButton
             icon="close"
             label={mode === 'placement' ? t.placement.exit : t.lesson.exitLabel}
+            data-native-back={import.meta.env.MODE === 'mobile' ? 'exit' : undefined}
             onClick={() => (mode === 'placement' ? onExit() : setExitOpen(true))}
           />
           <div className={styles.barWrap}>

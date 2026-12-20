@@ -84,12 +84,24 @@ const isStaleAsset = (response: Pick<ByteResponse, 'status' | 'headers'>) =>
 export const STALE_VOICE_ASSET_EVENT = 'atum:stale-voice-asset'
 
 function notifyStaleAsset() {
-  if (
-    import.meta.env.MODE === 'mobile' ||
-    typeof window === 'undefined' ||
-    navigator.onLine === false
-  )
+  if (typeof window === 'undefined' || navigator.onLine === false) return
+  if (import.meta.env.MODE === 'mobile') {
+    if (isNativeApp()) {
+      const activeBuckets = [...loadedBuckets]
+      void import('../native/voiceManifest')
+        .then(({ refreshRemoteVoiceBuckets }) => refreshRemoteVoiceBuckets(activeBuckets))
+        .then((fresh) => {
+          if (!fresh) return
+          packs.clear()
+          ready.clear()
+          bytes.clear()
+          noRangePacks.clear()
+          for (const [bucket, mod] of fresh) mergeBucket(bucket, mod)
+        })
+        .catch(() => {})
+    }
     return
+  }
   window.dispatchEvent(new Event(STALE_VOICE_ASSET_EVENT))
 }
 
@@ -104,7 +116,14 @@ export function ensureVoiceBuckets(buckets: readonly VoiceBucket[]): Promise<voi
     let pending = loadingBuckets.get(bucket)
     if (!pending) {
       const gen = indexGeneration
-      const work = loadVoiceBucket(bucket)
+      const work = (
+        import.meta.env.MODE === 'mobile' && isNativeApp()
+          ? import('../native/voiceManifest')
+              .then(({ loadRemoteVoiceBucket }) => loadRemoteVoiceBucket(bucket))
+              .catch(() => null)
+              .then((remote) => remote ?? loadVoiceBucket(bucket))
+          : loadVoiceBucket(bucket)
+      )
         .then((mod) => {
           if (gen !== indexGeneration) return
           mergeBucket(bucket, mod)

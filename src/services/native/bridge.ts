@@ -99,6 +99,13 @@ export async function initNativeShell(): Promise<void> {
         topDialog.close()
         return
       }
+      const exitTrigger = document.querySelector<HTMLButtonElement>(
+        'button[data-native-back="exit"]',
+      )
+      if (exitTrigger && !exitTrigger.disabled) {
+        exitTrigger.click()
+        return
+      }
       const atRoot = ROOT_PATHS.has(window.location.pathname)
       if (!atRoot) {
         if (canGoBack || window.history.length > 1) {
