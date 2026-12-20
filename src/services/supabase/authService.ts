@@ -4,6 +4,7 @@ import { markAdminCheckSettled } from '../local/adminCheck'
 import { authService as deviceAuth } from '../local/authService'
 import { prefService } from '../local/prefService'
 import { initialState, store } from '../local/store'
+import { isAppleSignInEnabled, isNativeApp, publicAppOrigin } from '../platform'
 import type { Session } from '@supabase/supabase-js'
 import type { AuthError, AuthResult, AuthService, RetentionReport } from '../types'
 import type { SupabaseClient } from './client'
@@ -91,7 +92,7 @@ function clearStoredSupabaseSession() {
 
 /** Alamat kembali setelah Google atau tautan email. */
 function callbackUrl(returnTo: string) {
-  return `${window.location.origin}/masuk/lanjut?dari=${encodeURIComponent(safeReturnPath(returnTo))}`
+  return `${publicAppOrigin()}/masuk/lanjut?dari=${encodeURIComponent(safeReturnPath(returnTo))}`
 }
 
 /** Akun dan progres tersimpan di Supabase; progres tetap dipakai dari perangkat dan dikirim di belakang. */
@@ -129,12 +130,15 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     }
   }
 
-  async function finishGoogle(result: GoogleReturn): Promise<AuthResult> {
+  async function finishIdToken(
+    provider: 'google' | 'apple',
+    result: GoogleReturn & { fullName?: string },
+  ): Promise<AuthResult> {
     if ('error' in result) return { status: 'error', error: result.error }
     const previousUid = store.getState().auth.uid ?? null
     await sync.handover()
     const { data, error } = await supabase.auth.signInWithIdToken({
-      provider: 'google',
+      provider,
       token: result.token,
       nonce: result.nonce,
     })
@@ -142,8 +146,10 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       await restoreSession(previousUid)
       return failure(error)
     }
-    return connect(data.session)
+    return connect(data.session, result.fullName)
   }
+
+  const finishGoogle = (result: GoogleReturn) => finishIdToken('google', result)
 
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_OUT') {
@@ -164,13 +170,18 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
 
   return {
     cloud: true,
+    appleSignInReady: import.meta.env.MODE === 'mobile' && isAppleSignInEnabled(),
     startGuest: deviceAuth.startGuest,
 
     async signInWithGoogle(returnTo) {
+      if (import.meta.env.MODE === 'mobile' && isNativeApp()) {
+        const { nativeGoogleSignIn } = await import('../native/socialAuth')
+        return finishIdToken('google', await nativeGoogleSignIn())
+      }
       if (googleClientId) {
         try {
           await redirectToGoogle(googleClientId, safeReturnPath(returnTo))
-          return OK
+          return { status: 'ok', redirecting: true }
         } catch {
           return failure(null)
         }
@@ -179,7 +190,14 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
         provider: 'google',
         options: { redirectTo: callbackUrl(returnTo), queryParams: { prompt: 'select_account' } },
       })
-      return error ? failure(error) : OK
+      return error ? failure(error) : { status: 'ok', redirecting: true }
+    },
+
+    async signInWithApple() {
+      if (import.meta.env.MODE !== 'mobile' || !isAppleSignInEnabled())
+        return { status: 'error', error: 'unknown' }
+      const { nativeAppleSignIn } = await import('../native/socialAuth')
+      return finishIdToken('apple', await nativeAppleSignIn())
     },
 
     async signUpWithEmail(name, email, password, returnTo) {
@@ -233,7 +251,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
 
     async requestPasswordReset(email) {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/masuk/sandi-baru`,
+        redirectTo: `${publicAppOrigin()}/masuk/sandi-baru`,
       })
       if (!error) return OK
       const result = failure(error)
@@ -283,6 +301,11 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       sync.disconnect()
       clearGoogleReturn()
       prefService.remove('adminAllLearned')
+      if (import.meta.env.MODE === 'mobile' && isNativeApp()) {
+        await import('../native/socialAuth')
+          .then((module) => module.nativeSocialSignOut())
+          .catch(() => {})
+      }
       try {
         const { error } = await supabase.auth.signOut()
         if (error) {

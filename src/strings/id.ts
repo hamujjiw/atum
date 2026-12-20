@@ -892,6 +892,8 @@ export const t = {
     google: 'Lanjut dengan Google',
     googleDaftar: 'Daftar dengan Google',
     googleMasuk: 'Masuk dengan Google',
+    appleDaftar: 'Daftar dengan Apple',
+    appleMasuk: 'Masuk dengan Apple',
     googleHintDaftar: 'Langsung aktif, tanpa cek email.',
     emailToggleDaftar: 'Pakai email saja',
     emailFull: 'Daftar pakai email lagi penuh hari ini, pakai Google dulu ya.',

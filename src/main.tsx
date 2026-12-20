@@ -42,7 +42,7 @@ if (!canonicalHref && !import.meta.env.VITE_MEMORY_ROUTER) {
     // Abaikan bila history.replaceState diblokir browser.
   }
 }
-if (!canonicalHref && !isDashboardHost()) initInstallPrompt()
+if (!canonicalHref && !isDashboardHost() && import.meta.env.MODE !== 'mobile') initInstallPrompt()
 
 const RELOAD_KEY = 'atum:reload-after-deploy'
 const APP_CACHE_RE = /^atum-v\d+(?:-|$)|^atum-runtime-v\d+$/
@@ -224,12 +224,12 @@ function showBootRetry(container: HTMLElement, error: unknown) {
   container.append(box)
 }
 
-// Service worker hanya di build produksi biasa: tidak di npm run dev dan tidak di pratinjau artifact (router memori),
-// yang tidak punya alamat situs sendiri.
+// Service worker hanya di build produksi web: tidak di npm run dev, artifact (router memori), atau app mobile.
 if (
   !canonicalHref &&
   import.meta.env.PROD &&
   !import.meta.env.VITE_MEMORY_ROUTER &&
+  import.meta.env.MODE !== 'mobile' &&
   'serviceWorker' in navigator
 ) {
   window.addEventListener('load', () => {
@@ -281,6 +281,9 @@ if (!canonicalHref) {
       window.setTimeout(() => {
         void import('./services/local/voicePack')
       }, 0)
+    }
+    if (import.meta.env.MODE === 'mobile') {
+      void import('./services/native/bridge').then((module) => module.initNativeShell())
     }
   } catch (error) {
     console.error('[atum] boot failed:', error)

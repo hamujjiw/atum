@@ -1,10 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
 import { execSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { isAbsolute, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { collectContentBuckets, type EnDictBucketName } from './scripts/i18n/strings.mjs'
 import {
   classifyVoiceClip,
@@ -248,6 +248,38 @@ function voiceIndexSplit(mode: string): Plugin {
         .replace(/\u2029/g, '\\u2029')
       return `export const speaker = ${JSON.stringify(speaker)}\n${urlCode}export const clips = JSON.parse(${serialized})\n`
     },
+    generateBundle(_options, bundle) {
+      if (isServe || mode === 'artifact' || mode === 'mobile') return
+      const packFiles = new Map<number, string>()
+      for (const fileName of Object.keys(bundle)) {
+        const match = /^assets\/voice-(\d+)-[^/]+\.bin$/.exec(fileName)
+        if (match) packFiles.set(Number(match[1]), `/${fileName}`)
+      }
+      if (packFiles.size === 0) return
+      const { speaker, buckets, packIds } = getData()
+      const manifestBuckets: Record<string, string> = {}
+      for (const name of VOICE_BUCKETS) {
+        const urls: Record<string, string> = {}
+        for (const pack of packIds.get(name) ?? []) {
+          const url = packFiles.get(pack)
+          if (url) urls[String(pack)] = url
+        }
+        const payload = JSON.stringify({
+          speaker,
+          clips: buckets.get(name) ?? {},
+          urls,
+        })
+        const digest = createHash('sha256').update(payload, 'utf8').digest('hex').slice(0, 8)
+        const fileName = `assets/voice-index-${name}-${digest}.json`
+        this.emitFile({ type: 'asset', fileName, source: payload })
+        manifestBuckets[name] = `/${fileName}`
+      }
+      this.emitFile({
+        type: 'asset',
+        fileName: 'voice-manifest.json',
+        source: `${JSON.stringify({ version: 1, buckets: manifestBuckets }, null, 2)}\n`,
+      })
+    },
   }
 }
 
@@ -416,7 +448,95 @@ function swPrecache(): Plugin {
   }
 }
 
+function buildMobileCsp(html: string): string {
+  const hashes: string[] = []
+  for (const match of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
+    const body = match[1] ?? ''
+    if (!body.trim()) continue
+    const digest = createHash('sha256').update(body, 'utf8').digest('base64')
+    hashes.push(`'sha256-${digest}'`)
+  }
+  const scriptSrc = ["'self'", ...hashes].join(' ')
+  return (
+    "default-src 'self' capacitor: https://localhost; " +
+    `script-src ${scriptSrc}; ` +
+    "style-src 'self' 'unsafe-inline'; " +
+    "img-src 'self' data: blob: https://atum.pet; " +
+    "font-src 'self' data:; " +
+    "media-src 'self' blob: https://atum.pet; " +
+    "connect-src 'self' https://atum.pet https://*.supabase.co wss://*.supabase.co https://accounts.google.com; " +
+    "object-src 'none'; base-uri 'self'; form-action 'self'"
+  )
+}
+
+function syncIosGoogleUrlScheme(mode: string) {
+  const iosAppDir = join(process.cwd(), 'ios/App/App')
+  if (!existsSync(iosAppDir)) return
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  const rawClientId = (
+    process.env.VITE_GOOGLE_IOS_CLIENT_ID ??
+    env.VITE_GOOGLE_IOS_CLIENT_ID ??
+    ''
+  ).trim()
+  const localConfigPath = join(iosAppDir, 'GoogleSignIn.local.xcconfig')
+  if (!rawClientId) {
+    rmSync(localConfigPath, { force: true })
+    return
+  }
+  const reversed = rawClientId.startsWith('com.googleusercontent.apps.')
+    ? rawClientId
+    : rawClientId.split('.').reverse().join('.')
+  writeFileSync(
+    localConfigPath,
+    `// Dihasilkan otomatis dari VITE_GOOGLE_IOS_CLIENT_ID saat build mobile.\nGOOGLE_REVERSED_CLIENT_ID = ${reversed}\n`,
+  )
+}
+
+/**
+ * Penyesuaian khusus build mobile (`vite build --mode mobile` ke `dist-mobile/`):
+ * 1. Sisipkan `<meta http-equiv="Content-Security-Policy">` dengan hash sha256 yang dihitung langsung dari skrip inline.
+ * 2. Buang paket suara `voice-*.bin` (~350 MB) dari bundel sambil menjaga nama berhash sama dengan atum.pet.
+ * 3. Hapus `sw.js`, `_headers`, `buku/` (PDF), dan `email/` dari `dist-mobile/` agar ukuran app tetap ramping.
+ * 4. Sinkronkan `GOOGLE_REVERSED_CLIENT_ID` ke `ios/App/App/GoogleSignIn.local.xcconfig` dari `VITE_GOOGLE_IOS_CLIENT_ID`.
+ */
+function mobileBundle(mode: string): Plugin {
+  let outDir = 'dist-mobile'
+  return {
+    name: 'atum-mobile-bundle',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir
+    },
+    transformIndexHtml(html) {
+      if (mode !== 'mobile') return html
+      const csp = buildMobileCsp(html)
+      return html
+        .replace(
+          '<meta charset="UTF-8" />',
+          `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`,
+        )
+        .replace(', viewport-fit=cover', '')
+    },
+    generateBundle(_options, bundle) {
+      if (mode !== 'mobile') return
+      for (const fileName of Object.keys(bundle)) {
+        if (/^assets\/voice-\d+-[^/]+\.bin$/.test(fileName)) {
+          delete bundle[fileName]
+        }
+      }
+    },
+    closeBundle() {
+      if (mode !== 'mobile') return
+      for (const rel of ['sw.js', '_headers', 'buku', 'email']) {
+        rmSync(join(outDir, rel), { recursive: true, force: true })
+      }
+      syncIosGoogleUrlScheme(mode)
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
+  const isMobile = mode === 'mobile'
   const modeEnv =
     mode === 'artifact'
       ? {
@@ -433,7 +553,19 @@ export default defineConfig(({ mode }) => {
             'import.meta.env.VITE_DEMO': JSON.stringify(process.env.VITE_DEMO ?? '1'),
             'import.meta.env.VITE_DEMO_MODE': JSON.stringify(process.env.VITE_DEMO_MODE ?? 'true'),
           }
-        : {}
+        : isMobile
+          ? {
+              'import.meta.env.VITE_VOICE_ORIGIN': JSON.stringify(
+                process.env.VITE_VOICE_ORIGIN ?? 'https://atum.pet',
+              ),
+              'import.meta.env.VITE_ASSET_ORIGIN': JSON.stringify(
+                process.env.VITE_ASSET_ORIGIN ?? 'https://atum.pet',
+              ),
+              'import.meta.env.VITE_PUBLIC_ORIGIN': JSON.stringify(
+                process.env.VITE_PUBLIC_ORIGIN ?? 'https://atum.pet',
+              ),
+            }
+          : {}
 
   return {
     plugins: [
@@ -441,7 +573,8 @@ export default defineConfig(({ mode }) => {
       enDictSplit(),
       voiceIndexSplit(mode),
       emitBuildInfo(mode),
-      ...(mode === 'artifact' ? [] : [chunkGraph(), swPrecache()]),
+      ...(mode === 'artifact' || isMobile ? [] : [chunkGraph(), swPrecache()]),
+      ...(isMobile ? [mobileBundle(mode)] : []),
     ],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
@@ -468,6 +601,7 @@ export default defineConfig(({ mode }) => {
             rolldownOptions: { output: { codeSplitting: false } },
           }
         : {
+            ...(isMobile ? { outDir: 'dist-mobile' } : {}),
             rolldownOptions: {
               output: {
                 // Beri awalan `en-dict-` dan `voice-index-` agar potongan kamus EN dan indeks suara mudah dikenali

@@ -63,7 +63,7 @@ export function Login() {
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
   const [errors, setErrors] = useState<Partial<Record<'name' | 'email' | 'password', string>>>({})
-  const [busy, setBusy] = useState<'google' | 'form' | null>(null)
+  const [busy, setBusy] = useState<'google' | 'apple' | 'form' | null>(null)
   const [failed, setFailed] = useState<AuthError | null>(null)
   const [sent, setSent] = useState<string | null>(null)
   /** Form daftar email dilipat dulu agar tombol Google jadi fokus utama; mode Masuk selalu terbuka. */
@@ -310,8 +310,8 @@ export function Login() {
                         setBusy('google')
                         setFailed(null)
                         const result = await authService.signInWithGoogle(returnTo)
-                        // Dengan akun server, halaman sedang pindah ke Google.
-                        if (authService.cloud && result.status === 'ok') return
+                        // Di web dengan akun server, halaman sedang pindah ke Google.
+                        if (result.status === 'ok' && result.redirecting) return
                         setBusy(null)
                         if (result.status === 'error') setFailed(result.error)
                         else done()
@@ -319,6 +319,26 @@ export function Login() {
                     >
                       {mode === 'daftar' ? t.login.googleDaftar : t.login.googleMasuk}
                     </Button>
+                    {import.meta.env.MODE === 'mobile' &&
+                      authService.appleSignInReady &&
+                      authService.signInWithApple && (
+                        <Button
+                          block
+                          variant="secondary"
+                          loading={busy === 'apple'}
+                          disabled={busy !== null && busy !== 'apple'}
+                          onClick={async () => {
+                            setBusy('apple')
+                            setFailed(null)
+                            const result = await authService.signInWithApple!()
+                            setBusy(null)
+                            if (result.status === 'error') setFailed(result.error)
+                            else if (result.status === 'ok') done()
+                          }}
+                        >
+                          {mode === 'daftar' ? t.login.appleDaftar : t.login.appleMasuk}
+                        </Button>
+                      )}
                     {mode === 'daftar' && (
                       <p className={styles.googleHint}>{t.login.googleHintDaftar}</p>
                     )}
@@ -361,7 +381,7 @@ export function Login() {
                       variant="ghost"
                       className={styles.emailToggle}
                       icon={<Icon name="mail" size={18} />}
-                      disabled={busy === 'google'}
+                      disabled={busy === 'google' || busy === 'apple'}
                       onClick={() => {
                         setFailed(null)
                         setEmailOpen(true)
@@ -440,7 +460,7 @@ export function Login() {
                         variant="secondary"
                         block
                         loading={busy === 'form'}
-                        disabled={busy === 'google'}
+                        disabled={busy === 'google' || busy === 'apple'}
                       >
                         {mode === 'daftar' ? t.login.submitDaftar : t.login.submitMasuk}
                       </Button>

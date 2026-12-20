@@ -865,6 +865,8 @@ export const t: Strings = {
     google: 'Continue with Google',
     googleDaftar: 'Sign up with Google',
     googleMasuk: 'Sign in with Google',
+    appleDaftar: 'Sign up with Apple',
+    appleMasuk: 'Sign in with Apple',
     googleHintDaftar: 'Instant access, no confirmation email.',
     emailToggleDaftar: 'Use email instead',
     emailFull: 'Email sign-ups are full for today. Use Google for now.',

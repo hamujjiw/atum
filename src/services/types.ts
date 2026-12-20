@@ -328,7 +328,7 @@ export type AuthError =
   | 'unknown'
 
 export type AuthResult =
-  | { status: 'ok' }
+  | { status: 'ok'; redirecting?: true }
   /** Akun email baru aktif setelah tautan di emailnya dibuka. */
   | { status: 'confirmEmail' }
   | { status: 'error'; error: AuthError }
@@ -349,9 +349,13 @@ export interface RetentionReport {
 export interface AuthService {
   /** true kalau akun dan progres tersimpan di server; false untuk akun simulasi di perangkat. */
   readonly cloud: boolean
+  /** true hanya di app iOS saat Sign in with Apple dinyalakan lewat penanda lingkungan. */
+  readonly appleSignInReady?: boolean
   startGuest(): void
-  /** Dengan akun server, halaman pindah ke Google lalu kembali ke /masuk/lanjut. */
+  /** Di web memindahkan halaman ke Google (`redirecting: true`); di app mobile menukar ID token langsung. */
   signInWithGoogle(returnTo: string): Promise<AuthResult>
+  /** Sign in with Apple native di iOS (siap di balik penanda sampai akun Apple aktif). */
+  signInWithApple?(): Promise<AuthResult>
   /** Tautan konfirmasi di email kembali ke `returnTo` lewat /masuk/lanjut. */
   signUpWithEmail(
     name: string,
