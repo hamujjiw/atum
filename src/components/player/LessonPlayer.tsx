@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from 'react'
 import { useLocation } from 'react-router'
@@ -41,6 +42,7 @@ import {
 import { buildInterleavedCards } from '@/domain/pawInterleave'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
+import { useKeyboardInset } from '@/hooks/useKeyboardInset'
 import { AidContext, EXERCISE_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { isJapaneseChoice, mixedParts } from '@/domain/exerciseAudio'
 import { cx } from '@/lib/cx'
@@ -529,6 +531,9 @@ export function LessonPlayer({
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  // Soal ketik naik ke area di atas keyboard layar (iOS tidak mengecilkan halaman) dan turun lagi saat ditutup.
+  const keyboardInset = useKeyboardInset(question?.type === 'L07' && phase !== 'cards')
+
   // Kombo hilang diam-diam saat salah; progres bar memanas mulai 5× dan 10×.
   const hot = !silent && combo >= COMBO_HOT
   const activeCombo = silent ? 0 : combo
@@ -586,6 +591,12 @@ export function LessonPlayer({
   return (
     <AidContext value={silent ? PLACEMENT_AID : aid}>
       <div
+        data-keyboard={keyboardInset > 0 ? '' : undefined}
+        style={
+          keyboardInset > 0
+            ? ({ '--keyboard-inset': `${keyboardInset}px` } as CSSProperties)
+            : undefined
+        }
         className={cx(
           styles.screen,
           centerExercises && styles.centerExercises,
