@@ -16,7 +16,7 @@ import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
 import { dialogLines, isDialog } from '@/domain/dialog'
 import { capitalFirst } from '@/domain/layoutScale'
-import { kanaListeningQuestion } from '@/domain/exerciseDisplay'
+import { kanaListeningQuestion, readingWordMeaning } from '@/domain/exerciseDisplay'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
@@ -48,6 +48,7 @@ import { isJapaneseChoice, mixedParts } from '@/domain/exerciseAudio'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
+import { kanaTexts } from '@/services/local/contentService'
 import { randomPraise, t } from '@/strings'
 import { CardDeck } from './CardDeck'
 import { ComboPop } from './ComboPop'
@@ -556,12 +557,20 @@ export function LessonPlayer({
           ? t.feedback.traceOrderFixed
           : t.feedback.traceDone
         : t.feedback.traceRetry
+    const wordMeaning = readingWordMeaning(question, items, (text) => kanaTexts.has(text))
+    const meaningLine = wordMeaning ? (
+      <span className={styles.fbMeaning} data-feedback-meaning="">
+        {mixedParts(t.feedback.wordMeaning(wordMeaning.word, wordMeaning.meaning)).map(
+          (part, index) => (part.jp ? <Jp key={index}>{part.text}</Jp> : part.text),
+        )}
+      </span>
+    ) : undefined
     if (lastCorrect && typedGrade?.almost) return typedGrade.detail
-    if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
+    if (lastCorrect) return meaningLine ?? (combo >= 3 ? t.lesson.combo(combo) : undefined)
     if (typedGrade) return typedGrade.detail
     // Semua soal pilihan: pilihan tetap tampil dengan jawaban benar hijau dan pilihan salah merah, jadi lembar
-    // salah tetap ringkas tanpa kartu jawaban benar maupun penjelasan koreksi.
-    if (isChoiceQuestion(question)) return undefined
+    // salah tetap ringkas tanpa kartu jawaban benar maupun penjelasan koreksi (kecuali arti singkat kata bacaan).
+    if (isChoiceQuestion(question)) return meaningLine
     const answer = question.type === 'L06' ? orderAnswerText(question) : (question.accept[0] ?? '')
     return (
       <>

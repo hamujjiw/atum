@@ -512,6 +512,7 @@ export const t: Strings = {
     matchSlip: 'Some pairs were off.',
     wrong: 'Not quite.',
     correctAnswer: 'Correct answer:',
+    wordMeaning: (word: string, meaning: string) => `${word} → ${meaning}`,
     retryMarker: 'Let’s redo the ones you missed',
     retryBody: 'The ones you missed come back once more. Then your lesson is done.',
     retryCount: (count: number) => `${count} ${plural(count, 'question', 'questions')} to redo`,

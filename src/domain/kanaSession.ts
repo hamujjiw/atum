@@ -248,6 +248,7 @@ function readWord(word: ReadingWord, others: ReadingWord[]): ChoiceQuestionL01 |
     id: nextId(),
     type: 'L01',
     prompt: { jp: word.jp },
+    ...(word.meaning ? { meaning: word.meaning } : {}),
     choices: [word.romaji, ...wrong],
     answer: word.romaji,
     items: word.kanaIds,
@@ -683,13 +684,14 @@ export function buildKanaFlashDeck(
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
   voiced?: Voiced,
+  locale: 'id' | 'en' = 'id',
 ): ChoiceQuestion[] {
   const learnedCells = kanaOrder(table, script).filter((cell) => srs[cell.id])
   const learned = learnedCells.flatMap((cell) => dictionary[cell.id] ?? [])
   if (learned.length < KANA_FLASH_MIN) return []
   const readable = new Map(learnedCells.map((cell) => [cell.kana, cell.id]))
   // Acak kata pendek supaya selipan tiap soal ke-4 tidak selalu mulai dari daftar pemula yang sama.
-  const words = shuffle(collectReadableWords(readable, dictionary))
+  const words = shuffle(collectReadableWords(readable, dictionary, undefined, locale))
   const deck: ChoiceQuestion[] = []
   let round = 0
   let wordIndex = 0

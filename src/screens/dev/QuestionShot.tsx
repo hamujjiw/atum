@@ -8,7 +8,9 @@ import { SpeakerMood } from '@/components/exercises/speakerMood'
 import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import playerStyles from '@/components/player/Player.module.css'
-import { Button, IconButton, ProgressBar } from '@/components/ui'
+import { Button, IconButton, Jp, ProgressBar } from '@/components/ui'
+import { mixedParts } from '@/domain/exerciseAudio'
+import { readingWordMeaning } from '@/domain/exerciseDisplay'
 import { capitalFirst } from '@/domain/layoutScale'
 import { orderAnswerText } from '@/domain/answers'
 import {
@@ -21,6 +23,7 @@ import {
 import { cx } from '@/lib/cx'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { useKeyboardInset } from '@/hooks/useKeyboardInset'
+import { itemsById, kanaTexts } from '@/services/local/contentService'
 import { collect } from './sweepData'
 import { t } from '@/strings'
 
@@ -97,19 +100,32 @@ export function QuestionShot() {
               items: [],
             } as OrderQuestion,
           }
-        : type === 'L02' && params.get('letter') !== null
+        : type === 'L01' && params.get('word') !== null
           ? {
-              key: `letter ${params.get('letter')}`,
+              key: `word ${params.get('word')}`,
               question: {
-                id: 'letter',
-                type: 'L02',
-                audioText: params.get('letter') ?? '',
-                choices: [params.get('letter') ?? '', ...params.getAll('wrong')],
-                answer: params.get('letter') ?? '',
+                id: 'word',
+                type: 'L01',
+                prompt: { jp: params.get('word') ?? '' },
+                ...(params.get('meaning') ? { meaning: params.get('meaning')! } : {}),
+                choices: [params.get('answer') ?? 'ao', ...params.getAll('wrong')],
+                answer: params.get('answer') ?? 'ao',
                 items: [],
-              } as unknown as ChoiceQuestion,
+              } as ChoiceQuestion,
             }
-          : matches[Number(params.get('n') ?? 0)]
+          : type === 'L02' && params.get('letter') !== null
+            ? {
+                key: `letter ${params.get('letter')}`,
+                question: {
+                  id: 'letter',
+                  type: 'L02',
+                  audioText: params.get('letter') ?? '',
+                  choices: [params.get('letter') ?? '', ...params.getAll('wrong')],
+                  answer: params.get('letter') ?? '',
+                  items: [],
+                } as unknown as ChoiceQuestion,
+              }
+            : matches[Number(params.get('n') ?? 0)]
   const state = params.get('state') ?? 'idle'
   const romaji = params.get('romaji') !== '0'
   if (!entry) return <p data-missing>tidak ada soal</p>
@@ -143,6 +159,14 @@ export function QuestionShot() {
           .map((_, index) => index)
           .slice(0, state === 'half' ? Math.ceil(order.tokens.length / 2) : undefined)
       : []
+  const wordMeaning = readingWordMeaning(question, itemsById, (text) => kanaTexts.has(text))
+  const meaningLine = wordMeaning ? (
+    <span className={playerStyles.fbMeaning} data-feedback-meaning="">
+      {mixedParts(t.feedback.wordMeaning(wordMeaning.word, wordMeaning.meaning)).map(
+        (part, index) => (part.jp ? <Jp key={index}>{part.text}</Jp> : part.text),
+      )}
+    </span>
+  ) : undefined
   return (
     <AidContext value={{ ...FULL_AID, romaji }}>
       <SpeakerMood value={state === 'right' ? 'happy' : state === 'wrong' ? 'sad' : 'idle'}>
@@ -229,7 +253,9 @@ export function QuestionShot() {
                       {t.pawCourse.almost}
                       <FeedbackAnswer text={answer} />
                     </>
-                  ) : state === 'wrong' && !choiceLocked ? (
+                  ) : choiceLocked ? (
+                    meaningLine
+                  ) : state === 'wrong' ? (
                     <>
                       <span>{t.feedback.correctAnswer}</span>
                       <div className={playerStyles.fbAnswer}>

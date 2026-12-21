@@ -71,3 +71,24 @@ export function exerciseSpelling(
   if (!kana) throw new Error(`Missing exercise reading: ${text}`)
   return kana
 }
+
+/**
+ * Arti kata untuk lembar umpan balik pada soal baca kata (`L01` non-huruf tunggal), misalnya `あお → biru`.
+ * Mengembalikan `null` untuk huruf tunggal, tipe soal lain, atau bila kata tidak memiliki arti di data.
+ */
+export function readingWordMeaning(
+  question: Question,
+  items: Readonly<Record<string, Item>>,
+  isSingleKana: (text: string) => boolean,
+): { word: string; meaning: string } | null {
+  if (question.type !== 'L01') return null
+  const word = question.prompt.jp.trim()
+  if (!word || isSingleKana(word)) return null
+  const direct = question.meaning?.trim()
+  if (direct) return { word, meaning: direct }
+  const matched = Object.values(items).find(
+    (item) => item.type === 'vocab' && item.jp === word && Boolean(item.meaning?.trim()),
+  )
+  const fallback = matched?.meaning?.trim()
+  return fallback ? { word, meaning: fallback } : null
+}

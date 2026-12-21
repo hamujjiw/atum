@@ -65,6 +65,8 @@ interface QuestionBase {
 export interface ChoiceQuestionL01 extends QuestionBase {
   type: 'L01'
   prompt: { jp: string }
+  /** Arti kata pada soal baca kata, ditampilkan ringkas di lembar umpan balik sesudah menjawab. */
+  meaning?: string
   choices: string[]
   answer: string
 }

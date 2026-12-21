@@ -531,6 +531,7 @@ export const t = {
     matchSlip: 'Masih ada yang keliru.',
     wrong: 'Belum tepat.',
     correctAnswer: 'Jawaban yang benar:',
+    wordMeaning: (word: string, meaning: string) => `${word} → ${meaning}`,
     retryMarker: 'Yuk, ulangi yang tadi salah',
     retryBody: 'Yang salah tadi muncul sekali lagi. Setelah itu pelajaranmu selesai.',
     retryCount: (count: number) => `${count} soal diulang`,
