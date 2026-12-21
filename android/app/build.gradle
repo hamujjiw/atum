@@ -7,25 +7,61 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Baca konfigurasi tanda tangan rilis dari berkas lokal yang di-gitignore (android/keystore.properties).
+// Jika berkas belum ada, `./gradlew bundleRelease` tetap berhasil membuat AAB tanpa tanda tangan (unsigned).
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+def hasReleaseSigning = false
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+    def ksPath = keystoreProps.getProperty('storeFile')?.trim()
+    def ksPass = keystoreProps.getProperty('storePassword')?.trim()
+    def ksAlias = keystoreProps.getProperty('keyAlias')?.trim()
+    def ksKeyPass = keystoreProps.getProperty('keyPassword')?.trim()
+    if (ksPath && ksPass && ksAlias && ksKeyPass) {
+        def ksFile = rootProject.file(ksPath)
+        if (ksFile.exists()) {
+            hasReleaseSigning = true
+        } else {
+            logger.warn("keystore.properties ditemukan, tetapi berkas keystore tidak ada di: ${ksFile.path}")
+        }
+    }
+}
+
 android {
     namespace = "pet.atum.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "pet.atum.app"
         minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf2b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile rootProject.file(keystoreProps.getProperty('storeFile').trim())
+                storePassword keystoreProps.getProperty('storePassword').trim()
+                keyAlias keystoreProps.getProperty('keyAlias').trim()
+                keyPassword keystoreProps.getProperty('keyPassword').trim()
+            }
         }
     }
     buildTypes {
         release {
             minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }

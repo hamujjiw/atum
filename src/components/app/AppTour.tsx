@@ -5,6 +5,7 @@ import type { CatExpression } from '@/domain/mascot'
 import { useInstallPrompt, type InstallGuide } from '@/hooks/useInstallPrompt'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
+import { useNativeBack } from '@/lib/nativeBack'
 import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
 import { t } from '@/strings'
 import { InstallSheet } from './InstallSheet'
@@ -243,6 +244,8 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
       onClose()
     }
   }, [installApp, installGuide, installMode, installing, onClose])
+
+  useNativeBack(onClose, !installSheetOpen)
 
   // Focus card on open so screen readers announce the dialog and Escape / ArrowRight work immediately.
   useEffect(() => {

@@ -6,6 +6,7 @@ import { pawStepPath } from '@/domain/pawMap'
 import { readingLetters, romajiUnits } from '@/domain/readingLetters'
 import { unreadKanjiParts, useKanjiLearned, useReading } from '@/hooks/useReadingAid'
 import { reducedMotion } from '@/lib/motion'
+import { useNativeBack } from '@/lib/nativeBack'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { nextSessionIndex, toePosition } from './mapLayout'
@@ -40,6 +41,8 @@ export function LessonPopover({
   const replaying = done || session < lesson.sessionsDone
 
   const ref = useRef<HTMLDivElement>(null)
+
+  useNativeBack(onClose)
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose()

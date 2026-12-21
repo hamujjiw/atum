@@ -22,6 +22,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { KanaScriptToggle } from '@/components/exercises/KanaScriptToggle'
 import { useMixedKanaInput } from '@/hooks/useKanaInput'
 import { useCatName } from '@/hooks/useMascot'
+import { useNativeBack } from '@/lib/nativeBack'
 import { audioService, contentService, progressService, type Outcome } from '@/services'
 import { course, kanaOf } from '@/services/local/contentService'
 import { randomPraise, t } from '@/strings'
@@ -114,6 +115,17 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
     if (letter.reply) setPhase('reply')
     else if (read) void finish(read, right)
   }
+
+  useNativeBack(
+    () => {
+      if (!summary) return
+      const rewards: Reward[] = []
+      if (summary.outcome.streak.increased) rewards.push({ kind: 'streak', amount: 1 })
+      if (summary.outcome.xpGained) rewards.push({ kind: 'xp', amount: summary.outcome.xpGained })
+      onFinish(rewards)
+    },
+    phase === 'done' && summary !== null,
+  )
 
   if (phase === 'reading') {
     return (
@@ -263,6 +275,7 @@ function Quiz({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [rereading])
+  useNativeBack(onClose, !rereading)
   if (!question) return null
   const checked = picked !== null
   const stateOf = (choice: number): ChoiceState => {
@@ -410,6 +423,7 @@ function Reply({
       if (previous?.isConnected) previous.focus({ preventScroll: true })
     }
   }, [])
+  useNativeBack(onClose)
   const send = () => {
     if (!kanaText || grade) return
     const normalized = hasKanji(kanaText) ? kanaOf(kanaText) : kanaText

@@ -23,6 +23,7 @@ import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useCatName } from '@/hooks/useMascot'
 import { alignJukugoRuby } from '@/lib/alignJukugoRuby'
 import { cx } from '@/lib/cx'
+import { useNativeBack } from '@/lib/nativeBack'
 import { audioService, progressService } from '@/services'
 import { course, displayGlossary, itemsById } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
@@ -254,6 +255,12 @@ export function LetterReader({
       observer.disconnect()
     }
   }, [sheetIndex, catName, srs.items])
+
+  useNativeBack(onClose)
+  useNativeBack(() => {
+    setPop(null)
+    wordTrigger.current?.focus({ preventScroll: true })
+  }, pop !== null)
 
   useEffect(() => {
     if (!pop) return
