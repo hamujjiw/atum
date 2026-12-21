@@ -93,6 +93,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
 
   const finish = async (result: PlayerResult) => {
     const outcome = await progressService.completeKanaSession({
+      script: kanaScript,
       newItemIds: plan.freshIds,
       answers: result.answers.map((answer) => ({
         itemIds: answer.itemIds,

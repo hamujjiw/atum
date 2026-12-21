@@ -853,7 +853,14 @@ export const progressService: ProgressService = {
       result.perfect &&
       result.answers.length >= REVIEW_DUE_FOR_KOBAN
     const nextWithSrs = { ...state, srs: { ...state.srs, items, kanji } }
-    const kanaFeedEligible = wasPawOpen || learnedKanaRowCount(nextWithSrs) >= 3
+    const isKanjiScript =
+      result.script === 'kanji' ||
+      (result.script === undefined &&
+        (result.newItemIds.some((id) => id.startsWith('kanji:') || isKanjiWordId(id)) ||
+          result.answers.some((answer) =>
+            answer.itemIds.some((id) => id.startsWith('kanji:') || isKanjiWordId(id)),
+          )))
+    const kanaFeedEligible = !isKanjiScript && (wasPawOpen || learnedKanaRowCount(nextWithSrs) >= 3)
     const { nextState, outcome } = applyActivity(
       nextWithSrs,
       {

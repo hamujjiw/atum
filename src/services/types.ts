@@ -221,6 +221,7 @@ export interface ReviewResult {
 }
 
 export interface KanaSessionResult {
+  script?: KanaScript | 'kanji'
   newItemIds: string[]
   answers: { itemIds: string[]; correct: boolean; production?: boolean }[]
   perfect: boolean

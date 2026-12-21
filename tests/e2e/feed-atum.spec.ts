@@ -938,6 +938,35 @@ test('Kana recurring: rows 1-2 stay quiet, row 3+ follows 12h recurring cadence 
   expect(savedAfter.firstLessonDone).toBeUndefined()
   await page.goto('/kana')
   await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
+
+  // Latihan Kanji sesudah lulus Kana tidak memicu jadwal berulang khusus Kana.
+  const kanjiUser = accountState('new')
+  kanjiUser.auth = { status: 'linked', provider: 'email' }
+  kanjiUser.user!.settings.feedPrompt = {
+    handled: ['kana-passed'],
+    lastShownAt: Date.now() - 13 * 60 * 60 * 1000,
+  }
+  await page.evaluate((state) => {
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  }, kanjiUser)
+  await page.goto('/pelajari-kana/kanji')
+  await page.evaluate(async () => {
+    const path = '/src/services/index.ts'
+    const { progressService } = await import(/* @vite-ignore */ path)
+    await progressService.completeKanaSession({
+      script: 'kanji',
+      newItemIds: [],
+      answers: [{ itemIds: ['kanji:日'], correct: true }],
+      perfect: true,
+    })
+  })
+  const afterKanji = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt,
+  )
+  expect(afterKanji.pendingAt).toBeUndefined()
+  await page.goto('/kana')
+  await page.waitForTimeout(1200)
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
 })
 
 test.describe('FeedPrompt dan ShareIntroPrompt tidak bertumpuk beruntun', () => {
