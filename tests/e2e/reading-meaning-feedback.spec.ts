@@ -154,9 +154,10 @@ async function measureShot(page: Page, url: string) {
     })
     const feedback = screen.querySelector<HTMLElement>('section[class*="feedback"]')
     const meaning = screen.querySelector<HTMLElement>('[data-feedback-meaning]')
+    const meaningJp = meaning?.querySelector<HTMLElement>('[lang="ja"]') ?? null
     const meaningLines = (() => {
       if (!meaning) return 0
-      const lineHeight = parseFloat(getComputedStyle(meaning).lineHeight) || 18
+      const lineHeight = parseFloat(getComputedStyle(meaning).lineHeight) || 20
       return Math.max(1, Math.round(meaning.getBoundingClientRect().height / lineHeight))
     })()
     return {
@@ -170,6 +171,8 @@ async function measureShot(page: Page, url: string) {
       hasAnswerCard: Boolean(feedback?.querySelector('[class*="fbAnswer"]')),
       meaningText: meaning?.textContent?.trim() ?? null,
       meaningLines,
+      meaningFontSize: meaning ? getComputedStyle(meaning).fontSize : null,
+      meaningJpFontSize: meaningJp ? getComputedStyle(meaningJp).fontSize : null,
       meaningScrollWidth: meaning ? meaning.scrollWidth : 0,
       meaningClientWidth: meaning ? meaning.clientWidth : 0,
       meaningOverflow: meaning ? getComputedStyle(meaning).textOverflow : null,
@@ -214,6 +217,8 @@ for (const lang of ['id', 'en'] as const) {
         ['wrong', wrong],
       ] as const) {
         expect(snap.meaningText, `${label} arti kata`).toBe(`あお → ${meaning}`)
+        expect(snap.meaningFontSize, `${label} arti --type-caption`).toBe('14px')
+        expect(snap.meaningJpFontSize, `${label} kata Jepang --jp-xs`).toBe('16px')
         expect(snap.hasAnswerCard, `${label} tanpa fbAnswer`).toBe(false)
         expect(snap.meaningLines, `${label} maksimal 2 baris`).toBeLessThanOrEqual(2)
         expect(snap.meaningScrollWidth, `${label} tidak terpotong samping`).toBeLessThanOrEqual(
@@ -320,6 +325,8 @@ for (const sample of LONG_DICTIONARY_CASES) {
         ['wrong', wrong],
       ] as const) {
         expect(snap.meaningText, `${label} teks penuh`).toBe(sample.expected)
+        expect(snap.meaningFontSize, `${label} arti --type-caption`).toBe('14px')
+        expect(snap.meaningJpFontSize, `${label} kata Jepang --jp-xs`).toBe('16px')
         expect(snap.hasAnswerCard, `${label} tanpa fbAnswer`).toBe(false)
         expect(snap.meaningLines, `${label} maksimal 2 baris`).toBeLessThanOrEqual(2)
         expect(snap.meaningScrollWidth, `${label} tidak terpotong samping`).toBeLessThanOrEqual(
