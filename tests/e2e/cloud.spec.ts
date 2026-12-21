@@ -274,6 +274,60 @@ test('akun: nama panggilan baru dari Pengaturan terkirim ke akun', async ({ page
   await expect.poll(() => server.tables.profiles.get(RINA.id)?.display_name).toBe('Rinrin')
 })
 
+test('akun: kembali ke aplikasi menarik akun sekali walau focus, visibilitychange, dan pageshow datang bersamaan', async ({
+  page,
+}) => {
+  await page.clock.install()
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+  // Sinkron jalan lambat, supaya pemicu kedua dan ketiga datang selagi tarikan pertama berjalan.
+  server.setLatency(300)
+  // Kiriman tertunda sesudah masuk ikut jalan di majuan pertama; majuan kedua melewati jeda tarik ulang sesudahnya.
+  await page.clock.fastForward('02:10')
+  await page.waitForTimeout(1500)
+  await page.clock.fastForward('02:10')
+  await page.waitForTimeout(1500)
+  const before = server.reads.filter((table) => table === 'profiles').length
+  await page.evaluate(() => {
+    document.dispatchEvent(new Event('visibilitychange'))
+    window.dispatchEvent(new Event('focus'))
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))
+  })
+  await expect
+    .poll(() => server.reads.filter((table) => table === 'profiles').length)
+    .toBe(before + 1)
+  await page.waitForTimeout(2000)
+  expect(server.reads.filter((table) => table === 'profiles').length).toBe(before + 1)
+})
+
+test('akun: kiriman yang gagal dicoba lagi sendiri tanpa menunggu perubahan berikutnya', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+
+  await page.goto('/pengaturan')
+  const nickname = page.getByRole('textbox', { name: 'Nama panggilan' })
+  await expect(nickname).toHaveValue('Rina')
+  server.failNextWrite('profiles')
+  await nickname.fill('Rinrin')
+  await nickname.press('Enter')
+  // Kiriman pertama ditolak server; percobaan ulang 5 detik kemudian yang mengirimnya.
+  await expect
+    .poll(() => server.tables.profiles.get(RINA.id)?.display_name, { timeout: 15_000 })
+    .toBe('Rinrin')
+  // Sesudah terkirim tidak ada lagi tanda belum terkirim, jadi menutup aplikasi tidak memicu sinkron lagi.
+  await expect
+    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('atum:sync') ?? 'null')))
+    .toMatchObject({ uid: RINA.id, dirty: false })
+})
+
 test('akun: data versi lama dari perangkat lama tidak me-reset progres versi sekarang', async ({
   page,
 }) => {

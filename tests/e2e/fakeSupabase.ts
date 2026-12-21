@@ -74,6 +74,9 @@ export async function fakeSupabase(
   const emailChanges: string[] = []
   let nextEmailError: { status: number; code: string; msg: string } | null = null
   const rejectOnce = new Set<string>()
+  const failWriteOnce = new Set<string>()
+  /** Tabel yang dibaca (GET), berurutan, untuk menghitung tarikan sinkron. */
+  const reads: string[] = []
   let current: FakeUser | null = null
   let googleAs: string | null = null
   let latency = 0
@@ -256,6 +259,7 @@ export async function fakeSupabase(
     if (!rows) return json(route, 404, {})
     if (latency) await new Promise((resolve) => setTimeout(resolve, latency))
     if (request.method() === 'GET') {
+      reads.push(table)
       // Penolakan sesaat seperti PGRST303 dari server data tepat setelah token dibuat.
       if (rejectOnce.delete(table))
         return json(route, 401, { code: 'PGRST303', message: 'JWT issued at future' })
@@ -266,6 +270,9 @@ export async function fakeSupabase(
       return json(route, 200, row ? [table === 'profiles' ? { closet: {}, ...row } : row] : [])
     }
     if (request.method() === 'POST') {
+      // Gangguan server sesaat: tulisan ini gagal dan tidak disimpan.
+      if (failWriteOnce.delete(table))
+        return json(route, 503, { code: 'PGRST000', message: 'Service unavailable' })
       const body = request.postDataJSON() as Row | Row[]
       const owner = tokenUser(request)
       for (const row of Array.isArray(body) ? body : [body]) {
@@ -344,6 +351,11 @@ export async function fakeSupabase(
     /** Akun Google yang dipilih di halaman Google tiruan berikutnya (bawaan: akun Google pertama). */
     chooseGoogle(id: string) {
       googleAs = id
+    },
+    reads,
+    /** Tulisan berikutnya ke tabel ini gagal sekali (503). */
+    failNextWrite(table: string) {
+      failWriteOnce.add(table)
     },
     /** Permintaan baca berikutnya ke tabel ini ditolak sekali. */
     rejectNextRead(table: string) {
