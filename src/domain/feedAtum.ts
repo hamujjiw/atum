@@ -27,6 +27,11 @@ function learnedKanaRows(state: AppState) {
   )
 }
 
+/** Jumlah baris huruf kana (Hiragana dan Katakana) yang seluruh hurufnya sudah dipelajari. */
+export function learnedKanaRowCount(state: AppState): number {
+  return learnedKanaRows(state).length
+}
+
 export interface FeedPromptState {
   handled: string[]
   firstLessonDone?: true
@@ -200,4 +205,17 @@ export function completedFeedLesson(value?: FeedPromptState, now?: number): Feed
       ? { pendingAt: nextPendingAt(saved, now) }
       : {}),
   }
+}
+
+/**
+ * Jadwalkan ulang ajakan Feed Atum berulang tiap 12 jam setelah sesi Kana (mulai baris ke-3 ke atas),
+ * tanpa menyentuh `firstLessonDone` supaya tonggak pelajaran Paw pertama tetap terpisah.
+ */
+export function scheduleRecurringFeedPrompt(
+  value?: FeedPromptState,
+  now?: number,
+): FeedPromptState {
+  const saved = promptState(value)
+  if (now === undefined || !Number.isFinite(now) || now <= 0) return saved
+  return { ...saved, pendingAt: nextPendingAt(saved, now) }
 }

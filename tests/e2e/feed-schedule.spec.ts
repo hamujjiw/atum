@@ -6,8 +6,10 @@ import {
   completedFeedLesson,
   feedMilestones,
   feedPromptDue,
+  learnedKanaRowCount,
   recordFeedMilestones,
   recoverGuestKanaPrompt,
+  scheduleRecurringFeedPrompt,
   shownFeedPrompt,
 } from '../../src/domain/feedAtum.ts'
 import { KANA_GROUPS, PAW_KANA_GROUPS } from '../../src/domain/kanaGate.ts'
@@ -435,4 +437,31 @@ test('Feed schedule: recurring played-lesson trigger obeys 12h cooldown without 
   const queued = recordFeedMilestones(restored, afterLesson, course, now)
   expect(queued.user!.settings.feedPrompt?.pendingAt).toBe(now)
   expect(feedPromptDue(queued.user!.settings.feedPrompt, now)).toBe(true)
+})
+
+test('Feed schedule: recurring Kana trigger obeys 12h cooldown without marking first-lesson', () => {
+  expect(learnedKanaRowCount(learnedRows(0))).toBe(0)
+  expect(learnedKanaRowCount(learnedRows(2))).toBe(2)
+  expect(learnedKanaRowCount(learnedRows(3))).toBe(3)
+  expect(learnedKanaRowCount(learnedRows(6))).toBe(6)
+
+  const shownAt = now
+  const afterKanaThree = shownFeedPrompt({ handled: ['kana-three'] }, shownAt)
+
+  // Sesi Kana di dalam jeda 12 jam: dilewati, tanpa backlog, tanpa menyetel firstLessonDone.
+  const tooSoon = scheduleRecurringFeedPrompt(afterKanaThree, shownAt + FEED_COOLDOWN - 1)
+  expect(tooSoon.firstLessonDone).toBeUndefined()
+  expect(tooSoon.pendingAt).toBeUndefined()
+  expect(feedPromptDue(tooSoon, shownAt + FEED_COOLDOWN)).toBe(false)
+
+  // Sesi Kana sesudah 12 jam penuh: dijadwalkan lagi tanpa menunggu lulus semua Kana.
+  const dueAgain = scheduleRecurringFeedPrompt(tooSoon, shownAt + FEED_COOLDOWN)
+  expect(dueAgain.firstLessonDone).toBeUndefined()
+  expect(dueAgain.pendingAt).toBe(shownAt + FEED_COOLDOWN)
+  expect(feedPromptDue(dueAgain, shownAt + FEED_COOLDOWN)).toBe(true)
+
+  // Tidak mengganggu tonggak first-lesson saat nanti masuk pelajaran Paw pertama.
+  const kanaUser = learnedRows(6)
+  kanaUser.user!.settings.feedPrompt = dueAgain
+  expect(feedMilestones(kanaUser, course)).not.toContain('first-lesson')
 })
