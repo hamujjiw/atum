@@ -12,6 +12,7 @@ const id = {
   themeCount: (learned: number, total: number) => `${learned}/${total}`,
   categories: {
     all: 'Semua',
+    noun: 'Kata benda',
     adverb: 'Penghubung',
     katakana: 'Katakana',
     verb: 'Kata kerja',
@@ -35,6 +36,7 @@ const en: typeof id = {
   themeCount: (learned: number, total: number) => `${learned}/${total}`,
   categories: {
     all: 'All',
+    noun: 'Nouns',
     adverb: 'Connectors',
     katakana: 'Katakana',
     verb: 'Verbs',

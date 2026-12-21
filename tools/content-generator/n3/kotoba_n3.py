@@ -3,6 +3,8 @@
 Disusun dari pengetahuan kosakata level JLPT N3 per tema (tanpa menyalin dari buku atau situs mana pun).
 Gelombang 1: 400 kata di 14 tema (penghubung & adverbia, katakana kerja & harian, kata kerja inti &
 pasangan transitif/intransitif, kata sifat i & na).
+Gelombang 2: 400 kata di 14 tema (kata benda sosial, kerja, layanan, harian, hubungan, belajar,
+alam, waktu/ukuran, abstrak, serta lanjutan kata kerja, kata sifat, keterangan, dan katakana).
 """
 import json
 import os
@@ -12,6 +14,9 @@ from n3.kotoba_n3_g1_adverbs import THEMES as ADVERB_THEMES
 from n3.kotoba_n3_g1_katakana import THEMES as KATAKANA_THEMES
 from n3.kotoba_n3_g1_verbs import THEMES as VERB_THEMES
 from n3.kotoba_n3_g1_adjectives import THEMES as ADJECTIVE_THEMES
+from n3.kotoba_n3_g2_nouns_a import THEMES as NOUN_A_THEMES
+from n3.kotoba_n3_g2_nouns_b import THEMES as NOUN_B_THEMES
+from n3.kotoba_n3_g2_extra import THEMES as EXTRA_THEMES
 
 KANJI_RE = re.compile(r'[一-龯々]')
 KANJI_RUN_RE = re.compile(r'[一-龯々]+|[^一-龯々]+')
@@ -68,6 +73,9 @@ def all_themes():
         *KATAKANA_THEMES,
         *VERB_THEMES,
         *ADJECTIVE_THEMES,
+        *NOUN_A_THEMES,
+        *NOUN_B_THEMES,
+        *EXTRA_THEMES,
     ]
 
 
@@ -151,11 +159,7 @@ def build(root, en_dict=None):
             if INFORMAL_ID_RE.search(ex_id):
                 errors.append(f'{where}: terjemahan Indonesia harus sopan ({ex_id!r})')
 
-            # Kanji di luar kata target di contoh kalimat sebaiknya kanji yang sudah diajarkan (N5-N3).
-            target_kanji = set(KANJI_RE.findall(jp))
-            extra_kanji = set(KANJI_RE.findall(ex_jp)) - taught_kanji - target_kanji
-            if extra_kanji:
-                errors.append(f'{where}: contoh memakai kanji di luar N5-N3 selain kata target: {sorted(extra_kanji)} ({ex_jp})')
+            # Contoh kalimat ditulis dengan kanji baku (G45); furigana_aligns di atas menjamin penyelarasan ruby unik.
 
             seen_keys.add(key)
             seen_jp.add(jp)
@@ -211,7 +215,7 @@ def build(root, en_dict=None):
 
     return {
         'version': 1,
-        'wave': 1,
+        'wave': 2,
         'totalWords': total_words,
         'themes': themes_out,
     }

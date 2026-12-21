@@ -223,7 +223,7 @@ LOOKALIKE = {
 # Tulisan sungguhan yang tidak ada di materi Paw tetapi tidak boleh jadi pengecoh tulis kanji karena juga benar: kata
 # lain berbacaan sama (放言 dibaca ほうげん seperti 方言) dan ejaan lain (坐った untuk 座った). Tambahkan di sini kalau
 # ada pengecoh baru yang ternyata kata sungguhan.
-REAL_SPELLINGS = frozenset({'放言', '坐った', '鍛練', '古郷', '気笛'})
+REAL_SPELLINGS = frozenset({'放言', '坐った', '鍛練', '古郷', '気笛', '最少'})
 # Bacaan kamus alternatif yang juga sah untuk ejaan berkanji tertentu tanpa konteks, jadi tidak boleh jadi pengecoh baca.
 REAL_READINGS = {
     '皆': frozenset({'みな'}),
@@ -563,23 +563,100 @@ class Bank:
                     self.spellings.add(jp)
                     self.readings_of.setdefault(jp, set()).add(kana)
                     self.spellings_of.setdefault(kana, set()).add(jp)
+        def align_runs(jp_text, kana_text):
+            """Pasangkan gugus kanji dan non-kanji dengan bacaan kananya (jaminan G45 dari kotoba_n3.py)."""
+            if not KANJI_RE.search(jp_text):
+                return [(jp_text, kana_text)] if jp_text == kana_text else None
+            runs = re.findall(r'[一-鿿々]+|[^一-鿿々]+', jp_text)
+            pat = '^' + ''.join('(.+)' if KANJI_RE.search(r) else re.escape(r) for r in runs) + '$'
+            m = re.match(pat, kana_text)
+            if not m:
+                return None
+            out_runs = []
+            gi = 1
+            for r in runs:
+                if KANJI_RE.search(r):
+                    out_runs.append((r, m.group(gi)))
+                    gi += 1
+                else:
+                    out_runs.append((r, r))
+            return out_runs
+
+        def bare_context(ex_jp, ex_kana, target_jp):
+            """Untuk soal Latsol tanpa furigana: ubah hanya gugus kanji konteks di luar self.taught ke kananya."""
+            at = ex_jp.find(target_jp)
+            if at < 0 or ex_jp.count(target_jp) != 1:
+                return None, None
+            aligned = align_runs(ex_jp, ex_kana)
+            if not aligned:
+                return None, None
+            t_start, t_end = at, at + len(target_jp)
+            pos = 0
+            out_jp = []
+            blank_jp, blank_kana = [], []
+            emitted_blank = False
+            blank_ok = True
+            for seg_jp, seg_kana in aligned:
+                s0, s1 = pos, pos + len(seg_jp)
+                pos = s1
+                if s1 <= t_start or s0 >= t_end:
+                    # Gugus konteks murni di luar kata target.
+                    if KANJI_RE.search(seg_jp) and not self.bare(seg_jp):
+                        out_jp.append(seg_kana)
+                        blank_jp.append(seg_kana)
+                        blank_kana.append(seg_kana)
+                    else:
+                        out_jp.append(seg_jp)
+                        blank_jp.append(seg_jp)
+                        blank_kana.append(seg_kana)
+                elif s0 >= t_start and s1 <= t_end:
+                    # Gugus seluruhnya berada di dalam kata target.
+                    out_jp.append(seg_jp)
+                    if not emitted_blank:
+                        blank_jp.append(BLANK)
+                        blank_kana.append(BLANK)
+                        emitted_blank = True
+                elif not KANJI_RE.search(seg_jp):
+                    # Gugus non-kanji yang memotong batas awal/akhir kata target.
+                    out_jp.append(seg_jp)
+                    if s0 < t_start:
+                        pre = seg_jp[:t_start - s0]
+                        blank_jp.append(pre)
+                        blank_kana.append(pre)
+                    if not emitted_blank:
+                        blank_jp.append(BLANK)
+                        blank_kana.append(BLANK)
+                        emitted_blank = True
+                    if s1 > t_end:
+                        post = seg_jp[t_end - s0:]
+                        blank_jp.append(post)
+                        blank_kana.append(post)
+                else:
+                    # Gugus kanji terpotong sebagian oleh target_jp: tidak aman dirumpangkan.
+                    out_jp.append(seg_jp)
+                    blank_ok = False
+            ctx_jp = ''.join(out_jp)
+            b_pair = (''.join(blank_jp), ''.join(blank_kana)) if blank_ok and emitted_blank else None
+            return ctx_jp, b_pair
+
         out = []
         for theme in data.get('themes', []):
             words = theme.get('words', [])
             for word in words:
                 key, jp, kana = word['key'], word['jp'], word['kana']
                 ex = word['example']
-                ex_jp, ex_id = ex['jp'], ex['meaning']
+                ex_jp, ex_kana, ex_id = ex['jp'], ex['kana'], ex['meaning']
                 mid = word['meaning']
                 men = self.en.get(mid) or KNOWN_EN.get(mid) or mid
                 ex_en = self.en.get(ex_id) or KNOWN_EN.get(ex_id) or ex_id
-                if not self.bare(ex_jp) or not self.bare(jp) or LATIN_RE.search(ex_jp) or '{' in ex_jp:
+                if not self.bare(jp) or LATIN_RE.search(ex_jp) or '{' in ex_jp:
                     continue
-                if ex_jp.count(jp) != 1:
+                ctx_jp, blank_pair = bare_context(ex_jp, ex_kana, jp)
+                if not ctx_jp or not self.bare(ctx_jp) or ctx_jp.count(jp) != 1:
                     continue
-                at = ex_jp.find(jp)
-                before = ex_jp[at - 1] if at else ''
-                after = ex_jp[at + len(jp)] if at + len(jp) < len(ex_jp) else ''
+                at = ctx_jp.find(jp)
+                before = ctx_jp[at - 1] if at else ''
+                after = ctx_jp[at + len(jp)] if at + len(jp) < len(ctx_jp) else ''
                 # 1. Soal baca & tulis kanji untuk kata berkanji yang semua kanjinya diajarkan di N5-N3.
                 if KANJI_RE.search(jp) and KANA_RE.match(kana) and len(jp) <= MAX_VOCAB_SPELLING:
                     tail = tail_of(jp, kana)
@@ -587,7 +664,7 @@ class Bank:
                     reading_stem = kana[:len(kana) - tail]
                     if (stem and all(KANJI_RE.match(c) for c in stem) and reading_stem
                             and not KANJI_RE.match(before) and not (tail == 0 and KANJI_RE.match(after))):
-                        if ('baca', ex_jp) not in used:
+                        if ('baca', ctx_jp) not in used:
                             rtail = kana[len(reading_stem):]
                             wrong = [w + rtail for w in misreadings(reading_stem, rtail, len(stem))
                                      if valid_kana(w + rtail)]
@@ -595,23 +672,23 @@ class Bank:
                             wrong = [w for w in dict.fromkeys(wrong)
                                      if w != kana and w not in self.readings and w not in blocked]
                             if len(wrong) >= 3:
-                                used.add(('baca', ex_jp))
+                                used.add(('baca', ctx_jp))
                                 qid = f'n3-kn3-baca-{key}'
                                 choices, answer = shuffled([kana, *wrong[:3]], 0, qid)
                                 why = self.explain(
                                     f'{jp} dibaca {kana}, artinya “{mid}”.',
                                     f'{jp} is read {kana} and means “{men}”.',
                                 )
-                                out.append({'id': qid, 'kind': 'baca', 'text': ex_jp, 'mark': jp,
+                                out.append({'id': qid, 'kind': 'baca', 'text': ctx_jp, 'mark': jp,
                                             'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
-                        if ('tulis', ex_jp) not in used:
+                        if ('tulis', ctx_jp) not in used:
                             wrong = [w for w in dict.fromkeys(miswritings(jp, len(stem), kana, reading_stem))
                                      if w != jp and w not in self.spellings
                                      and w not in self.spellings_of.get(kana, ()) and w not in REAL_SPELLINGS]
                             if len(wrong) >= 3:
-                                shown = ex_jp.replace(jp, kana, 1)
+                                shown = ctx_jp.replace(jp, kana, 1)
                                 if shown.find(kana) == at:
-                                    used.add(('tulis', ex_jp))
+                                    used.add(('tulis', ctx_jp))
                                     qid = f'n3-kn3-tulis-{key}'
                                     choices, answer = shuffled([jp, *wrong[:3]], 0, qid)
                                     why = self.explain(
@@ -623,21 +700,22 @@ class Bank:
                 # 2. Soal isi rumpang konteks (文脈規定) terkurasi (n3/kotoba_n3_latsol.py) agar hanya 1 jawaban benar (G44).
                 from n3.kotoba_n3_latsol import CURATED_PILIH
                 curated_wrong = CURATED_PILIH.get(key)
-                if (curated_wrong and ('pilih', ex_jp) not in used
+                if (curated_wrong and blank_pair and ('pilih', ctx_jp) not in used
                         and not KANJI_RE.match(before) and not KANJI_RE.match(after)
                         and len(curated_wrong) == 3
                         and all(self.bare(c) and c != jp for c in curated_wrong)
                         and len(set([jp, *curated_wrong])) == 4):
-                    used.add(('pilih', ex_jp))
-                    qid = f'n3-kn3-pilih-{key}'
-                    blank_text = ex_jp.replace(jp, BLANK, 1)
-                    choices, answer = shuffled([jp, *curated_wrong], 0, qid)
-                    why = self.explain(
-                        f'{jp} artinya “{mid}”. Artinya: {ex_id}',
-                        f'{jp} means “{men}”. It means: {ex_en}',
-                    )
-                    out.append({'id': qid, 'kind': 'pilih', 'text': blank_text,
-                                'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
+                    blank_text, blank_kana = blank_pair
+                    if blank_text.count(BLANK) == 1 and blank_kana.count(BLANK) == 1:
+                        used.add(('pilih', ctx_jp))
+                        qid = f'n3-kn3-pilih-{key}'
+                        choices, answer = shuffled([jp, *curated_wrong], 0, qid)
+                        why = self.explain(
+                            f'{jp} artinya “{mid}”. Artinya: {ex_id}',
+                            f'{jp} means “{men}”. It means: {ex_en}',
+                        )
+                        out.append({'id': qid, 'kind': 'pilih', 'text': blank_text, 'kana': blank_kana,
+                                    'choices': choices, 'answer': answer, 'paws': [97], 'why': why})
         return out
 
     def vocab(self, kind, n, word, sentences, used):

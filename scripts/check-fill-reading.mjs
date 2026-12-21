@@ -56,25 +56,56 @@ function* fillQuestions(paws) {
 }
 
 function* latsolQuestions() {
-  for (const level of ['n5', 'n4', 'n3', 'n2'])
-    for (const question of read(`latsol-${level}.json`).pools.tatabahasa ?? []) {
-      const [before, after, ...rest] = question.text.split(BLANK)
-      if (question.kind === 'pilih' && after !== undefined && !rest.length)
-        yield {
-          at: `latsol-${level} ${question.id}`,
-          before,
-          answer: question.choices[question.answer],
-          after,
-        }
-    }
+  for (const level of ['n5', 'n4', 'n3', 'n2']) {
+    const pools = read(`latsol-${level}.json`).pools
+    for (const poolName of ['tatabahasa', 'kosakata'])
+      for (const question of pools[poolName] ?? []) {
+        const [before, after, ...rest] = question.text.split(BLANK)
+        if (question.kind === 'pilih' && after !== undefined && !rest.length)
+          yield {
+            at: `latsol-${level} ${question.id}`,
+            before,
+            answer: question.choices[question.answer],
+            after,
+            kana: question.kana,
+          }
+      }
+  }
+}
+
+const KANJI_RUN = /[一-龯々]+|[^一-龯々]+/g
+const KANA_ONLY = /^[ぁ-ゖァ-ヶー]+$/
+const escapeRe = (v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+function partAligns(text, kana) {
+  if (!KANJI.test(text)) return text === kana
+  const runs = text.match(KANJI_RUN) ?? [text]
+  const pat = new RegExp(`^${runs.map((r) => (KANJI.test(r) ? '(.+)' : escapeRe(r))).join('')}$`)
+  const m = pat.exec(kana)
+  return Boolean(m && m.slice(1).every((g) => g && KANA_ONLY.test(g)))
 }
 
 export function checkFillReading(reading, paws = loadPaws()) {
   const problems = []
   let checked = 0
-  for (const { at, before, answer, after } of [...fillQuestions(paws), ...latsolQuestions()]) {
+  for (const { at, before, answer, after, kana } of [
+    ...fillQuestions(paws),
+    ...latsolQuestions(),
+  ]) {
     if (!KANJI.test(before + after)) continue
     checked += 1
+    if (kana) {
+      const [kBefore, kAfter, ...kRest] = kana.split(BLANK)
+      if (
+        kAfter === undefined ||
+        kRest.length ||
+        !partAligns(before, kBefore) ||
+        !partAligns(after, kAfter)
+      )
+        problems.push(
+          `${at}: bacaan kana rumpang tidak selaras (${before}${BLANK}${after} vs ${kana})`,
+        )
+      continue
+    }
     const { shown, expected } = reading(before, answer, after)
     // Kalimat utuh yang masih berkanji berarti ada kata yang tidak dikenal kamus saat jawabannya tampil dalam kana
     // (助け + あう dari 助け合う): daftarkan ejaan campurannya di kunci kamus pola_isian.json.

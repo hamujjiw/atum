@@ -2,9 +2,9 @@ import type { Item } from './content'
 import type { SrsItem } from './srs'
 
 export const KOTOBA_N3_PREFIX = 'kn3-'
-export const KOTOBA_N3_WAVE1_TOTAL = 400
+export const KOTOBA_N3_TOTAL = 800
 
-export type KotobaN3Category = 'adverb' | 'katakana' | 'verb' | 'adjective'
+export type KotobaN3Category = 'noun' | 'adverb' | 'katakana' | 'verb' | 'adjective'
 export type KotobaN3PairRole = 'vi' | 'vt'
 
 export interface KotobaN3Example {

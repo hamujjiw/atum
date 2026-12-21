@@ -20,7 +20,7 @@ import { n3Strings } from '@/strings/kotobaN3'
 import styles from './KotobaN3.module.css'
 
 type Filter = 'all' | KotobaN3Category
-const FILTERS: readonly Filter[] = ['all', 'adverb', 'katakana', 'verb', 'adjective']
+const FILTERS: readonly Filter[] = ['all', 'noun', 'adverb', 'katakana', 'verb', 'adjective']
 
 export function KotobaN3Hub() {
   const navigate = useNavigate()

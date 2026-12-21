@@ -70,6 +70,24 @@ test('regresi review: Latsol N3 Kotoba N3 bebas pengecoh ambigu dan SRS kata bar
   expect(fairu).toBeTruthy()
   expect(fairu!.choices).not.toContain('データ')
 
+  const sonoue = kosakata.find((q) => q.id === 'n3-kn3-pilih-sonoue')
+  expect(sonoue).toBeTruthy()
+  expect(sonoue!.choices).not.toContain('おまけに')
+
+  // Soal tulis 最小 tidak boleh menawarkan homofon sah 最少 sebagai pengecoh.
+  const saishou = kosakata.find((q) => q.id === 'n3-kn3-tulis-saishou')
+  expect(saishou?.choices ?? []).not.toContain('最少')
+
+  // Soal baca/tulis G1 tetap dipertahankan meski kartu memakai kanji G45 di luar carrier.
+  expect(kosakata.find((q) => q.id === 'n3-kn3-baca-tadachini')).toBeTruthy()
+  expect(kosakata.find((q) => q.id === 'n3-kn3-baca-izen')).toBeTruthy()
+
+  // Soal pilih kosakata membawa bacaan kana ber-rumpang akurat (mis. 職場 -> しょくば).
+  const comm = kosakata.find((q) => q.id === 'n3-kn3-pilih-komyunikeeshon') as
+    { kana?: string } | undefined
+  expect(comm?.kana).toContain('しょくばでは')
+  expect(comm?.kana).toContain('かせません')
+
   // Kata baru yang diinisialisasi sebelum applyAnswers mulai di level 1 sambil mencatat ng=1 bila salah.
   const now = 1_000_000
   const seeded = { 'kn3-awateru': newSrsItem(now) }
@@ -120,14 +138,16 @@ test('terbuka di Osaka: daftar tema, isi tema, kartu kata bercontoh + furigana, 
   await page.goto('/kata')
   const entry = page.getByRole('button', { name: /Kotoba N3/ })
   await expect(entry).toBeVisible()
-  await expect(entry).toContainText('4/400')
+  await expect(entry).toContainText('4/800')
   await entry.click()
 
   // 2. Daftar tema (/kata/n3)
   await expect(page).toHaveURL(/\/kata\/n3$/)
   await expect(page.getByRole('heading', { name: 'Kotoba N3' })).toBeVisible()
-  await expect(page.getByText('4 dari 400 kata dipelajari')).toBeVisible()
+  await expect(page.getByText('4 dari 800 kata dipelajari')).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Kata benda' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Penghubung Wacana/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Masyarakat & Berita/ })).toBeVisible()
   await expect(
     page.getByRole('button', { name: /Pasangan Transitif & Intransitif 1/ }),
   ).toBeVisible()
@@ -178,8 +198,10 @@ test('tampilan EN: daftar tema, isi tema, dan kartu kata terjemahan Inggris penu
 
   await page.goto('/kata/n3')
   await expect(page.getByRole('heading', { name: 'N3 Vocabulary' })).toBeVisible()
-  await expect(page.getByText('1 of 400 words learned')).toBeVisible()
+  await expect(page.getByText('1 of 800 words learned')).toBeVisible()
+  await expect(page.getByRole('tab', { name: 'Nouns' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Discourse Connectors/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Society & News/ })).toBeVisible()
   await expectNoHorizontalScroll(page)
   await maybeShot(page, 'kotoba-n3-hub-en')
 
