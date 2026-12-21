@@ -435,14 +435,12 @@ export function ChoiceExercise({
                     options={letterAudio ? { speaker: 'kana' } : undefined}
                     required
                   />
-                  {!letterAudio && (
-                    <ListenButton
-                      text={question.audioText}
-                      label={t.common.listenSlow}
-                      options={{ slow: true }}
-                      required
-                    />
-                  )}
+                  <ListenButton
+                    text={question.audioText}
+                    label={t.common.listenSlow}
+                    options={letterAudio ? { slow: true, speaker: 'kana' } : { slow: true }}
+                    required
+                  />
                 </>
               )}
             </div>

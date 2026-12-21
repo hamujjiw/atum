@@ -14,6 +14,8 @@ import { CACHE, RATE, encode, fillCacheFromPacks, pcm16, writePacks } from './pa
 import { VOICES, clipHash, spoken, voiceOf } from './shared.mjs'
 
 const SLOW_RATE = 0.75
+// Huruf tunggal versi pelan (tombol kura-kura di soal dengar huruf) jauh lebih pelan supaya konsonannya jelas.
+const LETTER_SLOW_RATE = 0.5
 const GAP_MS = 1800
 // Jeda di dalam satu teks (tanda 、 di versi pelan) jauh lebih pendek dari ini.
 const SPLIT_MS = 1300
@@ -37,9 +39,9 @@ const refresh = new Set(
     return clipHash(entry)
   }),
 )
-const ssml = (voice, slow, items) =>
+const ssml = (voice, rate, items) =>
   `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="ja-JP">` +
-  `<voice name="${voice}"><prosody rate="${slow ? SLOW_RATE : 1}">` +
+  `<voice name="${voice}"><prosody rate="${rate}">` +
   items.map((item) => `<s>${spoken(item)}</s>`).join(`<break time="${GAP_MS}ms"/>`) +
   `</prosody></voice></speak>`
 
@@ -47,7 +49,7 @@ const wait = (ms) => new Promise((done) => setTimeout(done, ms))
 let requests = 0
 let characters = 0
 
-async function synthesize(voice, slow, items) {
+async function synthesize(voice, rate, items) {
   for (let attempt = 0; ; attempt += 1) {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -57,7 +59,7 @@ async function synthesize(voice, slow, items) {
         'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm',
         'User-Agent': 'atum-voice',
       },
-      body: ssml(voice, slow, items),
+      body: ssml(voice, rate, items),
     })
     if (response.ok) {
       requests += 1
@@ -111,6 +113,7 @@ const jobs = texts
     id: clipHash(entry),
     text: entry.text,
     slow: entry.slow,
+    rate: entry.slow ? (entry.speaker === 'kana' ? LETTER_SLOW_RATE : SLOW_RATE) : 1,
     speaker: entry.speaker,
     voice: voiceOf(entry),
   }))
@@ -127,7 +130,7 @@ if (jobs.length > MANY && process.env.VOICE_ALLOW_MANY !== '1') {
   process.exit(1)
 }
 
-const groups = Object.values(Object.groupBy(jobs, (job) => `${job.voice}|${job.slow}`))
+const groups = Object.values(Object.groupBy(jobs, (job) => `${job.voice}|${job.rate}`))
 const batches = groups.flatMap((group) => {
   const list = []
   let current = []
@@ -150,13 +153,13 @@ if (jobs.length)
 let done = 0
 let single = 0
 for (const batch of batches) {
-  const { voice, slow } = batch[0]
-  const parts = split(await synthesize(voice, slow, batch))
+  const { voice, rate } = batch[0]
+  const parts = split(await synthesize(voice, rate, batch))
   if (parts.length === batch.length) batch.forEach((item, index) => save(item, parts[index]))
   else
     for (const item of batch) {
       single += 1
-      save(item, await synthesize(voice, slow, [item]))
+      save(item, await synthesize(voice, rate, [item]))
     }
   done += batch.length
   if (done % 240 < batch.length) console.log(`${done}/${jobs.length}`)

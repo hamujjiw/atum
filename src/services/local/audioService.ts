@@ -868,9 +868,12 @@ function clipFor(
     const sound = moraLetter(reading, !hasKanji(original))
     return hasClip(sound, false, 'kana') ? { text: sound, speaker: 'kana' } : 'silent'
   }
-  // Huruf tunggal hanya diputar dari klip hurufnya; tanpa klip tetap diam, tidak jatuh ke suara perangkat.
-  if (letter)
+  // Huruf tunggal hanya diputar dari klip hurufnya (versi pelan untuk tombol kura-kura di soal dengar huruf);
+  // tanpa klip tetap diam, tidak jatuh ke suara perangkat.
+  if (letter) {
+    if (slow && hasClip(original, true, 'kana')) return { text: original, slow, speaker: 'kana' }
     return hasClip(original, false, 'kana') ? { text: original, speaker: 'kana' } : 'silent'
+  }
   if (isSilent(reading)) return 'silent'
   // Kata berkanji yang tidak punya rekaman sendiri, misalnya versi pelan 学校, memakai rekaman bacaannya.
   // Kalimat yang katanya baru ditulis kanji (今日 dari きょう) memakai rekaman teks kana aslinya.

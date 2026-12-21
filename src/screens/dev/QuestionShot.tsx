@@ -95,7 +95,19 @@ export function QuestionShot() {
               items: [],
             } as OrderQuestion,
           }
-        : matches[Number(params.get('n') ?? 0)]
+        : type === 'L02' && params.get('letter') !== null
+          ? {
+              key: `letter ${params.get('letter')}`,
+              question: {
+                id: 'letter',
+                type: 'L02',
+                audioText: params.get('letter') ?? '',
+                choices: [params.get('letter') ?? '', ...params.getAll('wrong')],
+                answer: params.get('letter') ?? '',
+                items: [],
+              } as unknown as ChoiceQuestion,
+            }
+          : matches[Number(params.get('n') ?? 0)]
   const state = params.get('state') ?? 'idle'
   const romaji = params.get('romaji') !== '0'
   if (!entry) return <p data-missing>tidak ada soal</p>
