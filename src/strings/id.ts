@@ -1937,8 +1937,6 @@ export const t = {
     pawProgress: (count: number, total: number) => `${count} dari ${total} huruf dasar menuju Paw`,
     pawProgressShort: (count: number, total: number) => `Menuju Paw (${count}/${total})`,
     learn: 'Pelajari huruf',
-    marksAfter: (script: string) => `Dakuten dan handakuten kebuka setelah ${script} dasar beres.`,
-    continueScript: (script: string) => `Lanjut ${script.toLowerCase()}`,
     practiceTitle: 'Latihan',
     confusableTitle: 'Huruf mirip',
     kanjiConfusableTitle: 'Kanji mirip',

@@ -15,7 +15,6 @@ import {
 } from '@/domain/kanaSession'
 import {
   KANA_STAGE_PATH,
-  basicsKnown,
   kanaPassed,
   marksLessonDone,
   marksLessonOpen,
@@ -118,22 +117,14 @@ export function KanaTable() {
       {script === 'kanji' ? (
         <KanjiBoard host={<TabHost key="kanji" tab="huruf" lines={[]} />} />
       ) : (
-        <KanaBoard key={script} script={script} host={host} onSwitch={setScript} />
+        <KanaBoard key={script} script={script} host={host} />
       )}
       {tourOpen && <AppTour mode="kana" onClose={closeTour} />}
     </main>
   )
 }
 
-function KanaBoard({
-  script,
-  host,
-  onSwitch,
-}: {
-  script: KanaScript
-  host: ReactNode
-  onSwitch: (script: KanaScript) => void
-}) {
+function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const { go, prompt: guestPrompt } = useGuestGate()
   const { progress, srs, user } = useLearnedView()
   const showRomaji = aidOn(user?.settings.romaji)
@@ -150,15 +141,6 @@ function KanaBoard({
     !marksDone &&
     upcoming.length === 0 &&
     marksLessonOpen(kanaTable, srs.items, progress.kana)
-  // Huruf bertitik baru terbuka setelah huruf dasar hiragana dan katakana dikenal; tunjukkan aksara yang tersisa.
-  const otherScript: KanaScript = script === 'hira' ? 'kata' : 'hira'
-  const otherFirst =
-    !pawOpen &&
-    !marksDone &&
-    !marksNext &&
-    upcoming.length === 0 &&
-    learned > 0 &&
-    !basicsKnown(kanaTable, srs.items, otherScript, progress.kana)
   const gate = pawGateProgress(kanaTable, srs.items, progress.kana)
   const canConfusable = confusableAvailable(kanaTable, script, srs.items)
   const canFlash = kanaFlashAvailable(kanaTable, script, srs.items)
@@ -218,22 +200,14 @@ function KanaBoard({
             <Jp className={styles.learnGlyphs}>が ぱ</Jp>
           </Button>
         )}
-        {otherFirst && (
-          <>
-            <p className={styles.marksNote}>{t.kana.marksAfter(t.kana.tabs[otherScript])}</p>
-            <Button block onClick={() => onSwitch(otherScript)}>
-              {t.kana.continueScript(t.kana.tabs[otherScript])}
-            </Button>
-          </>
-        )}
-        {upcoming.length === 0 && !marksNext && !otherFirst && learned > 0 && (
+        {upcoming.length === 0 && !marksNext && learned > 0 && (
           <Button block onClick={() => go(`/latihan-kana/${script}`)}>
             {t.kana.practiceTitle}
           </Button>
         )}
-        {((upcoming.length > 0 && learned > 0) || otherFirst || canConfusable || canFlash) && (
+        {((upcoming.length > 0 && learned > 0) || canConfusable || canFlash) && (
           <div className={styles.drillRow}>
-            {((upcoming.length > 0 && learned > 0) || otherFirst) && (
+            {upcoming.length > 0 && learned > 0 && (
               <Button block variant="secondary" onClick={() => go(`/latihan-kana/${script}`)}>
                 {t.kana.practiceTitle}
               </Button>

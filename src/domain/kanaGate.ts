@@ -107,13 +107,25 @@ export function basicsKnown(
   )
 }
 
-/** Pelajaran huruf bertitik terbuka setelah huruf dasar Hiragana dan Katakana dikenal. */
+/** Aksara yang huruf dasarnya sudah dikenal; huruf bertitiknya boleh dipelajari (hiragana ya hiragana). */
+export function marksScripts(
+  table: KanaTable,
+  srs: Record<string, unknown>,
+  progress?: KanaProgress,
+): KanaScript[] {
+  return (['hira', 'kata'] as const).filter((script) => basicsKnown(table, srs, script, progress))
+}
+
+/**
+ * Pelajaran huruf bertitik terbuka begitu huruf dasar satu aksara dikenal (keputusan pemilik 21 Desember 2026,
+ * menggantikan syarat 46 + 46): pengguna yang baru beres hiragana bisa langsung lanjut ke が dan ぱ.
+ */
 export function marksLessonOpen(
   table: KanaTable,
   srs: Record<string, unknown>,
   progress?: KanaProgress,
 ): boolean {
-  return (['hira', 'kata'] as const).every((script) => basicsKnown(table, srs, script, progress))
+  return marksScripts(table, srs, progress).length > 0
 }
 
 /**
@@ -127,8 +139,9 @@ export function pawGateProgress(
 ): { done: number; total: number } {
   const cells = pawGateCells(table)
   const marksDone = marksLessonDone(progress)
+  // Huruf bertitik suatu aksara terhitung lewat aturannya hanya kalau huruf dasarnya sudah dikenal.
   const marks = new Set(
-    (['hira', 'kata'] as const).flatMap((script) =>
+    marksScripts(table, srs, progress).flatMap((script) =>
       table[script].dakuten.flat().flatMap((cell) => (cell ? [cell.id] : [])),
     ),
   )
@@ -157,10 +170,11 @@ export function marksLessonQuestions(
   table: KanaTable,
   random: () => number = Math.random,
   count = 10,
+  scripts: readonly KanaScript[] = ['hira', 'kata'],
 ): MarksQuestion[] {
   // ぢ づ ヂ ヅ dibaca sama dengan じ ず, jadi tidak dipakai supaya tiap soal hanya punya satu jawaban.
   const twin = new Set(['ぢ', 'づ', 'ヂ', 'ヅ'])
-  const rows = (['hira', 'kata'] as const).flatMap((script) =>
+  const rows = (scripts.length > 0 ? scripts : (['hira', 'kata'] as const)).flatMap((script) =>
     table[script].dakuten.map((row) =>
       row.filter((cell): cell is KanaCell => cell !== null && !twin.has(cell.kana)),
     ),

@@ -1912,8 +1912,6 @@ export const t: Strings = {
       `${count} of ${total} basic characters to unlock Paw`,
     pawProgressShort: (count: number, total: number) => `To unlock Paw (${count}/${total})`,
     learn: 'Learn characters',
-    marksAfter: (script: string) => `Dakuten and handakuten unlock after basic ${script}.`,
-    continueScript: (script: string) => `Continue with ${script}`,
     practiceTitle: 'Practice',
     confusableTitle: 'Look-alikes',
     kanjiConfusableTitle: 'Similar kanji',
