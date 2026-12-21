@@ -27,6 +27,14 @@ const PUSH_DELAY_MS = 1500
 const QUIET_PUSH_DELAY_MS = 30_000
 /** Jeda minimum antara dua tarikan ulang saat aplikasi kembali dibuka (progres dari perangkat lain). */
 const REFRESH_GAP_MS = 120_000
+/** Masih ada perubahan yang belum terkirim: tarikan saat aplikasi dibuka lagi tidak menunggu jeda panjang. */
+const PENDING_REFRESH_GAP_MS = 10_000
+/** Kiriman gagal saat online dicoba lagi 5, 10, 20, lalu 40 detik kemudian; sesudahnya menunggu dibuka lagi. */
+const RETRY_BASE_MS = 5000
+const MAX_RETRIES = 4
+
+/** Hasil satu sinkron: terkirim (atau sudah sama), gagal jaringan, atau dilewati karena akun berganti. */
+type SyncResult = 'sent' | 'failed' | 'skipped'
 
 interface Meta {
   uid: string
@@ -159,6 +167,21 @@ function writeMeta(meta: Meta | null) {
 
 const baseOf = (meta: Meta | null, uid: string) => (meta?.uid === uid ? meta.base : undefined)
 
+/** Tanda tampilan di lemari (kartu pemberitahuan dibaca, ikon Toko memantul atau dibuka) bukan isi lemari. */
+const CLOSET_FLAGS = new Set(['seen', 'shopNudged', 'shopSeen'])
+
+/** Isi lemari berubah (barang, pakaian, koban, klaim), bukan hanya tanda tampilannya. */
+function closetChanged(a: UserDoc['closet'], b: UserDoc['closet']): boolean {
+  if (a === b) return false
+  if (!a || !b) return true
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)])
+  for (const key of keys) {
+    if (CLOSET_FLAGS.has(key)) continue
+    if (a[key as keyof typeof a] !== b[key as keyof typeof b]) return true
+  }
+  return false
+}
+
 /** Selesai kegiatan (XP, lencana), belanja atau ganti kostum, pengaturan, dan onboarding dikirim tanpa menunggu lama. */
 function importantChange(before: AppState, after: AppState): boolean {
   const a = before.user
@@ -167,7 +190,7 @@ function importantChange(before: AppState, after: AppState): boolean {
   return (
     a.stats !== b.stats ||
     a.badges !== b.badges ||
-    a.closet !== b.closet ||
+    closetChanged(a.closet, b.closet) ||
     a.settings !== b.settings ||
     a.onboarding !== b.onboarding ||
     a.displayName !== b.displayName ||
@@ -341,6 +364,12 @@ export function createSync(supabase: SupabaseClient) {
   let syncing: Promise<void> | null = null
   let again = false
   let lastSync = 0
+  /** Ada perubahan penting yang belum terkirim: kiriman berikutnya tidak menunggu jeda panjang. */
+  let urgent = false
+  /** Waktu perubahan pertama yang belum terkirim; kiriman tidak mundur lebih dari jeda panjang sejak itu. */
+  let pendingSince: number | null = null
+  /** Jumlah percobaan ulang beruntun sesudah kiriman gagal. */
+  let retries = 0
 
   /** Pemilik sesi Supabase yang sedang aktif; baris akun lain tidak boleh ditarik atau dikirim dengan token ini. */
   async function sessionUid(): Promise<string | null> {
@@ -467,20 +496,16 @@ export function createSync(supabase: SupabaseClient) {
    * perangkat ini tidak pernah menimpa progres yang dibuat di perangkat lain. Data demo tidak ikut: selama data
    * demo dipakai, isi perangkat bukan milik akun (`auth.uid` kosong) dan tidak dikirim maupun ditimpa.
    */
-  /** Ada perubahan penting yang belum terkirim: kiriman berikutnya tidak menunggu jeda panjang. */
-  let urgent = false
-
-  async function syncOnce() {
+  async function syncOnce(): Promise<SyncResult> {
     window.clearTimeout(timer)
-    urgent = false
     const uid = connectedUid
     const mine = epoch
-    if (!uid || store.getState().auth.uid !== uid) return
+    if (!uid || store.getState().auth.uid !== uid) return 'skipped'
     if (adminVerifiedUid !== uid) {
       try {
         const verifiedAdmin = await isAdmin(uid)
         const current = store.getState()
-        if (mine !== epoch || connectedUid !== uid || current.auth.uid !== uid) return
+        if (mine !== epoch || connectedUid !== uid || current.auth.uid !== uid) return 'skipped'
         adminVerifiedUid = uid
         if (current.auth.admin !== verifiedAdmin) {
           apply({ ...current, auth: { ...current.auth, admin: verifiedAdmin } }, true)
@@ -488,7 +513,7 @@ export function createSync(supabase: SupabaseClient) {
         markAdminCheckSettled(uid)
       } catch (err) {
         reportSyncError(err)
-        return // Belum bisa verifikasi peran admin (mis. baru pulih offline): tunda agar kostum admin tidak terhapus.
+        return 'failed' // Belum bisa verifikasi peran admin (mis. baru pulih offline): tunda agar kostum admin tidak terhapus.
       }
     }
     let remote: Remote | null
@@ -496,10 +521,11 @@ export function createSync(supabase: SupabaseClient) {
       remote = await pull(uid, store.getState().auth.admin === true)
     } catch (err) {
       reportSyncError(err)
-      return // Offline atau gagal jaringan: tetap ditandai belum terkirim.
+      return 'failed' // Offline atau gagal jaringan: tetap ditandai belum terkirim.
     }
     const local = store.getState()
-    if (mine !== epoch || connectedUid !== uid || local.auth.uid !== uid || !local.user) return
+    if (mine !== epoch || connectedUid !== uid || local.auth.uid !== uid || !local.user)
+      return 'skipped'
     const meta = readMeta()
     const dirty = meta?.uid === uid && meta.dirty
     let next = local
@@ -515,6 +541,9 @@ export function createSync(supabase: SupabaseClient) {
       if (stable(next) !== stable(local)) {
         apply(next, true)
         markBase(uid, theirs, true)
+      } else {
+        // Isi sama: tetap pakai objek perangkat, supaya selesai kirim tidak dikira ada perubahan baru.
+        next = local
       }
     }
     const rows = rowsOf(uid, next, usable?.unknownCloset)
@@ -524,11 +553,39 @@ export function createSync(supabase: SupabaseClient) {
         await push(rows)
       } catch (err) {
         reportSyncError(err)
-        return
+        return 'failed'
       }
     }
-    if (mine !== epoch || connectedUid !== uid) return
-    markBase(uid, next, store.getState() !== next)
+    if (mine !== epoch || connectedUid !== uid) return 'skipped'
+    const changedSince = store.getState() !== next
+    markBase(uid, next, changedSince)
+    retries = 0
+    // Perubahan selama sinkron ini sudah punya jadwal kirim sendiri; tandanya tetap sampai terkirim.
+    if (!changedSince) {
+      urgent = false
+      pendingSince = null
+    }
+    return 'sent'
+  }
+
+  /**
+   * Kiriman gagal saat online dicoba lagi dengan jeda yang memanjang, tanpa menunggu jeda tarik ulang. Saat offline
+   * tidak ada percobaan: kembali online (`online`) yang memicu kiriman.
+   */
+  function scheduleRetry() {
+    if (!connectedUid || retries >= MAX_RETRIES || navigator.onLine === false) return
+    const delay = RETRY_BASE_MS * 2 ** retries
+    retries += 1
+    window.clearTimeout(timer)
+    timer = window.setTimeout(() => void flush(), delay)
+  }
+
+  /** Lupakan jadwal dan tanda kiriman akun yang diputus, supaya tidak terbawa ke akun berikutnya. */
+  function resetSchedule() {
+    window.clearTimeout(timer)
+    urgent = false
+    pendingSince = null
+    retries = 0
   }
 
   /** Satu sinkron berjalan sekaligus; permintaan selama berjalan diulang sekali sesudahnya. */
@@ -540,10 +597,12 @@ export function createSync(supabase: SupabaseClient) {
     syncing = (async () => {
       try {
         if (connecting) await connecting.catch(() => undefined)
+        let result: SyncResult
         do {
           again = false
-          await syncOnce()
+          result = await syncOnce()
         } while (again)
+        if (result === 'failed') scheduleRetry()
       } finally {
         syncing = null
       }
@@ -551,9 +610,17 @@ export function createSync(supabase: SupabaseClient) {
     return syncing
   }
 
-  /** Aplikasi kembali dibuka (tab, PWA dari latar belakang): tarik progres dari perangkat lain. */
+  /**
+   * Aplikasi kembali dibuka (tab, PWA dari latar belakang): tarik progres dari perangkat lain. `focus`,
+   * `visibilitychange`, dan `pageshow` datang hampir bersamaan, jadi waktunya dicatat sebelum menarik dan pemicu
+   * selama sinkron berjalan diabaikan. Perubahan yang belum terkirim cukup menunggu jeda pendek.
+   */
   function refresh() {
-    if (document.visibilityState !== 'visible' || Date.now() - lastSync < REFRESH_GAP_MS) return
+    if (document.visibilityState !== 'visible' || syncing) return
+    const meta = readMeta()
+    const pending = !!connectedUid && meta?.uid === connectedUid && meta.dirty
+    if (Date.now() - lastSync < (pending ? PENDING_REFRESH_GAP_MS : REFRESH_GAP_MS)) return
+    lastSync = Date.now()
     void flush()
   }
 
@@ -618,9 +685,14 @@ export function createSync(supabase: SupabaseClient) {
     }
     markDirty(connectedUid)
     window.clearTimeout(timer)
-    // Perubahan kecil sesudah perubahan penting tidak memundurkan kiriman yang penting.
+    // Perubahan kecil sesudah perubahan penting tidak memundurkan kiriman yang penting, dan perubahan kecil beruntun
+    // tidak memundurkan kiriman lebih dari jeda panjang sejak perubahan pertama yang belum terkirim.
     if (importantChange(before, previous)) urgent = true
-    timer = window.setTimeout(() => void flush(), urgent ? PUSH_DELAY_MS : QUIET_PUSH_DELAY_MS)
+    const now = Date.now()
+    pendingSince ??= now
+    const latest = Math.max(0, pendingSince + QUIET_PUSH_DELAY_MS - now)
+    const delay = Math.min(urgent ? PUSH_DELAY_MS : QUIET_PUSH_DELAY_MS, latest)
+    timer = window.setTimeout(() => void flush(), delay)
   })
   window.addEventListener('online', () => void flush())
   window.addEventListener('focus', refresh)
@@ -790,7 +862,8 @@ export function createSync(supabase: SupabaseClient) {
       await push(rows)
       if (!stale()) markBase(uid, next, store.getState() !== next)
     } catch {
-      // Tetap ditandai belum terkirim; dikirim lagi saat online atau aplikasi dibuka lagi.
+      // Tetap ditandai belum terkirim; dicoba lagi sebentar kemudian, saat online, atau saat aplikasi dibuka lagi.
+      if (!stale()) scheduleRetry()
     }
   }
 
@@ -828,7 +901,7 @@ export function createSync(supabase: SupabaseClient) {
     async handover() {
       if (connecting) await connecting.catch(() => undefined)
       if (connectedUid && (await sessionUid()) === connectedUid) await flush()
-      window.clearTimeout(timer)
+      resetSchedule()
       epoch += 1
       handedOver = connectedUid
       connectedUid = null
@@ -838,7 +911,7 @@ export function createSync(supabase: SupabaseClient) {
     },
     flush,
     disconnect() {
-      window.clearTimeout(timer)
+      resetSchedule()
       epoch += 1
       connectedUid = null
       adminVerifiedUid = null
