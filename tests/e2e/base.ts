@@ -7,18 +7,32 @@ export * from '@playwright/test'
  * Setiap halaman memasang `atum:lang=id` lebih dulu bila belum ada (juga setelah `localStorage.clear()`).
  * Tes yang menguji bahasa bawaan memakai `test.use({ defaultLang: null })`.
  */
-export const test = base.extend<{ defaultLang: 'id' | 'en' | null }>({
+export const test = base.extend<{
+  defaultLang: 'id' | 'en' | null
+  shareIntroSeen: boolean
+}>({
   defaultLang: ['id', { option: true }],
-  context: async ({ context, defaultLang }, provide) => {
-    if (defaultLang) {
-      await context.addInitScript((lang) => {
-        ;(window as unknown as { __atumDefaultLang?: string }).__atumDefaultLang = lang
-        try {
-          if (localStorage.getItem('atum:lang') === null) localStorage.setItem('atum:lang', lang)
-        } catch {
-          // Penyimpanan diblokir: tidak ada yang bisa dipasang.
-        }
-      }, defaultLang)
+  shareIntroSeen: [true, { option: true }],
+  context: async ({ context, defaultLang, shareIntroSeen }, provide) => {
+    if (defaultLang || shareIntroSeen) {
+      await context.addInitScript(
+        ({ lang, introSeen }) => {
+          if (lang) {
+            ;(window as unknown as { __atumDefaultLang?: string }).__atumDefaultLang = lang
+          }
+          try {
+            if (lang && localStorage.getItem('atum:lang') === null) {
+              localStorage.setItem('atum:lang', lang)
+            }
+            if (introSeen && localStorage.getItem('atum:prefs') === null) {
+              localStorage.setItem('atum:prefs', JSON.stringify({ shareIntroSeen: true }))
+            }
+          } catch {
+            // Penyimpanan diblokir: tidak ada yang bisa dipasang.
+          }
+        },
+        { lang: defaultLang, introSeen: shareIntroSeen },
+      )
     }
     await provide(context)
   },

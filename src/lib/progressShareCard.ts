@@ -56,6 +56,7 @@ interface Palette {
   textMuted: string
   border: string
   borderStrong: string
+  onColor: string
   streak: string
   streakSoft: string
   streakLight: string
@@ -94,6 +95,7 @@ function readPalette(): Palette {
     textMuted: token('--color-text-muted'),
     border: token('--color-border'),
     borderStrong: token('--color-border-strong'),
+    onColor: token('--color-on-color'),
     streak: token('--color-streak'),
     streakSoft: token('--color-streak-soft'),
     streakLight: token('--color-streak-light'),
@@ -135,26 +137,65 @@ function fitFontSize(
 
 function drawFooter(ctx: CanvasRenderingContext2D, width: number, isStory: boolean, p: Palette) {
   const cx = width / 2
-  const logoY = isStory ? 1712 : 950
-  const pawSize = isStory ? 52 : 42
-  const brandSize = isStory ? 54 : 44
-  ctx.font = `800 ${brandSize}px ${p.fontSans}`
-  const brandW = ctx.measureText('atum').width
-  const gap = isStory ? 15 : 12
-  const totalW = pawSize + gap + brandW
-  const bx = cx - totalW / 2
+  const cy = isStory ? 1726 : 972
+  const pillW = isStory ? 620 : 500
+  const pillH = isStory ? 114 : 88
+  const edge = isStory ? 8 : 6
+  const x = cx - pillW / 2
+  const y = cy - pillH / 2
 
-  drawPawMark(ctx, bx, logoY - pawSize / 2 - 2, pawSize, p.primary)
+  // Pil mochi putih dengan ikon aplikasi biru atum dan kapsul atum.pet (Opsi A).
+  drawRoundedRect(ctx, x, y + edge, pillW, pillH, pillH / 2)
+  ctx.fillStyle = p.primaryBorder
+  ctx.fill()
+
+  drawRoundedRect(ctx, x, y, pillW, pillH, pillH / 2)
+  ctx.fillStyle = p.surface
+  ctx.fill()
+  ctx.lineWidth = isStory ? 4 : 3.5
+  ctx.strokeStyle = p.primaryBorder
+  ctx.stroke()
+
+  const pad = isStory ? 22 : 18
+  const badgeR = isStory ? 36 : 28
+  const pawSize = isStory ? 44 : 34
+  const bx = x + pad + badgeR
+  ctx.fillStyle = p.primary
+  ctx.beginPath()
+  ctx.arc(bx, cy, badgeR, 0, Math.PI * 2)
+  ctx.fill()
+  drawPawMark(ctx, bx - pawSize / 2, cy - pawSize / 2, pawSize, p.onColor)
+
+  const brandGap = isStory ? 18 : 14
+  const brandSize = isStory ? 50 : 40
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = p.primary
-  ctx.fillText('atum', bx + pawSize + gap, logoY)
+  ctx.font = `800 ${brandSize}px ${p.fontSans}`
+  ctx.fillText('atum', bx + badgeR + brandGap, cy + 1)
+  const atumEnd = bx + badgeR + brandGap + ctx.measureText('atum').width
+
+  const divX = atumEnd + (isStory ? 28 : 22)
+  const divHalf = isStory ? 26 : 20
+  ctx.strokeStyle = p.borderStrong
+  ctx.lineWidth = isStory ? 3 : 2.5
+  ctx.beginPath()
+  ctx.moveTo(divX, cy - divHalf)
+  ctx.lineTo(divX, cy + divHalf)
+  ctx.stroke()
+
+  const urlX = divX + (isStory ? 26 : 20)
+  const urlPillW = x + pillW - pad - urlX
+  const urlPillH = isStory ? 66 : 52
+  drawRoundedRect(ctx, urlX, cy - urlPillH / 2, urlPillW, urlPillH, urlPillH / 2)
+  ctx.fillStyle = p.primarySoft
+  ctx.fill()
 
   ctx.textAlign = 'center'
-  ctx.textBaseline = 'alphabetic'
-  ctx.fillStyle = p.textMuted
-  ctx.font = `700 ${isStory ? 28 : 24}px ${p.fontSans}`
-  ctx.fillText('atum.pet', cx, isStory ? 1784 : 1016)
+  ctx.textBaseline = 'middle'
+  ctx.fillStyle = p.primaryInk
+  ctx.font = `800 ${isStory ? 34 : 28}px ${p.fontSans}`
+  ctx.fillText('atum.pet', urlX + urlPillW / 2, cy + 1)
 }
 
 function drawHills(
