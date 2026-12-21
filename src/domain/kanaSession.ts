@@ -18,6 +18,7 @@ import {
   confusablesOf,
   orderConfusableTargets,
   rememberConfusableTargets,
+  soundGroupsFor,
 } from './confusable'
 import { KANA_GROUPS, KATA_TYPE_MAX } from './kanaGate'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
@@ -150,6 +151,30 @@ function listenKana(kana: Item, pool: Item[], count = 3): ChoiceQuestionL02 {
     type: 'L02',
     audioText: kana.jp,
     choices: [kana.jp, ...distractors(others, kana, count, (item) => item.jp)],
+    answer: kana.jp,
+    items: [kana.id],
+  }
+}
+
+/** Paling banyak sekian huruf yang hanya mirip bunyinya ikut satu sesi Huruf mirip. */
+const SOUND_TARGETS = 3
+
+/** Soal dengar dengan pengecoh yang bunyinya mirip (か/が, ら/だ), ditambah huruf mirip bentuk bila kurang. */
+function listenSound(kana: Item, sound: Item[], pool: Item[], count = 3): ChoiceQuestionL02 {
+  const near = shuffle(
+    sound.filter((item) => item.id !== kana.id && item.romaji !== kana.romaji),
+  ).map((item) => item.jp)
+  const rest = distractors(
+    pool.filter((item) => item.romaji !== kana.romaji && !near.includes(item.jp)),
+    kana,
+    Math.max(0, count - near.length),
+    (item) => item.jp,
+  )
+  return {
+    id: nextId(),
+    type: 'L02',
+    audioText: kana.jp,
+    choices: [kana.jp, ...[...near, ...rest].slice(0, count)],
     answer: kana.jp,
     items: [kana.id],
   }
@@ -400,13 +425,14 @@ function learnedConfusableGroups(
   table: KanaTable,
   script: KanaScript,
   srs: Record<string, SrsItem>,
+  groups: readonly string[] = confusableGroupsFor(script),
 ): KanaCell[][] {
   const byKana = new Map(
     kanaOrder(table, script)
       .filter((cell) => srs[cell.id])
       .map((cell) => [cell.kana, cell]),
   )
-  return confusableGroupsFor(script)
+  return groups
     .map((group) => [...group].flatMap((char) => (byKana.has(char) ? [byKana.get(char)!] : [])))
     .filter((cells) => cells.length >= 2)
 }
@@ -430,8 +456,23 @@ function kanaConfusableQuestions(
   words: ReadingWord[],
   voiced: Voiced | undefined,
   script: KanaScript,
+  soundGroups: Item[][] = [],
 ): Question[] {
-  const unique = [...new Map(groups.flat().map((item) => [item.id, item])).values()]
+  // Huruf yang hanya mirip bunyinya (mis. か/が, ら/だ) ikut jadi target, tapi selalu diuji lewat soal dengar.
+  const audible = voiced
+    ? soundGroups.filter((group) => group.every((item) => voiced(item.jp)))
+    : []
+  const shapeIds = new Set(groups.flat().map((item) => item.id))
+  const soundOnly = shuffle(
+    [...new Map(audible.flat().map((item) => [item.id, item])).values()].filter(
+      (item) => !shapeIds.has(item.id),
+    ),
+  ).slice(0, SOUND_TARGETS)
+  const unique = [
+    ...new Map([...groups.flat(), ...soundOnly].map((item) => [item.id, item])).values(),
+  ]
+  const soundOf = (item: Item) =>
+    shuffle(audible.filter((group) => group.some((member) => member.id === item.id)))[0]
   if (unique.length < 2) return []
   const targetCount = Math.min(8, unique.length)
   const ordered = orderConfusableTargets(
@@ -464,8 +505,11 @@ function kanaConfusableQuestions(
     const groupPool = matching.length > 0 ? shuffle(matching)[0]! : pool
     const choicePool = groupPool.length >= 3 ? groupPool : [...groupPool, ...pool]
     const count = Math.min(3, choicePool.length - 1)
-    const kind = kinds[index]
-    if (kind === 'listen' && voiced?.(item.jp)) {
+    const sound = soundOf(item)
+    const kind = matching.length === 0 && sound ? 'listen' : kinds[index]
+    if (kind === 'listen' && sound && voiced?.(item.jp)) {
+      questions.push(listenSound(item, sound, choicePool, count))
+    } else if (kind === 'listen' && voiced?.(item.jp)) {
       questions.push(listenKana(item, choicePool, count))
     } else if (kind === 'read') {
       questions.push(readKana(item, choicePool, count))
@@ -596,8 +640,11 @@ export function planKanaSession(
     const groups = learnedConfusableGroups(table, script, srs)
       .map(toItems)
       .filter((group) => group.length >= 2)
+    const soundGroups = learnedConfusableGroups(table, script, srs, soundGroupsFor(script))
+      .map(toItems)
+      .filter((group) => group.length >= 2)
     return {
-      questions: kanaConfusableQuestions(groups, learned, srs, words, voiced, script),
+      questions: kanaConfusableQuestions(groups, learned, srs, words, voiced, script, soundGroups),
       freshIds: [],
     }
   }

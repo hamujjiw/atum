@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { Button, Cat, Icon, Modal } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
@@ -38,14 +38,16 @@ function ShareIntroInvitation() {
 
   useQuietPrompt(
     !open && !sheetOpen,
-    () => {
-      if (prefService.get('shareIntroSeen')) return false
-      prefService.set('shareIntroSeen', true)
-      return true
-    },
+    () => !prefService.get('shareIntroSeen'),
     () => setOpen(true),
     [],
   )
+
+  // Tandai terlihat setelah popup benar-benar tampil, bukan saat dijadwalkan: kalau pengguna pindah layar atau ada
+  // popup lain pada detik yang sama, pengumumannya tidak hilang tanpa pernah terlihat.
+  useEffect(() => {
+    if (open) prefService.set('shareIntroSeen', true)
+  }, [open])
 
   const close = () => {
     prefService.set('shareIntroSeen', true)
