@@ -2,13 +2,13 @@ import { App } from '@capacitor/app'
 import { SystemBars, SystemBarsStyle } from '@capacitor/core'
 import { SplashScreen } from '@capacitor/splash-screen'
 import { StatusBar, Style } from '@capacitor/status-bar'
+import { handleAndroidBack } from '@/lib/nativeBack'
 import { nativePlatform } from '../platform'
 
 const DARK_MEDIA = '(prefers-color-scheme: dark)'
 const FALLBACK_LIGHT_BG = '#FAF7F0'
 const FALLBACK_DARK_BG = '#111827'
 const ALLOWED_DEEP_LINK_PATHS = ['/masuk/lanjut', '/masuk/sandi-baru']
-const ROOT_PATHS = new Set(['/', '/mulai', '/belajar', '/ulangan', '/kana', '/kata', '/profil'])
 
 let initialized = false
 
@@ -93,36 +93,12 @@ export async function initNativeShell(): Promise<void> {
 
   if (platform === 'android') {
     void App.addListener('backButton', ({ canGoBack }) => {
-      const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog[open]')
-      const topDialog = dialogs[dialogs.length - 1]
-      if (topDialog) {
-        topDialog.close()
-        return
-      }
-      // Tutup popover/overlay non-<dialog> yang terbuka (mis. LessonPopover, AppTour, lembar Surat).
-      const roleDialogs = document.querySelectorAll<HTMLElement>('[role="dialog"]')
-      const topRoleDialog = roleDialogs[roleDialogs.length - 1]
-      if (topRoleDialog) {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-        return
-      }
-      const exitTrigger = document.querySelector<HTMLButtonElement>(
-        'button[data-native-back="exit"]',
-      )
-      if (exitTrigger && !exitTrigger.disabled) {
-        exitTrigger.click()
-        return
-      }
-      const atRoot = ROOT_PATHS.has(window.location.pathname)
-      if (!atRoot) {
-        if (canGoBack || window.history.length > 1) {
-          window.history.back()
-        } else {
-          window.location.assign('/belajar')
-        }
-        return
-      }
-      void App.minimizeApp().catch(() => {})
+      handleAndroidBack({
+        canGoBack,
+        onMinimize: () => {
+          void App.minimizeApp().catch(() => {})
+        },
+      })
     })
   }
 
