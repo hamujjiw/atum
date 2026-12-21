@@ -218,29 +218,35 @@ function fallbackStepOf(pawIndex: number): PoolStep {
     if (pawIndex + delta < pawCourse.length) neighbors.push(...rawSentencesByPaw[pawIndex + delta]!)
   }
   const random = seededRandom(`exam-fb:${paw.id}`)
+  // Pengecoh harus mirip jawaban (G44): sepola atau berbagi kata dengan kalimat target, sejenis (tanya atau
+  // bukan), dan panjang artinya seimbang. Kalimat tanpa pengecoh semacam itu tidak dijadikan soal.
+  const isAsk = (item: RawSentence) => /[?？]$/.test(item.meaning.id)
+  const similarity = (target: RawSentence, cand: RawSentence) => {
+    const shared = cand.words.filter((word) => target.words.includes(word)).length
+    return (target.pattern && cand.pattern === target.pattern ? 2 : 0) + shared
+  }
   const pickDistractors = (target: RawSentence): RawSentence[] => {
     const picked: RawSentence[] = []
     const seenId = new Set([target.meaning.id])
     const seenEn = new Set([target.meaning.en])
     const targetLen = Math.max(1, target.meaning.id.length)
-    const takeFrom = (list: RawSentence[], strictLen: boolean) => {
-      const shuffled = [...list].sort(() => random() - 0.5)
-      for (const cand of shuffled) {
-        if (picked.length >= 2) break
-        if (cand.jp === target.jp || seenId.has(cand.meaning.id) || seenEn.has(cand.meaning.en))
-          continue
+    const ranked = [...own, ...neighbors]
+      .filter((cand) => cand.jp !== target.jp && isAsk(cand) === isAsk(target))
+      .filter((cand) => {
         const ratio =
           Math.max(cand.meaning.id.length, targetLen) / Math.min(cand.meaning.id.length, targetLen)
-        if (strictLen && ratio > 1.8) continue
-        seenId.add(cand.meaning.id)
-        seenEn.add(cand.meaning.en)
-        picked.push(cand)
-      }
+        return ratio <= 1.5
+      })
+      .map((cand) => ({ cand, score: similarity(target, cand), tie: random() }))
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score || a.tie - b.tie)
+    for (const { cand } of ranked) {
+      if (picked.length >= 2) break
+      if (seenId.has(cand.meaning.id) || seenEn.has(cand.meaning.en)) continue
+      seenId.add(cand.meaning.id)
+      seenEn.add(cand.meaning.en)
+      picked.push(cand)
     }
-    takeFrom(own, true)
-    takeFrom(own, false)
-    takeFrom(neighbors, true)
-    takeFrom(neighbors, false)
     return picked
   }
   const questions: Question[] = []
@@ -253,7 +259,7 @@ function fallbackStepOf(pawIndex: number): PoolStep {
       id: `fb-${index}`,
       type: 'L03',
       items: entry.words.filter((key) => coursePawWords[key]).map(coursePawWordId),
-      prompt: { jp: entry.jp },
+      prompt: { jp: /[。？！?!]$/u.test(entry.jp) ? entry.jp : `${entry.jp}。` },
       choices,
       answer: choices[0]!,
     })

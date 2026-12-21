@@ -8,6 +8,7 @@ Keputusan pemilik (15 Desember 2026):
 - Nol kata hilang, nol pola hilang, nol rekaman suara Azure baru.
 """
 import copy
+import re
 import json
 import os
 
@@ -364,6 +365,36 @@ def _pair_coherent(a, b, allow_stmt_q=False, allow_unmatched_q=False):
     return True
 
 
+_BARE_COPULA = re.compile(r'^[^はがをにでへともか]*(です|でした)[。？！?!]?$')
+
+
+_NUMBER_WORDS = {'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'hour-o',
+                 'age-o', 'month-o', 'gofun', 'half', 'ichiji', 'ippun'}
+
+
+def _shared_topic(a, b):
+    words = (set(a.get('words', [])) & set(b.get('words', []))) - _NUMBER_WORDS
+    return bool(words) or bool(a.get('pattern') and a.get('pattern') == b.get('pattern'))
+
+
+def _dialog_ok(a, b):
+    """Dua baris dengar harus nyambung: tanya lalu jawabannya, atau dua pernyataan utuh. Potongan jawaban
+    tanpa pertanyaan (たんじょうびは五月です / 二月です) atau jam lepas (二時です / 六時に食べます) ditolak."""
+    if _is_question(a['jp']):
+        if not _pair_coherent(a, b, allow_unmatched_q=True):
+            return False
+        # Jawaban ya/tidak yang menyebut kata lain harus memakai kata dari pertanyaannya (bukan kata kerja lain).
+        reply_words = set(b.get('words', [])) - {'yes', 'no'} - _NUMBER_WORDS
+        if _is_yes_no_reply(b['jp']) and reply_words and not reply_words & set(a.get('words', [])):
+            return False
+        ta, tb = _topic_of(a), _topic_of(b)
+        return not tb or ta == tb
+    if _is_question(b['jp']) or _BARE_COPULA.match(a['jp']) or _BARE_COPULA.match(b['jp']):
+        return False
+    # Dua pernyataan harus satu topik: sepola atau berbagi kata.
+    return _shared_topic(a, b) and _pair_coherent(a, b)
+
+
 def _make_two_line_listen(key, lines):
     """Buat soal dengar 2 kalimat dari kalimat yang SUDAH punya rekaman Azure (0 klip baru) dengan 3 pilihan G44/G46."""
     import rapi
@@ -392,6 +423,8 @@ def _make_two_line_listen(key, lines):
                 if require_coherent and not _pair_coherent(
                         a, b, allow_stmt_q=allow_stmt_q, allow_unmatched_q=allow_unmatched_q):
                     continue
+                if not _dialog_ok(a, b):
+                    continue
                 if require_similar:
                     c_cands = [x for k, x in enumerate(pool) if k not in (i, j)
                                and similar_lines(b, x) and not tense_only(b, x)][:4]
@@ -419,7 +452,8 @@ def _make_two_line_listen(key, lines):
                             return cand
         return None
 
-    # Utamakan pasangan yang koheren (bukan tanya-jawab nyasar atau diawali ya/tidak) beserta pengecoh koheren.
+    # Hanya tanya-jawab yang nyambung (G44): baris pertama tanya, baris kedua jawabannya. Tanpa pasangan seperti
+    # itu soal tidak dibuat (None); sesi lebih pendek lebih baik daripada dialog yang tidak masuk akal.
     for params in (
         (True, True, True, False, False),
         (True, True, False, False, False),
@@ -427,28 +461,11 @@ def _make_two_line_listen(key, lines):
         (False, True, False, False, False),
         (True, True, False, False, True),
         (False, True, False, False, True),
-        (True, True, False, True, True),
-        (False, True, False, True, True),
-        (True, False, False, True, True),
-        (False, False, False, True, True),
     ):
         hit = _search(*params)
         if hit is not None:
             return hit
-    # Cadangan terakhir: pola [a, b], [a, c], [c, b] atau [d, b] dari kalimat berklip.
-    a, b, c = uniq[0], uniq[1], uniq[2]
-    d = uniq[3] if len(uniq) >= 4 else c
-    choices = [
-        [copy.deepcopy(a), copy.deepcopy(b)],
-        [copy.deepcopy(a), copy.deepcopy(c)],
-        [copy.deepcopy(d), copy.deepcopy(b)],
-    ]
-    return {
-        'key': key,
-        'kind': 'listen',
-        'lines': copy.deepcopy(choices[0]),
-        'choices': choices,
-    }
+    return None
 
 
 def _rebalance_paw(paw, prior_words, words_by_key):
@@ -699,8 +716,11 @@ def _rebalance_paw(paw, prior_words, words_by_key):
                 allowed = set(prior_words) | paw_word_keys
                 own_p = set(paw.get('patterns', {}).keys())
                 lines_pool = _collect_valid_lines(paw, allowed, own_p)
+                made = None
                 if len([ln for ln in lines_pool if _has_recorded_clip(ln)]) >= 3:
-                    review_st['exercises'][ri] = _make_two_line_listen(q['key'], lines_pool)
+                    made = _make_two_line_listen(q['key'], lines_pool)
+                review_st['exercises'][ri] = made
+    review_st['exercises'] = [q for q in review_st['exercises'] if q is not None]
     for c in four['cards']:
         taught_so_far.update(c.get('words', []))
     # Pertahankan match di four yang masih valid, lalu tambah match untuk kata yang belum practiced.
@@ -1134,12 +1154,15 @@ def _split_one_paw(old_paw, spec, new_a_num, new_b_num, prior_words, global_word
                                 }
                                 if fair_choices(cand_q['choices']) and rapi.exercise_ok(cand_q):
                                     two_line_listens.append(cand_q)
+        two_line_listens = [q for q in two_line_listens if _dialog_ok(*q['lines'])]
         if two_line_listens:
             pl = copy.deepcopy(two_line_listens[0])
             pl['key'] = 'palm-listen'
             palm_ex.append(pl)
         else:
-            palm_ex.append(_make_two_line_listen('palm-listen', valid_lines))
+            made = _make_two_line_listen('palm-listen', valid_lines)
+            if made is not None:
+                palm_ex.append(made)
         palm_step = {
             'key': 'palm',
             'title': _text('Tantangan', 'Challenge'),
@@ -1155,13 +1178,17 @@ def _split_one_paw(old_paw, spec, new_a_num, new_b_num, prior_words, global_word
             rl['key'] = 'review-listen'
             rev_ex.append(rl)
         elif two_line_listens and len(valid_lines) >= 3:
-            rev_ex.append(_make_two_line_listen('review-listen', list(reversed(valid_lines))))
+            made = _make_two_line_listen('review-listen', list(reversed(valid_lines)))
+            if made is not None:
+                rev_ex.append(made)
         elif two_line_listens:
             rl = copy.deepcopy(two_line_listens[0])
             rl['key'] = 'review-listen'
             rev_ex.append(rl)
         else:
-            rev_ex.append(_make_two_line_listen('review-listen', list(reversed(valid_lines))))
+            made = _make_two_line_listen('review-listen', list(reversed(valid_lines)))
+            if made is not None:
+                rev_ex.append(made)
 
         non_ext = [w['key'] for w in half_words if not w.get('extension')]
         for gi, grp in enumerate(_groups_of(non_ext, old_words_by_key)):
