@@ -7,6 +7,7 @@ import {
   KANA_STAGE_PATH,
   kanaPassed,
   marksLessonQuestions,
+  marksScripts,
   type MarksQuestion,
 } from '@/domain/kanaGate'
 import { useAppState } from '@/hooks/useAppState'
@@ -68,9 +69,16 @@ function RuleRow({ rule }: { rule: readonly [string, string, string, string] }) 
 export function KanaMarksLesson() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { user, progress } = useAppState()
+  const { user, progress, srs } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
-  const [questions] = useState<MarksQuestion[]>(() => marksLessonQuestions(kanaTable))
+  // Hanya aksara yang huruf dasarnya sudah dikenal: yang baru beres hiragana belum diuji ガ atau パ.
+  const [scripts] = useState(() => marksScripts(kanaTable, srs.items, progress.kana))
+  const withKatakana = scripts.length === 0 || scripts.includes('kata')
+  // Yang baru tuntas satu huruf diarahkan kembali ke tab Huruf, kecuali datang dari tes kana.
+  const readyForTest = scripts.length !== 1 || location.state?.fromTest === true
+  const [questions] = useState<MarksQuestion[]>(() =>
+    marksLessonQuestions(kanaTable, Math.random, 10, scripts),
+  )
   const [index, setIndex] = useState(-1)
   const [chosen, setChosen] = useState<string | null>(null)
   const [correct, setCorrect] = useState(0)
@@ -128,12 +136,16 @@ export function KanaMarksLesson() {
               <RuleRow key={rule[2]} rule={rule} />
             ))}
           </ul>
-          <p className={cx(page.micro, styles.center)}>{copy.katakana}</p>
-          <ul className={styles.rules}>
-            {KATAKANA.map((rule) => (
-              <RuleRow key={rule[2]} rule={rule} />
-            ))}
-          </ul>
+          {withKatakana && (
+            <>
+              <p className={cx(page.micro, styles.center)}>{copy.katakana}</p>
+              <ul className={styles.rules}>
+                {KATAKANA.map((rule) => (
+                  <RuleRow key={rule[2]} rule={rule} />
+                ))}
+              </ul>
+            </>
+          )}
         </section>
         <div className={player.dock}>
           <div className={player.foot}>
@@ -165,7 +177,7 @@ export function KanaMarksLesson() {
         </section>
         <div className={player.dock}>
           <div className={cx(player.foot, styles.stack)}>
-            {!kanaPassed(progress.kana) && (
+            {!kanaPassed(progress.kana) && readyForTest && (
               <Button
                 block
                 onClick={() => navigate(`${KANA_STAGE_PATH}/tes`, { state: location.state })}
@@ -173,7 +185,11 @@ export function KanaMarksLesson() {
                 {copy.toTest}
               </Button>
             )}
-            <Button block variant="secondary" onClick={back}>
+            <Button
+              block
+              variant={!kanaPassed(progress.kana) && readyForTest ? 'secondary' : 'primary'}
+              onClick={back}
+            >
               {copy.backToKana}
             </Button>
           </div>

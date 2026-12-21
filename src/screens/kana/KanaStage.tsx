@@ -96,7 +96,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
       !marksLessonDone(evidence) &&
       remaining.some((entry) => entry.family === 'marks')
     )
-      return <Navigate to={MARKS_PATH} replace state={location.state} />
+      return <Navigate to={MARKS_PATH} replace state={{ ...location.state, fromTest: true }} />
     return (
       <KanaAttempt
         key={script ?? 'all'}

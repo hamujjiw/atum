@@ -253,6 +253,44 @@ export function confusableGroupsFor(script: KanaScript): readonly string[] {
   return script === 'hira' ? ALL_HIRA_GROUPS : ALL_KATA_GROUPS
 }
 
+/**
+ * Kelompok huruf yang bunyinya mirip bagi pemula (laporan pengguna: susah membedakan r, h, g, k saat mendengar):
+ * berat dan ringan (か/が), baris は dengan ば dan ぱ, r Jepang yang terdengar seperti d atau n, は yang dibaca wa,
+ * serta し/ひ dan つ/す. Hanya dipakai soal dengar di latihan Huruf mirip; katakana memakai pasangan yang sama.
+ */
+const SOUND_HIRA_GROUPS = [
+  'かが',
+  'きぎ',
+  'くぐ',
+  'けげ',
+  'こご',
+  'さざ',
+  'しじ',
+  'すず',
+  'せぜ',
+  'そぞ',
+  'ただ',
+  'てで',
+  'とど',
+  'はばぱ',
+  'ひびぴ',
+  'ふぶぷ',
+  'へべぺ',
+  'ほぼぽ',
+  'らだな',
+  'れでね',
+  'ろどの',
+  'るぬ',
+  'はわ',
+  'しひ',
+  'つす',
+] as const
+
+/** Kelompok huruf yang bunyinya mirip untuk satu aksara (mis. か/が, ら/だ/な, ハ/ワ). */
+export function soundGroupsFor(script: KanaScript): readonly string[] {
+  return script === 'hira' ? SOUND_HIRA_GROUPS : SOUND_HIRA_GROUPS.map((group) => toKatakana(group))
+}
+
 /** Huruf yang bentuknya mirip, dipakai sebagai pengecoh supaya latihan tidak terlalu mudah. */
 export function confusablesOf(kana: string): string[] {
   if ([...kana].length !== 1) return []
