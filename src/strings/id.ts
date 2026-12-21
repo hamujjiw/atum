@@ -2936,6 +2936,7 @@ export const t = {
     sizeLabel: 'Ukuran gambar',
     story: 'Story',
     feed: 'Feed',
+    showName: 'Tampilkan nama',
     action: 'Bagikan',
     saveImage: 'Simpan gambar',
     sharing: 'Menyiapkan...',
