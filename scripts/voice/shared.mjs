@@ -137,6 +137,26 @@ export function katakanaHaHeTopic(entry) {
 export const sentInKatakana = (entry) =>
   needsKatakanaHaHe(entry) || katakanaHaHeTopic(entry) !== null
 
+// Partikel は/へ ditulis わ/え di bacaan yang dikirim ke Azure (scripts/voice/particles.json, dibuat
+// tools/voice/particles.py dengan MeCab): Azure kadang membaca partikel apa adanya ("ha", "he") kalau salah
+// memenggal kalimat hiragana (これはじしょです). Teks tampilan dan kunci klip tidak berubah.
+let particleMap = null
+function particles() {
+  if (particleMap) return particleMap
+  try {
+    particleMap = JSON.parse(readFileSync('scripts/voice/particles.json', 'utf8'))
+  } catch {
+    particleMap = {}
+  }
+  return particleMap
+}
+
+/** Bacaan dengan partikel は/へ ditulis わ/え, atau null kalau teks itu tidak punya partikel. */
+export function particleReading(entry) {
+  if (entry.speaker === 'kana' || needsKatakanaHaHe(entry)) return null
+  return particles()[entry.text] ?? null
+}
+
 export const voiceOf = (entry) => VOICES[entry.speaker ?? 'guide']
 
 /** Tanda baca asli di tengah teks (yang di ujung dibuang), berurutan; 、 buatan di versi pelan tidak dihitung. */
@@ -149,7 +169,8 @@ export function midMarks(entry) {
  * Versi hash cache:
  * 1 = teks biasa, 2 = jeda tanda baca eksplisit, 4 = kata tunggal は/へ dikirim dalam Katakana (versi 3 dulu
  * terisi rekaman hiragana dari paket lama, jadi cache versi 3 di komputer mana pun tidak boleh dipakai lagi),
- * 5 = kata は/へ sebelum partikel は/へ di dalam kalimat dikirim dalam Katakana (katakanaHaHeTopic).
+ * 5 = kata は/へ sebelum partikel は/へ di dalam kalimat dikirim dalam Katakana (katakanaHaHeTopic),
+ * 6 = partikel は/へ dikirim sebagai わ/え (particleReading; menggantikan versi 5 untuk teks itu).
  */
 export const clipHash = (entry) =>
   createHash('sha1')
@@ -157,11 +178,13 @@ export const clipHash = (entry) =>
       JSON.stringify([
         needsKatakanaHaHe(entry)
           ? 4
-          : katakanaHaHeTopic(entry)
-            ? 5
-            : midMarks(entry).length
-              ? 2
-              : 1,
+          : particleReading(entry)
+            ? 6
+            : katakanaHaHeTopic(entry)
+              ? 5
+              : midMarks(entry).length
+                ? 2
+                : 1,
         'azure',
         voiceOf(entry),
         entry.text,
@@ -177,7 +200,7 @@ export const escapeXml = (text) =>
 export function spoken(entry) {
   const source = needsKatakanaHaHe(entry)
     ? toKatakana(entry.text)
-    : (katakanaHaHeTopic(entry) ?? entry.text)
+    : (particleReading(entry) ?? katakanaHaHeTopic(entry) ?? entry.text)
   const trail = source.match(TRAILING)?.[0] ?? ''
   const lead = source.match(LEADING)?.[0] ?? ''
   const body = source.slice(lead.length, source.length - trail.length)
