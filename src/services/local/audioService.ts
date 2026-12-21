@@ -864,7 +864,7 @@ function clipFor(
   const reading = kanaOf(original)
   if (!letter && isOneMora(reading)) {
     // Kata satu suku kata berkanji (misalnya 歯 → は) dibaca sebagai kata, bukan partikel (は → わ).
-    // Klip huruf tidak punya versi pelan dan tidak pernah jatuh ke suara perangkat.
+    // Kata satu suku kata memakai klip huruf versi biasa dan tidak pernah jatuh ke suara perangkat.
     const sound = moraLetter(reading, !hasKanji(original))
     return hasClip(sound, false, 'kana') ? { text: sound, speaker: 'kana' } : 'silent'
   }
