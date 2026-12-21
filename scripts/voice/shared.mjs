@@ -185,7 +185,8 @@ export const clipHash = (entry) =>
               : midMarks(entry).length
                 ? 2
                 : 1,
-        'azure',
+        // Huruf versi pelan direkam dengan kecepatan 0,5 (LETTER_SLOW_RATE di synth.mjs).
+        entry.speaker === 'kana' && entry.slow ? 'azure-letter-0.5' : 'azure',
         voiceOf(entry),
         entry.text,
         entry.slow,

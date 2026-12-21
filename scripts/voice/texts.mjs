@@ -332,16 +332,19 @@ const kana = read('content/kana.json')
 for (const script of Object.values(kana))
   for (const cell of Object.values(script).flat(2)) {
     if (!cell?.kana) continue
-    const key = voiceKey(cell.kana, false, 'kana')
-    if (!texts.has(key))
-      texts.set(key, {
-        key,
-        text: cell.kana,
-        words: cell.kana,
-        slow: false,
-        pack: LETTER_PACK,
-        speaker: 'kana',
-      })
+    // Versi pelan untuk tombol kura-kura di soal dengar huruf (bunyi r, h, g, k yang mirip lebih jelas).
+    for (const slow of [false, true]) {
+      const key = voiceKey(cell.kana, slow, 'kana')
+      if (!texts.has(key))
+        texts.set(key, {
+          key,
+          text: cell.kana,
+          words: cell.kana,
+          slow,
+          pack: LETTER_PACK,
+          speaker: 'kana',
+        })
+    }
   }
 for (const story of read('content/stories.json').stories) {
   const { pack, city } = activityVoice(story.unit)
