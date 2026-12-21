@@ -343,11 +343,9 @@ export function LessonPlayer({
         next !== null &&
         questions[next.index]?.bare === true &&
         !(previous && questions[previous.index]?.bare) &&
-        // Tes penempatan berselang-seling per kelompok Paw, jadi penanda tanpa bantuan cukup sekali.
-        !(
-          silent &&
-          nextRun.entries.slice(0, nextRun.position).some((entry) => questions[entry.index]?.bare)
-        )
+        // Tes penempatan berselang-seling per kelompok Paw: label di atas soal sudah cukup, kartu penanda
+        // ("beberapa soal terakhir") tidak cocok di sana.
+        !silent
       setRun(nextRun)
       setPraise(randomPraise())
       const nextCards =

@@ -65,6 +65,7 @@ export const VOICE_CLIP_BUCKET_OVERRIDES = Object.freeze({
   'slow:ホテルはどうですか': 'fukuoka',
   'slow:ホテルはどこですか': 'fukuoka',
   いっしょにえいがをみませんか: 'fukuoka',
+  一分: 'fukuoka',
   これはわたしのノートです: 'fukuoka',
   そのみせはたかいですか: 'fukuoka',
   'はい、びょういんです': 'fukuoka',

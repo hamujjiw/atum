@@ -118,8 +118,8 @@ PAW10 = P.build([
     ], [
         understand('ji-listen', 'listen', [IT_TEN_FIVE], [IT_THREE_HALF], [IT_TWO]),
         understand('ji-read', 'read', [IT_SIX_HALF], [IT_THREE_HALF], [IT_ONE]),
-        understand('ji-read-2', 'read', [IT_TWO, IT_THREE_HALF], [IT_TWO, IT_EIGHT_HALF], [IT_FIVE, IT_THREE_HALF]),
-        understand('ji-read-3', 'read', [IT_FIVE, IT_EIGHT_HALF], [IT_FIVE, IT_SIX_HALF], [IT_ONE, IT_EIGHT_HALF]),
+        understand('ji-read-2', 'read', [ASK_TIME, IT_THREE_HALF], [ASK_TIME, IT_EIGHT_HALF], [ASK_TIME, IT_SIX_HALF]),
+        understand('ji-read-3', 'read', [ASK_TIME, IT_TWO], [ASK_TIME, IT_FIVE], [ASK_TIME, IT_ONE]),
         P.carrier('carrier-hour', 'ichiji', TIME),
         P.carrier('carrier-minute', 'ippun', TIME),
         P.carrier('carrier-half', 'ichijihan', TIME),
@@ -149,7 +149,7 @@ PAW10 = P.build([
     ], [
         understand('date-listen', 'listen', [ASK_BDAY, SAY_JUNE], [ASK_BDAY, SAY_FEB], [ASK_TIME, SAY_JUNE]),
         understand('date-read', 'read', [BDAY_OCT], [BDAY_MAY], [BDAY_MARCH]),
-        understand('date-read-2', 'read', [BDAY_MAY, SAY_FEB], [BDAY_MAY, SAY_OCT], [BDAY_MARCH, SAY_FEB]),
+        understand('date-read-2', 'read', [ASK_BDAY, SAY_OCT], [ASK_BDAY, SAY_JUNE], [ASK_BDAY, SAY_FEB]),
         P.carrier('carrier-day', 'one-day', DATE),
         P.carrier('carrier-month', 'ichigatsu', DATE),
         P.carrier('carrier-year', 'ichinen', DATE),
