@@ -1,5 +1,6 @@
 import type { ItemTier } from '@/domain/closet'
 import {
+  fitShareTitle,
   SHARE_CARD_DIMENSIONS,
   type ShareCardSize,
   type ShareCardVariant,
@@ -136,7 +137,7 @@ function fitFontSize(
   return minSize
 }
 
-/** Gambar judul nama kucing atau "Nama & Kucing" dalam satu baris terpusat (Opsi 1). */
+/** Gambar judul nama kucing atau "Nama & Kucing" dalam satu baris terpusat (Opsi 1) dengan batas lebar aman. */
 function drawTitleName(
   ctx: CanvasRenderingContext2D,
   cx: number,
@@ -148,32 +149,40 @@ function drawTitleName(
   ownerName: string | null | undefined,
   p: Palette,
 ) {
+  const fitted = fitShareTitle({
+    catName,
+    ownerName,
+    maxWidth,
+    startSize,
+    minSize,
+    measureAt: (size, sample) => {
+      ctx.font = `800 ${size}px ${p.fontStack}`
+      return ctx.measureText(sample).width
+    },
+  })
+
   ctx.textBaseline = 'alphabetic'
-  if (!ownerName) {
-    const nameSize = fitFontSize(ctx, catName, maxWidth, startSize, minSize, 800, p.fontStack)
+  ctx.font = `800 ${fitted.fontSize}px ${p.fontStack}`
+
+  if (!fitted.ownerText) {
     ctx.textAlign = 'center'
     ctx.fillStyle = p.text
-    ctx.font = `800 ${nameSize}px ${p.fontStack}`
-    ctx.fillText(catName, cx, y)
+    ctx.fillText(fitted.catText, cx, y)
     return
   }
 
-  const sep = ' & '
-  const combined = `${ownerName}${sep}${catName}`
-  const nameSize = fitFontSize(ctx, combined, maxWidth, startSize, minSize, 800, p.fontStack)
-  ctx.font = `800 ${nameSize}px ${p.fontStack}`
-  const ownerW = ctx.measureText(ownerName).width
-  const sepW = ctx.measureText(sep).width
-  const catW = ctx.measureText(catName).width
+  const ownerW = ctx.measureText(fitted.ownerText).width
+  const sepW = ctx.measureText(fitted.sep).width
+  const catW = ctx.measureText(fitted.catText).width
   const startX = cx - (ownerW + sepW + catW) / 2
 
   ctx.textAlign = 'left'
   ctx.fillStyle = p.text
-  ctx.fillText(ownerName, startX, y)
+  ctx.fillText(fitted.ownerText, startX, y)
   ctx.fillStyle = p.primaryInk
-  ctx.fillText(sep, startX + ownerW, y)
+  ctx.fillText(fitted.sep, startX + ownerW, y)
   ctx.fillStyle = p.text
-  ctx.fillText(catName, startX + ownerW + sepW, y)
+  ctx.fillText(fitted.catText, startX + ownerW + sepW, y)
 }
 
 function drawFooter(ctx: CanvasRenderingContext2D, width: number, isStory: boolean, p: Palette) {

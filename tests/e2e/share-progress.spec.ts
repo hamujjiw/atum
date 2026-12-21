@@ -3,6 +3,7 @@ import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { localDate } from '../../src/domain/dates.ts'
 import {
+  fitShareTitle,
   formatShareProgressLine,
   isStreakMilestone,
   resolveShareOwnerName,
@@ -71,6 +72,41 @@ test('logika milestone streak dan format teks progres (Kana, 0 Paw, dan >= 1 Paw
   expect(resolveShareOwnerName('linked', null, 'Mochi')).toBeNull()
   expect(resolveShareOwnerName('guest', 'Rina', 'Mochi')).toBeNull()
   expect(resolveShareOwnerName('signedOut', 'Rina', 'Mochi')).toBeNull()
+
+  // Nama sangat panjang (mis. 120 kode poin dari Google) tidak boleh melampaui batas lebar maksimum.
+  const measureAt = (size: number, sample: string) => sample.length * size * 0.62
+  const longOwner = 'Maria Fernanda de los Ángeles Hernández de la Cruz y Rodríguez'
+  const fittedLong = fitShareTitle({
+    catName: 'Princess Mochi',
+    ownerName: longOwner,
+    maxWidth: 940,
+    startSize: 72,
+    minSize: 30,
+    measureAt,
+  })
+  expect(fittedLong.fontSize).toBe(30)
+  expect(fittedLong.catText).toBe('Princess Mochi')
+  expect(fittedLong.ownerText?.endsWith('…')).toBe(true)
+  const combinedW =
+    measureAt(fittedLong.fontSize, fittedLong.ownerText ?? '') +
+    measureAt(fittedLong.fontSize, fittedLong.sep) +
+    measureAt(fittedLong.fontSize, fittedLong.catText)
+  expect(combinedW).toBeLessThanOrEqual(940)
+
+  // Kedua nama sama-sama sangat panjang tetap pas di dalam maxWidth.
+  const fittedBoth = fitShareTitle({
+    catName: 'Kucing Sangat Panjang Sekali Namanya Tidak Habis',
+    ownerName: longOwner,
+    maxWidth: 940,
+    startSize: 52,
+    minSize: 28,
+    measureAt,
+  })
+  const bothW =
+    measureAt(fittedBoth.fontSize, fittedBoth.ownerText ?? '') +
+    measureAt(fittedBoth.fontSize, fittedBoth.sep) +
+    measureAt(fittedBoth.fontSize, fittedBoth.catText)
+  expect(bothW).toBeLessThanOrEqual(940)
 })
 
 test('ringkasan sesi hanya menampilkan tombol Bagikan pada milestone streak', async ({ page }) => {
@@ -329,4 +365,45 @@ test('akun terhubung menampilkan Nama & Kucing di Profil dan Streak dengan sakla
     'aria-checked',
     'true',
   )
+})
+
+test('nama pengguna sangat panjang tetap terpotong rapi di PNG Story dan Feed tanpa melampaui tepi', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { value: () => false, configurable: true })
+  })
+
+  const now = Date.now()
+  const state = accountState('new', now)
+  state.auth = { status: 'linked', provider: 'google' }
+  state.user!.displayName = 'Maria Fernanda de los Ángeles Hernández de la Cruz y Rodríguez'
+  state.user!.settings.catName = 'Princess Mochi'
+  state.user!.stats.streakCurrent = 14
+  state.user!.stats.lastGoalDate = localDate(now)
+  await seedAccount(page, state)
+
+  await page.goto('/profil')
+  await page.getByRole('button', { name: 'Bagikan', exact: true }).click()
+  const sheet = page.locator('[data-share-sheet]')
+  const dialog = page.locator('dialog[open]')
+  await expect(sheet).toHaveAttribute('data-share-owner', 'true')
+  await expect(sheet).toHaveAttribute('data-share-ready', 'true')
+
+  const [storyDl] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('button', { name: 'Bagikan', exact: true }).click(),
+  ])
+  expect(readPngSize(readFileSync((await storyDl.path())!))).toEqual({ width: 1080, height: 1920 })
+
+  await dialog.getByRole('radio', { name: 'Feed', exact: true }).click()
+  await expect(sheet).toHaveAttribute('data-share-size', 'feed')
+  await expect(sheet).toHaveAttribute('data-share-ready', 'true')
+  const [feedDl] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('button', { name: 'Bagikan', exact: true }).click(),
+  ])
+  expect(readPngSize(readFileSync((await feedDl.path())!))).toEqual({ width: 1080, height: 1080 })
 })
