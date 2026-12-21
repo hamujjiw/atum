@@ -144,5 +144,10 @@ export async function shareResultCard({
 
   const blob = await canvasToPngBlob(canvas)
   if (!blob) return
-  await shareOrDownloadPng({ blob, fileName: 'atum-hasil-ujian.png', title })
+  await shareOrDownloadPng({
+    blob,
+    fileName: 'atum-hasil-ujian.png',
+    title,
+    fallbackOnAbort: true,
+  })
 }

@@ -217,6 +217,27 @@ export function canvasToPngBlob(canvas: HTMLCanvasElement): Promise<Blob | null>
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
 }
 
+/** Unduh berkas PNG langsung ke perangkat, melewati Web Share API. */
+export function downloadPngBlob(blob: Blob, fileName: string): void {
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  link.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+/** Cek apakah browser saat ini menyatakan mendukung berbagi berkas PNG lewat Web Share API. */
+export function canSharePngFiles(): boolean {
+  if (import.meta.env.MODE === 'mobile' || typeof navigator === 'undefined') return false
+  if (typeof navigator.canShare !== 'function' || typeof File !== 'function') return false
+  try {
+    return navigator.canShare({ files: [new File([], 'atum.png', { type: 'image/png' })] })
+  } catch {
+    return false
+  }
+}
+
 /**
  * Bagikan berkas PNG lewat Capacitor Share (mode mobile), Web Share API (web dengan dukungan berkas),
  * atau unduh langsung sebagai cadangan.
@@ -225,10 +246,13 @@ export async function shareOrDownloadPng({
   blob,
   fileName,
   title,
+  fallbackOnAbort = false,
 }: {
   blob: Blob
   fileName: string
   title: string
+  /** Jatuh ke unduhan saat Web Share menolak dengan `AbortError` (untuk layar satu tombol seperti hasil ujian). */
+  fallbackOnAbort?: boolean
 }): Promise<'shared' | 'downloaded' | 'cancelled'> {
   if (import.meta.env.MODE === 'mobile') {
     const { shareNativeImage } = await import('@/services/native/files')
@@ -246,18 +270,13 @@ export async function shareOrDownloadPng({
       await navigator.share({ files: [file], title })
       return 'shared'
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') {
+      if (!fallbackOnAbort && error instanceof DOMException && error.name === 'AbortError') {
         return 'cancelled'
       }
       // Ditolak browser atau gagal berbagi: jatuh ke unduhan.
     }
   }
 
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = fileName
-  link.click()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  downloadPngBlob(blob, fileName)
   return 'downloaded'
 }

@@ -2907,6 +2907,7 @@ export const t: Strings = {
     story: 'Story',
     feed: 'Feed',
     action: 'Share',
+    saveImage: 'Save image',
     sharing: 'Preparing...',
     kanaStage: 'Kana',
     pawCount: (count: number) => (count === 1 ? '1 Paw' : `${count} Paws`),

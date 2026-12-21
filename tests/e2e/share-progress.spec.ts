@@ -107,7 +107,12 @@ test('lembar Bagikan dari Profil dan Lemari menghasilkan PNG 1080x1920 dan 1080x
   await seedAccount(page, state)
 
   await page.goto('/profil')
-  await page.getByRole('button', { name: 'Bagikan', exact: true }).click()
+  const profileShareBtn = page.getByRole('button', { name: 'Bagikan', exact: true })
+  const btnBox = await profileShareBtn.boundingBox()
+  expect(btnBox).toBeTruthy()
+  expect(btnBox!.width).toBeGreaterThanOrEqual(44)
+  expect(btnBox!.height).toBeGreaterThanOrEqual(44)
+  await profileShareBtn.click()
 
   const sheet = page.locator('[data-share-sheet]')
   await expect(sheet).toHaveAttribute('data-share-variant', 'profile')
@@ -174,4 +179,60 @@ test('popup pengumuman fitur Bagikan tampil sekali untuk pengguna aktif dan memb
   await page.reload()
   await page.waitForTimeout(1400)
   await expect(page.getByRole('dialog', { name: 'Sekarang bisa bagikan!' })).toHaveCount(0)
+})
+
+test('streak milestone setelah tiket kota menampilkan Bagikan dan Enter ditahan saat lembar terbuka', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const state = accountState('new')
+  await seedAccount(page, state)
+
+  await page.goto('/_ringkasan?mode=milestone&kind=ticket&streak=1')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
+
+  const shareBtn = page.getByRole('button', { name: 'Bagikan', exact: true })
+  await expect(shareBtn).toBeVisible()
+  await shareBtn.click()
+  await expect(
+    page.locator('[data-share-sheet][data-share-variant="streak"][data-share-ready="true"]'),
+  ).toBeVisible()
+
+  // Menekan Enter saat lembar terbuka tidak boleh memajukan langkah di balik dialog.
+  await page.keyboard.press('Enter')
+  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
+})
+
+test('tombol Simpan gambar langsung mengunduh PNG saat Web Share menolak dengan AbortError', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { value: () => true, configurable: true })
+    Object.defineProperty(navigator, 'share', {
+      value: () => Promise.reject(new DOMException('No share targets', 'AbortError')),
+      configurable: true,
+    })
+  })
+  const state = accountState('new')
+  await seedAccount(page, state)
+
+  await page.goto('/profil')
+  await page.getByRole('button', { name: 'Bagikan', exact: true }).click()
+  await expect(page.locator('[data-share-sheet][data-share-ready="true"]')).toBeVisible()
+
+  // Tombol Bagikan menangani AbortError tanpa crash, dan tombol Simpan gambar tetap tersedia untuk unduh langsung.
+  const dialog = page.locator('dialog[open]')
+  await dialog.getByRole('button', { name: 'Bagikan', exact: true }).click()
+  const saveBtn = dialog.getByRole('button', { name: 'Simpan gambar', exact: true })
+  await expect(saveBtn).toBeVisible()
+
+  const [download] = await Promise.all([page.waitForEvent('download'), saveBtn.click()])
+  expect(download.suggestedFilename()).toBe('atum-profil-story.png')
+  const filePath = await download.path()
+  expect(filePath).toBeTruthy()
+  expect(readPngSize(readFileSync(filePath!))).toEqual({ width: 1080, height: 1920 })
 })

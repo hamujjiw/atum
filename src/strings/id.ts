@@ -2937,6 +2937,7 @@ export const t = {
     story: 'Story',
     feed: 'Feed',
     action: 'Bagikan',
+    saveImage: 'Simpan gambar',
     sharing: 'Menyiapkan...',
     kanaStage: 'Kana',
     pawCount: (count: number) => `${count} Paw`,

@@ -9,7 +9,7 @@ import type { SetId } from '@/domain/costume'
 import type { ShareCardSize, ShareCardVariant } from '@/domain/shareProgress'
 import { useShareProgressData } from '@/hooks/useShareProgressData'
 import { renderProgressShareCard } from '@/lib/progressShareCard'
-import { shareOrDownloadPng } from '@/lib/shareCard'
+import { canSharePngFiles, downloadPngBlob, shareOrDownloadPng } from '@/lib/shareCard'
 import { t } from '@/strings'
 import { Segmented } from './Segmented'
 import styles from './ShareProgressSheet.module.css'
@@ -159,20 +159,30 @@ export function ShareProgressSheet({
   const previewUrl = ready ? rendered.url : null
   const blob = ready ? rendered.blob : null
 
+  const fileNameOf = () => {
+    const slug = variant === 'streak' ? 'streak' : variant === 'costume' ? 'kostum' : 'profil'
+    return `atum-${slug}-${size}.png`
+  }
+
+  const showExplicitDownload = canSharePngFiles()
+
   const handleShare = async () => {
     if (!blob || sharing) return
     setSharing(true)
     try {
-      const slug = variant === 'streak' ? 'streak' : variant === 'costume' ? 'kostum' : 'profil'
-      const fileName = `atum-${slug}-${size}.png`
       await shareOrDownloadPng({
         blob,
-        fileName,
+        fileName: fileNameOf(),
         title: t.share.fileTitle,
       })
     } finally {
       setSharing(false)
     }
+  }
+
+  const handleDownload = () => {
+    if (!blob || sharing) return
+    downloadPngBlob(blob, fileNameOf())
   }
 
   return (
@@ -181,15 +191,28 @@ export function ShareProgressSheet({
       onClose={onClose}
       title={t.share.sheetTitle[variant]}
       footer={
-        <Button
-          block
-          icon={<Icon name="share" size={18} />}
-          loading={sharing}
-          disabled={!blob}
-          onClick={() => void handleShare()}
-        >
-          {sharing ? t.share.sharing : t.share.action}
-        </Button>
+        <div className={styles.actions}>
+          <Button
+            block
+            icon={<Icon name="share" size={18} />}
+            loading={sharing}
+            disabled={!blob}
+            onClick={() => void handleShare()}
+          >
+            {sharing ? t.share.sharing : t.share.action}
+          </Button>
+          {showExplicitDownload && (
+            <Button
+              block
+              variant="ghost"
+              icon={<Icon name="download" size={18} />}
+              disabled={!blob || sharing}
+              onClick={handleDownload}
+            >
+              {t.share.saveImage}
+            </Button>
+          )}
+        </div>
       }
     >
       {open && (
