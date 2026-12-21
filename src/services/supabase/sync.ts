@@ -18,9 +18,15 @@ import type { Json } from './database'
 
 /** Penanda di perangkat: akun yang tersambung dan apakah ada perubahan yang belum terkirim. */
 const META_KEY = 'atum:sync'
+/**
+ * Jeda kirim sesudah perubahan. Tiap sinkron menarik lalu mengirim tiga tabel (enam permintaan yang semuanya tercatat
+ * di log Supabase), jadi perubahan kecil ditampung dulu; selesai kegiatan, belanja, lencana, dan pengaturan tetap
+ * dikirim cepat. Progres selalu tersimpan di perangkat lebih dulu dan dikirim saat aplikasi ditutup atau dibuka lagi.
+ */
 const PUSH_DELAY_MS = 1500
-/** Jeda minimum antara dua tarikan ulang saat aplikasi kembali dibuka. */
-const REFRESH_GAP_MS = 3000
+const QUIET_PUSH_DELAY_MS = 30_000
+/** Jeda minimum antara dua tarikan ulang saat aplikasi kembali dibuka (progres dari perangkat lain). */
+const REFRESH_GAP_MS = 120_000
 
 interface Meta {
   uid: string
@@ -152,6 +158,22 @@ function writeMeta(meta: Meta | null) {
 }
 
 const baseOf = (meta: Meta | null, uid: string) => (meta?.uid === uid ? meta.base : undefined)
+
+/** Selesai kegiatan (XP, lencana), belanja atau ganti kostum, pengaturan, dan onboarding dikirim tanpa menunggu lama. */
+function importantChange(before: AppState, after: AppState): boolean {
+  const a = before.user
+  const b = after.user
+  if (!a || !b) return a !== b
+  return (
+    a.stats !== b.stats ||
+    a.badges !== b.badges ||
+    a.closet !== b.closet ||
+    a.settings !== b.settings ||
+    a.onboarding !== b.onboarding ||
+    a.displayName !== b.displayName ||
+    a.mascot !== b.mascot
+  )
+}
 
 function markDirty(uid: string) {
   const meta = readMeta()
@@ -445,8 +467,12 @@ export function createSync(supabase: SupabaseClient) {
    * perangkat ini tidak pernah menimpa progres yang dibuat di perangkat lain. Data demo tidak ikut: selama data
    * demo dipakai, isi perangkat bukan milik akun (`auth.uid` kosong) dan tidak dikirim maupun ditimpa.
    */
+  /** Ada perubahan penting yang belum terkirim: kiriman berikutnya tidak menunggu jeda panjang. */
+  let urgent = false
+
   async function syncOnce() {
     window.clearTimeout(timer)
+    urgent = false
     const uid = connectedUid
     const mine = epoch
     if (!uid || store.getState().auth.uid !== uid) return
@@ -592,7 +618,9 @@ export function createSync(supabase: SupabaseClient) {
     }
     markDirty(connectedUid)
     window.clearTimeout(timer)
-    timer = window.setTimeout(() => void flush(), PUSH_DELAY_MS)
+    // Perubahan kecil sesudah perubahan penting tidak memundurkan kiriman yang penting.
+    if (importantChange(before, previous)) urgent = true
+    timer = window.setTimeout(() => void flush(), urgent ? PUSH_DELAY_MS : QUIET_PUSH_DELAY_MS)
   })
   window.addEventListener('online', () => void flush())
   window.addEventListener('focus', refresh)
