@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { useLocation } from 'react-router'
 import { Button, Cat, Icon, Modal } from '@/components/ui'
+import { kanaProgress } from '@/domain/kanaGate'
 import { useAppState } from '@/hooks/useAppState'
 import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
@@ -27,7 +28,8 @@ export function ShareIntroPrompt() {
     (user?.stats.xpTotal ?? 0) > 0 ||
     Object.keys(progress.lessons).length > 0 ||
     Object.keys(progress.units).length > 0 ||
-    Object.keys(srs.items).length > 0
+    Object.keys(srs.items).length > 0 ||
+    Object.values(kanaProgress(progress.kana).passed).some(Boolean)
   const eligible =
     auth.status !== 'signedOut' &&
     splashDone &&
