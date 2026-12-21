@@ -74,7 +74,8 @@ export function KanaMarksLesson() {
   // Hanya aksara yang huruf dasarnya sudah dikenal: yang baru beres hiragana belum diuji ガ atau パ.
   const [scripts] = useState(() => marksScripts(kanaTable, srs.items, progress.kana))
   const withKatakana = scripts.length === 0 || scripts.includes('kata')
-  const readyForTest = scripts.length === 2
+  // Yang baru tuntas satu huruf diarahkan kembali ke tab Huruf, kecuali datang dari tes kana.
+  const readyForTest = scripts.length !== 1 || location.state?.fromTest === true
   const [questions] = useState<MarksQuestion[]>(() =>
     marksLessonQuestions(kanaTable, Math.random, 10, scripts),
   )
