@@ -92,3 +92,53 @@ export function fillDictionary(
   const extra = [...found].filter((entry): entry is [string, Gloss] => entry[1] !== null)
   return extra.length ? new Map([...dictionary, ...extra]) : dictionary
 }
+
+/**
+ * Kamus tampilan untuk ubin soal susun: tiap ubin diberi furigana sendiri, padahal bacaan kanji bisa bergantung pada
+ * kata di sebelahnya (人 dibaca にん di 五人, 何 dibaca なん di 何ですか). Kalimat jawaban utuh dipotong lewat kamus,
+ * lalu tiap ubin yang jatuh di dalam satu kata mendapat bacaan dari kata itu. Ubin pengecoh tetap memakai kamus biasa.
+ */
+export function tileDictionary(
+  tokens: readonly string[],
+  dictionary: ReadonlyMap<string, Gloss>,
+  readings: KanjiReadings,
+): ReadonlyMap<string, Gloss> {
+  const whole = tokens.join('')
+  const ranges: [number, number][] = []
+  let at = 0
+  for (const token of tokens) {
+    ranges.push([at, at + token.length])
+    at += token.length
+  }
+  const found = new Map<string, Gloss | null>()
+  let offset = 0
+  for (const segment of tokenize(whole, dictionary as Map<string, Gloss>)) {
+    const start = offset
+    const end = start + segment.text.length
+    offset = end
+    const { gloss } = segment
+    if (!gloss?.kana || !hasKanji(segment.text)) continue
+    let cells: Cell[] | undefined
+    for (const [from, to] of ranges) {
+      if (from < start || to > end) continue
+      const text = whole.slice(from, to)
+      if (!hasKanji(text)) continue
+      const exact = from === start && to === end
+      let kana: string | undefined = gloss.kana
+      if (!exact) {
+        cells ??= cellsOf(segment.text, gloss.kana, readings)
+        kana = cells && pieceReading(cells, from - start, to - start)
+      }
+      if (kana === undefined) continue
+      const known = found.get(text)
+      found.set(
+        text,
+        known === undefined || known?.kana === kana
+          ? { ...gloss, kana, romaji: exact ? gloss.romaji : '' }
+          : null,
+      )
+    }
+  }
+  const extra = [...found].filter((entry): entry is [string, Gloss] => entry[1] !== null)
+  return extra.length ? new Map([...dictionary, ...extra]) : dictionary
+}

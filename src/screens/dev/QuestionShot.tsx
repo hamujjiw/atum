@@ -27,7 +27,8 @@ import { t } from '@/strings'
  * Halaman uji (hanya `npm run dev`): satu soal dari konten di bingkai layar belajar (bilah atas, isi, tombol atau
  * lembar umpan balik), dipakai untuk tangkapan layar tata letak. Parameter: `q` (teks yang dimuat soal), `type`,
  * `n` (urutan kecocokan), `state` (idle, half, picked, right, wrong), `romaji=0`, `theme=dark`. Soal isian buatan
- * sendiri: `type=L09&before=…&fill=jawaban&after=…&wrong=pengecoh` (wrong boleh berulang) dan `prompt` (arti).
+ * sendiri: `type=L09&before=…&fill=jawaban&after=…&wrong=pengecoh` (wrong boleh berulang) dan `prompt` (arti); soal
+ * susun buatan sendiri: `type=L06&tokens=a|b|c&wrong=pengecoh`.
  */
 const noop = () => undefined
 
@@ -82,7 +83,19 @@ export function QuestionShot() {
             items: [],
           } as ChoiceQuestion,
         }
-      : matches[Number(params.get('n') ?? 0)]
+      : type === 'L06' && params.get('tokens') !== null
+        ? {
+            key: `order ${params.get('tokens')}`,
+            question: {
+              id: 'order',
+              type: 'L06',
+              prompt: { id: params.get('prompt') ?? 'Kalimat contoh.' },
+              tokens: (params.get('tokens') ?? '').split('|'),
+              distractors: params.getAll('wrong'),
+              items: [],
+            } as OrderQuestion,
+          }
+        : matches[Number(params.get('n') ?? 0)]
   const state = params.get('state') ?? 'idle'
   const romaji = params.get('romaji') !== '0'
   if (!entry) return <p data-missing>tidak ada soal</p>
