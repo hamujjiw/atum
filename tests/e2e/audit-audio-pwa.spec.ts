@@ -1028,7 +1028,8 @@ test('audioService: membuat ulang AudioContext dan mengklaim ulang audioSession 
   })
 
   // Skenario 1: pindah ke aplikasi lain + statechange 'interrupted'. Kembali ke tab tidak boleh resume() di luar gestur.
-  await page.evaluate(() => {
+  // Saat disembunyikan sesi dilepas ke 'auto' supaya iOS tidak menampilkan atum di Dynamic Island.
+  const released = await page.evaluate(() => {
     const audit = (
       window as unknown as {
         __switchAudit: {
@@ -1038,11 +1039,17 @@ test('audioService: membuat ulang AudioContext dan mengklaim ulang audioSession 
         }
       }
     ).__switchAudit
+    audit.sessionChanges.length = 0
     audit.setVisibility('hidden')
+    const changes = [...audit.sessionChanges]
     audit.instances[0]!.setState('interrupted')
     audit.setVisibility('visible')
+    // iOS kadang tetap melaporkan 'playback' setelah kembali walau sesinya sudah turun.
+    ;(navigator as unknown as { audioSession: { type: string } }).audioSession.type = 'playback'
     audit.sessionChanges.length = 0
+    return changes
   })
+  expect(released).toContain('auto')
 
   const beforeTap = await page.evaluate(() => {
     const audit = (

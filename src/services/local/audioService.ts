@@ -298,6 +298,36 @@ function claimPlaybackSession() {
   primeMediaElement()
 }
 
+/**
+ * Lepas sesi media saat halaman ditinggal: tanpa ini iOS menganggap atum masih memutar sesuatu dan menampilkan
+ * logonya di Dynamic Island atau layar kunci setelah aplikasi diusap keluar. Ketukan berikutnya (`wake()`)
+ * menyalakan semuanya lagi.
+ */
+function releaseMediaSession() {
+  stopMediaElement()
+  if (mediaPlayer) {
+    try {
+      mediaPlayer.pause()
+      mediaPlayer.removeAttribute('src')
+      mediaPlayer.load()
+    } catch {
+      // Abaikan jika elemen belum pernah dipakai.
+    }
+  }
+  try {
+    const session = (navigator as { audioSession?: { type: string } }).audioSession
+    if (session && session.type !== 'auto') session.type = 'auto'
+  } catch {
+    // Safari lama atau browser tanpa AudioSession API.
+  }
+  try {
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none'
+  } catch {
+    // Browser tanpa Media Session API.
+  }
+  if (context && context.state === 'running') void context.suspend().catch(() => undefined)
+}
+
 function resetAudioContext() {
   const old = context
   context = null
@@ -490,6 +520,7 @@ if (webAudio) {
     notifyInterrupted()
     silence()
     if (musicWanted) music?.stop()
+    releaseMediaSession()
   }
   const wake = (event: Event) => {
     if (!(VALID_UNLOCK_EVENTS as readonly string[]).includes(event.type)) return
