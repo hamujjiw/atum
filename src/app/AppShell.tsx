@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import { Splash } from '@/components/app/Splash'
 import { FeedbackAsk } from '@/components/app/FeedbackAsk'
 import { FeedPrompt } from '@/components/app/FeedPrompt'
+import { ShareIntroPrompt } from '@/components/app/ShareIntroPrompt'
 import { useTheme } from '@/hooks/useTheme'
 import { flushStaleVoiceReload } from '@/lib/staleVoiceReload'
 import { isWideRoute } from './desktopLayout'
@@ -32,6 +33,7 @@ export function AppShell() {
           <Outlet />
           <FeedPrompt />
           <FeedbackAsk />
+          <ShareIntroPrompt />
         </>
       )}
     </div>

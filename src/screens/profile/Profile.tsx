@@ -9,6 +9,7 @@ import { SignOutModal } from '@/components/app/SignOutModal'
 import { SOCIAL_ICONS } from '@/components/app/socialIcons'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
+import { ShareProgressSheet } from '@/components/app/ShareProgressSheet'
 import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { FeedCat } from '@/screens/feed/FeedAtum'
@@ -147,7 +148,7 @@ export function Profile() {
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
   const [sheet, setSheet] = useState<
-    'activity' | 'badges' | 'look' | 'streak' | 'install' | 'readiness' | null
+    'activity' | 'badges' | 'look' | 'streak' | 'install' | 'readiness' | 'share' | null
   >(null)
   const { mode: installMode, install: installApp } = useInstallPrompt()
   const { auth, user, progress, srs } = useLearnedView()
@@ -258,6 +259,14 @@ export function Profile() {
         <h1 className={page.title}>
           {guest ? t.profile.guest : (user?.displayName ?? t.profile.guest)}
         </h1>
+        <Button
+          variant="ghost"
+          icon={<Icon name="share" size={16} />}
+          className={styles.shareButton}
+          onClick={() => setSheet('share')}
+        >
+          {t.share.button}
+        </Button>
       </div>
 
       <div className={styles.body}>
@@ -719,6 +728,11 @@ export function Profile() {
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
       <StreakSheet open={sheet === 'streak'} onClose={() => setSheet(null)} />
       <InstallSheet open={sheet === 'install'} onClose={() => setSheet(null)} />
+      <ShareProgressSheet
+        variant="profile"
+        open={sheet === 'share'}
+        onClose={() => setSheet(null)}
+      />
       {rewards && (
         <RewardFly rewards={rewards} streak={stats.streak} onDone={() => setRewards(null)} />
       )}

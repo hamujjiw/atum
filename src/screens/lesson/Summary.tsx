@@ -2,9 +2,11 @@ import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } fro
 import { CostumeReward } from '@/components/app/CostumeReward'
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { DailyGoalRing } from '@/components/app/DailyGoalRing'
+import { ShareProgressSheet } from '@/components/app/ShareProgressSheet'
 import { StreakFlame } from '@/components/app/StreakFlame'
 import { StreakWeek } from '@/components/app/StreakWeek'
 import { Button, Card, Cat, Icon, ProgressBar, ProgressRing } from '@/components/ui'
+import { isStreakMilestone } from '@/domain/shareProgress'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
@@ -130,13 +132,35 @@ export function HabitScreen({
   /** Tombol bertumpuk di tengah juga di desktop, seperti di HP. */
   stack?: boolean
 }) {
+  const [shareOpen, setShareOpen] = useState(false)
   const streak = outcome.streak.increased
+  const canShareStreak = streak && isStreakMilestone(outcome.streak.current)
   return (
     <div className={styles.summary} data-summary-step={streak ? 'streak' : 'goal'}>
       <div className={cx(styles.summaryBody, styles.rewardBody, streak && styles.streakBody)}>
         {streak ? <StreakStep outcome={outcome} /> : <GoalStep outcome={outcome} />}
       </div>
-      <div className={cx(styles.footer, stack && styles.footerStack)}>{actions}</div>
+      <div className={cx(styles.footer, stack && styles.footerStack)}>
+        {actions}
+        {canShareStreak && (
+          <Button
+            block
+            variant="ghost"
+            icon={<Icon name="share" size={18} />}
+            onClick={() => setShareOpen(true)}
+          >
+            {t.share.button}
+          </Button>
+        )}
+      </div>
+      {canShareStreak && (
+        <ShareProgressSheet
+          variant="streak"
+          open={shareOpen}
+          onClose={() => setShareOpen(false)}
+          streakOverride={outcome.streak.current}
+        />
+      )}
     </div>
   )
 }
@@ -538,10 +562,13 @@ export function Summary({
   const [welcomed, setWelcomed] = useState(() => !closeup || reducedMotion())
   const [trophyDone, setTrophyDone] = useState(() => !trophy)
   const [eventRewardDismissed, setEventRewardDismissed] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
   const step = steps[position]!
   const eventRewardSet =
     step === 'rewards' && event?.unlockedSet && !eventRewardDismissed ? event.unlockedSet : null
-  const footer =
+  const canShareStreak =
+    step === 'streak' && outcome.streak.increased && isStreakMilestone(outcome.streak.current)
+  const primaryFooter =
     position === steps.length - 1 ? (
       actions
     ) : (
@@ -549,6 +576,21 @@ export function Summary({
         {t.common.continue}
       </Button>
     )
+  const footer = canShareStreak ? (
+    <>
+      {primaryFooter}
+      <Button
+        block
+        variant="ghost"
+        icon={<Icon name="share" size={18} />}
+        onClick={() => setShareOpen(true)}
+      >
+        {t.share.button}
+      </Button>
+    </>
+  ) : (
+    primaryFooter
+  )
   const cheer = mood === 'cheer'
   const [still] = useState(reducedMotion)
   // Semua tahap mengikuti panjang judul, bukan jeda tetap yang bisa saling menimpa saat bahasa berubah.
@@ -567,6 +609,7 @@ export function Summary({
 
   const canAdvance =
     !paused &&
+    !shareOpen &&
     !eventRewardSet &&
     position < steps.length - 1 &&
     !(step === 'score' && cheer && closeup && !welcomed) &&
@@ -687,6 +730,14 @@ export function Summary({
               setEventRewardDismissed(true)
             }}
             onClose={() => setEventRewardDismissed(true)}
+          />
+        )}
+        {canShareStreak && (
+          <ShareProgressSheet
+            variant="streak"
+            open={shareOpen}
+            onClose={() => setShareOpen(false)}
+            streakOverride={outcome.streak.current}
           />
         )}
       </div>

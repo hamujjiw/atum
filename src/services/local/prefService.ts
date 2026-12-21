@@ -3,16 +3,22 @@ export interface DevicePrefs {
   reviewSegment: 'ulangan' | 'pola' | 'ujian'
   /** Admin: semua kana, kanji, dan kata tampil sudah dipelajari (hanya tampilan, tidak disimpan ke akun). */
   adminAllLearned: boolean
+  /** Pengumuman sekali tentang fitur kartu Bagikan sudah pernah tampil di perangkat ini. */
+  shareIntroSeen: boolean
 }
 
 const KEY = 'atum:prefs'
 let memory: Partial<DevicePrefs> = {}
-const DEFAULTS: DevicePrefs = { reviewSegment: 'ulangan', adminAllLearned: true }
+const DEFAULTS: DevicePrefs = {
+  reviewSegment: 'ulangan',
+  adminAllLearned: true,
+  shareIntroSeen: false,
+}
 
 const REVIEW_SEGMENTS = new Set<DevicePrefs['reviewSegment']>(['ulangan', 'pola', 'ujian'])
 
 function validPref<K extends keyof DevicePrefs>(key: K, value: unknown): value is DevicePrefs[K] {
-  if (key === 'adminAllLearned') return typeof value === 'boolean'
+  if (key === 'adminAllLearned' || key === 'shareIntroSeen') return typeof value === 'boolean'
   if (key === 'reviewSegment')
     return typeof value === 'string' && REVIEW_SEGMENTS.has(value as DevicePrefs['reviewSegment'])
   return false

@@ -1,7 +1,7 @@
 import type { SectionScore } from '@/domain/examMode'
 import { reducedMotion } from '@/lib/motion'
+import { canvasToPngBlob, drawPawMark, serializeCatSvg, shareOrDownloadPng } from '@/lib/shareCard'
 import { localeService } from '@/services'
-import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
 import { t } from '@/strings'
 
 /** Hitung mundur 3-2-1 sebelum waktu bagian berjalan; dilewati kalau gerak dikurangi atau di tes otomatis. */
@@ -11,63 +11,6 @@ export const countdownWanted = () =>
 
 /** Kucing pengawas ujian. */
 export const PROCTOR = 'ace' as const
-
-/**
- * Salinan diam SVG kucing yang tampil: gaya hasil hitungan (tampil atau tidak, transformasi, warna) ditulis langsung
- * di tiap elemen, karena bagian rig diatur lewat CSS yang tidak ikut saat SVG dijadikan gambar.
- */
-function catImage(svg: Element | null): Promise<HTMLImageElement | null> {
-  if (!(svg instanceof SVGSVGElement)) return Promise.resolve(null)
-  const copy = svg.cloneNode(true) as SVGSVGElement
-  const live = [svg, ...svg.querySelectorAll('*')]
-  const cloned = [copy, ...copy.querySelectorAll('*')]
-  live.forEach((element, index) => {
-    const style = getComputedStyle(element)
-    const target = cloned[index]
-    if (!target) return
-    target.setAttribute(
-      'style',
-      [
-        `display:${style.display}`,
-        `visibility:${style.visibility}`,
-        `opacity:${style.opacity}`,
-        `fill:${style.fill}`,
-        `stroke:${style.stroke}`,
-        `transform:${style.transform}`,
-        `transform-origin:${style.transformOrigin}`,
-        `transform-box:${style.transformBox}`,
-      ].join(';'),
-    )
-    target.removeAttribute('class')
-  })
-  const box = svg.getBoundingClientRect()
-  copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-  copy.setAttribute('width', String(Math.round(box.width)))
-  copy.setAttribute('height', String(Math.round(box.height)))
-  const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`
-  return new Promise((resolve) => {
-    const image = new Image()
-    image.onload = () => resolve(image)
-    image.onerror = () => resolve(null)
-    image.src = url
-  })
-}
-
-/** Paw logo atum (bentuk sama dengan komponen Paw, kotak pandang 6 10 52 50). */
-function drawPaw(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, color: string) {
-  ctx.save()
-  ctx.translate(x, y)
-  ctx.scale(size / 52, size / 52)
-  ctx.translate(-6, -10)
-  ctx.fillStyle = color
-  for (const toe of PAW_TOES) {
-    ctx.beginPath()
-    ctx.ellipse(toe.cx, toe.cy, toe.rx, toe.ry, (toe.rotate * Math.PI) / 180, 0, Math.PI * 2)
-    ctx.fill()
-  }
-  ctx.fill(new Path2D(PAW_PAD))
-  ctx.restore()
-}
 
 /**
  * Kartu hasil sebagai gambar PNG 1080 x 1080 bergaya pratinjau tautan atum (langit, bukit, logo, kucingmu), tanpa
@@ -97,7 +40,7 @@ export async function shareResultCard({
   canvas.height = size
   const ctx = canvas.getContext('2d')
   if (!ctx) return
-  const catPicture = await catImage(cat)
+  const catPicture = await serializeCatSvg(cat)
 
   // Langit dan matahari pucat.
   const sky = ctx.createLinearGradient(0, 0, 0, size)
@@ -126,7 +69,7 @@ export async function shareResultCard({
   ctx.stroke(ridge)
 
   // Logo.
-  drawPaw(ctx, 72, 64, 88, token('--color-primary'))
+  drawPawMark(ctx, 72, 64, 88, token('--color-primary'))
   ctx.textAlign = 'left'
   ctx.fillStyle = token('--color-primary')
   ctx.font = `800 84px ${font}`
@@ -199,21 +142,7 @@ export async function shareResultCard({
   ctx.font = `700 30px ${font}`
   ctx.fillText('atum.pet', 1000, 1010)
 
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
+  const blob = await canvasToPngBlob(canvas)
   if (!blob) return
-  const file = new File([blob], 'atum-hasil-ujian.png', { type: 'image/png' })
-  if (navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file], title })
-      return
-    } catch {
-      // Dibatalkan pengguna atau ditolak browser: jatuh ke unduhan.
-    }
-  }
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = file.name
-  link.click()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  await shareOrDownloadPng({ blob, fileName: 'atum-hasil-ujian.png', title })
 }

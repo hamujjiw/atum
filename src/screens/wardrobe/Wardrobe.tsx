@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { CostumeReward } from '@/components/app/CostumeReward'
+import { ShareProgressSheet } from '@/components/app/ShareProgressSheet'
 import { eventCopy, lowerFirst } from '@/components/app/eventCopy'
 import { KobanAmount, KobanIcon } from '@/components/app/KobanIcon'
 import { Segmented } from '@/components/app/Segmented'
@@ -171,6 +172,7 @@ export function Wardrobe() {
   const [reward, setReward] = useState<SetId | null>(null)
   const [cheering, setCheering] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
 
   if (paramTab !== prevParamTab) {
     setPrevParamTab(paramTab)
@@ -294,7 +296,7 @@ export function Wardrobe() {
           onClick={() => navigate('/profil')}
         />
         <h1 className={page.topTitle}>{t.wardrobe.title}</h1>
-        <span aria-hidden="true" />
+        <IconButton icon="share" label={t.share.openAria} onClick={() => setShareOpen(true)} />
       </header>
       <main className={cx(styles.body, trying && styles.withTray)}>
         <div className={styles.shell}>
@@ -725,6 +727,7 @@ export function Wardrobe() {
           setReward(null)
         }}
       />
+      <ShareProgressSheet variant="costume" open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   )
 }
