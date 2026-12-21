@@ -1,7 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { KobanIcon } from '@/components/app/KobanIcon'
+import { ShareProgressSheet } from '@/components/app/ShareProgressSheet'
 import { Button, Cat, Icon } from '@/components/ui'
+import { isStreakMilestone } from '@/domain/shareProgress'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
@@ -272,10 +274,13 @@ function TicketOutcomeFlow({
   ]
   const [position, setPosition] = useState(0)
   const [welcomed, setWelcomed] = useState(() => !celebrate || reducedMotion())
+  const [shareOpen, setShareOpen] = useState(false)
   const step = steps[position]!
   const isFinal = position === steps.length - 1
+  const canShareStreak =
+    step === 'streak' && outcome.streak.increased && isStreakMilestone(outcome.streak.current)
 
-  const canAdvance = !(step === 'score' && !welcomed) && !isFinal
+  const canAdvance = !shareOpen && !(step === 'score' && !welcomed) && !isFinal
   useEffect(() => {
     if (!canAdvance) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -313,12 +318,27 @@ function TicketOutcomeFlow({
     )
   }
 
-  const footer = isFinal ? (
+  const primaryFooter = isFinal ? (
     finalAction
   ) : (
     <Button block autoFocus onClick={() => setPosition((current) => current + 1)}>
       {t.common.continue}
     </Button>
+  )
+  const footer = canShareStreak ? (
+    <>
+      {primaryFooter}
+      <Button
+        block
+        variant="ghost"
+        icon={<Icon name="share" size={18} />}
+        onClick={() => setShareOpen(true)}
+      >
+        {t.share.button}
+      </Button>
+    </>
+  ) : (
+    primaryFooter
   )
 
   const badge = outcome.badges.find((id) => step === `badge:${id}`)
@@ -355,6 +375,14 @@ function TicketOutcomeFlow({
           )}
         </div>
         <div className={layout.footer}>{footer}</div>
+        {canShareStreak && (
+          <ShareProgressSheet
+            variant="streak"
+            open={shareOpen}
+            onClose={() => setShareOpen(false)}
+            streakOverride={outcome.streak.current}
+          />
+        )}
       </main>
     )
   }

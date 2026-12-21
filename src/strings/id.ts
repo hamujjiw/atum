@@ -2925,6 +2925,31 @@ export const t = {
       },
     ],
   },
+  share: {
+    button: 'Bagikan',
+    openAria: 'Bagikan kostum',
+    sheetTitle: {
+      profile: 'Bagikan profil',
+      streak: 'Bagikan streak',
+      costume: 'Bagikan kostum',
+    },
+    sizeLabel: 'Ukuran gambar',
+    story: 'Story',
+    feed: 'Feed',
+    action: 'Bagikan',
+    saveImage: 'Simpan gambar',
+    sharing: 'Menyiapkan...',
+    kanaStage: 'Kana',
+    pawCount: (count: number) => `${count} Paw`,
+    streakLabel: 'hari beruntun',
+    streakShort: 'Hari',
+    previewAlt: (name: string) => `Pratinjau kartu ${name}`,
+    fileTitle: 'Progres belajar atum',
+    introTitle: 'Sekarang bisa bagikan!',
+    introBody: 'Buat kartu profil, streak, atau kostum kucingmu langsung dari atum.',
+    introAction: 'Coba bagikan',
+    introLater: 'Nanti saja',
+  },
 } as const
 
 type Widen<T> = T extends string

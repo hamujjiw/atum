@@ -223,6 +223,12 @@ export const glyphs = {
       {siluet('M10 3h4v8h3.5L12 16.5 6.5 11H10z')}
     </>
   ),
+  share: (
+    <>
+      {siluet('M4 14h3v4h10v-4h3v5q0 2-2 2H6q-2 0-2-2z', true)}
+      {siluet('M10 15h4V8.5h3.4L12 3 6.6 8.5H10z')}
+    </>
+  ),
   eye: (
     <>
       {fill(EYE, true)}

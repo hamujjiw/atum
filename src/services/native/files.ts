@@ -73,3 +73,25 @@ export async function saveNativePdf(fileName: string, bytes: Uint8Array): Promis
     if (!savedPersistently) throw error
   }
 }
+
+/**
+ * Simpan gambar PNG sementara ke Cache perangkat lalu buka lembar Share native Android/iOS.
+ */
+export async function shareNativeImage(fileName: string, blob: Blob, title: string): Promise<void> {
+  const bytes = new Uint8Array(await blob.arrayBuffer())
+  const data = uint8ToBase64(bytes)
+  const result = await Filesystem.writeFile({
+    path: `share/${fileName}`,
+    data,
+    directory: Directory.Cache,
+    recursive: true,
+  })
+  if (!result.uri) {
+    throw new Error(`Gagal menyiapkan gambar ${fileName} untuk dibagikan`)
+  }
+  await Share.share({
+    title,
+    files: [result.uri],
+    dialogTitle: title,
+  })
+}
