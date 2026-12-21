@@ -72,6 +72,23 @@ export function exerciseSpelling(
   return kana
 }
 
+function stripTrailingParens(value: string): string {
+  let out = value.trim()
+  while (/\([^()]*\)$/.test(out)) {
+    out = out.replace(/\s*\([^()]*\)$/, '').trim()
+  }
+  return out
+}
+
+/** Ringkas arti kata untuk lembar umpan balik: ambil arti pertama sebelum koma dan buang keterangan kurung di akhir. */
+function shortReadingMeaning(raw: string): string {
+  const trimmed = raw.trim()
+  if (!trimmed) return ''
+  const first = stripTrailingParens(trimmed).split(',')[0] ?? ''
+  const cleaned = stripTrailingParens(first)
+  return cleaned || trimmed
+}
+
 /**
  * Arti kata untuk lembar umpan balik pada soal baca kata (`L01` non-huruf tunggal), misalnya `あお → biru`.
  * Mengembalikan `null` untuk huruf tunggal, tipe soal lain, atau bila kata tidak memiliki arti di data.
@@ -85,10 +102,10 @@ export function readingWordMeaning(
   const word = question.prompt.jp.trim()
   if (!word || isSingleKana(word)) return null
   const direct = question.meaning?.trim()
-  if (direct) return { word, meaning: direct }
+  if (direct) return { word, meaning: shortReadingMeaning(direct) }
   const matched = Object.values(items).find(
     (item) => item.type === 'vocab' && item.jp === word && Boolean(item.meaning?.trim()),
   )
   const fallback = matched?.meaning?.trim()
-  return fallback ? { word, meaning: fallback } : null
+  return fallback ? { word, meaning: shortReadingMeaning(fallback) } : null
 }

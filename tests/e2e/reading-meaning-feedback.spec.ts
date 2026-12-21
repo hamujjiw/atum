@@ -74,6 +74,36 @@ test('readingWordMeaning mengambil arti kata L01 sesuai bahasa dan kosong untuk 
     meaning: 'payung',
   })
 
+  // Arti panjang diringkas ke arti pertama sebelum koma dan tanpa keterangan dalam kurung di akhir.
+  const longCases: readonly [string, string, string][] = [
+    ['だんだん', 'makin lama makin, sedikit demi sedikit', 'makin lama makin'],
+    ['いじんかん', 'rumah orang asing zaman dulu (Kitano)', 'rumah orang asing zaman dulu'],
+    ['もみじまんじゅう', 'momiji manju (kue isi kacang merah)', 'momiji manju'],
+    ['いやがります', '(orang lain) tidak mau, tidak suka', '(orang lain) tidak mau'],
+    ['かざみどり', 'penunjuk arah angin berbentuk ayam', 'penunjuk arah angin berbentuk ayam'],
+    ['てすと', '(keterangan saja)', '(keterangan saja)'],
+    ['てすと2', 'arti utama (catatan, tambahan)', 'arti utama'],
+    ['いじんかん', 'old foreign residence (Kitano)', 'old foreign residence'],
+  ]
+  for (const [jp, raw, expected] of longCases) {
+    const q: ChoiceQuestionL01 = {
+      id: `long-${jp}`,
+      type: 'L01',
+      prompt: { jp },
+      meaning: raw,
+      choices: ['a', 'b', 'c'],
+      answer: 'a',
+      items: [],
+    }
+    expect(
+      readingWordMeaning(q, {}, (text) => singleKanaSet.has(text)),
+      raw,
+    ).toEqual({
+      word: jp,
+      meaning: expected,
+    })
+  }
+
   // Sesi kana (ID dan EN) menyertakan meaning pada soal baca kata, bukan pada huruf tunggal.
   const learnedTwoRows = Object.fromEntries(
     kanaTable.hira.gojuon
@@ -124,6 +154,11 @@ async function measureShot(page: Page, url: string) {
     })
     const feedback = screen.querySelector<HTMLElement>('section[class*="feedback"]')
     const meaning = screen.querySelector<HTMLElement>('[data-feedback-meaning]')
+    const meaningLines = (() => {
+      if (!meaning) return 0
+      const lineHeight = parseFloat(getComputedStyle(meaning).lineHeight) || 18
+      return Math.max(1, Math.round(meaning.getBoundingClientRect().height / lineHeight))
+    })()
     return {
       scrollHeight: document.documentElement.scrollHeight,
       innerHeight: window.innerHeight,
@@ -131,9 +166,14 @@ async function measureShot(page: Page, url: string) {
       innerWidth: window.innerWidth,
       choices,
       feedbackY: feedback ? Math.round(feedback.getBoundingClientRect().y) : null,
+      feedbackBottom: feedback ? Math.round(feedback.getBoundingClientRect().bottom) : null,
       hasAnswerCard: Boolean(feedback?.querySelector('[class*="fbAnswer"]')),
       meaningText: meaning?.textContent?.trim() ?? null,
-      meaningHeight: meaning ? Math.round(meaning.getBoundingClientRect().height) : null,
+      meaningLines,
+      meaningScrollWidth: meaning ? meaning.scrollWidth : 0,
+      meaningClientWidth: meaning ? meaning.clientWidth : 0,
+      meaningOverflow: meaning ? getComputedStyle(meaning).textOverflow : null,
+      meaningBottom: meaning ? Math.round(meaning.getBoundingClientRect().bottom) : null,
     }
   })
 }
@@ -175,7 +215,120 @@ for (const lang of ['id', 'en'] as const) {
       ] as const) {
         expect(snap.meaningText, `${label} arti kata`).toBe(`あお → ${meaning}`)
         expect(snap.hasAnswerCard, `${label} tanpa fbAnswer`).toBe(false)
-        expect(snap.meaningHeight, `${label} satu baris`).toBeLessThanOrEqual(26)
+        expect(snap.meaningLines, `${label} maksimal 2 baris`).toBeLessThanOrEqual(2)
+        expect(snap.meaningScrollWidth, `${label} tidak terpotong samping`).toBeLessThanOrEqual(
+          snap.meaningClientWidth,
+        )
+        expect(snap.meaningOverflow, `${label} tanpa elipsis`).not.toBe('ellipsis')
+        expect(snap.meaningBottom!, `${label} di dalam lembar`).toBeLessThanOrEqual(
+          snap.feedbackBottom!,
+        )
+        const lastChoiceBottom = Math.max(...snap.choices.map((c) => c.bottom))
+        expect(snap.feedbackY!, `${label} tidak menutupi pilihan`).toBeGreaterThanOrEqual(
+          lastChoiceBottom - 1,
+        )
+        for (let i = 0; i < idle.choices.length; i += 1) {
+          expect(Math.abs(snap.choices[i]!.y - idle.choices[i]!.y)).toBeLessThanOrEqual(1)
+        }
+      }
+    })
+  }
+}
+
+const LONG_DICTIONARY_CASES = [
+  {
+    lang: 'id' as const,
+    word: 'だんだん',
+    answer: 'dandan',
+    wrong: ['kantan', 'sanzan'],
+    rawMeaning: 'makin lama makin, sedikit demi sedikit',
+    expected: 'だんだん → makin lama makin',
+  },
+  {
+    lang: 'en' as const,
+    word: 'だんだん',
+    answer: 'dandan',
+    wrong: ['kantan', 'sanzan'],
+    rawMeaning: 'gradually',
+    expected: 'だんだん → gradually',
+  },
+  {
+    lang: 'id' as const,
+    word: 'かざみどり',
+    answer: 'kazamidori',
+    wrong: ['kazarimono', 'kazegusuri'],
+    rawMeaning: 'penunjuk arah angin berbentuk ayam',
+    expected: 'かざみどり → penunjuk arah angin berbentuk ayam',
+  },
+  {
+    lang: 'id' as const,
+    word: 'いじんかん',
+    answer: 'ijinkan',
+    wrong: ['ichiban', 'ijimeru'],
+    rawMeaning: 'rumah orang asing zaman dulu (Kitano)',
+    expected: 'いじんかん → rumah orang asing zaman dulu',
+  },
+  {
+    lang: 'en' as const,
+    word: 'おすそわけ',
+    answer: 'osusowake',
+    wrong: ['otoshidama', 'otsukaresama'],
+    rawMeaning: 'sharing (a gift) with others',
+    expected: 'おすそわけ → sharing (a gift) with others',
+  },
+] as const
+
+for (const sample of LONG_DICTIONARY_CASES) {
+  for (const viewport of [
+    { width: 375, height: 660 },
+    { width: 360, height: 640 },
+  ] as const) {
+    test(`arti panjang kamus (${sample.word}, ${sample.lang}) muat tanpa elipsis atau gulir di ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.addInitScript((value) => {
+        localStorage.setItem('atum:lang', value)
+        Math.random = () => 0.42
+      }, sample.lang)
+
+      const q = new URLSearchParams({
+        type: 'L01',
+        word: sample.word,
+        answer: sample.answer,
+        meaning: sample.rawMeaning,
+        romaji: '0',
+      })
+      for (const w of sample.wrong) q.append('wrong', w)
+
+      const idle = await measureShot(page, `/_soal?${q}&state=idle`)
+      const right = await measureShot(page, `/_soal?${q}&state=right`)
+      const wrong = await measureShot(page, `/_soal?${q}&state=wrong`)
+
+      for (const [label, snap] of [
+        ['idle', idle],
+        ['right', right],
+        ['wrong', wrong],
+      ] as const) {
+        expect(snap.scrollWidth, `${label} scrollWidth`).toBeLessThanOrEqual(snap.innerWidth)
+        expect(snap.scrollHeight, `${label} scrollHeight`).toBeLessThanOrEqual(snap.innerHeight)
+      }
+
+      for (const [label, snap] of [
+        ['right', right],
+        ['wrong', wrong],
+      ] as const) {
+        expect(snap.meaningText, `${label} teks penuh`).toBe(sample.expected)
+        expect(snap.hasAnswerCard, `${label} tanpa fbAnswer`).toBe(false)
+        expect(snap.meaningLines, `${label} maksimal 2 baris`).toBeLessThanOrEqual(2)
+        expect(snap.meaningScrollWidth, `${label} tidak terpotong samping`).toBeLessThanOrEqual(
+          snap.meaningClientWidth,
+        )
+        expect(snap.meaningOverflow, `${label} tanpa elipsis`).not.toBe('ellipsis')
+        expect(snap.meaningBottom!, `${label} di dalam lembar`).toBeLessThanOrEqual(
+          snap.feedbackBottom!,
+        )
         const lastChoiceBottom = Math.max(...snap.choices.map((c) => c.bottom))
         expect(snap.feedbackY!, `${label} tidak menutupi pilihan`).toBeGreaterThanOrEqual(
           lastChoiceBottom - 1,
