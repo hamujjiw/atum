@@ -799,6 +799,32 @@
   line-height: var(--type-heading-leading);
 }
 
+/* Lembar soal pilihan tetap satu baris teks di samping kucing (termasuk saat salah dengan arti kata ringkas). */
+.fbCompact .fbCorrection {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fbCompact .fbCorrection .fbText {
+  display: flex;
+}
+
+.fbCompact .fbCorrection .fbDetail {
+  grid-column: auto;
+}
+
+.fbMeaning {
+  display: block;
+  font-size: var(--type-caption);
+  line-height: var(--type-caption-leading);
+  overflow-wrap: break-word;
+}
+
+.fbMeaning [lang='ja'] {
+  font-size: var(--jp-xs);
+}
+
 @media (max-width: 1023px) {
   .choiceLocked > .dock > .foot {
     justify-content: flex-end;
