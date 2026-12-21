@@ -11,7 +11,7 @@ import { useShareProgressData } from '@/hooks/useShareProgressData'
 import { renderProgressShareCard } from '@/lib/progressShareCard'
 import { canSharePngFiles, downloadPngBlob, shareOrDownloadPng } from '@/lib/shareCard'
 import { t } from '@/strings'
-import { Segmented } from './Segmented'
+import { Segmented, Switch } from './Segmented'
 import styles from './ShareProgressSheet.module.css'
 
 interface ShareProgressSheetProps {
@@ -39,6 +39,7 @@ export function ShareProgressSheet({
 }: ShareProgressSheetProps) {
   const data = useShareProgressData(streakOverride)
   const [size, setSize] = useState<ShareCardSize>('story')
+  const [showOwnerName, setShowOwnerName] = useState(true)
   const [rendered, setRendered] = useState<{ key: string; url: string; blob: Blob } | null>(null)
   const [loadedCostumeId, setLoadedCostumeId] = useState<SetId | null>(() =>
     data.wear && getLoadedCostume25D(data.wear) ? data.wear : null,
@@ -70,9 +71,14 @@ export function ShareProgressSheet({
     }
   }, [needsCostume25D, data.wear, costumeReady])
 
+  const canToggleOwnerName = variant !== 'costume' && Boolean(data.ownerName)
+  const activeOwnerName = canToggleOwnerName && showOwnerName ? data.ownerName : null
+  const previewTitle = activeOwnerName ? `${activeOwnerName} & ${data.catName}` : data.catName
+
   const renderKey = [
     variant,
     size,
+    activeOwnerName ?? '',
     data.catName,
     data.streak,
     data.streakText,
@@ -105,6 +111,7 @@ export function ShareProgressSheet({
         variant,
         size,
         catSvg: svg,
+        ownerName: activeOwnerName,
         catName: data.catName,
         streak: data.streak,
         streakText: data.streakText,
@@ -137,6 +144,7 @@ export function ShareProgressSheet({
     renderKey,
     variant,
     size,
+    activeOwnerName,
     data.catName,
     data.costumeName,
     data.costumeTier,
@@ -221,6 +229,7 @@ export function ShareProgressSheet({
           data-share-sheet=""
           data-share-variant={variant}
           data-share-size={size}
+          data-share-owner={activeOwnerName ? 'true' : 'false'}
           data-share-ready={blob ? 'true' : 'false'}
         >
           <span ref={catHostRef} className={styles.stage} aria-hidden="true">
@@ -243,7 +252,7 @@ export function ShareProgressSheet({
                 <img
                   key={previewUrl}
                   src={previewUrl}
-                  alt={t.share.previewAlt(data.catName)}
+                  alt={t.share.previewAlt(previewTitle)}
                   className={styles.previewImg}
                 />
               ) : (
@@ -262,6 +271,17 @@ export function ShareProgressSheet({
               { value: 'feed', label: t.share.feed },
             ]}
           />
+
+          {canToggleOwnerName && (
+            <div className={styles.nameToggle}>
+              <span className={styles.nameToggleLabel}>{t.share.showName}</span>
+              <Switch
+                checked={showOwnerName}
+                label={t.share.showName}
+                onChange={setShowOwnerName}
+              />
+            </div>
+          )}
         </div>
       )}
     </BottomSheet>

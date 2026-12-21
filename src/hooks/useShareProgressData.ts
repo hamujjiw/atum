@@ -8,7 +8,7 @@ import { paw02 } from '@/domain/paw02'
 import { pawCourse } from '@/domain/pawCourse'
 import { pawCityOf } from '@/domain/pawMap'
 import { pawWordCount } from '@/domain/pawWords'
-import { formatShareProgressLine } from '@/domain/shareProgress'
+import { formatShareProgressLine, resolveShareOwnerName } from '@/domain/shareProgress'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -23,7 +23,7 @@ import { t } from '@/strings'
  * Kostum selalu mengambil kostum yang benar-benar dipakai dan dimiliki pengguna (`useWear`).
  */
 export function useShareProgressData(streakOverride?: number) {
-  const { progress, srs } = useLearnedView()
+  const { auth, user, progress, srs } = useLearnedView()
   const stats = useStats()
   const courseView = useCourseView()
   const { city } = useCity(courseView)
@@ -75,7 +75,10 @@ export function useShareProgressData(streakOverride?: number) {
   const costumeName = wear ? t.sets[wear].name : null
   const costumeTierLabel = costumeTier ? t.wardrobe.tier[costumeTier] : null
 
+  const ownerName = resolveShareOwnerName(auth.status, user?.displayName, catName)
+
   return {
+    ownerName,
     catName,
     look,
     wear,

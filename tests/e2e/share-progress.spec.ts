@@ -2,7 +2,11 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { localDate } from '../../src/domain/dates.ts'
-import { formatShareProgressLine, isStreakMilestone } from '../../src/domain/shareProgress.ts'
+import {
+  formatShareProgressLine,
+  isStreakMilestone,
+  resolveShareOwnerName,
+} from '../../src/domain/shareProgress.ts'
 
 function readPngSize(buf: Buffer): { width: number; height: number } {
   // Header PNG (8 byte) + IHDR length/type (8 byte), lalu lebar & tinggi uint32 BE.
@@ -59,6 +63,14 @@ test('logika milestone streak dan format teks progres (Kana, 0 Paw, dan >= 1 Paw
       pawCount: (n) => (n === 1 ? '1 Paw' : `${n} Paws`),
     }),
   ).toBe('Fukuoka, 1 Paw')
+
+  expect(resolveShareOwnerName('linked', 'Rina', 'Mochi')).toBe('Rina')
+  expect(resolveShareOwnerName('linked', '  Rina   Putri  ', 'Mochi')).toBe('Rina Putri')
+  expect(resolveShareOwnerName('linked', 'mochi', 'Mochi')).toBeNull()
+  expect(resolveShareOwnerName('linked', '   ', 'Mochi')).toBeNull()
+  expect(resolveShareOwnerName('linked', null, 'Mochi')).toBeNull()
+  expect(resolveShareOwnerName('guest', 'Rina', 'Mochi')).toBeNull()
+  expect(resolveShareOwnerName('signedOut', 'Rina', 'Mochi')).toBeNull()
 })
 
 test('ringkasan sesi hanya menampilkan tombol Bagikan pada milestone streak', async ({ page }) => {
@@ -117,7 +129,11 @@ test('lembar Bagikan dari Profil dan Lemari menghasilkan PNG 1080x1920 dan 1080x
   const sheet = page.locator('[data-share-sheet]')
   await expect(sheet).toHaveAttribute('data-share-variant', 'profile')
   await expect(sheet).toHaveAttribute('data-share-size', 'story')
+  await expect(sheet).toHaveAttribute('data-share-owner', 'false')
   await expect(sheet).toHaveAttribute('data-share-ready', 'true')
+  await expect(
+    page.locator('dialog[open]').getByRole('switch', { name: 'Tampilkan nama' }),
+  ).toHaveCount(0)
 
   const [storyDownload] = await Promise.all([
     page.waitForEvent('download'),
@@ -240,4 +256,77 @@ test('tombol Simpan gambar langsung mengunduh PNG saat Web Share menolak dengan 
   const filePath = await download.path()
   expect(filePath).toBeTruthy()
   expect(readPngSize(readFileSync(filePath!))).toEqual({ width: 1080, height: 1920 })
+})
+
+test('akun terhubung menampilkan Nama & Kucing di Profil dan Streak dengan saklar Tampilkan nama', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { value: () => false, configurable: true })
+  })
+
+  const now = Date.now()
+  const state = accountState('new', now)
+  state.auth = { status: 'linked', provider: 'email' }
+  state.user!.displayName = 'Rina'
+  state.user!.settings.catName = 'Mochi'
+  state.user!.stats.streakCurrent = 7
+  state.user!.stats.lastGoalDate = localDate(now)
+  await seedAccount(page, state)
+
+  // Profil: nama pengguna menyala bawaan ("Rina & Mochi") dan bisa dimatikan lewat saklar.
+  await page.goto('/profil')
+  await page.getByRole('button', { name: 'Bagikan', exact: true }).click()
+
+  const sheet = page.locator('[data-share-sheet]')
+  const dialog = page.locator('dialog[open]')
+  await expect(sheet).toHaveAttribute('data-share-variant', 'profile')
+  await expect(sheet).toHaveAttribute('data-share-owner', 'true')
+  await expect(sheet).toHaveAttribute('data-share-ready', 'true')
+  await expect(dialog.getByRole('img', { name: 'Pratinjau kartu Rina & Mochi' })).toBeVisible()
+
+  const toggle = dialog.getByRole('switch', { name: 'Tampilkan nama', exact: true })
+  await expect(toggle).toHaveAttribute('aria-checked', 'true')
+
+  const [withOwnerDl] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('button', { name: 'Bagikan', exact: true }).click(),
+  ])
+  const withOwnerBuf = readFileSync((await withOwnerDl.path())!)
+
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-checked', 'false')
+  await expect(sheet).toHaveAttribute('data-share-owner', 'false')
+  await expect(sheet).toHaveAttribute('data-share-ready', 'true')
+  await expect(dialog.getByRole('img', { name: 'Pratinjau kartu Mochi' })).toBeVisible()
+
+  const [withoutOwnerDl] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('button', { name: 'Bagikan', exact: true }).click(),
+  ])
+  const withoutOwnerBuf = readFileSync((await withoutOwnerDl.path())!)
+  expect(withOwnerBuf.equals(withoutOwnerBuf)).toBe(false)
+
+  // Lemari kostum: tetap fokus nama pet + kostum, tanpa saklar nama pengguna.
+  await dialog.getByRole('button', { name: 'Tutup', exact: true }).click()
+  await page.goto('/lemari')
+  await page.getByRole('button', { name: 'Bagikan kostum', exact: true }).click()
+  await expect(sheet).toHaveAttribute('data-share-variant', 'costume')
+  await expect(sheet).toHaveAttribute('data-share-owner', 'false')
+  await expect(sheet).toHaveAttribute('data-share-ready', 'true')
+  await expect(dialog.getByRole('switch', { name: 'Tampilkan nama' })).toHaveCount(0)
+  await expect(dialog.getByRole('img', { name: 'Pratinjau kartu Mochi' })).toBeVisible()
+
+  // Milestone streak: menampilkan nama pengguna bawaan dan saklar tersedia.
+  await page.goto('/_ringkasan?step=streak&days=7')
+  await page.getByRole('button', { name: 'Bagikan', exact: true }).click()
+  await expect(sheet).toHaveAttribute('data-share-variant', 'streak')
+  await expect(sheet).toHaveAttribute('data-share-owner', 'true')
+  await expect(sheet).toHaveAttribute('data-share-ready', 'true')
+  await expect(dialog.getByRole('switch', { name: 'Tampilkan nama', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
 })

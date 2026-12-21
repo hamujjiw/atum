@@ -2906,6 +2906,7 @@ export const t: Strings = {
     sizeLabel: 'Image size',
     story: 'Story',
     feed: 'Feed',
+    showName: 'Show my name',
     action: 'Share',
     saveImage: 'Save image',
     sharing: 'Preparing...',

@@ -19,6 +19,7 @@ export interface ProgressShareCardInput {
   variant: ShareCardVariant
   size: ShareCardSize
   catSvg: Element | null
+  ownerName?: string | null
   catName: string
   streak: number
   streakText: string
@@ -133,6 +134,46 @@ function fitFontSize(
     size -= 2
   }
   return minSize
+}
+
+/** Gambar judul nama kucing atau "Nama & Kucing" dalam satu baris terpusat (Opsi 1). */
+function drawTitleName(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  y: number,
+  maxWidth: number,
+  startSize: number,
+  minSize: number,
+  catName: string,
+  ownerName: string | null | undefined,
+  p: Palette,
+) {
+  ctx.textBaseline = 'alphabetic'
+  if (!ownerName) {
+    const nameSize = fitFontSize(ctx, catName, maxWidth, startSize, minSize, 800, p.fontStack)
+    ctx.textAlign = 'center'
+    ctx.fillStyle = p.text
+    ctx.font = `800 ${nameSize}px ${p.fontStack}`
+    ctx.fillText(catName, cx, y)
+    return
+  }
+
+  const sep = ' & '
+  const combined = `${ownerName}${sep}${catName}`
+  const nameSize = fitFontSize(ctx, combined, maxWidth, startSize, minSize, 800, p.fontStack)
+  ctx.font = `800 ${nameSize}px ${p.fontStack}`
+  const ownerW = ctx.measureText(ownerName).width
+  const sepW = ctx.measureText(sep).width
+  const catW = ctx.measureText(catName).width
+  const startX = cx - (ownerW + sepW + catW) / 2
+
+  ctx.textAlign = 'left'
+  ctx.fillStyle = p.text
+  ctx.fillText(ownerName, startX, y)
+  ctx.fillStyle = p.primaryInk
+  ctx.fillText(sep, startX + ownerW, y)
+  ctx.fillStyle = p.text
+  ctx.fillText(catName, startX + ownerW + sepW, y)
 }
 
 function drawFooter(ctx: CanvasRenderingContext2D, width: number, isStory: boolean, p: Palette) {
@@ -356,22 +397,18 @@ function renderProfileCard(
     isStory ? 10 : 6,
   )
 
-  // Nama kucing.
-  const nameY = isStory ? 956 : 548
-  const nameSize = fitFontSize(
+  // Nama pengguna + kucing (atau nama kucing saja untuk tamu / saat saklar nama dimatikan).
+  drawTitleName(
     ctx,
-    input.catName,
-    width - 160,
+    cx,
+    isStory ? 956 : 548,
+    width - 140,
     isStory ? 72 : 52,
-    34,
-    800,
-    p.fontStack,
+    30,
+    input.catName,
+    input.ownerName,
+    p,
   )
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'alphabetic'
-  ctx.fillStyle = p.text
-  ctx.font = `800 ${nameSize}px ${p.fontStack}`
-  ctx.fillText(input.catName, cx, nameY)
 
   // Kartu Profil Mochi: baris level/kota + 3 kolom statistik (Streak Paw oranye, Kata, Kanji).
   const cardW = isStory ? 896 : 920
@@ -577,13 +614,8 @@ function renderStreakCard(
     // Kucing bersorak di panggung halo hangat.
     drawCatInHalo(ctx, catPicture, cx, 854, 304, 594, p.streakLight, p, 12)
 
-    // Nama kucing + pil lokasi ringkas di bawah.
-    const nameSize = fitFontSize(ctx, input.catName, width - 160, 70, 36, 800, p.fontStack)
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'alphabetic'
-    ctx.fillStyle = p.text
-    ctx.font = `800 ${nameSize}px ${p.fontStack}`
-    ctx.fillText(input.catName, cx, 1264)
+    // Nama pengguna + kucing, lalu pil lokasi ringkas di bawah.
+    drawTitleName(ctx, cx, 1264, width - 140, 70, 30, input.catName, input.ownerName, p)
 
     // Pil lokasi/Paw bersih.
     const pillH = 98
@@ -609,12 +641,7 @@ function renderStreakCard(
     // Vertikal terpusat tetap paling simetris untuk avatar IG/WA: angka streak menonjol di kartu + kucing besar di atas.
     drawCatInHalo(ctx, catPicture, cx, 314, 212, 412, p.streakLight, p, 8)
 
-    const nameSize = fitFontSize(ctx, input.catName, width - 160, 52, 32, 800, p.fontStack)
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'alphabetic'
-    ctx.fillStyle = p.text
-    ctx.font = `800 ${nameSize}px ${p.fontStack}`
-    ctx.fillText(input.catName, cx, 594)
+    drawTitleName(ctx, cx, 594, width - 140, 52, 28, input.catName, input.ownerName, p)
 
     // Kartu highlight streak besar.
     const boxW = 860

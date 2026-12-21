@@ -38,3 +38,19 @@ export function formatShareProgressLine({
   if (pawsDone <= 0) return cityName
   return `${cityName}, ${pawCount(pawsDone)}`
 }
+
+/**
+ * Nama pengguna untuk kartu Bagikan (hanya akun terhubung yang punya nama berbeda dari nama kucing).
+ * Akun tamu atau nama kosong selalu mengembalikan `null` supaya kartu tidak pernah menampilkan "Tamu".
+ */
+export function resolveShareOwnerName(
+  authStatus: string,
+  displayName: string | null | undefined,
+  catName: string,
+): string | null {
+  if (authStatus !== 'linked') return null
+  const cleaned = displayName?.replace(/\s+/g, ' ').trim() ?? ''
+  if (!cleaned) return null
+  if (cleaned.toLowerCase() === catName.trim().toLowerCase()) return null
+  return cleaned
+}
