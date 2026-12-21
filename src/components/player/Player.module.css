@@ -877,6 +877,18 @@
   }
 }
 
+/*
+ * Soal ketik di layar sentuh tidak di tengah: keyboard HP (dengan bar aksesori iOS sekitar 345 px) menutupi kolom
+ * ketik yang ada di tengah, lalu iOS menggeser seluruh halaman ke atas dan kembali lagi (layar "loncat"). Dengan isi
+ * di atas, kolom ketik sudah terlihat di atas keyboard sejak awal.
+ */
+@media (max-width: 1023px) and (pointer: coarse) {
+  .centerExercises > .body:has([class*='typeField']),
+  .body:has([class*='typeField']) {
+    justify-content: flex-start;
+  }
+}
+
 @media (max-height: 720px) and (max-width: 1023px) {
   .centerExercises > .body {
     --exercise-prompt-gap: calc(var(--space-4) + var(--space-1));
