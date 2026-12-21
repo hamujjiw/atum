@@ -5,7 +5,7 @@ import { buildPractice, practiceSize } from '../../src/domain/practice.ts'
 import { buildReviewQuestions } from '../../src/domain/reviewQuestions.ts'
 import { buildFlashDeck } from '../../src/domain/flash.ts'
 import { kanjiGlyphReading } from '../../src/domain/kanjiGlyph.ts'
-import { fillDictionary } from '../../src/domain/fillReading.ts'
+import { fillDictionary, tileDictionary } from '../../src/domain/fillReading.ts'
 import type { Gloss } from '../../src/domain/hints.ts'
 
 test('bacaan glyph kanji: bacaan huruf, bukan seluruh kata pembawa, dan data tanpa bacaan', () => {
@@ -1857,6 +1857,30 @@ test('soal isian: kata berkanji yang terbelah rumpang dibaca dari kalimat utuhny
   expect(kanaOf('あらかじめきっぷを買っ', dictionary)).toBe('あらかじめきっぷをばいっ')
   // Kalimat tanpa kata berkanji yang terbelah memakai kamus tampilan apa adanya.
   expect(fillDictionary('これは', 'ほん', 'です', dictionary, readings)).toBe(dictionary)
+})
+
+test('furigana ubin soal susun dibaca dari kalimat utuh: 人 di 五人 にん, 何 di 何ですか なん', () => {
+  const word = (kana: string) => ({ romaji: '', meaning: 'arti', kana })
+  const dictionary = new Map<string, Gloss>([
+    ['人', word('ひと')],
+    ['五', word('ご')],
+    ['五人', word('ごにん')],
+    ['何', word('なに')],
+    ['何ですか', word('なんですか')],
+  ])
+  const readings = kanjiReadingMap([
+    { type: 'kanji', jp: '人', on: 'ジン、ニン', kun: 'ひと' },
+    { type: 'kanji', jp: '五', on: 'ゴ', kun: 'いつ（つ）' },
+    { type: 'kanji', jp: '何', on: 'カ', kun: 'なに、なん' },
+  ])
+  const tiles = tileDictionary(['子ども', 'は', '五', '人', 'です'], dictionary, readings)
+  expect(tiles.get('人')?.kana).toBe('にん')
+  expect(tiles.get('五')?.kana).toBe('ご')
+  expect(tileDictionary(['それ', 'は', '何', 'ですか'], dictionary, readings).get('何')?.kana).toBe(
+    'なん',
+  )
+  // Ubin yang bacaannya sama dengan kamus biasa tidak mengubah apa pun.
+  expect(tileDictionary(['この', '人', 'は'], dictionary, readings).get('人')?.kana).toBe('ひと')
 })
 
 test('pengaturan bacaan cuma Nyala atau Mati; nilai lama Otomatis dibaca Nyala', () => {

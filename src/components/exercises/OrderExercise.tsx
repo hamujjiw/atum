@@ -11,6 +11,8 @@ import { JP_TOKEN, capitalFirst, properNames, tileCase, trailingMark } from '@/d
 import { shuffle } from '@/domain/shuffle'
 import { useChoiceSize, useChoiceSizes, useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { hasKanji } from '@/domain/hints'
+import { tileDictionary } from '@/domain/fillReading'
+import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { useAid, useReading } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
@@ -81,6 +83,16 @@ export function OrderExercise({
     [question.tokens, question.distractors],
   )
   const endMark = useMemo(() => (translating ? null : trailingMark(bank)), [translating, bank])
+  // Furigana ubin dibaca dari kalimat jawaban utuh (人 di 五人 dibaca にん), termasuk ubin yang tanda akhirnya dipindah.
+  const tileWords = useMemo(() => {
+    if (translating) return displayGlossary
+    const bare = question.tokens.map((token) => token.replace(/[。？！?!]+$/, ''))
+    return tileDictionary(
+      bare,
+      tileDictionary(question.tokens, displayGlossary, kanjiReadings),
+      kanjiReadings,
+    )
+  }, [translating, question.tokens])
   const sentence = 'jp' in prompt ? (prompt.audioText ?? prompt.jp) : null
 
   useEffect(() => {
@@ -153,7 +165,13 @@ export function OrderExercise({
     return translating ? (
       text
     ) : (
-      <HintText text={text} hints={false} size={tileSizeOf(token)} className={styles.rubyBox} />
+      <HintText
+        text={text}
+        hints={false}
+        dictionary={tileWords}
+        size={tileSizeOf(token)}
+        className={styles.rubyBox}
+      />
     )
   }
   const tileStyleOf = (token: string) =>
