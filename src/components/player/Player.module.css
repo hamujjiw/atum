@@ -878,15 +878,39 @@
 }
 
 /*
- * Soal ketik di layar sentuh tidak di tengah: keyboard HP (dengan bar aksesori iOS sekitar 345 px) menutupi kolom
- * ketik yang ada di tengah, lalu iOS menggeser seluruh halaman ke atas dan kembali lagi (layar "loncat"). Dengan isi
- * di atas, kolom ketik sudah terlihat di atas keyboard sejak awal.
+ * Soal ketik saat keyboard layar terbuka (`data-keyboard`, tinggi keyboard di `--keyboard-inset` dari
+ * useKeyboardInset): layar dipendekkan seukuran bagian yang masih terlihat, jadi soal tetap di tengah area di atas
+ * keyboard dan tombol Periksa tepat di atas keyboard. iOS tidak mengecilkan halaman sendiri; tanpa ini keyboard
+ * menutupi kolom ketik dan iOS menggeser seluruh halaman ke atas lalu kembali (layar "loncat").
  */
-@media (max-width: 1023px) and (pointer: coarse) {
-  .centerExercises > .body:has([class*='typeField']),
-  .body:has([class*='typeField']) {
-    justify-content: flex-start;
-  }
+.screen[data-keyboard] {
+  height: calc(100 * var(--dvh) - var(--keyboard-inset));
+  min-height: 0;
+}
+
+.screen[data-keyboard] > .body {
+  --exercise-prompt-gap: var(--space-2);
+
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  overflow-y: auto;
+}
+
+/*
+ * Judul dan petunjuk cara mengetik sudah terbaca sebelum keyboard dibuka; ruang sempit di atas keyboard dipakai
+ * untuk soal, kolom ketik, pratinjau kana, dan tombol. Judul tetap dibacakan pembaca layar.
+ */
+.screen[data-keyboard] [class*='typeHint'] {
+  display: none;
+}
+
+.screen[data-keyboard] > .body h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-height: 720px) and (max-width: 1023px) {

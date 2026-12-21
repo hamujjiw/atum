@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { useSearchParams } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
@@ -20,6 +20,7 @@ import {
 } from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
+import { useKeyboardInset } from '@/hooks/useKeyboardInset'
 import { collect } from './sweepData'
 import { t } from '@/strings'
 
@@ -35,6 +36,7 @@ const noop = () => undefined
 export function QuestionShot() {
   const [params] = useSearchParams()
   const all = useMemo(() => collect().filter((entry) => !entry.chat), [])
+  const keyboardInset = useKeyboardInset(params.get('type') === 'L07')
   const type = params.get('type')
   const filter = params.get('q') ?? ''
   const key = params.get('k')
@@ -154,6 +156,12 @@ export function QuestionShot() {
               playerStyles.reviewing,
           )}
           data-shot={entry.key}
+          data-keyboard={keyboardInset > 0 ? '' : undefined}
+          style={
+            keyboardInset > 0
+              ? ({ '--keyboard-inset': `${keyboardInset}px` } as CSSProperties)
+              : undefined
+          }
         >
           <div className={playerStyles.top}>
             <IconButton icon="close" label={t.lesson.exitLabel} />
