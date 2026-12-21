@@ -170,6 +170,32 @@ function ensureMediaPlayer(): HTMLAudioElement | null {
   return mediaPlayer
 }
 
+/**
+ * Kosongkan elemen audio supaya iOS tidak menyimpan atum sebagai pemutar media: selama elemen masih memegang
+ * sumber (termasuk klip hening pemancing), kartu pemutar "atum 0.00" tetap tampil di layar kunci dan Dynamic Island.
+ */
+function emptyMediaElement() {
+  if (!mediaPlayer || mediaObjectUrl) return
+  try {
+    mediaPlayer.onended = null
+    mediaPlayer.pause()
+    if (mediaPlayer.hasAttribute('src')) {
+      mediaPlayer.removeAttribute('src')
+      mediaPlayer.load()
+    }
+  } catch {
+    // Abaikan jika elemen belum pernah dipakai.
+  }
+  try {
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = null
+      navigator.mediaSession.playbackState = 'none'
+    }
+  } catch {
+    // Browser tanpa Media Session API.
+  }
+}
+
 function stopMediaElement() {
   if (mediaObjectUrl) {
     const url = mediaObjectUrl
@@ -184,6 +210,7 @@ function stopMediaElement() {
       }
     }
     URL.revokeObjectURL(url)
+    emptyMediaElement()
   }
 }
 
@@ -193,6 +220,8 @@ function primeMediaElement() {
     const player = ensureMediaPlayer()
     if (!player) return
     silentWavUrl ??= URL.createObjectURL(new Blob([SILENT_WAV], { type: 'audio/wav' }))
+    // Klip hening cukup diputar sekali untuk mengklaim sesi audio; setelah selesai elemennya dikosongkan lagi.
+    player.onended = () => emptyMediaElement()
     player.src = silentWavUrl
     const epoch = sessionEpoch
     const pending = player.play()
@@ -234,6 +263,7 @@ function playViaMediaElement(
       player.onended = null
       player.onerror = null
       URL.revokeObjectURL(url)
+      emptyMediaElement()
     }
     player.onended = () => {
       cleanup()
@@ -305,25 +335,12 @@ function claimPlaybackSession() {
  */
 function releaseMediaSession() {
   stopMediaElement()
-  if (mediaPlayer) {
-    try {
-      mediaPlayer.pause()
-      mediaPlayer.removeAttribute('src')
-      mediaPlayer.load()
-    } catch {
-      // Abaikan jika elemen belum pernah dipakai.
-    }
-  }
+  emptyMediaElement()
   try {
     const session = (navigator as { audioSession?: { type: string } }).audioSession
     if (session && session.type !== 'auto') session.type = 'auto'
   } catch {
     // Safari lama atau browser tanpa AudioSession API.
-  }
-  try {
-    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none'
-  } catch {
-    // Browser tanpa Media Session API.
   }
   if (context && context.state === 'running') void context.suspend().catch(() => undefined)
 }
