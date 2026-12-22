@@ -505,9 +505,11 @@ function KanaPrompt({
   const [reportOpen, setReportOpen] = useState(false)
   const { pathname } = useLocation()
   const inputRef = useRef<HTMLInputElement>(null)
-  const input = useKanaInput(setValue, question.kind === 'type' && question.script === 'kata', {
-    preserveKana: true,
-  })
+  const { inputProps: input } = useKanaInput(
+    setValue,
+    question.kind === 'type' && question.script === 'kata',
+    { preserveKana: true },
+  )
   const preview =
     question.kind === 'type'
       ? pendingKanaPreview(value, question.script === 'kata', { preserveKana: true })
