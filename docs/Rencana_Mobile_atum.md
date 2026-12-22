@@ -22,7 +22,7 @@ Status: **berjalan (M1 dan M2 selesai, menunggu tinjauan pemilik)**. Dokumen ini
 | Service worker | `main.tsx` mendaftarkan `/sw.js` di build produksi. | Di dalam app tidak dibutuhkan dan bisa bentrok dengan cache WebView. **Matikan saat berjalan native.** |
 | CSP | Ada di `public/_headers` (header server), jadi tidak berlaku di app yang dimuat dari berkas lokal. | Tambahkan CSP lewat `<meta>` khusus build mobile, dengan `connect-src` dan `media-src` mengizinkan `https://atum.pet` dan Supabase. |
 | Penyimpanan | `store.ts` memakai `localStorage` lewat layanan (benar, komponen tidak mengaksesnya langsung). | Di iOS, data WebView bisa dibersihkan sistem saat ruang penuh. Progres tamu berisiko hilang. Opsi: salin ke penyimpanan native Capacitor (Preferences) di dalam `store.ts`. |
-| Muat pertama | `check:load` membatasi muatan sebelum render pertama (ID sekitar 1199/1200 KB, EN 1349/1350 KB). | **Semua kode Capacitor harus dimuat malas** (`import()` hanya saat native), supaya web tidak tembus batas. |
+| Muat pertama | `check:load` membatasi muatan sebelum render pertama (ID sekitar 1126/1201 KB, EN 1214/1350 KB per 22 Desember 2026). | **Semua kode Capacitor harus dimuat malas** (`import()` hanya saat native), supaya web tidak tembus batas. |
 
 ## 3. Fase dan PR
 

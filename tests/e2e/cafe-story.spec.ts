@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from './base.ts'
 import { accountState, seedAccount, type Account } from './accounts.ts'
 import courseJson from '../../content/stages.json' with { type: 'json' }
@@ -352,3 +353,49 @@ test('ngobrol: kedua kucing tampil, balon dekat kucing, dan tata letak terkunci 
     expect(after.fbCoversLastChoice, `${label} feedback overlap`).toBeLessThanOrEqual(0)
   }
 })
+
+for (const lang of ['id', 'en'] as const)
+  test(`isi cerita baru dimuat saat daftarnya dibuka, judul dan isinya ikut bahasa (${lang})`, async ({
+    page,
+  }, testInfo) => {
+    const dictionary = JSON.parse(readFileSync('content/i18n/en.json', 'utf8')) as Record<
+      string,
+      string
+    >
+    const local = (text: string) => (lang === 'en' ? dictionary[text]! : text)
+    const state = migrate(accountState('migrated'), Date.now())
+    state.auth = { status: 'linked', provider: 'email' }
+    state.user!.settings.city = 'fukuoka'
+    state.user!.settings.autoAudio = false
+    state.progress.units['f-u6'] = { status: 'completed' }
+    if (lang === 'en') await page.addInitScript(() => localStorage.setItem('atum:lang', 'en'))
+    const requested: string[] = []
+    page.on('request', (request) => {
+      if (/content\/stories\.json|en-dict\/stories/.test(decodeURIComponent(request.url())))
+        requested.push(request.url())
+    })
+    await seedAccount(page, state)
+    await page.goto('/belajar')
+    await page.keyboard.press('Escape')
+    const open = page.getByRole('button', {
+      name: lang === 'en' ? /^Caf[eé] & stories$/i : 'Kafe & cerita',
+    })
+    await expect(open).toBeVisible()
+    expect(requested).toEqual([])
+
+    await open.click()
+    const row = page.getByRole('button', { name: local(story.title), exact: true })
+    await expect(row).toBeVisible()
+    await expect.poll(() => requested.length).toBeGreaterThan(0)
+    await page.screenshot({ path: testInfo.outputPath(`aktivitas-${lang}.png`) })
+    await row.click()
+    await expect(page.getByText(local(story.panels[0]!.caption), { exact: true })).toBeVisible()
+    await page
+      .getByRole('button', { name: lang === 'en' ? /meaning/i : 'Lihat artinya' })
+      .first()
+      .click()
+    await expect(
+      page.getByText(local(story.panels[0]!.lines[0]!.meaning), { exact: true }),
+    ).toBeVisible()
+    await page.screenshot({ path: testInfo.outputPath(`cerita-${lang}.png`) })
+  })

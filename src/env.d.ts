@@ -21,6 +21,11 @@ declare module 'virtual:atum-en-dict/*' {
   export default dictionary
 }
 
+declare module 'virtual:atum-story-titles' {
+  const titles: Readonly<Record<string, string>>
+  export default titles
+}
+
 declare module 'virtual:atum-voice-index/*' {
   export const speaker: string
   export const urls: Readonly<Record<string, string>>

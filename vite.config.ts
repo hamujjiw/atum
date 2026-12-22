@@ -26,6 +26,7 @@ const EN_DICT_BUCKETS = new Set<EnDictBucketName>([
   'tickets',
   'chats',
   'letters',
+  'stories',
   'latsol-n5',
   'latsol-n4',
   'latsol-n3',
@@ -94,6 +95,31 @@ function enDictSplit(): Plugin {
         .replace(/\u2028/g, '\\u2028')
         .replace(/\u2029/g, '\\u2029')
       return `export default JSON.parse(${serialized})`
+    },
+  }
+}
+
+const STORY_TITLES_ID = 'virtual:atum-story-titles'
+const STORY_TITLES_RESOLVED_ID = `\0${STORY_TITLES_ID}`
+
+/**
+ * Judul cerita per unit, diambil dari content/stories.json saat build. Lembar Aktivitas dan unit hanya butuh ini,
+ * jadi isi ceritanya (85 KB gzip) tidak ikut muatan sebelum render pertama.
+ */
+function storyTitles(): Plugin {
+  const path = fileURLToPath(new URL('./content/stories.json', import.meta.url))
+  return {
+    name: 'atum-story-titles',
+    resolveId: (id) => (id === STORY_TITLES_ID ? STORY_TITLES_RESOLVED_ID : null),
+    load(id) {
+      if (id !== STORY_TITLES_RESOLVED_ID) return null
+      this.addWatchFile(path)
+      const { stories } = JSON.parse(readFileSync(path, 'utf8')) as {
+        stories: { unit: string; title: string }[]
+      }
+      return `export default ${JSON.stringify(
+        Object.fromEntries(stories.map((story) => [story.unit, story.title])),
+      )}`
     },
   }
 }
@@ -572,6 +598,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       enDictSplit(),
+      storyTitles(),
       voiceIndexSplit(mode),
       emitBuildInfo(mode),
       ...(mode === 'artifact' || isMobile ? [] : [chunkGraph(), swPrecache()]),
