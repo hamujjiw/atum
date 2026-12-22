@@ -1,0 +1,57 @@
+/** Popup pengumuman dari Dashboard admin (keputusan pemilik, 22 Desember 2026). */
+export const ANNOUNCEMENT_KINDS = [
+  'info',
+  'event',
+  'promo',
+  'penting',
+  'polling',
+  'terima-kasih',
+] as const
+export type AnnouncementKind = (typeof ANNOUNCEMENT_KINDS)[number]
+
+export const ANNOUNCEMENT_AUDIENCES = ['semua', 'kana', 'lewat-paw-25', 'akun'] as const
+export type AnnouncementAudience = (typeof ANNOUNCEMENT_AUDIENCES)[number]
+
+export const ANNOUNCEMENT_TITLE_MAX = 50
+export const ANNOUNCEMENT_BODY_MAX = 160
+export const ANNOUNCEMENT_CTA_MAX = 24
+export const ANNOUNCEMENT_OPTIONS_MAX = 4
+
+export interface Bilingual {
+  id: string
+  en: string
+}
+
+export interface Announcement {
+  id: string
+  kind: AnnouncementKind
+  title: Bilingual
+  body: Bilingual
+  cta: { label: Bilingual; path: string } | null
+  options: Bilingual[] | null
+}
+
+const text = (value: unknown): value is Bilingual =>
+  typeof value === 'object' &&
+  value !== null &&
+  typeof (value as Bilingual).id === 'string' &&
+  typeof (value as Bilingual).en === 'string'
+
+/** Isi dari server yang belum dikenal build ini (misalnya jenis baru) diabaikan, bukan ditampilkan setengah. */
+export function parseAnnouncement(value: unknown): Announcement | null {
+  if (typeof value !== 'object' || value === null) return null
+  const raw = value as Partial<Announcement>
+  if (typeof raw.id !== 'string' || !ANNOUNCEMENT_KINDS.includes(raw.kind!)) return null
+  if (!text(raw.title) || !text(raw.body)) return null
+  const cta =
+    raw.cta && text(raw.cta.label) && /^\/(?!\/)/.test(raw.cta.path)
+      ? { label: raw.cta.label, path: raw.cta.path }
+      : null
+  const options = Array.isArray(raw.options) && raw.options.every(text) ? raw.options : null
+  if (raw.kind === 'polling' && (!options || options.length < 2)) return null
+  return { id: raw.id, kind: raw.kind!, title: raw.title, body: raw.body, cta, options }
+}
+
+/** Jumlah kalimat: pengumuman paling banyak dua. */
+export const sentenceCount = (value: string) =>
+  value.split(/[.!?]+(?:\s|$)/).filter((part) => part.trim()).length

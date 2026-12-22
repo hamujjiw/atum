@@ -11,6 +11,7 @@ import { markAdminCheckSettled, resetAdminCheck } from '../local/adminCheck'
 import { newUser } from '../local/defaults'
 import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
+import { announcementInbox } from '../announcementInbox'
 import type { AppState, Provider, SrsDoc, UserDoc } from '../types'
 import type { SupabaseClient } from './client'
 import { reportSyncError } from './errorReport'
@@ -406,7 +407,9 @@ export function createSync(supabase: SupabaseClient) {
       return null
     }
     if (error) throw error
-    return data as unknown as Snapshot
+    const { announcement, ...snapshot } = data as unknown as Snapshot & { announcement?: unknown }
+    announcementInbox.put(uid, announcement)
+    return snapshot
   }
 
   async function fetchTables(uid: string): Promise<Omit<Snapshot, 'admin'>> {

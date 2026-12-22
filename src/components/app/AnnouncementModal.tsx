@@ -1,0 +1,84 @@
+import { Button, Cat, Icon, Modal } from '@/components/ui'
+import type { IconName } from '@/components/ui/Icon'
+import type { Announcement, AnnouncementKind } from '@/domain/announcement'
+import { announcementTexts } from '@/strings/announcement'
+import styles from './AnnouncementModal.module.css'
+
+/** Warna dari palet tahap (`data-tahap`), supaya tiap jenis langsung beda tanpa token baru. */
+const LOOK: Record<AnnouncementKind, { tone: number; icon: IconName; mood: 'idle' | 'cheer' }> = {
+  info: { tone: 1, icon: 'info', mood: 'idle' },
+  event: { tone: 2, icon: 'ticket', mood: 'cheer' },
+  promo: { tone: 5, icon: 'shop', mood: 'cheer' },
+  penting: { tone: 0, icon: 'alert', mood: 'idle' },
+  polling: { tone: 3, icon: 'chat', mood: 'idle' },
+  'terima-kasih': { tone: 6, icon: 'heart', mood: 'cheer' },
+}
+
+/** Tampilan popup pengumuman; dipakai aplikasi dan pratinjau di Dashboard admin. */
+export function AnnouncementModal({
+  announcement,
+  locale,
+  open,
+  onClose,
+  onCta,
+  onAnswer,
+}: {
+  announcement: Announcement
+  locale: 'id' | 'en'
+  open: boolean
+  onClose: () => void
+  onCta: () => void
+  onAnswer: (index: number) => void
+}) {
+  const { kind, title, body, cta, options } = announcement
+  const p = announcementTexts[locale]
+  const look = LOOK[kind]
+  const important = kind === 'penting'
+  return (
+    <Modal
+      open={open}
+      // Pengumuman penting hanya ditutup lewat tombolnya, bukan Esc atau ketukan di luar.
+      onClose={important ? undefined : onClose}
+      showClose={false}
+      role={important ? 'alertdialog' : 'dialog'}
+      className={styles.modal}
+      title={
+        <span className={styles.head} data-tahap={look.tone}>
+          <span className={styles.chip}>
+            <Icon name={look.icon} size={16} />
+            {p.kinds[kind]}
+          </span>
+          <span lang={locale}>{title[locale]}</span>
+        </span>
+      }
+      // Polling sampai empat pilihan: tanpa kucing supaya muat di layar 660 px.
+      illustration={options ? undefined : <Cat mood={look.mood} size={104} label="" />}
+      actions={
+        <>
+          {options?.map((option, index) => (
+            <Button key={index} block variant="secondary" onClick={() => onAnswer(index)}>
+              {option[locale]}
+            </Button>
+          ))}
+          {!options && cta && (
+            <Button block onClick={onCta}>
+              {cta.label[locale]}
+            </Button>
+          )}
+          {!options && !cta && (
+            <Button block onClick={onClose}>
+              {important ? p.read : p.ok}
+            </Button>
+          )}
+          {(options || cta) && (
+            <Button block variant="ghost" onClick={onClose}>
+              {important ? p.read : p.later}
+            </Button>
+          )}
+        </>
+      }
+    >
+      <span lang={locale}>{body[locale]}</span>
+    </Modal>
+  )
+}

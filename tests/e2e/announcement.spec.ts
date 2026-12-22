@@ -1,0 +1,206 @@
+import { expect, test, type Page } from './base.ts'
+import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
+import { passedKana } from './accounts.ts'
+import { FAKE_SUPABASE, fakeSupabase } from './fakeSupabase.ts'
+import { expectNoHorizontalScroll, toMap } from './helpers.ts'
+
+const RINA = {
+  id: '11111111-1111-4111-8111-111111111111',
+  email: 'rina@contoh.com',
+  password: 'rahasia123',
+  provider: 'email' as const,
+  name: 'Rina',
+}
+
+const both = (id: string, en: string) => ({ id, en })
+const notice = (kind: string, extra: Record<string, unknown> = {}) => ({
+  id: `umum-${kind}`,
+  kind,
+  title: both('Kaiwa pertama udah buka', 'Your first kaiwa is open'),
+  body: both(
+    'Coba ngobrol sama kucing di Fukuoka. Cuma dua menit kok.',
+    'Try chatting with the cats in Fukuoka. It only takes two minutes.',
+  ),
+  cta: null,
+  options: null,
+  ...extra,
+})
+const NOTICES = [
+  notice('info'),
+  notice('event', { cta: { label: both('Lihat event', 'See the event'), path: '/event' } }),
+  notice('promo', { cta: { label: both('Buka Toko', 'Open the shop'), path: '/lemari?tab=toko' } }),
+  notice('penting'),
+  notice('polling', {
+    options: [
+      both('Kafe', 'Café'),
+      both('Stasiun', 'Station'),
+      both('Minimarket', 'Convenience store'),
+      both('Warung ramen', 'Ramen shop'),
+    ],
+  }),
+  notice('terima-kasih'),
+]
+
+async function signedIn(page: Page, lang: 'id' | 'en' = 'id') {
+  await page.setViewportSize({ width: 375, height: 660 })
+  const server = await fakeSupabase(page, [{ ...RINA }])
+  server.seed('profiles', {
+    id: RINA.id,
+    display_name: 'Rina',
+    provider: 'email',
+    content_version: CURRICULUM_VERSION,
+    mascot: 'miko',
+    costume: null,
+    onboarding: {
+      reason: 'budaya',
+      dailyGoal: 2,
+      kana: 'none',
+      startUnit: 'u1',
+      completedAt: Date.now(),
+    },
+    settings: { autoAudio: true, sfx: true, haptics: true, arrivals: ['fukuoka'] },
+    stats: { xpTotal: 250, lessonsCompleted: 3, streakCurrent: 0, streakLongest: 2 },
+    history: {},
+    badges: {},
+    created_at: '2026-12-01T00:00:00Z',
+  })
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units: {},
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+  await page.goto('/mulai')
+  await page.getByRole('button', { name: 'Aku sudah punya akun', exact: true }).click()
+  await page.getByLabel('Email').fill(RINA.email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(RINA.password)
+  await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
+  await toMap(page)
+  if (lang === 'en') await page.evaluate(() => localStorage.setItem('atum:lang', 'en'))
+  return server
+}
+
+const popup = (page: Page) => page.locator('dialog[open]')
+
+test.describe('popup pengumuman', () => {
+  test.use({ baseURL: 'http://localhost:5198' })
+
+  for (const lang of ['id', 'en'] as const)
+    test(`semua jenis muat di 375 x 660 dan hanya tampil sekali (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      const server = await signedIn(page, lang)
+      for (const item of NOTICES) {
+        server.announce(item)
+        await page.goto('/belajar')
+        await expect(popup(page)).toContainText(item.title[lang])
+        const fits = await popup(page).evaluate(
+          (node) =>
+            node.scrollHeight <= node.clientHeight + 1 &&
+            node.getBoundingClientRect().height <= innerHeight,
+        )
+        expect(fits, item.kind).toBe(true)
+        await expectNoHorizontalScroll(page)
+        await page.waitForTimeout(400)
+        await page.screenshot({ path: testInfo.outputPath(`${item.kind}-${lang}.png`) })
+        await popup(page).getByRole('button').last().click()
+        await expect(popup(page)).toHaveCount(0)
+        await expect
+          .poll(() => server.announcementsDone.some((row) => row.p_id === item.id))
+          .toBe(true)
+      }
+      await page.goto('/belajar')
+      await page.waitForTimeout(2500)
+      await expect(popup(page)).toHaveCount(0)
+    })
+
+  test('tombol membuka halamannya, polling mengirim pilihan, dan Penting tidak tertutup Esc', async ({
+    page,
+  }) => {
+    const server = await signedIn(page)
+    server.announce(NOTICES[1]!)
+    await page.goto('/belajar')
+    await popup(page).getByRole('button', { name: 'Lihat event' }).click()
+    await expect(page).toHaveURL(/\/event$/)
+
+    server.announce(NOTICES[4]!)
+    await page.goto('/belajar')
+    await popup(page).getByRole('button', { name: 'Stasiun' }).click()
+    await expect(page.getByText('Makasih udah jawab!')).toBeVisible()
+    await expect
+      .poll(() => server.announcementsDone)
+      .toEqual([
+        { p_id: 'umum-event', p_cta: true, p_answer: null },
+        { p_id: 'umum-polling', p_cta: true, p_answer: 1 },
+      ])
+
+    server.announce(NOTICES[3]!)
+    await page.goto('/belajar')
+    await expect(popup(page)).toBeVisible()
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Escape')
+    await expect(popup(page)).toContainText('Penting')
+    await popup(page).getByRole('button', { name: 'Aku udah baca' }).click()
+    await expect(popup(page)).toHaveCount(0)
+  })
+
+  test('tidak muncul di tengah pelajaran, dan catatan yang gagal dikirim ulang tanpa popup kedua', async ({
+    page,
+  }) => {
+    const server = await signedIn(page)
+    server.announce(NOTICES[0]!)
+    const pulled = page.waitForResponse(`${FAKE_SUPABASE}/rest/v1/rpc/sync_pull`)
+    await page.goto('/pelajari-kana/hira')
+    await pulled
+    await page.waitForTimeout(2500)
+    await expect(popup(page)).toHaveCount(0)
+
+    await page.goto('/belajar')
+    server.failNextWrite('announcement_done')
+    await popup(page).getByRole('button', { name: 'Oke' }).click()
+    await expect(popup(page)).toHaveCount(0)
+    expect(server.announcementsDone).toHaveLength(0)
+    await page.goto('/belajar')
+    await expect.poll(() => server.announcementsDone.length).toBe(1)
+    await expect(popup(page)).toHaveCount(0)
+  })
+})
+
+test('dashboard: membuat pengumuman dengan pratinjau dua bahasa lalu mematikannya', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/admin/dashboard/pengumuman')
+  await expect(page.getByRole('heading', { level: 1, name: 'Pengumuman' })).toBeVisible()
+  const publish = page.getByRole('button', { name: 'Terbitkan', exact: true })
+  await expect(publish).toBeDisabled()
+  await page.getByLabel('Jenis').selectOption('event')
+  await page.getByLabel('Judul Indonesia').fill('Event Oshogatsu mulai')
+  await page.getByLabel('Judul Inggris').fill('Oshogatsu is here')
+  await page.getByLabel('Isi Indonesia').fill('Satu. Dua. Tiga.')
+  await page.getByLabel('Isi Inggris').fill('Collect 10 stamps by January 15.')
+  await expect(page.getByText('Isi paling banyak 2 kalimat.')).toBeVisible()
+  await page.getByLabel('Isi Indonesia').fill('Kumpulin 10 cap sampai 15 Januari.')
+  await page.getByLabel('Tombol menuju').selectOption('/event')
+  await page.getByLabel('Tombol Indonesia').fill('Lihat event')
+  await page.getByLabel('Tombol Inggris').fill('See the event')
+
+  await page.getByRole('button', { name: 'Pratinjau Inggris' }).click()
+  await expect(popup(page)).toContainText('Oshogatsu is here')
+  await popup(page).getByRole('button', { name: 'Maybe later' }).click()
+  await expect(popup(page)).toHaveCount(0)
+  await page.screenshot({ path: testInfo.outputPath('dashboard.png'), fullPage: true })
+
+  await publish.click()
+  await page.getByRole('button', { name: 'Ya, terbitkan' }).click()
+  await expect(page.getByText('Pengumuman tersimpan.')).toBeVisible()
+  const row = page.getByRole('row', { name: /Event Oshogatsu mulai/ })
+  await expect(row).toContainText('Tayang')
+  await row.getByRole('button', { name: 'Matikan' }).click()
+  await expect(row).toContainText('Dimatikan')
+
+  await page.setViewportSize({ width: 375, height: 660 })
+  await expectNoHorizontalScroll(page)
+  await page.screenshot({ path: testInfo.outputPath('dashboard-hp.png'), fullPage: true })
+})

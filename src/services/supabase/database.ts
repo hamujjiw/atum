@@ -333,6 +333,16 @@ export type Database = {
       delete_account: { Args: never; Returns: undefined }
       email_signup_open: { Args: never; Returns: boolean }
       sync_pull: { Args: { p_uid: string }; Returns: Json }
+      announcement_done: {
+        Args: { p_id: string; p_cta?: boolean; p_answer?: number | null }
+        Returns: undefined
+      }
+      admin_announcements: { Args: never; Returns: Json }
+      admin_create_announcement: { Args: { p: Json; p_emails?: string[] }; Returns: number }
+      admin_set_announcement_active: {
+        Args: { p_id: string; p_active: boolean }
+        Returns: undefined
+      }
       sync_push: { Args: { p_profile: Json; p_progress: Json; p_srs: Json }; Returns: undefined }
       poll_pending: { Args: { p_slug: string }; Returns: boolean }
       _poll_open: { Args: { p_slug: string }; Returns: boolean }

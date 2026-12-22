@@ -1,6 +1,8 @@
 import type {
   AdminDashboardService,
   AdminSessionState,
+  AnnouncementDraft,
+  AnnouncementRow,
   BukuPawData,
   DaysRange,
   HealthData,
@@ -140,6 +142,27 @@ function paginateAndSort<T>(
 
 /** Implementasi simulasi lokal untuk pengembangan (`npm run dev`) dan tes Playwright tanpa Supabase. */
 export function createLocalAdminDashboard(): AdminDashboardService {
+  let announcements: AnnouncementRow[] = [
+    {
+      id: 'contoh-1',
+      kind: 'polling',
+      titleId: 'Tema kaiwa pertama?',
+      audience: 'semua',
+      startsAt: new Date(BASE_UTC).toISOString(),
+      endsAt: new Date(BASE_UTC + 14 * DAY_MS).toISOString(),
+      active: true,
+      createdAt: new Date(BASE_UTC).toISOString(),
+      options: [
+        { id: 'Kafe', en: 'Café' },
+        { id: 'Stasiun', en: 'Station' },
+      ],
+      status: 'tayang',
+      targets: 0,
+      seen: 420,
+      taps: 391,
+      answers: { '0': 251, '1': 140 },
+    },
+  ]
   const listeners = new Set<(state: AdminSessionState) => void>()
   const emit = () => {
     const next = readMockRole()
@@ -628,6 +651,34 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     },
 
     async setPollWindow() {},
+
+    async getAnnouncements() {
+      return announcements
+    },
+
+    async createAnnouncement(draft: AnnouncementDraft, emails: string[]) {
+      announcements = [
+        {
+          ...draft,
+          id: `contoh-${announcements.length + 1}`,
+          active: true,
+          createdAt: new Date().toISOString(),
+          status: new Date(draft.startsAt).getTime() > Date.now() ? 'nanti' : 'tayang',
+          targets: emails.length,
+          seen: 0,
+          taps: 0,
+          answers: {},
+        },
+        ...announcements,
+      ]
+      return emails.length
+    },
+
+    async setAnnouncementActive(id: string, active: boolean) {
+      announcements = announcements.map((row) =>
+        row.id === id ? { ...row, active, status: active ? 'tayang' : 'mati' } : row,
+      )
+    },
 
     async getHealth(query: TableQuery): Promise<HealthData> {
       const days = query.days

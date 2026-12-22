@@ -1,3 +1,4 @@
+import type { AnnouncementAudience, AnnouncementKind, Bilingual } from '@/domain/announcement'
 export type DaysRange = 7 | 30 | 90
 export type SortDir = 'asc' | 'desc'
 export type DashboardTheme = 'light' | 'dark'
@@ -222,6 +223,38 @@ export interface PollData {
   texts: PollTextRow[]
 }
 
+export interface AnnouncementRow {
+  id: string
+  kind: AnnouncementKind
+  titleId: string
+  audience: AnnouncementAudience
+  startsAt: string
+  endsAt: string
+  active: boolean
+  createdAt: string
+  options: Bilingual[] | null
+  status: 'mati' | 'nanti' | 'tayang' | 'selesai'
+  targets: number
+  seen: number
+  taps: number
+  answers: Record<string, number>
+}
+
+export interface AnnouncementDraft {
+  kind: AnnouncementKind
+  titleId: string
+  titleEn: string
+  bodyId: string
+  bodyEn: string
+  ctaId: string | null
+  ctaEn: string | null
+  ctaPath: string | null
+  options: Bilingual[] | null
+  audience: AnnouncementAudience
+  startsAt: string
+  endsAt: string
+}
+
 export interface HealthErrorRow {
   createdAt: string
   kind: 'error' | 'unhandledrejection' | 'preload' | 'sync'
@@ -276,4 +309,8 @@ export interface AdminDashboardService {
   getPoll(slug: string): Promise<PollData>
   /** Mengatur jendela buka polling (null menutupnya). */
   setPollWindow(slug: string, startsAt: string | null, endsAt: string | null): Promise<void>
+  getAnnouncements(): Promise<AnnouncementRow[]>
+  /** Mengembalikan jumlah akun yang cocok dengan `emails` (0 untuk tujuan selain `akun`). */
+  createAnnouncement(draft: AnnouncementDraft, emails: string[]): Promise<number>
+  setAnnouncementActive(id: string, active: boolean): Promise<void>
 }

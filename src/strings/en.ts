@@ -2312,7 +2312,7 @@ export const t: Strings = {
       },
       {
         title: 'Where it’s stored',
-        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. One-time poll answers are stored in Supabase with the account ID, level, last Paw, streak, language, and app version; the account ID is cleared when the account is deleted. For admin statistics, Supabase also records account sign-in times, Paw Book downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version). The Feed Atum page reads a public aggregate of progress percentage and support count with no supporter names, messages, or rupiah amounts, and sends no visitor data.',
+        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. One-time poll answers are stored in Supabase with the account ID, level, last Paw, streak, language, and app version; the account ID is cleared when the account is deleted. Closed announcements and the poll answers in them are recorded per account so they don’t show twice, and are deleted with the account. For admin statistics, Supabase also records account sign-in times, Paw Book downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version). The Feed Atum page reads a public aggregate of progress percentage and support count with no supporter names, messages, or rupiah amounts, and sends no visitor data.',
       },
       {
         title: 'Device storage',
@@ -2339,7 +2339,7 @@ export const t: Strings = {
         body: 'If the way atum stores or uses your data changes, this page will be updated first, along with the date the change takes effect.',
       },
     ],
-    privacyEffective: 'Updated December 20, 2026',
+    privacyEffective: 'Updated December 22, 2026',
   },
 
   look: {
