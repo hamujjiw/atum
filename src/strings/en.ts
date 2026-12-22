@@ -170,10 +170,10 @@ export const t: Strings = {
     rewards: 'Rewards',
     sheetTitle: 'This week’s rewards',
     rewardRows: [
-      ['Hit your goal 5 days', 20],
-      ['Places 4 to 10', 10],
-      ['Places 2 and 3', 25],
       ['1st place', 40],
+      ['Places 2 and 3', 25],
+      ['Places 4 to 10', 10],
+      ['Hit your goal 5 days', 20],
     ] as readonly (readonly [string, number])[],
     sheetNote:
       'Rewards add up. Race rewards arrive on Monday if at least 5 people in your group studied.',
@@ -184,7 +184,13 @@ export const t: Strings = {
     loading: 'Loading the race...',
     failed: "The race couldn't load.",
     retry: 'Try again',
-    joinBody: 'Earn XP with 30 people. It restarts every Monday.',
+    prizeTitle: 'Prizes every Monday',
+    prizePlaces: ['1st', '2nd–3rd', '4th–10th'] as readonly string[],
+    how: [
+      'Study as usual and your XP counts.',
+      'You race up to 30 random people.',
+      'It starts from zero every Monday.',
+    ] as readonly string[],
     join: 'Join the race',
     signIn: 'Sign in to join',
     nameLabel: 'Your racer name',

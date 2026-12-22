@@ -14,7 +14,7 @@ export function TabLayout() {
   const pathname = rawPathname.replace(/\/+$/, '').toLowerCase()
   const [streakOpen, setStreakOpen] = useState(false)
   const fullContent = pathname.startsWith('/lemari')
-  const tabStats = ['/ulangan', '/kana', '/kata'].includes(pathname)
+  const tabStats = ['/ulangan', '/kana', '/kata', '/peringkat'].includes(pathname)
   const railStats = !tabStats && pathname !== '/belajar' && pathname !== '/profil'
   return (
     <KanaLockProvider>

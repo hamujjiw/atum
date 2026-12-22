@@ -11,6 +11,7 @@ const TAB_ROUTES = new Set([
   '/kana',
   '/ulangan',
   '/kata',
+  '/peringkat',
   '/profil',
   '/pengaturan',
   '/lemari',

@@ -4,7 +4,16 @@ export type NativeBackAction = 'dialog' | 'overlay' | 'exit' | 'history' | 'mini
 
 type BackHandler = () => void
 
-const ROOT_PATHS = new Set(['/', '/mulai', '/belajar', '/ulangan', '/kana', '/kata', '/profil'])
+const ROOT_PATHS = new Set([
+  '/',
+  '/mulai',
+  '/belajar',
+  '/ulangan',
+  '/kana',
+  '/kata',
+  '/peringkat',
+  '/profil',
+])
 const handlers: BackHandler[] = []
 
 /**
