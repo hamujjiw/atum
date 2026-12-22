@@ -3,7 +3,7 @@ import { localeService } from '@/services/local/localeService'
 /** Terpisah dari id.ts dan en.ts karena hanya dipakai halaman paket dan layar terkunci yang dimuat malas. */
 const id = {
   title: 'Paket atum',
-  link: 'Harga dan syarat',
+  link: 'Harga paket',
   heroTitle: 'Buka semua kota, belajar sejauh yang kamu mau',
   free: 'Kana & Fukuoka tetap gratis, tanpa iklan',
   notYet:
@@ -41,7 +41,6 @@ const id = {
       body: 'Dana dikembalikan penuh kalau pembayaran tercatat dua kali, atau akses tidak terbuka dan tidak bisa diperbaiki. Laporkan paling lambat 7 hari setelah membayar. Di luar itu, pembelian tidak bisa dikembalikan karena aksesnya langsung terbuka.',
     },
   ],
-  contactTitle: 'Butuh bantuan?',
   lockedTitle: 'Lanjutannya ada di Atum Pass',
   lockedBody:
     'Kana dan Fukuoka tetap gratis. Paw yang udah kamu selesaikan juga tetap bisa dibuka.',
@@ -53,7 +52,7 @@ type PlanStrings = typeof id
 
 const en: PlanStrings = {
   title: 'atum plans',
-  link: 'Pricing and terms',
+  link: 'Pricing',
   heroTitle: 'Open every city, go as far as you like',
   free: 'Kana & Fukuoka stay free, no ads',
   notYet:
@@ -91,7 +90,6 @@ const en: PlanStrings = {
       body: 'You get a full refund if you were charged twice, or if access doesn’t open and we can’t fix it. Report it within 7 days of paying. Other purchases can’t be refunded because access opens right away.',
     },
   ],
-  contactTitle: 'Need help?',
   lockedTitle: 'The rest is in Atum Pass',
   lockedBody: 'Kana and Fukuoka stay free. Paws you’ve finished stay open too.',
   see: 'See plans',

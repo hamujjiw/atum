@@ -258,17 +258,23 @@ test.describe('kunci paket', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Paket atum' })).toBeVisible()
   })
 
-  test('halaman beli: publik tanpa akun, dengan syarat, pengembalian dana, dan kontak', async ({
+  test('halaman beli dan syarat pembelian: publik tanpa akun, terhubung dari Tentang', async ({
     page,
   }) => {
     await page.goto('/beli')
     await expect(page.getByRole('heading', { level: 1, name: 'Paket atum' })).toBeVisible()
     await expect(page.getByText(/Paket belum dijual/)).toBeVisible()
+    await page.getByRole('link', { name: 'Syarat pembelian' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Syarat pembelian' })).toBeVisible()
     await expect(page.getByText('Pengembalian dana')).toBeVisible()
+    await expectNoHorizontalScroll(page)
     await expect(page.getByRole('link', { name: /halo@atum\.pet/ })).toBeVisible()
     await page.goto('/tentang')
-    await page.getByRole('link', { name: 'Harga dan syarat' }).click()
+    await page.getByRole('link', { name: 'Harga paket' }).click()
     await expect(page).toHaveURL(/\/beli$/)
+    await page.goto('/tentang')
+    await page.getByRole('link', { name: 'Syarat pembelian' }).click()
+    await expect(page).toHaveURL(/\/tentang\/syarat$/)
   })
 
   for (const lang of ['id', 'en'] as const)

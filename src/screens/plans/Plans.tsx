@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { MedallionCat } from '@/components/app/MedallionCat'
 import page from '@/components/app/Page.module.css'
 import { ManekiPrice, PassPrices, PlanPerks } from '@/components/app/PlanCards'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { activePlan } from '@/domain/access'
-import { CONTACT_EMAIL } from '@/domain/feedback'
 import { MANEKI_PRICE, MANEKI_SLOTS, PASS_OPTIONS } from '@/domain/plans'
 import { useAccess } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
@@ -16,7 +15,7 @@ import styles from './Plans.module.css'
 
 const longest = PASS_OPTIONS[PASS_OPTIONS.length - 1]!
 
-/** Halaman paket `/beli`: harga, isi paket, dan syarat pembelian. Publik supaya bisa dibaca tanpa akun. */
+/** Halaman paket `/beli`: harga dan isi paket. Publik supaya bisa dibaca tanpa akun. */
 export function Plans() {
   const navigate = useNavigate()
   const { key } = useLocation()
@@ -92,28 +91,10 @@ export function Plans() {
             {copy.soon}
           </Button>
           {!selling && <p className={styles.note}>{copy.notYet}</p>}
-        </div>
-
-        <section className={styles.terms} aria-labelledby="syarat">
-          <h2 id="syarat" className={styles.planTitle}>
+          <Link to="/tentang/syarat" className={styles.termsLink}>
             {copy.termsTitle}
-          </h2>
-          <dl className={styles.termList}>
-            {copy.terms.map((term) => (
-              <div key={term.title}>
-                <dt>{term.title}</dt>
-                <dd>{term.body}</dd>
-              </div>
-            ))}
-          </dl>
-          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.contact}>
-            <Icon name="mail" size={22} />
-            <span>
-              {copy.contactTitle}
-              <strong>{CONTACT_EMAIL}</strong>
-            </span>
-          </a>
-        </section>
+          </Link>
+        </div>
       </main>
     </div>
   )

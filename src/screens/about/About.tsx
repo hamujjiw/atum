@@ -32,6 +32,7 @@ const PAGES = {
   sources: { to: '/tentang/sumber', title: t.about.sourcesTitle, icon: 'book' },
   privacy: { to: '/tentang/privasi', title: t.about.privacyTitle, icon: 'lock' },
   plans: { to: '/beli', title: planTexts.link, icon: 'ticket' },
+  terms: { to: '/tentang/syarat', title: planTexts.termsTitle, icon: 'check' },
 } satisfies Record<string, { to: string; title: string; icon: IconName }>
 
 type PageKey = keyof typeof PAGES
@@ -68,6 +69,18 @@ function SeeAlso({ pages }: { pages: PageKey[] }) {
         ))}
       </nav>
     </section>
+  )
+}
+
+function ContactRow() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} className={styles.row}>
+      <span className={styles.rowIcon} aria-hidden="true">
+        <Icon name="mail" size={20} />
+      </span>
+      <span className={styles.rowText}>{CONTACT_EMAIL}</span>
+      <Icon name="chevronRight" size={20} />
+    </a>
   )
 }
 
@@ -158,13 +171,7 @@ export function About() {
         </h2>
         <p className={styles.text}>{t.about.contactBody}</p>
         <div className={styles.rows}>
-          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.row}>
-            <span className={styles.rowIcon} aria-hidden="true">
-              <Icon name="mail" size={20} />
-            </span>
-            <span className={styles.rowText}>{CONTACT_EMAIL}</span>
-            <Icon name="chevronRight" size={20} />
-          </a>
+          <ContactRow />
         </div>
       </section>
 
@@ -194,7 +201,7 @@ export function About() {
         </div>
       </section>
 
-      <SeeAlso pages={['sources', 'privacy', 'plans']} />
+      <SeeAlso pages={['sources', 'privacy', 'plans', 'terms']} />
       <p className={styles.footer}>{t.about.copyright}</p>
     </AboutLayout>
   )
@@ -285,6 +292,33 @@ export function AboutPrivacy() {
       <p className={styles.footer}>{t.about.privacyEffective}</p>
 
       <SeeAlso pages={['about', 'sources']} />
+    </AboutLayout>
+  )
+}
+
+/** Syarat pembelian paket, pengembalian dana, dan kontak. */
+export function AboutTerms() {
+  return (
+    <AboutLayout title={planTexts.termsTitle}>
+      <dl className={styles.entries}>
+        {planTexts.terms.map((entry) => (
+          <div key={entry.title} className={styles.entry}>
+            <dt>{entry.title}</dt>
+            <dd>{entry.body}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section className={styles.section} aria-labelledby="kontak">
+        <h2 id="kontak" className={styles.heading}>
+          {t.about.contactTitle}
+        </h2>
+        <div className={styles.rows}>
+          <ContactRow />
+        </div>
+      </section>
+
+      <SeeAlso pages={['plans', 'privacy', 'about']} />
     </AboutLayout>
   )
 }
