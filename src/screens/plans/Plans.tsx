@@ -26,7 +26,12 @@ const CHOICES = [
   ...[...PASS_OPTIONS].reverse().map((option) => ({
     id: `pass-${option.months}`,
     name: copy.passMonths(option.months),
-    note: option === longest ? copy.perMonth(copy.price(option.price / option.months)) : null,
+    note:
+      option === longest
+        ? copy.perMonth(copy.price(option.price / option.months))
+        : option.months === 1
+          ? copy.snack
+          : null,
     price: copy.price(option.price),
   })),
 ]

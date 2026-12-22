@@ -281,6 +281,7 @@ test.describe('kunci paket', () => {
     await signedIn(page, rights({ lockAt: null, shop: true, manekiTaken: 23 }))
     await page.goto('/beli')
     await expect(page.getByText('Sisa 27 dari 50 slot')).toBeVisible()
+    await expect(page.getByRole('radio', { name: /Pass 1 bulan.*snack kucing/ })).toBeVisible()
     await expect(page.getByRole('radio', { name: /Maneki/ })).toBeChecked()
     await page.waitForTimeout(600)
     await page.screenshot({ path: testInfo.outputPath('slot-23.png'), fullPage: true })
