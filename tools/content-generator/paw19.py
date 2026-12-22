@@ -177,7 +177,7 @@ PAW19 = P.build([
                 ['{this-n}{shop}は{not-expensive}', *[f'{{this-n}}{{shop}}は{x}' for x in neg_i('たか', '高')]],
                 'Bilang: “Toko ini tidak mahal.”', 'Say: “This shop is not expensive.”'),
         P.write('palm-kara', 'kara-why', ['[{very}]{famous}ですから', '[{very}]{famous}だから[です]'],
-                'Jawab karena terkenal.', 'Answer because it is famous.'),
+                'Jawab karena terkenal.', 'Answer because it is famous.', bonus=('very',)),
         understand('palm-listen', 'listen', [WHY_LIKE, BECAUSE_TASTY], [WHY_LIKE, BECAUSE_FAMOUS], [NOT_AT_ALL_EXP]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
@@ -188,7 +188,7 @@ PAW19 = P.build([
                  *[f'{{ferry}}は{{not-at-all}}{x}' for x in neg_i('たか', '高')]],
                 'Bilang: “Ferinya sama sekali tidak mahal.”', 'Say: “The ferry is not expensive at all.”'),
         P.write('review-kara', 'kara-why', ['[{very}]{cheap}ですから', '[{very}]{cheap}から'],
-                'Jawab karena murah.', 'Answer because it is cheap.'),
+                'Jawab karena murah.', 'Answer because it is cheap.', bonus=('very',)),
         understand('review-listen', 'listen', [ASK_LIKE, BEST_OKONOMI], [WHY_LIKE, BECAUSE_CHEAP], [LIKE_BECAUSE]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
     ]),

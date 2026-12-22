@@ -129,11 +129,11 @@ class Paw:
         return {'pattern': key, 'title': self.patterns[key]['title'], 'body': text(id, en),
                 'examples': list(examples)}
 
-    def write(self, key, target, accept, id, en, cue=None, context=None):
+    def write(self, key, target, accept, id, en, cue=None, context=None, bonus=()):
         accept = [accept] if isinstance(accept, str) else accept
         entry = {'key': key, 'kind': 'write', 'target': target, 'prompt': text(id, en),
                  'accept': [self.regex(a) for a in accept], 'example': self.render(accept[0]),
-                 'words': list(dict.fromkeys(k for a in accept for k in self._keys(a)))}
+                 'words': list(dict.fromkeys(k for a in accept for k in self._keys(a) if k not in bonus))}
         if cue:
             entry['cue'] = text(*cue)
         if context:
