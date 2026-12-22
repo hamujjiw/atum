@@ -16,6 +16,7 @@ import { kanaToRomaji } from '@/domain/romaji'
 import { paw01, pawWordId } from '@/domain/paw01'
 import { paw02, paw02WordId } from '@/domain/paw02'
 import { coursePawWordId, pawCourse } from '@/domain/pawCourse'
+import { taughtReading } from '@/domain/kanjiMeaningAudio'
 import { kanjiReadingMap } from '@/domain/readingLetters'
 import { isOneMora, moraLetter } from '@/domain/voice'
 import glossaryJson from '../../../content/glossary.json'
@@ -291,6 +292,13 @@ export const displayGlossary = new Map<string, Gloss>([
     { romaji: '', meaning: city.name, kana: city.kana },
   ]),
 ])
+
+/** Bacaan untuk satu kanji yang tampil sendirian: ikut kata yang mengajarkannya. Potongan kalimat tetap memakai kamus. */
+export function loneKanjiReading(text: string): string | undefined {
+  const id = displayGlossary.get(text)?.id
+  const item = id?.startsWith('kanji:') ? itemsById[id] : undefined
+  return item && taughtReading(item)?.kana
+}
 
 /**
  * Kamus untuk suara: ditambah bacaan kana kata berkanji (かようび untuk 火曜日) supaya teks kana di

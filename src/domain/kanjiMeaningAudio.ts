@@ -1,4 +1,5 @@
 import type { Item } from './content'
+import { furiganaParts } from './hints'
 
 // Kata yang benar-benar memakai arti kanji yang diuji, bukan sekadar memuat hurufnya.
 const meaningExamples: Readonly<Record<string, string>> = {
@@ -92,6 +93,17 @@ const otherMeaningExamples: Readonly<Record<string, string>> = {
   月: 'らいげつ', // 来月
 }
 
+/**
+ * Bacaan kanji tunggal di kata yang mengajarkannya (遠 とお dari 遠い), bukan bacaan on pertamanya (えん) yang belum
+ * pernah dikenalkan. Kosong untuk kata gabungan (学生): bacaannya tidak selalu bisa dibagi per huruf.
+ */
+export function taughtReading(item: Item): { kana: string; word: string } | undefined {
+  const word = item.carrier ?? item.words?.find((entry) => entry.jp === item.example)
+  if (!word || word.jp === item.jp) return undefined
+  const kana = furiganaParts(word.jp, word.kana).find((part) => part.text === item.jp)?.reading
+  return kana ? { kana, word: word.kana } : undefined
+}
+
 export function kanjiMeaningPrompt(
   item: Item,
   kana: string | undefined,
@@ -109,6 +121,11 @@ export function kanjiMeaningPrompt(
     item.words?.find((entry) => entry.jp === meaningExamples[item.jp])?.kana ??
     otherMeaningExamples[item.jp]
   if (example && hasRecording(example)) return { audio: example, kana: null }
+  const taught = word ? undefined : taughtReading(item)
+  if (taught)
+    return hasRecording(taught.word)
+      ? { audio: taught.word, kana: taught.kana }
+      : { kana: taught.kana }
   const direct = word ?? kana
   if (direct && hasRecording(direct)) return { audio: direct, kana: direct }
   return { kana: direct }

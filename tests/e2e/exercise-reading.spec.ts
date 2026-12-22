@@ -116,6 +116,50 @@ test('standalone kanji recording coverage', async ({ page }) => {
   expect(counts.silent).toBeGreaterThan(0)
 })
 
+test('kanji tunggal memakai bacaan kata yang mengajarkannya (遠 とお, bukan えん)', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai kanji/)
+  const result = await page.evaluate(async () => {
+    const content = await import(
+      /* @vite-ignore */ '/src/services/local/contentService.ts' as string
+    )
+    const audio = await import(/* @vite-ignore */ '/src/services/local/audioService.ts' as string)
+    const pack = await import(/* @vite-ignore */ '/src/services/local/voicePack.ts' as string)
+    const prompt = await import(/* @vite-ignore */ '/src/domain/kanjiMeaningAudio.ts' as string)
+    await pack.ensureVoiceIndex()
+    const silent: string[] = []
+    let taught = 0
+    for (const item of content.itemList) {
+      if (item.type !== 'kanji' || item.example === item.jp) continue
+      const reading = prompt.taughtReading(item)
+      if (!reading) continue
+      taught += 1
+      if (item.paw <= 168 && !audio.hasRecordedVoice(reading.word)) silent.push(item.jp)
+    }
+    const of = (jp: string) =>
+      prompt.kanjiMeaningPrompt(
+        content.itemsById[`kanji:${jp}`],
+        content.displayGlossary.get(jp)?.kana,
+        audio.hasRecordedVoice,
+      )
+    return {
+      far: of('遠'),
+      lone: ['遠', '大', '学', '遠い'].map((text) => content.loneKanjiReading(text) ?? null),
+      sentence: content.displayGlossary.get('遠')?.kana,
+      taught,
+      silent,
+    }
+  })
+  expect(result.far).toEqual({ audio: 'とおい', kana: 'とお' })
+  expect(result.lone).toEqual(['とお', 'おお', null, null])
+  expect(result.sentence).toBe('えん')
+  expect(result.taught).toBeGreaterThan(150)
+  expect(result.silent).toEqual([])
+  await page.goto('/_soal?say=遠&kana=とおい&item=kanji:遠&romaji=0')
+  await expect(page.locator('[data-word] rt').first()).toHaveText('とお')
+})
+
 test('one-character vocabulary uses its word reading and recording', async ({ page }) => {
   await startKanjiLearn(page, 'kanji:女')
   await playUntil(page, /^Apa arti kata ini\?$/)
