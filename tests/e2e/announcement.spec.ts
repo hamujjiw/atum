@@ -28,11 +28,10 @@ const notice = (kind: string, extra: Record<string, unknown> = {}) => ({
 const PLAN = {
   id: {
     titles: [
-      'Makasih udah ada di sini',
-      'Tenang, yang gratis tetap gratis',
-      'Banyak yang lagi disiapin',
-      'Mau belajar lebih jauh?',
-      'Maneki, sekali bayar selamanya',
+      'Terima kasih ya, udah nemenin Atum sejauh ini',
+      'Yuk, melangkah lebih jauh!',
+      'Lanjut terus bareng Atum Pass',
+      'Maneki: sekali bayar, buka selamanya',
     ],
     next: 'Lanjut',
     back: 'Kembali',
@@ -42,11 +41,10 @@ const PLAN = {
   },
   en: {
     titles: [
-      'Thank you for being here',
-      'Don’t worry, free stays free',
-      'More is on the way',
-      'Ready to go further?',
-      'Maneki, yours with one payment',
+      'Thank you for coming this far with Atum',
+      'Let’s take it a step further!',
+      'Keep going with Atum Pass',
+      'Maneki: pay once, unlock forever',
     ],
     next: 'Next',
     back: 'Back',
@@ -197,7 +195,7 @@ test.describe('popup pengumuman', () => {
   })
 
   for (const lang of ['id', 'en'] as const)
-    test(`pengenalan paket: lima halaman muat dan tombol tertarik tercatat (${lang})`, async ({
+    test(`pengenalan paket: empat halaman muat dan tombol tertarik tercatat (${lang})`, async ({
       page,
     }, testInfo) => {
       const server = await signedIn(page, lang)

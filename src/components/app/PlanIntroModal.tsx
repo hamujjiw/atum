@@ -3,10 +3,10 @@ import { Button, Cat, Icon, IconButton, Modal } from '@/components/ui'
 import { announcementTexts } from '@/strings/announcement'
 import styles from './PlanIntroModal.module.css'
 
-const PAGES = 5
+const PAGES = 4
 const NOTE_MAX = 500
 
-/** Pengenalan paket berbayar: terima kasih, yang tetap gratis, alasan, Pass, lalu Maneki dengan tombol tertarik. */
+/** Pengenalan paket berbayar: terima kasih, yang tetap gratis dan alasannya, Pass, lalu Maneki dengan tombol tertarik. */
 export function PlanIntroModal({
   locale,
   open,
@@ -22,8 +22,7 @@ export function PlanIntroModal({
 }) {
   const [page, setPage] = useState(0)
   const [note, setNote] = useState('')
-  const texts = announcementTexts[locale]
-  const p = texts.plan
+  const p = announcementTexts[locale].plan
   const last = page === PAGES - 1
 
   const go = (next: number, from: HTMLElement) => {
@@ -50,13 +49,13 @@ export function PlanIntroModal({
 
   const pages: { title: string; content: ReactNode }[] = [
     { title: p.hello.title, content: <p>{p.hello.body}</p> },
-    { title: p.free.title, content: list(p.free.list) },
     {
-      title: p.why.title,
+      title: p.further.title,
       content: (
         <>
-          {list(p.why.list)}
-          <p>{p.why.body}</p>
+          <p className={styles.free}>{p.further.free}</p>
+          <p>{p.further.body}</p>
+          {list(p.further.list)}
         </>
       ),
     },
@@ -89,7 +88,6 @@ export function PlanIntroModal({
             <span className={styles.price}>{p.maneki.price}</span>
           </div>
           {list(p.maneki.perks)}
-          <p className={styles.note}>{p.maneki.note}</p>
           <textarea
             className={styles.field}
             rows={1}
@@ -132,7 +130,7 @@ export function PlanIntroModal({
                 {p.interested}
               </Button>
               <Button block variant="ghost" onClick={() => finish(onClose)}>
-                {texts.later}
+                {p.later}
               </Button>
             </>
           ) : (
