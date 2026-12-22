@@ -84,6 +84,8 @@ export async function fakeSupabase(
   /** Pengumuman admin yang sedang tayang, dan catatan popup yang sudah ditutup. */
   let announcement: Row | null = null
   const announcementsDone: Row[] = []
+  /** Hak akses paket di jawaban `sync_pull`; undefined berarti migrasinya belum dijalankan. */
+  let access: Row | undefined
   let current: FakeUser | null = null
   let googleAs: string | null = null
   let latency = 0
@@ -227,6 +229,12 @@ export async function fakeSupabase(
       announcementsDone.push(request.postDataJSON() as Row)
       return route.fulfill({ status: 204, headers: CORS })
     }
+    if (path === '/rest/v1/rpc/access_public') {
+      requests.push('rpc/access_public')
+      return access
+        ? json(route, 200, { lockAt: access.lockAt, shop: access.shop })
+        : json(route, 404, { code: 'PGRST202', message: 'Could not find the function' })
+    }
     if (path === '/rest/v1/rpc/email_signup_open') {
       return json(route, 200, true)
     }
@@ -291,6 +299,7 @@ export async function fakeSupabase(
             announcement && !announcementsDone.some((row) => row.p_id === announcement?.id)
               ? announcement
               : null,
+          ...(access && { access }),
         })
       }
       const body = request.postDataJSON() as { p_profile: Row; p_progress: Row; p_srs: Row }
@@ -423,6 +432,9 @@ export async function fakeSupabase(
     reads,
     requests,
     announcementsDone,
+    setAccess(row: Row | undefined) {
+      access = row
+    },
     announce(row: Row | null) {
       announcement = row
     },

@@ -1,4 +1,6 @@
+import type { PlanKind } from '@/domain/plans'
 import type {
+  AccessOverview,
   AdminDashboardService,
   AdminSessionState,
   AnnouncementDraft,
@@ -142,6 +144,14 @@ function paginateAndSort<T>(
 
 /** Implementasi simulasi lokal untuk pengembangan (`npm run dev`) dan tes Playwright tanpa Supabase. */
 export function createLocalAdminDashboard(): AdminDashboardService {
+  let access: AccessOverview = {
+    lockAt: null,
+    shop: false,
+    slots: 50,
+    maneki: 12,
+    donatur: 7,
+    pass: 31,
+  }
   let announcements: AnnouncementRow[] = [
     {
       id: 'contoh-1',
@@ -672,6 +682,26 @@ export function createLocalAdminDashboard(): AdminDashboardService {
         ...announcements,
       ]
       return emails.length
+    },
+
+    async getAccess() {
+      return access
+    },
+
+    async setAccess(lockAt: string | null, shop: boolean) {
+      access = { ...access, lockAt, shop }
+    },
+
+    async grantAccess(_email: string, kind: PlanKind, months: number | null) {
+      const field = kind === 'maneki-donatur' ? 'donatur' : kind
+      access = { ...access, [field]: access[field] + 1 }
+      return months ? new Date(BASE_UTC + months * 30 * DAY_MS).toISOString() : null
+    },
+
+    async revokeAccess(_email: string, kind: PlanKind) {
+      const field = kind === 'maneki-donatur' ? 'donatur' : kind
+      access = { ...access, [field]: access[field] - 1 }
+      return 1
     },
 
     async setAnnouncementActive(id: string, active: boolean) {

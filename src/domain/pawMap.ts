@@ -546,13 +546,15 @@ export function buildPawMap(
   openAll = false,
   city: PawMapCity = PAW_MAP_CITY,
   legacyCityDone = false,
+  canOpen: (pawId: string) => boolean = () => true,
 ): StageView[] {
   const paws = pawCityPaws[city]
   const base = pawStageIdBase(city)
   const cityExam = pawCityExamId(city)
   let ready = true
   const units = paws.map((paw, index): UnitView => {
-    const unlocked = ready || openAll
+    const paid = !canOpen(paw.id)
+    const unlocked = (ready && !paid) || openAll
     const completed = Boolean(pawEvidence(progress, 'palm', paw.id))
     ready = completed
     const status = completed ? 'completed' : unlocked ? 'current' : 'locked'
@@ -616,6 +618,7 @@ export function buildPawMap(
               : 'locked',
       },
       gated: false,
+      ...(paid && { paid }),
     }
   })
 

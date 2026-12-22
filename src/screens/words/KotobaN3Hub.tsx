@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Icon, ProgressBar } from '@/components/ui'
@@ -7,7 +7,8 @@ import {
   kotobaN3ThemeLearned,
   type KotobaN3Category,
 } from '@/domain/kotobaN3'
-import { canAccessKotobaN3 } from '@/domain/kotobaN3Gate'
+import { canAccessKotobaN3, KOTOBA_N3_PAW } from '@/domain/kotobaN3Gate'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAsync } from '@/hooks/useAsync'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { useLearnedView } from '@/hooks/useAdmin'
@@ -19,6 +20,8 @@ import { t } from '@/strings'
 import { n3Strings } from '@/strings/kotobaN3'
 import styles from './KotobaN3.module.css'
 
+const PaidLocked = lazy(() => import('@/screens/plans/PaidLocked'))
+
 type Filter = 'all' | KotobaN3Category
 const FILTERS: readonly Filter[] = ['all', 'noun', 'adverb', 'katakana', 'verb', 'adjective']
 
@@ -29,7 +32,11 @@ export function KotobaN3Hub() {
   const { srs } = useLearnedView()
   const [filter, setFilter] = useState<Filter>('all')
   const unlocked = canAccessKotobaN3(openCities)
-  const content = useAsync(() => (unlocked ? loadKotobaN3() : Promise.resolve(null)), [unlocked])
+  const paid = !usePaidLock().canOpen(KOTOBA_N3_PAW)
+  const content = useAsync(
+    () => (unlocked && !paid ? loadKotobaN3() : Promise.resolve(null)),
+    [unlocked, paid],
+  )
 
   const pack = content.data
   const learned = useMemo(() => countLearnedKotobaN3(srs.items), [srs.items])
@@ -64,6 +71,12 @@ export function KotobaN3Hub() {
     )
   }
 
+  if (paid)
+    return (
+      <Suspense fallback={<Loading />}>
+        <PaidLocked />
+      </Suspense>
+    )
   if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back="/kata" />
   if (!pack) return <Loading />
 

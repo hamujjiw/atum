@@ -5,8 +5,9 @@ import { ReadingWord } from '@/components/exercises/HintText'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { kotobaN3ThemeLearned, type KotobaN3Word } from '@/domain/kotobaN3'
-import { canAccessKotobaN3 } from '@/domain/kotobaN3Gate'
+import { canAccessKotobaN3, KOTOBA_N3_PAW } from '@/domain/kotobaN3Gate'
 import { MASTERED_LEVEL } from '@/domain/srs'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAsync } from '@/hooks/useAsync'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { useLearnedView } from '@/hooks/useAdmin'
@@ -42,7 +43,8 @@ export function KotobaN3Theme() {
   const { open: openCities } = useOpenCities()
   const { srs } = useLearnedView()
   const [open, setOpen] = useState<KotobaN3Word | null>(null)
-  const unlocked = canAccessKotobaN3(openCities)
+  const { canOpen } = usePaidLock()
+  const unlocked = canAccessKotobaN3(openCities) && canOpen(KOTOBA_N3_PAW)
   const content = useAsync(() => (unlocked ? loadKotobaN3() : Promise.resolve(null)), [unlocked])
 
   const pack = content.data

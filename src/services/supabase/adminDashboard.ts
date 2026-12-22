@@ -1,6 +1,8 @@
 import type { Session } from '@supabase/supabase-js'
 import { dashboardBasename } from '@/domain/adminDashboardHost'
+import type { PlanKind } from '@/domain/plans'
 import type {
+  AccessOverview,
   AdminAuthResult,
   AdminDashboardService,
   AdminSessionState,
@@ -74,7 +76,7 @@ async function fetchBuildInfo(): Promise<BuildInfo | null> {
  * Layanan Dashboard Admin berbasis Supabase yang ketat baca saja:
  * - Tidak menjalankan sync progres siswa (`createSync`).
  * - Hanya membaca `public.admins` dan memanggil fungsi RPC `admin_dash_*` (`STABLE SECURITY DEFINER`).
- * - Mutasinya hanya jadwal polling dan pengumuman, lewat RPC yang memeriksa admin di server.
+ * - Mutasinya hanya jadwal polling, pengumuman, dan paket, lewat RPC yang memeriksa admin di server.
  */
 export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashboardService {
   async function resolveSession(session: Session | null): Promise<AdminSessionState> {
@@ -233,6 +235,36 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
         p_active: active,
       })
       if (error) throw error
+    },
+
+    async getAccess(): Promise<AccessOverview> {
+      const { data, error } = await supabase.rpc('admin_access')
+      if (error || !data) throw error ?? new Error('Data paket tidak tersedia')
+      return data as unknown as AccessOverview
+    },
+
+    async setAccess(lockAt: string | null, shop: boolean) {
+      const { error } = await supabase.rpc('admin_access_set', { p_lock_at: lockAt, p_shop: shop })
+      if (error) throw error
+    },
+
+    async grantAccess(email: string, kind: PlanKind, months: number | null) {
+      const { data, error } = await supabase.rpc('admin_access_grant', {
+        p_email: email,
+        p_kind: kind,
+        p_months: months,
+      })
+      if (error) throw error
+      return data
+    },
+
+    async revokeAccess(email: string, kind: PlanKind) {
+      const { data, error } = await supabase.rpc('admin_access_revoke', {
+        p_email: email,
+        p_kind: kind,
+      })
+      if (error) throw error
+      return data ?? 0
     },
 
     async getHealth(query: TableQuery): Promise<HealthData> {
