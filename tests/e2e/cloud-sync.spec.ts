@@ -68,6 +68,9 @@ async function newContext(
   })
   await context.addInitScript(() => {
     if (localStorage.getItem('atum:lang') === null) localStorage.setItem('atum:lang', 'id')
+    // Pengumuman Bagikan menutupi tombol; punya tes sendiri di share-progress.spec.ts.
+    if (localStorage.getItem('atum:prefs') === null)
+      localStorage.setItem('atum:prefs', JSON.stringify({ shareIntroSeen: true }))
   })
   return context
 }
@@ -137,9 +140,11 @@ async function local(page: Page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? 'null'))
 }
 
-/** Membuka aplikasi lagi dari latar belakang (tab atau PWA). */
+/** Membuka aplikasi lagi dari latar belakang (tab atau PWA), sesudah jeda tarik ulang (2 menit) lewat. */
 async function bringBack(page: Page) {
   await page.evaluate(() => {
+    const now = Date.now.bind(Date)
+    Date.now = () => now() + 121_000
     Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true })
     document.dispatchEvent(new Event('visibilitychange'))
     Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true })
