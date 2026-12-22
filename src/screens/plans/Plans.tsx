@@ -94,7 +94,7 @@ export function Plans() {
           {maneki ? (
             <PlanPerks items={copy.perks} icons={['book', 'star', 'hanger']} gold />
           ) : (
-            <PlanPerks items={copy.passPerks} icons={['book', 'check', 'heart']} />
+            <PlanPerks items={copy.passPerks} icons={['book', 'star', 'check']} />
           )}
         </section>
 
