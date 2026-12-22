@@ -1,4 +1,4 @@
-"""Urutan lain yang juga benar untuk soal susun kalimat (L06) N2, dari daftar yang ditinjau satu per satu
+"""Urutan lain yang juga benar untuk soal susun kalimat (L06), dari daftar yang ditinjau satu per satu
 (`urutan_sah.json`). `reorders()` di sessions.py hanya menukar frasa di klausa terakhir; daftar ini menambah urutan yang
 memindah topik, keterangan waktu, atau frasa berkoma. Diperiksa scripts/check-content.mjs."""
 import json

@@ -17,7 +17,6 @@ import re
 import rapi
 from ejaan import DEFAULT_READING, KANA_OF, USED, carrier_spellings, display, kana_of
 from urutan_sah import urutan_lain
-from kata_mirip import MULAI_PAW as MIRIP_FROM
 from kata_mirip import mirip
 from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
@@ -388,9 +387,8 @@ class Pool:
         return cached
 
     def near(self, a, b):
-        """G44: arti keduanya hampir sama (kata_mirip.py), jadi tidak boleh jadi pengecoh satu sama lain. Berlaku mulai
-        Paw N2."""
-        return self.current >= MIRIP_FROM and mirip(a, b)
+        """G44: arti keduanya hampir sama (kata_mirip.py), jadi tidak boleh jadi pengecoh satu sama lain."""
+        return mirip(a, b, self.current)
 
     def place_entries(self):
         """Semua nama tempat yang sudah dikenalkan, terbaru dulu. Tanpa jendela G44: di 6 Paw terakhir sering hanya ada

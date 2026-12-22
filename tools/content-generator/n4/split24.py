@@ -355,7 +355,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             shift = (i + idx_c) % len(own_others) if own_others else 0
             own_others = own_others[shift:] + own_others[:shift]
             others = [w for w in [*own_others, *earlier, *fallback]
-                      if not (near and mirip(known_words[c['word']], known_words[w]))][:2]
+                      if not mirip(known_words[c['word']], known_words[w], number)][:2]
             three_ex.append({'key': f's3-carrier-{c["char"]}', 'kind': 'carrier', 'target': c['word'],
                              'chars': [x['char'] for x in kanji if x['word'] == c['word']],
                              'choices': [c['word'], *others]})
