@@ -127,7 +127,7 @@ export function PlanIntroModal({
         <Cat
           mood="cheer"
           mascot={last ? 'mochi' : undefined}
-          size={page === 0 ? 144 : last ? 64 : 88}
+          size={page === 0 ? 144 : 64}
           label=""
         />
       }

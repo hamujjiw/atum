@@ -29,7 +29,7 @@ const id = {
     },
     why: {
       title: 'Yuk, melangkah lebih jauh',
-      free: 'Tenang, Kana dan Fukuoka akan gratis selamanya. Tetap tanpa iklan!',
+      free: 'Tenang, Kana dan Fukuoka akan gratis selamanya, tanpa iklan. Karena kamu udah di sini dari awal, Hiroshima juga gratis!',
       body: 'Tapi kalau kamu mau berkomitmen dan belajar bahasa Jepang lebih lanjut, nanti ada paket berbayar. Ini buat bantu:',
       reasons: [
         'N2, kaiwa, dan latihan JFT',
@@ -39,7 +39,7 @@ const id = {
     },
     pass: {
       title: 'Lanjut terus dengan atum Pass',
-      body: 'Nanti N4 sampai N2 kekunci di versi gratis. Pass buka semuanya!',
+      body: 'Nanti N4 sampai N2 kekunci di versi gratis. Pass buka semuanya, plus simulasi JLPT dan Buku Paw!',
       open: 'Gratis: Kana, Fukuoka',
       locked: 'Kekunci: N4, N3, N2',
       prices: [
@@ -48,14 +48,14 @@ const id = {
         ['12 bulan', 'Rp99.000'],
       ],
       perMonth: 'cuma Rp8.250 sebulan',
-      note: 'Tanpa perpanjangan otomatis. Tanggal mulainya dikabarin dulu.',
+      note: 'Progresmu tetap aman walau Pass habis. Tanpa perpanjangan otomatis.',
     },
     maneki: {
       title: 'Maneki: bayar sekali, kebuka selamanya',
       price: 'Rp49.000',
       slots: '50 slot pertama',
       perks: ['N4 dan N3 langsung kebuka', 'N2 segera nyusul', 'Kostum, lencana, dan tag Maneki'],
-      note: 'Belum bayar apa-apa sekarang.',
+      note: 'Belum bayar sekarang, tanggalnya dikabarin dulu.',
     },
   },
 }
@@ -89,7 +89,7 @@ const en: AnnouncementStrings = {
     },
     why: {
       title: 'Let’s go even further together',
-      free: 'Don’t worry, Kana and Fukuoka stay free forever. Still no ads!',
+      free: 'Don’t worry, Kana and Fukuoka stay free forever, with no ads. You’ve been here early, so Hiroshima is free too!',
       body: 'If you’re ready to commit and take your Japanese further, paid plans are coming. They help fund:',
       reasons: [
         'N2, kaiwa, and JFT practice',
@@ -99,7 +99,7 @@ const en: AnnouncementStrings = {
     },
     pass: {
       title: 'Keep going with atum Pass',
-      body: 'N4 to N2 will be locked on the free plan. Pass opens them all!',
+      body: 'N4 to N2 will be locked on the free plan. Pass opens them all, plus JLPT simulations and Paw Books!',
       open: 'Free: Kana, Fukuoka',
       locked: 'Locked: N4, N3, N2',
       prices: [
@@ -108,14 +108,14 @@ const en: AnnouncementStrings = {
         ['12 months', 'Rp99,000'],
       ],
       perMonth: 'just Rp8,250 a month',
-      note: 'No auto-renewal. We’ll share the start date first.',
+      note: 'Your progress stays safe if Pass ends. No auto-renewal.',
     },
     maneki: {
       title: 'Maneki: pay once, open forever',
       price: 'Rp49,000',
       slots: 'First 50 spots',
       perks: ['N4 and N3 open right away', 'N2 coming soon', 'Maneki outfit, badge, and tag'],
-      note: 'Nothing to pay right now.',
+      note: 'Nothing to pay yet. We’ll share the date first.',
     },
   },
 }
