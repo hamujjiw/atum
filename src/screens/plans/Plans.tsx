@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { MedallionCat } from '@/components/app/MedallionCat'
 import page from '@/components/app/Page.module.css'
-import { ManekiPrice, PassPrices, PlanPerks } from '@/components/app/PlanCards'
+import { PlanPerks } from '@/components/app/PlanCards'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { activePlan } from '@/domain/access'
 import { MANEKI_PRICE, MANEKI_SLOTS, PASS_OPTIONS } from '@/domain/plans'
@@ -14,6 +14,22 @@ import { planTexts as copy } from '@/strings/plans'
 import styles from './Plans.module.css'
 
 const longest = PASS_OPTIONS[PASS_OPTIONS.length - 1]!
+
+/** Dari yang paling lama masa aktifnya; Maneki paling atas dan terpilih sejak awal. */
+const CHOICES = [
+  {
+    id: 'maneki',
+    name: copy.manekiTitle,
+    note: copy.manekiNote(MANEKI_SLOTS),
+    price: copy.price(MANEKI_PRICE),
+  },
+  ...[...PASS_OPTIONS].reverse().map((option) => ({
+    id: `pass-${option.months}`,
+    name: copy.passMonths(option.months),
+    note: option === longest ? copy.perMonth(copy.price(option.price / option.months)) : null,
+    price: copy.price(option.price),
+  })),
+]
 
 /** Halaman paket `/beli`: harga dan isi paket. Publik supaya bisa dibaca tanpa akun. */
 export function Plans() {
@@ -28,6 +44,8 @@ export function Plans() {
   }, [guest])
   const plan = activePlan(access, now)
   const selling = access?.shop === true
+  const [choice, setChoice] = useState('maneki')
+  const maneki = choice === 'maneki'
 
   return (
     <div className={styles.screen}>
@@ -57,40 +75,54 @@ export function Plans() {
           </p>
         )}
 
-        <div className={styles.plans}>
-          <section className={styles.plan} aria-labelledby="plan-pass">
-            <div>
-              <h2 id="plan-pass" className={styles.planTitle}>
-                {copy.passTitle}
-              </h2>
-              <p className={styles.note}>{copy.passLead}</p>
-            </div>
-            <PassPrices
-              prices={PASS_OPTIONS.map((option) => [
-                copy.months(option.months),
-                copy.price(option.price),
-              ])}
-              perMonth={copy.perMonth(copy.price(longest.price / longest.months))}
-            />
-            <p className={styles.note}>{copy.passNote}</p>
-          </section>
-          <section className={styles.plan} aria-labelledby="plan-maneki">
-            <div>
-              <h2 id="plan-maneki" className={styles.planTitle}>
-                {copy.manekiTitle}
-              </h2>
-              <p className={styles.note}>{copy.manekiLead}</p>
-            </div>
-            <ManekiPrice slots={copy.slots(MANEKI_SLOTS)} price={copy.price(MANEKI_PRICE)} />
+        <section className={styles.includes} aria-live="polite">
+          <h2 className={styles.label}>
+            {copy.includes(maneki ? copy.manekiTitle : copy.passTitle)}
+          </h2>
+          {maneki ? (
             <PlanPerks items={copy.perks} icons={['book', 'star', 'hanger']} gold />
-          </section>
-        </div>
+          ) : (
+            <PlanPerks items={copy.passPerks} icons={['book', 'check', 'heart']} />
+          )}
+        </section>
+
+        <fieldset className={styles.choices}>
+          <legend className={styles.label}>{copy.choose}</legend>
+          {CHOICES.map(({ id, name, note, price }) => (
+            <label key={id} className={styles.choice} data-gold={id === 'maneki' || undefined}>
+              <input
+                type="radio"
+                name="paket"
+                value={id}
+                checked={choice === id}
+                onChange={() => setChoice(id)}
+              />
+              <span className={styles.dot} aria-hidden="true">
+                <Icon name="check" size={14} strokeWidth={3.4} />
+              </span>
+              <span className={styles.choiceName}>
+                {name}
+                {note && <small>{note}</small>}
+              </span>
+              <strong>{price}</strong>
+            </label>
+          ))}
+        </fieldset>
 
         <div className={styles.buy}>
-          <Button block disabled>
-            {copy.soon}
-          </Button>
-          {!selling && <p className={styles.note}>{copy.notYet}</p>}
+          {selling ? (
+            <Button block disabled>
+              {copy.soon}
+            </Button>
+          ) : (
+            <p className={styles.notYet}>
+              <Icon name="info" size={22} />
+              <span>
+                <strong>{copy.notYet}</strong>
+                {copy.notYetBody}
+              </span>
+            </p>
+          )}
           <Link to="/tentang/syarat" className={styles.termsLink}>
             {copy.termsTitle}
           </Link>
