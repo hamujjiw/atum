@@ -35,15 +35,15 @@ test('XP minggu dibatasi per hari, seri bernomor sama, dan XP perangkat dipakai 
     [week]: { xp: 9000, lessons: 2 },
     '2020-01-01': { xp: 50, lessons: 5 },
   }
-  expect(weekXp(history, week)).toBe(400)
+  expect(weekXp(history, week)).toBe(1000)
   expect(goalDays(history, week, 2)).toBe(1)
   const parsed = parseBoard(
-    board({ rows: [row('A', 400), row('B', 700), row('Rina', 10, { me: true })] }),
+    board({ rows: [row('A', 1000), row('B', 1700), row('Rina', 10, { me: true })] }),
   )!
   expect(rankRows(parsed, history).map(({ name, place, xp }) => [name, place, xp])).toEqual([
-    ['B', 1, 700],
-    ['A', 2, 400],
-    ['Rina', 2, 400],
+    ['B', 1, 1700],
+    ['A', 2, 1000],
+    ['Rina', 2, 1000],
   ])
   expect(parseBoard({ week: null })).toBeNull()
   expect(parseBoard(null)).toBeNull()
