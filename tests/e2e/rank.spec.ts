@@ -137,13 +137,13 @@ test.describe('dengan akun', () => {
       const copy =
         lang === 'id'
           ? {
-              label: 'Nama di Peringkat',
-              join: 'Ikut Peringkat',
+              label: 'Nama pembalap',
+              join: 'Ikut balapan',
               bad: /nggak bisa dipakai/,
             }
           : {
-              label: 'Your ranking name',
-              join: 'Join the ranking',
+              label: 'Your racer name',
+              join: 'Join the race',
               bad: /can't be used/,
             }
       const { calls } = await open(
@@ -187,7 +187,7 @@ test.describe('dengan akun', () => {
     const prizes = [{ week: '2026-01-05', place: 2, koban: 25 }]
     const { calls } = await open(page, () => ({ body: board({ prizes }) }))
     const popup = page.locator('dialog[open]')
-    await expect(popup).toContainText('Peringkat 2')
+    await expect(popup).toContainText('Juara 2')
     await popup.getByRole('button', { name: 'Asyik!' }).click()
     await expect(popup).toHaveCount(0)
     const before = await closet(page)
@@ -199,7 +199,7 @@ test.describe('dengan akun', () => {
 
     await page.getByRole('button', { name: 'Ubah nama' }).click()
     await popup.getByRole('button', { name: 'Berhenti ikut' }).click()
-    await expect(page.getByRole('button', { name: 'Ikut Peringkat' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Ikut balapan' })).toBeVisible()
     await expect(page.getByText('Dimas')).toHaveCount(0)
     expect(calls.at(-1)?.rpc).toBe('rank_leave')
   })
@@ -247,7 +247,7 @@ test.describe('dengan akun', () => {
     await open(page, () =>
       down ? { status: 404, body: { code: 'PGRST202', message: 'x' } } : { body: board() },
     )
-    await expect(page.getByText('Peringkat belum bisa dimuat.')).toBeVisible()
+    await expect(page.getByText('Balapan belum bisa dimuat.')).toBeVisible()
     down = false
     await page.getByRole('button', { name: 'Coba lagi' }).click()
     await expect(page.getByText('Dimas')).toBeVisible()
