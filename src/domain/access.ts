@@ -27,7 +27,7 @@ export interface Plan {
 export interface Access {
   /** Tanggal kunci. Null berarti kunci mati dan semua materi terbuka seperti biasa. */
   lockAt: number | null
-  /** Halaman beli tampil untuk semua orang, bukan hanya admin. */
+  /** Paket sudah dijual: layar terkunci menampilkan harga dan tombol ke `/beli`. */
   shop: boolean
   /** Tanggal akun dibuat menurut server; null untuk tamu. */
   createdAt: number | null

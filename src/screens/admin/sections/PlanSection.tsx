@@ -82,8 +82,8 @@ function SettingsForm({ data, onSaved }: { data: AccessOverview; onSaved: () => 
               setConfirming(false)
             }}
           >
-            <option value="admin">Hanya admin</option>
-            <option value="tampil">Tampil untuk semua</option>
+            <option value="admin">Segera dibuka (tanpa tombol di aplikasi)</option>
+            <option value="tampil">Dibuka</option>
           </select>
         </label>
       </div>

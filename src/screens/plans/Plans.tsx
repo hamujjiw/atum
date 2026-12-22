@@ -1,88 +1,119 @@
 import { useEffect, useState } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router'
-import { BootSplash } from '@/app/BootSplash'
+import { useLocation, useNavigate } from 'react-router'
+import { MedallionCat } from '@/components/app/MedallionCat'
 import page from '@/components/app/Page.module.css'
-import { Button, Card, IconButton } from '@/components/ui'
+import { ManekiPrice, PassPrices, PlanPerks } from '@/components/app/PlanCards'
+import { Button, Icon, IconButton } from '@/components/ui'
 import { activePlan } from '@/domain/access'
+import { CONTACT_EMAIL } from '@/domain/feedback'
 import { MANEKI_PRICE, MANEKI_SLOTS, PASS_OPTIONS } from '@/domain/plans'
 import { useAccess } from '@/hooks/useAccess'
-import { useAdmin } from '@/hooks/useAdmin'
-import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
 import { accessStore } from '@/services/accessStore'
 import { t } from '@/strings'
 import { planTexts as copy } from '@/strings/plans'
 import styles from './Plans.module.css'
 
-/** Halaman beli `/beli`: hanya admin yang bisa membukanya sampai dinyalakan di Dashboard admin. */
-export function Plans() {
-  const { auth } = useAppState()
-  const admin = useAdmin()
-  const access = useAccess()
-  const open = admin || access?.shop === true
-  // Pengaturan untuk tamu tidak ikut sinkron, jadi ditunggu dulu sebelum halamannya ditutup.
-  const [asking, setAsking] = useState(auth.status === 'guest')
-  useEffect(() => {
-    if (asking) void accessStore.askAsGuest().then(() => setAsking(false))
-  }, [asking])
-  const pending = useAdminPending(!open)
-  if (!open) return pending || asking ? <BootSplash overlay /> : <Navigate to="/" replace />
-  return <PlanList />
-}
+const longest = PASS_OPTIONS[PASS_OPTIONS.length - 1]!
 
-function PlanList() {
+/** Halaman paket `/beli`: harga, isi paket, dan syarat pembelian. Publik supaya bisa dibaca tanpa akun. */
+export function Plans() {
   const navigate = useNavigate()
   const { key } = useLocation()
+  const { auth } = useAppState()
   const access = useAccess()
   const [now] = useState(() => Date.now())
+  const guest = auth.status === 'guest'
+  useEffect(() => {
+    if (guest) void accessStore.askAsGuest()
+  }, [guest])
   const plan = activePlan(access, now)
+  const selling = access?.shop === true
+
   return (
     <div className={styles.screen}>
       <header className={page.topBar}>
         <IconButton
           icon="close"
           label={t.common.close}
-          onClick={() => (key === 'default' ? navigate('/belajar') : navigate(-1))}
+          onClick={() => (key === 'default' ? navigate('/') : navigate(-1))}
         />
         <h1 className={page.topTitle}>{copy.title}</h1>
         <span aria-hidden="true" />
       </header>
       <main className={styles.main}>
-        <p className={styles.lead}>{copy.lead}</p>
+        <div className={styles.hero}>
+          <MedallionCat size="medium" />
+          <p className={styles.heroTitle}>{copy.heroTitle}</p>
+          <p className={styles.free}>
+            <Icon name="heart" size={16} />
+            <span>{copy.free}</span>
+          </p>
+        </div>
+
         {plan && (
           <p className={styles.active} role="status">
+            <Icon name="check" size={20} />
             {plan.endsAt === null ? copy.activeForever : copy.activeUntil(plan.endsAt)}
           </p>
         )}
-        <Card as="section" className={styles.card} aria-labelledby="plan-pass">
-          <h2 id="plan-pass" className={styles.cardTitle}>
-            {copy.passTitle}
+
+        <div className={styles.plans}>
+          <section className={styles.plan} aria-labelledby="plan-pass">
+            <div>
+              <h2 id="plan-pass" className={styles.planTitle}>
+                {copy.passTitle}
+              </h2>
+              <p className={styles.note}>{copy.passLead}</p>
+            </div>
+            <PassPrices
+              prices={PASS_OPTIONS.map((option) => [
+                copy.months(option.months),
+                copy.price(option.price),
+              ])}
+              perMonth={copy.perMonth(copy.price(longest.price / longest.months))}
+            />
+            <p className={styles.note}>{copy.passNote}</p>
+          </section>
+          <section className={styles.plan} aria-labelledby="plan-maneki">
+            <div>
+              <h2 id="plan-maneki" className={styles.planTitle}>
+                {copy.manekiTitle}
+              </h2>
+              <p className={styles.note}>{copy.manekiLead}</p>
+            </div>
+            <ManekiPrice slots={copy.slots(MANEKI_SLOTS)} price={copy.price(MANEKI_PRICE)} />
+            <PlanPerks items={copy.perks} icons={['book', 'star', 'hanger']} gold />
+          </section>
+        </div>
+
+        <div className={styles.buy}>
+          <Button block disabled>
+            {copy.soon}
+          </Button>
+          {!selling && <p className={styles.note}>{copy.notYet}</p>}
+        </div>
+
+        <section className={styles.terms} aria-labelledby="syarat">
+          <h2 id="syarat" className={styles.planTitle}>
+            {copy.termsTitle}
           </h2>
-          <dl className={styles.prices}>
-            {PASS_OPTIONS.map((option) => (
-              <div key={option.months}>
-                <dt>{copy.months(option.months)}</dt>
-                <dd>{copy.price(option.price)}</dd>
+          <dl className={styles.termList}>
+            {copy.terms.map((term) => (
+              <div key={term.title}>
+                <dt>{term.title}</dt>
+                <dd>{term.body}</dd>
               </div>
             ))}
           </dl>
-          <p className={styles.note}>{copy.passNote}</p>
-        </Card>
-        <Card as="section" className={styles.card} aria-labelledby="plan-maneki">
-          <h2 id="plan-maneki" className={styles.cardTitle}>
-            {copy.manekiTitle}
-          </h2>
-          <dl className={styles.prices}>
-            <div>
-              <dt>{copy.forever}</dt>
-              <dd>{copy.price(MANEKI_PRICE)}</dd>
-            </div>
-          </dl>
-          <p className={styles.note}>{copy.manekiNote(MANEKI_SLOTS)}</p>
-        </Card>
-        <Button block disabled>
-          {copy.soon}
-        </Button>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.contact}>
+            <Icon name="mail" size={22} />
+            <span>
+              {copy.contactTitle}
+              <strong>{CONTACT_EMAIL}</strong>
+            </span>
+          </a>
+        </section>
       </main>
     </div>
   )

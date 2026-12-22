@@ -476,7 +476,7 @@ Implementasi kuartal 1 (Paw 1 sampai 9, keputusan tambahan 4 Desember 2026): spe
 
 ### Paket berbayar (fondasi)
 
-Keputusan pemilik 22 Desember 2026, menggantikan bagian "Jalur belajar tidak pernah dikunci" dan paket per tingkat JLPT di atas. Semuanya mati sampai pemilik menyalakannya di halaman Paket Dashboard admin: tanggal kunci kosong berarti tidak ada materi yang terkunci, dan `/beli` hanya bisa dibuka admin.
+Keputusan pemilik 22 Desember 2026, menggantikan bagian "Jalur belajar tidak pernah dikunci" dan paket per tingkat JLPT di atas. Semuanya mati sampai pemilik menyalakannya di halaman Paket Dashboard admin: tanggal kunci kosong berarti tidak ada materi yang terkunci, dan aplikasi tidak menampilkan ajakan membeli. `/beli` sendiri publik (harga, isi paket, syarat, pengembalian dana, dan kontak) karena penyedia pembayaran memintanya; tautannya hanya di halaman Tentang, dan selama paket belum dijual halaman itu menyatakan semua materi yang sudah rilis masih gratis. Popup pengenalan, halaman paket, dan layar terkunci memakai komponen yang sama (`MedallionCat`, `PlanCards`): kucing pengguna di medalion matte, kartu bertepi lembut, biru untuk sorotan, dan emas hanya untuk Maneki.
 
 - Gratis untuk semua orang, selamanya dan tanpa iklan: Kana dan Fukuoka (Paw 1 sampai 24). Akun yang dibuat sebelum tanggal kunci juga gratis di Hiroshima (Paw 25 sampai 48). Akun baru dan tamu sampai Paw 24.
 - Paw yang telapaknya sudah lulus tetap bisa dibuka walau di atas batas.

@@ -7,6 +7,7 @@ import { SOCIAL_ICONS } from '@/components/app/socialIcons'
 import { Icon, IconButton, Logo, type IconName } from '@/components/ui'
 import { audioService } from '@/services'
 import { t } from '@/strings'
+import { planTexts } from '@/strings/plans'
 import styles from './About.module.css'
 
 const LINKS = {
@@ -30,6 +31,7 @@ const PAGES = {
   about: { to: '/tentang', title: t.about.title, icon: 'info' },
   sources: { to: '/tentang/sumber', title: t.about.sourcesTitle, icon: 'book' },
   privacy: { to: '/tentang/privasi', title: t.about.privacyTitle, icon: 'lock' },
+  plans: { to: '/beli', title: planTexts.link, icon: 'ticket' },
 } satisfies Record<string, { to: string; title: string; icon: IconName }>
 
 type PageKey = keyof typeof PAGES
@@ -192,7 +194,7 @@ export function About() {
         </div>
       </section>
 
-      <SeeAlso pages={['sources', 'privacy']} />
+      <SeeAlso pages={['sources', 'privacy', 'plans']} />
       <p className={styles.footer}>{t.about.copyright}</p>
     </AboutLayout>
   )

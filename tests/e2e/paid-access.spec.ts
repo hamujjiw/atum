@@ -36,7 +36,7 @@ const rights = (extra: Record<string, unknown> = {}) => ({
 })
 
 const locked = (page: Page) =>
-  page.getByRole('heading', { name: 'Lanjutannya ada di atum Pass', exact: true })
+  page.getByRole('heading', { name: 'Lanjutannya ada di Atum Pass', exact: true })
 /** Soal Paw yang berjalan, atau layar "Paw 24 selesai!" untuk Paw yang tidak punya langkah tersisa. */
 const lesson = (page: Page) =>
   page
@@ -159,14 +159,12 @@ test.describe('kunci paket', () => {
     ['migrasi belum jalan', undefined],
     ['kunci mati', rights({ lockAt: null })],
   ] as const)
-    test(`${name}: peta, Paw, dan halaman beli tidak berubah`, async ({ page }) => {
+    test(`${name}: peta dan Paw tidak berubah`, async ({ page }) => {
       await signedIn(page, access)
       await expect(toe(page, 25)).toHaveAttribute('data-current', 'true')
       await toe(page, 25).click()
       await expect(page).toHaveURL(/\/belajar$/)
       await expectOpen(page, '/pelajaran/paw-25')
-      await page.goto('/beli')
-      await expect(page).toHaveURL(/\/belajar$/)
     })
 
   test('akun baru: Paw di atas 24 terkunci di peta dan lewat alamat, yang sudah selesai tetap terbuka', async ({
@@ -260,22 +258,32 @@ test.describe('kunci paket', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Paket atum' })).toBeVisible()
   })
 
-  test('halaman beli: admin bisa melihatnya sebelum dinyalakan', async ({ page }) => {
-    await signedIn(page, rights({ lockAt: null }), { admin: true })
+  test('halaman beli: publik tanpa akun, dengan syarat, pengembalian dana, dan kontak', async ({
+    page,
+  }) => {
     await page.goto('/beli')
     await expect(page.getByRole('heading', { level: 1, name: 'Paket atum' })).toBeVisible()
+    await expect(page.getByText(/Paket belum dijual/)).toBeVisible()
+    await expect(page.getByText('Pengembalian dana')).toBeVisible()
+    await expect(page.getByRole('link', { name: /halo@atum\.pet/ })).toBeVisible()
+    await page.goto('/tentang')
+    await page.getByRole('link', { name: 'Harga dan syarat' }).click()
+    await expect(page).toHaveURL(/\/beli$/)
   })
 
   for (const lang of ['id', 'en'] as const)
-    test(`halaman beli dan layar terkunci muat di 375 x 660 (${lang})`, async ({
+    test(`layar terkunci muat di 375 x 660 dan halaman beli tanpa gulir samping (${lang})`, async ({
       page,
     }, testInfo) => {
       await signedIn(page, rights({ shop: true }))
       if (lang === 'en') await page.evaluate(() => localStorage.setItem('atum:lang', 'en'))
-      const fits = async (name: string) => {
+      const shot = async (name: string) => {
         await expectNoHorizontalScroll(page)
         await page.waitForTimeout(400)
-        await page.screenshot({ path: testInfo.outputPath(`${name}-${lang}.png`) })
+        await page.screenshot({ path: testInfo.outputPath(`${name}-${lang}.png`), fullPage: true })
+      }
+      const fits = async (name: string) => {
+        await shot(name)
         const [height, view] = await page.evaluate(() => [
           document.documentElement.scrollHeight,
           innerHeight,
@@ -295,7 +303,13 @@ test.describe('kunci paket', () => {
         await expect(
           page.getByText(`Rp${price}${lang === 'id' ? '.' : ','}000`).first(),
         ).toBeVisible()
-      await fits('beli')
+      await shot('beli')
+      await page.setViewportSize({ width: 360, height: 640 })
+      await expectNoHorizontalScroll(page)
+      const free = await page.getByText(/^Kana & Fukuoka/).boundingBox()
+      expect(free!.height, 'baris gratis satu baris').toBeLessThan(24)
+      await page.setViewportSize({ width: 1280, height: 800 })
+      await shot('beli-desktop')
     })
 })
 

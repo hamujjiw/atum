@@ -11,62 +11,140 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-4);
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-4) var(--space-8);
 }
 
-.lead,
-.active {
+.main p {
   margin: 0;
+}
+
+.hero,
+.buy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
   text-align: center;
   text-wrap: balance;
 }
 
+.heroTitle {
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.free,
 .active {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-primary-soft);
   color: var(--color-primary-ink);
   font-weight: var(--font-weight-strong);
+  line-height: 1.35;
+  text-align: left;
 }
 
-.card {
-  gap: var(--space-2);
+.free {
+  gap: 6px;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--type-caption);
+  line-height: var(--type-caption-leading);
 }
 
-.cardTitle {
+.free svg,
+.active svg,
+.contact svg {
+  flex: none;
+}
+
+.active {
+  background: var(--color-success-soft);
+  color: var(--color-success-strong);
+}
+
+.plans {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.plan,
+.terms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.planTitle {
   margin: 0;
   font-size: var(--type-heading);
-  font-weight: var(--type-heading-weight);
+  font-weight: var(--font-weight-heavy);
   line-height: var(--type-heading-leading);
 }
 
-.prices {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-}
-
-.prices > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: var(--tap-min);
-}
-
-.prices > div + div {
-  border-top: 2px solid var(--color-border);
-}
-
-.prices dd {
-  margin: 0;
-  font-weight: var(--font-weight-strong);
-}
-
 .note {
-  margin: 0;
   color: var(--color-text-muted);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
+}
+
+.termList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 2px 0 var(--color-border);
+}
+
+.termList > div {
+  padding: var(--space-3) 0;
+}
+
+.termList > div + div {
+  border-top: 1px solid var(--color-border);
+}
+
+.termList dt {
+  font-weight: var(--font-weight-strong);
+}
+
+.termList dd {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  text-decoration: none;
+}
+
+.contact strong {
+  display: block;
+}
+
+.contact:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .locked {
@@ -75,11 +153,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   width: 100%;
   max-width: var(--layout-max-width);
   margin-inline: auto;
-  padding: var(--space-6);
+  padding: var(--space-4);
   text-align: center;
 }
 
@@ -91,10 +169,35 @@
   text-wrap: balance;
 }
 
+.lockedBody {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
 .actions {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   width: 100%;
-  margin-top: var(--space-2);
+}
+
+.locked > dl {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .screen {
+    max-width: 760px;
+  }
+
+  .plans {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .buy {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+  }
 }
