@@ -14,6 +14,7 @@ import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/u
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { FeedCat } from '@/screens/feed/FeedAtum'
 import feed from '@/screens/feed/FeedAtum.module.css'
+import { activePlan } from '@/domain/access'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { SOCIAL_HANDLE, SOCIAL_LINKS, type SocialKey } from '@/domain/feedback'
@@ -40,6 +41,7 @@ import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
 import { prefetchSupportMilestone } from '@/hooks/useSupportMilestone'
+import { useAccess } from '@/hooks/useAccess'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { progressService } from '@/services'
@@ -145,6 +147,9 @@ export function Profile() {
     if (!current?.rewards) return
     navigate(location.pathname, { replace: true, state: null })
   }, [location, navigate])
+  const access = useAccess()
+  const [now] = useState(() => Date.now())
+  const plan = activePlan(access, now)
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
   const [sheet, setSheet] = useState<
@@ -491,6 +496,21 @@ export function Profile() {
           </span>
           <Icon name="chevronRight" size={20} className={page.muted} />
         </button>
+
+        <div className={page.list}>
+          <button
+            type="button"
+            className={cx(page.row, page.rowButton)}
+            onClick={() => navigate('/beli')}
+          >
+            <Icon name="ticket" size={22} className={styles.menuIcon} />
+            <span className={page.grow}>{t.profile.plan}</span>
+            <span className={page.small}>
+              {plan ? t.profile.planNames[plan.kind] : t.profile.planFree}
+            </span>
+            <Icon name="chevronRight" size={20} className={styles.menuIcon} />
+          </button>
+        </div>
 
         <section className={page.card} aria-labelledby="aktivitas">
           <div className={page.cardHead}>
