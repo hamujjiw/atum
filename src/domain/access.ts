@@ -1,4 +1,5 @@
 import { cityOfStage } from './city'
+import { DAILY_CAP, PLAN_DAILY_CAP } from './closet'
 import type { Course } from './content'
 import { pawEvidence } from './paw01'
 import {
@@ -70,6 +71,20 @@ export function activePlan(access: Access | null, now: number): Plan | null {
     (plan) => plan.startsAt <= now && (plan.endsAt === null || plan.endsAt > now),
   )
   return active.sort((a, b) => (b.endsAt ?? Infinity) - (a.endsAt ?? Infinity))[0] ?? null
+}
+
+/** Batas koban harian: lebih tinggi selama paket berlaku, kembali biasa setelah Pass habis. */
+export const dailyCapOf = (access: Access | null, now: number): number =>
+  activePlan(access, now) ? PLAN_DAILY_CAP : DAILY_CAP
+
+/** Hak akses untuk akun yang sedang dipakai dari simpanan perangkat; milik akun lain diabaikan. */
+export function accessFor(
+  saved: { uid: string | null; access: Access } | null,
+  auth: { status: string; uid?: string },
+): Access | null {
+  if (!saved) return null
+  if (auth.status === 'guest') return { ...saved.access, createdAt: null, plans: [] }
+  return auth.uid && auth.uid === saved.uid ? saved.access : null
 }
 
 export interface AccessCheck {

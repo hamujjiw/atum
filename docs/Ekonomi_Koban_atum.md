@@ -27,6 +27,8 @@ Ringkasan untuk pemilik: artifact "Pedoman kurikulum atum" bagian 4, https://cla
 
 ### 3.1 Harian (dibatasi 15 koban per hari)
 
+Selama Pass, Maneki, atau Maneki Donatur berlaku, batasnya 25 (`PLAN_DAILY_CAP`, keputusan pemilik 22 Desember 2026). Jumlah per sumber tetap sama.
+
 | Sumber | Koban | Syarat |
 | --- | --- | --- |
 | Sesi pelajaran baru | 2 | sesi itu belum pernah selesai (`sessionsDone` naik); mengulang paw yang sudah selesai = 0 |
