@@ -685,6 +685,7 @@ export function LessonPlayer({
               key={toTeach}
               item={items[toTeach]}
               autoAudio={cardAutoAudio && !question.bare}
+              soundHint={kanaStage && taught.size === 0 && Object.keys(srs.items).length === 0}
               onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
             />
           </AidContext>

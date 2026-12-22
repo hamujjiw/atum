@@ -499,6 +499,7 @@ export const t: Strings = {
     remember: 'How to remember',
     gotIt: 'Got it',
     hint: 'Hint',
+    soundHint: "Can't hear it? Check your phone's volume and silent mode.",
     dakutenNote: 'Two small marks (dakuten) make the sound heavier.',
     handakutenNote: "A small circle (handakuten) changes the letter's sound.",
     yoonNote: 'A small kana blends with the previous letter into one sound.',

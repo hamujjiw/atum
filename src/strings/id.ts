@@ -516,6 +516,7 @@ export const t = {
     remember: 'Cara ingat',
     gotIt: 'Oke, sudah kenal',
     hint: 'Petunjuk',
+    soundHint: 'Nggak kedengeran? Cek volume dan mode senyap HP kamu.',
     dakutenNote: 'Dua garis kecil (dakuten) membuat bunyinya lebih berat.',
     handakutenNote: 'Lingkaran kecil (handakuten) mengubah bunyi hurufnya.',
     yoonNote: 'Huruf kecil digabung supaya terbaca sebagai satu bunyi.',

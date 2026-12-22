@@ -144,6 +144,13 @@ const isIosDevice = () =>
   (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
 
+/**
+ * iOS sebelum 16.4 tidak punya `navigator.audioSession`: tombol hening ikut membisukan Web Audio kecuali ada elemen
+ * audio yang masih memegang sumber. Di sana klip hening dipertahankan selama halaman terlihat dan baru dilepas
+ * lewat `releaseMediaSession()` saat atum ditinggal.
+ */
+const holdsSilentClip = () => isIosDevice() && !('audioSession' in navigator)
+
 // WAV PCM 8-bit mono hening (10 ms @ 8 kHz = 80 sampel 0x80): memutar sekali lewat <audio> (URL blob, sesuai
 // CSP `media-src 'self' blob:`) memindah sesi audio iOS ke mode `playback` agar Web Audio tetap terdengar saat
 // tombol hening (silent switch) aktif, termasuk di iOS < 17 dan WKWebView (TikTok/Instagram), sekaligus membuka
@@ -176,6 +183,7 @@ function ensureMediaPlayer(): HTMLAudioElement | null {
  */
 function emptyMediaElement() {
   if (!mediaPlayer || mediaObjectUrl) return
+  if (holdsSilentClip()) mediaSessionPrimed = false
   try {
     mediaPlayer.onended = null
     mediaPlayer.pause()
@@ -221,7 +229,7 @@ function primeMediaElement() {
     if (!player) return
     silentWavUrl ??= URL.createObjectURL(new Blob([SILENT_WAV], { type: 'audio/wav' }))
     // Klip hening cukup diputar sekali untuk mengklaim sesi audio; setelah selesai elemennya dikosongkan lagi.
-    player.onended = () => emptyMediaElement()
+    player.onended = holdsSilentClip() ? null : () => emptyMediaElement()
     player.src = silentWavUrl
     const epoch = sessionEpoch
     const pending = player.play()
