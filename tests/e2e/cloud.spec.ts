@@ -1445,6 +1445,7 @@ const LOGIN_COPY = {
     submitSignUp: 'Buat akun',
     forgot: 'Lupa kata sandi?',
     sent: 'Cek emailmu',
+    trySignIn: 'Coba masuk',
     full: 'Daftar pakai email lagi penuh hari ini, pakai Google dulu ya.',
     reset: 'Kuota dibuka lagi pukul 07.00 WIB.',
     sendFailed: 'Gagal mengirim email konfirmasi sekarang, pakai Google dulu ya.',
@@ -1464,6 +1465,7 @@ const LOGIN_COPY = {
     submitSignUp: 'Create account',
     forgot: 'Forgot password?',
     sent: 'Check your email',
+    trySignIn: 'Try signing in',
     full: 'Email sign-ups are full for today. Use Google for now.',
     reset: 'Opens again at 00:00 UTC.',
     sendFailed: 'Could not send the confirmation email right now. Use Google instead.',
@@ -1565,6 +1567,30 @@ for (const lang of ['id', 'en'] as const) {
       await expect(button(page, copy.guest)).toBeVisible()
       await expectFitsViewport(page)
       if (shots) await page.screenshot({ path: join(shots, `login-failed-${lang}.png`) })
+    })
+
+    // Email yang sudah punya akun tidak dikirimi tautan; layarnya sama dengan akun baru dan memberi jalan masuk.
+    test('email yang sudah punya akun: layar cek email memberi jalan masuk', async ({
+      page,
+    }, testInfo) => {
+      const email = 'bayu.pembelajar.setia@gmail.com'
+      await fakeSupabase(page, [])
+      await page.route('**/auth/v1/signup**', (route) =>
+        fulfillJson(route, 200, { id: 'lama', aud: 'authenticated', email, identities: [] }),
+      )
+      await page.goto('/masuk?mode=daftar')
+      await button(page, copy.emailToggle).click()
+      await page.getByLabel(copy.name).fill('Bayu')
+      await page.getByLabel(copy.email).fill(email)
+      await page.getByLabel(copy.password, { exact: true }).fill('sandibaru123')
+      await button(page, copy.submitSignUp).click()
+
+      await expect(page.getByRole('heading', { name: copy.sent })).toBeVisible()
+      await expectFitsViewport(page)
+      await page.screenshot({ path: testInfo.outputPath(`cek-email-${lang}.png`) })
+      await button(page, copy.trySignIn).click()
+      await expect(button(page, copy.googleMasuk)).toBeVisible()
+      await expect(page.getByLabel(copy.email)).toHaveValue(email)
     })
   })
 }

@@ -925,7 +925,9 @@ export const t: Strings = {
     },
     sentTitle: 'Check your email',
     sentBody: (email: string) =>
-      `We sent a confirmation link to ${email}. Open it on this phone or laptop and you’ll be signed in right away.`,
+      `If your account is new, open the link we sent to ${email} on this device.`,
+    sentHint: 'No email? Check spam, or sign in with Google if you’ve signed up before.',
+    sentSignIn: 'Try signing in',
     sentBack: 'Back',
     privacyNote: 'Saved on this device only.',
     privacyNoteCloud: 'Progress is saved to your account.',

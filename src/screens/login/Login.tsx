@@ -249,6 +249,17 @@ export function Login() {
                   <Icon name="mail" size={32} className={styles.sentIcon} />
                   <h2 className={styles.sentTitle}>{t.login.sentTitle}</h2>
                   <p className={styles.muted}>{t.login.sentBody(sent)}</p>
+                  <p className={styles.sentHint}>{t.login.sentHint}</p>
+                  <Button
+                    block
+                    variant="secondary"
+                    onClick={() => {
+                      setMode('masuk')
+                      setSent(null)
+                    }}
+                  >
+                    {t.login.sentSignIn}
+                  </Button>
                   <Button variant="ghost" onClick={() => setSent(null)}>
                     {t.login.sentBack}
                   </Button>
