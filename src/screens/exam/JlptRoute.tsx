@@ -15,6 +15,7 @@ import {
 import { isUpcomingLevel, UPCOMING_LEVELS } from '@/domain/city'
 import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
 import { useGuestGate } from '@/hooks/useGuestGate'
+import { useLatsolPaid } from '@/hooks/useLatsolPaid'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -82,9 +83,10 @@ const LATSOL_ICONS: Record<LatsolType, IconName> = {
   mendengar: 'headphones',
 }
 
-/** Latihan soal: set 10 soal per jenis, terbuka untuk semua orang tanpa syarat Paw. */
+/** Latihan soal: set 10 soal per jenis tanpa syarat Paw; levelnya mengikuti kunci paket. */
 function LatsolBlock({ level }: { level: LatsolLevel }) {
   const { go, prompt: guestPrompt } = useGuestGate()
+  const paid = useLatsolPaid(level)
   return (
     <section className={hub.latsol} aria-labelledby="latsol-title">
       <div className={hub.latsolHead}>
@@ -97,8 +99,9 @@ function LatsolBlock({ level }: { level: LatsolLevel }) {
         {LATSOL_TYPES.map((type) => (
           <DrillTile
             key={type}
-            icon={LATSOL_ICONS[type]}
+            icon={paid ? 'lock' : LATSOL_ICONS[type]}
             title={t.latsol.types[type]}
+            label={paid ? t.latsol.paidAction(t.latsol.types[type]) : undefined}
             onClick={() => go(`/ujian/latsol/${level.toLowerCase()}/${type}`)}
           />
         ))}

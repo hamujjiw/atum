@@ -14,6 +14,7 @@ import {
 } from '@/domain/examMode'
 import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
 import { useGuestGate } from '@/hooks/useGuestGate'
+import { useLatsolPaid } from '@/hooks/useLatsolPaid'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -49,6 +50,7 @@ export function ExamHub() {
     ? latsolLevel
     : (availableLevels[0] ?? 'N5')
   const latsolUpcoming = isUpcomingLevel(activeLatsolLevel)
+  const latsolPaid = useLatsolPaid(activeLatsolLevel)
   const levelPills = availableLevels.map((level) => {
     const paws = simulationPawProgress(progress, level)
     const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
@@ -100,7 +102,7 @@ export function ExamHub() {
               </h2>
               <p className={styles.meta}>{t.latsol.subtitle}</p>
             </div>
-            <span className={styles.openTag}>{t.latsol.openTag}</span>
+            {!latsolPaid && <span className={styles.openTag}>{t.latsol.openTag}</span>}
           </div>
           {latsolLevels.length > 1 && (
             <Segmented<LatsolLevel | UpcomingLevel>
@@ -121,8 +123,9 @@ export function ExamHub() {
               {LATSOL_TYPES.map((type) => (
                 <DrillTile
                   key={type}
-                  icon={LATSOL_ICONS[type]}
+                  icon={latsolPaid ? 'lock' : LATSOL_ICONS[type]}
                   title={t.latsol.types[type]}
+                  label={latsolPaid ? t.latsol.paidAction(t.latsol.types[type]) : undefined}
                   onClick={() =>
                     go(`/ujian/latsol/${activeLatsolLevel.toLowerCase()}/${type}`, {
                       state: { from: '/ulangan' },

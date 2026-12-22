@@ -7,12 +7,15 @@ export function DrillTile({
   icon,
   title,
   locked,
+  label,
   tourTarget,
   onClick,
 }: {
   icon: IconName
   title: string
   locked?: string
+  /** Nama lengkap untuk pembaca layar kalau judulnya saja belum cukup. */
+  label?: string
   tourTarget?: string
   onClick: () => void
 }) {
@@ -23,7 +26,7 @@ export function DrillTile({
       disabled={locked !== undefined}
       className={styles.tile}
       data-tour={tourTarget}
-      aria-label={locked ? `${title}, ${locked}` : undefined}
+      aria-label={locked ? `${title}, ${locked}` : label}
       onClick={onClick}
     >
       <span className={styles.title}>

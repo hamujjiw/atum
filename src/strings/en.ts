@@ -1300,6 +1300,7 @@ export const t: Strings = {
     title: 'Practice sets',
     hubTitle: 'JLPT practice sets',
     openTag: 'Open to everyone',
+    paidAction: (type: string) => `${type} is locked, needs Atum Pass`,
     subtitle: '10 questions, untimed',
     soon: (level: string) => `${level} practice sets are coming soon.`,
     types: {
@@ -1583,6 +1584,7 @@ export const t: Strings = {
       `Unlock ${level} on the learning map to download Paw Books for this level.`,
     levelLockedAction: (paw: number, level: string) =>
       `Paw Book ${paw}, unlock ${level} to download`,
+    paidAction: (paw: number) => `Paw Book ${paw} is locked, needs Atum Pass`,
     listenLink: 'Listen',
     downloadError: 'Could not prepare the PDF. Please try again.',
     downloadFeed: 'Did this Paw Book help? Treat atum via Feed Atum.',

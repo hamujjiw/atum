@@ -202,14 +202,16 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
     '/ujian/Latihan/2001',
     '/ujian/latihan/%202001',
   ]
+  const n5 = ['/ujian/latsol/n5/kosakata', '/Ujian/Latsol/N5/membaca']
+  const later = ['/ujian/latsol/n4/kosakata', '/ujian/latsol/n3/mendengar']
   const n3 = ['/kata/n3', '/Kata/N3/tema', '/latihan-kata/n3', '/latihan-kata/n3/tema']
-  for (const path of [...hiroshima, ...n3]) {
+  for (const path of [...hiroshima, ...n5, ...later, ...n3]) {
     expect(isPaidPath(course, path), path).toBe(true)
     expect(open(path, null), path).toBe(true)
     expect(open(path, rights({ lockAt: null })), path).toBe(true)
     expect(open(path, rights()), path).toBe(false)
     expect(open(path, rights({ createdAt: null })), path).toBe(false)
-    expect(open(path, early), path).toBe(hiroshima.includes(path))
+    expect(open(path, early), path).toBe([...hiroshima, ...n5].includes(path))
     for (const kind of ['pass', 'maneki', 'maneki-donatur'])
       expect(open(path, rights({ plans: [plan(kind, -5, 25)] })), path).toBe(true)
   }
@@ -219,6 +221,9 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
     '/kata',
     '/latihan-kata',
     '/ulangan/sesi',
+    '/ujian/contoh',
+    '/ujian/contoh-n4',
+    '/ujian/jlpt',
   ]) {
     expect(isPaidPath(course, path), path).toBe(false)
     expect(open(path, rights()), path).toBe(true)
@@ -227,6 +232,9 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
   // Kotoba N3 paket utuh: lulus satu Paw N3 belum memilikinya.
   expect(open('/kata/n3', expired, range(1, 97))).toBe(false)
   expect(open('/kata/n3', expired, range(97, 168))).toBe(true)
+  // Latihan soal mencampur satu level: tetap terbuka hanya kalau semua Paw level itu sudah lulus.
+  expect(open('/ujian/latsol/n4/kosakata', expired, range(1, 95))).toBe(false)
+  expect(open('/ujian/latsol/n4/kosakata', expired, range(49, 96))).toBe(true)
 })
 
 test('aturan: tab Kata menyembunyikan kata Paw berbayar yang belum dikenalkan', () => {
@@ -462,6 +470,62 @@ test.describe('kunci paket', () => {
     await expect(page.locator('#kosakata')).toBeVisible()
   })
 
+  for (const [name, access, open] of [
+    ['kunci mati', rights({ lockAt: null }), ['N5', 'N4', 'N3']],
+    ['akun baru', rights(), []],
+    ['akun lama', rights({ createdAt: EARLY }), ['N5']],
+    ['Maneki', rights({ plans: [plan('maneki', -5, null)] }), ['N5', 'N4', 'N3']],
+  ] as const)
+    test(`${name}: Latihan soal mengikuti kunci paket di tab Ulangan dan halaman JLPT`, async ({
+      page,
+    }) => {
+      await signedIn(page, access)
+      for (const path of ['/ulangan?bagian=ujian', '/ujian/jlpt']) {
+        await page.goto(path)
+        for (const level of ['N5', 'N4', 'N3'] as const) {
+          await page.getByRole('radio', { name: level, exact: true }).first().click()
+          const isOpen = (open as readonly string[]).includes(level)
+          await expect(
+            page.getByRole('button', {
+              name: isOpen ? 'Kosakata' : 'Kosakata terkunci, butuh Atum Pass',
+              exact: true,
+            }),
+            `${path} ${level}`,
+          ).toBeVisible()
+        }
+      }
+      if (open.length) return
+      await page.getByRole('button', { name: 'Kosakata terkunci, butuh Atum Pass' }).click()
+      await expect(page).toHaveURL(/\/ujian\/latsol\/n3\/kosakata$/)
+      await expect(locked(page)).toBeVisible()
+      await page.goto('/ujian/contoh-n4')
+      await expect(locked(page)).toHaveCount(0)
+    })
+
+  test('akun baru: PDF Buku Paw di luar Fukuoka terkunci, yang Pawnya sudah lulus tetap terbuka', async ({
+    page,
+  }) => {
+    await signedIn(page, rights(), { done: range(1, 25) })
+    await page.goto('/buku-paw')
+    await expect(
+      page.getByRole('button', { name: 'Buku Paw 26 terkunci, butuh Atum Pass' }),
+    ).toBeVisible()
+    await expect(page.locator('a[href="/dengar/paw-25"]')).toBeVisible()
+    await expect(page.locator('a[href="/dengar/paw-26"]')).toHaveCount(0)
+    await expect(
+      page.getByRole('button', { name: 'Buku Paw 25 terkunci, butuh Atum Pass' }),
+    ).toHaveCount(0)
+    await page.getByRole('button', { name: 'Buku Paw 26 terkunci, butuh Atum Pass' }).click()
+    await expect(locked(page)).toBeVisible()
+  })
+
+  test('kunci mati: semua PDF Buku Paw Hiroshima bisa diunduh', async ({ page }) => {
+    await signedIn(page, rights({ lockAt: null }))
+    await page.goto('/buku-paw')
+    await expect(page.locator('a[href="/dengar/paw-48"]')).toBeVisible()
+    await expect(page.getByRole('button', { name: /butuh Atum Pass/ })).toHaveCount(0)
+  })
+
   test('akun baru: yang sudah dipelajari tetap terbuka dan bisa diulang', async ({ page }) => {
     await signedIn(page, rights())
     await page.goto('/kata')
@@ -578,6 +642,16 @@ test.describe('kunci paket', () => {
       await page.goto('/dengar/paw-26')
       await expect(page.getByRole('button', { name: /map|peta/ })).toBeVisible()
       await shot('dengar')
+      const needsPlan = page.getByRole('button', { name: /butuh Atum Pass$|needs Atum Pass$/ })
+      for (const [name, path] of [
+        ['ujian', '/ulangan?bagian=ujian'],
+        ['jlpt', '/ujian/jlpt'],
+        ['buku', '/buku-paw'],
+      ] as const) {
+        await page.goto(path)
+        await expect(needsPlan.first()).toBeVisible()
+        await shot(name)
+      }
     })
 
   test('tamu: pengaturan kunci ditanya sekali saat membuka Paw berbayar', async ({ page }) => {

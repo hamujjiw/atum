@@ -1327,6 +1327,7 @@ export const t = {
     title: 'Latihan soal',
     hubTitle: 'Latihan soal JLPT',
     openTag: 'Terbuka untuk semua',
+    paidAction: (type: string) => `${type} terkunci, butuh Atum Pass`,
     subtitle: '10 soal, tanpa batas waktu',
     soon: (level: string) => `Latihan soal ${level} segera hadir.`,
     types: {
@@ -1611,6 +1612,7 @@ export const t = {
       `Buka ${level} di peta belajar untuk mengunduh Buku Paw level ini.`,
     levelLockedAction: (paw: number, level: string) =>
       `Buku Paw ${paw}, buka ${level} untuk mengunduh`,
+    paidAction: (paw: number) => `Buku Paw ${paw} terkunci, butuh Atum Pass`,
     listenLink: 'Dengar audio',
     downloadError: 'Gagal menyiapkan PDF. Coba lagi sebentar.',
     downloadFeed: 'Buku Paw ini membantu? Traktir atum lewat Feed Atum.',
