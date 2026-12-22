@@ -80,7 +80,7 @@ _DATA = """
 241|零|レイ|-|nol; kosong|zero, spill, nothing|零点|れいてん|nilai nol|zero points
 241|級|キュウ|-|tingkat; kelas|class, rank, grade|初級|しょきゅう|tingkat dasar|beginner level
 241|範|ハン|-|teladan; batas cakupan|pattern, example, model|規範|きはん|norma aturan|norm, standard
-241|典|テン|-|kitab; kaidah; upacara|code, ceremony, canon|辞典|じてん|kamus referensi|dictionary
+241|典|テン|-|kitab; kaidah; upacara|code, ceremony, canon|辞典|じてん|kamus|dictionary
 241|囲|イ|かこ.む・かこ.う|mengelilingi; pagar|surround, enclose, preserve|囲む|かこむ|mengelilingi|to surround
 241|包|ホウ|つつ.む|membungkus; paket|wrap, pack up, cover|包み紙|つつみがみ|kertas pembungkus|wrapping paper
 241|貼|チョウ|は.る|menempelkan|stick, paste, affix|貼り紙|はりがみ|poster tempel|notice, poster

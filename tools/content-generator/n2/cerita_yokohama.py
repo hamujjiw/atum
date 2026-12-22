@@ -229,7 +229,7 @@ STORIES = [
             _panel('stasiun', 'Kereta ke Tokyo tiba. Kamu berpamitan.', 'The Tokyo train arrives. You say goodbye.',
                    {'mochi': 'cheer', 'me': 'cheer'},
                    [('me', '横浜をはなれるのは惜しいですが、東京へ行くことになったしだいです。',
-                     'Sayang tinggalkan Yokohama, begitulah saya pindah ke Tokyo.',
+                     'Berat meninggalkan Yokohama, tapi saya jadi pindah ke Tokyo.',
                      'Sad to leave Yokohama, that is how I came to move to Tokyo.', ['shidai-da'])]),
         ],
         'questions': [

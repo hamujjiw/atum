@@ -111,7 +111,7 @@ def s2(kanji):
           ['sentan', 'miryoku', 'shibuya', 'ginza', 'kousou', 'saisentan'], [
               ('{tokyo}は{japan}の{shuto}だけのことはあります', 'Tokyo memang sepadan dengan namanya sebagai ibu kota Jepang.', "Tokyo truly lives up to being Japan's capital city."),
               ('{shibuya}は{saisentan}の{town}だけのことはあります', 'Shibuya memang sepadan sebagai kota paling mutakhir.', 'Shibuya truly lives up to being a cutting-edge town.'),
-              ('{ginza}は{world-n}で{famous}なだけのことはあります', 'Distrik Ginza memang sepadan dengan ketenaran dunianya.', 'The Ginza district truly lives up to its world fame.'),
+              ('{ginza}は{world-n}で{famous}なだけのことはあります', 'Pantas saja Ginza terkenal di seluruh dunia.', 'Ginza truly lives up to its world fame.'),
               ('この{shop}は{ninki}があるだけのことはあります', 'Toko ini memang sepadan dengan popularitasnya.', 'This shop truly lives up to its popularity.'),
               ('{ginza}の{saisentan}の{shop}は{expensive}だけのことはあります', 'Toko paling mutakhir di Ginza memang sepadan dengan harganya yang mahal.', 'The cutting-edge shop in Ginza truly lives up to its high price.'),
           ])
@@ -268,7 +268,7 @@ def s4(kanji):
               ('{shisaku}の{sokutei}は{worry-n}するにはおよびません', 'Pengukuran purwarupa itu tidak perlu sampai dikhawatirkan.', 'There is no need to worry over prototype measurements.'),
               ('{sochi}の{kaizou}なら、{akihabara}へ{go-v}にはおよびません', 'Kalau untuk modifikasi alat, tidak perlu sampai pergi ke Akihabara.', 'For modifying the device, there is no need to go to Akihabara.'),
               ('{sochi}は{kihon}が{good}ので、{kaizou}するにはおよびません', 'Dasar alatnya bagus, jadi tidak perlu sampai dimodifikasi.', 'The device basics are good, so no need to modify it.'),
-              ('{chiisana}{shisaku}なので、{boss}に{contact-n}するにはおよびません', 'Karena purwarupa kecil, tak perlu sampai menghubungi bos.', 'It is a small prototype, so no need to contact the boss.'),
+              ('{chiisana}{shisaku}なので、{boss}に{contact-n}するにはおよびません', 'Karena purwarupa kecil, tak perlu sampai menghubungi direktur.', 'It is a small prototype, so no need to contact the boss.'),
           ])
     return s.build()
 
@@ -303,7 +303,7 @@ def s5(kanji):
           ('Secara teori', 'On paper / in terms of'),
           ['shippitsu', 'senmon', 'kennin', 'marunouchi', 'unnei', 'soshiki'], [
               ('{keikaku}のうえでは、{marunouchi}の{work-n}は{tomorrow}{end-masu}', 'Di atas kertas, pekerjaan Marunouchi selesai besok.', 'On paper, the Marunouchi work finishes tomorrow.'),
-              ('{shiryou}のうえでは、この{sekkei}がいちばん{good}です', 'Menurut dokumen, rancangan ini yang paling bagus.', 'On paper, based on the documents, this design is the best.'),
+              ('{shiryou}のうえでは、この{sekkei}が{一番:いちばん}{good}です', 'Menurut dokumen, rancangan ini yang paling bagus.', 'On paper, based on the documents, this design is the best.'),
               ('{rule-n}のうえでは、{kennin}は{mondai}がありません', 'Menurut aturan, rangkap jabatan tidak ada masalah.', 'Under the rules, a concurrent post is no problem.'),
               ('{keiyaku}のうえでは、{shippitsu}の{shimekiri}は{tomorrow}です', 'Menurut kontrak, batas waktu penulisan karya adalah besok.', 'Under the contract, the writing deadline is tomorrow.'),
               ('{yotei}のうえでは、{marunouchi}の{meeting-n}は{noon}に{begin-masu}', 'Menurut jadwal, rapat Marunouchi dimulai siang hari.', 'According to schedule, the Marunouchi meeting starts at noon.'),
@@ -348,10 +348,10 @@ def s6(kanji):
         W('shorui', 'しょるい', 'dokumen, berkas', 'documents', '書類'),
         W('hyouka', 'ひょうか', 'evaluasi, penilaian', 'evaluation', '評価'),
         W('jinjibu', 'じんじぶ', 'bagian SDM', 'HR department', '人事部'),
-        W('shigan', 'しがん', 'lamaran, pendaftaran', 'application', '志願'),
+        W('shigan', 'しがん', 'mengajukan diri', 'volunteering, applying', '志願'),
         W('kijun', 'きじゅん', 'standar, acuan', 'standard, criteria', '基準'),
         W('jinji', 'じんじ', 'kepegawaian, personalia', 'personnel affairs', '人事'),
-        W('oubo', 'おうぼ', 'pendaftaran, melamar', 'application', '応募'),
+        W('oubo', 'おうぼ', 'melamar', 'applying', '応募'),
         W('shoukyuu', 'しょうきゅう', 'kenaikan gaji', 'pay raise', '昇給'),
         W('keireki', 'けいれき', 'riwayat karier', 'career history', '経歴'),
         W('tenshoku', 'てんしょく', 'pindah kerja', 'job change', '転職'),
@@ -368,7 +368,7 @@ def s6(kanji):
           ['saiyou', 'sentaku-choice', 'shorui', 'jinjibu', 'jinji', 'oubo'], [
               ('{company}としては、{senmon}の{chishiki}が{be-thing}{person}が{want-thing}です', 'Sebagai perusahaan, kami menginginkan orang berkeahlian khusus.', 'As a company, we want people with specialist knowledge.'),
               ('{jinjibu}としては、{saiyou}の{rule-n}を{keep-rule}べきです', 'Sebagai bagian SDM, kami seharusnya mematuhi aturan perekrutan.', 'As the HR department, we should follow the hiring rules.'),
-              ('{self}としては、この{sentaku-choice}がいちばん{good}と{think-masu}', 'Dari posisi saya, pilihan ini saya rasa yang terbaik.', 'For my part, I think this choice is the best one.'),
+              ('{self}としては、この{sentaku-choice}が{most}{good}と{think-masu}', 'Dari posisi saya, pilihan ini saya rasa yang terbaik.', 'For my part, I think this choice is the best one.'),
               ('{jinjibu}としては、{saiyou}の{shorui}を{teinei}に{watch-masu}', 'Sebagai bagian SDM, kami memeriksa berkas rekrutmen dengan teliti.', 'As the HR department, we review hiring documents carefully.'),
               ('{student}としては、{shorui}の{prep-n}が{tough-na}です', 'Sebagai mahasiswa, persiapan berkas terasa cukup berat.', 'As a student, preparing the documents is quite tough.'),
           ])
@@ -520,8 +520,7 @@ def s8(kanji):
            'Use にかぎる after a noun or dictionary verb to mean "nothing beats …"'),
           ('Paling mantap', 'Nothing beats'),
           ['sakujo', 'haishutsu', 'setsuden', 'shokubutsu', 'kaishuu', 'shokubutsuen'], [
-              ('{cold-weather}{hi-day}は、{onsen}に{enter-v}にかぎります', 'Di hari dingin, paling mantap memang berendam onsen.', 'On a cold day, nothing beats soaking in a hot spring.',
-               ['{cold-weather}日は、{onsen}に{enter-v}にかぎります']),
+              ('{寒い日:さむいひ}は、{onsen}に{enter-v}にかぎります', 'Di hari dingin, paling mantap memang berendam onsen.', 'On a cold day, nothing beats soaking in a hot spring.'),
               ('{gomi}の{haishutsu}をへらすには、{saisei}にかぎります', 'Untuk mengurangi pembuangan sampah, paling mantap memang daur ulang.', 'To reduce waste discharge, nothing beats recycling.'),
               ('{tsukareta}{toki}は、{shokubutsuen}を{walk-v}にかぎります', 'Saat lelah, paling mantap berjalan-jalan di kebun raya.', 'When tired, nothing beats walking in a botanical garden.'),
               ('{old}{shorui}は、{suteru-v}にかぎります', 'Untuk berkas lama, paling mantap langsung dibuang saja.', 'For old documents, nothing beats throwing them away.'),

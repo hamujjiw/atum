@@ -13,7 +13,7 @@ def s9(kanji):
         W('ronbun', 'ろんぶん', 'skripsi, makalah', 'thesis, paper', '論文'),
         W('jikken', 'じっけん', 'eksperimen', 'experiment', '実験'),
         W('kenkyuushitsu', 'けんきゅうしつ', 'ruang riset', 'research lab', '研究室'),
-        W('gakkai', 'がっかい', 'konferensi ilmiah', 'academic society', '学会'),
+        W('gakkai', 'がっかい', 'perhimpunan ilmiah, konferensinya', 'academic society, its conference', '学会'),
         W('riron', 'りろん', 'teori', 'theory', '理論'),
         W('daigakuin', 'だいがくいん', 'pascasarjana', 'graduate school', '大学院'),
         W('gakusha', 'がくしゃ', 'cendekiawan, ilmuwan', 'scholar', '学者'),
@@ -58,7 +58,7 @@ def s9(kanji):
            'Use わけもなく before a verb or adjective to mean "for no clear reason …"'),
           ('Tanpa alasan jelas', 'For no clear reason'),
           ['kousatsu', 'ronbun', 'kenkyuushitsu', 'bunken', 'gakumon', 'kyouyou', 'anki'], [
-              ('{old}{kioku}をおもいだして、わけもなくさびしくなりました', 'Teringat ingatan lama, tanpa alasan jelas saya merasa sepi.', 'Recalling old memories, I grew lonely for no clear reason.'),
+              ('{old}{kioku}を{思い出して:おもいだして}、わけもなくさびしくなりました', 'Teringat ingatan lama, tanpa alasan jelas saya merasa sepi.', 'Recalling old memories, I grew lonely for no clear reason.'),
               ('{hitori}でいると、わけもなく{fuan}に{naru-masu}', 'Kalau sedang sendiri, tanpa alasan jelas saya merasa cemas.', 'When I am alone, I become anxious for no clear reason.'),
               ('{kenkyuushitsu}で{ronbun}を{write-v}のが、わけもなく{fun-a}です', 'Menulis makalah di ruang riset terasa seru tanpa alasan.', 'Writing papers in the lab feels fun for no clear reason.'),
               ('{night}の{sky}を{watch-v}と、わけもなく{ureshii}です', 'Melihat langit malam, saya merasa senang tanpa alasan jelas.', 'Looking at the night sky, I feel happy for no clear reason.'),
@@ -96,7 +96,7 @@ def s10(kanji):
            'Use がたい after ます-stem to mean "hard to … (emotionally/mentally)"'),
           ('Sulit diterima', 'Hard to (mentally)'),
           ['zuihitsu', 'gikyoku', 'bungaku', 'sakka', 'ketsumatsu', 'shijin'], [
-              ('{meishou}の{sakuhin}は{word-n}で{setsumei}しがたいほど{subarashii}です', 'Karya maestro itu indah luar biasa, sulit dijelaskan kata.', 'The master\'s work is so wonderful it is hard to explain.'),
+              ('{meishou}の{sakuhin}は{word-n}で{setsumei}しがたいほど{subarashii}です', 'Karya maestro itu indah sekali sampai sulit dijelaskan.', 'The master\'s work is so wonderful it is hard to explain.'),
               ('この{sakka}の{zuihitsu}には{word-n}ではあらわしがたい{miryoku}が{aru-masu}', 'Esai penulis ini punya pesona yang sulit diungkapkan kata.', 'This author\'s essay has charm hard to put into words.'),
               ('{famous}な{gikyoku}には{rikai}しがたいところも{aru-masu}', 'Naskah drama terkenal punya bagian yang sulit dipahami.', 'Famous plays also have parts that are hard to comprehend.'),
               ('{sakka}の{zuihitsu}の{kioku}は、いつまでもわすれがたいです', 'Ingatan akan esai penulis itu selalu sulit dilupakan.', 'Memories of that author\'s essay are forever unforgettable.'),
@@ -354,8 +354,8 @@ def s14(kanji):
           ('Padahal sedang', 'While in the middle of'),
           ['kakushin', 'hiyaku', 'gendai', 'henkaku', 'kindai', 'hensen'], [
               ('お{busy}ところを、{marunouchi}まで{come-te}くださり{thanks-past}', 'Padahal sedang sibuk, terima kasih datang ke Marunouchi.', 'Thank you for coming to Marunouchi while so busy.'),
-              ('{gendai}の{kakushin}をしらべているところを、{teacher}にたすけてもらいました', 'Tepat saat meneliti inovasi modern, saya dibantu guru.', 'While researching modern innovation, the teacher helped me.'),
-              ('{hiyaku}の{keikaku}を{write-te}いるところを、{boss}にみられました', 'Tepat saat menulis rencana lompatan besar, bos melihatnya.', 'While writing the big leap plan, the boss saw it.'),
+              ('{gendai}の{kakushin}を{調べて:しらべて}いるところを、{teacher}にたすけてもらいました', 'Tepat saat meneliti inovasi modern, saya dibantu guru.', 'While researching modern innovation, the teacher helped me.'),
+              ('{hiyaku}の{keikaku}を{write-te}いるところを、{boss}にみられました', 'Tepat saat menulis rencana lompatan besar, direktur melihatnya.', 'While writing the big leap plan, the boss saw it.'),
               ('{henkaku}の{ronbun}を{read-te}いるところを、{contact-n}して{sorry}', 'Maaf menghubungi tepat saat kamu sedang membaca makalah.', 'Sorry to contact you right while you read the paper.'),
               ('やすんでいるところを、{kakushin}の{story-n}をして{sorry}', 'Maaf mengajak bicara soal inovasi padahal sedang istirahat.', 'Sorry to talk about reform while you are resting.'),
           ])
@@ -370,7 +370,7 @@ def s14(kanji):
               ('{teitai}を{worry-n}しているところへ、{hatten}の{news-n}が{todokimashita}', 'Tepat saat mencemaskan stagnasi, kabar perkembangan tiba.', 'Just as we worried over stagnation, growth news arrived.'),
               ('{suitai}の{gen-in}を{soudan}しているところへ、{boss}が{come-mashita}', 'Tepat saat membahas sebab kemunduran, direktur datang.', 'Just as we discussed the decline, the president arrived.'),
               ('{hatten}の{keikaku}が{owatta}ところへ、{boss}から{new}{contact-n}がきました', 'Tepat saat rencana selesai, direktur mengirim kabar baru.', 'Just as the growth plan ended, a message from the boss came.'),
-              ('{teitai}の{gen-in}を{shiryou}でしらべているところへ、{friend}が{come-mashita}', 'Tepat saat mencari sebab stagnasi di data, teman datang.', 'Just as I checked data on stagnation causes, a friend came.'),
+              ('{teitai}の{gen-in}を{shiryou}で{調べて:しらべて}いるところへ、{friend}が{come-mashita}', 'Tepat saat mencari sebab stagnasi di data, teman datang.', 'Just as I checked data on stagnation causes, a friend came.'),
           ])
     s.pat('tokoro-de', 'Vたところで',
           ('Pakai Vたところで untuk bilang "kalaupun sudah V, tetap percuma / hasilnya tidak berubah".',
@@ -380,7 +380,7 @@ def s14(kanji):
           ('Kalaupun, tetap percuma', 'Even if, no use'),
           ['fukkou', 'kenchiku', 'saiken', 'toshin', 'saikaihatsu', 'machinami', 'kaichiku'], [
               ('{now-t}から{worry-n}したところで、{kekka}はかわりません', 'Kalaupun cemas dari sekarang, hasilnya tidak akan berubah.', 'Even if you worry now, the result will not change.'),
-              ('{teitai}を{hihan}したところで、{fukkou}ははじまりません', 'Kalaupun mengkritik stagnasi, kebangkitan tidak akan mulai.', 'Even if you criticize stagnation, revival will not start.'),
+              ('{teitai}を{hihan}したところで、{fukkou}は{始まりません:はじまりません}', 'Kalaupun mengkritik stagnasi, kebangkitan tidak akan mulai.', 'Even if you criticize stagnation, revival will not start.'),
               ('{new}{keikaku}をまったところで、{mondai}は{kaiketsu}しません', 'Kalaupun menunggu rencana baru, masalah tidak terselesaikan.', 'Even if we wait for a new plan, the problem stays unsolved.'),
               ('{saiken}をいそいだところで、{good}{kenchiku}は{cannot-masen}', 'Kalaupun buru-buru membangun ulang, arsitektur bagus tak jadi.', 'Even if we rush rebuilding, fine architecture will not happen.'),
               ('{suitai}を{hansei}したところで、{old}{jidai}にはもどりません', 'Kalaupun merenungi kemunduran, zaman lama tak kembali.', 'Even if we reflect on decline, old eras will not return.'),
@@ -508,7 +508,7 @@ def s16(kanji):
            'Use となると after a noun or clause to mean "when it comes to …"'),
           ('Kalau menyangkut', 'When it comes to'),
           ['uchuu', 'hoshizora', 'tenmondai', 'kibou', 'yozora', 'wakusei', 'bouenkyou'], [
-              ('{shakai}での{seikatsu}となると、{joushiki}と{sekinin}が{taisetsu}です', 'Kalau menyangkut hidup di masyarakat, norma itu penting.', 'When it comes to life in society, common sense matters.'),
+              ('{shakai}での{seikatsu}となると、{joushiki}と{sekinin}が{taisetsu}です', 'Untuk hidup bermasyarakat, akal sehat dan tanggung jawab penting.', 'In society, common sense and responsibility matter.'),
               ('{uchuu}や{hoshizora}の{story-n}となると、{kare}は{koe}があかるくなります', 'Kalau menyangkut angkasa dan bintang, suaranya jadi ceria.', 'When it comes to space and stars, his voice grows bright.'),
               ('{sotsugyou}となると、{kibou}と{worry-n}がどちらも{aru-masu}', 'Begitu tiba saat kelulusan, harapan dan cemas sama-sama ada.', 'When graduation arrives, both hope and worry are there.'),
               ('{tenmondai}での{sokutei}となると、{seimitsu}な{gijutsu}が{hitsuyou}です', 'Kalau menyangkut pengukuran observatorium, perlu presisi.', 'When it comes to observatory checks, precision is needed.'),

@@ -64,7 +64,7 @@ dict(id='surat-sd5', limit='paw-256', stage=86, after='Sendai tahap peta 8', sen
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
   ('鉱泉の報告を書きおえましたか。私は昨日、軟水と硬水を調べおえました。', 'Apakah kamu sudah selesai menulis laporan mata air mineral? Kemarin saya selesai memeriksa air lunak dan air sadah.', 'Did you finish writing the mineral spring report? Yesterday I finished examining soft and hard water.'),
-  ('職人の木彫りの写真をみかえしました。辞典がいかに便利かよく分かりました。', 'Saya melihat kembali foto ukiran kayu perajin. Saya paham benar betapa praktisnya kamus referensi.', 'I looked back at photos of artisan wood carvings. I realized how handy a dictionary is.'),
+  ('職人の木彫りの写真をみかえしました。辞典がいかに便利かよく分かりました。', 'Saya melihat kembali foto ukiran kayu perajin. Saya paham benar betapa praktisnya kamus.', 'I looked back at photos of artisan wood carvings. I realized how handy a dictionary is.'),
   ('毎日の努力がいかに大切か分かりますね。せっかくの休みなので、ゆっくり休んでください。', 'Saya mengerti betapa pentingnya usaha setiap hari, ya. Mumpung hari libur, istirahatlah dengan santai.', 'I understand how vital daily effort is. Since it is a precious day off, please rest calmly.'),
  ],
  sign='アトムより', new=[],

@@ -13,7 +13,7 @@ KARTU_SENDAI = {
     (243, 'nuki-de'): _k('Buat "tanpa menyertakan …"', 'For "without / leaving out …"',
                          ('Sake', 'Sake', 'お酒[ぬきで]'), ('Garam', 'Salt', '塩[ぬきで]')),
     (243, 'nagara-ni'): _k('Buat "masih seperti … sejak dulu"', 'For "just as in … / while still …"',
-                           ('Dulu kala', 'Old times', '昔[ながらに]'), ('Sejak kecil', 'As a child', '子ども[ながらに]')),
+                           ('Dulu kala', 'Old times', '昔[ながらに]'), ('Meski masih kecil', 'Even as a child', '子ども[ながらに]')),
     (244, 'to-ittemo-ii'): _k('Buat penilaian "boleh dibilang …"', 'For a soft judgment "fair to say …"',
                               ('Terkenal', 'Famous', '有名[といってもいい]'), ('Istimewa', 'Special', '特別[といってもいい]')),
     (244, 'to-iu-ka'): _k('Buat ralat halus "atau tepatnya …"', 'For rephrasing "… or rather …"',

@@ -132,6 +132,7 @@ def build_activities(paws):
     """Obrolan dan cerita Shizuoka, dalam urutan Paw."""
     from n2 import cerita_shizuoka, obrolan_shizuoka
     kamus = ShizuokaKamus(paws)
+    core.en('hujan mendadak', 'sudden shower')
     with kamus.active():
         chats = [chat(kamus, *spec) for spec in obrolan_shizuoka.CHATS]
         stories = [story(kamus, spec) for spec in cerita_shizuoka.STORIES]

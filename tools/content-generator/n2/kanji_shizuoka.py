@@ -49,7 +49,7 @@ _DATA = """
 169|稲|トウ|いね・いな|padi|rice plant|稲|いね|tanaman padi|rice plant
 169|麦|バク|むぎ|gandum; jelai|wheat, barley|麦|むぎ|gandum, jelai|wheat, barley
 169|豆|トウ・ズ|まめ|kacang|beans, peas|豆|まめ|kacang-kacangan|beans, peas
-169|穀|コク|-|biji-bijian; serealia|grain, cereals|穀物|こくもつ|biji-bijian, palawija|grain, cereal
+169|穀|コク|-|biji-bijian; serealia|grain, cereals|穀物|こくもつ|biji-bijian, serealia|grain, cereal
 169|穫|カク|-|menuai; panen|harvest, reap|収穫|しゅうかく|panen|harvest
 169|枝|シ|えだ|cabang; dahan|branch, bough, twig|枝|えだ|dahan, ranting|branch
 169|幹|カン|みき|batang pohon; pokok|tree trunk, main line|幹|みき|batang pohon|tree trunk

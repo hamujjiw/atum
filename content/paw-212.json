@@ -354,7 +354,7 @@
           "words": ["hitsuyou"],
           "trains": "to-areba",
           "choiceTrains": ["to-areba", "to-areba"],
-          "jp": "必要なこととあれば、いつでもてつだいます",
+          "jp": "必要なこととあれば、いつでも手伝います",
           "choices": [
             {
               "id": "Kalau memang hal yang perlu, saya siap membantu kapan saja.",
@@ -473,7 +473,7 @@
             "en": "If it is something necessary, I will gladly help anytime."
           },
           "choices": [
-            "必要なこととあれば、いつでもてつだいます",
+            "必要なこととあれば、いつでも手伝います",
             "会社のためとあれば、敬語もいっしょうけんめい勉強します",
             "安全のためとあれば、時間をかけても確認します"
           ],
@@ -588,7 +588,7 @@
           "words": ["hitsuyou"],
           "trains": "to-areba",
           "choiceTrains": ["to-areba", "to-areba"],
-          "jp": "必要なこととあれば、いつでもてつだいます",
+          "jp": "必要なこととあれば、いつでも手伝います",
           "choices": [
             {
               "id": "Kalau memang hal yang perlu, saya siap membantu kapan saja.",
@@ -736,15 +736,15 @@
           "type": "L06",
           "words": ["hitsuyou"],
           "trains": "to-areba",
-          "jp": "必要なこととあれば、いつでもてつだいます",
+          "jp": "必要なこととあれば、いつでも手伝います",
           "meaning": {
             "id": "Kalau memang hal yang perlu, saya siap membantu kapan saja.",
             "en": "If it is something necessary, I will gladly help anytime."
           },
           "decoys": [
             {
-              "id": "loket layanan",
-              "en": "service counter"
+              "id": "tamu kunjungan",
+              "en": "visitor, caller"
             }
           ],
           "key": "one-62-l06j"
@@ -894,7 +894,7 @@
             {
               "pattern": "to-no-koto-da",
               "words": ["shinkan", "next-year"],
-              "jp": "新刊は来年でるとのことです",
+              "jp": "新刊は来年出るとのことです",
               "meaning": {
                 "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
                 "en": "Word has it the new publication comes out next year."
@@ -925,8 +925,8 @@
             "id": "Katakan: menurut kabar, buku terbitan baru keluar tahun depan.",
             "en": "Say: word has it the new publication comes out next year."
           },
-          "accept": ["^(?:しんかん|新刊)は(?:らいねん|来年)でるとのことです$"],
-          "example": "新刊は来年でるとのことです",
+          "accept": ["^(?:しんかん|新刊)は(?:らいねん|来年)(?:出る|でる)とのことです$"],
+          "example": "新刊は来年出るとのことです",
           "words": ["shinkan", "next-year"]
         },
         {
@@ -1339,8 +1339,8 @@
             "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
             "en": "Word has it the new publication comes out next year."
           },
-          "tokens": ["新刊", "は", "来年", "でるとのことです"],
-          "distractors": ["記事"],
+          "tokens": ["新刊", "は", "来年", "出るとのことです"],
+          "distractors": ["速報"],
           "key": "two-170-l06"
         },
         {
@@ -1398,15 +1398,15 @@
           "type": "L06",
           "words": ["shinkan", "next-year"],
           "trains": "to-no-koto-da",
-          "jp": "新刊は来年でるとのことです",
+          "jp": "新刊は来年出るとのことです",
           "meaning": {
             "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
             "en": "Word has it the new publication comes out next year."
           },
           "decoys": [
             {
-              "id": "peliputan berita",
-              "en": "news coverage"
+              "id": "loket layanan",
+              "en": "service counter"
             }
           ],
           "key": "two-171-l06j"
@@ -1493,7 +1493,7 @@
                 {
                   "pattern": "to-no-koto-da",
                   "words": ["shinkan", "next-year"],
-                  "jp": "新刊は来年でるとのことです",
+                  "jp": "新刊は来年出るとのことです",
                   "meaning": {
                     "id": "Menurut kabar, buku terbitan baru keluar tahun depan.",
                     "en": "Word has it the new publication comes out next year."
@@ -1732,9 +1732,9 @@
           "words": ["hitsuyou"],
           "trains": "to-areba",
           "choiceTrains": ["to-areba", "to-areba"],
-          "jp": "必要なこととあれば、いつでもてつだいます",
+          "jp": "必要なこととあれば、いつでも手伝います",
           "choices": [
-            "必要なこととあれば、いつでもてつだいます",
+            "必要なこととあれば、いつでも手伝います",
             "会社のためとあれば、敬語もいっしょうけんめい勉強します",
             "安全のためとあれば、時間をかけても確認します"
           ],
@@ -1762,6 +1762,20 @@
             "があります"
           ],
           "distractors": ["来客"],
+          "alternatives": [
+            [
+              "会社",
+              "のみならず、",
+              "この",
+              "ていあん",
+              "は",
+              "地域",
+              "にも",
+              "利益",
+              "があります"
+            ],
+            ["会社", "のみならず、", "地域", "にも", "この", "ていあん", "は", "利益", "があります"]
+          ],
           "key": "three-237-l06"
         },
         {
@@ -1844,20 +1858,18 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ryoukin", "kingaku", "company", "go-v"],
-          "trains": "to-suru-to",
-          "jp": "料金の金額がちがうとすると、会社へ行くべきです",
+          "words": ["yokohama", "shutoken", "rosen", "kakudai"],
+          "trains": "wo-kawakiri-ni",
           "meaning": {
-            "id": "Kalau benar tarifnya salah, sebaiknya ke kantor.",
-            "en": "If the fee amount is wrong, you should go there."
+            "id": "Dimulai dari Yokohama, jalur kereta ibu kota meluas.",
+            "en": "Starting in Yokohama, capital rail lines expanded."
           },
-          "decoys": [
-            {
-              "id": "buku terbitan baru",
-              "en": "new publication"
-            }
+          "tokens": ["横浜", "をかわきりに、", "首都圏", "の", "路線", "が", "拡大", "しました"],
+          "distractors": ["申し上げる"],
+          "alternatives": [
+            ["首都圏", "の", "路線", "が", "横浜", "をかわきりに、", "拡大", "しました"]
           ],
-          "key": "three-240-l06j"
+          "key": "three-240-l06"
         },
         {
           "kind": "drill",
@@ -1884,14 +1896,22 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yokohama", "shutoken", "rosen", "kakudai"],
+          "words": ["wangan", "kidou", "new", "rosen"],
           "trains": "wo-kawakiri-ni",
           "meaning": {
-            "id": "Dimulai dari Yokohama, jalur kereta ibu kota meluas.",
-            "en": "Starting in Yokohama, capital rail lines expanded."
+            "id": "Dimulai dari jalur teluk, rute baru bertambah satu per satu.",
+            "en": "Starting with the bay track, new rail lines increased one by one."
           },
-          "tokens": ["横浜", "をかわきりに、", "首都圏", "の", "路線", "が", "拡大", "しました"],
-          "distractors": ["申し上げる"],
+          "tokens": [
+            "湾岸",
+            "の",
+            "軌道",
+            "をかわきりに、",
+            "新しい",
+            "路線",
+            "がつぎつぎと増えました"
+          ],
+          "distractors": ["せいじつ"],
           "key": "three-275-l06"
         },
         {
@@ -1919,22 +1939,18 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["wangan", "kidou", "new", "rosen"],
-          "trains": "wo-kawakiri-ni",
+          "words": ["touron", "yuzuru", "kokoro", "goui", "taisetsu"],
+          "trains": "nomi-narazu",
           "meaning": {
-            "id": "Dimulai dari jalur teluk, rute baru bertambah satu per satu.",
-            "en": "Starting with the bay track, new rail lines increased one by one."
+            "id": "Dalam debat, sikap mengalah dan sepakat penting.",
+            "en": "In debate, yielding and agreement both matter."
           },
-          "tokens": [
-            "湾岸",
-            "の",
-            "軌道",
-            "をかわきりに、",
-            "新しい",
-            "路線",
-            "がつぎつぎとふえました"
+          "tokens": ["討論", "では", "譲る", "心", "のみならず、", "合意", "も", "大切", "です"],
+          "distractors": ["領収書"],
+          "alternatives": [
+            ["譲る", "心", "のみならず、", "討論", "では", "合意", "も", "大切", "です"],
+            ["譲る", "心", "のみならず、", "合意", "も", "討論", "では", "大切", "です"]
           ],
-          "distractors": ["申し上げる"],
           "key": "three-276-l06"
         },
         {
@@ -1952,14 +1968,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["touron", "yuzuru", "kokoro", "goui", "taisetsu"],
-          "trains": "nomi-narazu",
+          "words": ["shutoken", "kankyou", "shien", "begin-masu"],
+          "trains": "wo-kawakiri-ni",
           "meaning": {
-            "id": "Dalam debat, sikap mengalah dan sepakat penting.",
-            "en": "In debate, yielding and agreement both matter."
+            "id": "Dimulai dari ibu kota, dukungan lingkungan dimulai.",
+            "en": "Starting in the capital, eco support begins."
           },
-          "tokens": ["討論", "では", "譲る", "心", "のみならず、", "合意", "も", "大切", "です"],
-          "distractors": ["領収書"],
+          "tokens": ["首都圏", "をかわきりに、", "環境", "の", "支援", "が", "始まります"],
+          "distractors": ["せいじつ"],
+          "alternatives": [["環境", "の", "支援", "が", "首都圏", "をかわきりに、", "始まります"]],
           "key": "three-277-l06"
         },
         {
@@ -1987,14 +2004,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shutoken", "kankyou", "shien", "begin-masu"],
-          "trains": "wo-kawakiri-ni",
+          "words": ["sonshitsu", "keikaku", "tekkai"],
+          "trains": "zaru-wo-enai",
           "meaning": {
-            "id": "Dimulai dari ibu kota, dukungan lingkungan dimulai.",
-            "en": "Starting in the capital, eco support begins."
+            "id": "Kerugian terlalu besar, rencana terpaksa dicabut.",
+            "en": "With huge losses, we must withdraw the plan."
           },
-          "tokens": ["首都圏", "をかわきりに、", "環境", "の", "支援", "が", "始まります"],
-          "distractors": ["せいじつ"],
+          "tokens": ["損失", "がおおきくて、", "計画", "を", "撤回", "せざるをえません"],
+          "distractors": ["領収書"],
           "key": "three-278-l06"
         },
         {
@@ -2134,7 +2151,7 @@
             "three-273-l02",
             "three-239-l06",
             "three-254-l04",
-            "three-240-l06j",
+            "three-240-l06",
             "three-271-l03"
           ]
         },
@@ -2187,8 +2204,8 @@
             "id": "Katakan: menurut kabar, buku terbitan baru keluar tahun depan.",
             "en": "Say: word has it the new publication comes out next year."
           },
-          "accept": ["^(?:しんかん|新刊)は(?:らいねん|来年)でるとのことです$"],
-          "example": "新刊は来年でるとのことです",
+          "accept": ["^(?:しんかん|新刊)は(?:らいねん|来年)(?:出る|でる)とのことです$"],
+          "example": "新刊は来年出るとのことです",
           "words": ["shinkan", "next-year"]
         },
         {
@@ -2222,20 +2239,20 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["kiji", "houdou", "kisha", "sokuhou"]
+          "words": ["ryoushuusho", "madoguchi", "seijitsu", "ojigi"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sonshitsu", "keikaku", "tekkai"],
+          "words": ["goui", "dakyou"],
           "trains": "zaru-wo-enai",
           "meaning": {
-            "id": "Kerugian terlalu besar, rencana terpaksa dicabut.",
-            "en": "With huge losses, we must withdraw the plan."
+            "id": "Demi kesepakatan, kami terpaksa sedikit kompromi.",
+            "en": "For mutual agreement, we had to compromise slightly."
           },
-          "tokens": ["損失", "がおおきくて、", "計画", "を", "撤回", "せざるをえません"],
-          "distractors": ["領収書"],
-          "key": "four-330-l06"
+          "tokens": ["合意", "のために、少し", "妥協", "せざるをえませんでした"],
+          "distractors": ["せいじつ"],
+          "key": "four-329-l06"
         },
         {
           "kind": "drill",
@@ -2257,7 +2274,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-332-l02"
+          "key": "four-331-l02"
         },
         {
           "kind": "drill",
@@ -2269,20 +2286,20 @@
           },
           "choices": ["ていねいご", "速報", "報道"],
           "answer": 0,
-          "key": "four-350-l04"
+          "key": "four-349-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["goui", "dakyou"],
-          "trains": "zaru-wo-enai",
+          "words": ["touron", "mondai", "minna"],
+          "trains": "uru-enai",
           "meaning": {
-            "id": "Demi kesepakatan, kami terpaksa sedikit kompromi.",
-            "en": "For mutual agreement, we had to compromise slightly."
+            "id": "Dalam debat, semua membahas masalah yang mungkin terjadi.",
+            "en": "In debate, everyone discusses problems that may occur."
           },
-          "tokens": ["合意", "のために、すこし", "妥協", "せざるをえませんでした"],
-          "distractors": ["来客"],
-          "key": "four-333-l06"
+          "tokens": ["討論", "では、おこりうる", "問題", "を", "皆", "ではなしあいます"],
+          "distractors": ["窓口"],
+          "key": "four-332-l06"
         },
         {
           "kind": "drill",
@@ -2304,7 +2321,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-335-l02"
+          "key": "four-334-l02"
         },
         {
           "kind": "drill",
@@ -2326,20 +2343,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-331-l03"
+          "key": "four-330-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["touron", "mondai", "minna"],
+          "words": ["shinpan", "handan", "kyohi"],
           "trains": "uru-enai",
           "meaning": {
-            "id": "Dalam debat, semua membahas masalah yang mungkin terjadi.",
-            "en": "In debate, everyone discusses problems that may occur."
+            "id": "Menolak keputusan wasit adalah hal yang mustahil.",
+            "en": "Refusing the referee's judgment is impossible."
           },
-          "tokens": ["討論", "では、おこりうる", "問題", "を", "皆", "ではなしあいます"],
-          "distractors": ["窓口"],
-          "key": "four-353-l06"
+          "tokens": ["審判", "の", "判断", "を", "拒否", "することはありえません"],
+          "distractors": ["来客"],
+          "key": "four-352-l06"
         },
         {
           "kind": "drill",
@@ -2351,7 +2368,7 @@
           },
           "choices": ["承る", "申し上げる", "譲る"],
           "answer": 0,
-          "key": "four-354-l04"
+          "key": "four-353-l04"
         },
         {
           "kind": "drill",
@@ -2373,7 +2390,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-376-l03"
+          "key": "four-375-l03"
         },
         {
           "kind": "drill",
@@ -2395,20 +2412,30 @@
             }
           ],
           "answer": 0,
-          "key": "four-378-l02"
+          "key": "four-377-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shinpan", "handan", "kyohi"],
-          "trains": "uru-enai",
+          "words": ["ryoukin", "mondai", "old", "seigen", "haishi"],
+          "trains": "zaru-wo-enai",
           "meaning": {
-            "id": "Menolak keputusan wasit adalah hal yang mustahil.",
-            "en": "Refusing the referee's judgment is impossible."
+            "id": "Karena soal tarif, pembatasan lama terpaksa dihapus.",
+            "en": "Due to fare issues, we must abolish the old limit."
           },
-          "tokens": ["審判", "の", "判断", "を", "拒否", "することはありえません"],
-          "distractors": ["来客"],
-          "key": "four-355-l06"
+          "tokens": [
+            "料金",
+            "の",
+            "問題",
+            "で、",
+            "古い",
+            "制限",
+            "を",
+            "廃止",
+            "せざるをえません"
+          ],
+          "distractors": ["領収書"],
+          "key": "four-354-l06"
         },
         {
           "kind": "drill",
@@ -2420,7 +2447,7 @@
           },
           "choices": ["返信", "速報", "掲載"],
           "answer": 0,
-          "key": "four-356-l04"
+          "key": "four-355-l04"
         },
         {
           "kind": "drill",
@@ -2429,7 +2456,7 @@
           "jp": "窓口",
           "choices": ["窓口", "速報", "記者"],
           "answer": 0,
-          "key": "four-379-l02j"
+          "key": "four-378-l02j"
         },
         {
           "kind": "drill",
@@ -2451,30 +2478,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-381-l03"
+          "key": "four-380-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ryoukin", "mondai", "old", "seigen", "haishi"],
-          "trains": "zaru-wo-enai",
+          "words": ["kigyou", "keiei", "sonshitsu"],
+          "trains": "uru-enai",
           "meaning": {
-            "id": "Karena soal tarif, aturan lama terpaksa dihapus.",
-            "en": "Due to fare issues, we must abolish the old limit."
+            "id": "Dalam manajemen usaha, kerugian adalah hal yang mungkin terjadi.",
+            "en": "In business management, losses are something that can happen."
           },
-          "tokens": [
-            "料金",
-            "の",
-            "問題",
-            "で、",
-            "古い",
-            "制限",
-            "を",
-            "廃止",
-            "せざるをえません"
-          ],
-          "distractors": ["領収書"],
-          "key": "four-357-l06"
+          "tokens": ["企業", "の", "経営", "では、", "損失", "はありうることです"],
+          "distractors": ["窓口"],
+          "key": "four-356-l06"
         },
         {
           "kind": "drill",
@@ -2486,7 +2503,7 @@
           },
           "choices": ["近郊", "速報", "新刊"],
           "answer": 0,
-          "key": "four-358-l04"
+          "key": "four-357-l04"
         },
         {
           "kind": "drill",
@@ -2508,7 +2525,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-383-l02"
+          "key": "four-382-l02"
         },
         {
           "kind": "drill",
@@ -2530,7 +2547,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-386-l03"
+          "key": "four-385-l03"
         }
       ],
       "sessions": [
@@ -2539,32 +2556,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-330-l06",
-            "four-332-l02",
+            "four-329-l06",
+            "four-331-l02",
             "s4-write-a",
-            "four-350-l04",
+            "four-349-l04",
             "s4-write-a2",
-            "four-333-l06",
-            "four-335-l02",
-            "four-331-l03",
+            "four-332-l06",
+            "four-334-l02",
+            "four-330-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-353-l06",
-            "four-354-l04",
-            "four-376-l03",
-            "four-378-l02",
-            "four-355-l06",
-            "four-356-l04",
-            "four-379-l02j",
-            "four-381-l03",
-            "four-357-l06",
-            "four-358-l04",
-            "four-383-l02",
-            "four-386-l03"
+            "four-352-l06",
+            "four-353-l04",
+            "four-375-l03",
+            "four-377-l02",
+            "four-354-l06",
+            "four-355-l04",
+            "four-378-l02j",
+            "four-380-l03",
+            "four-356-l06",
+            "four-357-l04",
+            "four-382-l02",
+            "four-385-l03"
           ]
         }
       ]
@@ -2622,15 +2639,20 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kigyou", "keiei", "sonshitsu"],
-          "trains": "uru-enai",
+          "words": ["kare", "every-day", "room", "seiri"],
+          "trains": "koto-naku",
           "meaning": {
-            "id": "Dalam manajemen usaha, kerugian adalah hal yang mungkin terjadi.",
-            "en": "In business management, losses are something that can happen."
+            "id": "Dia terus rapikan kamar tiap hari tanpa libur.",
+            "en": "He keeps tidying the room daily without a break."
           },
-          "tokens": ["企業", "の", "経営", "では、", "損失", "はありうることです"],
-          "distractors": ["窓口"],
-          "key": "palm-397-l06"
+          "tokens": ["彼", "は", "毎日", "休むことなく、", "部屋", "の", "整理", "をつづけます"],
+          "distractors": ["来客"],
+          "alternatives": [
+            ["毎日", "彼", "は", "休むことなく、", "部屋", "の", "整理", "をつづけます"],
+            ["彼", "は", "休むことなく、", "毎日", "部屋", "の", "整理", "をつづけます"],
+            ["毎日", "休むことなく、", "彼", "は", "部屋", "の", "整理", "をつづけます"]
+          ],
+          "key": "palm-396-l06"
         },
         {
           "kind": "drill",
@@ -2652,7 +2674,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-407-l03"
+          "key": "palm-406-l03"
         },
         {
           "kind": "drill",
@@ -2664,7 +2686,7 @@
           },
           "choices": ["区役所", "速報", "記事"],
           "answer": 0,
-          "key": "palm-408-l04"
+          "key": "palm-407-l04"
         },
         {
           "kind": "drill",
@@ -2686,20 +2708,29 @@
             }
           ],
           "answer": 0,
-          "key": "palm-409-l02"
+          "key": "palm-408-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kare", "every-day", "room", "seiri"],
+          "words": ["shitsunai", "seiketsu", "mondai", "anshin"],
           "trains": "koto-naku",
           "meaning": {
-            "id": "Dia terus rapikan kamar tiap hari tanpa libur.",
-            "en": "He keeps tidying the room daily without a break."
+            "id": "Dalam ruangan bersih, bisa tinggal tenang tanpa masalah.",
+            "en": "Indoors is clean, letting you live peacefully without trouble."
           },
-          "tokens": ["彼", "は", "毎日", "やすむことなく、", "部屋", "の", "整理", "をつづけます"],
-          "distractors": ["窓口"],
-          "key": "palm-398-l06"
+          "tokens": [
+            "室内",
+            "は",
+            "せいけつ",
+            "で、",
+            "問題",
+            "が起きることなく",
+            "安心",
+            "してくらせます"
+          ],
+          "distractors": ["申し上げる"],
+          "key": "palm-397-l06"
         },
         {
           "kind": "drill",
@@ -2708,7 +2739,7 @@
           "jp": "せいじつ",
           "choices": ["せいじつ", "速報", "新刊"],
           "answer": 0,
-          "key": "palm-410-l02j"
+          "key": "palm-409-l02j"
         },
         {
           "kind": "drill",
@@ -2730,7 +2761,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-412-l03"
+          "key": "palm-411-l03"
         },
         {
           "kind": "drill",
@@ -2742,29 +2773,29 @@
           },
           "choices": ["郡", "速報", "掲載"],
           "answer": 0,
-          "key": "palm-413-l04"
+          "key": "palm-412-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shitsunai", "seiketsu", "mondai", "anshin"],
-          "trains": "koto-naku",
+          "words": ["this-n", "shitsunai", "kufuu", "watch-v", "person"],
+          "trains": "zu-ni-wa-okanai",
           "meaning": {
-            "id": "Dalam ruangan bersih, bisa tinggal tenang tanpa masalah.",
-            "en": "Indoors is clean, letting you live peacefully without trouble."
+            "id": "Kiat ruang ini pasti membuat orang yang melihatnya takjub.",
+            "en": "This room's ingenuity cannot fail to amaze those who see it."
           },
           "tokens": [
+            "この",
             "室内",
+            "の",
+            "工夫",
             "は",
-            "せいけつ",
-            "で、",
-            "問題",
-            "がおきることなく",
-            "安心",
-            "してくらせます"
+            "見る",
+            "人",
+            "をおどろかせずにはおきません"
           ],
-          "distractors": ["領収書"],
-          "key": "palm-399-l06"
+          "distractors": ["窓口"],
+          "key": "palm-398-l06"
         }
       ],
       "sessions": [
@@ -2772,17 +2803,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-397-l06",
-            "palm-407-l03",
-            "palm-408-l04",
-            "palm-409-l02",
+            "palm-396-l06",
+            "palm-406-l03",
+            "palm-407-l04",
+            "palm-408-l02",
             "palm-write-b",
-            "palm-398-l06",
-            "palm-410-l02j",
-            "palm-412-l03",
+            "palm-397-l06",
+            "palm-409-l02j",
+            "palm-411-l03",
             "palm-write-b2",
-            "palm-413-l04",
-            "palm-399-l06"
+            "palm-412-l04",
+            "palm-398-l06"
           ]
         }
       ]
@@ -2845,8 +2876,8 @@
             "id": "Katakan: menurut kabar, buku terbitan baru keluar tahun depan.",
             "en": "Say: word has it the new publication comes out next year."
           },
-          "accept": ["^(?:しんかん|新刊)は(?:らいねん|来年)でるとのことです$"],
-          "example": "新刊は来年でるとのことです",
+          "accept": ["^(?:しんかん|新刊)は(?:らいねん|来年)(?:出る|でる)とのことです$"],
+          "example": "新刊は来年出るとのことです",
           "words": ["shinkan", "next-year"]
         },
         {
@@ -2874,7 +2905,7 @@
           },
           "choices": ["地区", "速報", "記事"],
           "answer": 0,
-          "key": "review-433-l04"
+          "key": "review-432-l04"
         },
         {
           "kind": "drill",
@@ -2896,20 +2927,20 @@
             }
           ],
           "answer": 0,
-          "key": "review-435-l02"
+          "key": "review-434-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "shitsunai", "kufuu", "person"],
+          "words": ["soushoku", "shizensa", "okyakusama"],
           "trains": "zu-ni-wa-okanai",
           "meaning": {
-            "id": "Kiat ruang ini pasti membuat orang yang melihatnya takjub.",
-            "en": "This room's ingenuity cannot fail to amaze those who see it."
+            "id": "Kealamian dekorasi pasti membuat tamu senang.",
+            "en": "The decor's naturalness is sure to delight guests."
           },
-          "tokens": ["この", "室内", "の", "工夫", "はみる", "人", "をおどろかせずにはおきません"],
-          "distractors": ["来客"],
-          "key": "review-440-l06"
+          "tokens": ["装飾", "の", "自然さ", "は", "お客様", "をよろこばせずにはおきません"],
+          "distractors": ["申し上げる"],
+          "key": "review-439-l06"
         },
         {
           "kind": "drill",
@@ -2921,7 +2952,7 @@
           },
           "choices": ["けんちょう", "速報", "記者"],
           "answer": 0,
-          "key": "review-437-l04"
+          "key": "review-436-l04"
         },
         {
           "kind": "drill",
@@ -2943,20 +2974,20 @@
             }
           ],
           "answer": 0,
-          "key": "review-439-l02"
+          "key": "review-438-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["soushoku", "shizensa", "okyakusama"],
-          "trains": "zu-ni-wa-okanai",
+          "words": ["doryoku", "kurashi"],
+          "trains": "koto-naku",
           "meaning": {
-            "id": "Kealamian dekorasi pasti membuat tamu senang.",
-            "en": "The decor's naturalness is sure to delight guests."
+            "id": "Tanpa henti berusaha, kehidupan pun membaik.",
+            "en": "Without stopping effort, daily living improved."
           },
-          "tokens": ["装飾", "の", "自然さ", "は", "お客様", "をよろこばせずにはおきません"],
-          "distractors": ["申し上げる"],
-          "key": "review-444-l06"
+          "tokens": ["努力", "をやめることなく、", "暮らし", "をよくしました"],
+          "distractors": ["窓口"],
+          "key": "review-443-l06"
         },
         {
           "kind": "drill",
@@ -2978,7 +3009,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-434-l03"
+          "key": "review-433-l03"
         }
       ],
       "sessions": [
@@ -2987,18 +3018,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-433-l04",
-            "review-435-l02",
-            "review-440-l06",
+            "review-432-l04",
+            "review-434-l02",
+            "review-439-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-437-l04",
-            "review-439-l02",
+            "review-436-l04",
+            "review-438-l02",
             "rev-write-a2",
-            "review-444-l06",
+            "review-443-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-434-l03"
+            "review-433-l03"
           ]
         }
       ]

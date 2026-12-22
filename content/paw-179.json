@@ -190,7 +190,7 @@
             {
               "pattern": "tsutsu",
               "words": ["matsubara", "sea", "watch-masu"],
-              "jp": "まつばらをあるきつつ、海を見ます",
+              "jp": "まつばらを歩きつつ、海を見ます",
               "meaning": {
                 "id": "Sambil berjalan di hutan pinus, saya lihat laut.",
                 "en": "While walking the pine grove, I watch the sea."
@@ -199,7 +199,7 @@
             {
               "pattern": "tsutsu",
               "words": ["ochiba", "park"],
-              "jp": "落ち葉をみつつ、公園をあるきます",
+              "jp": "落ち葉をみつつ、公園を歩きます",
               "meaning": {
                 "id": "Sambil lihat daun gugur, saya jalan di taman.",
                 "en": "While viewing fallen leaves, I walk the park."
@@ -221,8 +221,8 @@
             "id": "Katakan: sambil berjalan di hutan pinus, saya lihat laut.",
             "en": "Say: while walking the pine grove, I watch the sea."
           },
-          "accept": ["^(?:まつばら|松原)をあるきつつ(?:うみ|海)を(?:みます|見ます)$"],
-          "example": "まつばらをあるきつつ、海を見ます",
+          "accept": ["^(?:まつばら|松原)を(?:歩き|あるき)つつ(?:うみ|海)を(?:みます|見ます)$"],
+          "example": "まつばらを歩きつつ、海を見ます",
           "words": ["matsubara", "sea", "watch-masu"]
         },
         {
@@ -233,8 +233,8 @@
             "id": "Katakan: sambil lihat daun gugur, saya jalan di taman.",
             "en": "Say: while viewing fallen leaves, I walk the park."
           },
-          "accept": ["^(?:おちば|落ち葉)をみつつ(?:こうえん|公園)をあるきます$"],
-          "example": "落ち葉をみつつ、公園をあるきます",
+          "accept": ["^(?:おちば|落ち葉)をみつつ(?:こうえん|公園)を(?:歩きます|あるきます)$"],
+          "example": "落ち葉をみつつ、公園を歩きます",
           "words": ["ochiba", "park"]
         },
         {
@@ -245,14 +245,16 @@
             "id": "Katakan: sambil minum sari buah, saya bicara dengan teman.",
             "en": "Say: while drinking juice, I chat with my friend."
           },
-          "accept": ["^(?:かじゅう|果汁)をのみつつ(?:ともだち|友だち|友達)とはなします$"],
-          "example": "かじゅうをのみつつ、友達とはなします",
+          "accept": [
+            "^(?:かじゅう|果汁)をのみつつ(?:ともだち|友だち|友達)と(?:話します|はなします)$"
+          ],
+          "example": "かじゅうをのみつつ、友達と話します",
           "words": ["kajuu", "friend"]
         },
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["koeda", "kareha", "ochiba", "kajuu", "kajitsu", "matsubara"]
+          "words": ["koeda", "kareha", "kajuu", "kajitsu", "matsubara"]
         },
         {
           "kind": "drill",
@@ -361,8 +363,8 @@
             "id": "Sambil berjalan di hutan pinus, saya lihat laut.",
             "en": "While walking the pine grove, I watch the sea."
           },
-          "tokens": ["まつばら", "をあるきつつ、", "海", "を", "見ます"],
-          "distractors": ["けいこく"],
+          "tokens": ["まつばら", "を歩きつつ、", "海", "を", "見ます"],
+          "distractors": ["かわぞい"],
           "key": "one-04-l06"
         },
         {
@@ -479,6 +481,7 @@
           },
           "tokens": ["今年", "の", "みかん", "は", "去年", "にもまして", "甘い", "です"],
           "distractors": ["枯れ葉"],
+          "alternatives": [["去年", "にもまして", "今年", "の", "みかん", "は", "甘い", "です"]],
           "key": "one-35-l06"
         },
         {
@@ -498,15 +501,15 @@
           "type": "L06",
           "words": ["matsubara", "sea", "watch-masu"],
           "trains": "tsutsu",
-          "jp": "まつばらをあるきつつ、海を見ます",
+          "jp": "まつばらを歩きつつ、海を見ます",
           "meaning": {
             "id": "Sambil berjalan di hutan pinus, saya lihat laut.",
             "en": "While walking the pine grove, I watch the sea."
           },
           "decoys": [
             {
-              "id": "ranting kecil",
-              "en": "twig, small branch"
+              "id": "percikan air",
+              "en": "water spray"
             }
           ],
           "key": "one-36-l06j"
@@ -534,6 +537,9 @@
           },
           "tokens": ["今日", "の", "かじゅえん", "は", "いつも", "にもまして", "にぎやか", "です"],
           "distractors": ["けいこく"],
+          "alternatives": [
+            ["いつも", "にもまして", "今日", "の", "かじゅえん", "は", "にぎやか", "です"]
+          ],
           "key": "one-37-l06"
         },
         {
@@ -637,15 +643,15 @@
           "type": "L06",
           "words": ["ochiba", "park"],
           "trains": "tsutsu",
-          "jp": "落ち葉をみつつ、公園をあるきます",
+          "jp": "落ち葉をみつつ、公園を歩きます",
           "meaning": {
             "id": "Sambil lihat daun gugur, saya jalan di taman.",
             "en": "While viewing fallen leaves, I walk the park."
           },
           "decoys": [
             {
-              "id": "lembah, ngarai",
-              "en": "valley, gorge"
+              "id": "sari buah",
+              "en": "fruit juice"
             }
           ],
           "key": "one-64-l06j"
@@ -678,7 +684,7 @@
           "words": ["wind", "hanabira"],
           "trains": "to-douji-ni",
           "meaning": {
-            "id": "Bersamaan angin bertiup, kelopak bunga jatuh.",
+            "id": "Begitu angin bertiup, kelopak bunga berjatuhan.",
             "en": "As the wind blows, the flower petals fall."
           },
           "tokens": ["風", "がふくとどうじに、", "花びら", "がおちます"],
@@ -693,7 +699,7 @@
             "id": "daun gugur",
             "en": "fallen leaf"
           },
-          "choices": ["落ち葉", "かじつ", "小枝"],
+          "choices": ["落ち葉", "かじつ", "まつばら"],
           "answer": 0,
           "key": "one-84-l04"
         },
@@ -755,7 +761,7 @@
                 {
                   "pattern": "tsutsu",
                   "words": ["matsubara", "sea", "watch-masu"],
-                  "jp": "まつばらをあるきつつ、海を見ます",
+                  "jp": "まつばらを歩きつつ、海を見ます",
                   "meaning": {
                     "id": "Sambil berjalan di hutan pinus, saya lihat laut.",
                     "en": "While walking the pine grove, I watch the sea."
@@ -764,7 +770,7 @@
                 {
                   "pattern": "tsutsu",
                   "words": ["ochiba", "park"],
-                  "jp": "落ち葉をみつつ、公園をあるきます",
+                  "jp": "落ち葉をみつつ、公園を歩きます",
                   "meaning": {
                     "id": "Sambil lihat daun gugur, saya jalan di taman.",
                     "en": "While viewing fallen leaves, I walk the park."
@@ -869,7 +875,7 @@
             {
               "pattern": "wo-koete",
               "words": ["iwa", "gake", "doukutsu"],
-              "jp": "岩と崖をこえてどうくつにつきました",
+              "jp": "岩と崖をこえてどうくつに着きました",
               "meaning": {
                 "id": "Melewati batu dan tebing, saya tiba di gua.",
                 "en": "Crossing rocks and cliffs, I reached the cave."
@@ -903,8 +909,10 @@
             "id": "Katakan: melewati batu dan tebing, saya tiba di gua.",
             "en": "Say: crossing rocks and cliffs, I reached the cave."
           },
-          "accept": ["^(?:いわ|岩)と(?:がけ|崖)をこえて(?:どうくつ|洞窟)につきました$"],
-          "example": "岩と崖をこえてどうくつにつきました",
+          "accept": [
+            "^(?:いわ|岩)と(?:がけ|崖)をこえて(?:どうくつ|洞窟)に(?:着きました|つきました)$"
+          ],
+          "example": "岩と崖をこえてどうくつに着きました",
           "words": ["iwa", "gake", "doukutsu"]
         },
         {
@@ -1040,6 +1048,7 @@
           },
           "tokens": ["今年", "の", "花", "は", "去年", "にもまして", "きれい", "です"],
           "distractors": ["まつばら"],
+          "alternatives": [["去年", "にもまして", "今年", "の", "花", "は", "きれい", "です"]],
           "key": "two-120-l06"
         },
         {
@@ -1099,6 +1108,7 @@
           },
           "tokens": ["みかん", "は", "甘い", "とどうじに", "酸味", "もあります"],
           "distractors": ["どうくつ"],
+          "alternatives": [["甘い", "とどうじに", "みかん", "は", "酸味", "もあります"]],
           "key": "two-124-l06"
         },
         {
@@ -1134,12 +1144,12 @@
               "en": "Izu"
             },
             {
-              "id": "semenanjung",
-              "en": "peninsula"
+              "id": "Shimizu",
+              "en": "Shimizu"
             },
             {
-              "id": "sari buah",
-              "en": "fruit juice"
+              "id": "Suruga",
+              "en": "Suruga"
             }
           ],
           "answer": 0,
@@ -1156,12 +1166,12 @@
               "en": "peninsula"
             },
             {
-              "id": "Izu",
-              "en": "Izu"
+              "id": "gua, rongga batu",
+              "en": "cave, cavern"
             },
             {
-              "id": "sari buah",
-              "en": "fruit juice"
+              "id": "daun kering",
+              "en": "withered leaf"
             }
           ],
           "answer": 0,
@@ -1175,7 +1185,7 @@
             "id": "hutan pinus pesisir",
             "en": "pine grove"
           },
-          "choices": ["まつばら", "半島", "崖"],
+          "choices": ["まつばら", "半島", "岬"],
           "answer": 0,
           "key": "two-149-l04"
         },
@@ -1200,7 +1210,7 @@
             "id": "Izu",
             "en": "Izu"
           },
-          "choices": ["いず", "半島", "かじゅう"],
+          "choices": ["いず", "清水", "するが"],
           "answer": 0,
           "key": "two-146-l04"
         },
@@ -1230,7 +1240,7 @@
             "id": "semenanjung",
             "en": "peninsula"
           },
-          "choices": ["半島", "いず", "かじゅう"],
+          "choices": ["半島", "どうくつ", "枯れ葉"],
           "answer": 0,
           "key": "two-148-l04"
         },
@@ -1243,8 +1253,9 @@
             "id": "Karena tahun ini hangat, tanam padi lebih awal.",
             "en": "Partly as this year is warm, planting is early."
           },
-          "tokens": ["今年", "は", "暖かい", "こともあって、", "たうえ", "がはやいです"],
-          "distractors": ["いず"],
+          "tokens": ["今年", "は", "暖かい", "こともあって、", "たうえ", "が早いです"],
+          "distractors": ["崖"],
+          "alternatives": [["暖かい", "こともあって、", "今年", "は", "たうえ", "が早いです"]],
           "key": "two-156-l06"
         },
         {
@@ -1262,8 +1273,8 @@
               "en": "peninsula"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -1284,8 +1295,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tanjung",
-              "en": "cape, promontory"
+              "id": "buah-buahan (pohon)",
+              "en": "fruit, nut"
             }
           ],
           "answer": 0,
@@ -1331,8 +1342,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -1347,8 +1358,8 @@
             "id": "Melewati batu dan tebing, saya tiba di gua.",
             "en": "Crossing rocks and cliffs, I reached the cave."
           },
-          "tokens": ["岩", "と", "崖", "をこえて", "どうくつ", "につきました"],
-          "distractors": ["半島"],
+          "tokens": ["岩", "と", "崖", "をこえて", "どうくつ", "に着きました"],
+          "distractors": ["落ち葉"],
           "key": "two-175-l06"
         },
         {
@@ -1359,7 +1370,7 @@
             "id": "area berbatu",
             "en": "rocky area"
           },
-          "choices": ["岩場", "半島", "崖"],
+          "choices": ["岩場", "半島", "岬"],
           "answer": 0,
           "key": "two-188-l04"
         },
@@ -1396,8 +1407,8 @@
               "en": "rocky area"
             },
             {
-              "id": "Izu",
-              "en": "Izu"
+              "id": "tebing curam",
+              "en": "cliff"
             }
           ],
           "answer": 0,
@@ -1418,8 +1429,8 @@
               "en": "rocky area"
             },
             {
-              "id": "buah-buahan (pohon)",
-              "en": "fruit, nut"
+              "id": "sari buah",
+              "en": "fruit juice"
             }
           ],
           "answer": 0,
@@ -1473,7 +1484,7 @@
                 {
                   "pattern": "wo-koete",
                   "words": ["iwa", "gake", "doukutsu"],
-                  "jp": "岩と崖をこえてどうくつにつきました",
+                  "jp": "岩と崖をこえてどうくつに着きました",
                   "meaning": {
                     "id": "Melewati batu dan tebing, saya tiba di gua.",
                     "en": "Crossing rocks and cliffs, I reached the cave."
@@ -1589,8 +1600,10 @@
             "id": "Katakan: sambil minum sari buah, saya bicara dengan teman.",
             "en": "Say: while drinking juice, I chat with my friend."
           },
-          "accept": ["^(?:かじゅう|果汁)をのみつつ(?:ともだち|友だち|友達)とはなします$"],
-          "example": "かじゅうをのみつつ、友達とはなします",
+          "accept": [
+            "^(?:かじゅう|果汁)をのみつつ(?:ともだち|友だち|友達)と(?:話します|はなします)$"
+          ],
+          "example": "かじゅうをのみつつ、友達と話します",
           "words": ["kajuu", "friend"]
         },
         {
@@ -1608,7 +1621,7 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["koeda", "kareha", "ochiba", "kajuu"]
+          "words": ["koeda", "kareha", "kajuu", "kajitsu"]
         },
         {
           "kind": "drill",
@@ -1621,12 +1634,12 @@
               "en": "Izu"
             },
             {
-              "id": "area berbatu",
-              "en": "rocky area"
+              "id": "Shimizu",
+              "en": "Shimizu"
             },
             {
-              "id": "buah-buahan (pohon)",
-              "en": "fruit, nut"
+              "id": "Suruga",
+              "en": "Suruga"
             }
           ],
           "answer": 0,
@@ -1640,7 +1653,7 @@
             "id": "buah-buahan (pohon)",
             "en": "fruit, nut"
           },
-          "choices": ["かじつ", "岩場", "どうくつ"],
+          "choices": ["かじつ", "岩場", "崖"],
           "answer": 0,
           "key": "three-237-l04"
         },
@@ -1678,7 +1691,7 @@
             "id": "kulit pohon",
             "en": "tree bark"
           },
-          "choices": ["じゅひ", "岩場", "岬"],
+          "choices": ["じゅひ", "岩場", "かじつ"],
           "answer": 0,
           "key": "three-253-l04"
         },
@@ -1697,8 +1710,8 @@
               "en": "peninsula"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -1725,7 +1738,7 @@
             "id": "mekar penuh",
             "en": "full bloom"
           },
-          "choices": ["満開", "岩場", "崖"],
+          "choices": ["満開", "岩場", "岬"],
           "answer": 0,
           "key": "three-255-l04"
         },
@@ -1734,15 +1747,15 @@
           "type": "L06",
           "words": ["iwa", "gake", "doukutsu"],
           "trains": "wo-koete",
-          "jp": "岩と崖をこえてどうくつにつきました",
+          "jp": "岩と崖をこえてどうくつに着きました",
           "meaning": {
             "id": "Melewati batu dan tebing, saya tiba di gua.",
             "en": "Crossing rocks and cliffs, I reached the cave."
           },
           "decoys": [
             {
-              "id": "ranting kecil",
-              "en": "twig, small branch"
+              "id": "sari buah",
+              "en": "fruit juice"
             }
           ],
           "key": "three-241-l06j"
@@ -1752,7 +1765,7 @@
           "type": "L02",
           "words": ["ochiba"],
           "jp": "落ち葉",
-          "choices": ["落ち葉", "岩場", "どうくつ"],
+          "choices": ["落ち葉", "岩場", "崖"],
           "answer": 0,
           "key": "three-276-l02j"
         },
@@ -1790,8 +1803,8 @@
             "id": "Makanan kaleng lain soal, sashimi dimakan hari ini.",
             "en": "Canned food aside, I eat sashimi today."
           },
-          "tokens": ["かんづめ", "ならともかく、", "さしみ", "は", "今日", "たべます"],
-          "distractors": ["落ち葉"],
+          "tokens": ["かんづめ", "ならともかく、", "さしみ", "は", "今日", "食べます"],
+          "distractors": ["かじゅう"],
           "key": "three-243-l06"
         },
         {
@@ -1862,6 +1875,7 @@
           },
           "tokens": ["静岡", "は", "お茶", "にとどまらず", "米", "もつくります"],
           "distractors": ["枯れ葉"],
+          "alternatives": [["お茶", "にとどまらず", "静岡", "は", "米", "もつくります"]],
           "key": "three-279-l06"
         },
         {
@@ -1872,7 +1886,7 @@
             "id": "kelopak bunga",
             "en": "flower petal"
           },
-          "choices": ["花びら", "岩場", "いず"],
+          "choices": ["花びら", "岩場", "どうくつ"],
           "answer": 0,
           "key": "three-292-l04"
         },
@@ -1887,6 +1901,7 @@
           },
           "tokens": ["静岡", "は", "日本", "にとどまらず", "世界", "で", "有名", "です"],
           "distractors": ["落ち葉"],
+          "alternatives": [["日本", "にとどまらず", "静岡", "は", "世界", "で", "有名", "です"]],
           "key": "three-280-l06"
         },
         {
@@ -1904,8 +1919,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -1939,8 +1954,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tanjung",
-              "en": "cape, promontory"
+              "id": "buah-buahan (pohon)",
+              "en": "fruit, nut"
             }
           ],
           "answer": 0,
@@ -1954,7 +1969,7 @@
             "id": "bibit tanaman",
             "en": "seedling"
           },
-          "choices": ["苗", "岩場", "岬"],
+          "choices": ["苗", "岩場", "かじつ"],
           "answer": 0,
           "key": "three-296-l04"
         },
@@ -1995,8 +2010,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -2010,7 +2025,7 @@
             "id": "rasa asam",
             "en": "acidity, sourness"
           },
-          "choices": ["酸味", "岩場", "崖"],
+          "choices": ["酸味", "岩場", "岬"],
           "answer": 0,
           "key": "three-300-l04"
         }
@@ -2100,8 +2115,8 @@
             "id": "Katakan: sambil berjalan di hutan pinus, saya lihat laut.",
             "en": "Say: while walking the pine grove, I watch the sea."
           },
-          "accept": ["^(?:まつばら|松原)をあるきつつ(?:うみ|海)を(?:みます|見ます)$"],
-          "example": "まつばらをあるきつつ、海を見ます",
+          "accept": ["^(?:まつばら|松原)を(?:歩き|あるき)つつ(?:うみ|海)を(?:みます|見ます)$"],
+          "example": "まつばらを歩きつつ、海を見ます",
           "words": ["matsubara", "sea", "watch-masu"]
         },
         {
@@ -2124,8 +2139,8 @@
             "id": "Katakan: sambil lihat daun gugur, saya jalan di taman.",
             "en": "Say: while viewing fallen leaves, I walk the park."
           },
-          "accept": ["^(?:おちば|落ち葉)をみつつ(?:こうえん|公園)をあるきます$"],
-          "example": "落ち葉をみつつ、公園をあるきます",
+          "accept": ["^(?:おちば|落ち葉)をみつつ(?:こうえん|公園)を(?:歩きます|あるきます)$"],
+          "example": "落ち葉をみつつ、公園を歩きます",
           "words": ["ochiba", "park"]
         },
         {
@@ -2136,14 +2151,16 @@
             "id": "Katakan: melewati batu dan tebing, saya tiba di gua.",
             "en": "Say: crossing rocks and cliffs, I reached the cave."
           },
-          "accept": ["^(?:いわ|岩)と(?:がけ|崖)をこえて(?:どうくつ|洞窟)につきました$"],
-          "example": "岩と崖をこえてどうくつにつきました",
+          "accept": [
+            "^(?:いわ|岩)と(?:がけ|崖)をこえて(?:どうくつ|洞窟)に(?:着きました|つきました)$"
+          ],
+          "example": "岩と崖をこえてどうくつに着きました",
           "words": ["iwa", "gake", "doukutsu"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["gake", "doukutsu", "hantou", "iwaba"]
+          "words": ["ochiba", "koeda", "kajuu"]
         },
         {
           "kind": "drill",
@@ -2156,6 +2173,7 @@
           },
           "tokens": ["この", "米", "は", "町", "にとどまらず", "東京", "にもとどきます"],
           "distractors": ["かじつ"],
+          "alternatives": [["町", "にとどまらず", "この", "米", "は", "東京", "にもとどきます"]],
           "key": "four-334-l06"
         },
         {
@@ -2173,8 +2191,8 @@
               "en": "rocky area"
             },
             {
-              "id": "Izu",
-              "en": "Izu"
+              "id": "gua, rongga batu",
+              "en": "cave, cavern"
             }
           ],
           "answer": 0,
@@ -2220,8 +2238,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -2270,7 +2288,7 @@
             "id": "gandum, jelai",
             "en": "wheat, barley"
           },
-          "choices": ["麦", "岩場", "どうくつ"],
+          "choices": ["麦", "岩場", "崖"],
           "answer": 0,
           "key": "four-358-l04"
         },
@@ -2289,8 +2307,8 @@
               "en": "rocky area"
             },
             {
-              "id": "Izu",
-              "en": "Izu"
+              "id": "gua, rongga batu",
+              "en": "cave, cavern"
             }
           ],
           "answer": 0,
@@ -2327,8 +2345,8 @@
             "id": "Tak kenal pagi atau malam, pelabuhan bergerak.",
             "en": "Morning or night, the fishing port stays active."
           },
-          "tokens": ["朝", "といわず", "夜", "といわず", "ぎょこう", "はうごきます"],
-          "distractors": ["小枝"],
+          "tokens": ["朝", "といわず", "夜", "といわず", "ぎょこう", "は動きます"],
+          "distractors": ["かじつ"],
           "key": "four-359-l06"
         },
         {
@@ -2339,7 +2357,7 @@
             "id": "penanaman padi",
             "en": "rice planting"
           },
-          "choices": ["たうえ", "岩場", "いず"],
+          "choices": ["たうえ", "岩場", "どうくつ"],
           "answer": 0,
           "key": "four-360-l04"
         },
@@ -2348,7 +2366,7 @@
           "type": "L02",
           "words": ["matsubara"],
           "jp": "まつばら",
-          "choices": ["まつばら", "岩場", "どうくつ"],
+          "choices": ["まつばら", "岩場", "崖"],
           "answer": 0,
           "key": "four-383-l02j"
         },
@@ -2367,8 +2385,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tanjung",
-              "en": "cape, promontory"
+              "id": "buah-buahan (pohon)",
+              "en": "fruit, nut"
             }
           ],
           "answer": 0,
@@ -2383,8 +2401,9 @@
             "id": "Tak kenal siang atau malam, kapal tiba di pelabuhan.",
             "en": "Noon or night, boats arrive at the harbor."
           },
-          "tokens": ["昼", "といわず", "夜", "といわず", "船", "が", "港", "につきます"],
-          "distractors": ["まつばら"],
+          "tokens": ["昼", "といわず", "夜", "といわず", "船", "が", "港", "に着きます"],
+          "distractors": ["枯れ葉"],
+          "alternatives": [["船", "が", "昼", "といわず", "夜", "といわず", "港", "に着きます"]],
           "key": "four-361-l06"
         },
         {
@@ -2395,7 +2414,7 @@
             "id": "kacang-kacangan",
             "en": "beans, peas"
           },
-          "choices": ["豆", "岩場", "いず"],
+          "choices": ["豆", "岩場", "どうくつ"],
           "answer": 0,
           "key": "four-362-l04"
         },
@@ -2414,8 +2433,8 @@
               "en": "rocky area"
             },
             {
-              "id": "Izu",
-              "en": "Izu"
+              "id": "gua, rongga batu",
+              "en": "cave, cavern"
             }
           ],
           "answer": 0,
@@ -2436,8 +2455,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -2496,8 +2515,8 @@
             "id": "Katakan: sambil lihat daun gugur, saya jalan di taman.",
             "en": "Say: while viewing fallen leaves, I walk the park."
           },
-          "accept": ["^(?:おちば|落ち葉)をみつつ(?:こうえん|公園)をあるきます$"],
-          "example": "落ち葉をみつつ、公園をあるきます",
+          "accept": ["^(?:おちば|落ち葉)をみつつ(?:こうえん|公園)を(?:歩きます|あるきます)$"],
+          "example": "落ち葉をみつつ、公園を歩きます",
           "words": ["ochiba", "park"]
         },
         {
@@ -2508,8 +2527,10 @@
             "id": "Katakan: melewati batu dan tebing, saya tiba di gua.",
             "en": "Say: crossing rocks and cliffs, I reached the cave."
           },
-          "accept": ["^(?:いわ|岩)と(?:がけ|崖)をこえて(?:どうくつ|洞窟)につきました$"],
-          "example": "岩と崖をこえてどうくつにつきました",
+          "accept": [
+            "^(?:いわ|岩)と(?:がけ|崖)をこえて(?:どうくつ|洞窟)に(?:着きました|つきました)$"
+          ],
+          "example": "岩と崖をこえてどうくつに着きました",
           "words": ["iwa", "gake", "doukutsu"]
         },
         {
@@ -2533,8 +2554,8 @@
             "id": "Tanpa ikan musiman, masakan tak bisa dibuat.",
             "en": "Without seasonal fish, dishes cannot be made."
           },
-          "tokens": ["旬", "の", "魚", "をぬきにしては", "料理", "はつくれません"],
-          "distractors": ["かじつ"],
+          "tokens": ["旬", "の", "魚", "をぬきにしては", "料理", "は作れません"],
+          "distractors": ["落ち葉"],
           "key": "palm-401-l06"
         },
         {
@@ -2564,10 +2585,10 @@
           "type": "L04",
           "words": ["kokumotsu"],
           "meaning": {
-            "id": "biji-bijian, palawija",
+            "id": "biji-bijian, serealia",
             "en": "grain, cereal"
           },
-          "choices": ["穀物", "岩場", "岬"],
+          "choices": ["穀物", "岩場", "かじつ"],
           "answer": 0,
           "key": "palm-412-l04"
         },
@@ -2586,11 +2607,12 @@
           "words": ["summer", "winter", "kaisen", "ninki"],
           "trains": "to-iwazu",
           "meaning": {
-            "id": "Tak kenal panas atau dingin, hasil laut populer.",
+            "id": "Musim panas maupun musim dingin, hasil laut tetap laris.",
             "en": "Summer or winter, seafood remains popular."
           },
           "tokens": ["夏", "といわず", "冬", "といわず", "海鮮", "が", "人気", "です"],
           "distractors": ["かじつ"],
+          "alternatives": [["海鮮", "が", "夏", "といわず", "冬", "といわず", "人気", "です"]],
           "key": "palm-402-l06"
         },
         {
@@ -2600,7 +2622,7 @@
           "jp": "穀物",
           "choices": [
             {
-              "id": "biji-bijian, palawija",
+              "id": "biji-bijian, serealia",
               "en": "grain, cereal"
             },
             {
@@ -2608,8 +2630,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tanjung",
-              "en": "cape, promontory"
+              "id": "buah-buahan (pohon)",
+              "en": "fruit, nut"
             }
           ],
           "answer": 0,
@@ -2630,8 +2652,8 @@
               "en": "rocky area"
             },
             {
-              "id": "gua, rongga batu",
-              "en": "cave, cavern"
+              "id": "tebing curam",
+              "en": "cliff"
             }
           ],
           "answer": 0,
@@ -2645,7 +2667,7 @@
             "id": "gandum",
             "en": "wheat"
           },
-          "choices": ["小麦", "岩場", "崖"],
+          "choices": ["小麦", "岩場", "岬"],
           "answer": 0,
           "key": "palm-417-l04"
         },
@@ -2699,8 +2721,10 @@
             "id": "Katakan: sambil minum sari buah, saya bicara dengan teman.",
             "en": "Say: while drinking juice, I chat with my friend."
           },
-          "accept": ["^(?:かじゅう|果汁)をのみつつ(?:ともだち|友だち|友達)とはなします$"],
-          "example": "かじゅうをのみつつ、友達とはなします",
+          "accept": [
+            "^(?:かじゅう|果汁)をのみつつ(?:ともだち|友だち|友達)と(?:話します|はなします)$"
+          ],
+          "example": "かじゅうをのみつつ、友達と話します",
           "words": ["kajuu", "friend"]
         },
         {
@@ -2723,8 +2747,8 @@
             "id": "Katakan: sambil berjalan di hutan pinus, saya lihat laut.",
             "en": "Say: while walking the pine grove, I watch the sea."
           },
-          "accept": ["^(?:まつばら|松原)をあるきつつ(?:うみ|海)を(?:みます|見ます)$"],
-          "example": "まつばらをあるきつつ、海を見ます",
+          "accept": ["^(?:まつばら|松原)を(?:歩き|あるき)つつ(?:うみ|海)を(?:みます|見ます)$"],
+          "example": "まつばらを歩きつつ、海を見ます",
           "words": ["matsubara", "sea", "watch-masu"]
         },
         {
@@ -2742,12 +2766,12 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["koeda", "kareha", "ochiba", "kajuu"]
+          "words": ["koeda", "kareha", "kajuu", "kajitsu"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["kajitsu", "matsubara", "izu", "misaki"]
+          "words": ["ochiba", "matsubara", "izu", "misaki"]
         },
         {
           "key": "rev-match-3",
@@ -2762,7 +2786,7 @@
             "id": "kacang kedelai",
             "en": "soybean"
           },
-          "choices": ["大豆", "岩場", "崖"],
+          "choices": ["大豆", "岩場", "岬"],
           "answer": 0,
           "key": "review-438-l04"
         },
@@ -2781,8 +2805,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -2809,7 +2833,7 @@
             "id": "sawah berair",
             "en": "paddy field"
           },
-          "choices": ["水田", "岩場", "岬"],
+          "choices": ["水田", "岩場", "かじつ"],
           "answer": 0,
           "key": "review-442-l04"
         },
@@ -2828,8 +2852,8 @@
               "en": "rocky area"
             },
             {
-              "id": "tebing curam",
-              "en": "cliff"
+              "id": "tanjung",
+              "en": "cape, promontory"
             }
           ],
           "answer": 0,
@@ -2863,8 +2887,8 @@
               "en": "rocky area"
             },
             {
-              "id": "Izu",
-              "en": "Izu"
+              "id": "gua, rongga batu",
+              "en": "cave, cavern"
             }
           ],
           "answer": 0,

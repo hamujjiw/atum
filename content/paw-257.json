@@ -2,8 +2,8 @@
   "id": "paw-257",
   "prev": "paw-256",
   "title": {
-    "id": "Geologi Zao",
-    "en": "Zao geology"
+    "id": "Kokeshi & ruang baca",
+    "en": "Kokeshi & reading rooms"
   },
   "words": [
     {
@@ -199,7 +199,7 @@
             {
               "pattern": "kesshite-nai",
               "words": ["this-n", "kokeshi", "memory-n", "kesshite"],
-              "jp": "このこけしの思い出は決してわすれません",
+              "jp": "このこけしの思い出は決して忘れません",
               "meaning": {
                 "id": "Kenangan boneka kokeshi ini takkan saya lupakan.",
                 "en": "I will never forget this kokeshi doll memory."
@@ -230,8 +230,10 @@
             "id": "Katakan: kenangan boneka kokeshi ini takkan saya lupakan.",
             "en": "Say: I will never forget this kokeshi doll memory."
           },
-          "accept": ["^(?:この)(?:こけし)の(?:おもいで|思い出)は(?:けっして|決して)わすれません$"],
-          "example": "このこけしの思い出は決してわすれません",
+          "accept": [
+            "^(?:この)(?:こけし)の(?:おもいで|思い出)は(?:けっして|決して)(?:忘れません|わすれません)$"
+          ],
+          "example": "このこけしの思い出は決して忘れません",
           "words": ["this-n", "kokeshi", "memory-n", "kesshite"]
         },
         {
@@ -372,8 +374,8 @@
             "id": "Kenangan boneka kokeshi ini takkan saya lupakan.",
             "en": "I will never forget this kokeshi doll memory."
           },
-          "tokens": ["この", "こけし", "の", "思い出", "は", "決して", "わすれません"],
-          "distractors": ["ふすま"],
+          "tokens": ["この", "こけし", "の", "思い出", "は", "決して", "忘れません"],
+          "distractors": ["長袖"],
           "key": "one-02-l06"
         },
         {
@@ -502,6 +504,10 @@
           },
           "tokens": ["どうせ", "外", "は", "雨", "なので、", "貼り紙", "は", "中", "にします"],
           "distractors": ["手作業"],
+          "alternatives": [
+            ["外", "は", "どうせ", "雨", "なので、", "貼り紙", "は", "中", "にします"],
+            ["貼り紙", "は", "どうせ", "外", "は", "雨", "なので、", "中", "にします"]
+          ],
           "key": "one-35-l06"
         },
         {
@@ -521,15 +527,15 @@
           "type": "L06",
           "words": ["this-n", "kokeshi", "memory-n", "kesshite"],
           "trains": "kesshite-nai",
-          "jp": "このこけしの思い出は決してわすれません",
+          "jp": "このこけしの思い出は決して忘れません",
           "meaning": {
             "id": "Kenangan boneka kokeshi ini takkan saya lupakan.",
             "en": "I will never forget this kokeshi doll memory."
           },
           "decoys": [
             {
-              "id": "kertas motif Jepang",
-              "en": "patterned paper"
+              "id": "ruangan gaya Jepang",
+              "en": "Japanese-style room"
             }
           ],
           "key": "one-36-l06j"
@@ -555,8 +561,8 @@
             "id": "Kalau toh pakai kertas bungkus, pilih warna indah.",
             "en": "If using wrapping paper anyway, pick a nice color."
           },
-          "tokens": ["どうせ", "包み紙", "をつかうなら、", "きれい", "な", "色", "にします"],
-          "distractors": ["こけし"],
+          "tokens": ["どうせ", "包み紙", "を使うなら、", "きれい", "な", "色", "にします"],
+          "distractors": ["木工"],
           "key": "one-37-l06"
         },
         {
@@ -595,8 +601,8 @@
           "words": ["this-year", "bairitsu", "nibai"],
           "trains": "seizei",
           "meaning": {
-            "id": "Rasio persaingan tahun ini paling banyak dua kali.",
-            "en": "This year the ratio is at most twice as high."
+            "id": "Persaingan tahun ini paling ketat 2 banding 1.",
+            "en": "This year the ratio is at most two to one."
           },
           "before": "今年の倍率は",
           "after": "二倍です",
@@ -756,7 +762,7 @@
                 {
                   "pattern": "kesshite-nai",
                   "words": ["this-n", "kokeshi", "memory-n", "kesshite"],
-                  "jp": "このこけしの思い出は決してわすれません",
+                  "jp": "このこけしの思い出は決して忘れません",
                   "meaning": {
                     "id": "Kenangan boneka kokeshi ini takkan saya lupakan.",
                     "en": "I will never forget this kokeshi doll memory."
@@ -921,9 +927,9 @@
             "en": "Say: I thought the library was open, yet it was closed."
           },
           "accept": [
-            "^(?:としょかん|図書館)はあいているとおもいきや(?:きょう|今日)は(?:やすみ|休み)でした$"
+            "^(?:としょかん|図書館)は(?:開いている|あいている)とおもいきや(?:きょう|今日)は(?:やすみ|休み)でした$"
           ],
-          "example": "図書館はあいているとおもいきや、今日は休みでした",
+          "example": "図書館は開いているとおもいきや、今日は休みでした",
           "words": ["library", "today", "day-off"]
         },
         {
@@ -1025,6 +1031,7 @@
           },
           "tokens": ["どうせ", "明日", "も", "忙しい", "ので、", "今日", "やりましょう"],
           "distractors": ["手作業"],
+          "alternatives": [["明日", "も", "どうせ", "忙しい", "ので、", "今日", "やりましょう"]],
           "key": "two-113-l06"
         },
         {
@@ -1119,6 +1126,7 @@
           },
           "tokens": ["はたして", "試験", "に", "合格", "できるでしょうか"],
           "distractors": ["手作業"],
+          "alternatives": [["試験", "に", "はたして", "合格", "できるでしょうか"]],
           "key": "two-121-l06"
         },
         {
@@ -1314,6 +1322,9 @@
           },
           "tokens": ["閲覧室", "は", "静か", "だとおもいきや、", "人", "が", "多い", "です"],
           "distractors": ["月刊誌"],
+          "alternatives": [
+            ["静か", "だとおもいきや、", "閲覧室", "は", "人", "が", "多い", "です"]
+          ],
           "key": "two-168-l06"
         },
         {
@@ -1592,15 +1603,15 @@
             "en": "Say: I thought the library was open, yet it was closed."
           },
           "accept": [
-            "^(?:としょかん|図書館)はあいているとおもいきや(?:きょう|今日)は(?:やすみ|休み)でした$"
+            "^(?:としょかん|図書館)は(?:開いている|あいている)とおもいきや(?:きょう|今日)は(?:やすみ|休み)でした$"
           ],
-          "example": "図書館はあいているとおもいきや、今日は休みでした",
+          "example": "図書館は開いているとおもいきや、今日は休みでした",
           "words": ["library", "today", "day-off"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["kokeshi", "chiyogami", "kazaritsuke", "mokkou"]
+          "words": ["kokeshi", "chiyogami", "kazaritsuke", "mokkou", "atena"]
         },
         {
           "kind": "drill",
@@ -1645,8 +1656,8 @@
             "id": "Saya paham benar betapa praktisnya kamus itu.",
             "en": "I clearly realized how handy a dictionary is."
           },
-          "tokens": ["辞典", "がいかに", "便利", "かよくわかりました"],
-          "distractors": ["こけし"],
+          "tokens": ["辞典", "がいかに", "便利", "かよく分かりました"],
+          "distractors": ["仕上げ"],
           "key": "three-210-l06"
         },
         {
@@ -1660,6 +1671,7 @@
           },
           "tokens": ["はたして", "明日", "の", "朝", "は", "零下", "でしょうか"],
           "distractors": ["手作業"],
+          "alternatives": [["明日", "の", "朝", "は", "はたして", "零下", "でしょうか"]],
           "key": "three-217-l06"
         },
         {
@@ -1757,8 +1769,8 @@
             "id": "Saya mengerti betapa pentingnya usaha tiap hari.",
             "en": "I understand how vital daily effort is."
           },
-          "tokens": ["毎日", "の", "努力", "がいかに", "大切", "かわかります"],
-          "distractors": ["木工"],
+          "tokens": ["毎日", "の", "努力", "がいかに", "大切", "か分かります"],
+          "distractors": ["飾り付け"],
           "key": "three-231-l06"
         },
         {
@@ -1849,8 +1861,8 @@
           "words": ["this-year", "bairitsu", "nibai"],
           "trains": "seizei",
           "meaning": {
-            "id": "Rasio persaingan tahun ini paling banyak dua kali.",
-            "en": "This year the ratio is at most twice as high."
+            "id": "Persaingan tahun ini paling ketat 2 banding 1.",
+            "en": "This year the ratio is at most two to one."
           },
           "tokens": ["今年", "の", "倍率", "はせいぜい", "二倍", "です"],
           "distractors": ["手作業"],
@@ -1912,8 +1924,8 @@
             "id": "Saya menanyakan kembali artinya kepada guru.",
             "en": "I asked the teacher the meaning once more."
           },
-          "tokens": ["先生", "に", "意味", "をもういちどききかえしました"],
-          "distractors": ["こけし"],
+          "tokens": ["先生", "に", "意味", "をもう一度ききかえしました"],
+          "distractors": ["千代紙"],
           "key": "three-270-l06"
         },
         {
@@ -2092,8 +2104,10 @@
             "id": "Katakan: kenangan boneka kokeshi ini takkan saya lupakan.",
             "en": "Say: I will never forget this kokeshi doll memory."
           },
-          "accept": ["^(?:この)(?:こけし)の(?:おもいで|思い出)は(?:けっして|決して)わすれません$"],
-          "example": "このこけしの思い出は決してわすれません",
+          "accept": [
+            "^(?:この)(?:こけし)の(?:おもいで|思い出)は(?:けっして|決して)(?:忘れません|わすれません)$"
+          ],
+          "example": "このこけしの思い出は決して忘れません",
           "words": ["this-n", "kokeshi", "memory-n", "kesshite"]
         },
         {
@@ -2201,6 +2215,7 @@
           },
           "tokens": ["職人", "は", "最後", "まで", "仕事", "をやりとおしました"],
           "distractors": ["木工"],
+          "alternatives": [["最後", "まで", "職人", "は", "仕事", "をやりとおしました"]],
           "key": "four-326-l06"
         },
         {
@@ -2241,7 +2256,7 @@
             },
             {
               "id": "melonggarkan",
-              "en": "to loosen, ease"
+              "en": "to make looser, ease"
             }
           ],
           "answer": 0,
@@ -2310,7 +2325,7 @@
             },
             {
               "id": "melonggarkan",
-              "en": "to loosen, ease"
+              "en": "to make looser, ease"
             }
           ],
           "answer": 0,
@@ -2523,9 +2538,9 @@
             "en": "Say: I thought the library was open, yet it was closed."
           },
           "accept": [
-            "^(?:としょかん|図書館)はあいているとおもいきや(?:きょう|今日)は(?:やすみ|休み)でした$"
+            "^(?:としょかん|図書館)は(?:開いている|あいている)とおもいきや(?:きょう|今日)は(?:やすみ|休み)でした$"
           ],
-          "example": "図書館はあいているとおもいきや、今日は休みでした",
+          "example": "図書館は開いているとおもいきや、今日は休みでした",
           "words": ["library", "today", "day-off"]
         },
         {
@@ -2631,7 +2646,7 @@
             },
             {
               "id": "melonggarkan",
-              "en": "to loosen, ease"
+              "en": "to make looser, ease"
             },
             {
               "id": "mengubur, menimbun",
@@ -2662,8 +2677,8 @@
             "id": "Hanya perajin ahli yang bisa membuat kain sutra ini.",
             "en": "Only a true artisan can make this silk fabric."
           },
-          "tokens": ["職人", "にしてはじめて、", "この", "絹織物", "がつくれます"],
-          "distractors": ["手作業"],
+          "tokens": ["職人", "にしてはじめて、", "この", "絹織物", "が作れます"],
+          "distractors": ["千代紙"],
           "key": "palm-392-l06"
         }
       ],
@@ -2716,9 +2731,9 @@
             "en": "Say: I thought the library was open, yet it was closed."
           },
           "accept": [
-            "^(?:としょかん|図書館)はあいているとおもいきや(?:きょう|今日)は(?:やすみ|休み)でした$"
+            "^(?:としょかん|図書館)は(?:開いている|あいている)とおもいきや(?:きょう|今日)は(?:やすみ|休み)でした$"
           ],
-          "example": "図書館はあいているとおもいきや、今日は休みでした",
+          "example": "図書館は開いているとおもいきや、今日は休みでした",
           "words": ["library", "today", "day-off"]
         },
         {
@@ -2729,8 +2744,10 @@
             "id": "Katakan: kenangan boneka kokeshi ini takkan saya lupakan.",
             "en": "Say: I will never forget this kokeshi doll memory."
           },
-          "accept": ["^(?:この)(?:こけし)の(?:おもいで|思い出)は(?:けっして|決して)わすれません$"],
-          "example": "このこけしの思い出は決してわすれません",
+          "accept": [
+            "^(?:この)(?:こけし)の(?:おもいで|思い出)は(?:けっして|決して)(?:忘れません|わすれません)$"
+          ],
+          "example": "このこけしの思い出は決して忘れません",
           "words": ["this-n", "kokeshi", "memory-n", "kesshite"]
         },
         {
@@ -2750,7 +2767,7 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["kokeshi", "chiyogami", "kazaritsuke", "mokkou"]
+          "words": ["kokeshi", "chiyogami", "kazaritsuke", "mokkou", "atena"]
         },
         {
           "key": "rev-match-2",
@@ -2760,7 +2777,7 @@
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["ichiran", "gekkanshi", "shoseki", "zaiseki", "atena"]
+          "words": ["ichiran", "gekkanshi", "shoseki", "zaiseki"]
         },
         {
           "kind": "drill",
@@ -2854,6 +2871,7 @@
           },
           "tokens": ["蔵王", "で", "毎日", "雪", "がふってはかないません"],
           "distractors": ["こけし"],
+          "alternatives": [["毎日", "蔵王", "で", "雪", "がふってはかないません"]],
           "key": "review-437-l06"
         },
         {
@@ -2872,7 +2890,7 @@
             },
             {
               "id": "melonggarkan",
-              "en": "to loosen, ease"
+              "en": "to make looser, ease"
             }
           ],
           "answer": 0,

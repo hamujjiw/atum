@@ -105,7 +105,7 @@ dict(id='surat-sz8', limit='paw-192', stage=81, after='Shizuoka tahap peta 12', 
  title=('Sampai Jumpa, Shizuoka', 'Goodbye, Shizuoka'),
  paras=[
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
-  ('クロさん、静岡はどうでしたか。にわかあめもかまわず、たくさん歩いたそうですね。', 'Kuro, Shizuoka bagaimana? Katanya kamu banyak berjalan tanpa peduli hujan rintik mendadak, ya.', 'Kuro, how was Shizuoka? I hear you walked a lot without caring about the sudden shower.'),
+  ('クロさん、静岡はどうでしたか。にわかあめもかまわず、たくさん歩いたそうですね。', 'Kuro, Shizuoka bagaimana? Katanya kamu banyak berjalan tanpa peduli hujan mendadak, ya.', 'Kuro, how was Shizuoka? I hear you walked a lot without caring about the sudden shower.'),
   ('絵はがきの郵送は三日というところです。旅路はかならずしもらくではありませんね。', 'Pengiriman kartu pos bergambar kira-kira tiga hari. Perjalanan tidak selalu terasa mudah, ya.', 'Mailing the picture postcard takes roughly three days. A trip is not necessarily easy.'),
   ('よこはまでも、体を大切にがんばってください。', 'Di Yokohama juga, jaga kesehatan dan semangat terus, ya.', 'In Yokohama too, take care of yourself and do your best.'),
  ],

@@ -14,7 +14,7 @@ def s9(kanji):
         W('abiru', 'あびる', 'mengguyur, mandi', 'to bathe in, shower', '浴びる'),
         W('yokushitsu', 'よくしつ', 'ruang mandi', 'bathroom', '浴室'),
         W('waku', 'わく', 'mendidih (air)', 'to boil (water)', '沸く'),
-        W('wakasu', 'わかす', 'merebus, mendidihkan', 'to boil, heat up', '沸かす'),
+        W('wakasu', 'わかす', 'mendidihkan (air)', 'to heat up, bring to a boil', '沸かす'),
         W('atatamaru', 'あたたまる', 'menjadi hangat', 'to warm up', '暖まる'),
         W('uchiyu', 'うちゆ', 'onsen dalam ruangan', 'indoor hot spring', '内湯'),
         W('hada', 'はだ', 'kulit', 'skin', '肌'),
@@ -32,9 +32,9 @@ def s9(kanji):
            'Use ては between two verbs to mean "repeatedly do … and then …"'),
           ('Bolak-balik berulang', 'Repeatedly alternating'),
           ['atami', 'ashiyu', 'yubune', 'nyuuyoku', 'rotenburo', 'yuagari'], [
-              ('{yubune}にはいっては{rest-masu}', 'Saya berulang kali berendam lalu istirahat.', 'I keep soaking in the tub and resting.'),
+              ('{yubune}に{入って:はいって}は{rest-masu}', 'Saya berulang kali berendam lalu istirahat.', 'I keep soaking in the tub and resting.'),
               ('{nyuuyoku}しては{water}を{drink-masu}', 'Saya berulang kali berendam lalu minum air.', 'I keep bathing and drinking water.'),
-              ('{rotenburo}にはいっては{sea}を{watch-masu}', 'Saya berendam di onsen luar lalu menatap laut.', 'I keep soaking outside and watching the sea.'),
+              ('{rotenburo}に{入って:はいって}は{sea}を{watch-masu}', 'Saya berendam di onsen luar lalu menatap laut.', 'I keep soaking outside and watching the sea.'),
               ('{atami}であるいては{ashiyu}に{enter-masu}', 'Di Atami saya berjalan lalu rendam kaki lagi.', 'In Atami, I keep walking and soaking my feet.'),
               ('{ryokan}でたべては{sleep-masu}', 'Di penginapan saya makan lalu tidur terus.', 'At the inn, I keep eating and sleeping.'),
           ])
@@ -58,9 +58,9 @@ def s9(kanji):
            'Use ところがある after a plain form to mean "has a tendency / side of …"'),
           ('Punya sisi tertentu', 'Has a tendency to'),
           ['bihada', 'kounou', 'kikime', 'kaimin', 'soukai', 'sawayaka'], [
-              ('{kare}はすこし{shinchou}なところがあります', 'Dia memiliki sisi yang agak berhati-hati.', 'He has a somewhat cautious side to him.'),
-              ('{this-n}{onsen}はすこし{fuben}なところがあります', 'Onsen ini punya sisi yang agak tidak praktis.', 'This hot spring has a slightly inconvenient side.'),
-              ('{this-n}{ryokan}はすこし{old}ところがあります', 'Penginapan ini punya bagian yang agak tua.', 'This inn has a slightly old side to it.'),
+              ('{kare}は{少し:すこし}{shinchou}なところがあります', 'Dia memiliki sisi yang agak berhati-hati.', 'He has a somewhat cautious side to him.'),
+              ('{this-n}{onsen}は{少し:すこし}{fuben}なところがあります', 'Onsen ini punya sisi yang agak tidak praktis.', 'This hot spring has a slightly inconvenient side.'),
+              ('{this-n}{ryokan}は{少し:すこし}{old}ところがあります', 'Penginapan ini punya bagian yang agak tua.', 'This inn has a slightly old side to it.'),
               ('{kare}はときどき{forget-v}ところがあります', 'Dia punya kebiasaan kadang-kadang pelupa.', 'He has a tendency to forget things sometimes.'),
               ('{this-n}{medicine}は{kikime}がおそいところがあります', 'Obat ini cenderung lambat terasa efeknya.', 'This medicine tends to take effect slowly.'),
           ])
@@ -163,7 +163,7 @@ def s11(kanji):
           ['hamanako', 'mizuumi', 'kosui', 'numa', 'numachi', 'kohan'], [
               ('{morning-t}は{wind}すらふいていません', 'Di pagi hari, bahkan angin pun tak bertiup.', 'In the morning, not even a breeze blows.'),
               ('{hamanako}は{bird}の{koe}すらしません', 'Di Danau Hamana, suara burung pun tak ada.', 'At Lake Hamana, not even a bird calls.'),
-              ('いそがしくて、{mizuumi}すらみにいけません', 'Karena sibuk, ke danau pun tak sempat pergi.', 'Too busy, I cannot even visit the lake.'),
+              ('{忙しくて:いそがしくて}、{mizuumi}すらみにいけません', 'Karena sibuk, ke danau pun tak sempat pergi.', 'Too busy, I cannot even visit the lake.'),
               ('{kosui}に{small}{nami}すらありません', 'Di air danau, riak kecil pun tidak ada.', 'On the lake water, not even a tiny wave forms.'),
               ('{child}すら{this-n}{numa}の{kiken}を{know-te-imasu}', 'Bahkan anak kecil tahu bahaya rawa ini.', 'Even a child knows this marsh is unsafe.'),
           ])
@@ -239,8 +239,8 @@ def s12(kanji):
            'Use おくれる after the ます-stem to mean "be late to / miss …"'),
           ('Terlambat melakukan', 'Be late to do'),
           ['fumikiri', 'fumidasu', 'chuusharyou', 'enchou', 'junchou', 'juni'], [
-              ('{fumikiri}でまって、{train}にのりおくれました', 'Menunggu perlintasan, saya ketinggalan kereta.', 'Waiting at the crossing, I missed the train.'),
-              ('{bus}にのりおくれてしまいました', 'Saya terlambat naik bus kota.', 'I missed getting on the city bus.'),
+              ('{fumikiri}で{待って:まって}、{train}にのりおくれました', 'Menunggu perlintasan, saya ketinggalan kereta.', 'Waiting at the crossing, I missed the train.'),
+              ('{bus}にのりおくれてしまいました', 'Saya ketinggalan bus.', 'I missed the bus.'),
               ('{tsugi}の{station}でおりおくれました', 'Saya terlambat turun di stasiun berikutnya.', 'I missed getting off at the next station.'),
               ('{contact-n}をだしおくれて、こまりました', 'Saya terlambat mengirim kabar dan kerepotan.', 'I sent the message late and got in trouble.'),
               ('{orei}をいいおくれてしまいました', 'Saya terlambat mengucapkan terima kasih.', 'I was late to say thank you.'),
@@ -253,7 +253,7 @@ def s12(kanji):
           ('Terlambat jika sudah', 'Too late once done'),
           ['gyaku', 'gyakusou', 'gyakufuu', 'gyakuhoukou', 'ressha', 'tekkyou', 'kyuukou'], [
               ('{big}{jiko}がおきてからではおそいです', 'Sudah terlambat kalau kecelakaan besar terjadi.', 'It is too late once a big accident happens.'),
-              ('{car}が{gyakusou}してからではおそいです', 'Sudah terlambat kalau mobil terlanjur lawan arah.', 'It is too late once a car goes the wrong way.'),
+              ('{car}が{gyakusou}してからでは{遅い:おそい}です', 'Sudah terlambat kalau mobil terlanjur lawan arah.', 'It is too late once a car goes the wrong way.'),
               ('{this-n}{ressha}がでてからではおそいです', 'Sudah terlambat kalau kereta ini berangkat.', 'It is too late once this train has left.'),
               ('{that-n}{fumikiri}にはいってからではおそいです', 'Terlambat kalau sudah masuk perlintasan itu.', 'It is too late after entering that crossing.'),
               ('{morning-t}の{kyuukou}にのりおくれてからではおそいです', 'Terlambat kalau ketinggalan ekspres pagi.', 'It is too late once you miss the morning express.'),
@@ -316,7 +316,7 @@ def s13(kanji):
            'Use ほかない after a dictionary verb to mean "have no choice but to …"'),
           ('Tak ada pilihan lain', 'No choice but'),
           ['tenui', 'ito', 'kiito', 'nunoji', 'momen', 'wata'], [
-              ('{tenui}で{naosu}ほかありません', 'Tak ada pilihan selain jahit tangan lagi.', 'I have no choice but to sew it by hand.'),
+              ('{tenui}で{naosu}ほかありません', 'Tak ada pilihan selain memperbaikinya dengan jahit tangan.', 'I have no choice but to mend it by hand.'),
               ('{new}{ito}を{buy-v}ほかありません', 'Tak ada pilihan selain beli benang baru.', 'I have no choice but to buy new thread.'),
               ('{momen}の{nunoji}を{use-v}ほかありません', 'Tak ada pilihan selain pakai kain katun.', 'I have no choice but to use cotton cloth.'),
               ('{kiito}がとどくのを{wait-v}ほかありません', 'Tak ada pilihan selain tunggu sutra tiba.', 'I have no choice but to wait for raw silk.'),
@@ -368,8 +368,8 @@ def s14(kanji):
           ('Selama tidak …', 'Unless'),
           ['dousen', 'seidou', 'abura', 'sekiyu', 'haba', 'habahiroi'], [
               ('{abura}をささないかぎり、うごきません', 'Selama tidak diberi oli, tak akan bergerak.', 'Unless you oil it, it will not move.'),
-              ('{this-n}{dousen}をつながないかぎり、つきません', 'Selama kabel tembaga ini tak disambung, padam.', 'Unless this copper wire connects, it stays off.'),
-              ('{road}の{haba}をはからないかぎり、つくれません', 'Selama lebar jalan tak diukur, tak bisa dibuat.', 'Unless we measure road width, we cannot build it.'),
+              ('{this-n}{dousen}をつながないかぎり、つきません', 'Selama kabel tembaga ini tak disambung, lampunya tak menyala.', 'Unless this copper wire is joined, the light stays off.'),
+              ('{road}の{haba}をはからないかぎり、{作れません:つくれません}', 'Selama lebar jalan tak diukur, tak bisa dibuat.', 'Unless we measure road width, we cannot build it.'),
               ('{koujou}へ{sekiyu}がとどかないかぎり、はじまりません', 'Selama minyak belum tiba di pabrik, tak mulai.', 'Unless oil reaches the plant, it will not start.'),
               ('{car}の{sharin}をなおさないかぎり、のれません', 'Selama roda mobil tak diperbaiki, tak bisa naik.', 'Unless the car wheel is fixed, we cannot ride.'),
           ])
@@ -380,7 +380,7 @@ def s14(kanji):
            'Use わけではない after negative form to mean "it is not that … not"'),
           ('Bukannya tidak', 'Not that it is not'),
           ['juuryou', 'tairyou', 'ryousan', 'kougu', 'haguruma', 'suuchi', 'enjin'], [
-              ('{this-n}{kougu}がつかえないわけではありません', 'Bukannya perkakas ini tidak bisa dipakai.', 'It is not that this tool cannot be used.'),
+              ('{this-n}{kougu}が{使えない:つかえない}わけではありません', 'Bukannya perkakas ini tidak bisa dipakai.', 'It is not that this tool cannot be used.'),
               ('{car}の{enjin}をなおせないわけではありません', 'Bukannya mesin mobil ini tidak bisa diperbaiki.', 'It is not that the car engine cannot be fixed.'),
               ('{ryousan}できないわけではありません', 'Bukannya tidak bisa diproduksi massal.', 'It is not that mass production is impossible.'),
               ('{this-n}{suuchi}がわからないわけではありません', 'Bukannya saya tidak paham angka-angka ini.', 'It is not that I cannot read these figures.'),
@@ -418,8 +418,8 @@ def s15(kanji):
            'Use ているばあいではない for "this is no time to be …"'),
           ('Bukan waktunya', 'No time to be'),
           ['i-stomach', 'igusuri', 'hone', 'kossetsu', 'sebone', 'tairyoku'], [
-              ('{now-t}は{outside}であそんでいるばあいではありません', 'Sekarang bukan waktunya main di luar.', 'Now is no time to be playing outside.'),
-              ('{now-t}はねているばあいではありません', 'Sekarang bukan waktunya terus tidur.', 'Now is no time to be sleeping.'),
+              ('{now-t}は{outside}で{遊んで:あそんで}いるばあいではありません', 'Sekarang bukan waktunya main di luar.', 'Now is no time to be playing outside.'),
+              ('{now-t}は{寝ている:ねている}ばあいではありません', 'Sekarang bukan waktunya terus tidur.', 'Now is no time to be sleeping.'),
               ('{test-n}の{morning-t}、わらっているばあいではありません', 'Pagi ujian, bukan waktunya tertawa-tawa.', 'On exam morning, no time for laughing.'),
               ('{i-stomach}がいたいので、{outside}でのんでいるばあいではありません', 'Lambung sakit, bukan saatnya minum di luar.', 'My stomach hurts; no time for drinking out.'),
               ('{kossetsu}したのに、{company}ではたらいているばあいではありません', 'Sudah patah tulang, jangan kerja di kantor.', 'With a fracture, you cannot work at the office.'),
@@ -432,8 +432,8 @@ def s15(kanji):
           ('Tidak bisa terus …', 'Cannot keep doing'),
           ['suji', 'kinniku', 'kinryoku', 'chi-blood', 'shukketsu', 'asebamu', 'hiyaase'], [
               ('{shukketsu}して、{room}でじっとしてはいられません', 'Karena berdarah, tak bisa diam di kamar.', 'With bleeding, I cannot sit still indoors.'),
-              ('{company}では{now-t}すわってはいられません', 'Di kantor, sekarang saya tak bisa terus duduk.', 'At the office, I cannot stay seated now.'),
-              ('{chi-blood}がでたら、{room}でまってはいられません', 'Kalau berdarah, tak bisa tunggu di kamar.', 'If it bleeds, I cannot wait in the room.'),
+              ('{company}では{now-t}{座って:すわって}はいられません', 'Di kantor, sekarang saya tak bisa terus duduk.', 'At the office, I cannot stay seated now.'),
+              ('{chi-blood}が{出た:でた}ら、{room}で{待って:まって}はいられません', 'Kalau berdarah, tak bisa tunggu di kamar.', 'If it bleeds, I cannot wait in the room.'),
               ('{kinryoku}のため、{every-day}やすんではいられません', 'Demi kekuatan otot, tak bisa libur tiap hari.', 'For muscle strength, I cannot rest every day.'),
               ('{kinniku}がいたくても、{today}はねてはいられません', 'Walau otot nyeri, hari ini tak bisa tidur.', 'Even with sore muscles, I cannot stay in bed.'),
           ])
@@ -456,7 +456,7 @@ def s15(kanji):
 def s16(kanji):
     s = _src(16, ('Cuaca, Pos & Menuju Yokohama', 'Weather, Post & Bound for Yokohama'), [
         W('shikke', 'しっけ', 'hawa lembap', 'moisture, dampness', '湿気'),
-        W('niwakaame', 'にわかあめ', 'hujan rintik mendadak', 'sudden shower'),
+        W('niwakaame', 'にわかあめ', 'hujan mendadak', 'sudden shower'),
         W('kawaku', 'かわく', 'mengering', 'to get dry', '乾く'),
         W('kandenchi', 'かんでんち', 'baterai kering', 'dry-cell battery', '乾電池'),
         W('asatsuyu', 'あさつゆ', 'embun pagi', 'morning dew', '朝露'),
@@ -483,7 +483,7 @@ def s16(kanji):
           ('Tanpa peduli', 'Without caring about'),
           ['shikke', 'niwakaame', 'kawaku', 'kandenchi', 'asatsuyu', 'roten'], [
               ('{today}は{niwakaame}もかまわず、はしりました', 'Hari ini tanpa peduli hujan, saya berlari.', 'Today, ignoring the shower, I kept running.'),
-              ('{asatsuyu}もかまわず、あるきました', 'Tanpa peduli embun pagi, saya berjalan.', 'Without caring about morning dew, I walked.'),
+              ('{asatsuyu}もかまわず、{歩きました:あるきました}', 'Tanpa peduli embun pagi, saya berjalan.', 'Without caring about morning dew, I walked.'),
               ('{shikke}もかまわず、{window}をあけました', 'Tanpa peduli hawa lembap, saya buka jendela.', 'Regardless of dampness, I opened the window.'),
               ('{morning-t}の{ase}もかまわず、がんばりました', 'Tanpa peduli keringat pagi, saya berjuang.', 'Without minding morning sweat, I worked hard.'),
               ('{person}の{eye}もかまわず、ないてしまいました', 'Tanpa peduli tatapan orang, saya menangis.', 'Ignoring people watching, I broke into tears.'),

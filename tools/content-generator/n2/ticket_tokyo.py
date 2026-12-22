@@ -113,7 +113,7 @@ SPEC = [
       '受賞をみんなで祝うことができて嬉しい限りです',
       'じゅしょうをみんなでいわうことができてうれしいかぎりです'],
      None, ['kagiri-da']),
-    ('L07', S6, ['K3'], 'Tulis sebelum berangkat ke Tokyo: Mulai hari ini sebagai hari terakhir, pekerjaan di Yokohama berakhir.',
+    ('L07', S6, ['K3'], 'Tulis sebelum berangkat ke Tokyo: Hari ini hari terakhir, pekerjaan di Yokohama selesai.',
      ['今日をかぎりに横浜の仕事は終わりです',
       '今日を限りに横浜の仕事は終わりです',
       'きょうをかぎりによこはまのしごとはおわりです',
@@ -168,7 +168,7 @@ PROMPTS_EN = {
         'Express that only after leaving your hometown did you realize how vital family is:',
     'Tulis saat merayakan penghargaan bersama: Bisa merayakan bersama semua orang, sungguh sangat bahagia.':
         'Write while celebrating an award together: Being able to celebrate with everyone makes me deeply happy.',
-    'Tulis sebelum berangkat ke Tokyo: Mulai hari ini sebagai hari terakhir, pekerjaan di Yokohama berakhir.':
+    'Tulis sebelum berangkat ke Tokyo: Hari ini hari terakhir, pekerjaan di Yokohama selesai.':
         'Write before leaving for Tokyo: Effective today, my work in Yokohama comes to an end.',
 }
 

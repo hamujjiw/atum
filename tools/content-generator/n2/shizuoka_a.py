@@ -180,7 +180,7 @@ def s3(kanji):
         W('tsuribashi', 'つりばし', 'jembatan gantung', 'suspension bridge', 'つり橋'),
         W('keikoku', 'けいこく', 'lembah, ngarai', 'valley, gorge', '渓谷'),
         W('suigen', 'すいげん', 'sumber air', 'water source', '水源'),
-        W('yukidoke', 'ゆきどけ', 'cairan salju', 'melting snow', '雪解け'),
+        W('yukidoke', 'ゆきどけ', 'salju mencair', 'snowmelt, thaw', '雪解け'),
         W('shibuki', 'しぶき', 'percikan air', 'water spray'),
         W('kawazoi', 'かわぞい', 'tepi sepanjang sungai', 'riverside', '川沿い'),
         W('toumei', 'とうめい', 'bening, transparan', 'transparent', '透明'),
@@ -194,7 +194,7 @@ def s3(kanji):
           ['ooigawa', 'shiraito', 'seiryuu', 'kasen', 'sumikiru', 'kiyoi'], [
               ('{shiraito}の{water}は{snow}であるかのように{white-a}です', 'Air Shiraito berwarna putih seakan salju.', 'The water at Shiraito is white as if snow.'),
               ('{ooigawa}の{seiryuu}は{picture-n}であるかのように{pretty}です', 'Aliran jernih Sungai Oi indah seakan lukisan.', 'The clear Oi stream is pretty as a painting.'),
-              ('{taki}は{hikari}がふるかのようにみえます', 'Air terjun itu tampak seakan cahaya turun.', 'The waterfall looks as if light is falling.'),
+              ('{taki}は{hikari}が{降る:ふる}かのように{見えます:みえます}', 'Air terjun itu tampak seakan cahaya turun.', 'The waterfall looks as if light is falling.'),
               ('{kasen}の{water}は{sky}をうつすかのように{blue-a}です', 'Air sungai itu biru seakan memantulkan langit.', 'The river water is blue as if reflecting sky.'),
               ('{kiyoi}{water}はこおりであるかのようにつめたいです', 'Air yang jernih itu dingin seakan-akan es.', 'The pure water feels as cold as ice.'),
           ])
@@ -205,8 +205,8 @@ def s3(kanji):
            'Use かとおもうと after V-た to mean "no sooner had … than …"'),
           ('Baru saja, langsung', 'No sooner had'),
           ['kobune', 'sawa', 'shizuku', 'asase', 'jouryuu', 'karyuu', 'tsuribashi'], [
-              ('{rain}がふったかとおもうと、すぐにはれました', 'Baru saja hujan turun, langsung cerah lagi.', 'No sooner had it rained than it cleared up.'),
-              ('{kumo}がでたかとおもうと、{sawa}に{rain}がふりました', 'Baru saja awan muncul, hujan turun di sungai lembah.', 'No sooner did clouds form than rain hit the stream.'),
+              ('{rain}が{降った:ふった}かとおもうと、すぐにはれました', 'Baru saja hujan turun, langsung cerah lagi.', 'No sooner had it rained than it cleared up.'),
+              ('{kumo}が{出た:でた}かとおもうと、{sawa}に{rain}がふりました', 'Baru saja awan muncul, hujan turun di sungai lembah.', 'No sooner did clouds form than rain hit the stream.'),
               ('{wind}がふいたかとおもうと、{tsuribashi}がゆれました', 'Baru saja angin bertiup, jembatan gantung goyang.', 'No sooner did wind blow than the bridge swayed.'),
               ('{shizuku}がおちたかとおもうと、{asase}がひかりました', 'Baru saja tetesan jatuh, bagian dangkal berkilau.', 'No sooner did a drop fall than the shallows shone.'),
               ('{kobune}がみえたかとおもうと、すぐにすぎました', 'Baru saja perahu kecil tampak, langsung lewat.', 'No sooner did the boat appear than it passed.'),
@@ -219,8 +219,8 @@ def s3(kanji):
           ('Begitu langsung', 'The moment'),
           ['keikoku', 'suigen', 'yukidoke', 'shibuki', 'kawazoi', 'toumei'], [
               ('{keikoku}に{arrive-v}やいなや、{shibuki}がみえました', 'Begitu tiba di lembah, percikan air terlihat.', 'The moment I reached the gorge, spray showed.'),
-              ('{taki}に{arrive-v}やいなや、{rain}がふりだしました', 'Begitu tiba di air terjun, hujan langsung mulai turun.', 'The moment I reached the falls, it started raining.'),
-              ('{spring}が{come-v}やいなや、{yukidoke}がはじまりました', 'Begitu musim semi tiba, salju mulai mencair.', 'The moment spring came, snowmelt began.'),
+              ('{taki}に{arrive-v}やいなや、{rain}が{降りだしました:ふりだしました}', 'Begitu tiba di air terjun, hujan langsung mulai turun.', 'The moment I reached the falls, it started raining.'),
+              ('{spring}が{come-v}やいなや、{yukidoke}が{始まりました:はじまりました}', 'Begitu musim semi tiba, salju mulai mencair.', 'The moment spring came, snowmelt began.'),
               ('{kawazoi}に{leave-v}やいなや、{cool}{wind}がふきました', 'Begitu keluar ke tepi sungai, angin sejuk bertiup.', 'The moment I stepped riverside, cool wind blew.'),
               ('{bridge-n}を{cross-v}やいなや、{seiryuu}がみえました', 'Begitu melintasi jembatan, aliran jernih tampak.', 'The moment I crossed the bridge, I saw the stream.'),
           ])
@@ -240,7 +240,7 @@ def s4(kanji):
         W('noki', 'のき', 'emperan atap', 'eaves', '軒'),
         W('tobira', 'とびら', 'daun pintu, gerbang', 'door, gate', '扉'),
         W('joukamachi', 'じょうかまち', 'kota kastil', 'castle town', '城下町'),
-        W('jouseki', 'じょうせき', 'bekas reruntuhan kastil', 'castle ruins', '城跡'),
+        W('jouseki', 'じょうせき', 'reruntuhan kastil', 'castle ruins', '城跡'),
         W('joumon', 'じょうもん', 'gerbang kastil', 'castle gate', '城門'),
         W('fukugen', 'ふくげん', 'rekonstruksi', 'restoration', '復元'),
         W('shiseki', 'しせき', 'situs bersejarah', 'historic site', '史跡'),
@@ -323,7 +323,7 @@ def s5(kanji):
           ['shimizu', 'sengyo', 'mizuage', 'oroshiuri', 'shun', 'maguro'], [
               ('{maguro}をぬきにしては{shimizu}はかたれません', 'Tanpa ikan tuna, Shimizu tak bisa diceritakan.', 'Without tuna, you cannot talk about Shimizu.'),
               ('{sengyo}をぬきにしては{ichiba}はかたれません', 'Tanpa ikan segar, pasar tak bisa diceritakan.', 'Without fresh fish, we cannot discuss the market.'),
-              ('{shun}の{fish}をぬきにしては{cooking}はつくれません', 'Tanpa ikan musiman, masakan tak bisa dibuat.', 'Without seasonal fish, dishes cannot be made.'),
+              ('{shun}の{fish}をぬきにしては{cooking}は{作れません:つくれません}', 'Tanpa ikan musiman, masakan tak bisa dibuat.', 'Without seasonal fish, dishes cannot be made.'),
               ('{minato}をぬきにしては{shimizu}はかたれません', 'Tanpa pelabuhan, Shimizu tak bisa diceritakan.', 'Without the port, we cannot talk of Shimizu.'),
               ('{sengyo}をぬきにしては{suruga}の{food}はかたれません', 'Tanpa ikan segar, kuliner Suruga tak terbahas.', 'Without fresh fish, Suruga food is untold.'),
           ])
@@ -334,9 +334,9 @@ def s5(kanji):
            'Use といわず in pairs to mean "whether … or …"'),
           ('Tak kenal batas', 'Whether … or …'),
           ['shio', 'agemono', 'katsuo', 'sakuraebi', 'shirasu', 'kaisen', 'gyokou'], [
-              ('{morning-t}といわず{night}といわず{gyokou}はうごきます', 'Tak kenal pagi atau malam, pelabuhan bergerak.', 'Morning or night, the fishing port stays active.'),
-              ('{noon}といわず{night}といわず{boat}が{minato}につきます', 'Tak kenal siang atau malam, kapal tiba di pelabuhan.', 'Noon or night, boats arrive at the harbor.'),
-              ('{summer}といわず{winter}といわず{kaisen}が{ninki}です', 'Tak kenal panas atau dingin, hasil laut populer.', 'Summer or winter, seafood remains popular.'),
+              ('{morning-t}といわず{night}といわず{gyokou}は{動きます:うごきます}', 'Tak kenal pagi atau malam, pelabuhan bergerak.', 'Morning or night, the fishing port stays active.'),
+              ('{noon}といわず{night}といわず{boat}が{minato}に{着きます:つきます}', 'Tak kenal siang atau malam, kapal tiba di pelabuhan.', 'Noon or night, boats arrive at the harbor.'),
+              ('{summer}といわず{winter}といわず{kaisen}が{ninki}です', 'Musim panas maupun musim dingin, hasil laut tetap laris.', 'Summer or winter, seafood remains popular.'),
               ('{spring}といわず{autumn}といわず{ichiba}は{lively}です', 'Tak kenal semi atau gugur, pasar tetap ramai.', 'Spring or autumn, the market stays lively.'),
               ('{morning-t}といわず{noon}といわず{katsuo}がうれます', 'Tak kenal pagi atau siang, ikan cakalang laris.', 'Morning or noon, bonito sells right away.'),
           ])
@@ -347,7 +347,7 @@ def s5(kanji):
            'Use ならともかく after a noun to mean "setting … aside, …"'),
           ('Kalau … lain soal', 'Setting … aside'),
           ['kanzume', 'nimono', 'himono', 'sashimi', 'shioyaki', 'sendo'], [
-              ('{kanzume}ならともかく、{sashimi}は{today}たべます', 'Makanan kaleng lain soal, sashimi dimakan hari ini.', 'Canned food aside, I eat sashimi today.'),
+              ('{kanzume}ならともかく、{sashimi}は{today}{食べます:たべます}', 'Makanan kaleng lain soal, sashimi dimakan hari ini.', 'Canned food aside, I eat sashimi today.'),
               ('{himono}ならともかく、{sengyo}は{sendo}が{taisetsu}です', 'Ikan kering lain soal, kesegaran ikan penting.', 'Dried fish aside, fish freshness is essential.'),
               ('{nimono}ならともかく、{shioyaki}はすぐできます', 'Rebusan lain soal, panggang garam cepat jadi.', 'Simmered food aside, salt-grilled cooks fast.'),
               ('{reitou}ならともかく、{sashimi}はすぐたべます', 'Makanan beku lain soal, sashimi segera dimakan.', 'Frozen food aside, sashimi is eaten at once.'),
@@ -366,7 +366,7 @@ def s6(kanji):
         W('nousanbutsu', 'のうさんぶつ', 'hasil pertanian', 'farm produce', '農産物'),
         W('mugi', 'むぎ', 'gandum, jelai', 'wheat, barley', '麦'),
         W('mame', 'まめ', 'kacang-kacangan', 'beans, peas', '豆'),
-        W('kokumotsu', 'こくもつ', 'biji-bijian, palawija', 'grain, cereal', '穀物'),
+        W('kokumotsu', 'こくもつ', 'biji-bijian, serealia', 'grain, cereal', '穀物'),
         W('komugi', 'こむぎ', 'gandum', 'wheat', '小麦'),
         W('daizu', 'だいず', 'kacang kedelai', 'soybean', '大豆'),
         W('taue', 'たうえ', 'penanaman padi', 'rice planting', '田植え'),
@@ -399,7 +399,7 @@ def s6(kanji):
           ('Antara lain karena', 'Partly because'),
           ['mugi', 'mame', 'kokumotsu', 'komugi', 'daizu', 'taue'], [
               ('{tenki}が{good}こともあって、{mugi}がそだちます', 'Antara lain karena cuaca baik, gandum tumbuh.', 'Partly due to good weather, the wheat grows.'),
-              ('{this-year}は{warm}こともあって、{taue}がはやいです', 'Karena tahun ini hangat, tanam padi lebih awal.', 'Partly as this year is warm, planting is early.'),
+              ('{this-year}は{warm}こともあって、{taue}が{早い:はやい}です', 'Karena tahun ini hangat, tanam padi lebih awal.', 'Partly as this year is warm, planting is early.'),
               ('{soil-n}が{good}こともあって、{mame}が{delicious}です', 'Antara lain karena tanah baik, kacangnya enak.', 'Partly due to good soil, the beans taste great.'),
               ('{water}が{good}こともあって、{daizu}がそだちます', 'Antara lain karena air baik, kedelai tumbuh.', 'Partly due to good water, the soybeans grow.'),
               ('{shizuoka}は{warm}こともあって、{kokumotsu}が{yutaka}です', 'Karena Shizuoka hangat, biji-bijian melimpah.', 'Partly as Shizuoka is warm, grain is abundant.'),
@@ -463,7 +463,7 @@ def s7(kanji):
           ('Bersamaan dengan', 'At the same time as'),
           ['kareru', 'shigeru', 'nae', 'sanmi', 'amasuppai', 'tsubomi', 'hanabira'], [
               ('{spring}が{come-v}とどうじに、{tsubomi}がひらきます', 'Bersamaan semi tiba, kuncup bunga pun terbuka.', 'As spring arrives, the flower buds open up.'),
-              ('{wind}がふくとどうじに、{hanabira}がおちます', 'Bersamaan angin bertiup, kelopak bunga jatuh.', 'As the wind blows, the flower petals fall.'),
+              ('{wind}がふくとどうじに、{hanabira}がおちます', 'Begitu angin bertiup, kelopak bunga berjatuhan.', 'As the wind blows, the flower petals fall.'),
               ('{mikan}は{sweet}とどうじに{sanmi}もあります', 'Jeruk mikan manis sekaligus punya rasa asam.', 'The mikan is sweet and has sourness as well.'),
               ('{summer}になるとどうじに、{leaf}がしげります', 'Bersamaan masuk musim panas, daun rimbun.', 'As summer begins, the leaves grow thick.'),
               ('{winter}になるとどうじに、{leaf}がかれます', 'Bersamaan masuk musim dingin, daun pun layu.', 'As winter begins, the leaves start to wither.'),
@@ -475,9 +475,9 @@ def s7(kanji):
            'Use つつ after a V-ます stem to mean "while doing …"'),
           ('Sambil melakukan', 'While doing'),
           ['koeda', 'kareha', 'ochiba', 'kajuu', 'kajitsu', 'matsubara'], [
-              ('{matsubara}をあるきつつ、{sea}を{watch-masu}', 'Sambil berjalan di hutan pinus, saya lihat laut.', 'While walking the pine grove, I watch the sea.'),
-              ('{ochiba}をみつつ、{park}をあるきます', 'Sambil lihat daun gugur, saya jalan di taman.', 'While viewing fallen leaves, I walk the park.'),
-              ('{kajuu}をのみつつ、{friend}とはなします', 'Sambil minum sari buah, saya bicara dengan teman.', 'While drinking juice, I chat with my friend.'),
+              ('{matsubara}を{歩き:あるき}つつ、{sea}を{watch-masu}', 'Sambil berjalan di hutan pinus, saya lihat laut.', 'While walking the pine grove, I watch the sea.'),
+              ('{ochiba}をみつつ、{park}を{歩きます:あるきます}', 'Sambil lihat daun gugur, saya jalan di taman.', 'While viewing fallen leaves, I walk the park.'),
+              ('{kajuu}をのみつつ、{friend}と{話します:はなします}', 'Sambil minum sari buah, saya bicara dengan teman.', 'While drinking juice, I chat with my friend.'),
               ('{mt-fuji}をみつつ、{matsubara}をあるきます', 'Sambil melihat Fuji, saya jalan di hutan pinus.', 'While viewing Mt. Fuji, I walk the pine grove.'),
               ('{kajitsu}をそだてつつ、{kajuen}をまもります', 'Sambil menanam buah, saya menjaga kebun buah.', 'While growing fruit, I care for the orchard.'),
           ])
@@ -514,7 +514,7 @@ def s8(kanji):
           ('Melewati / melampaui', 'Across / beyond'),
           ['izu', 'misaki', 'gake', 'doukutsu', 'hantou', 'iwaba'], [
               ('{misaki}をこえて{boat}がすすみます', 'Perahu itu melaju melewati tanjung itu.', 'The boat moves ahead beyond the cape.'),
-              ('{iwa}と{gake}をこえて{doukutsu}につきました', 'Melewati batu dan tebing, saya tiba di gua.', 'Crossing rocks and cliffs, I reached the cave.'),
+              ('{iwa}と{gake}をこえて{doukutsu}に{着きました:つきました}', 'Melewati batu dan tebing, saya tiba di gua.', 'Crossing rocks and cliffs, I reached the cave.'),
               ('{country}をこえて{izu}へ{kankoukyaku}が{come-masu}', 'Melampaui batas negara, turis datang ke Izu.', 'Beyond borders, tourists come visit Izu.'),
               ('{jidai}をこえて{hantou}の{scenery}がのこります', 'Melampaui zaman, pemandangan semenanjung bertahan.', 'Across the eras, the peninsula view remains.'),
               ('{iwaba}をこえて{misaki}のさきへあるきます', 'Melewati area berbatu, saya ke ujung tanjung.', 'Past the rocky area, I walk to the tip of the cape.'),
@@ -527,8 +527,8 @@ def s8(kanji):
           ('Baik saat … maupun …', 'Whether … or …'),
           ['rikuchi', 'katasumi', 'irie', 'kaigansen', 'dangai', 'jouriku'], [
               ('{ureshii}につけ{kanashii}につけ、{sea}を{watch-masu}', 'Saat senang maupun sedih, saya memandang laut.', 'Whether happy or sad, I gaze out at the sea.'),
-              ('{good}につけ{bad}につけ、{family}にはなします', 'Baik maupun buruk, saya bercerita kepada keluarga.', 'Whether good or bad, I talk with my family.'),
-              ('{rain}につけ{wind}につけ、{kaigansen}はかわります', 'Saat hujan maupun berangin, garis pantai berubah.', 'In rain or wind, the coastline keeps changing.'),
+              ('{good}につけ{bad}につけ、{family}に{話します:はなします}', 'Baik maupun buruk, saya bercerita kepada keluarga.', 'Whether good or bad, I talk with my family.'),
+              ('{rain}につけ{wind}につけ、{kaigansen}は{変わります:かわります}', 'Saat hujan maupun berangin, garis pantai berubah.', 'In rain or wind, the coastline keeps changing.'),
               ('{good}につけ{bad}につけ、{izu}をおもいだします', 'Baik maupun buruk, saya teringat kepada Izu.', 'Whether good or bad, I remember Izu.'),
               ('{rain}につけ{wind}につけ、{dangai}に{nami}があたります', 'Saat hujan maupun berangin, ombak menerpa tebing.', 'In rain or wind, waves hit the sheer cliff.'),
           ])

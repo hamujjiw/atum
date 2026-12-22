@@ -3,7 +3,7 @@ from n3.kartu_osaka import _k
 
 KARTU_YOKOHAMA = {
     (193, 'ni-saishite'): _k('Buat "pada saat …" (acara resmi)', 'For "on the occasion of …" (formal)',
-                             ('Kontrak', 'Contract', '契約[にさいして]'), ('Penginapan', 'Lodging', '宿泊[にさいして]')),
+                             ('Kontrak', 'Contract', '契約[にさいして]'), ('Menginap', 'Staying over', '宿泊[にさいして]')),
     (193, 'wo-keiki-ni'): _k('Buat menjadikan sesuatu titik balik', 'For a turning point of change',
                              ('Perdagangan', 'Trade', '貿易[をけいきに]'), ('Pelayaran', 'Voyage', '航海[をけいきに]')),
     (194, 'ni-sakidatte'): _k('Buat langkah persiapan sebelum acara', 'For preparation prior to an event',

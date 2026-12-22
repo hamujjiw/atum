@@ -43,4 +43,6 @@ sign('展示室', 'てんじしつ', 'ruang pameran', 'exhibition room', 'jalan'
 # Kata komposit dan bentuk ubahan N2 supaya pemotong glosarium tidak memecah atau salah membaca (mis. 撤回する != 撤 + 回す).
 gloss('撤回する', 'てっかいする', 'mencabut / menarik kembali', 'withdraw / revoke', always=True)
 gloss('通った', 'とおった', 'melewati (lampau)', 'passed through', always=True)
+gloss('作曲家', 'さっきょくか', 'komponis', 'composer', always=True)
+gloss('温かい', 'あたたかい', 'hangat', 'warm', always=True)
 gloss('日本一', 'にほんいち', 'nomor satu di Jepang', 'number one in Japan', always=True)

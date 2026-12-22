@@ -55,7 +55,7 @@ KARTU_TOKYO = {
     (229, 'to-iu-wake-dewa-nai'): _k('Meluruskan "bukan berarti …"', 'Clarifying "not necessarily"',
                                      ('Tak paham', 'Not know', '分からない[というわけではない]'), ('Selesai', 'Done', '完成した[というわけではない]')),
     (230, 'wake-mo-naku'): _k('Tiba-tiba tanpa alasan jelas', 'For no clear reason at all',
-                              ('Cemas', 'Anxious', 'わけもなく心配になる'), ('Senang', 'Happy', 'わけもなくうれしい')),
+                              ('Cemas', 'Anxious', '[わけもなく]心配になる'), ('Senang', 'Happy', '[わけもなく]うれしい')),
     (230, 'gatai'): _k('Sulit dilakukan secara batin', 'Hard to do emotionally',
                        ('Percaya', 'Believe', '信じる → 信じ[がたい]'), ('Lupa', 'Forget', '忘れる → 忘れ[がたい]')),
     (231, 'kirenai'): _k('Terlalu banyak, tak habis', 'Too many to finish all',
