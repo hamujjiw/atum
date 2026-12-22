@@ -74,6 +74,7 @@ function walkContentStrings(root, visit) {
   }
 
   const core = inBucket('core')
+  const stories = inBucket('stories')
   for (const item of read('items.json')) {
     core.add(item.meaning, 'meaning')
     core.add(item.mnemonic, 'meaning')
@@ -82,14 +83,15 @@ function walkContentStrings(root, visit) {
     core.add(item.carrier?.meaning, 'meaning')
   }
   for (const story of read('stories.json').stories) {
+    // Judulnya tampil di lembar Aktivitas; isinya baru dimuat saat cerita dibuka.
     core.add(story.title, 'title')
     for (const panel of story.panels) {
-      core.add(panel.caption, 'prompt')
-      for (const entry of panel.lines) core.add(entry.meaning, 'example')
+      stories.add(panel.caption, 'prompt')
+      for (const entry of panel.lines) stories.add(entry.meaning, 'example')
     }
     for (const entry of story.questions) {
-      core.add(entry.prompt, 'prompt')
-      entry.choices.forEach(core.choice)
+      stories.add(entry.prompt, 'prompt')
+      entry.choices.forEach(stories.choice)
     }
   }
   for (const sign of read('signs.json').signs) {
@@ -192,6 +194,7 @@ export function collectContentBuckets(root = 'content') {
     tickets: new Set(),
     chats: new Set(),
     letters: new Set(),
+    stories: new Set(),
     'latsol-n5': new Set(),
     'latsol-n4': new Set(),
     'latsol-n3': new Set(),

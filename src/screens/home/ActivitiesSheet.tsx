@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon } from '@/components/ui'
@@ -13,7 +13,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { useMascot } from '@/hooks/useMascot'
 import { useNow } from '@/hooks/useNow'
 import { contentService } from '@/services'
-import { course, storyOf } from '@/services/local/contentService'
+import { course, loadStories, storyTitleOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './ActivitiesSheet.module.css'
 
@@ -71,16 +71,22 @@ export function ActivitiesSheet({
   const stories = useMemo(
     () =>
       [...course.stages.flatMap((stage) => stage.units), ...allMapPaws].flatMap(({ id }) => {
-        const story = storyOf(id)
-        return story &&
+        const title = storyTitleOf(id)
+        return title !== undefined &&
           inPawMapCity(course, id) &&
-          storyCityOf(story.unit) === city &&
+          storyCityOf(id) === city &&
           (admin || unitDone(course, progress, id))
-          ? [story]
+          ? [{ unit: id, title }]
           : []
       }),
     [admin, city, progress],
   )
+
+  // Isi cerita diambil begitu daftarnya terlihat, supaya cerita langsung terbuka saat diketuk.
+  const hasStories = open && stories.length > 0
+  useEffect(() => {
+    if (hasStories) loadStories().catch(() => undefined)
+  }, [hasStories])
 
   const empty = !cafe && chats.length === 0 && stories.length === 0
 

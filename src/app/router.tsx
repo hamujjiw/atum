@@ -29,6 +29,7 @@ import {
   VOICE_BUCKETS,
   type VoiceBucket,
 } from '@/domain/voiceBuckets'
+import { loadStories } from '@/services/local/contentService'
 import { ensureVoiceBuckets, isVoiceBucketsReady } from '@/services/local/voicePack'
 import { AppShell } from './AppShell'
 import { BootSplash } from './BootSplash'
@@ -341,9 +342,13 @@ const routes: RouteObject[] = [
                 [
                   {
                     path: 'cerita/:unitId',
-                    lazy: async () => ({
-                      Component: (await import('@/screens/story/StoryRoute')).StoryRoute,
-                    }),
+                    lazy: async () => {
+                      const [{ StoryRoute }] = await Promise.all([
+                        import('@/screens/story/StoryRoute'),
+                        loadStories(),
+                      ])
+                      return { Component: StoryRoute }
+                    },
                   },
                 ],
                 ({ unitId }) => bucketsForUnitOrPaw(unitId),

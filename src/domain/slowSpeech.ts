@@ -1,4 +1,5 @@
-import { hasKanji, tokenize, type Gloss } from './hints'
+import { hasKanji, tokenize, type Gloss, type Segment } from './hints'
+import { kanaToRomaji } from './romaji'
 import { wordMora, type Mora } from './ruby'
 
 const SLOW_MORAE = 8
@@ -36,6 +37,59 @@ function speechUnits(units: Mora[]): string[] {
   return out.map((unit) => unit.text)
 }
 
+/**
+ * Penggalan yang keliru di sekitar partikel: がっこうへいきます jadi へい・きます (塀) dan わたしはははに jadi
+ * はは・は・に. Partikelnya dipisah lagi supaya ditulis わ/え di tempat yang benar.
+ */
+function splitParticles(segments: Segment[]): Segment[] {
+  const out: Segment[] = []
+  for (let i = 0; i < segments.length; i += 1) {
+    const segment = segments[i]!
+    const next = segments[i + 1]
+    if (i > 0 && segment.text === 'へい' && next && /^[きくけこっ]/.test(next.text)) {
+      out.push({ text: 'へ' }, { text: `い${next.text}` })
+      i += 1
+    } else if (
+      i > 0 &&
+      segment.text === 'はは' &&
+      next?.text === 'は' &&
+      /^[にのがをともか]/.test(segments[i + 2]?.text ?? '')
+    ) {
+      out.push(next, segment)
+      i += 1
+    } else out.push(segment)
+  }
+  return out
+}
+
+const foldRomaji = (romaji: string) =>
+  romaji
+    .normalize('NFD')
+    .replace(/[^a-z]/gi, '')
+    .toLowerCase()
+    .replace(/([aiueo])\1+|(o)u/g, '$1$2')
+
+/** Ungkapan berpartikel yang romajinya di glosarium ditulis seperti kata biasa. */
+const PARTICLE_PHRASE = /^(?:はさておき|かれは|ほどではありません)$/
+
+/**
+ * Hanya partikel yang ditulis sesuai bunyinya: は dan へ yang berdiri sendiri di tengah frasa, atau yang di
+ * glosarium memang berbunyi wa/e (では, どこへ, とはいえ). は dan へ di dalam kata (おはよう, へや) atau di awal
+ * frasa (はかる yang tidak dikenal kamus) tetap ditulis apa adanya supaya tidak terbaca "wakaru" atau "eya".
+ */
+function isParticle(unit: Mora, { text, gloss }: Segment, opening: boolean, alone: boolean) {
+  const sound = PARTICLE_READING[unit.text]
+  if (!sound || unit.text === 'を') return Boolean(sound)
+  if (text === unit.text) return !opening
+  if (PARTICLE_PHRASE.test(text)) return !alone
+  if (unit.text === 'は' && unit.romaji === 'wa') return true
+  return (
+    gloss !== undefined &&
+    text.split(unit.text).length === 2 &&
+    foldRomaji(gloss.romaji) === foldRomaji(kanaToRomaji(text.replace(unit.text, sound)))
+  )
+}
+
 const REAL_MARK = /([、。？！?!])/
 const MARK_OUT: Record<string, string> = { '、': '，', '?': '？', '!': '！' }
 const markOf = (mark = '') => MARK_OUT[mark] ?? mark
@@ -56,21 +110,26 @@ export function slowSpeechText(text: string, glossary: Map<string, Gloss>): stri
     if (phrase) phrases.push({ text: phrase, mark })
     else if (mark && phrases.length) phrases[phrases.length - 1]!.mark = mark
   }
-  const units = (text: string, gloss?: Gloss) =>
-    wordMora(hasKanji(text) ? (gloss?.kana ?? text) : text, gloss?.romaji).map((unit) =>
-      unit.romaji.length <= 2 && PARTICLE_READING[unit.text] && unit.romaji !== 'ha'
+  const units = (segment: Segment, index: number, count: number) => {
+    const { text, gloss } = segment
+    const alone = count === 1
+    return wordMora(hasKanji(text) ? (gloss?.kana ?? text) : text, gloss?.romaji).map((unit) =>
+      isParticle(unit, segment, index === 0 && !alone, alone)
         ? { ...unit, text: PARTICLE_READING[unit.text] ?? unit.text }
         : unit,
     )
+  }
   const parsed = phrases.map((phrase) => ({
     mark: phrase.mark,
-    segments: tokenize(phrase.text, glossary).filter((segment) => !/^[、]*$/.test(segment.text)),
+    segments: splitParticles(
+      tokenize(phrase.text, glossary).filter((segment) => !/^[、]*$/.test(segment.text)),
+    ),
   }))
-  const perSegment = (segments: ReturnType<typeof tokenize>) =>
-    segments.map((segment) => units(segment.text, segment.gloss))
+  const perSegment = (segments: Segment[]) =>
+    segments.map((segment, index) => units(segment, index, segments.length))
   const count = parsed.reduce((sum, phrase) => sum + perSegment(phrase.segments).flat().length, 0)
   if (count <= 1) return text
-  const join = (render: (segments: ReturnType<typeof tokenize>) => string) =>
+  const join = (render: (segments: Segment[]) => string) =>
     parsed
       .map(
         (phrase, index) => render(phrase.segments) + (index < parsed.length - 1 ? phrase.mark : ''),
@@ -80,8 +139,8 @@ export function slowSpeechText(text: string, glossary: Map<string, Gloss>): stri
     return join((segments) => perSegment(segments).flatMap(speechUnits).join('、'))
   return join((segments) => {
     const words: string[] = []
-    for (const segment of segments) {
-      const word = units(segment.text, segment.gloss)
+    for (const [index, segment] of segments.entries()) {
+      const word = units(segment, index, segments.length)
         .map((unit) => unit.text)
         .join('')
       if (ATTACH.test(segment.text) && words.length > 0) words[words.length - 1] += word

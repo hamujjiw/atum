@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { BottomSheet, Button, Icon } from '@/components/ui'
 import { tahapOf } from '@/domain/city'
 import {
@@ -12,7 +13,7 @@ import type { UnitView } from '@/domain/courseView'
 import { useAppState } from '@/hooks/useAppState'
 import { useNow } from '@/hooks/useNow'
 import { useNavigate } from 'react-router'
-import { course, storyOf } from '@/services/local/contentService'
+import { course, loadStories, storyTitleOf } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './Home.module.css'
@@ -32,7 +33,11 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
   const showCafe = unit?.meta.id === CAFE_UNIT && cafeAvailable(course, progress)
   const practiced = progress.lessons[cafeKey('practice')]
   const checked = progress.lessons[cafeKey('delayed')]
-  const story = unit ? storyOf(unit.meta.id) : undefined
+  const hasStory = unit?.status === 'completed' && storyTitleOf(unit.meta.id) !== undefined
+  // Isi cerita diambil begitu tombolnya terlihat, supaya cerita langsung terbuka saat diketuk.
+  useEffect(() => {
+    if (hasStory) loadStories().catch(() => undefined)
+  }, [hasStory])
   const current = unit?.lessons.find((lesson) => lesson.status === 'current')
   const canSkip =
     unit?.status === 'current' && unit.test.status === 'locked' && unit.meta.test.playable
@@ -89,7 +94,7 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
               )}
             </>
           )}
-          {story && unit.status === 'completed' && (
+          {hasStory && (
             <Button block variant="secondary" onClick={() => navigate(`/cerita/${unit.meta.id}`)}>
               <Icon name="book" size={20} />
               {t.story.open}
