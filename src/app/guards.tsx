@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router'
-import { useAccess, usePaidLock } from '@/hooks/useAccess'
+import { usePaidLock } from '@/hooks/useAccess'
+import { useAskLock } from '@/hooks/useAskLock'
 import { useAdmin, useDemoTools, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAdminPending } from '@/hooks/useAdminPending'
 import { isPaidPath } from '@/domain/access'
@@ -8,7 +9,6 @@ import { seasonOverride } from '@/domain/japanSeason'
 import { useAppState } from '@/hooks/useAppState'
 import { kanaPassed, KANA_STAGE_PATH } from '@/domain/kanaGate'
 import { LoginPrompt } from '@/screens/login/LoginPrompt'
-import { accessStore } from '@/services/accessStore'
 import { course } from '@/services/local/contentService'
 import { BootSplash } from './BootSplash'
 
@@ -85,18 +85,14 @@ export function RequireDemoTools({ children }: { children: ReactNode }) {
 function PaidGate() {
   const { auth } = useAppState()
   const { pathname } = useLocation()
-  const { canOpenPath } = usePaidLock()
-  const access = useAccess()
+  const { access, canOpenPath } = usePaidLock()
   // Pass yang habis atau dicabut di tengah pelajaran baru berlaku di pelajaran berikutnya.
   const [kept] = useState(
     () => auth.status === 'linked' && access !== null && canOpenPath(pathname),
   )
   const locked = !kept && !canOpenPath(pathname)
   // Tes penempatan ikut bertanya: hasilnya bisa menandai Paw berbayar sebagai selesai (`capPlacement`).
-  const ask = auth.status === 'guest' && (pathname === '/tes' || isPaidPath(course, pathname))
-  useEffect(() => {
-    if (ask) void accessStore.askAsGuest()
-  }, [ask])
+  useAskLock(pathname === '/tes' || isPaidPath(course, pathname))
   if (useAdminPending(locked)) return <BootSplash overlay />
   if (!locked) return <Outlet />
   return (

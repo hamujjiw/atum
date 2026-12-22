@@ -24,6 +24,7 @@ import {
   type PawPatternDetail,
 } from '@/domain/pawPatterns'
 import type { PawMapCity } from '@/domain/pawMap'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
@@ -229,6 +230,7 @@ export function PatternBoard() {
   const { user, progress } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
   const admin = useAdmin()
+  const { canOpen } = usePaidLock()
   const [adminAllLearned] = useDevicePref('adminAllLearned')
   const allLearned = admin && adminAllLearned
   const [query, setQuery] = useState('')
@@ -422,7 +424,11 @@ export function PatternBoard() {
                         <button
                           type="button"
                           className={cx(styles.row, !done && styles.rowLocked)}
-                          onClick={() => setOpen(entry)}
+                          onClick={() =>
+                            done || canOpen(entry.pawId)
+                              ? setOpen(entry)
+                              : navigate(`/pelajaran/${entry.pawId}`)
+                          }
                         >
                           <span className={styles.rowMain}>
                             <Jp className={styles.formula}>{entry.title}</Jp>

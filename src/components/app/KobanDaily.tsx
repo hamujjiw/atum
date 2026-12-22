@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { DAILY_CAP } from '@/domain/closet'
+import { useDailyCap } from '@/hooks/useAccess'
 import { useKoban } from '@/hooks/useCloset'
 import { useRewardPresentation } from '@/hooks/useRewardPresentation'
 import { Icon } from '@/components/ui/Icon'
@@ -61,6 +61,7 @@ export function KobanDaily({
   const showDaily = !inline || daily > 0 || capped
   const showWallet = !showDaily && alive && !quiet && achievement > 0 && gained > 0
   const currentBalance = useKoban()
+  const cap = useDailyCap()
   const [walletAfter] = useState(() => Math.max(currentBalance, gained))
   const walletBefore = Math.max(0, walletAfter - achievement)
   const [still] = useState(() => quiet || receipt || reducedMotion())
@@ -187,7 +188,7 @@ export function KobanDaily({
               : t.koban.gain(gained)
             : undefined,
           achievement > 0 && daily > 0 ? t.koban.bonus(achievement) : undefined,
-          t.koban.today(today, DAILY_CAP),
+          t.koban.today(today, cap),
         ]
           .filter(Boolean)
           .join(', ')}
@@ -242,9 +243,9 @@ export function KobanDaily({
             )}
           </span>
           <span className={styles.bar} aria-hidden="true">
-            <i style={{ width: `${(count / DAILY_CAP) * 100}%` }} />
+            <i style={{ width: `${Math.min(1, count / cap) * 100}%` }} />
           </span>
-          <span className={styles.text}>{t.koban.today(count, DAILY_CAP)}</span>
+          <span className={styles.text}>{t.koban.today(count, cap)}</span>
         </div>
       )}
       {showWallet && (

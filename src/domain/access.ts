@@ -1,4 +1,5 @@
 import { cityOfStage } from './city'
+import { DAILY_CAP, PLAN_DAILY_CAP } from './closet'
 import type { Course } from './content'
 import { pawEvidence } from './paw01'
 import {
@@ -72,6 +73,20 @@ export function activePlan(access: Access | null, now: number): Plan | null {
   return active.sort((a, b) => (b.endsAt ?? Infinity) - (a.endsAt ?? Infinity))[0] ?? null
 }
 
+/** Batas koban harian: lebih tinggi selama paket berlaku, kembali biasa setelah Pass habis. */
+export const dailyCapOf = (access: Access | null, now: number): number =>
+  activePlan(access, now) ? PLAN_DAILY_CAP : DAILY_CAP
+
+/** Hak akses untuk akun yang sedang dipakai dari simpanan perangkat; milik akun lain diabaikan. */
+export function accessFor(
+  saved: { uid: string | null; access: Access } | null,
+  auth: { status: string; uid?: string },
+): Access | null {
+  if (!saved) return null
+  if (auth.status === 'guest') return { ...saved.access, createdAt: null, plans: [] }
+  return auth.uid && auth.uid === saved.uid ? saved.access : null
+}
+
 export interface AccessCheck {
   access: Access | null
   progress: ProgressDoc
@@ -99,8 +114,21 @@ interface Material {
 
 const ids = (paws: readonly { id: string }[]) => paws.map((paw) => paw.id)
 
+const decoded = (part: string) => {
+  try {
+    return decodeURIComponent(part)
+  } catch {
+    return part
+  }
+}
+
+/** Kota N3 yang sudah rilis: semua Paw-nya menjadi syarat paket Kotoba N3. */
+const N3_CITIES = ['osaka', 'kyoto', 'nagoya'] as const
+
 function materialOf(course: Course, pathname: string): Material {
-  const [root = '', first = '', second = ''] = pathname.split('/').filter(Boolean)
+  // Router mencocokkan alamat tanpa membedakan huruf besar dan sesudah %xx dibaca, jadi di sini juga.
+  const [path = '', first = '', second = ''] = pathname.split('/').filter(Boolean).map(decoded)
+  const root = path.toLowerCase()
   const none = { paws: [], owned: [] }
   const cityMaterial = (city: string, owned: string[]) =>
     isPawMapCity(city) ? { paws: ids(pawsOfCity(city)), owned } : none
@@ -116,12 +144,15 @@ function materialOf(course: Course, pathname: string): Material {
     }
     return none
   }
+  if (root === 'dengar') return { paws: isPawId(first) ? [first] : [], owned: [] }
+  if ((root === 'kata' || root === 'latihan-kata') && first.toLowerCase() === 'n3')
+    return { paws: N3_CITIES.flatMap((city) => ids(pawsOfCity(city))), owned: [] }
   if (root === 'tiket') return { paws: ids(pawsOfCity(first).slice(0, 1)), owned: [] }
 
   const stageId =
     root === 'ujian-tahap' || root === 'lompat-tahap'
       ? Number(first)
-      : root === 'ujian' && first === 'latihan'
+      : root === 'ujian' && first.toLowerCase() === 'latihan'
         ? Number(second)
         : null
   if (stageId === null) return none

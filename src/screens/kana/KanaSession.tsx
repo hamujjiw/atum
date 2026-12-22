@@ -9,7 +9,8 @@ import {
   planKanjiConfusableSession,
   planKanjiSession,
 } from '@/domain/kanjiSession'
-import { availableKanji, visibleCitySigns } from '@/domain/kanjiAvailability'
+import { availableKanji, kanjiOpener, visibleCitySigns } from '@/domain/kanjiAvailability'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
 import { aidOn } from '@/hooks/useReadingAid'
@@ -42,6 +43,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
   const view = useCourseView()
   const kanaScript = scriptOf(script)
   const admin = useAdmin()
+  const { canOpen } = usePaidLock()
   const [plan] = useState(() => {
     if (kanaScript === 'kanji') {
       const available = availableKanji(
@@ -50,6 +52,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
         progress,
         [view.currentUnitId, view.currentLessonId],
         admin,
+        kanjiOpener(srs.items, canOpen),
       )
       if (mode === 'confusable') return planKanjiConfusableSession(srs.items, itemsById, available)
       return planKanjiSession(

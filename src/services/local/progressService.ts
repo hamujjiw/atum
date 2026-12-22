@@ -39,6 +39,7 @@ import {
 import { cpm, letterKey, READ_MAX_MS } from '@/domain/letters'
 import { storyKey } from '@/domain/story'
 import { FIRST_UNIT, ticketId } from '@/domain/city'
+import { accessFor, dailyCapOf } from '@/domain/access'
 import { localDate } from '@/domain/dates'
 import {
   awardKoban,
@@ -66,6 +67,7 @@ import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
 import { activeSrs } from '@/domain/taught'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
+import { accessStore } from '../accessStore'
 import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
 import { store } from './store'
@@ -226,7 +228,12 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   }
   if (newBadges.includes('penakluk-kana')) awards.push(...KANA_AWARDS)
   const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
-  const given = awardKoban(closetNow, awards, today)
+  const given = awardKoban(
+    closetNow,
+    awards,
+    today,
+    dailyCapOf(accessFor(accessStore.get(), state.auth), now),
+  )
   const withKana = grantKanaMasterySet(given.closet, Boolean(badges['penakluk-kana']), now)
   const eventTasks: EventTaskId[] = [...(activity.eventTasks ?? [])]
   if (reachedNow) eventTasks.push('target')

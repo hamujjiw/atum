@@ -12,7 +12,6 @@ import {
   CATALOG,
   catalogEntry,
   CLOSET_VERSION,
-  DAILY_CAP,
   inShop,
   kobanToday,
   priceOf,
@@ -22,6 +21,7 @@ import {
 import { localDate } from '@/domain/dates'
 import { SETS, type SetId } from '@/domain/costume'
 import { eventProgress, isEventRewardSet, visibleEventSets } from '@/domain/seasonalEvent'
+import { useDailyCap } from '@/hooks/useAccess'
 import { useCloset, useKoban } from '@/hooks/useCloset'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useEventSheet } from '@/hooks/useEventSheet'
@@ -146,6 +146,7 @@ export function Wardrobe() {
   const koban = useKoban()
   const [dateNow] = useState(() => localDate(Date.now()))
   const daily = kobanToday(closet, dateNow)
+  const dailyCap = useDailyCap()
   const view = useCourseView()
   const cities = useMemo(
     () => view.cities.filter((city) => city.unlocked).map((city) => city.meta.id),
@@ -312,7 +313,7 @@ export function Wardrobe() {
               <span className={styles.balance} aria-label={t.wardrobe.balance(koban)}>
                 <KobanAmount size={16}>{t.koban.amount(koban)}</KobanAmount>
               </span>
-              <span className={styles.daily}>{t.koban.dailyRow(daily, DAILY_CAP)}</span>
+              <span className={styles.daily}>{t.koban.dailyRow(daily, dailyCap)}</span>
               <div
                 className={styles.stageFrame}
                 onPointerUp={() => {
