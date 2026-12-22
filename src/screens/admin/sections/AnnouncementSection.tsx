@@ -289,7 +289,7 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
             }
           >
             <option value="sendiri">Tulis sendiri</option>
-            <option value="paket">Pengenalan paket (4 halaman, teksnya sudah jadi)</option>
+            <option value="paket">Pengenalan paket (5 halaman, teksnya sudah jadi)</option>
           </select>
         </label>
         {!plan && (

@@ -28,7 +28,7 @@ export default function PaidLocked() {
             copy.months(option.months),
             copy.price(option.price),
           ])}
-          perMonth={copy.perMonth(copy.price(longest.price / longest.months))}
+          was={copy.price(PASS_OPTIONS[0].price * longest.months)}
         />
       )}
       <div className={styles.actions}>

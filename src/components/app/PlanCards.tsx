@@ -28,10 +28,11 @@ export function PlanPerks({
 /** Harga Pass: pilihan terakhir (paling hemat) melebar dan disorot. */
 export function PassPrices({
   prices,
-  perMonth,
+  was,
 }: {
   prices: readonly (readonly string[])[]
-  perMonth: string
+  /** Harga coret: 12 kali Pass 1 bulan. */
+  was: string
 }) {
   return (
     <dl className={styles.prices}>
@@ -39,11 +40,11 @@ export function PassPrices({
         const best = index === prices.length - 1
         return (
           <div key={period} data-best={best || undefined}>
-            <dt>
-              {period}
-              {best && <small>{perMonth}</small>}
-            </dt>
-            <dd>{price}</dd>
+            <dt>{period}</dt>
+            <dd>
+              {best && <s>{was}</s>}
+              {price}
+            </dd>
           </div>
         )
       })}
@@ -58,10 +59,8 @@ export function ManekiPrice({ slots, price }: { slots: string; price: string }) 
       <span className={styles.crown}>
         <Icon name="crown" size={22} />
       </span>
-      <p>
-        <span className={styles.slots}>{slots}</span>
-        <span className={styles.price}>{price}</span>
-      </p>
+      <span className={styles.price}>{price}</span>
+      <span className={styles.slots}>{slots}</span>
     </div>
   )
 }

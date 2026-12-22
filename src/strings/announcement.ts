@@ -24,6 +24,7 @@ const id = {
     note: 'Ada masukan? (opsional)',
     noteFailed: 'Masukanmu belum terkirim. Coba lewat Pengaturan.',
     later: 'Nanti dulu',
+    stillFree: 'Masih gratis, paket belum dibuka',
     hello: {
       title: 'Terima kasih ya, udah nemenin Atum sejauh ini',
       body: 'Atum bertumbuh pelan-pelan bareng 2.600+ akun pembelajar. Setiap kamu balik untuk satu Paw, itu sangat berarti buat kami!',
@@ -36,24 +37,27 @@ const id = {
     },
     pass: {
       title: 'Lanjut terus bareng Atum Pass',
-      body: 'N4 sampai N2 terkunci di versi gratis. Pass ini buka semuanya buat kamu.',
+      body: 'Nanti, N4 sampai N2 dibuka lewat Pass.',
       prices: [
         ['1 bulan', 'Rp19.000'],
         ['3 bulan', 'Rp49.000'],
         ['12 bulan', 'Rp99.000'],
       ],
-      perMonth: '(cuma Rp8.250/bulan)',
-      note: 'Tanpa perpanjang otomatis. Tanggal mulainya pasti kami kabarin dulu.',
+      was: 'Rp228.000',
     },
     maneki: {
       title: 'Maneki: sekali bayar, buka selamanya',
       price: 'Rp49.000',
-      slots: '50 slot pertama',
+      slots: 'Cuma 50 slot',
       perks: [
         'Akses N4 & N3 langsung aktif',
         'Akses N2 begitu rilis',
         'Kostum, lencana, & tag Maneki',
       ],
+    },
+    closing: {
+      title: 'Tertarik sama Maneki?',
+      body: 'Tanggal mulainya pasti kami kabarin dulu.',
     },
   },
 }
@@ -82,6 +86,7 @@ const en: AnnouncementStrings = {
     note: 'Any thoughts? (optional)',
     noteFailed: 'Your note didn’t send. Try again from Settings.',
     later: 'Maybe later',
+    stillFree: 'Still free, plans aren’t open yet',
     hello: {
       title: 'Thank you for coming this far with Atum',
       body: 'Atum has been growing slowly with 2,600+ learner accounts. Every time you come back for one Paw, it really means a lot to us!',
@@ -94,20 +99,23 @@ const en: AnnouncementStrings = {
     },
     pass: {
       title: 'Keep going with Atum Pass',
-      body: 'N4 through N2 are locked on the free plan. Pass unlocks everything for you.',
+      body: 'Later, N4 through N2 will open with Pass.',
       prices: [
         ['1 month', 'Rp19,000'],
         ['3 months', 'Rp49,000'],
         ['12 months', 'Rp99,000'],
       ],
-      perMonth: '(just Rp8,250/month)',
-      note: 'No auto-renewal. We’ll let you know the start date first.',
+      was: 'Rp228,000',
     },
     maneki: {
       title: 'Maneki: pay once, unlock forever',
       price: 'Rp49,000',
-      slots: 'First 50 slots',
+      slots: 'Only 50 slots',
       perks: ['Instant access to N4 & N3', 'N2 access on release', 'Maneki costume, badge, & tag'],
+    },
+    closing: {
+      title: 'Interested in Maneki?',
+      body: 'We’ll let you know the start date first.',
     },
   },
 }

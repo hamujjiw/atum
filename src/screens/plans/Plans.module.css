@@ -105,18 +105,24 @@
 }
 
 .slots {
+  display: flex;
   flex: 1 0 100%;
+  align-items: center;
+  gap: var(--space-3);
   padding-bottom: var(--space-1);
 }
 
 .slotBar {
+  flex: 1;
   height: 8px;
 }
 
 .slots small {
-  display: block;
-  margin-top: var(--space-1);
-  color: var(--color-done-text);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-done-text);
+  color: var(--color-done-soft);
+  white-space: nowrap;
   font-size: var(--type-caption);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-caption-leading);
@@ -191,7 +197,15 @@
   font-weight: var(--type-caption-weight);
 }
 
+.choice s {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+}
+
 .choice strong {
+  text-align: right;
   font-size: var(--type-heading);
   font-weight: var(--font-weight-heavy);
   font-variant-numeric: tabular-nums;
