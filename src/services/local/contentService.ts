@@ -24,8 +24,8 @@ import courseJson from '../../../content/stages.json'
 import itemsJson from '../../../content/items.json'
 import kanaJson from '../../../content/kana.json'
 import signsJson from '../../../content/signs.json'
-import storiesJson from '../../../content/stories.json'
 import chatUnitsJson from '../../../content/chat-units.json'
+import storyTitlesById from 'virtual:atum-story-titles'
 import type { LetterScript } from '@/domain/letters'
 import type { ContentService } from '../types'
 import { contentTranslator, type ContentTranslator, type Dictionary } from './contentLocale'
@@ -40,6 +40,7 @@ export type EnDictBucket =
   | 'tickets'
   | 'chats'
   | 'letters'
+  | 'stories'
   | 'latsol-n5'
   | 'latsol-n4'
   | 'latsol-n3'
@@ -66,6 +67,8 @@ function loadEnDictBucket(bucket: EnDictBucket): Promise<{ default: Dictionary }
       return import('virtual:atum-en-dict/chats')
     case 'letters':
       return import('virtual:atum-en-dict/letters')
+    case 'stories':
+      return import('virtual:atum-en-dict/stories')
     case 'latsol-n5':
       return import('virtual:atum-en-dict/latsol-n5')
     case 'latsol-n4':
@@ -178,10 +181,30 @@ const pawItems = [
   },
 )
 export const kanaTable = kanaJson as unknown as KanaTable
-/** Cerita bergambar per unit (tugas 22). */
-const stories: Story[] = (storiesJson.stories as unknown as Story[]).map((story) =>
-  translator ? translator.story(story) : story,
-)
+/** Judul cerita bergambar unit (tugas 22), tersedia tanpa memuat isi ceritanya. */
+export function storyTitleOf(unitId: string): string | undefined {
+  const title = Object.hasOwn(storyTitlesById, unitId) ? storyTitlesById[unitId] : undefined
+  return title && translateContentText(title)
+}
+
+let stories: Story[] = []
+let loadingStories: Promise<void> | null = null
+
+/** Memuat isi semua cerita; rute cerita menunggunya sebelum tampil, dan `storyOf` membacanya. */
+export function loadStories(): Promise<void> {
+  loadingStories ??= Promise.all([import('../../../content/stories.json'), ensureEnDict('stories')])
+    .then(([content, dictReady]) => {
+      const source = content.default.stories as unknown as Story[]
+      stories = translator && dictReady ? source.map(translator.story) : source
+      // Kamus yang gagal dimuat dicoba lagi saat cerita dibuka berikutnya.
+      if (translator && !dictReady) loadingStories = null
+    })
+    .catch((error: unknown) => {
+      loadingStories = null
+      throw error
+    })
+  return loadingStories
+}
 
 /** Id unit yang punya naskah obrolan (content/chat-units.json). */
 export const chatUnitIds: ReadonlySet<string> = new Set(chatUnitsJson.units)

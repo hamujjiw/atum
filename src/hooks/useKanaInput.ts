@@ -35,6 +35,10 @@ export function useKanaInput(
 ) {
   const internalComposing = useRef(false)
   const composing = options.composingRef ?? internalComposing
+  /** Teks yang sedang dipegang keyboard HP; `held` bila teks itu sudah diubah jadi kana di tengah komposisi. */
+  const composed = useRef('')
+  const held = useRef('')
+  const repeated = useRef('')
   const selection = useRef<{
     input: HTMLInputElement
     start: number
@@ -49,39 +53,81 @@ export function useKanaInput(
     selection.current = null
   })
 
+  const kana = (text: string) => toKana(text, { ...options, katakana })
+
+  /**
+   * Keyboard yang belum tahu komposisinya diputus mengirim ulang huruf yang sudah jadi kana: "de" jadi で, lalu
+   * "desu" datang utuh dan terbaca でdesu. Huruf ulangan itu dibuang.
+   */
+  const withoutRepeat = (raw: string, caret: number) => {
+    const repeat = repeated.current
+    repeated.current = ''
+    const at = caret - composed.current.length
+    return repeat && at >= 0 && raw.startsWith(repeat, at)
+      ? { raw: raw.slice(0, at) + raw.slice(at + repeat.length), caret: caret - repeat.length }
+      : { raw, caret }
+  }
+
   const convert = (input: HTMLInputElement) => {
-    const raw = input.value
-    const kana = (text: string) => toKana(text, { ...options, katakana })
-    selection.current = {
-      input,
-      start: kana(raw.slice(0, input.selectionStart ?? raw.length)).length,
-      end: kana(raw.slice(0, input.selectionEnd ?? raw.length)).length,
-      direction: input.selectionDirection ?? 'none',
+    const { raw, caret } = withoutRepeat(input.value, input.selectionStart ?? input.value.length)
+    const next = kana(raw)
+    // Kursor hanya dipasang ulang kalau teksnya berubah: memindahkannya tanpa perlu membuat sebagian keyboard HP
+    // mengirim ulang huruf yang baru diketik ("d" lalu "de" jadi "dde").
+    if (next !== input.value) {
+      const length = (input.selectionEnd ?? caret) - (input.selectionStart ?? caret)
+      selection.current = {
+        input,
+        start: kana(raw.slice(0, caret)).length,
+        end: kana(raw.slice(0, caret + length)).length,
+        direction: input.selectionDirection ?? 'none',
+      }
     }
-    onChange(kana(raw))
+    onChange(next)
   }
 
   return {
-    onCompositionStart: () => {
-      composing.current = true
-      selection.current = null
-    },
-    onCompositionEnd: (event: CompositionEvent<HTMLInputElement>) => {
-      composing.current = false
-      convert(event.currentTarget)
-    },
-    onBlur: (event: FocusEvent<HTMLInputElement>) => {
-      // Beberapa WebView Android tidak selalu mengirim compositionend saat fokus berpindah; bersihkan statusnya
-      // dan ubah sisa romaji tanpa memanggil setSelectionRange pada kolom yang sudah kehilangan fokus.
+    /** Panggil saat aksara diganti di tengah komposisi; `changed` bila teksnya ikut berubah jadi kana. */
+    interrupt: (changed: boolean) => {
+      if (composing.current && changed) held.current = composed.current
       composing.current = false
       selection.current = null
-      const raw = event.currentTarget.value
-      const next = toKana(raw, { ...options, katakana })
-      if (next !== raw) onChange(next)
     },
-    onChange: (event: ChangeEvent<HTMLInputElement>) => {
-      if (composing.current) onChange(event.currentTarget.value)
-      else convert(event.currentTarget)
+    inputProps: {
+      onCompositionStart: () => {
+        composing.current = true
+        composed.current = ''
+        repeated.current = ''
+        selection.current = null
+      },
+      onCompositionUpdate: (event: CompositionEvent<HTMLInputElement>) => {
+        const data = event.data
+        // Komposisi baru selalu mulai dari satu huruf; yang langsung berisi huruf lama adalah kiriman ulang.
+        if (held.current && data.length > 1 && data.startsWith(held.current))
+          repeated.current = held.current
+        if (data) held.current = ''
+        composed.current = data
+      },
+      onCompositionEnd: (event: CompositionEvent<HTMLInputElement>) => {
+        composing.current = false
+        composed.current = event.data
+        convert(event.currentTarget)
+      },
+      onBlur: (event: FocusEvent<HTMLInputElement>) => {
+        // Beberapa WebView Android tidak selalu mengirim compositionend saat fokus berpindah; bersihkan statusnya
+        // dan ubah sisa romaji tanpa memanggil setSelectionRange pada kolom yang sudah kehilangan fokus.
+        const input = event.currentTarget
+        const { raw } = withoutRepeat(input.value, input.selectionStart ?? input.value.length)
+        const next = kana(raw)
+        if (composing.current && next !== input.value) held.current = composed.current
+        composing.current = false
+        selection.current = null
+        if (next !== input.value) onChange(next)
+      },
+      onChange: (event: ChangeEvent<HTMLInputElement>) => {
+        const native = event.nativeEvent as Partial<InputEvent>
+        if (composing.current || native.isComposing) onChange(event.currentTarget.value)
+        else convert(event.currentTarget)
+      },
     },
   }
 }
@@ -111,13 +157,13 @@ export function useMixedKanaInput(
     fixedScript ?? controlledMode ?? (picked.key === resetKey ? picked.mode : 'hira')
   const katakana = mode === 'kata'
   const preserveKana = !fixedScript
-  const inputProps = useKanaInput(onChange, katakana, { preserveKana, composingRef })
+  const { interrupt, inputProps } = useKanaInput(onChange, katakana, { preserveKana, composingRef })
   const preview = pendingKanaPreview(value, katakana, { preserveKana })
 
   const setMode = (next: KanaScriptMode) => {
     if (fixedScript || next === mode) return
-    composingRef.current = false
     const finalized = toKana(value, { final: true, katakana, preserveKana: true })
+    interrupt(finalized !== value)
     if (finalized !== value) onChange(finalized)
     if (onModeChange) onModeChange(next)
     else setPicked({ key: resetKey, mode: next })

@@ -14,9 +14,9 @@ import { gzipSync } from 'node:zlib'
  * Catatan: setelah memindahkan `bukuPawManifest.json` dan `placement.json` ke impor dinamis, jalur ID
  * berada di sekitar 1.149 KB gzip (batas 1.200 KB). Kamus `content/i18n/en.json` kini dipecah saat build
  * menjadi modul virtual per ember fitur (`virtual:atum-en-dict/*`), sehingga render pertama jalur EN
- * hanya menunggu ember `core` (~149 KB gzip, total ~1.298 KB gzip; ember lain dimuat malas saat rutenya
- * dibuka). Sisa selisih menuju 1.200 KB berasal dari data sinkron `core` (`items.json`, `stories.json`,
- * `signs.json`, `glossary.json`, dan `stages.json`).
+ * hanya menunggu ember `core`; ember lain dimuat malas saat rutenya dibuka. `stories.json` hanya dimuat rute
+ * cerita, dan judulnya dari `virtual:atum-story-titles`. Sisa terbesar adalah data sinkron (`paw-index.json`,
+ * `items.json`, `glossary.json`, dan `stages.json`).
  */
 const BUDGET_ID_KB = 1201
 const BUDGET_EN_KB = 1350

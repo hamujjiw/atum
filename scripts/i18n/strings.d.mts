@@ -5,6 +5,7 @@ export type EnDictBucketName =
   | 'tickets'
   | 'chats'
   | 'letters'
+  | 'stories'
   | 'latsol-n5'
   | 'latsol-n4'
   | 'latsol-n3'
