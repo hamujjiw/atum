@@ -36,6 +36,7 @@ import { useGuestGate } from '@/hooks/useGuestGate'
 import { audioService } from '@/services'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
+import { MemoryHint } from '@/components/exercises/MemoryHint'
 import { StrokeSteps } from '@/components/exercises/StrokeSteps'
 import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
@@ -305,6 +306,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 </div>
               )}
             </dl>
+            <MemoryHint type="kanji" letter={open.jp} />
             <StrokeSteps letter={open.jp} kind="kanji" />
             <Button
               block

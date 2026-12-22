@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from './base.ts'
+import { passMemoryHint } from './helpers'
 import { accountState, seedAccount, type Account } from './accounts.ts'
 import stages from '../../content/stages.json' with { type: 'json' }
 import items from '../../content/items.json' with { type: 'json' }
@@ -359,6 +360,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
     // Soal huruf baru di pelajaran memilih kana yang didengar, tanpa romaji (Batas romaji, Keputusan bagian 1).
     for (const answer of ['ま', 'ね', 'リ']) {
       await page.getByRole('button', { name: 'Oke, sudah kenal', exact: true }).click()
+      await passMemoryHint(page)
       await page
         .getByRole('group', { name: 'Jawabanmu', exact: true })
         .getByRole('button', { name: answer, exact: true })

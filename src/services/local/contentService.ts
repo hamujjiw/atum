@@ -4,6 +4,8 @@ import type {
   ExamContent,
   Item,
   KanaTable,
+  KanaHint,
+  KanjiHint,
   StrokeData,
   UnitContent,
 } from '@/domain/content'
@@ -425,6 +427,14 @@ export const contentService: ContentService = {
         ? await import('../../../content/strokes-kanji.json')
         : await import('../../../content/strokes.json')
     return data.default as StrokeData
+  },
+  async getKanaHints() {
+    const data = await import('../../../content/kana-hints.json')
+    return data.default as unknown as Record<string, KanaHint>
+  },
+  async getKanjiHints() {
+    const data = await import('../../../content/kanji-hints.json')
+    return data.default as unknown as Record<string, KanjiHint>
   },
   async getExam(examId) {
     const loader = examFiles[`../../../content/exams/${examId}.json`]

@@ -569,7 +569,7 @@ test('new learner can skip directly to kana test from /kana without marks lesson
   await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
   await tap(page, 'Belajar kana dulu saja').click()
   await expect(page).toHaveURL(/\/kana$/)
-  await expect(page.getByRole('dialog', { name: 'Gerbang Kana' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Mulai dari kana' })).toBeVisible()
   await tap(page, 'Lewati').click()
   await page.reload()
   await tap(page, 'Sudah hafal? Tes lewati kana').click()

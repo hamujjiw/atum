@@ -11,7 +11,8 @@ interface HintBoxProps {
 }
 
 export function HintBox({ ids, items, fresh }: HintBoxProps) {
-  const list = ids.flatMap((id) => items[id] ?? [])
+  // Huruf yang kartunya sudah tampil tidak diulang: kotaknya hanya berisi huruf itu tanpa keterangan.
+  const list = ids.flatMap((id) => items[id] ?? []).filter((item) => fresh || item.type !== 'kana')
   if (list.length === 0) return null
   const onlyKana = list.every((item) => item.type === 'kana')
   return (

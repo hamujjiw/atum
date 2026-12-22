@@ -37,6 +37,7 @@ import { t } from '@/strings'
 import { KanjiBoard } from './KanjiBoard'
 import { scriptOf, type Script } from './script'
 import { HintText } from '@/components/exercises/HintText'
+import { MemoryHint } from '@/components/exercises/MemoryHint'
 import { StrokeSteps } from '@/components/exercises/StrokeSteps'
 import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
@@ -366,6 +367,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                 </span>
               </span>
             </div>
+            <MemoryHint type="kana" letter={open.kana} />
             {canWrite && (
               <>
                 <StrokeSteps letter={open.kana} kind="kana" />

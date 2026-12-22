@@ -34,6 +34,7 @@ python3 tools/content-generator/build.py   # bangun ulang content/ dari spesifik
 python3 tools/content-generator/jembatan.py   # pemeriksa jembatan: beban per sesi dan unit naik paling banyak 30% (akhir kota ke awal kota berikutnya, dan antar-unit)
 python3 tools/scene-generator/scenes.py src/assets/scene   # gambar ulang latar obrolan kucing
 node tools/scene-generator/shinkansen3d/render.mjs <folder dengan node_modules/three> <keluaran>   # render ulang kereta dan bidikan 3D (three.js lewat Playwright), lalu salin ke src/assets/kota
+node tools/memory-art/build.mjs   # bangun ulang content/kana-hints.json dan content/kanji-hints.json (cara ingat huruf) dari letters.mjs dan kanji.mjs di folder yang sama
 node tools/costume-art/build.mjs [folder]   # bangun ulang gambar 16 set di src/components/ui/setArtData.ts (dan folder/sets.json untuk costume-check)
 node tools/costume-check/check.mjs <sets.json> [folder]   # pemeriksaan otomatis sambungan kostum per frame (PRD Kostum Set 4.7), contoh masukan tools/costume-check/contoh-set.json; set `fill: true` dan `hideArms: true`, markup `head`, `body`, `back` seperti di setArtData.ts
 ```

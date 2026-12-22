@@ -233,3 +233,10 @@ export async function toMap(page: Page) {
   }
   await expect(page).toHaveURL(/\/belajar/)
 }
+
+/** Lewati halaman cara ingat sesudah kartu huruf baru; hanya ada untuk huruf yang petunjuknya sudah termuat. */
+export async function passMemoryHint(page: Page) {
+  await settled(page)
+  if (await page.getByRole('heading', { name: /^(Cara ingat|How to remember)$/ }).isVisible())
+    await page.getByRole('button', { name: /^(Lanjut|Continue)$/ }).click()
+}
