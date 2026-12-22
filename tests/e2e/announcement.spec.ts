@@ -248,7 +248,7 @@ test.describe('popup pengumuman', () => {
     })
 })
 
-test('dashboard: membuat pengumuman dengan pratinjau dua bahasa lalu mematikannya', async ({
+test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu mematikannya', async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 900 })
@@ -267,11 +267,31 @@ test('dashboard: membuat pengumuman dengan pratinjau dua bahasa lalu mematikanny
   await page.getByLabel('Tombol Indonesia').fill('Lihat event')
   await page.getByLabel('Tombol Inggris').fill('See the event')
 
-  await page.getByRole('button', { name: 'Pratinjau Inggris' }).click()
-  await expect(popup(page)).toContainText('Oshogatsu is here')
-  await popup(page).getByRole('button', { name: 'Maybe later' }).click()
+  const preview = page.getByRole('complementary', { name: 'Pratinjau' })
+  await expect(preview).toContainText('Event Oshogatsu mulai')
+  await preview.getByRole('button', { name: 'Inggris' }).click()
+  await expect(preview).toContainText('Oshogatsu is here')
+  await expect(preview.getByRole('button', { name: 'See the event' })).toBeVisible()
   await expect(popup(page)).toHaveCount(0)
   await page.screenshot({ path: testInfo.outputPath('dashboard.png'), fullPage: true })
+
+  // Popup paket: teksnya sudah jadi, jadi hanya tujuan dan tanggal yang diisi.
+  await page.getByRole('combobox', { name: 'Popup' }).selectOption('paket')
+  await expect(page.getByLabel('Judul Indonesia')).toHaveCount(0)
+  await expect(publish).toBeEnabled()
+  await preview.getByRole('button', { name: 'Indonesia' }).click()
+  await page.screenshot({ path: testInfo.outputPath('dashboard-paket.png'), fullPage: true })
+  for (let step = 0; step < 3; step++) await preview.getByRole('button', { name: 'Lanjut' }).click()
+  await expect(preview.getByRole('button', { name: 'Aku tertarik' })).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('dashboard-paket-4.png'), fullPage: true })
+  await preview.getByRole('button', { name: 'Nanti dulu' }).click()
+  await expect(preview).toContainText('Terima kasih ya')
+
+  await page.getByRole('combobox', { name: 'Popup' }).selectOption('sendiri')
+  await page.getByLabel('Judul Indonesia').fill('Event Oshogatsu mulai')
+  await page.getByLabel('Judul Inggris').fill('Oshogatsu is here')
+  await page.getByLabel('Isi Indonesia').fill('Kumpulin 10 cap sampai 15 Januari.')
+  await page.getByLabel('Isi Inggris').fill('Collect 10 stamps by January 15.')
 
   await publish.click()
   await page.getByRole('button', { name: 'Ya, terbitkan' }).click()

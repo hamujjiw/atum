@@ -24,6 +24,7 @@ export function AnnouncementModal({
   onCta,
   onAnswer,
   onNote,
+  inline,
 }: {
   announcement: Announcement
   locale: 'id' | 'en'
@@ -33,6 +34,8 @@ export function AnnouncementModal({
   onAnswer: (index: number) => void
   /** Masukan bebas dari pengenalan paket; tanpa ini (pratinjau admin) tidak dikirim ke mana pun. */
   onNote?: (note: string) => void
+  /** Kartunya saja di tempat, untuk pratinjau langsung di Dashboard admin. */
+  inline?: boolean
 }) {
   const { kind, title, body, cta, options } = announcement
   const p = announcementTexts[locale]
@@ -46,11 +49,13 @@ export function AnnouncementModal({
         onClose={onClose}
         onInterested={onCta}
         onNote={onNote}
+        inline={inline}
       />
     )
   return (
     <Modal
       open={open}
+      inline={inline}
       // Pengumuman penting hanya ditutup lewat tombolnya, bukan Esc atau ketukan di luar.
       onClose={important ? undefined : onClose}
       showClose={false}

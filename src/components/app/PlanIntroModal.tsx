@@ -15,12 +15,14 @@ export function PlanIntroModal({
   onClose,
   onInterested,
   onNote,
+  inline,
 }: {
   locale: 'id' | 'en'
   open: boolean
   onClose: () => void
   onInterested: () => void
   onNote?: (note: string) => void
+  inline?: boolean
 }) {
   const [page, setPage] = useState(0)
   const [note, setNote] = useState('')
@@ -87,6 +89,7 @@ export function PlanIntroModal({
   return (
     <Modal
       open={open}
+      inline={inline}
       // Tanpa onClose: tidak ada tombol X, Esc, atau ketukan di luar; keluarnya hanya di halaman terakhir.
       className={styles.modal}
       title={<span lang={locale}>{current.title}</span>}
