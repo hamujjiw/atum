@@ -28,10 +28,11 @@ const notice = (kind: string, extra: Record<string, unknown> = {}) => ({
 const PLAN = {
   id: {
     titles: [
-      'Makasih ya, udah sejauh ini',
-      'Yuk, melangkah lebih jauh',
-      'Lanjut terus dengan atum Pass',
-      'Maneki: bayar sekali, kebuka selamanya',
+      'Makasih udah ada di sini',
+      'Tenang, yang gratis tetap gratis',
+      'Banyak yang lagi disiapin',
+      'Mau belajar lebih jauh?',
+      'Maneki, sekali bayar selamanya',
     ],
     next: 'Lanjut',
     back: 'Kembali',
@@ -41,10 +42,11 @@ const PLAN = {
   },
   en: {
     titles: [
-      'Thank you for coming this far',
-      'Let’s go even further together',
-      'Keep going with atum Pass',
-      'Maneki: pay once, open forever',
+      'Thank you for being here',
+      'Don’t worry, free stays free',
+      'More is on the way',
+      'Ready to go further?',
+      'Maneki, yours with one payment',
     ],
     next: 'Next',
     back: 'Back',
@@ -195,7 +197,7 @@ test.describe('popup pengumuman', () => {
   })
 
   for (const lang of ['id', 'en'] as const)
-    test(`pengenalan paket: empat halaman muat dan tombol tertarik tercatat (${lang})`, async ({
+    test(`pengenalan paket: lima halaman muat dan tombol tertarik tercatat (${lang})`, async ({
       page,
     }, testInfo) => {
       const server = await signedIn(page, lang)
@@ -227,10 +229,11 @@ test.describe('popup pengumuman', () => {
           await page.screenshot({
             path: testInfo.outputPath(`paket-${size.width}-${index + 1}-${lang}.png`),
           })
-          if (index < 3) await popup(page).getByRole('button', { name: p.next }).click()
+          if (index < p.titles.length - 1)
+            await popup(page).getByRole('button', { name: p.next }).click()
         }
         if (size.width === 360)
-          for (let step = 0; step < 3; step++)
+          for (let step = 0; step < p.titles.length - 1; step++)
             await popup(page).getByRole('button', { name: p.back }).click()
       }
       await popup(page).getByRole('textbox', { name: p.note }).fill('Semoga ada diskon pelajar')

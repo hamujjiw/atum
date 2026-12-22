@@ -54,17 +54,17 @@ const PAGES: { path: string; label: string }[] = [
   { path: '/lemari?tab=toko', label: 'Toko' },
   { path: '/feed-atum', label: 'Feed Atum' },
   { path: '/profil', label: 'Profil' },
-  { path: PLAN_INTRO_PATH, label: 'Pengenalan paket (4 halaman)' },
+  { path: PLAN_INTRO_PATH, label: 'Pengenalan paket (5 halaman)' },
 ]
-/** Judul dan isi untuk Riwayat dan versi aplikasi lama; versi baru menampilkan empat halamannya sendiri. */
+/** Judul dan isi untuk Riwayat dan versi aplikasi lama; versi baru menampilkan lima halamannya sendiri. */
 const planIntroFields = () => {
   const { id, en } = announcementTexts
   return {
     kind: 'info' as const,
     titleId: 'Nanti ada paket berbayar',
     titleEn: 'Paid plans are coming',
-    bodyId: id.plan.why.free,
-    bodyEn: en.plan.why.free,
+    bodyId: id.plan.why.body,
+    bodyEn: en.plan.why.body,
     ctaId: id.plan.interested,
     ctaEn: en.plan.interested,
   }

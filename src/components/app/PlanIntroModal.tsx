@@ -3,10 +3,10 @@ import { Button, Cat, Icon, IconButton, Modal } from '@/components/ui'
 import { announcementTexts } from '@/strings/announcement'
 import styles from './PlanIntroModal.module.css'
 
-const PAGES = 4
+const PAGES = 5
 const NOTE_MAX = 500
 
-/** Pengenalan paket berbayar: terima kasih, alasan, Pass, lalu Maneki dengan tombol tertarik. */
+/** Pengenalan paket berbayar: terima kasih, yang tetap gratis, alasan, Pass, lalu Maneki dengan tombol tertarik. */
 export function PlanIntroModal({
   locale,
   open,
@@ -50,13 +50,13 @@ export function PlanIntroModal({
 
   const pages: { title: string; content: ReactNode }[] = [
     { title: p.hello.title, content: <p>{p.hello.body}</p> },
+    { title: p.free.title, content: list(p.free.list) },
     {
       title: p.why.title,
       content: (
         <>
-          <p className={styles.free}>{p.why.free}</p>
+          {list(p.why.list)}
           <p>{p.why.body}</p>
-          {list(p.why.reasons)}
         </>
       ),
     },
@@ -65,18 +65,6 @@ export function PlanIntroModal({
       content: (
         <>
           <p>{p.pass.body}</p>
-          <ul className={styles.levels}>
-            <li data-free="">
-              <Icon name="check" size={16} />
-              <span aria-hidden="true">Kana, Fukuoka</span>
-              <span className="sr-only">{p.pass.open}</span>
-            </li>
-            <li>
-              <Icon name="lock" size={16} />
-              <span aria-hidden="true">N4, N3, N2</span>
-              <span className="sr-only">{p.pass.locked}</span>
-            </li>
-          </ul>
           <dl className={styles.prices}>
             {p.pass.prices.map(([period, price], index) => (
               <div key={period}>
@@ -127,7 +115,7 @@ export function PlanIntroModal({
         <Cat
           mood="cheer"
           mascot={last ? 'mochi' : undefined}
-          size={page === 0 ? 144 : 64}
+          size={page === 0 ? 144 : last ? 80 : 104}
           label=""
         />
       }

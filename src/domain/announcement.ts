@@ -17,7 +17,7 @@ export const ANNOUNCEMENT_BODY_MAX = 160
 export const ANNOUNCEMENT_CTA_MAX = 24
 export const ANNOUNCEMENT_OPTIONS_MAX = 4
 
-/** Tombol dengan tujuan ini menampilkan pengenalan paket empat halaman, bukan membuka rute. */
+/** Tombol dengan tujuan ini menampilkan pengenalan paket lima halaman, bukan membuka rute. */
 export const PLAN_INTRO_PATH = '/paket'
 
 export interface Bilingual {
