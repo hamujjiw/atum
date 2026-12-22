@@ -34,6 +34,68 @@ const files = (dir) =>
         : [],
   )
 
+// Kata berhuruf は/へ yang tidak ada di glosarium (kata Kotoba N3, kata Paw, dan bentuk kata kerjanya): tanpa ini
+// suara pelan memenggalnya di は/へ lalu menulis partikel (おはよう jadi お、わ、よう).
+const HA_HE_FORMS = [
+  'はねました',
+  'はりました',
+  'はらいました',
+  'しはらいました',
+  'はしりました',
+  'はしります',
+  'はやります',
+  'はぶきます',
+  'はげまして',
+  'はなれて',
+  'はなれる',
+  'はからない',
+  'はかって',
+  'もはやい',
+  'はなやか',
+  'はこばせました',
+  'はらわない',
+  'はらって',
+  'へらして',
+  'へらします',
+  'へりました',
+  'へんきん',
+  'へんぴんしました',
+  'はいけんしました',
+  'このはこ',
+  'そのはこ',
+  'ふるいはし',
+  'きれいなはな',
+  'にはこを',
+  'みせがわ',
+  'ひはんした',
+  'だらしない',
+]
+const slowWords = new Set(HA_HE_FORMS)
+const collectWords = (value) => {
+  if (Array.isArray(value)) value.forEach(collectWords)
+  else if (value && typeof value === 'object')
+    for (const [field, inner] of Object.entries(value)) {
+      if (typeof inner !== 'string') collectWords(inner)
+      else if (
+        /^(jp|kana|audioText)$/.test(field) &&
+        /^[ぁ-ゖー]{2,7}$/.test(inner) &&
+        /[はへ]/.test(inner) &&
+        !/[はへ]$/.test(inner) &&
+        // Kata pendek berawalan は/へ (はし, はく) bentrok dengan partikel + kata lain (は・しごと).
+        !/^[はへ].{0,2}$/.test(inner) &&
+        !/[でにとの]は/.test(inner)
+      )
+        slowWords.add(inner)
+    }
+}
+for (const file of readdirSync('content'))
+  if (/^(items|kotoba-n3|paw-\d+)\.json$/.test(file))
+    collectWords(JSON.parse(readFileSync(join('content', file), 'utf8')))
+const slowGlossary = new Map([
+  ...[...slowWords].map((word) => [word, { romaji: '', meaning: '' }]),
+  ...speechGlossary,
+])
+
 const texts = new Map()
 const recorded = JSON.parse(readFileSync('src/assets/voice/index.json', 'utf8')).clips
 const KANJI_OR_DIGIT = /[一-鿿々0-9]/
@@ -93,7 +155,7 @@ const add = (text, slow, pack, fallback, city) => {
   // Kanji dibacakan dari bacaan kananya supaya mesin suara tidak salah baca (日 bisa ひ atau にち).
   // Versi pelan selalu dibuat, juga untuk kata utuh yang tidak perlu dipenggal: tombol kura-kura
   // tidak boleh jatuh ke suara bawaan browser.
-  const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
+  const paced = slow ? slowSpeechText(clean, slowGlossary) : clean
   const reading = slow ? kanaOf(paced) : withPauses(kanaOf(paced))
   const entry = { key, text: reading, slow, pack }
   markCity(entry, city)
