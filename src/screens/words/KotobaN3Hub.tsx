@@ -7,8 +7,9 @@ import {
   kotobaN3ThemeLearned,
   type KotobaN3Category,
 } from '@/domain/kotobaN3'
-import { canAccessKotobaN3, KOTOBA_N3_PAW } from '@/domain/kotobaN3Gate'
+import { canAccessKotobaN3 } from '@/domain/kotobaN3Gate'
 import { usePaidLock } from '@/hooks/useAccess'
+import { useAskLock } from '@/hooks/useAskLock'
 import { useAsync } from '@/hooks/useAsync'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { useLearnedView } from '@/hooks/useAdmin'
@@ -32,7 +33,8 @@ export function KotobaN3Hub() {
   const { srs } = useLearnedView()
   const [filter, setFilter] = useState<Filter>('all')
   const unlocked = canAccessKotobaN3(openCities)
-  const paid = !usePaidLock().canOpen(KOTOBA_N3_PAW)
+  const paid = !usePaidLock().canOpenPath('/kata/n3')
+  useAskLock(true)
   const content = useAsync(
     () => (unlocked && !paid ? loadKotobaN3() : Promise.resolve(null)),
     [unlocked, paid],

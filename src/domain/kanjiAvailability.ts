@@ -1,8 +1,9 @@
 import { HIDDEN_CITIES } from './city'
 import type { CitySign, Course, Item } from './content'
 import { pawEvidence } from './paw01'
-import { isPawId, pawCityOf } from './pawMap'
+import { isPawId, kobePaws, pawCityOf } from './pawMap'
 import type { ProgressDoc } from './progressModel'
+import type { SrsItem } from './srs'
 
 /** Kota pemilik papan stasiun/tempat yang kanjinya sudah dikenal di level sebelumnya. */
 const SIGN_CITIES: Readonly<Record<string, string>> = {
@@ -13,9 +14,10 @@ const SIGN_CITIES: Readonly<Record<string, string>> = {
   青葉城: 'sendai',
 }
 
+const pawId = (paw: number) => `paw-${String(paw).padStart(2, '0')}`
+
 /** Kota peta Paw pemilik Paw sebuah kanji. */
-export const kanjiPawCity = (paw: number): string | null =>
-  pawCityOf(`paw-${String(paw).padStart(2, '0')}`)
+export const kanjiPawCity = (paw: number): string | null => pawCityOf(pawId(paw))
 
 /** Apakah kanji sudah rilis untuk pengguna ini (kanji kota tersembunyi hanya terbuka untuk admin). */
 export const isKanjiReleased = (item: Pick<Item, 'paw'>, admin = false): boolean =>
@@ -38,12 +40,22 @@ export function visibleCitySigns(
   })
 }
 
+/** Paw pemilik kanji. Kanji kurikulum lama tanpa Paw tampil di rak Kobe, jadi ikut Paw terakhirnya. */
+export const kanjiPawId = (item: Pick<Item, 'paw'>): string =>
+  item.paw === undefined ? kobePaws.at(-1)!.id : pawId(item.paw)
+
+/** Kanji Paw yang butuh paket ikut terkunci, kecuali yang sudah dipelajari: itu tetap bisa diulang. */
+export const kanjiOpener =
+  (items: Record<string, SrsItem>, canOpen: (pawId: string) => boolean) => (item: Item) =>
+    item.id in items || canOpen(kanjiPawId(item))
+
 export function availableKanji(
   kanji: Item[],
   course: Course,
   progress: ProgressDoc,
   currentIds: (string | null)[],
   admin = false,
+  canOpen: (item: Item) => boolean = () => true,
 ): Set<string> {
   const units = course.stages.flatMap((stage) => stage.units)
   const shipped = new Set(
@@ -63,9 +75,9 @@ export function availableKanji(
           HIDDEN_CITIES.includes(kanjiPawCity(item.paw) ?? '')
         )
           return false
-        if (item.paw === undefined) return false
-        const id = `paw-${String(item.paw).padStart(2, '0')}`
-        const next = `paw-${String(item.paw + 1).padStart(2, '0')}`
+        if (item.paw === undefined || !canOpen(item)) return false
+        const id = pawId(item.paw)
+        const next = pawId(item.paw + 1)
         return !shipped.has(id) || completed(id) || currentIds.includes(next)
       })
       .map((item) => item.id),

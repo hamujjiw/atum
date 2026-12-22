@@ -2,11 +2,15 @@ import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { Button, Icon, IconButton, Jp } from '@/components/ui'
 import { loadBukuPawManifestById, type BukuPawVocabItem } from '@/domain/bukuPaw'
+import { isPaidPath } from '@/domain/access'
 import { citiesOf, HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { pawCityOf } from '@/domain/pawMap'
 import { isOneMora, moraLetter } from '@/domain/voice'
+import { usePaidLock } from '@/hooks/useAccess'
+import { useAskLock } from '@/hooks/useAskLock'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAsync } from '@/hooks/useAsync'
+import PaidLocked from '@/screens/plans/PaidLocked'
 import { audioService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { localeService, type Locale } from '@/services/local/localeService'
@@ -22,19 +26,22 @@ const wordAudio = (word: BukuPawVocabItem) =>
     : { text: word.jp }
 
 /**
- * Halaman dengar publik `/dengar/:pawId` (terbuka tanpa akun):
+ * Halaman dengar publik `/dengar/:pawId` (terbuka tanpa akun; Paw di luar yang gratis mengikuti kunci paket):
  * diakses lewat pindai kode QR di Buku Paw berbahasa Indonesia. Tampil dalam bahasa Indonesia
  * kecuali pengunjung sudah memilih bahasa Inggris di aplikasi, dan memutar klip audio yang tersedia
  * lewat `audioService` (otomatis memakai suara perangkat bila kalimat belum memiliki klip rekaman).
  */
 export function ListenBookScreen() {
   const { pawId } = useParams()
-  const { hash } = useLocation()
+  const { hash, pathname } = useLocation()
+  const paid = !usePaidLock().canOpenPath(pathname)
+  useAskLock(isPaidPath(course, pathname))
   const admin = useAdmin()
   const cityId = pawId ? pawCityOf(pawId) : null
   const level = cityId ? (citiesOf(course).find((c) => c.id === cityId)?.jlptLevel ?? '') : ''
-  const blocked =
+  const unreleased =
     cityId !== null && (isUpcomingLevel(level) || (!admin && HIDDEN_CITIES.includes(cityId)))
+  const blocked = paid || unreleased
   const loaded = useAsync(
     () => (!pawId || blocked ? Promise.resolve(null) : loadBukuPawManifestById(pawId)),
     [pawId, blocked],
@@ -78,6 +85,8 @@ export function ListenBookScreen() {
     const target = document.getElementById(hash.slice(1))
     target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [hash, pawId, entry])
+
+  if (paid) return <PaidLocked />
 
   if (loaded.status === 'loading') {
     return (

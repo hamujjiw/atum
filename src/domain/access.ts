@@ -114,8 +114,21 @@ interface Material {
 
 const ids = (paws: readonly { id: string }[]) => paws.map((paw) => paw.id)
 
+const decoded = (part: string) => {
+  try {
+    return decodeURIComponent(part)
+  } catch {
+    return part
+  }
+}
+
+/** Kota N3 yang sudah rilis: semua Paw-nya menjadi syarat paket Kotoba N3. */
+const N3_CITIES = ['osaka', 'kyoto', 'nagoya'] as const
+
 function materialOf(course: Course, pathname: string): Material {
-  const [root = '', first = '', second = ''] = pathname.split('/').filter(Boolean)
+  // Router mencocokkan alamat tanpa membedakan huruf besar dan sesudah %xx dibaca, jadi di sini juga.
+  const [path = '', first = '', second = ''] = pathname.split('/').filter(Boolean).map(decoded)
+  const root = path.toLowerCase()
   const none = { paws: [], owned: [] }
   const cityMaterial = (city: string, owned: string[]) =>
     isPawMapCity(city) ? { paws: ids(pawsOfCity(city)), owned } : none
@@ -131,12 +144,15 @@ function materialOf(course: Course, pathname: string): Material {
     }
     return none
   }
+  if (root === 'dengar') return { paws: isPawId(first) ? [first] : [], owned: [] }
+  if ((root === 'kata' || root === 'latihan-kata') && first.toLowerCase() === 'n3')
+    return { paws: N3_CITIES.flatMap((city) => ids(pawsOfCity(city))), owned: [] }
   if (root === 'tiket') return { paws: ids(pawsOfCity(first).slice(0, 1)), owned: [] }
 
   const stageId =
     root === 'ujian-tahap' || root === 'lompat-tahap'
       ? Number(first)
-      : root === 'ujian' && first === 'latihan'
+      : root === 'ujian' && first.toLowerCase() === 'latihan'
         ? Number(second)
         : null
   if (stageId === null) return none

@@ -6,6 +6,11 @@ import { CURRICULUM_VERSION, emptyProgress } from '../../src/domain/progressMode
 import { accountState, passedKana, seedAccount } from './accounts.ts'
 import { FAKE_SUPABASE, fakeSupabase } from './fakeSupabase.ts'
 import { expectNoHorizontalScroll, toMap } from './helpers.ts'
+import stagesJson from '../../content/stages.json' with { type: 'json' }
+import { canOpenPath, isPaidPath } from '../../src/domain/access.ts'
+import type { Course } from '../../src/domain/content.ts'
+import { pawCourse } from '../../src/domain/pawCourse.ts'
+import { visiblePawWordSections } from '../../src/domain/pawWords.ts'
 
 const RINA = {
   id: '11111111-1111-4111-8111-111111111111',
@@ -47,7 +52,7 @@ const lesson = (page: Page) =>
 async function signedIn(
   page: Page,
   access: Record<string, unknown> | undefined,
-  { done = range(1, 24), city = 'hiroshima', admin = false } = {},
+  { done = range(1, 24), city = 'hiroshima', admin = false, steps = [] as string[] } = {},
 ) {
   await page.setViewportSize({ width: 375, height: 660 })
   const server = await fakeSupabase(page, [{ ...RINA }])
@@ -74,7 +79,7 @@ async function signedIn(
       music: false,
       tourSeen: true,
       city,
-      arrivals: ['fukuoka', 'hiroshima', 'okayama'],
+      arrivals: ['fukuoka', 'hiroshima', 'okayama', 'kobe', 'osaka'],
     },
     stats: { xpTotal: 250, lessonsCompleted: 0, streakCurrent: 0, streakLongest: 2 },
     history: {},
@@ -83,7 +88,20 @@ async function signedIn(
   })
   server.seed('progress', {
     user_id: RINA.id,
-    lessons: markPawsCompleted({}, done, Date.now() - 10 * DAY),
+    lessons: {
+      ...markPawsCompleted({}, done, Date.now() - 10 * DAY),
+      ...Object.fromEntries(
+        steps.map((step) => [
+          step,
+          {
+            completedAt: Date.now() - 10 * DAY,
+            bestAccuracy: 1,
+            timesCompleted: 1,
+            sessionsDone: 9,
+          },
+        ]),
+      ),
+    },
     units: {},
     placement: { kana: passedKana() },
     guest_lesson_used: false,
@@ -161,6 +179,75 @@ test('aturan: tes penempatan tidak menandai Paw terkunci sebagai selesai', () =>
   const capped = capPlacement(osaka, check(rights()))
   expect(capped.startUnit).toBe('paw-25')
   expect(capped.skippedUnitIds).toEqual(allMapPaws.slice(0, 24).map(({ id }) => id))
+})
+
+test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', () => {
+  const course = stagesJson as unknown as Course
+  const open = (path: string, access: unknown, done: string[] = []) =>
+    canOpenPath(course, path, {
+      access: parseAccess(access),
+      progress: { ...emptyProgress(), lessons: markPawsCompleted({}, done, 1) },
+      now: Date.now(),
+      admin: false,
+    })
+  const early = rights({ createdAt: EARLY })
+  const expired = rights({ plans: [plan('pass', -40, -1)] })
+  // Router menerima huruf besar dan karakter tersandi, jadi penjaganya juga.
+  const hiroshima = [
+    '/dengar/paw-26',
+    '/pelajaran/paw-26',
+    '/PELAJARAN/paw-26',
+    '/pelajaran/paw%2D26',
+    '/%70elajaran/paw-26/',
+    '/ujian/Latihan/2001',
+    '/ujian/latihan/%202001',
+  ]
+  const n3 = ['/kata/n3', '/Kata/N3/tema', '/latihan-kata/n3', '/latihan-kata/n3/tema']
+  for (const path of [...hiroshima, ...n3]) {
+    expect(isPaidPath(course, path), path).toBe(true)
+    expect(open(path, null), path).toBe(true)
+    expect(open(path, rights({ lockAt: null })), path).toBe(true)
+    expect(open(path, rights()), path).toBe(false)
+    expect(open(path, rights({ createdAt: null })), path).toBe(false)
+    expect(open(path, early), path).toBe(hiroshima.includes(path))
+    for (const kind of ['pass', 'maneki', 'maneki-donatur'])
+      expect(open(path, rights({ plans: [plan(kind, -5, 25)] })), path).toBe(true)
+  }
+  for (const path of [
+    '/dengar/paw-24',
+    '/dengar/lain',
+    '/kata',
+    '/latihan-kata',
+    '/ulangan/sesi',
+  ]) {
+    expect(isPaidPath(course, path), path).toBe(false)
+    expect(open(path, rights()), path).toBe(true)
+  }
+  expect(open('/dengar/paw-26', expired, [paw(26)])).toBe(true)
+  // Kotoba N3 paket utuh: lulus satu Paw N3 belum memilikinya.
+  expect(open('/kata/n3', expired, range(1, 97))).toBe(false)
+  expect(open('/kata/n3', expired, range(97, 168))).toBe(true)
+})
+
+test('aturan: tab Kata menyembunyikan kata Paw berbayar yang belum dikenalkan', () => {
+  const progress = { ...emptyProgress(), lessons: markPawsCompleted({}, range(1, 24), 1) }
+  const none = () => false
+  const free = visiblePawWordSections(progress, none, 'hiroshima', true)
+  expect(free.shown).toHaveLength(24)
+  expect(free.paid).toEqual([])
+  expect(visiblePawWordSections(progress, none, 'hiroshima', true, () => true)).toEqual(free)
+  const locked = visiblePawWordSections(progress, none, 'hiroshima', true, () => false)
+  expect(locked).toEqual({ shown: [], hidden: 0, paid: range(25, 48) })
+  const known = free.shown[2]!.words[0]!
+  const partly = visiblePawWordSections(
+    progress,
+    (id) => id === known.id,
+    'hiroshima',
+    false,
+    () => false,
+  )
+  expect(partly.shown.map(({ pawId, words }) => [pawId, words])).toEqual([[paw(27), [known]]])
+  expect(partly.paid).toHaveLength(23)
 })
 
 test.describe('kunci paket', () => {
@@ -286,6 +373,212 @@ test.describe('kunci paket', () => {
     await expect(lesson(page)).toBeVisible()
     await expectLocked(page, '/pelajaran/paw-25')
   })
+
+  const city = (page: Page, name: string) => page.getByRole('radio', { name, exact: true })
+  const more = (page: Page) => page.getByRole('button', { name: /^Lihat 24 Paw berikutnya$/ })
+  const patternOf = (number: number) =>
+    Object.values(pawCourse.find((entry) => entry.id === paw(number))!.patterns!)[0]!.title
+  const patternRow = (page: Page, number: number) =>
+    page
+      .locator(`section[aria-labelledby="pat-${paw(number)}"]`)
+      .getByRole('button')
+      .filter({ hasText: patternOf(number) })
+      .first()
+  const kanjiBoard = async (page: Page, name: string) => {
+    await page.goto('/kana')
+    await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+    await city(page, name).click()
+  }
+  const kanjiCell = (page: Page, number: number) =>
+    page
+      .getByRole('heading', { level: 2, name: `Paw ${number}`, exact: true })
+      .locator('xpath=..')
+      .getByRole('button')
+      .first()
+
+  for (const [name, access] of [
+    ['migrasi belum jalan', undefined],
+    ['kunci mati', rights({ lockAt: null })],
+    ['akun lama', rights({ createdAt: EARLY })],
+    ['Pass aktif', rights({ plans: [plan('pass', -5, 25)] })],
+    ['Maneki', rights({ plans: [plan('maneki', -5, null)] })],
+  ] as const)
+    test(`${name}: kata, pola, kanji, dan halaman dengar Hiroshima terbuka`, async ({ page }) => {
+      await signedIn(page, access)
+      await page.goto('/kata')
+      await city(page, 'Hiroshima').click()
+      await expect(page.getByRole('heading', { level: 2, name: /^Paw 25: / })).toBeVisible()
+      await page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ }).click()
+      await expect(page.getByRole('heading', { level: 2, name: /^Paw 48: / })).toBeVisible()
+      await expect(page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ })).toHaveCount(0)
+
+      await page.goto('/ulangan?bagian=pola')
+      await city(page, 'Hiroshima').click()
+      await page.getByRole('radio', { name: 'Semua', exact: true }).click()
+      await patternRow(page, 25).click()
+      await expect(page.getByRole('dialog').getByText('Contoh kalimat')).toBeVisible()
+
+      await kanjiBoard(page, 'Hiroshima')
+      await expect(page.getByRole('button', { name: /^Pelajari \d+ kanji/ })).toBeVisible()
+      await kanjiCell(page, 25).click()
+      await expect(page.getByRole('dialog').getByText('Dipakai di')).toBeVisible()
+
+      await page.goto('/dengar/paw-26')
+      await expect(page.locator('#kosakata')).toBeVisible()
+    })
+
+  test('akun baru: kata, pola, kanji, halaman dengar, dan alamat bersandi ikut terkunci', async ({
+    page,
+  }) => {
+    await signedIn(page, rights())
+    await page.goto('/kata')
+    await city(page, 'Hiroshima').click()
+    await expect(page.getByRole('heading', { level: 2, name: /^Paw \d+: / })).toHaveCount(0)
+    await more(page).click()
+    await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
+    await expect(locked(page)).toBeVisible()
+
+    await page.goto('/ulangan?bagian=pola')
+    await city(page, 'Hiroshima').click()
+    await page.getByRole('radio', { name: 'Semua', exact: true }).click()
+    await patternRow(page, 25).click()
+    await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
+    await expect(locked(page)).toBeVisible()
+    await page.goto('/ulangan?bagian=pola')
+    await city(page, 'Hiroshima').click()
+    await page.getByRole('searchbox').fill('paw 26')
+    await patternRow(page, 26).click()
+    await expect(locked(page)).toBeVisible()
+
+    await kanjiBoard(page, 'Hiroshima')
+    await expect(page.getByRole('button', { name: /^Pelajari \d+ kanji/ })).toHaveCount(0)
+    await kanjiCell(page, 25).click()
+    await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
+    await expect(locked(page)).toBeVisible()
+
+    for (const path of ['/dengar/paw-26', '/PELAJARAN/paw-26', '/pelajaran/paw%2D26'])
+      await expectLocked(page, path)
+    await page.goto('/dengar/paw-24')
+    await expect(page.locator('#kosakata')).toBeVisible()
+  })
+
+  test('akun baru: yang sudah dipelajari tetap terbuka dan bisa diulang', async ({ page }) => {
+    await signedIn(page, rights())
+    await page.goto('/kata')
+    await city(page, 'Fukuoka').click()
+    await expect(page.getByRole('heading', { level: 2, name: /^Paw 24: / })).toBeVisible()
+    await kanjiBoard(page, 'Fukuoka')
+    await kanjiCell(page, 24).click()
+    await expect(page.getByRole('dialog').getByText('Dipakai di')).toBeVisible()
+    for (const path of [
+      '/ulangan/sesi',
+      '/ulangan/sesi?jenis=weak',
+      '/latihan-kata',
+      '/latihan-kana/kanji',
+      '/latihan-kana/kanji/mirip',
+    ])
+      await expectOpen(page, path)
+    await page.goto('/ulangan/kilat')
+    await expect(page.getByRole('button', { name: /^Mulai/ })).toBeVisible()
+  })
+
+  test('Pass habis: isi jari yang sudah dikerjakan tetap ada, sisanya terkunci', async ({
+    page,
+  }) => {
+    await signedIn(page, rights({ plans: [plan('pass', -40, -1)] }), {
+      done: range(1, 30),
+      steps: [`${paw(31)}:one`],
+    })
+    await page.goto('/kata')
+    await city(page, 'Hiroshima').click()
+    const known = page.getByRole('heading', { level: 2, name: /^Paw 31: / }).locator('xpath=..')
+    await expect(known.getByRole('button').first()).toBeVisible()
+    await expect(known.getByRole('button', { name: /Belum dikenalkan$/ })).toHaveCount(0)
+    await expect(page.getByRole('heading', { level: 2, name: /^Paw 32: / })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Lihat 17 Paw berikutnya' })).toBeVisible()
+
+    await page.goto('/ulangan?bagian=pola')
+    await city(page, 'Hiroshima').click()
+    await patternRow(page, 31).click()
+    await expect(page.getByRole('dialog').getByText('Contoh kalimat')).toBeVisible()
+    await expectLocked(page, '/pelajaran/paw-31')
+    await expectOpen(page, '/ulangan/sesi')
+    await page.goto('/dengar/paw-30')
+    await expect(page.locator('#kosakata')).toBeVisible()
+    await expectLocked(page, '/dengar/paw-31')
+  })
+
+  test('Kotoba N3: satu Paw N3 yang lulus tidak membuka seluruh paketnya sesudah Pass habis', async ({
+    page,
+  }) => {
+    const server = await signedIn(page, rights({ plans: [plan('pass', -40, -1)] }), {
+      done: range(1, 97),
+      city: 'osaka',
+    })
+    for (const path of ['/kata/n3', '/kata/n3/penghubung', '/latihan-kata/n3'])
+      await expectLocked(page, path)
+    server.setAccess(rights({ plans: [plan('maneki', -5, null)] }))
+    await page.goto('/belajar')
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('atum:akses')))
+      .toContain('maneki')
+    await page.goto('/kata/n3')
+    await expect(page.getByRole('heading', { level: 1, name: 'Kotoba N3' })).toBeVisible()
+    await expect(locked(page)).toHaveCount(0)
+  })
+
+  test('halaman dengar tanpa akun: pengaturan kunci ditanya hanya untuk Paw berbayar', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 660 })
+    const server = await fakeSupabase(page, [])
+    await page.goto('/dengar/paw-24')
+    await expect(page.locator('#kosakata')).toBeVisible()
+    expect(server.requests).not.toContain('rpc/access_public')
+    server.setAccess(rights({ lockAt: null }))
+    await page.goto('/dengar/paw-26')
+    await expect(page.locator('#kosakata')).toBeVisible()
+    await expect.poll(() => server.requests).toContain('rpc/access_public')
+    server.setAccess(rights({ shop: true }))
+    await expectLocked(page, '/dengar/paw-26')
+    await expect(page.getByRole('button', { name: 'Lihat paket' })).toBeVisible()
+    await page.getByRole('button', { name: 'Masuk ke akunku' }).click()
+    await expect(page).toHaveURL(/\/masuk\?dari=%2Fdengar%2Fpaw-26$/)
+  })
+
+  for (const lang of ['id', 'en'] as const)
+    test(`tab dengan materi terkunci di 375 x 660 (${lang})`, async ({ page }, testInfo) => {
+      await signedIn(page, rights())
+      if (lang === 'en') await page.evaluate(() => localStorage.setItem('atum:lang', 'en'))
+      const shot = async (name: string) => {
+        await expectNoHorizontalScroll(page)
+        await page.waitForTimeout(400)
+        await page.screenshot({ path: testInfo.outputPath(`${name}-${lang}.png`) })
+      }
+      await page.goto('/kata')
+      await city(page, 'Hiroshima').click()
+      const button = page.getByRole('button', { name: /24 Paws?( berikutnya)?$/ })
+      await expect(button).toBeVisible()
+      await shot('kata')
+      const center = (target: ReturnType<Page['locator']>) =>
+        target.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+      await center(button)
+      await shot('kata-tombol')
+      await page.goto('/ulangan?bagian=pola')
+      await city(page, 'Hiroshima').click()
+      await page.getByRole('radio', { name: lang === 'id' ? 'Semua' : 'All', exact: true }).click()
+      await center(patternRow(page, 25))
+      await shot('pola')
+      await kanjiBoard(page, 'Hiroshima')
+      await center(kanjiCell(page, 25))
+      await shot('kanji')
+      await kanjiCell(page, 25).click()
+      await expect(page).toHaveURL(/paw-25$/)
+      await shot('kanji-diketuk')
+      await page.goto('/dengar/paw-26')
+      await expect(page.getByRole('button', { name: /map|peta/ })).toBeVisible()
+      await shot('dengar')
+    })
 
   test('tamu: pengaturan kunci ditanya sekali saat membuka Paw berbayar', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 660 })

@@ -28,15 +28,19 @@ export function useDailyCap(): number {
 
 /** Aturan kunci paket untuk peta dan penjaga rute. Waktunya dibekukan saat layar dibuka. */
 export function usePaidLock() {
-  const access = useAccess()
-  const { progress } = useAppState()
+  const own = useAccess()
+  const { auth, progress } = useAppState()
   const admin = useAdmin()
   const [now] = useState(() => Date.now())
+  // Pengunjung tanpa akun (halaman dengar) mengikuti pengaturan umum, sama dengan tamu.
+  const general = auth.status === 'signedOut' ? accessStore.get()?.access : undefined
   return useMemo(() => {
+    const access = general ? { ...general, createdAt: null, plans: [] } : own
     const check: AccessCheck = { access, progress, now, admin }
     return {
+      access,
       canOpen: (pawId: string) => canOpenPaw(pawId, check),
       canOpenPath: (pathname: string) => canOpenPath(course, pathname, check),
     }
-  }, [access, progress, now, admin])
+  }, [general, own, progress, now, admin])
 }
