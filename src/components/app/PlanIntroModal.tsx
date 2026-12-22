@@ -40,6 +40,13 @@ export function PlanIntroModal({
     then()
   }
 
+  const stillFree = (
+    <p className={styles.free}>
+      <Icon name="heart" size={20} />
+      <span>{p.stillFree}</span>
+    </p>
+  )
+
   const pages: { title: string; content: ReactNode }[] = [
     { title: p.hello.title, content: <p>{p.hello.body}</p> },
     {
@@ -59,6 +66,7 @@ export function PlanIntroModal({
       title: p.pass.title,
       content: (
         <>
+          {stillFree}
           <p>{p.pass.body}</p>
           <PassPrices prices={p.pass.prices} perMonth={p.pass.perMonth} />
           <p className={styles.note}>{p.pass.note}</p>
@@ -69,6 +77,7 @@ export function PlanIntroModal({
       title: p.maneki.title,
       content: (
         <>
+          {stillFree}
           <ManekiPrice slots={p.maneki.slots} price={p.maneki.price} />
           <PlanPerks items={p.maneki.perks} icons={['book', 'star', 'hanger']} gold />
           <textarea

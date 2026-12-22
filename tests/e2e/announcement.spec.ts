@@ -37,6 +37,7 @@ const PLAN = {
     back: 'Kembali',
     interested: 'Aku tertarik',
     note: 'Ada masukan? (opsional)',
+    stillFree: 'Sekarang semuanya masih gratis, paket belum dibuka.',
     noted: 'Siap, kamu dikabarin pas Maneki dibuka.',
   },
   en: {
@@ -50,6 +51,7 @@ const PLAN = {
     back: 'Back',
     interested: 'I’m interested',
     note: 'Any thoughts? (optional)',
+    stillFree: 'Everything is still free for now. Plans aren’t open yet.',
     noted: 'Got it, we’ll tell you when Maneki opens.',
   },
 }
@@ -216,6 +218,7 @@ test.describe('popup pengumuman', () => {
         await page.setViewportSize(size)
         for (const [index, title] of p.titles.entries()) {
           await expect(popup(page).getByRole('heading', { name: title })).toBeVisible()
+          await expect(popup(page).getByText(p.stillFree)).toHaveCount(index >= 2 ? 1 : 0)
           const fits = await popup(page).evaluate(
             (node) =>
               node.scrollHeight <= node.clientHeight + 1 &&

@@ -24,6 +24,7 @@ const id = {
     note: 'Ada masukan? (opsional)',
     noteFailed: 'Masukanmu belum terkirim. Coba lewat Pengaturan.',
     later: 'Nanti dulu',
+    stillFree: 'Sekarang semuanya masih gratis, paket belum dibuka.',
     hello: {
       title: 'Terima kasih ya, udah nemenin Atum sejauh ini',
       body: 'Atum bertumbuh pelan-pelan bareng 2.600+ akun pembelajar. Setiap kamu balik untuk satu Paw, itu sangat berarti buat kami!',
@@ -36,7 +37,7 @@ const id = {
     },
     pass: {
       title: 'Lanjut terus bareng Atum Pass',
-      body: 'N4 sampai N2 terkunci di versi gratis. Pass ini buka semuanya buat kamu.',
+      body: 'Nanti, N4 sampai N2 dibuka lewat Pass.',
       prices: [
         ['1 bulan', 'Rp19.000'],
         ['3 bulan', 'Rp49.000'],
@@ -82,6 +83,7 @@ const en: AnnouncementStrings = {
     note: 'Any thoughts? (optional)',
     noteFailed: 'Your note didn’t send. Try again from Settings.',
     later: 'Maybe later',
+    stillFree: 'Everything is still free for now. Plans aren’t open yet.',
     hello: {
       title: 'Thank you for coming this far with Atum',
       body: 'Atum has been growing slowly with 2,600+ learner accounts. Every time you come back for one Paw, it really means a lot to us!',
@@ -94,7 +96,7 @@ const en: AnnouncementStrings = {
     },
     pass: {
       title: 'Keep going with Atum Pass',
-      body: 'N4 through N2 are locked on the free plan. Pass unlocks everything for you.',
+      body: 'Later, N4 through N2 will open with Pass.',
       prices: [
         ['1 month', 'Rp19,000'],
         ['3 months', 'Rp49,000'],
