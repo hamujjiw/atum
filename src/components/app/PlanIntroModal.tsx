@@ -41,8 +41,8 @@ export function PlanIntroModal({
   }
 
   const stillFree = (
-    <p className={styles.free}>
-      <Icon name="heart" size={20} />
+    <p className={styles.stillFree}>
+      <Icon name="heart" size={16} />
       <span>{p.stillFree}</span>
     </p>
   )
@@ -68,7 +68,7 @@ export function PlanIntroModal({
         <>
           {stillFree}
           <p>{p.pass.body}</p>
-          <PassPrices prices={p.pass.prices} perMonth={p.pass.perMonth} />
+          <PassPrices prices={p.pass.prices} was={p.pass.was} />
           <p className={styles.note}>{p.pass.note}</p>
         </>
       ),

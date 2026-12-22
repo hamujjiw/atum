@@ -37,7 +37,7 @@ const PLAN = {
     back: 'Kembali',
     interested: 'Aku tertarik',
     note: 'Ada masukan? (opsional)',
-    stillFree: 'Sekarang semuanya masih gratis, paket belum dibuka.',
+    stillFree: 'Masih gratis, paket belum dibuka',
     noted: 'Siap, kamu dikabarin pas Maneki dibuka.',
   },
   en: {
@@ -51,7 +51,7 @@ const PLAN = {
     back: 'Back',
     interested: 'I’m interested',
     note: 'Any thoughts? (optional)',
-    stillFree: 'Everything is still free for now. Plans aren’t open yet.',
+    stillFree: 'Still free, plans aren’t open yet',
     noted: 'Got it, we’ll tell you when Maneki opens.',
   },
 }
@@ -225,6 +225,17 @@ test.describe('popup pengumuman', () => {
               node.getBoundingClientRect().height <= innerHeight,
           )
           expect(fits, `${title} ${size.width}`).toBe(true)
+          if (index === 3)
+            expect(
+              await popup(page)
+                .getByText(/^(Cuma 50 slot|Only 50 slots)$/)
+                .evaluate(
+                  (node) =>
+                    node.parentElement!.getBoundingClientRect().right -
+                    node.getBoundingClientRect().right,
+                ),
+              'label slot tetap di dalam kartu',
+            ).toBeGreaterThanOrEqual(12)
           await expectNoHorizontalScroll(page)
           await page.waitForTimeout(300)
           await page.screenshot({

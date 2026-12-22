@@ -21,23 +21,24 @@ const CHOICES = [
     id: 'maneki',
     name: copy.manekiTitle,
     note: copy.manekiNote,
+    was: null,
     price: copy.price(MANEKI_PRICE),
   },
   ...[...PASS_OPTIONS].reverse().map((option) => ({
     id: `pass-${option.months}`,
     name: copy.passMonths(option.months),
-    note:
-      option === longest
-        ? copy.perMonth(copy.price(option.price / option.months))
-        : option.months === 1
-          ? copy.snack
-          : null,
+    note: option.months === 1 ? copy.snack : null,
+    was: option === longest ? copy.price(PASS_OPTIONS[0].price * option.months) : null,
     price: copy.price(option.price),
   })),
 ]
 
 const slotText = (taken: number) =>
-  taken >= MANEKI_SLOTS ? copy.slotsFull : copy.slotsLeft(MANEKI_SLOTS - taken, MANEKI_SLOTS)
+  taken >= MANEKI_SLOTS
+    ? copy.slotsFull
+    : taken === 0
+      ? copy.slotsAll(MANEKI_SLOTS)
+      : copy.slotsLeft(MANEKI_SLOTS - taken, MANEKI_SLOTS)
 
 /** Halaman paket `/beli`: harga dan isi paket. Publik supaya bisa dibaca tanpa akun. */
 export function Plans() {
@@ -76,7 +77,7 @@ export function Plans() {
           <p className={styles.heroTitle}>{copy.heroTitle}</p>
           <p className={styles.free}>
             <Icon name="heart" size={16} />
-            <span>{copy.free}</span>
+            <span>{selling ? copy.free : copy.stillFree}</span>
           </p>
         </div>
 
@@ -100,7 +101,7 @@ export function Plans() {
 
         <fieldset className={styles.choices}>
           <legend className={styles.label}>{copy.choose}</legend>
-          {CHOICES.map(({ id, name, note, price }) => (
+          {CHOICES.map(({ id, name, note, was, price }) => (
             <label key={id} className={styles.choice} data-gold={id === 'maneki' || undefined}>
               <input
                 type="radio"
@@ -117,7 +118,10 @@ export function Plans() {
                 {name}
                 {note && <small>{note}</small>}
               </span>
-              <strong>{price}</strong>
+              <strong>
+                {was && <s>{was}</s>}
+                {price}
+              </strong>
               {id === 'maneki' && !Number.isNaN(taken) && (
                 <span className={styles.slots}>
                   <ProgressBar
