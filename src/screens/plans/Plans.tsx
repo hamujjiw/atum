@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { MedallionCat } from '@/components/app/MedallionCat'
 import page from '@/components/app/Page.module.css'
 import { PlanPerks } from '@/components/app/PlanCards'
-import { Button, Icon, IconButton } from '@/components/ui'
+import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
 import { activePlan } from '@/domain/access'
 import { MANEKI_PRICE, MANEKI_SLOTS, PASS_OPTIONS } from '@/domain/plans'
 import { useAccess } from '@/hooks/useAccess'
@@ -20,7 +20,7 @@ const CHOICES = [
   {
     id: 'maneki',
     name: copy.manekiTitle,
-    note: copy.manekiNote(MANEKI_SLOTS),
+    note: copy.manekiNote,
     price: copy.price(MANEKI_PRICE),
   },
   ...[...PASS_OPTIONS].reverse().map((option) => ({
@@ -30,6 +30,9 @@ const CHOICES = [
     price: copy.price(option.price),
   })),
 ]
+
+const slotText = (taken: number) =>
+  taken >= MANEKI_SLOTS ? copy.slotsFull : copy.slotsLeft(MANEKI_SLOTS - taken, MANEKI_SLOTS)
 
 /** Halaman paket `/beli`: harga dan isi paket. Publik supaya bisa dibaca tanpa akun. */
 export function Plans() {
@@ -44,7 +47,11 @@ export function Plans() {
   }, [guest])
   const plan = activePlan(access, now)
   const selling = access?.shop === true
-  const [choice, setChoice] = useState('maneki')
+  // Sebelum dijual belum ada slot yang terpakai, jadi garisnya tetap bisa tampil tanpa jawaban server.
+  const taken = Math.min(access?.manekiTaken ?? (selling ? NaN : 0), MANEKI_SLOTS)
+  const full = taken === MANEKI_SLOTS
+  const [picked, setChoice] = useState('maneki')
+  const choice = full && picked === 'maneki' ? `pass-${longest.months}` : picked
   const maneki = choice === 'maneki'
 
   return (
@@ -95,6 +102,7 @@ export function Plans() {
                 name="paket"
                 value={id}
                 checked={choice === id}
+                disabled={full && id === 'maneki'}
                 onChange={() => setChoice(id)}
               />
               <span className={styles.dot} aria-hidden="true">
@@ -105,6 +113,19 @@ export function Plans() {
                 {note && <small>{note}</small>}
               </span>
               <strong>{price}</strong>
+              {id === 'maneki' && !Number.isNaN(taken) && (
+                <span className={styles.slots}>
+                  <ProgressBar
+                    className={styles.slotBar}
+                    value={taken / MANEKI_SLOTS}
+                    segments={5}
+                    tone="gold"
+                    label={copy.manekiTitle}
+                    valueText={slotText(taken)}
+                  />
+                  <small>{slotText(taken)}</small>
+                </span>
+              )}
             </label>
           ))}
         </fieldset>

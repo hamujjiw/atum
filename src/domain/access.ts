@@ -29,6 +29,8 @@ export interface Access {
   lockAt: number | null
   /** Paket sudah dijual: layar terkunci menampilkan harga dan tombol ke `/beli`. */
   shop: boolean
+  /** Slot Maneki yang terpakai; null kalau server belum menjawabnya. */
+  manekiTaken: number | null
   /** Tanggal akun dibuat menurut server; null untuk tamu. */
   createdAt: number | null
   plans: Plan[]
@@ -52,6 +54,7 @@ export function parseAccess(value: unknown): Access | null {
   return {
     lockAt: time(raw.lockAt),
     shop: raw.shop === true,
+    manekiTaken: typeof raw.manekiTaken === 'number' ? raw.manekiTaken : null,
     createdAt: time(raw.createdAt),
     plans: plans.flatMap((plan) => {
       const startsAt = time(plan?.startsAt)

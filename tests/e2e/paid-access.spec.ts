@@ -277,6 +277,27 @@ test.describe('kunci paket', () => {
     await expect(page).toHaveURL(/\/tentang\/syarat$/)
   })
 
+  test('Garis slot Maneki mengikuti jumlah yang terpakai', async ({ page }, testInfo) => {
+    await signedIn(page, rights({ lockAt: null, shop: true, manekiTaken: 23 }))
+    await page.goto('/beli')
+    await expect(page.getByText('Sisa 27 dari 50 slot')).toBeVisible()
+    await expect(page.getByRole('radio', { name: /Maneki/ })).toBeChecked()
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: testInfo.outputPath('slot-23.png'), fullPage: true })
+  })
+
+  test('Slot Maneki habis: pilihannya mati dan Pass 12 bulan terpilih', async ({
+    page,
+  }, testInfo) => {
+    await signedIn(page, rights({ lockAt: null, shop: true, manekiTaken: 50 }))
+    await page.goto('/beli')
+    await expect(page.getByText('Slot habis')).toBeVisible()
+    await expect(page.getByRole('radio', { name: /Maneki/ })).toBeDisabled()
+    await expect(page.getByRole('radio', { name: /Pass 12 bulan/ })).toBeChecked()
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: testInfo.outputPath('slot-50.png'), fullPage: true })
+  })
+
   test('Profil: baris Paket kamu menampilkan paket aktif dan membuka halaman beli', async ({
     page,
   }, testInfo) => {
