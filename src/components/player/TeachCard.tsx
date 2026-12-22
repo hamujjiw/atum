@@ -3,6 +3,7 @@ import { Button, Card, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
+import { MemoryHint } from '@/components/exercises/MemoryHint'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
@@ -160,6 +161,9 @@ export function TeachCard({
   const carrier = item.id.startsWith('kanjicarrier:')
   const kanjiCard = carrier || item.type === 'kanji'
   const raisedCard = kanjiCard || (item.type === 'kana' && !compact)
+  // Katakana dasar memuat pasangan hiragana dan gambar cara ingat sekaligus, jadi dirapatkan di layar pendek.
+  const hintBelowRelation =
+    !compact && item.id.startsWith('kana:kata:') && item.jp.normalize('NFD').length === 1
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -215,7 +219,12 @@ export function TeachCard({
         className={
           carrier || item.type === 'kanji'
             ? cx(player.body, player.patternBody, styles.kanjiBody)
-            : cx(styles.body, compact && styles.compact)
+            : cx(
+                styles.body,
+                compact && styles.compact,
+                hintBelowRelation && styles.tight,
+                soundHint && styles.withSound,
+              )
         }
       >
         <Chip className={styles.chip}>
@@ -321,6 +330,7 @@ export function TeachCard({
           </div>
         </Surface>
         {soundHint && <p className={styles.soundHint}>{t.teach.soundHint}</p>}
+        {item.type === 'kana' && !compact && <MemoryHint letter={item.jp} />}
         {item.mnemonic && (
           <p className={styles.mnemonic}>
             <Icon name="bulb" size={22} className={styles.bulb} />

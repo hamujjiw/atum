@@ -168,6 +168,14 @@ export interface StrokeData {
   strokes: Record<string, string[]>
 }
 
+/** Gambar cara ingat satu huruf kana: judul dan keterangan per bahasa, latar SVG atau huruf kembarannya. */
+export interface KanaHint {
+  id: [title: string, note: string]
+  en: [title: string, note: string]
+  art?: string
+  ghost?: string
+}
+
 export type Question = ChoiceQuestion | MatchQuestion | OrderQuestion | TypeQuestion | TraceQuestion
 
 export type Card =

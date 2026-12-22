@@ -5,6 +5,7 @@ import type {
   Item,
   KanaScript,
   KanaTable,
+  KanaHint,
   StrokeData,
   UnitContent,
 } from '@/domain/content'
@@ -567,6 +568,8 @@ export interface ContentService {
   getLatsol(level?: LatsolLevel): Promise<LatsolContent>
   /** Urutan goresan: kana (bawaan) atau kanji, dimuat terpisah. */
   getStrokes(kind?: 'kana' | 'kanji'): Promise<StrokeData>
+  /** Gambar cara ingat huruf kana dasar, dimuat terpisah. */
+  getKanaHints(): Promise<Record<string, KanaHint>>
   /** Naskah obrolan kucing, satu per unit. */
   getChats(): Promise<ChatScript[]>
   /** Surat Tegami, satu per tahap pemicu. */

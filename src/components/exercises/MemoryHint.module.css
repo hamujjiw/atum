@@ -1,0 +1,85 @@
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--hint-padding, var(--space-3));
+  border-radius: var(--radius-card);
+  background: var(--color-done-soft);
+  animation: hint-in var(--duration-slow) var(--ease-out);
+}
+
+/* Warna gambarnya tetap, jadi latarnya juga terang di mode gelap. */
+.picture {
+  flex-shrink: 0;
+  width: var(--hint-picture, 88px);
+  height: var(--hint-picture, 88px);
+  border-radius: var(--radius-small);
+  background: var(--hint-tile);
+}
+
+.stroke,
+.ghost {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stroke {
+  stroke: var(--hint-stroke);
+  stroke-width: 8;
+}
+
+.ghost {
+  stroke: var(--hint-ghost);
+  stroke-width: 17;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-done-strong);
+  text-align: left;
+}
+
+.label {
+  color: var(--color-done-text);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.title {
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+}
+
+.title b {
+  color: var(--color-streak-text);
+  font-weight: var(--font-weight-heavy);
+}
+
+.note {
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.note [lang='ja'] {
+  font-size: var(--jp-xs);
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+}
