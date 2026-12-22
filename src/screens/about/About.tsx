@@ -7,6 +7,7 @@ import { SOCIAL_ICONS } from '@/components/app/socialIcons'
 import { Icon, IconButton, Logo, type IconName } from '@/components/ui'
 import { audioService } from '@/services'
 import { t } from '@/strings'
+import { planTexts } from '@/strings/plans'
 import styles from './About.module.css'
 
 const LINKS = {
@@ -30,6 +31,8 @@ const PAGES = {
   about: { to: '/tentang', title: t.about.title, icon: 'info' },
   sources: { to: '/tentang/sumber', title: t.about.sourcesTitle, icon: 'book' },
   privacy: { to: '/tentang/privasi', title: t.about.privacyTitle, icon: 'lock' },
+  plans: { to: '/beli', title: planTexts.link, icon: 'ticket' },
+  terms: { to: '/tentang/syarat', title: planTexts.termsTitle, icon: 'check' },
 } satisfies Record<string, { to: string; title: string; icon: IconName }>
 
 type PageKey = keyof typeof PAGES
@@ -69,6 +72,18 @@ function SeeAlso({ pages }: { pages: PageKey[] }) {
   )
 }
 
+function ContactRow() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} className={styles.row}>
+      <span className={styles.rowIcon} aria-hidden="true">
+        <Icon name="mail" size={20} />
+      </span>
+      <span className={styles.rowText}>{CONTACT_EMAIL}</span>
+      <Icon name="chevronRight" size={20} />
+    </a>
+  )
+}
+
 /** Tentang atum: apa itu, cara belajarnya, urutan materi, gratis, dan isi versi ini. */
 export function About() {
   return (
@@ -76,7 +91,7 @@ export function About() {
       <div className={styles.brand}>
         <Logo size="lg" />
         <span className={page.small}>
-          {t.about.version(__APP_VERSION__)}, {t.about.updated}
+          {t.about.version(__APP_VERSION__)}, {t.about.updated(new Date(__APP_BUILT_AT__))}
         </span>
       </div>
 
@@ -156,13 +171,7 @@ export function About() {
         </h2>
         <p className={styles.text}>{t.about.contactBody}</p>
         <div className={styles.rows}>
-          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.row}>
-            <span className={styles.rowIcon} aria-hidden="true">
-              <Icon name="mail" size={20} />
-            </span>
-            <span className={styles.rowText}>{CONTACT_EMAIL}</span>
-            <Icon name="chevronRight" size={20} />
-          </a>
+          <ContactRow />
         </div>
       </section>
 
@@ -192,7 +201,7 @@ export function About() {
         </div>
       </section>
 
-      <SeeAlso pages={['sources', 'privacy']} />
+      <SeeAlso pages={['sources', 'privacy', 'plans', 'terms']} />
       <p className={styles.footer}>{t.about.copyright}</p>
     </AboutLayout>
   )
@@ -283,6 +292,33 @@ export function AboutPrivacy() {
       <p className={styles.footer}>{t.about.privacyEffective}</p>
 
       <SeeAlso pages={['about', 'sources']} />
+    </AboutLayout>
+  )
+}
+
+/** Syarat pembelian paket, pengembalian dana, dan kontak. */
+export function AboutTerms() {
+  return (
+    <AboutLayout title={planTexts.termsTitle}>
+      <dl className={styles.entries}>
+        {planTexts.terms.map((entry) => (
+          <div key={entry.title} className={styles.entry}>
+            <dt>{entry.title}</dt>
+            <dd>{entry.body}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section className={styles.section} aria-labelledby="kontak">
+        <h2 id="kontak" className={styles.heading}>
+          {t.about.contactTitle}
+        </h2>
+        <div className={styles.rows}>
+          <ContactRow />
+        </div>
+      </section>
+
+      <SeeAlso pages={['plans', 'privacy', 'about']} />
     </AboutLayout>
   )
 }

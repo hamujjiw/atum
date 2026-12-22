@@ -579,6 +579,10 @@ export default defineConfig(({ mode }) => {
     ],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
+      // Hanya tanggalnya (WIB), supaya build ulang di hari yang sama menghasilkan berkas yang sama.
+      __APP_BUILT_AT__: JSON.stringify(
+        `${new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10)}T00:00:00+07:00`,
+      ),
       __MAINTENANCE_LOCK__: JSON.stringify(
         process.env.MAINTENANCE_LOCK === 'on' ||
           (process.env.VERCEL_ENV === 'production' && process.env.MAINTENANCE_LOCK !== 'off'),

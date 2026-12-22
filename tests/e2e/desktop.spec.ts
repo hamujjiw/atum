@@ -14,7 +14,7 @@ async function box(page: Page, selector: string) {
 
 test('desktop: layar pembuka sampai onboarding memakai lebar layar', async ({ page }) => {
   await freshStart(page)
-  await expect(page.getByText('Gratis sepenuhnya, tanpa langganan')).toBeVisible()
+  await expect(page.getByText('Gratis untuk mulai, tanpa iklan')).toBeVisible()
   // Sambutan memenuhi layar: logo dan tombol di kolom kiri, kucing di kolom kanan.
   const screen = await box(page, 'main')
   expect(screen.width).toBeGreaterThan(1200)

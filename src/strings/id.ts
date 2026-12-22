@@ -30,20 +30,20 @@ export const t = {
     entry: 'Bantu atum jadi aplikasi mobile',
     heading: 'Temani atum tumbuh',
     body: 'Dukunganmu bantu hadirkan materi baru.',
-    freeBadge: '100% gratis, tanpa iklan',
+    freeBadge: 'Gratis untuk mulai, tanpa iklan',
     purposes: [
       'Server & suara asli Jepang',
-      'Buku Paw PDF cetak gratis',
+      'Buku Paw PDF siap cetak',
       'Pengembangan JLPT N2 & N1',
     ],
     action: 'Feed lewat Saweria',
-    optional: 'Sukarela. Belajar tetap gratis.',
+    optional: 'Sukarela, seikhlasnya aja.',
     promptTitle: 'Mau atum ada di HP kamu?',
     promptBody: 'Yuk, bantu atum hadir di Play Store & App Store.',
     later: 'Nanti aja',
     soonInvite: 'Mau ini cepat hadir? Yuk, bantu atum.',
-    examSupport: 'Selamat lulus! Kalau terbantu, yuk bantu atum tetap gratis untuk semua.',
-    latsolSupport: 'Skor mantap! Kalau latihan ini membantu, yuk dukung atum tetap gratis.',
+    examSupport: 'Selamat lulus! Kalau terbantu, yuk bantu atum terus berkembang.',
+    latsolSupport: 'Skor mantap! Kalau latihan ini membantu, yuk bantu atum terus berkembang.',
     milestone: {
       title: 'atum goes mobile!',
       percent: (value: number) => `${value}%`,
@@ -203,7 +203,7 @@ export const t = {
     start: 'Mulai belajar',
     haveAccount: 'Aku sudah punya akun',
     catAlt: 'Atum, Miko, Ace, dan Mochi menyambutmu',
-    free: 'Gratis sepenuhnya, tanpa langganan',
+    free: 'Gratis untuk mulai, tanpa iklan',
     aboutLink: 'Tentang atum dan privasi',
     demo: 'Coba mode demo',
   },
@@ -1560,7 +1560,7 @@ export const t = {
       `Buku Paw ${paw}, buka ${level} untuk mengunduh`,
     listenLink: 'Dengar audio',
     downloadError: 'Gagal menyiapkan PDF. Coba lagi sebentar.',
-    downloadFeed: 'Buku Paw gratis untuk semua. Kalau terbantu, traktir atum lewat Feed Atum.',
+    downloadFeed: 'Buku Paw ini membantu? Traktir atum lewat Feed Atum.',
     listenTitle: (paw: number) => `Audio Buku Paw ${paw}`,
     listenIntro: 'Ketuk tombol suara untuk mendengar pelafalan kata dan kalimat bab ini.',
     listenNav: {
@@ -2184,7 +2184,8 @@ export const t = {
   about: {
     back: 'Kembali',
     version: (version: string) => `Versi ${version}`,
-    updated: 'Diperbarui 15 Desember 2026',
+    updated: (at: Date) =>
+      `diperbarui ${at.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'long' })}`,
     copyright: '© 2026 atum',
     seeAlso: 'Lihat juga',
 
@@ -2218,12 +2219,14 @@ export const t = {
       'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Materi dimulai dari tingkat N5 di Fukuoka dan Hiroshima, berlanjut ke N4 di Okayama dan Kobe, lalu N3 di Osaka, Kyoto, dan Nagoya, lengkap dengan latihan dan ujian.',
       'Kata dan pola yang sudah dipelajari dipakai kembali dalam obrolan, cerita, serta surat Tegami. Materi dan soal disusun oleh tim atum.',
     ],
-    freeTitle: 'Gratis sepenuhnya',
-    freeBody: 'Semua materi dapat dipelajari gratis, tanpa langganan atau pembelian koban.',
+    freeTitle: 'Gratis untuk mulai',
+    freeBody:
+      'Kana dan Fukuoka gratis selamanya, tanpa iklan. Saat ini semua materi lain yang sudah rilis juga masih gratis.',
     releaseTitle: 'Isi versi ini',
     release: [
       '168 Paw di 7 kota (JLPT N5 sampai N3), beserta ulangan dan ujian.',
       'Hiragana, katakana, kanji, dan koleksi kata yang mengikuti progres belajar.',
+      'Buku Paw dalam PDF beserta audionya, dan latihan Kotoba N3.',
       'Obrolan kucing, cerita, surat Tegami, serta rekaman suara bahasa Jepang.',
       'Akun untuk melanjutkan progres di perangkat lain, tema terang dan gelap, serta dua bahasa antarmuka.',
     ],
@@ -2876,7 +2879,7 @@ export const t = {
       },
       {
         title: 'Buku Paw',
-        body: 'Unduh PDF rangkuman gratis tiap bab lengkap dengan audio belajar.',
+        body: 'Unduh PDF rangkuman tiap bab lengkap dengan audio belajar.',
       },
       {
         title: 'Toko Koban',

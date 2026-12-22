@@ -1,4 +1,5 @@
 import type { AnnouncementAudience, AnnouncementKind, Bilingual } from '@/domain/announcement'
+import type { PlanKind } from '@/domain/plans'
 export type DaysRange = 7 | 30 | 90
 export type SortDir = 'asc' | 'desc'
 export type DashboardTheme = 'light' | 'dark'
@@ -240,6 +241,16 @@ export interface AnnouncementRow {
   answers: Record<string, number>
 }
 
+/** Pengaturan kunci dan jumlah paket aktif; tanpa ID atau email akun. */
+export interface AccessOverview {
+  lockAt: string | null
+  shop: boolean
+  slots: number
+  maneki: number
+  donatur: number
+  pass: number
+}
+
 export interface AnnouncementDraft {
   kind: AnnouncementKind
   titleId: string
@@ -313,4 +324,10 @@ export interface AdminDashboardService {
   /** Mengembalikan jumlah akun yang cocok dengan `emails` (0 untuk tujuan selain `akun`). */
   createAnnouncement(draft: AnnouncementDraft, emails: string[]): Promise<number>
   setAnnouncementActive(id: string, active: boolean): Promise<void>
+  getAccess(): Promise<AccessOverview>
+  setAccess(lockAt: string | null, shop: boolean): Promise<void>
+  /** Mengembalikan waktu berakhir, atau null untuk paket selamanya. */
+  grantAccess(email: string, kind: PlanKind, months: number | null): Promise<string | null>
+  /** Mengembalikan jumlah hak akses yang dicabut. */
+  revokeAccess(email: string, kind: PlanKind): Promise<number>
 }

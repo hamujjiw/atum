@@ -28,5 +28,6 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { to: '/buku-paw', label: 'Buku Paw', icon: 'book', tone: 'accent' },
   { to: '/polling', label: 'Polling', icon: 'chat', tone: 'info' },
   { to: '/pengumuman', label: 'Pengumuman', icon: 'flag', tone: 'warn' },
+  { to: '/paket', label: 'Paket', icon: 'ticket', tone: 'success' },
   { to: '/kesehatan', label: 'Kesehatan', icon: 'alert', tone: 'danger' },
 ]

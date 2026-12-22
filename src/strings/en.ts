@@ -15,20 +15,20 @@ export const t: Strings = {
     entry: 'Help atum go mobile',
     heading: 'Help atum grow',
     body: 'Your support helps bring new lessons.',
-    freeBadge: '100% free, no ads',
+    freeBadge: 'Free to start, no ads',
     purposes: [
       'Servers & native Japanese audio',
-      'Free printable Paw Book PDFs',
+      'Printable Paw Book PDFs',
       'JLPT N2 & N1 development',
     ],
     action: 'Feed via Saweria',
-    optional: 'Optional. Learning stays free.',
+    optional: 'Optional, any amount helps.',
     promptTitle: 'Want atum on your phone?',
     promptBody: 'Help bring atum to the Play Store & App Store.',
     later: 'Maybe later',
     soonInvite: 'Want this sooner? Help atum out.',
-    examSupport: 'Congrats on passing! If atum helped, help keep it free for everyone.',
-    latsolSupport: 'Great score! If this drill helped, help keep atum free.',
+    examSupport: 'Congrats on passing! If atum helped, help it keep growing.',
+    latsolSupport: 'Great score! If this drill helped, help atum keep growing.',
     milestone: {
       title: 'atum goes mobile!',
       percent: (value: number) => `${value}%`,
@@ -189,7 +189,7 @@ export const t: Strings = {
     start: 'Start learning',
     haveAccount: 'I already have an account',
     catAlt: 'Atum, Miko, Ace, and Mochi say hi',
-    free: 'Completely free, no subscription',
+    free: 'Free to start, no ads',
     aboutLink: 'About atum and privacy',
     demo: 'Try demo mode',
   },
@@ -1532,7 +1532,7 @@ export const t: Strings = {
       `Paw Book ${paw}, unlock ${level} to download`,
     listenLink: 'Listen',
     downloadError: 'Could not prepare the PDF. Please try again.',
-    downloadFeed: 'Paw Books are free for everyone. If they help, treat atum via Feed Atum.',
+    downloadFeed: 'Did this Paw Book help? Treat atum via Feed Atum.',
     listenTitle: (paw: number) => `Paw ${paw} Book Audio`,
     listenIntro: 'Tap a play button to hear the words and sentences in this chapter.',
     listenNav: {
@@ -2159,7 +2159,8 @@ export const t: Strings = {
   about: {
     back: 'Back',
     version: (version: string) => `Version ${version}`,
-    updated: 'Updated December 15, 2026',
+    updated: (at) =>
+      `updated ${at.toLocaleDateString('en-US', { timeZone: 'Asia/Jakarta', dateStyle: 'long' })}`,
     copyright: '© 2026 atum',
     seeAlso: 'See also',
 
@@ -2193,12 +2194,14 @@ export const t: Strings = {
       'Learn hiragana and katakana before starting the Paw path. Material starts at N5 in Fukuoka and Hiroshima, continues to N4 in Okayama and Kobe, then N3 in Osaka, Kyoto, and Nagoya, with practice and exams along the way.',
       'Use familiar words and patterns again in chats, stories, and Tegami letters. The material and exercises are written by the atum team.',
     ],
-    freeTitle: 'Completely free',
-    freeBody: 'All material is free to study, with no subscription or koban purchases.',
+    freeTitle: 'Free to start',
+    freeBody:
+      'Kana and Fukuoka are free forever, with no ads. For now, everything else already released is free too.',
     releaseTitle: 'What’s in this version',
     release: [
       '168 Paws across 7 cities (JLPT N5 to N3), with reviews and exams.',
       'Hiragana, katakana, kanji, and a word collection that follows your study progress.',
+      'Paw Books as PDFs with audio, and Kotoba N3 practice.',
       'Cat chats, stories, Tegami letters, and recorded Japanese audio.',
       'Accounts to continue on another device, light and dark themes, and two interface languages.',
     ],
@@ -2846,7 +2849,7 @@ export const t: Strings = {
       },
       {
         title: 'Paw Books',
-        body: 'Download free chapter summary PDFs with study audio.',
+        body: 'Download chapter summary PDFs with study audio.',
       },
       {
         title: 'Koban Shop',

@@ -9,9 +9,11 @@ import {
   placementCities,
   placementReach,
 } from '@/domain/cityPlacement'
+import { capPlacement } from '@/domain/access'
 import { KANA_STAGE_PATH } from '@/domain/kanaGate'
 import { placementCostumes, type SetId } from '@/domain/costume'
 import { pawEvidence } from '@/domain/paw01'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
 import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
@@ -26,6 +28,7 @@ export function Placement() {
   const navigate = useNavigate()
   const location = useLocation()
   const { progress } = useAppState()
+  const { canOpen } = usePaidLock()
   const rawReturn = location.state?.returnTo
   const returnTo = rawReturn === '/kota' || rawReturn === '/pengaturan' ? rawReturn : undefined
   const shortcutLevel = location.state?.kanaShortcut
@@ -72,6 +75,8 @@ export function Placement() {
   const outcome = fallback
     ? cityPlacementOutcome(cityIndex - 1, false)
     : cityPlacementOutcome(cityIndex, passed, reach)
+  // Materi yang butuh paket tidak ikut ditandai selesai.
+  const applied = capPlacement(outcome, canOpen)
   const startCode = outcome.startUnit.slice('paw-'.length)
   const partial = !passed && reach > 0
   const startCity = fallback?.name ?? city.name
@@ -91,13 +96,13 @@ export function Placement() {
     setBusy(true)
     try {
       await progressService.applyPlacement({
-        startUnit: outcome.startUnit,
-        skippedUnitIds: outcome.skippedUnitIds,
+        startUnit: applied.startUnit,
+        skippedUnitIds: applied.skippedUnitIds,
         knownScripts: [],
         knownKanaIds: [],
       })
       progressService.chooseKanaStart()
-      const [rare] = placementCostumes(course, outcome.startUnit)
+      const [rare] = placementCostumes(course, applied.startUnit)
       if (rare) {
         setGift(rare)
         setStep('celebrate')

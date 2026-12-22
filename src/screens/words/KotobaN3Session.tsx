@@ -3,9 +3,10 @@ import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Item } from '@/domain/content'
 import { kotobaN3ToItem, type KotobaN3Pack } from '@/domain/kotobaN3'
-import { canAccessKotobaN3 } from '@/domain/kotobaN3Gate'
+import { canAccessKotobaN3, KOTOBA_N3_PAW } from '@/domain/kotobaN3Gate'
 import { planWordSession } from '@/domain/wordSession'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAsync } from '@/hooks/useAsync'
 import { useOpenCities } from '@/hooks/useOpenCities'
 import { LoadFailed, Loading } from '@/screens/lesson/NotReady'
@@ -23,7 +24,8 @@ export function KotobaN3Session() {
   const [params] = useSearchParams()
   const mode = params.get('mode') === 'learn' ? 'learn' : 'practice'
   const { open: openCities } = useOpenCities()
-  const unlocked = canAccessKotobaN3(openCities)
+  const { canOpen } = usePaidLock()
+  const unlocked = canAccessKotobaN3(openCities) && canOpen(KOTOBA_N3_PAW)
   const backPath = themeId ? `/kata/n3/${themeId}` : '/kata/n3'
   const content = useAsync(() => (unlocked ? loadKotobaN3() : Promise.resolve(null)), [unlocked])
 

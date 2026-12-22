@@ -93,6 +93,11 @@ const routes: RouteObject[] = [
       { path: 'masuk/sandi-baru', element: <NewPassword /> },
       // Publik agar tombol Feed Atum di /buku-paw, /tentang, atau tautan bio bisa langsung dibuka tanpa login.
       { path: 'feed-atum', element: <FeedAtum /> },
+      // Publik: harga harus bisa dibaca tanpa akun, termasuk oleh penyedia pembayaran.
+      {
+        path: 'beli',
+        lazy: async () => ({ Component: (await import('@/screens/plans/Plans')).Plans }),
+      },
       voiceGate(
         [
           // Tentang menyebut pengisi suara dari indeks suara; dimuat malas agar tidak membebani render pertama.
@@ -110,6 +115,12 @@ const routes: RouteObject[] = [
             path: 'tentang/privasi',
             lazy: async () => ({
               Component: (await import('@/screens/about/About')).AboutPrivacy,
+            }),
+          },
+          {
+            path: 'tentang/syarat',
+            lazy: async () => ({
+              Component: (await import('@/screens/about/About')).AboutTerms,
             }),
           },
           { path: 'buku-paw', element: <BukuPawScreen /> },

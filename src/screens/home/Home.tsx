@@ -22,6 +22,7 @@ import {
 import { skippedStagesFrom } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useMascot } from '@/hooks/useMascot'
 import { useSplashDone } from '@/hooks/useSplashDone'
@@ -124,6 +125,7 @@ function HomeMap() {
   const [activitiesOpen, setActivitiesOpen] = useState(false)
   // Admin bisa membuka pelajaran, ulangan, dan ujian mana pun untuk memeriksa isinya.
   const admin = useAdmin()
+  const { canOpen } = usePaidLock()
   const levelExam = levelExamOf(course, state.progress, city.meta.jlptLevel ?? '', admin)
   const cityLevelExam = levelExam?.city === city.meta.id ? levelExam : null
   const splashDone = useSplashDone()
@@ -239,7 +241,14 @@ function HomeMap() {
     [guestBlocked, navigate],
   )
 
+  // Paw yang butuh paket membuka layar terkuncinya sendiri (PaidGate).
+  const openPaid = (unit: UnitView) => {
+    if (unit.paid) navigate(`/pelajaran/${unit.meta.id}`)
+    return unit.paid === true
+  }
+
   const onToe = (unit: UnitView, lesson: LessonView) => {
+    if (openPaid(unit)) return
     if (lesson.status === 'locked' && !admin) {
       showToast(
         unit.gated
@@ -254,6 +263,7 @@ function HomeMap() {
   }
 
   const onPad = (unit: UnitView) => {
+    if (openPaid(unit)) return
     if (unit.test.status === 'locked' && !admin) {
       showToast(
         unit.gated
@@ -309,6 +319,7 @@ function HomeMap() {
   const onSkipStage = (stage: StageView) => setSkipTarget(stage)
 
   const onGuide = (unit: UnitView) => {
+    if (openPaid(unit)) return
     const paw = pawOfNode(unit.meta.id)
     if (unit.status === 'locked' && !admin) showToast(t.home.nodeLocked)
     // Paw yang sedang berjalan membuka lembar unit, supaya bisa dilompati lewat tes singkat (Keputusan bagian 1).
@@ -390,6 +401,7 @@ function HomeMap() {
         admin,
         pawCity,
         legacyCityDone,
+        canOpen,
       )
     : legacyCityStages
   const levelExamStageId =

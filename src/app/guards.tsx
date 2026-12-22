@@ -1,12 +1,18 @@
-import { useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router'
+import { useAccess, usePaidLock } from '@/hooks/useAccess'
 import { useAdmin, useDemoTools, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAdminPending } from '@/hooks/useAdminPending'
+import { isPaidPath } from '@/domain/access'
 import { seasonOverride } from '@/domain/japanSeason'
 import { useAppState } from '@/hooks/useAppState'
 import { kanaPassed, KANA_STAGE_PATH } from '@/domain/kanaGate'
 import { LoginPrompt } from '@/screens/login/LoginPrompt'
+import { accessStore } from '@/services/accessStore'
+import { course } from '@/services/local/contentService'
 import { BootSplash } from './BootSplash'
+
+const PaidLocked = lazy(() => import('@/screens/plans/PaidLocked'))
 
 export function RequireKana({ children }: { children?: ReactNode }) {
   const { progress } = useAppState()
@@ -75,6 +81,31 @@ export function RequireDemoTools({ children }: { children: ReactNode }) {
   return open ? children : <Navigate to="/" replace />
 }
 
+/** Materi berbayar yang terkunci menampilkan ajakan paket, juga kalau dibuka langsung lewat alamatnya. */
+function PaidGate() {
+  const { auth } = useAppState()
+  const { pathname } = useLocation()
+  const { canOpenPath } = usePaidLock()
+  const access = useAccess()
+  // Pass yang habis atau dicabut di tengah pelajaran baru berlaku di pelajaran berikutnya.
+  const [kept] = useState(
+    () => auth.status === 'linked' && access !== null && canOpenPath(pathname),
+  )
+  const locked = !kept && !canOpenPath(pathname)
+  // Tes penempatan ikut bertanya: hasilnya bisa menandai Paw berbayar sebagai selesai (`capPlacement`).
+  const ask = auth.status === 'guest' && (pathname === '/tes' || isPaidPath(course, pathname))
+  useEffect(() => {
+    if (ask) void accessStore.askAsGuest()
+  }, [ask])
+  if (useAdminPending(locked)) return <BootSplash overlay />
+  if (!locked) return <Outlet />
+  return (
+    <Suspense fallback={null}>
+      <PaidLocked />
+    </Suspense>
+  )
+}
+
 /**
  * Tamu non-akun hanya boleh memainkan 1 sesi pelajaran pertama di mana pun (Kana, Paw, Kata, Ulangan, dll.).
  * Status dibekukan per navigasi supaya sesi pertama tetap boleh menampilkan layar ringkasan sebelum terkunci.
@@ -85,7 +116,7 @@ function GuestQuotaGate() {
   const location = useLocation()
   const navigate = useNavigate()
   const [blocked] = useState(() => !admin && auth.status === 'guest' && progress.guestLessonUsed)
-  if (!blocked || admin || auth.status !== 'guest' || !progress.guestLessonUsed) return <Outlet />
+  if (!blocked || admin || auth.status !== 'guest' || !progress.guestLessonUsed) return <PaidGate />
   const fallback = kanaPassed(progress.kana) ? '/belajar' : '/kana'
   const returnTo = `${location.pathname}${location.search}`
   return (

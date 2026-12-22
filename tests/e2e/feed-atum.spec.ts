@@ -425,7 +425,7 @@ for (const viewport of [
       ).toBeVisible()
       await expect(
         page.getByText(
-          lang === 'id' ? 'Sukarela. Belajar tetap gratis.' : 'Optional. Learning stays free.',
+          lang === 'id' ? 'Sukarela, seikhlasnya aja.' : 'Optional, any amount helps.',
         ),
       ).toBeVisible()
       const size = await page.evaluate(() => ({
