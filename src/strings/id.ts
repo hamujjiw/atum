@@ -954,7 +954,9 @@ export const t = {
     },
     sentTitle: 'Cek emailmu',
     sentBody: (email: string) =>
-      `Tautan konfirmasi sudah dikirim ke ${email}. Buka tautannya di HP atau laptop ini, lalu kamu langsung masuk.`,
+      `Kalau akunmu baru, buka tautan yang kami kirim ke ${email} di perangkat ini.`,
+    sentHint: 'Tidak ada email? Cek Spam, atau masuk pakai Google kalau sudah pernah daftar.',
+    sentSignIn: 'Coba masuk',
     sentBack: 'Kembali',
     privacyNote: 'Disimpan di perangkat ini saja.',
     privacyNoteCloud: 'Progres tersimpan di akunmu.',
