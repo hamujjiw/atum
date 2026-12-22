@@ -100,12 +100,142 @@ def particle_offsets(source, kana, guard=False):
     return offsets
 
 
+KANJI = re.compile(r'[一-龯々]')
+# Kalimat berkanji yang sengaja tidak dipakai sebagai rujukan karena MeCab salah memenggalnya.
+MISREAD = {'この本はじしょです', '他の予定はさておき、まずあさくさへ行きます'}
+
+
+def written_sentences():
+    """Bacaan kana -> kalimat berkanji di content/, supaya klip kana ikut penggalan kalimat aslinya."""
+    texts = set()
+
+    def add(value):
+        if KANJI.search(value) and len(value) < 160 and not re.search(r'[A-Za-z\\^]', value):
+            texts.add(re.sub(r'[\[\]]', '', value))
+
+    def walk(node):
+        if isinstance(node, str):
+            add(node)
+        elif isinstance(node, dict):
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            if node and all(isinstance(value, str) for value in node):
+                add(''.join(node))
+            for value in node:
+                walk(value)
+
+    for path in sorted(glob.glob('content/*.json') + glob.glob('content/units/*.json')
+                       + glob.glob('content/exams/*.json')):
+        walk(json.load(open(path, encoding='utf8')))
+    found = {}
+    for text in sorted(texts):
+        if text.rstrip('。？') in MISREAD:
+            continue
+        kana = ''.join(
+            jaconv.kata2hira(w.surface if w.feature.kana in (None, '*') else w.feature.kana)
+            for part in re.split(r'[、，。？！?!\s「」『』・…〜～]+', text) if part for w in tagger(part))
+        if re.search(r'[はへ]', kana):
+            found.setdefault(kana, []).append(text)
+    return found
+
+
+WRITTEN = written_sentences()
+
+
+def written_offsets(kana):
+    """Posisi partikel menurut kalimat berkanji dengan bacaan yang sama; None kalau tidak ada atau tidak sepakat."""
+    options = {tuple(offsets) for text in WRITTEN.get(kana, [])
+               if (offsets := particle_offsets(text, kana)) is not None}
+    return list(options.pop()) if len(options) == 1 else None
+
+
+# Kata yang di kalimat kana saja dipenggal MeCab tepat di は-nya.
+WHOLE_WORDS = ('たくはいびん', 'すなはま')
+
+
+def inside_word(kana, offset):
+    return any(start < offset < start + len(word) for word in WHOLE_WORDS
+               for start in (m.start() for m in re.finditer(word, kana)))
+
+
+# Kalimat yang penggalannya diperiksa satu per satu karena suara normal dan pelannya pernah berbeda. は/へ yang
+# tertulis di sini tetap dibaca "ha"/"he"; わ/え di posisi は/へ aslinya adalah partikel. Berlaku untuk kedua versi.
+CHECKED = """
+あまいもののせいかはがいたいです
+あるいわ
+バスあるいわでんしゃでかいしゃにかよいます
+もしくわ
+でんわもしくわメールでれんらくしてください
+いまわねているばあいでわありません
+えいごわいろいろなくにではなされています
+おとうとわいやいやへやをそうじしています
+おもいにもつをかたにかついではこびました
+おもいはこわもちにくいです
+かぎわさんばんです
+きっぷをわすれたばかりにげきじょうにはいれませんでした
+いいえきっぷをわすれたばかりにげきじょうにはいれませんでした
+いいえじかんをまちがえたばかりにげきじょうにはいれませんでした
+くつのままはいってもいいですか
+いいえくつのままはいってもいいですか
+きょうわめがいたいですきょうわおなかがいたいです
+ことばにかえてきれいなはなをわたします
+こどもがははのてをしっかりにぎっています
+こどものときまいにちへやをかたづけさせられました
+このかばんわかるそうです
+このはこわかるいしもちやすいです
+このふくろわかるそうです
+このふるいはしわつよいかぜにもまけないとくべつなこうぞうになっています
+このへやわしずかできれいです
+このへやわせまいですがあかるいです
+さぎょうにわぐんてがひつようです
+さんかひわいくらですか
+じゅうにじまでわねません
+すんぷわしゅくばとしてのれきしがあります
+そのはこわおもそうです
+てんちょうわスタッフにはこをはこばせました
+とうきょうにくらべておおさかわやちんがやすいです
+なつやすみになおしまえいこうとおもっています
+ははわあしたあめだといいました
+ははわせんせいです
+ははわわたしにへやをそうじさせました
+よるわベランダではなさないでほしいです
+かいぎでじゆうにはつげんしてください
+しけんのまえにははがわたしをはげましてくれました
+""".split()
+
+
+def fold(kana):
+    return kana.translate(str.maketrans('わえを', 'はへお'))
+
+
+CHECKED_BY_KANA = {fold(line): line for line in CHECKED}
+
+
+def checked_reading(entry, base):
+    line = CHECKED_BY_KANA.get(fold(strip_punct(base)))
+    if not line or len(line) != len(strip_punct(entry['text'])):
+        return None
+    letters_left = iter(line)
+    out = []
+    for ch in entry['text']:
+        if not strip_punct(ch):
+            out.append(ch)
+            continue
+        sound = next(letters_left)
+        out.append(sound if sound in 'はへわえ' else ch)
+    return ''.join(out)
+
+
 def decide(entry):
     if entry.get('speaker') == 'kana':
         return None
     key = entry['key']
     base = key.split('slow:', 1)[1] if key.startswith('slow:') else key
     base = base.split('|', 1)[1] if '|' in base else base
+    checked = checked_reading(entry, base)
+    if checked:
+        return checked
     text = entry['text']
     kana = strip_punct(text)
     if not re.search(r'[はへ]', kana):
@@ -114,9 +244,13 @@ def decide(entry):
     if re.search(r'[一-龯々]', base):
         offsets = particle_offsets(base, kana)
     if offsets is None:
+        offsets = written_offsets(jaconv.kata2hira(kana))
+    if offsets is None:
         source = text.replace('、', '') if entry.get('slow') else text
         offsets = particle_offsets(source, kana, guard=True) or []
-    offsets = [o for o in offsets if kana[o] in 'はへ']
+    # Partikel tidak pernah diikuti ん, っ, ー, atau huruf kecil (はんめん, はっけん), dan はまなこ nama danau.
+    offsets = [o for o in offsets if kana[o] in 'はへ' and not re.match(r'.(?:[んっゃゅょーぁぃぅぇぉ]|まなこ)', kana[o:])
+               and not inside_word(kana, o)]
     if not offsets:
         return None
     marks = set(offsets)
