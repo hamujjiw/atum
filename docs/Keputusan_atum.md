@@ -165,8 +165,9 @@ Huruf baru punya cara ingat (permintaan pemilik 22 Desember 2026). Letaknya **sa
 
 - **Kana**: 46 hiragana dan 46 katakana dasar. Goresan aslinya digambar di atas benda yang mirip bentuknya dan judulnya menebalkan bunyinya (**KA**rate). Katakana yang mirip hiraganya memakai bayangan huruf hiragana itu. Huruf bertitik dan gabungan memakai penjelasan bentuknya sendiri.
 - **Kanji**: 93 dari 100 kanji Paw 1 sampai 48. Kanji yang bentuknya memang gambar (山, 川) memakai gambar. Kanji gabungan mewarnai goresannya per bagian, dan nama bagiannya memakai warna yang sama (人 + 木 di 休), lalu satu kalimat menebalkan artinya. Kanji yang ceritanya dipaksakan dibiarkan tanpa petunjuk (年, 午, 前, 今, 西, 南, 万). Ceritanya cara mengingat, bukan asal-usul huruf.
+- **Kanji Paw 49 sampai 168**: 502 dari 552 kanji, gayanya sama (`kanji-n4.mjs` dan `kanji-n3.mjs`). Sisanya sengaja kosong karena ceritanya dipaksakan atau temanya berat (死, 殺). Bagian ini masuk pembaruan Pass: Paw 1 sampai 48 tetap gratis, sisanya mengikuti kunci Paw begitu paket dijual.
 
-Petunjuk tidak dibacakan, tidak diuji, dan tidak menyentuh progres. Isinya `content/kana-hints.json` dan `content/kanji-hints.json`, dibuat `tools/memory-art/build.mjs` dari `letters.mjs` dan `kanji.mjs`, dan dimuat terpisah saat dibutuhkan. Semua halaman huruf muat tanpa gulir di 360 x 640 dan 375 x 660 (`kana-hint.spec.ts`, `kanji-hint.spec.ts`).
+Petunjuk tidak dibacakan, tidak diuji, dan tidak menyentuh progres. Isinya `content/kana-hints.json` dan `content/kanji-hints.json`, dibuat `tools/memory-art/build.mjs` dari `letters.mjs`, `kanji.mjs`, `kanji-n4.mjs`, dan `kanji-n3.mjs`, dan dimuat terpisah saat dibutuhkan. Semua halaman huruf muat tanpa gulir di 360 x 640 dan 375 x 660 (`kana-hint.spec.ts`, `kanji-hint.spec.ts`).
 
 ### Menulis huruf
 
