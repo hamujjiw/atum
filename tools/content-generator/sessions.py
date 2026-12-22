@@ -290,6 +290,20 @@ def word_class(word):
     return 'noun'
 
 
+# Paw N2 (169 ke atas) terkunci, jadi aturan nama tempat hanya berlaku sampai Paw 168.
+PLACE_RULE_UNTIL = 168
+NOT_PLACE_ID = {'TV', 'Wi-Fi'}
+MONTH_EN = re.compile(r'^(January|February|March|April|May|June|July|August|September|October|November|December)$')
+
+
+def is_place(word):
+    """G44: nama tempat atau nama diri (Tokyo, Kastel Okayama), dikenali dari arti yang berhuruf besar di kedua bahasa.
+    Nama tempat di antara kata biasa, atau sebaliknya, membuat jawabannya ketahuan tanpa tahu artinya."""
+    mid, en = word['meaning']['id'], word['meaning']['en']
+    return (mid[:1].isupper() and en[:1].isupper() and mid not in NOT_PLACE_ID and not MONTH_EN.match(en)
+            and word_class(word) == 'noun')
+
+
 class _BornSet(set):
     """Pola yang sudah dikenalkan, dengan nomor Paw tempat pola itu pertama masuk."""
 
@@ -367,6 +381,20 @@ class Pool:
                       if other is not None and self.fresh(is_word, key)]
             cached.sort(key=lambda entry: entry[:3])
             cached = [(entry[0], entry[2], entry[3]) for entry in cached]
+            self._cache[key] = cached
+        return cached
+
+    def place_entries(self):
+        """Semua nama tempat yang sudah dikenalkan, terbaru dulu. Tanpa jendela G44: di 6 Paw terakhir sering hanya ada
+        satu nama tempat, dan nama kota lama tetap pengecoh yang wajar untuk nama tempat baru."""
+        key = 'place_entries'
+        cached = self._cache.get(key)
+        if cached is None:
+            found = [(age, -self.born_of(True, key_), -n, other)
+                     for n, (key_, (other, age)) in enumerate(self.words.items())
+                     if other is not None and is_place(other)]
+            found.sort(key=lambda entry: (entry[1], entry[0], entry[2]))
+            cached = [(entry[0], entry[2], entry[3]) for entry in found]
             self._cache[key] = cached
         return cached
 
@@ -2072,6 +2100,12 @@ class Builder:
         item_id = sense(item['meaning']['id'])
         item_en = sense(item['meaning']['en'])
         item_pattern = item.get('pattern')
+        early = entries
+        if is_word and 1 <= (pool.current or 0) <= PLACE_RULE_UNTIL:
+            if is_place(item):
+                entries = pool.place_entries()
+            else:
+                early = entries = [entry for entry in entries if not is_place(entry[2])]
         found = []
         found_jps = set()
         found_ids = set()
@@ -2108,7 +2142,7 @@ class Builder:
             # agar kata tunggal seperti だれ/どなた di Paw 2 dan kata bantu bilangan di Paw 4-5 tetap punya soal kata.
             item_shown = shown(item, pool)
             found_shown = {shown(o, pool) for _, o in found}
-            for _, _, other in entries:
+            for _, _, other in early:
                 ojp = other['jp']
                 if ojp == item_jp or ojp in found_jps:
                     continue

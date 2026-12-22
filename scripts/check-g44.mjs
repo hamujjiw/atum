@@ -265,6 +265,21 @@ export function wordClass(word) {
   return 'noun'
 }
 
+// Paw N2 (169 ke atas) terkunci; aturan nama tempat berlaku sampai Paw 168, sama dengan `is_place` di sessions.py.
+const PLACE_RULE_UNTIL = 168
+const NOT_PLACE_ID = new Set(['TV', 'Wi-Fi'])
+const MONTH_EN =
+  /^(January|February|March|April|May|June|July|August|September|October|November|December)$/
+const capital = (text) => /^\p{Lu}/u.test(text)
+
+/** Nama tempat atau nama diri, dikenali dari arti yang berhuruf besar di kedua bahasa. */
+export const isPlace = (word) =>
+  capital(word.meaning.id) &&
+  capital(word.meaning.en) &&
+  !NOT_PLACE_ID.has(word.meaning.id) &&
+  !MONTH_EN.test(word.meaning.en) &&
+  wordClass(word) === 'noun'
+
 const FORM_ENDINGS = [
   'ませんでした',
   'ましょうか',
@@ -351,6 +366,7 @@ export function strayChoices(exercise, index, paw) {
   const [answer, ...others] = exercise.choices
   const isWord = (exercise.words?.length ?? 0) === 1 && !index.line.has(sentenceOf(exercise) ?? '')
   if (isWord) {
+    const placeRule = paw <= PLACE_RULE_UNTIL
     // Soal kata: pengecoh harus kata dari jendela yang sama, bukan kata lama acak.
     for (const other of others) {
       // Satu bunyi atau arti bisa milik beberapa kata; cukup salah satunya yang baru.
@@ -363,8 +379,11 @@ export function strayChoices(exercise, index, paw) {
       const answerEntry = index.wordEntry.get(exercise.words[0])
       const fits = (key) => {
         const entry = index.wordEntry.get(key)
+        if (placeRule && entry && answerEntry && isPlace(entry) && isPlace(answerEntry)) return true
         if (!recent(key)) return false
         if (!answerClass || !entry) return true
+        // Nama tempat di antara kata biasa, atau sebaliknya, membuat jawabannya ketahuan tanpa tahu artinya.
+        if (placeRule && isPlace(entry) !== isPlace(answerEntry)) return false
         if (wordClass(entry) !== answerClass) return false
         return (
           !['form', 'verb', 'adjective'].includes(answerClass) || sameVerbOrForm(answerEntry, entry)
