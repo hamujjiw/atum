@@ -4,7 +4,7 @@ import { eventCopy } from '@/components/app/eventCopy'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
-import { DAILY_CAP, emptyCloset, kobanToday, CLOSET_VERSION } from '@/domain/closet'
+import { emptyCloset, kobanToday, CLOSET_VERSION } from '@/domain/closet'
 import { localDate } from '@/domain/dates'
 import { kanaPassed } from '@/domain/kanaGate'
 import {
@@ -13,6 +13,7 @@ import {
   eventProgress,
   type EventTaskId,
 } from '@/domain/seasonalEvent'
+import { useDailyCap } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
 import { useEventSheet } from '@/hooks/useEventSheet'
 import { useStats } from '@/hooks/useStats'
@@ -60,6 +61,7 @@ function GiftGlyph() {
 }
 
 export function EventPage() {
+  const dailyCap = useDailyCap()
   const navigate = useNavigate()
   const location = useLocation()
   const state = useAppState()
@@ -272,7 +274,7 @@ export function EventPage() {
 
   // Di luar masa event: halaman tetap tersedia sebagai pusat ritme & misi harian yang tenang.
   const earnedToday = kobanToday(closet, today)
-  const capped = earnedToday >= DAILY_CAP
+  const capped = earnedToday >= dailyCap
   const dailyDone = dailyTodayTasks(closet, today, stats.goalDone >= stats.goal)
   const doneCount = EVENT_TASKS.filter((task) => dailyDone[task]).length
 
@@ -293,11 +295,11 @@ export function EventPage() {
             <span className={styles.kicker}>{copy.dailyKicker}</span>
             <h2 className={styles.setName}>
               {capped
-                ? copy.dailyKobanCapped(DAILY_CAP)
-                : copy.dailyKobanStatus(earnedToday, DAILY_CAP)}
+                ? copy.dailyKobanCapped(dailyCap)
+                : copy.dailyKobanStatus(earnedToday, dailyCap)}
             </h2>
             <p className={styles.setLine}>
-              {capped ? copy.dailyKobanCappedDesc : copy.dailyKobanDesc(DAILY_CAP)}
+              {capped ? copy.dailyKobanCappedDesc : copy.dailyKobanDesc(dailyCap)}
             </p>
           </div>
         </section>

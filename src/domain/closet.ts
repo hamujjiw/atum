@@ -541,6 +541,8 @@ export const KOBAN = {
   simulasi: 60,
 } as const
 export const DAILY_CAP = 15
+/** Batas harian selama Pass atau Maneki berlaku (`dailyCapOf`). */
+export const PLAN_DAILY_CAP = 25
 
 export interface KobanAward {
   /** Kunci klaim sekali seumur akun; tanpa kunci selalu diberikan. */
@@ -555,13 +557,14 @@ export const kobanToday = (closet: Closet, today: string): number =>
 
 /**
  * Memberi koban. Award yang kuncinya sudah di `claims` dilewati; yang harian dipotong supaya total hari itu
- * tidak melewati `DAILY_CAP`, dan kuncinya tetap dicatat walau terpotong jadi 0 supaya tidak bisa diklaim besok.
+ * tidak melewati `cap`, dan kuncinya tetap dicatat walau terpotong jadi 0 supaya tidak bisa diklaim besok.
  * `capped` benar kalau ada award harian yang terpotong.
  */
 export function awardKoban(
   closet: Closet,
   awards: readonly KobanAward[],
   today: string,
+  cap = DAILY_CAP,
 ): { closet: Closet; gained: number; capped: boolean } {
   const claims = { ...closet.claims }
   let day = kobanToday(closet, today)
@@ -576,7 +579,7 @@ export function awardKoban(
     }
     let amount = Math.max(0, Math.floor(award.amount))
     if (award.daily) {
-      const room = Math.max(0, DAILY_CAP - day)
+      const room = Math.max(0, cap - day)
       if (amount > room) {
         amount = room
         capped = true

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from './base.ts'
-import { canOpenPaw, capPlacement, parseAccess } from '../../src/domain/access.ts'
+import { canOpenPaw, capPlacement, dailyCapOf, parseAccess } from '../../src/domain/access.ts'
 import { cityPlacementOutcome } from '../../src/domain/cityPlacement.ts'
 import { allMapPaws, markPawsCompleted } from '../../src/domain/pawMap.ts'
 import { CURRICULUM_VERSION, emptyProgress } from '../../src/domain/progressModel.ts'
@@ -137,6 +137,17 @@ test('aturan: satu fungsi untuk kunci mati, akun lama, akun baru, paket, dan Paw
   expect(open(rights(), 61, progress)).toBe(false)
 })
 
+test('aturan: batas koban harian 25 selama paket berlaku, 15 untuk yang lain', () => {
+  const cap = (plans: unknown[]) => dailyCapOf(parseAccess(rights({ plans })), Date.now())
+  expect(dailyCapOf(null, Date.now())).toBe(15)
+  expect(cap([])).toBe(15)
+  expect(cap([plan('pass', -5, 25)])).toBe(25)
+  expect(cap([plan('pass', -40, -1)])).toBe(15)
+  expect(cap([plan('pass', 5, 35)])).toBe(15)
+  expect(cap([plan('maneki', -5, null)])).toBe(25)
+  expect(cap([plan('maneki-donatur', -5, null)])).toBe(25)
+})
+
 test('aturan: tes penempatan tidak menandai Paw terkunci sebagai selesai', () => {
   const osaka = cityPlacementOutcome(4, false)
   const check = (access: unknown) => (id: string) =>
@@ -213,6 +224,42 @@ test.describe('kunci paket', () => {
       await expectOpen(page, '/pelajaran/paw-25')
       await page.route(`${FAKE_SUPABASE}/**`, (route) => route.abort('internetdisconnected'))
       await expectOpen(page, '/pelajaran/paw-25')
+    })
+
+  for (const [name, plans, cap, after] of [
+    ['Pass aktif', [plan('pass', -5, 25)], 25, 19],
+    ['Pass habis', [plan('pass', -40, -1)], 15, 15],
+  ] as const)
+    test(`${name}: koban harian dipotong di ${cap} dan Toko menulis batasnya`, async ({ page }) => {
+      await signedIn(page, rights({ plans }))
+      const today = await page.evaluate(async () => {
+        // @ts-expect-error Disajikan server uji Vite.
+        const { store } = await import('/src/services/local/store.ts')
+        // @ts-expect-error Disajikan server uji Vite.
+        const { progressService } = await import('/src/services/index.ts')
+        // @ts-expect-error Disajikan server uji Vite.
+        const { emptyCloset } = await import('/src/domain/closet.ts')
+        const state = store.getState()
+        const d = new Date().toLocaleDateString('sv-SE')
+        store.replace({
+          ...state,
+          user: {
+            ...state.user,
+            history: {},
+            onboarding: { ...state.user.onboarding, dailyGoal: 1 },
+            closet: { ...emptyCloset(4), today: { d, n: 14 } },
+          },
+        })
+        await progressService.completeReview({
+          answers: Array.from({ length: 10 }, (_, i) => ({ itemId: `uji:${i}`, correct: true })),
+          durationMs: 1000,
+          noKoban: true,
+        })
+        return store.getState().user.closet.today.n
+      })
+      expect(today).toBe(after)
+      await page.goto('/lemari?tab=toko')
+      await expect(page.getByText(`Hari ini: ${after} dari ${cap} koban harian`)).toBeVisible()
     })
 
   test('Pass habis: progres utuh dan materi berbayar terkunci lagi', async ({ page }) => {
