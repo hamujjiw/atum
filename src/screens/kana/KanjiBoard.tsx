@@ -36,7 +36,8 @@ import { useGuestGate } from '@/hooks/useGuestGate'
 import { audioService } from '@/services'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
-import { KanjiWrite } from './KanjiWrite'
+import { StrokeSteps } from '@/components/exercises/StrokeSteps'
+import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
@@ -250,9 +251,11 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
         onClose={() => setOpen(null)}
       >
         {open && writing && (
-          <KanjiWrite
+          <LetterWrite
             key={open.id}
-            kanji={open}
+            id={open.id}
+            letter={open.jp}
+            label={open.meaning ?? ''}
             guided={writeGuided}
             onGuided={setWriteGuided}
             onClose={() => setWriting(false)}
@@ -302,6 +305,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                 </div>
               )}
             </dl>
+            <StrokeSteps letter={open.jp} kind="kanji" />
             <Button
               block
               variant="secondary"

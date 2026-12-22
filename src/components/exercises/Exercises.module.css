@@ -831,6 +831,8 @@
 .traceHead {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
   gap: var(--space-3);
 }
 
@@ -857,7 +859,6 @@
 }
 
 .traceLabel {
-  flex: 1;
   color: var(--color-primary-ink);
   font-size: var(--type-heading);
   font-weight: var(--type-heading-weight);
@@ -865,10 +866,12 @@
 }
 
 .traceHelp {
+  width: 100%;
   color: var(--color-text-2);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
+  text-align: center;
 }
 
 .traceWrap {
@@ -948,6 +951,33 @@
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
   text-align: center;
+}
+
+/* Contoh menulis: setiap goresan digambar sesudah goresan sebelumnya selesai. */
+.traceDemo {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-dasharray: 1 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 7;
+  animation: trace-draw var(--duration-stroke-draw) var(--ease-out)
+    calc(var(--stroke) * var(--duration-stroke-step) + var(--duration-slow)) both;
+}
+
+@keyframes trace-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes trace-flow {
