@@ -16,8 +16,11 @@ function capacitorGlobal(): CapacitorGlobal | null {
   return (window as unknown as { Capacitor?: CapacitorGlobal }).Capacitor ?? null
 }
 
-/** True hanya pada build mobile (`vite build --mode mobile`). */
-export const isMobileBuild: boolean = import.meta.env.MODE === 'mobile'
+/**
+ * True hanya pada build mobile (`vite build --mode mobile`). Dibaca saat modul dimuat, jadi `?.` wajib:
+ * di Node (tes Playwright) `import.meta.env` tidak ada. Vite tetap mengganti `import.meta.env?.MODE` saat build.
+ */
+export const isMobileBuild: boolean = import.meta.env?.MODE === 'mobile'
 
 /** True saat aplikasi berjalan di dalam shell native Capacitor (Android atau iOS). */
 export function isNativeApp(): boolean {
