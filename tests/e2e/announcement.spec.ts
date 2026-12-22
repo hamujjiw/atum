@@ -32,6 +32,7 @@ const PLAN = {
       'Yuk, melangkah lebih jauh!',
       'Lanjut terus bareng Atum Pass',
       'Maneki: sekali bayar, buka selamanya',
+      'Tertarik sama Maneki?',
     ],
     next: 'Lanjut',
     back: 'Kembali',
@@ -46,6 +47,7 @@ const PLAN = {
       'Let’s take it a step further!',
       'Keep going with Atum Pass',
       'Maneki: pay once, unlock forever',
+      'Interested in Maneki?',
     ],
     next: 'Next',
     back: 'Back',
@@ -197,7 +199,7 @@ test.describe('popup pengumuman', () => {
   })
 
   for (const lang of ['id', 'en'] as const)
-    test(`pengenalan paket: empat halaman muat dan tombol tertarik tercatat (${lang})`, async ({
+    test(`pengenalan paket: lima halaman muat dan tombol tertarik tercatat (${lang})`, async ({
       page,
     }, testInfo) => {
       const server = await signedIn(page, lang)
@@ -218,7 +220,9 @@ test.describe('popup pengumuman', () => {
         await page.setViewportSize(size)
         for (const [index, title] of p.titles.entries()) {
           await expect(popup(page).getByRole('heading', { name: title })).toBeVisible()
-          await expect(popup(page).getByText(p.stillFree)).toHaveCount(index >= 2 ? 1 : 0)
+          await expect(popup(page).getByText(p.stillFree)).toHaveCount(
+            index === 2 || index === 3 ? 1 : 0,
+          )
           const fits = await popup(page).evaluate(
             (node) =>
               node.scrollHeight <= node.clientHeight + 1 &&
@@ -295,9 +299,9 @@ test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu me
   await expect(publish).toBeEnabled()
   await preview.getByRole('button', { name: 'Indonesia' }).click()
   await page.screenshot({ path: testInfo.outputPath('dashboard-paket.png'), fullPage: true })
-  for (let step = 0; step < 3; step++) await preview.getByRole('button', { name: 'Lanjut' }).click()
+  for (let step = 0; step < 4; step++) await preview.getByRole('button', { name: 'Lanjut' }).click()
   await expect(preview.getByRole('button', { name: 'Aku tertarik' })).toBeVisible()
-  await page.screenshot({ path: testInfo.outputPath('dashboard-paket-4.png'), fullPage: true })
+  await page.screenshot({ path: testInfo.outputPath('dashboard-paket-5.png'), fullPage: true })
   await preview.getByRole('button', { name: 'Nanti dulu' }).click()
   await expect(preview).toContainText('Terima kasih ya')
 

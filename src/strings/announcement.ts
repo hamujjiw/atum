@@ -44,7 +44,6 @@ const id = {
         ['12 bulan', 'Rp99.000'],
       ],
       was: 'Rp228.000',
-      note: 'Tanpa perpanjang otomatis. Tanggal mulainya pasti kami kabarin dulu.',
     },
     maneki: {
       title: 'Maneki: sekali bayar, buka selamanya',
@@ -55,6 +54,10 @@ const id = {
         'Akses N2 begitu rilis',
         'Kostum, lencana, & tag Maneki',
       ],
+    },
+    closing: {
+      title: 'Tertarik sama Maneki?',
+      body: 'Tanggal mulainya pasti kami kabarin dulu.',
     },
   },
 }
@@ -103,13 +106,16 @@ const en: AnnouncementStrings = {
         ['12 months', 'Rp99,000'],
       ],
       was: 'Rp228,000',
-      note: 'No auto-renewal. We’ll let you know the start date first.',
     },
     maneki: {
       title: 'Maneki: pay once, unlock forever',
       price: 'Rp49,000',
       slots: 'Only 50 slots',
       perks: ['Instant access to N4 & N3', 'N2 access on release', 'Maneki costume, badge, & tag'],
+    },
+    closing: {
+      title: 'Interested in Maneki?',
+      body: 'We’ll let you know the start date first.',
     },
   },
 }

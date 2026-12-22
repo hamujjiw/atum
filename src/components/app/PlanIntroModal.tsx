@@ -5,10 +5,10 @@ import { MedallionCat } from './MedallionCat'
 import { ManekiPrice, PassPrices, PlanPerks } from './PlanCards'
 import styles from './PlanIntroModal.module.css'
 
-const PAGES = 4
+const PAGES = 5
 const NOTE_MAX = 500
 
-/** Pengenalan paket berbayar: terima kasih, yang tetap gratis dan alasannya, Pass, lalu Maneki dengan tombol tertarik. */
+/** Pengenalan paket berbayar: terima kasih, yang tetap gratis dan alasannya, Pass, Maneki, lalu penutup dengan masukan dan tombol tertarik. */
 export function PlanIntroModal({
   locale,
   open,
@@ -69,7 +69,6 @@ export function PlanIntroModal({
           {stillFree}
           <p>{p.pass.body}</p>
           <PassPrices prices={p.pass.prices} was={p.pass.was} />
-          <p className={styles.note}>{p.pass.note}</p>
         </>
       ),
     },
@@ -80,9 +79,17 @@ export function PlanIntroModal({
           {stillFree}
           <ManekiPrice slots={p.maneki.slots} price={p.maneki.price} />
           <PlanPerks items={p.maneki.perks} icons={['book', 'star', 'hanger']} gold />
+        </>
+      ),
+    },
+    {
+      title: p.closing.title,
+      content: (
+        <>
+          <p>{p.closing.body}</p>
           <textarea
             className={styles.field}
-            rows={1}
+            rows={3}
             maxLength={NOTE_MAX}
             aria-label={p.note}
             placeholder={p.note}
@@ -104,8 +111,8 @@ export function PlanIntroModal({
       title={<span lang={locale}>{current.title}</span>}
       illustration={
         <MedallionCat
-          size={page === 0 ? 'large' : last ? 'small' : 'medium'}
-          mascot={last ? 'mochi' : undefined}
+          size={page === 0 || last ? 'large' : 'medium'}
+          mascot={page >= 3 ? 'mochi' : undefined}
         />
       }
       actions={

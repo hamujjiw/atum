@@ -18,7 +18,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
 .back {
@@ -59,17 +59,11 @@
   flex: none;
 }
 
-.note {
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-}
-
 .dots {
   display: flex;
   justify-content: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-1);
+  margin-block: var(--space-2) var(--space-1);
 }
 
 .dots span {
@@ -87,7 +81,7 @@
 .field {
   width: 100%;
   min-height: 44px;
-  max-height: 96px;
+  max-height: 120px;
   padding: var(--space-2) var(--space-3);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-small);
@@ -107,25 +101,10 @@
   outline-offset: 2px;
 }
 
-/* Layar pendek: halaman harga harus muat tanpa gulir di 360 x 640. */
-@media (max-height: 700px) {
-  .modal {
-    gap: var(--space-2);
-    padding-top: calc(var(--space-8) + var(--space-2));
-    padding-bottom: var(--space-2);
-  }
-
+/* 360 x 640: halaman terpanjang tetap muat tanpa gulir. */
+@media (max-height: 650px) {
   .modal [data-size='medium'] {
     width: 72px;
     height: 72px;
-  }
-
-  .modal [data-size='small'] {
-    width: 48px;
-    height: 48px;
-  }
-
-  .page li {
-    padding-block: 3px;
   }
 }

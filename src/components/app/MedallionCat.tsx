@@ -7,7 +7,7 @@ export function MedallionCat({
   size,
   mascot,
 }: {
-  size: 'large' | 'medium' | 'small'
+  size: 'large' | 'medium'
   /** Kosong berarti kucing pengguna dengan kostum yang sedang dipakai. */
   mascot?: ComponentProps<typeof Cat>['mascot']
 }) {
