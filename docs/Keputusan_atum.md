@@ -493,7 +493,17 @@ Keputusan pemilik 22 Desember 2026, menggantikan bagian "Jalur belajar tidak per
 - Ketiganya membuka semua Paw yang sudah rilis. N2 tetap mengikuti `HIDDEN_CITIES` dan `UPCOMING_LEVELS`.
 - Penyedia pembayaran belum dipilih. Admin memberi dan mencabut hak akses lewat email sesudah pembayarannya masuk.
 
-Aturan kuncinya satu fungsi murni, `canOpenPaw` di `src/domain/access.ts`, dipakai peta (`buildPawMap`), penjaga rute (`PaidGate` di `guards.tsx`, lewat `canOpenPath` yang memetakan alamat ke Paw-nya), Kotoba N3, dan tes penempatan (`capPlacement`, supaya tes tidak menandai Paw terkunci sebagai selesai). Kartu di Ulangan dan tab Kata tidak disentuh. Hak akses, tanggal akun dibuat, dan pengaturan kunci ikut jawaban `sync_pull`, lalu disimpan di perangkat per akun (`accessStore`, kunci `atum:akses`) supaya yang sudah bayar tetap terbuka saat offline. Selama server belum pernah menjawab, tidak ada yang terkunci. Tamu tidak ikut sinkron, jadi pengaturannya ditanya sekali lewat `access_public`, tanpa data apa pun, hanya saat membuka materi di atas Paw 24.
+Aturan kuncinya satu fungsi murni, `canOpenPaw` di `src/domain/access.ts`, dipakai peta (`buildPawMap`), penjaga rute (`PaidGate` di `guards.tsx`, lewat `canOpenPath` yang memetakan alamat ke Paw-nya), daftar di tab, dan tes penempatan (`capPlacement`, supaya tes tidak menandai Paw terkunci sebagai selesai). Hak akses, tanggal akun dibuat, dan pengaturan kunci ikut jawaban `sync_pull`, lalu disimpan di perangkat per akun (`accessStore`, kunci `atum:akses`) supaya yang sudah bayar tetap terbuka saat offline. Selama server belum pernah menjawab, tidak ada yang terkunci. Tamu tidak ikut sinkron, jadi pengaturannya ditanya sekali lewat `access_public`, tanpa data apa pun, hanya saat membuka materi di atas Paw 24.
+
+Selain Paw di peta, kunci yang sama berlaku di tempat lain yang memuat isinya. Yang belum dipelajari dan butuh paket membuka layar terkunci yang sudah ada; yang sudah dipelajari tetap tampil dan tetap bisa diulang.
+
+- Tab Kata: kata Paw berbayar yang belum dikenalkan disembunyikan, tombol "Lihat Paw berikutnya" bergembok.
+- Huruf bagian Kanji: huruf dan furigananya tetap tampil, tetapi rincian (arti, bacaan lengkap, contoh kata) dan "Pelajari kanji" hanya untuk Paw yang terbuka. Kanji lama tanpa Paw ikut Paw 96.
+- Pola: baris yang belum dipelajari tetap tampil bergembok, rinciannya tidak dibuka.
+- Kotoba N3: butuh semua Paw N3 terbuka, jadi satu Paw N3 yang lulus tidak membuka seluruh paketnya. Kata yang sudah dipelajari tetap muncul di Ulangan.
+- Halaman dengar `/dengar/:pawId`: Paw di atas 24 ikut terkunci. Pengunjung tanpa akun diperlakukan seperti tamu.
+
+Belum dikunci karena menunggu keputusan pemilik: Latihan soal N4 dan N3, dan PDF Buku Paw. Contoh soal simulasi tetap terbuka untuk semua. Ulangan, latihan, dan tantangan kilat hanya memakai materi yang sudah dipelajari, jadi tidak pernah dikunci.
 
 Di server (`20261222140000_paket_berbayar.sql`) akun hanya bisa membaca haknya sendiri; semua tulisan lewat RPC yang memeriksa admin. Batas 50 slot dihitung sesudah baris pengaturan dikunci, jadi dua permintaan bersamaan antre dan slot ke-51 ditolak. Penyedia pembayaran nanti cukup memanggil `_access_grant` dari server. Kunci ini ada di aplikasi: isi pelajaran tetap berkas publik.
 

@@ -3,7 +3,7 @@ import { MedallionCat } from '@/components/app/MedallionCat'
 import { PassPrices } from '@/components/app/PlanCards'
 import { Button } from '@/components/ui'
 import { PASS_OPTIONS } from '@/domain/plans'
-import { useAccess } from '@/hooks/useAccess'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
 import { t } from '@/strings'
 import { planTexts as copy } from '@/strings/plans'
@@ -16,7 +16,7 @@ export default function PaidLocked() {
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const { auth } = useAppState()
-  const shop = useAccess()?.shop === true
+  const shop = usePaidLock().access?.shop === true
   return (
     <main className={styles.locked}>
       <MedallionCat size="large" />
@@ -37,7 +37,7 @@ export default function PaidLocked() {
             {copy.see}
           </Button>
         )}
-        {auth.status === 'guest' && (
+        {auth.status !== 'linked' && (
           <Button
             block
             variant="secondary"

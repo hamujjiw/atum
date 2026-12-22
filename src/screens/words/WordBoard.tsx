@@ -18,6 +18,7 @@ import {
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { isOneMora, moraLetter } from '@/domain/voice'
 import { wordConfusableAvailable } from '@/domain/wordSession'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useLearnedView } from '@/hooks/useAdmin'
@@ -80,7 +81,14 @@ export function WordBoard() {
     upcomingLevel,
     picker,
   } = useCollectionCity({ learnedCities, onCityChange: () => setShowAll(false) })
-  const { shown, hidden } = visiblePawWordSections(progress, introduced, value, showAll)
+  const { canOpen } = usePaidLock()
+  const { shown, hidden, paid } = visiblePawWordSections(
+    progress,
+    introduced,
+    value,
+    showAll,
+    canOpen,
+  )
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const collected = pawWordCount(openCities, srs.items).introduced
   const activeSrs = useActiveSrs(true)
@@ -235,6 +243,16 @@ export function WordBoard() {
           {hidden > 0 && (
             <Button variant="secondary" block onClick={() => setShowAll(true)}>
               {t.words.showMore(hidden)}
+            </Button>
+          )}
+          {hidden === 0 && paid.length > 0 && (
+            <Button
+              variant="secondary"
+              block
+              icon={<Icon name="lock" size={18} />}
+              onClick={() => go(`/pelajaran/${paid[0]}`)}
+            >
+              {t.words.showMore(paid.length)}
             </Button>
           )}
         </>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { SegmentedOption } from '@/components/app/Segmented'
 import {
   citiesOf,
+  FIRST_CITY,
   HIDDEN_CITIES,
   isUpcomingLevel,
   UPCOMING_LEVELS,
@@ -15,6 +16,7 @@ import {
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { useAppState } from './useAppState'
+import { useAskLock } from './useAskLock'
 import { useOpenCities } from './useOpenCities'
 
 const cities = citiesOf(course)
@@ -88,6 +90,7 @@ export function useCollectionCity({
     learnedCities,
     stampedCities,
   })
+  useAskLock(value !== FIRST_CITY)
   const level = levelOf(value)
   const effectiveUpcoming: UpcomingLevel | null =
     upcoming ?? (isUpcomingLevel(level) ? level : null)

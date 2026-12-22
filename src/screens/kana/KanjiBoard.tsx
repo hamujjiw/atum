@@ -17,9 +17,16 @@ import {
 } from '@/domain/kanjiSession'
 import { kanjiLibrary } from '@/domain/kanjiShelves'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
-import { availableKanji, isKanjiReleased, visibleCitySigns } from '@/domain/kanjiAvailability'
+import {
+  availableKanji,
+  isKanjiReleased,
+  kanjiOpener,
+  kanjiPawId,
+  visibleCitySigns,
+} from '@/domain/kanjiAvailability'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { cx } from '@/lib/cx'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
@@ -65,12 +72,15 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
   const wordLevel = (jp: string) => srs.kanji?.[kanjiWordId(jp)]?.lvl ?? 0
+  const { canOpen } = usePaidLock()
+  const isOpen = kanjiOpener(srs.items, canOpen)
   const available = availableKanji(
     kanji,
     course,
     progress,
     [view.currentUnitId, view.currentLessonId],
     admin,
+    isOpen,
   )
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
@@ -124,6 +134,10 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   }
 
   const tap = (item: Item) => {
+    if (!isOpen(item)) {
+      go(`/pelajaran/${kanjiPawId(item)}`)
+      return
+    }
     audioService.play(item.words?.[0]?.kana ?? item.audioText)
     setOpen(item)
   }
@@ -206,7 +220,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                       data-state={state}
                       aria-label={t.kana.cellLabel(
                         item.jp,
-                        item.meaning ?? '',
+                        (isOpen(item) && item.meaning) || '',
                         levelText(level(item.id)),
                       )}
                       onClick={() => tap(item)}
