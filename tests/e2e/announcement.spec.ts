@@ -36,6 +36,7 @@ const PLAN = {
     next: 'Lanjut',
     back: 'Kembali',
     interested: 'Aku tertarik',
+    note: 'Ada masukan? (opsional)',
     noted: 'Siap, kamu dikabarin pas Maneki dibuka.',
   },
   en: {
@@ -48,6 +49,7 @@ const PLAN = {
     next: 'Next',
     back: 'Back',
     interested: 'I’m interested',
+    note: 'Any thoughts? (optional)',
     noted: 'Got it, we’ll tell you when Maneki opens.',
   },
 }
@@ -226,6 +228,7 @@ test.describe('popup pengumuman', () => {
           for (let step = 0; step < 3; step++)
             await popup(page).getByRole('button', { name: p.back }).click()
       }
+      await popup(page).getByRole('textbox', { name: p.note }).fill('Semoga ada diskon pelajar')
       await popup(page).getByRole('button', { name: p.interested }).click()
       await expect(popup(page)).toHaveCount(0)
       await expect(page.getByText(p.noted)).toBeVisible()
@@ -233,6 +236,9 @@ test.describe('popup pengumuman', () => {
       await expect
         .poll(() => server.announcementsDone)
         .toEqual([{ p_id: 'umum-info', p_cta: true, p_answer: null }])
+      await expect
+        .poll(() => server.feedbacks.map((row) => row.note))
+        .toEqual(['[Paket] Semoga ada diskon pelajar'])
     })
 })
 

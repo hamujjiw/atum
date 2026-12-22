@@ -23,6 +23,7 @@ export function AnnouncementModal({
   onClose,
   onCta,
   onAnswer,
+  onNote,
 }: {
   announcement: Announcement
   locale: 'id' | 'en'
@@ -30,13 +31,23 @@ export function AnnouncementModal({
   onClose: () => void
   onCta: () => void
   onAnswer: (index: number) => void
+  /** Masukan bebas dari pengenalan paket; tanpa ini (pratinjau admin) tidak dikirim ke mana pun. */
+  onNote?: (note: string) => void
 }) {
   const { kind, title, body, cta, options } = announcement
   const p = announcementTexts[locale]
   const look = LOOK[kind]
   const important = kind === 'penting'
   if (cta?.path === PLAN_INTRO_PATH)
-    return <PlanIntroModal locale={locale} open={open} onClose={onClose} onInterested={onCta} />
+    return (
+      <PlanIntroModal
+        locale={locale}
+        open={open}
+        onClose={onClose}
+        onInterested={onCta}
+        onNote={onNote}
+      />
+    )
   return (
     <Modal
       open={open}

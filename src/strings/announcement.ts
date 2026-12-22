@@ -21,6 +21,8 @@ const id = {
     step: (n: number, total: number) => `Halaman ${n} dari ${total}`,
     interested: 'Aku tertarik',
     noted: 'Siap, kamu dikabarin pas Maneki dibuka.',
+    note: 'Ada masukan? (opsional)',
+    noteFailed: 'Masukanmu belum terkirim. Coba lewat Pengaturan.',
     hello: {
       title: 'Makasih udah belajar bareng atum',
       body: 'Udah lebih dari 2.600 akun yang ikut belajar. Seneng banget lihat semangat kamu!',
@@ -76,6 +78,8 @@ const en: AnnouncementStrings = {
     step: (n, total) => `Page ${n} of ${total}`,
     interested: 'I’m interested',
     noted: 'Got it, we’ll tell you when Maneki opens.',
+    note: 'Any thoughts? (optional)',
+    noteFailed: 'Your note didn’t send. Try again from Settings.',
     hello: {
       title: 'Thanks for learning with atum',
       body: 'More than 2,600 accounts have joined so far. Your energy makes our day!',

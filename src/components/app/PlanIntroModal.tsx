@@ -4,6 +4,7 @@ import { announcementTexts } from '@/strings/announcement'
 import styles from './PlanIntroModal.module.css'
 
 const PAGES = 4
+const NOTE_MAX = 500
 
 /** Pengenalan paket berbayar: terima kasih, alasan, Pass, lalu Maneki dengan tombol tertarik. */
 export function PlanIntroModal({
@@ -11,13 +12,16 @@ export function PlanIntroModal({
   open,
   onClose,
   onInterested,
+  onNote,
 }: {
   locale: 'id' | 'en'
   open: boolean
   onClose: () => void
   onInterested: () => void
+  onNote?: (note: string) => void
 }) {
   const [page, setPage] = useState(0)
+  const [note, setNote] = useState('')
   const texts = announcementTexts[locale]
   const p = texts.plan
   const last = page === PAGES - 1
@@ -26,6 +30,11 @@ export function PlanIntroModal({
     setPage(next)
     // Pembaca layar membaca judul halaman yang baru.
     from.closest('dialog')?.querySelector('h2')?.focus()
+  }
+
+  const finish = (then: () => void) => {
+    if (note.trim()) onNote?.(note.trim())
+    then()
   }
 
   const list = (items: readonly string[]) => (
@@ -78,6 +87,15 @@ export function PlanIntroModal({
           </div>
           {list(p.maneki.perks)}
           <p className={styles.note}>{p.maneki.note}</p>
+          <textarea
+            className={styles.field}
+            rows={1}
+            maxLength={NOTE_MAX}
+            aria-label={p.note}
+            placeholder={p.note}
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+          />
         </>
       ),
     },
@@ -94,7 +112,7 @@ export function PlanIntroModal({
         <Cat
           mood="cheer"
           mascot={last ? 'mochi' : undefined}
-          size={page === 0 ? 144 : 88}
+          size={page === 0 ? 144 : last ? 64 : 88}
           label=""
         />
       }
@@ -107,10 +125,10 @@ export function PlanIntroModal({
           </span>
           {last ? (
             <>
-              <Button block onClick={onInterested}>
+              <Button block onClick={() => finish(onInterested)}>
                 {p.interested}
               </Button>
-              <Button block variant="ghost" onClick={onClose}>
+              <Button block variant="ghost" onClick={() => finish(onClose)}>
                 {texts.later}
               </Button>
             </>
