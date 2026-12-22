@@ -288,9 +288,14 @@ export const isPlace = (word) =>
 const SIMILAR_MEANINGS = JSON.parse(
   readFileSync(new URL('../tools/content-generator/kata_mirip.json', import.meta.url), 'utf8'),
 )
-const similarGroups = new Map()
-for (const [n, group] of SIMILAR_MEANINGS.kelompok.entries())
-  for (const name of group) similarGroups.set(name, [...(similarGroups.get(name) ?? []), n])
+const groupMap = (groups) => {
+  const map = new Map()
+  for (const [n, group] of groups.entries())
+    for (const name of group) map.set(name, [...(map.get(name) ?? []), n])
+  return map
+}
+const similarGroups = groupMap(SIMILAR_MEANINGS.kelompok)
+const activeGroups = groupMap(SIMILAR_MEANINGS.kelompok_paw_aktif)
 const senses = (text) =>
   text
     .replace(/\([^)]*\)/g, '')
@@ -298,32 +303,34 @@ const senses = (text) =>
     .split(/[;,/]/)
     .map((part) => part.trim().replace(/^(?:to|the|a|an) /, ''))
     .filter(Boolean)
-const groupsOf = (word) => formsOf(word).flatMap((name) => similarGroups.get(name) ?? [])
+const groupsOf = (word, map = similarGroups) => formsOf(word).flatMap((name) => map.get(name) ?? [])
 const overlap = (a, b) => a.some((item) => b.includes(item))
 
 /** Dua kata yang artinya hampir sama, aturan yang sama dengan tools/content-generator/kata_mirip.py. */
-export const nearSynonyms = (a, b) =>
-  overlap(senses(a.meaning.id), senses(b.meaning.id)) ||
-  overlap(senses(a.meaning.en), senses(b.meaning.en)) ||
-  overlap(groupsOf(a), groupsOf(b))
+export const nearSynonyms = (a, b, paw = SIMILAR_MEANINGS.mulai_paw) =>
+  paw < SIMILAR_MEANINGS.mulai_paw
+    ? overlap(groupsOf(a, activeGroups), groupsOf(b, activeGroups))
+    : overlap(senses(a.meaning.id), senses(b.meaning.id)) ||
+      overlap(senses(a.meaning.en), senses(b.meaning.en)) ||
+      overlap(groupsOf(a), groupsOf(b))
 
-/** Pasangan kata yang artinya hampir sama di satu soal kata (mulai Paw `mulai_paw`): dua pilihan jadi sama benarnya. */
+/** Pasangan kata yang artinya hampir sama di satu soal kata (sebelum Paw `mulai_paw` hanya `kelompok_paw_aktif`): dua pilihan jadi sama benarnya. */
 export function nearChoices(exercise, index, paw) {
-  if (paw < SIMILAR_MEANINGS.mulai_paw) return []
   const entry = (key) => index.wordEntry.get(key)
   const pairs = []
   const compare = (answer, others) => {
     for (const other of others)
-      if (answer && other && other !== answer && nearSynonyms(answer, other))
+      if (answer && other && other !== answer && nearSynonyms(answer, other, paw))
         pairs.push([answer.jp, other.jp])
   }
-  if (exercise.kind === 'match')
+  // Di Paw aktif soal pasangan boleh: semua arti tampil dan tiap kata punya satu pasangan.
+  if (exercise.kind === 'match' && paw >= SIMILAR_MEANINGS.mulai_paw)
     for (const [i, key] of exercise.words.entries())
       compare(entry(key), exercise.words.slice(i + 1).map(entry))
   if (exercise.kind === 'carrier')
     compare(
       entry(exercise.target),
-      exercise.choices.filter((key) => key !== exercise.target).map(entry),
+      (exercise.choices ?? []).filter((key) => key !== exercise.target).map(entry),
     )
   if (
     exercise.kind === 'drill' &&
@@ -340,7 +347,11 @@ export function nearChoices(exercise, index, paw) {
           ? index.wordShown.get(other)
           : index.wordMeaning.get(other.id)) ?? []
       ).map(entry)
-      if (answer && candidates.length && candidates.every((word) => nearSynonyms(answer, word)))
+      if (
+        answer &&
+        candidates.length &&
+        candidates.every((word) => nearSynonyms(answer, word, paw))
+      )
         pairs.push([answer.jp, candidates[0].jp])
     }
   }
@@ -353,7 +364,7 @@ export function nearChoices(exercise, index, paw) {
       ).map(entry)
       const said = (exercise.words ?? []).map(entry).filter(Boolean)
       const hit = said.find(
-        (word) => candidates.length && candidates.every((other) => nearSynonyms(word, other)),
+        (word) => candidates.length && candidates.every((other) => nearSynonyms(word, other, paw)),
       )
       if (hit) pairs.push([hit.jp, candidates[0].jp])
     }
