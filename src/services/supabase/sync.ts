@@ -14,13 +14,13 @@ import { initialState, migrate, store } from '../local/store'
 import type { AppState, Provider, SrsDoc, UserDoc } from '../types'
 import type { SupabaseClient } from './client'
 import { reportSyncError } from './errorReport'
-import type { Json } from './database'
+import type { Database, Json } from './database'
 
 /** Penanda di perangkat: akun yang tersambung dan apakah ada perubahan yang belum terkirim. */
 const META_KEY = 'atum:sync'
 /**
- * Jeda kirim sesudah perubahan. Tiap sinkron menarik lalu mengirim tiga tabel (enam permintaan yang semuanya tercatat
- * di log Supabase), jadi perubahan kecil ditampung dulu; selesai kegiatan, belanja, lencana, dan pengaturan tetap
+ * Jeda kirim sesudah perubahan. Tiap sinkron menarik lalu mengirim (dua permintaan yang tercatat di log Supabase),
+ * jadi perubahan kecil ditampung dulu; selesai kegiatan, belanja, lencana, dan pengaturan tetap
  * dikirim cepat. Progres selalu tersimpan di perangkat lebih dulu dan dikirim saat aplikasi ditutup atau dibuka lagi.
  */
 const PUSH_DELAY_MS = 1500
@@ -94,6 +94,20 @@ interface Remote {
 }
 
 type Rows = ReturnType<typeof rowsOf>
+
+type TableRow<Name extends keyof Database['public']['Tables']> =
+  Database['public']['Tables'][Name]['Row']
+
+/** Isi akun apa adanya dari server: jawaban `sync_pull`, atau tiga tabel yang dibaca satu per satu. */
+interface Snapshot {
+  admin: boolean
+  profile: TableRow<'profiles'> | null
+  progress: TableRow<'progress'> | null
+  srs: TableRow<'srs'> | null
+}
+
+/** Fungsi sinkron belum ada di server (migrasinya belum dijalankan): PostgREST tidak menemukannya. */
+const missingFunction = (error: { code?: string } | null) => error?.code === 'PGRST202'
 
 /** JSON dengan kunci berurutan: kolom jsonb di server tidak menyimpan urutan kunci. */
 function stable(value: unknown): string {
@@ -370,6 +384,8 @@ export function createSync(supabase: SupabaseClient) {
   let pendingSince: number | null = null
   /** Jumlah percobaan ulang beruntun sesudah kiriman gagal. */
   let retries = 0
+  /** Server belum punya `sync_pull` dan `sync_push`: selama halaman ini terbuka, tabelnya dipakai langsung. */
+  let tablesOnly = false
 
   /** Pemilik sesi Supabase yang sedang aktif; baris akun lain tidak boleh ditarik atau dikirim dengan token ini. */
   async function sessionUid(): Promise<string | null> {
@@ -381,9 +397,19 @@ export function createSync(supabase: SupabaseClient) {
     if ((await sessionUid()) !== uid) throw new Error('session-changed')
   }
 
-  async function pull(uid: string, allowAnyWear = false): Promise<Remote | null> {
-    // Dengan token akun lain RLS mengembalikan hasil kosong, yang bisa disangka akun baru.
-    await ownSession(uid)
+  /** Seluruh isi akun dalam satu permintaan, atau null kalau servernya belum punya fungsinya. */
+  async function fetchSnapshot(uid: string): Promise<Snapshot | null> {
+    if (tablesOnly) return null
+    const { data, error } = await supabase.rpc('sync_pull', { p_uid: uid })
+    if (missingFunction(error)) {
+      tablesOnly = true
+      return null
+    }
+    if (error) throw error
+    return data as unknown as Snapshot
+  }
+
+  async function fetchTables(uid: string): Promise<Omit<Snapshot, 'admin'>> {
     const [profile, progress, srs] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
       supabase.from('progress').select('*').eq('user_id', uid).maybeSingle(),
@@ -391,12 +417,27 @@ export function createSync(supabase: SupabaseClient) {
     ])
     const error = profile.error ?? progress.error ?? srs.error
     if (error) throw error
-    if (!profile.data) return null
-    const row = profile.data
+    return { profile: profile.data, progress: progress.data, srs: srs.data }
+  }
+
+  /** `ready`: isi akun yang sudah ikut datang bersama peran admin, jadi tidak diminta lagi. */
+  async function pull(
+    uid: string,
+    allowAnyWear = false,
+    ready: Snapshot | null = null,
+  ): Promise<Remote | null> {
+    // Dengan token akun lain RLS mengembalikan hasil kosong, yang bisa disangka akun baru.
+    await ownSession(uid)
+    const {
+      profile: row,
+      progress,
+      srs,
+    } = ready ?? (await fetchSnapshot(uid)) ?? (await fetchTables(uid))
+    if (!row) return null
     const sent = stable({
       profile: pick(row, PROFILE_KEYS),
-      progress: pick(progress.data, PROGRESS_KEYS),
-      srs: pick(srs.data, SRS_KEYS),
+      progress: pick(progress, PROGRESS_KEYS),
+      srs: pick(srs, SRS_KEYS),
     })
     const parsed = Date.parse(row.created_at)
     const base = newUser(Number.isFinite(parsed) ? parsed : Date.now())
@@ -428,38 +469,54 @@ export function createSync(supabase: SupabaseClient) {
         history: fromJson<UserDoc['history']>(row.history) ?? {},
         badges: fromJson<UserDoc['badges']>(row.badges) ?? {},
       },
-      progress: progress.data
+      progress: progress
         ? {
-            lessons: fromJson<ProgressDoc['lessons']>(progress.data.lessons) ?? {},
-            units: fromJson<ProgressDoc['units']>(progress.data.units) ?? {},
-            ...placementFromRow(progress.data.placement),
-            guestLessonUsed: Boolean(progress.data.guest_lesson_used),
-            lastAccuracy: progress.data.last_accuracy ?? undefined,
+            lessons: fromJson<ProgressDoc['lessons']>(progress.lessons) ?? {},
+            units: fromJson<ProgressDoc['units']>(progress.units) ?? {},
+            ...placementFromRow(progress.placement),
+            guestLessonUsed: Boolean(progress.guest_lesson_used),
+            lastAccuracy: progress.last_accuracy ?? undefined,
           }
         : emptyProgress(),
       srs: {
-        items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}) ?? {},
-        words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}) ?? {},
-        kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs.data?.kanji ?? {}) ?? {},
+        items: fromJson<SrsDoc['items']>(srs?.items ?? {}) ?? {},
+        words: fromJson<NonNullable<SrsDoc['words']>>(srs?.words ?? {}) ?? {},
+        kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs?.kanji ?? {}) ?? {},
       },
       ...(unknownCloset ? { unknownCloset } : {}),
       sent,
     }
   }
 
-  /** Akun admin dibaca dari tabel admins; pengguna biasa hanya bisa melihat barisnya sendiri. */
-  async function isAdmin(uid: string): Promise<boolean> {
+  /**
+   * Peran admin dari tabel admins (pengguna biasa hanya bisa melihat barisnya sendiri), beserta isi akunnya kalau
+   * server mengirim keduanya sekaligus.
+   */
+  async function readRole(uid: string): Promise<{ admin: boolean; snapshot: Snapshot | null }> {
+    await ownSession(uid)
+    const snapshot = await fetchSnapshot(uid)
+    if (snapshot) return { admin: snapshot.admin, snapshot }
     const { data, error } = await supabase
       .from('admins')
       .select('user_id')
       .eq('user_id', uid)
       .maybeSingle()
     if (error) throw error
-    return data !== null
+    return { admin: data !== null, snapshot: null }
   }
 
   async function push(rows: Rows) {
     await ownSession(rows.profile.id)
+    if (!tablesOnly) {
+      const { error } = await supabase.rpc('sync_push', {
+        p_profile: json(rows.profile),
+        p_progress: json(rows.progress),
+        p_srs: json(rows.srs),
+      })
+      if (!error) return
+      if (!missingFunction(error)) throw error
+      tablesOnly = true
+    }
     const results = await Promise.all([
       supabase.from('profiles').upsert(rows.profile),
       supabase.from('progress').upsert(rows.progress),
@@ -501,9 +558,12 @@ export function createSync(supabase: SupabaseClient) {
     const uid = connectedUid
     const mine = epoch
     if (!uid || store.getState().auth.uid !== uid) return 'skipped'
+    let ready: Snapshot | null = null
     if (adminVerifiedUid !== uid) {
       try {
-        const verifiedAdmin = await isAdmin(uid)
+        const role = await readRole(uid)
+        const verifiedAdmin = role.admin
+        ready = role.snapshot
         const current = store.getState()
         if (mine !== epoch || connectedUid !== uid || current.auth.uid !== uid) return 'skipped'
         adminVerifiedUid = uid
@@ -518,7 +578,7 @@ export function createSync(supabase: SupabaseClient) {
     }
     let remote: Remote | null
     try {
-      remote = await pull(uid, store.getState().auth.admin === true)
+      remote = await pull(uid, store.getState().auth.admin === true, ready)
     } catch (err) {
       reportSyncError(err)
       return 'failed' // Offline atau gagal jaringan: tetap ditandai belum terkirim.
@@ -719,10 +779,11 @@ export function createSync(supabase: SupabaseClient) {
     let adminVerified = false
     let remote: Remote | null
     try {
-      isAdminUser = await retried(() => isAdmin(uid))
+      const role = await retried(() => readRole(uid))
+      isAdminUser = role.admin
       adminVerified = true
       if (stale()) return
-      // Terapkan `auth.admin` segera setelah `isAdmin` pulang (tanpa menunggu `pull`) agar peta/rute
+      // Terapkan `auth.admin` segera setelah `readRole` pulang (tanpa menunggu `pull`) agar peta/rute
       // admin tidak menunggu seluruh tarikan data atau kedip ke Fukuoka saat start dingin.
       const current = store.getState()
       if (
@@ -734,7 +795,7 @@ export function createSync(supabase: SupabaseClient) {
         if (current === initialLocal) initialLocal = store.getState()
       }
       markAdminCheckSettled(uid)
-      remote = await retried(() => pull(uid, isAdminUser))
+      remote = await retried(() => pull(uid, isAdminUser, role.snapshot))
     } catch (error) {
       if (stale()) return
       markAdminCheckSettled(uid)

@@ -303,6 +303,50 @@ test('akun: kembali ke aplikasi menarik akun sekali walau focus, visibilitychang
   expect(server.reads.filter((table) => table === 'profiles').length).toBe(before + 1)
 })
 
+test('akun: membuka aplikasi satu permintaan, menyimpan perubahan dua permintaan', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+  await expect
+    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('atum:sync') ?? 'null')))
+    .toMatchObject({ uid: RINA.id, dirty: false })
+  const sync = () => server.requests.filter((path) => !path.startsWith('rpc/poll'))
+
+  server.requests.length = 0
+  await page.goto('/pengaturan')
+  const nickname = page.getByRole('textbox', { name: 'Nama panggilan' })
+  await expect(nickname).toHaveValue('Rina')
+  await expect.poll(sync).toEqual(['rpc/sync_pull'])
+
+  server.requests.length = 0
+  await nickname.fill('Rinrin')
+  await nickname.press('Enter')
+  await expect.poll(() => server.tables.profiles.get(RINA.id)?.display_name).toBe('Rinrin')
+  expect(sync()).toEqual(['rpc/sync_pull', 'rpc/sync_push'])
+})
+
+test('akun: server tanpa fungsi sinkron tetap disinkronkan lewat tabelnya', async ({ page }) => {
+  const server = await fakeSupabase(page, [RINA])
+  server.withoutSyncFunctions()
+  seedProfile(server, RINA.id, 'Rina')
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+
+  await page.goto('/pengaturan')
+  const nickname = page.getByRole('textbox', { name: 'Nama panggilan' })
+  await expect(nickname).toHaveValue('Rina')
+  server.requests.length = 0
+  await nickname.fill('Rinrin')
+  await nickname.press('Enter')
+  await expect.poll(() => server.tables.profiles.get(RINA.id)?.display_name).toBe('Rinrin')
+  expect(server.requests.filter((path) => path.startsWith('rpc/sync'))).toEqual([])
+})
+
 test('akun: kiriman yang gagal dicoba lagi sendiri tanpa menunggu perubahan berikutnya', async ({
   page,
 }) => {
@@ -698,6 +742,8 @@ test('akun: admin ganti ke preset demo saat pull awal masih berjalan tidak mengh
   page,
 }) => {
   const server = await fakeSupabase(page, [RINA])
+  // Peran admin dan isi akun hanya datang terpisah di server tanpa fungsi sinkron.
+  server.withoutSyncFunctions()
   seedProfile(server, RINA.id, 'Rina')
   server.seed('admins', { user_id: RINA.id })
   await start(page)
@@ -727,7 +773,9 @@ test('akun: admin ganti ke preset demo saat pull awal masih berjalan tidak mengh
   })
   let heldOnce = false
   await page.route('**/rest/v1/profiles*', async (route) => {
-    if (!heldOnce && route.request().method() === 'GET') {
+    // Halaman lama masih menarik sekali saat ditutup; yang ditahan hanya tarikan halaman barunya.
+    const fresh = page.url().endsWith('/pengaturan')
+    if (!heldOnce && fresh && route.request().method() === 'GET') {
       heldOnce = true
       await pullHeld
     }
@@ -737,7 +785,7 @@ test('akun: admin ganti ke preset demo saat pull awal masih berjalan tidak mengh
   await page.goto('/pengaturan')
   // `isAdmin` selesai lebih dulu sehingga Mode demo sudah muncul saat `profiles` GET masih tertahan.
   await expect(page.getByRole('heading', { name: 'Mode demo' })).toBeVisible()
-  expect(heldOnce).toBe(true)
+  await expect.poll(() => heldOnce).toBe(true)
 
   await button(page, /^Pelajar aktif/).click()
   await expect.poll(async () => (await localState(page)).demo.preset).toBe(true)

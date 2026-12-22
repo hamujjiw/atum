@@ -75,8 +75,12 @@ export async function fakeSupabase(
   let nextEmailError: { status: number; code: string; msg: string } | null = null
   const rejectOnce = new Set<string>()
   const failWriteOnce = new Set<string>()
-  /** Tabel yang dibaca (GET), berurutan, untuk menghitung tarikan sinkron. */
+  /** Tabel yang dibaca, berurutan, untuk menghitung tarikan sinkron (`sync_pull` mencatat ketiga tabelnya). */
   const reads: string[] = []
+  /** Semua permintaan data (`/rest/v1/...`), untuk menghitung jumlah permintaan yang tercatat di log. */
+  const requests: string[] = []
+  /** Server tanpa `sync_pull` dan `sync_push` (migrasinya belum dijalankan). */
+  let noSyncFunctions = false
   let current: FakeUser | null = null
   let googleAs: string | null = null
   let latency = 0
@@ -254,6 +258,57 @@ export async function fakeSupabase(
             : sorted
       return json(route, 200, sliced)
     }
+    if (path.startsWith('/rest/v1/')) requests.push(path.replace('/rest/v1/', ''))
+    if (path === '/rest/v1/rpc/sync_pull' || path === '/rest/v1/rpc/sync_push') {
+      if (noSyncFunctions)
+        return json(route, 404, { code: 'PGRST202', message: 'Could not find the function' })
+      if (latency) await new Promise((resolve) => setTimeout(resolve, latency))
+      const owner = tokenUser(request)
+      if (path.endsWith('sync_pull')) {
+        const { p_uid: uid } = request.postDataJSON() as { p_uid: string }
+        reads.push('profiles', 'progress', 'srs')
+        if (
+          ['admins', 'profiles', 'progress', 'srs'].filter((name) => rejectOnce.delete(name)).length
+        )
+          return json(route, 401, { code: 'PGRST303', message: 'JWT issued at future' })
+        const own = (name: string) => (uid === owner ? (tables[name].get(uid) ?? null) : null)
+        const profile = own('profiles')
+        return json(route, 200, {
+          admin: own('admins') !== null,
+          profile: profile && { closet: {}, ...profile },
+          progress: own('progress'),
+          srs: own('srs'),
+        })
+      }
+      const body = request.postDataJSON() as { p_profile: Row; p_progress: Row; p_srs: Row }
+      const parts = [
+        ['profiles', body.p_profile],
+        ['progress', body.p_progress],
+        ['srs', body.p_srs],
+      ] as const
+      if (parts.filter(([name]) => failWriteOnce.delete(name)).length)
+        return json(route, 503, { code: 'PGRST000', message: 'Service unavailable' })
+      for (const [name, row] of parts) {
+        const id = row[keyOf(name)] as string
+        if (!owner || id !== owner) {
+          denied.push({ table: name, owner: id, token: owner })
+          return json(route, 403, { code: '42501', message: 'new row violates row-level security' })
+        }
+      }
+      for (const [name, row] of parts) {
+        const id = row[keyOf(name)] as string
+        const existing = tables[name].get(id)
+        tables[name].set(id, {
+          ...existing,
+          ...row,
+          ...(name === 'profiles'
+            ? { created_at: existing?.created_at ?? new Date().toISOString() }
+            : {}),
+        })
+        writes.push({ table: name, row })
+      }
+      return route.fulfill({ status: 204, headers: CORS })
+    }
     const table = path.replace('/rest/v1/', '')
     const rows = tables[table]
     if (!rows) return json(route, 404, {})
@@ -353,6 +408,11 @@ export async function fakeSupabase(
       googleAs = id
     },
     reads,
+    requests,
+    /** Server belum punya fungsi sinkron: aplikasi harus kembali memakai tabelnya langsung. */
+    withoutSyncFunctions() {
+      noSyncFunctions = true
+    },
     /** Tulisan berikutnya ke tabel ini gagal sekali (503). */
     failNextWrite(table: string) {
       failWriteOnce.add(table)

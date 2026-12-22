@@ -332,6 +332,8 @@ export type Database = {
       admin_retention: { Args: never; Returns: Json }
       delete_account: { Args: never; Returns: undefined }
       email_signup_open: { Args: never; Returns: boolean }
+      sync_pull: { Args: { p_uid: string }; Returns: Json }
+      sync_push: { Args: { p_profile: Json; p_progress: Json; p_srs: Json }; Returns: undefined }
       poll_pending: { Args: { p_slug: string }; Returns: boolean }
       _poll_open: { Args: { p_slug: string }; Returns: boolean }
     }
