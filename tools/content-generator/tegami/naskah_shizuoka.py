@@ -64,7 +64,7 @@ dict(id='surat-sz5', limit='paw-184', stage=78, after='Shizuoka tahap peta 8', s
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
   ('熱海では湯船に入っては休みましたか。私はそうじやらじゅんびやらで毎日忙しいです。', 'Di Atami apakah kamu berulang kali berendam lalu istirahat? Saya sibuk setiap hari karena bersih-bersih, persiapan, dan lainnya.', 'In Atami, did you keep soaking in the tub and resting? I am busy every day with cleaning, prep, and more.'),
-  ('はままつで笛をつくりあげましたね。私も次の音楽会でバイオリンをひいてみせます。', 'Di Hamamatsu kamu sudah menyelesaikan seruling sampai tuntas, ya. Saya juga pasti akan bermain biola di konser berikutnya.', 'You finished making a flute in Hamamatsu. I will definitely play the violin at the next concert too.'),
+  ('はままつで笛を作りあげましたね。私も次の音楽会でバイオリンをひいてみせます。', 'Di Hamamatsu kamu sudah menyelesaikan seruling sampai tuntas, ya. Saya juga pasti akan bermain biola di konser berikutnya.', 'You finished making a flute in Hamamatsu. I will definitely play the violin at the next concert too.'),
   ('今週は休みはおろか、きゅうけいもありません。早くはまなこへ行きたいです。', 'Minggu ini jangankan hari libur, istirahat pun tidak ada. Saya ingin cepat pergi ke Danau Hamana.', 'This week, let alone a day off, there is no break. I want to go to Lake Hamana soon.'),
  ],
  sign='アトムより', new=[],

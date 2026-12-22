@@ -100,6 +100,9 @@ READINGS = [
     ('だして', 'だして', 'mengeluarkan', 'produce / put out'),
 ]
 
+# Tulisan berkanji untuk bentuk yang sudah ada di kamus dengan tulisan kana; tanpa ini 降りだしました terpotong 降り (おり).
+BENTUK_KANJI = [('降りだしました', 'ふりだしました')]
+
 
 class ShizuokaKamus(NagoyaKamus):
     @contextmanager
@@ -117,6 +120,10 @@ class ShizuokaKamus(NagoyaKamus):
                     if jp not in core.DICT:
                         core.DICT[jp] = {'kana': kana, 'romaji': core.romaji_of(kana), 'meaning': meaning, 'en': en,
                                          'item': None, 'pos': 'x', 'form': 'base', 'gloss': False}
+                        added_readings.append(jp)
+                for jp, kana in BENTUK_KANJI:
+                    if jp not in core.DICT:
+                        core.DICT[jp] = {**core.DICT[kana], 'gloss': False}
                         added_readings.append(jp)
                 try:
                     yield self

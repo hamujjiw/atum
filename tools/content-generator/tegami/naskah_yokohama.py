@@ -60,7 +60,7 @@ dict(id='surat-yk5', limit='paw-208', stage=62, after='Yokohama tahap peta 8', s
  title=('Sejarah dan rapat', 'History and meetings'),
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
-  ('横浜では長い調査のすえに、古い遺跡を見つけたそうですね。遺跡の展示のくふうは見る人をおどろかせずにはおきません。', 'Katanya di Yokohama, setelah survei panjang ditemukan situs purbakala tua, ya. Kiat kreatif pameran situsnya pasti membuat orang yang melihatnya takjub.', 'I hear old ruins were found in Yokohama after a long survey. The ingenuity of the ruins exhibit cannot fail to amaze those who see it.'),
+  ('横浜では長い調査のすえに、古い遺跡を見つけたそうですね。遺跡の展示の工夫は見る人をおどろかせずにはおきません。', 'Katanya di Yokohama, setelah survei panjang ditemukan situs purbakala tua, ya. Kiat kreatif pameran situsnya pasti membuat orang yang melihatnya takjub.', 'I hear old ruins were found in Yokohama after a long survey. The ingenuity of the ruins exhibit cannot fail to amaze those who see it.'),
   ('仕事では、合意のために少し妥協せざるをえませんでした。でも、合意なしで契約を撤回することはありえませんね。', 'Di kerja, demi kesepakatan kami terpaksa sedikit kompromi. Tapi mencabut kontrak tanpa kesepakatan itu mustahil.', 'At work, we had to compromise a bit for agreement. Still, withdrawing a contract without agreement is impossible.'),
  ],
  sign='アトムより', new=[],
@@ -87,7 +87,7 @@ dict(id='surat-yk7', limit='paw-214', stage=64, after='Yokohama tahap peta 11', 
  paras=[
   ('こんにちは。エースです。', 'Halo. Saya Ace.', 'Hello. It is Ace.'),
   ('横浜の記事が雑誌に掲載されるとのことです。宣伝が成功したとみえて、店に人が多いそうですね。', 'Katanya artikel Yokohama dimuat di majalah. Tampaknya promosi berhasil, tokonya jadi ramai orang, ya.', 'Word has it the Yokohama article will appear in a magazine. Apparently publicity worked and shops are busy.'),
-  ('先週、横浜で受賞を皆で祝うことができて、うれしいかぎりです。見たかぎりでは、色彩もいちばんきれいでした。', 'Minggu lalu bisa merayakan penghargaan bersama di Yokohama, saya sungguh amat bahagia. Sejauh yang saya lihat, tata warnanya juga paling indah.', 'I am filled with utmost joy that we could celebrate the award together in Yokohama last week. From what I saw, the coloring was the prettiest too.'),
+  ('先週、横浜で受賞を皆で祝うことができて、うれしいかぎりです。見たかぎりでは、色彩も一番きれいでした。', 'Minggu lalu bisa merayakan penghargaan bersama di Yokohama, saya sungguh amat bahagia. Sejauh yang saya lihat, tata warnanya juga paling indah.', 'I am filled with utmost joy that we could celebrate the award together in Yokohama last week. From what I saw, the coloring was the prettiest too.'),
  ],
  sign='エースより', new=[],
  ask=[('Artikel Yokohama katanya akan dimuat di mana?', 'Where will the Yokohama article be published?', ['Di majalah', 'Di tiket', 'Di papan nama'], ['In a magazine', 'On a ticket', 'On a signboard']),
