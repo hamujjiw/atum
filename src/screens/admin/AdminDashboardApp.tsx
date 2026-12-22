@@ -12,6 +12,7 @@ import {
 import type { DashboardOutletContext } from './adminContext'
 import { AdminGate } from './components/AdminGate'
 import { AdminLayout } from './components/AdminLayout'
+import { AnnouncementSection } from './sections/AnnouncementSection'
 import { BukuPawSection } from './sections/BukuPawSection'
 import { HealthSection } from './sections/HealthSection'
 import { LatsolSection } from './sections/LatsolSection'
@@ -85,6 +86,7 @@ export default function AdminDashboardApp() {
               { path: 'saweria', element: <SaweriaSection /> },
               { path: 'buku-paw', element: <BukuPawSection /> },
               { path: 'polling', element: <PollSection /> },
+              { path: 'pengumuman', element: <AnnouncementSection /> },
               { path: 'kesehatan', element: <HealthSection /> },
               { path: '*', element: <Navigate to="/" replace /> },
             ],

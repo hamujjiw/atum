@@ -4,6 +4,8 @@ import type {
   AdminAuthResult,
   AdminDashboardService,
   AdminSessionState,
+  AnnouncementDraft,
+  AnnouncementRow,
   BuildInfo,
   BukuPawData,
   DashboardTheme,
@@ -18,6 +20,7 @@ import type {
   TableQuery,
 } from '../adminDashboardTypes'
 import type { SupabaseClient } from './client'
+import type { Json } from './database'
 
 const THEME_KEY = 'atum:admin-theme'
 
@@ -71,7 +74,7 @@ async function fetchBuildInfo(): Promise<BuildInfo | null> {
  * Layanan Dashboard Admin berbasis Supabase yang ketat baca saja:
  * - Tidak menjalankan sync progres siswa (`createSync`).
  * - Hanya membaca `public.admins` dan memanggil fungsi RPC `admin_dash_*` (`STABLE SECURITY DEFINER`).
- * - Tidak menyediakan mutasi maupun ekspor data.
+ * - Mutasinya hanya jadwal polling dan pengumuman, lewat RPC yang memeriksa admin di server.
  */
 export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashboardService {
   async function resolveSession(session: Session | null): Promise<AdminSessionState> {
@@ -205,6 +208,29 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
         p_slug: slug,
         p_starts_at: startsAt,
         p_ends_at: endsAt,
+      })
+      if (error) throw error
+    },
+
+    async getAnnouncements(): Promise<AnnouncementRow[]> {
+      const { data, error } = await supabase.rpc('admin_announcements')
+      if (error || !data) throw error ?? new Error('Data pengumuman tidak tersedia')
+      return data as unknown as AnnouncementRow[]
+    },
+
+    async createAnnouncement(draft: AnnouncementDraft, emails: string[]) {
+      const { data, error } = await supabase.rpc('admin_create_announcement', {
+        p: draft as unknown as Json,
+        p_emails: emails,
+      })
+      if (error) throw error
+      return data ?? 0
+    },
+
+    async setAnnouncementActive(id: string, active: boolean) {
+      const { error } = await supabase.rpc('admin_set_announcement_active', {
+        p_id: id,
+        p_active: active,
       })
       if (error) throw error
     },

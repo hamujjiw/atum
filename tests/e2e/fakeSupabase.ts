@@ -81,6 +81,9 @@ export async function fakeSupabase(
   const requests: string[] = []
   /** Server tanpa `sync_pull` dan `sync_push` (migrasinya belum dijalankan). */
   let noSyncFunctions = false
+  /** Pengumuman admin yang sedang tayang, dan catatan popup yang sudah ditutup. */
+  let announcement: Row | null = null
+  const announcementsDone: Row[] = []
   let current: FakeUser | null = null
   let googleAs: string | null = null
   let latency = 0
@@ -218,6 +221,12 @@ export async function fakeSupabase(
       if (current) for (const table of Object.values(tables)) table.delete(current.id)
       return route.fulfill({ status: 204, headers: CORS })
     }
+    if (path === '/rest/v1/rpc/announcement_done') {
+      if (failWriteOnce.delete('announcement_done'))
+        return json(route, 503, { code: 'PGRST000', message: 'Service unavailable' })
+      announcementsDone.push(request.postDataJSON() as Row)
+      return route.fulfill({ status: 204, headers: CORS })
+    }
     if (path === '/rest/v1/rpc/email_signup_open') {
       return json(route, 200, true)
     }
@@ -278,6 +287,10 @@ export async function fakeSupabase(
           profile: profile && { closet: {}, ...profile },
           progress: own('progress'),
           srs: own('srs'),
+          announcement:
+            announcement && !announcementsDone.some((row) => row.p_id === announcement?.id)
+              ? announcement
+              : null,
         })
       }
       const body = request.postDataJSON() as { p_profile: Row; p_progress: Row; p_srs: Row }
@@ -409,6 +422,10 @@ export async function fakeSupabase(
     },
     reads,
     requests,
+    announcementsDone,
+    announce(row: Row | null) {
+      announcement = row
+    },
     /** Server belum punya fungsi sinkron: aplikasi harus kembali memakai tabelnya langsung. */
     withoutSyncFunctions() {
       noSyncFunctions = true
