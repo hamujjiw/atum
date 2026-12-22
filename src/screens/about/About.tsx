@@ -91,7 +91,7 @@ export function About() {
       <div className={styles.brand}>
         <Logo size="lg" />
         <span className={page.small}>
-          {t.about.version(__APP_VERSION__)}, {t.about.updated}
+          {t.about.version(__APP_VERSION__)}, {t.about.updated(new Date(__APP_BUILT_AT__))}
         </span>
       </div>
 

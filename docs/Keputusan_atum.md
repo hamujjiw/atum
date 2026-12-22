@@ -332,7 +332,7 @@ Sambutan, layar logo pembuka, panel kiri Masuk/Daftar desktop, dan kepala Profil
 
 ### Halaman Tentang
 
-Tentang dibagi tiga halaman: `/tentang` (apa itu atum, cara belajar, gratis, isi versi), `/tentang/sumber` (tiap karya dengan pembuat, lisensi, dan perubahannya), `/tentang/privasi` (ringkasan, data yang disimpan, hak pengguna, cara menghapus). Versi aplikasi dari `package.json` lewat `__APP_VERSION__`.
+Tentang dibagi tiga halaman: `/tentang` (apa itu atum, cara belajar, gratis, isi versi), `/tentang/sumber` (tiap karya dengan pembuat, lisensi, dan perubahannya), `/tentang/privasi` (ringkasan, data yang disimpan, hak pengguna, cara menghapus). Versi aplikasi dari `package.json` lewat `__APP_VERSION__` (dinaikkan tiap rilis besar); tanggal "Diperbarui" otomatis dari tanggal build (`__APP_BUILT_AT__`). Teks antarmuka tidak menjanjikan semuanya gratis: yang gratis selamanya hanya Kana dan Fukuoka, tanpa iklan (keputusan pemilik 22 Desember 2026).
 
 ### Profil
 
