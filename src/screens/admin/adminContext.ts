@@ -17,6 +17,8 @@ export interface AdminNavItem {
   label: string
   icon: IconName
   tone: AdminTone
+  /** Halaman tanpa data per rentang waktu tidak menampilkan pilihan 7, 30, dan 90 hari. */
+  noRange?: boolean
 }
 
 export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
@@ -26,8 +28,9 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { to: '/latsol', label: 'Latsol', icon: 'trophy', tone: 'warn' },
   { to: '/saweria', label: 'Saweria', icon: 'heart', tone: 'streak' },
   { to: '/buku-paw', label: 'Buku Paw', icon: 'book', tone: 'accent' },
-  { to: '/polling', label: 'Polling', icon: 'chat', tone: 'info' },
-  { to: '/pengumuman', label: 'Pengumuman', icon: 'flag', tone: 'warn' },
-  { to: '/paket', label: 'Paket', icon: 'ticket', tone: 'success' },
+  { to: '/polling', label: 'Polling', icon: 'chat', tone: 'info', noRange: true },
+  { to: '/pengumuman', label: 'Pengumuman', icon: 'flag', tone: 'warn', noRange: true },
+  { to: '/live', label: 'Pengumuman live', icon: 'bolt', tone: 'streak', noRange: true },
+  { to: '/paket', label: 'Paket', icon: 'ticket', tone: 'success', noRange: true },
   { to: '/kesehatan', label: 'Kesehatan', icon: 'alert', tone: 'danger' },
 ]

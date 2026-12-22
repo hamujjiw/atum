@@ -58,3 +58,10 @@ export function fmtShortMonth(ym: string): string {
   if (Number.isNaN(date.getTime())) return ym
   return shortMonthFmt.format(date)
 }
+
+/** Tanggal WIB (YYYY-MM-DD). */
+export const wibDate = (time: string | number) =>
+  new Date(new Date(time).getTime() + 7 * 3600_000).toISOString().slice(0, 10)
+
+/** `endsAt` pengumuman tersimpan sebagai awal hari sesudahnya; yang ditampilkan menit terakhir tayangnya (23.59). */
+export const lastMoment = (endsAt: string) => new Date(new Date(endsAt).getTime() - 1).toISOString()

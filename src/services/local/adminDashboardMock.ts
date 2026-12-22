@@ -1,3 +1,4 @@
+import { PLAN_INTRO_TITLE } from '@/domain/announcement'
 import type { PlanKind } from '@/domain/plans'
 import type {
   AccessOverview,
@@ -153,6 +154,22 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     pass: 31,
   }
   let announcements: AnnouncementRow[] = [
+    {
+      id: 'contoh-paket',
+      kind: 'info',
+      titleId: PLAN_INTRO_TITLE.id,
+      audience: 'semua',
+      startsAt: new Date(Date.now() - DAY_MS).toISOString(),
+      endsAt: new Date(Date.now() + 6 * DAY_MS).toISOString(),
+      active: true,
+      createdAt: new Date(Date.now() - DAY_MS).toISOString(),
+      options: null,
+      status: 'tayang',
+      targets: 0,
+      seen: 53,
+      taps: 17,
+      answers: {},
+    },
     {
       id: 'contoh-1',
       kind: 'polling',

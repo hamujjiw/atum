@@ -20,6 +20,9 @@ export const ANNOUNCEMENT_OPTIONS_MAX = 4
 /** Tombol dengan tujuan ini menampilkan pengenalan paket lima halaman, bukan membuka rute. */
 export const PLAN_INTRO_PATH = '/paket'
 
+/** Judul di Riwayat; juga penanda popup paket di halaman Pengumuman live. */
+export const PLAN_INTRO_TITLE = { id: 'Nanti ada paket berbayar', en: 'Paid plans are coming' }
+
 /** Awalan isian bebas dari popup paket di tabel saran, supaya bisa dipisahkan di Dashboard admin. */
 export const PLAN_NOTE_PREFIX = '[Paket] '
 

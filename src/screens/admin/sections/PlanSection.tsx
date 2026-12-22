@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { PASS_OPTIONS, PLAN_KINDS, type PlanKind } from '@/domain/plans'
 import { adminDashboardService, type AccessOverview } from '@/services/adminDashboard'
 import styles from '../AdminSection.module.css'
-import form from './AnnouncementSection.module.css'
+import form from '../AdminForm.module.css'
 import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { KpiGrid } from '../components/KpiCard'
 import { fmtNum } from '../format'
@@ -244,17 +244,23 @@ export function PlanSection() {
     )
   return (
     <>
-      <KpiGrid
-        items={[
-          { label: 'Slot Maneki', value: `${fmtNum(data.maneki)} dari ${fmtNum(data.slots)}` },
-          { label: 'Maneki Donatur', value: fmtNum(data.donatur) },
-          { label: 'Pass aktif', value: fmtNum(data.pass) },
-        ]}
-      />
-      <section className={form.panel} aria-label="Kunci materi">
-        <h2 className={form.heading}>Kunci materi</h2>
-        <SettingsForm key={`${data.lockAt}:${data.shop}`} data={data} onSaved={reload} />
-      </section>
+      <div className={styles.bento}>
+        <KpiGrid
+          items={[
+            {
+              label: 'Slot Maneki terpakai',
+              value: `${fmtNum(data.maneki)} dari ${fmtNum(data.slots)}`,
+              featured: true,
+            },
+            { label: 'Maneki Donatur', value: fmtNum(data.donatur), icon: 'heart', tone: 'streak' },
+            { label: 'Pass aktif', value: fmtNum(data.pass), icon: 'ticket', tone: 'success' },
+          ]}
+        />
+        <section className={form.panel} aria-label="Kunci materi">
+          <h2 className={form.heading}>Kunci materi</h2>
+          <SettingsForm key={`${data.lockAt}:${data.shop}`} data={data} onSaved={reload} />
+        </section>
+      </div>
       <section className={form.panel} aria-label="Hak akses">
         <h2 className={form.heading}>Hak akses</h2>
         <GrantForm onDone={reload} />

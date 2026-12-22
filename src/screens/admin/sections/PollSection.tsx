@@ -8,7 +8,7 @@ import {
 } from '@/services/adminDashboard'
 import { pollTextId } from '@/strings/poll'
 import styles from '../AdminSection.module.css'
-import poll from './PollSection.module.css'
+import form from '../AdminForm.module.css'
 import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
 import { KpiGrid } from '../components/KpiCard'
@@ -115,39 +115,41 @@ function WindowForm({ data, onSaved }: { data: PollData; onSaved: () => void }) 
   }
   return (
     <form
-      className={poll.form}
+      className={form.form}
       onSubmit={(event) => {
         event.preventDefault()
         if (start && end && end >= start) void save(wibStart(start), wibStart(end, 1))
       }}
     >
-      <label className={poll.field}>
-        <span>Mulai (WIB)</span>
-        <input
-          type="date"
-          value={start}
-          onChange={(event) => {
-            const value = event.target.value
-            setStart(value)
-            if (value && !end) setEnd(wibDate(wibStart(value, 13)))
-          }}
-        />
-      </label>
-      <label className={poll.field}>
-        <span>Selesai (WIB, ikut dihitung)</span>
-        <input type="date" value={end} onChange={(event) => setEnd(event.target.value)} />
-      </label>
-      <div className={poll.actions}>
+      <div className={form.pair}>
+        <label className={form.field}>
+          <span>Mulai (WIB)</span>
+          <input
+            type="date"
+            value={start}
+            onChange={(event) => {
+              const value = event.target.value
+              setStart(value)
+              if (value && !end) setEnd(wibDate(wibStart(value, 13)))
+            }}
+          />
+        </label>
+        <label className={form.field}>
+          <span>Selesai (WIB, ikut dihitung)</span>
+          <input type="date" value={end} onChange={(event) => setEnd(event.target.value)} />
+        </label>
+      </div>
+      <div className={form.actions}>
         <button
           type="submit"
-          className={styles.retryBtn}
+          className={form.primary}
           disabled={status === 'saving' || !start || !end || end < start}
         >
           Simpan jadwal
         </button>
         <button
           type="button"
-          className={styles.retryBtn}
+          className={form.secondary}
           disabled={status === 'saving'}
           onClick={() => void save(null, null)}
         >
@@ -215,11 +217,11 @@ export function PollSection() {
             },
           ]}
         />
+        <section className={form.panel} aria-label="Jadwal polling">
+          <h2 className={form.heading}>Jadwal</h2>
+          <WindowForm key={`${data.startsAt}:${data.endsAt}`} data={data} onSaved={reload} />
+        </section>
       </div>
-      <section className={poll.panel} aria-label="Jadwal polling">
-        <h2 className={poll.heading}>Jadwal</h2>
-        <WindowForm key={`${data.startsAt}:${data.endsAt}`} data={data} onSaved={reload} />
-      </section>
       {QUESTIONS.map((question) => (
         <DataTable
           key={question.key}

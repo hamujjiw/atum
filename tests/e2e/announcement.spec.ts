@@ -272,14 +272,6 @@ test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu me
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/admin/dashboard/pengumuman')
   await expect(page.getByRole('heading', { level: 1, name: 'Pengumuman' })).toBeVisible()
-  const notes = page.getByRole('region', { name: 'Isian bebas popup paket' })
-  await expect(notes.getByRole('row')).toHaveCount(3)
-  await expect(notes).toContainText('Semoga ada paket pelajar.')
-  await notes.getByRole('searchbox').fill('support')
-  await expect(notes.getByRole('row')).toHaveCount(2)
-  await notes.getByRole('searchbox').fill('')
-  await page.getByRole('button', { name: 'Muat ulang' }).click()
-  await expect(notes.getByRole('row')).toHaveCount(3)
   const publish = page.getByRole('button', { name: 'Terbitkan', exact: true })
   await expect(publish).toBeDisabled()
   await page.getByLabel('Jenis').selectOption('event')
@@ -331,4 +323,48 @@ test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu me
   await page.setViewportSize({ width: 375, height: 660 })
   await expectNoHorizontalScroll(page)
   await page.screenshot({ path: testInfo.outputPath('dashboard-hp.png'), fullPage: true })
+})
+
+test('dashboard: Pengumuman live menampilkan kartu hasil, isian bebas, dan tombol matikan', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/admin/dashboard/pengumuman')
+  const nav = page.getByRole('navigation', { name: 'Navigasi Dashboard' })
+  await nav.getByRole('link', { name: 'Pengumuman live' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Pengumuman live' })).toBeVisible()
+  expect((await nav.boundingBox())!.height).toBeLessThan(60)
+
+  const plan = page.getByRole('region', { name: 'Nanti ada paket berbayar' })
+  const card = (label: string) => plan.locator('article', { hasText: label })
+  await expect(card('Selesai baca')).toContainText('53')
+  await expect(card('Tertarik')).toContainText('17')
+  await expect(card('Nanti dulu')).toContainText('36')
+  await expect(card('Isian bebas')).toContainText('2')
+  await expect(card('Tayang sampai')).toContainText('6 hari lagi')
+  await expect(plan.getByText('Semoga ada paket pelajar.')).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('live.png'), fullPage: true })
+  await page.getByRole('radio', { name: 'Gelap' }).click()
+  await page.screenshot({ path: testInfo.outputPath('live-gelap.png'), fullPage: true })
+  await page.getByRole('radio', { name: 'Terang' }).click()
+
+  for (const [label, file] of [
+    ['Pengumuman', 'pengumuman'],
+    ['Paket', 'paket'],
+    ['Polling', 'polling'],
+  ] as const) {
+    await nav.getByRole('link', { name: label, exact: true }).click()
+    await expect(page.getByRole('heading', { level: 1, name: label, exact: true })).toBeVisible()
+    await expect(page.getByRole('radiogroup', { name: 'Rentang waktu' })).toHaveCount(0)
+    await page.waitForTimeout(400)
+    await page.screenshot({ path: testInfo.outputPath(`${file}.png`) })
+  }
+
+  await nav.getByRole('link', { name: 'Pengumuman live' }).click()
+  await page.setViewportSize({ width: 375, height: 660 })
+  await expectNoHorizontalScroll(page)
+  await page.screenshot({ path: testInfo.outputPath('live-hp.png'), fullPage: true })
+  await plan.getByRole('button', { name: 'Matikan' }).click()
+  await plan.getByRole('button', { name: 'Ya, matikan' }).click()
+  await expect(plan).toHaveCount(0)
 })
