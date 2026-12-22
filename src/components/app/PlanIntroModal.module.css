@@ -8,6 +8,7 @@
   margin-top: auto;
 }
 
+.modal h2,
 .page p {
   text-wrap: balance;
 }
@@ -67,6 +68,10 @@
 
 .prices > div + div {
   border-top: 1px solid var(--color-border);
+}
+
+.prices dt {
+  text-align: left;
 }
 
 .prices dd {
@@ -141,4 +146,39 @@
   border-color: var(--color-primary);
   outline: 2px solid var(--color-primary-soft);
   outline-offset: 2px;
+}
+
+.levels {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.levels li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
+}
+
+.levels li[data-free] {
+  background: var(--color-success-soft);
+  color: var(--color-text);
+}
+
+.prices small {
+  display: block;
+  color: var(--color-success-strong);
+  font-size: var(--type-caption);
+  line-height: var(--type-caption-leading);
 }

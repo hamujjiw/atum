@@ -61,10 +61,10 @@ const planIntroFields = () => {
   const { id, en } = announcementTexts
   return {
     kind: 'info' as const,
-    titleId: id.plan.why.title,
-    titleEn: en.plan.why.title,
-    bodyId: `${id.plan.why.body} ${id.plan.why.free}`,
-    bodyEn: `${en.plan.why.body} ${en.plan.why.free}`,
+    titleId: 'Nanti ada paket berbayar',
+    titleEn: 'Paid plans are coming',
+    bodyId: id.plan.why.free,
+    bodyEn: en.plan.why.free,
     ctaId: id.plan.interested,
     ctaEn: en.plan.interested,
   }

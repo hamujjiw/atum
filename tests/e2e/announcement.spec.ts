@@ -28,10 +28,10 @@ const notice = (kind: string, extra: Record<string, unknown> = {}) => ({
 const PLAN = {
   id: {
     titles: [
-      'Makasih udah belajar bareng atum',
-      'Nanti ada paket berbayar',
-      'atum Pass',
-      'Maneki, sekali bayar selamanya',
+      'Makasih ya, udah sejauh ini',
+      'Yuk, melangkah lebih jauh',
+      'Lanjut terus dengan atum Pass',
+      'Maneki: bayar sekali, kebuka selamanya',
     ],
     next: 'Lanjut',
     back: 'Kembali',
@@ -41,10 +41,10 @@ const PLAN = {
   },
   en: {
     titles: [
-      'Thanks for learning with atum',
-      'Paid plans are coming',
-      'atum Pass',
-      'Maneki, pay once, keep forever',
+      'Thank you for coming this far',
+      'Let’s go even further together',
+      'Keep going with atum Pass',
+      'Maneki: pay once, open forever',
     ],
     next: 'Next',
     back: 'Back',
@@ -204,6 +204,11 @@ test.describe('popup pengumuman', () => {
         notice('info', { cta: { label: both('Aku tertarik', 'I’m interested'), path: '/paket' } }),
       )
       await page.goto('/belajar')
+      await expect(popup(page).getByRole('heading', { name: p.titles[0] })).toBeVisible()
+      await expect(popup(page).getByRole('button')).toHaveCount(1)
+      await page.keyboard.press('Escape')
+      await page.keyboard.press('Escape')
+      await page.mouse.click(5, 5)
       for (const size of [
         { width: 360, height: 640 },
         { width: 375, height: 660 },

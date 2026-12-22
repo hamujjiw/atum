@@ -54,9 +54,9 @@ export function PlanIntroModal({
       title: p.why.title,
       content: (
         <>
+          <p className={styles.free}>{p.why.free}</p>
           <p>{p.why.body}</p>
           {list(p.why.reasons)}
-          <p className={styles.free}>{p.why.free}</p>
         </>
       ),
     },
@@ -65,10 +65,25 @@ export function PlanIntroModal({
       content: (
         <>
           <p>{p.pass.body}</p>
+          <ul className={styles.levels}>
+            <li data-free="">
+              <Icon name="check" size={16} />
+              <span aria-hidden="true">Kana, Fukuoka</span>
+              <span className="sr-only">{p.pass.open}</span>
+            </li>
+            <li>
+              <Icon name="lock" size={16} />
+              <span aria-hidden="true">N4, N3, N2</span>
+              <span className="sr-only">{p.pass.locked}</span>
+            </li>
+          </ul>
           <dl className={styles.prices}>
-            {p.pass.prices.map(([period, price]) => (
+            {p.pass.prices.map(([period, price], index) => (
               <div key={period}>
-                <dt>{period}</dt>
+                <dt>
+                  {period}
+                  {index === p.pass.prices.length - 1 && <small>{p.pass.perMonth}</small>}
+                </dt>
                 <dd>{price}</dd>
               </div>
             ))}
@@ -105,7 +120,7 @@ export function PlanIntroModal({
   return (
     <Modal
       open={open}
-      onClose={onClose}
+      // Tanpa onClose: tidak ada tombol X, Esc, atau ketukan di luar; keluarnya hanya di halaman terakhir.
       className={styles.modal}
       title={<span lang={locale}>{current.title}</span>}
       illustration={
