@@ -42,7 +42,7 @@ import {
 import { buildInterleavedCards } from '@/domain/pawInterleave'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
-import { useKeyboardInset } from '@/hooks/useKeyboardInset'
+import { typeTitleRole, useKeyboardInset } from '@/hooks/useKeyboardInset'
 import { AidContext, EXERCISE_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { isJapaneseChoice, mixedParts } from '@/domain/exerciseAudio'
 import { cx } from '@/lib/cx'
@@ -600,7 +600,7 @@ export function LessonPlayer({
   return (
     <AidContext value={silent ? PLACEMENT_AID : aid}>
       <div
-        data-keyboard={keyboardInset > 0 ? '' : undefined}
+        data-keyboard={keyboardInset > 0 ? typeTitleRole(question) : undefined}
         style={
           keyboardInset > 0
             ? ({ '--keyboard-inset': `${keyboardInset}px` } as CSSProperties)
