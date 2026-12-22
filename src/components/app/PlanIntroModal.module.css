@@ -1,5 +1,7 @@
 /* Tinggi tetap supaya tombol Lanjut tidak berpindah antar halaman. */
 .modal {
+  /* Medalion ditarik naik oleh `illustration` di Modal; sisanya jarak dari tepi atas. */
+  padding: calc(var(--space-8) + var(--space-4)) var(--space-4) var(--space-4);
   min-height: min(520px, calc(100dvh - 2 * var(--space-4)));
   overflow-wrap: anywhere;
 }
@@ -16,7 +18,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .back {
@@ -25,51 +27,21 @@
   left: var(--space-2);
 }
 
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  width: fit-content;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-  color: var(--color-text);
-  text-align: left;
-}
-
-.list li {
+.page .free {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-}
-
-.list svg {
-  flex: none;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-primary-soft);
   color: var(--color-primary-ink);
-}
-
-.prices {
-  margin: 0;
-}
-
-.prices > div {
-  display: flex;
-  justify-content: space-between;
-  padding: var(--space-2) var(--space-1);
-  color: var(--color-text);
-}
-
-.prices > div + div {
-  border-top: 1px solid var(--color-border);
-}
-
-.prices dt {
+  font-weight: var(--font-weight-strong);
+  line-height: 1.35;
   text-align: left;
 }
 
-.prices dd {
-  margin: 0;
-  font-weight: var(--font-weight-strong);
+.free svg {
+  flex: none;
 }
 
 .note {
@@ -78,51 +50,22 @@
   line-height: var(--type-caption-leading);
 }
 
-.page .free {
-  padding: var(--space-3);
-  border-radius: var(--radius-card);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
-  font-weight: var(--font-weight-strong);
-}
-
-.maneki {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--space-3);
-  border-radius: var(--radius-card);
-  background: var(--color-done-soft);
-  color: var(--color-done-text);
-}
-
-.slots {
-  font-size: var(--type-caption);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-caption-leading);
-}
-
-.price {
-  font-size: var(--type-title);
-  font-weight: var(--type-title-weight);
-  line-height: var(--type-title-leading);
-}
-
 .dots {
   display: flex;
   justify-content: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
 }
 
 .dots span {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-pill);
-  background: var(--color-border);
+  background: var(--color-border-strong);
 }
 
 .dots span[data-on] {
+  width: 24px;
   background: var(--color-primary);
 }
 
@@ -147,11 +90,4 @@
   border-color: var(--color-primary);
   outline: 2px solid var(--color-primary-soft);
   outline-offset: 2px;
-}
-
-.prices small {
-  display: block;
-  color: var(--color-primary-ink);
-  font-size: var(--type-caption);
-  line-height: var(--type-caption-leading);
 }

@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
-import { Button, Cat, Icon, IconButton, Modal } from '@/components/ui'
+import { Button, Icon, IconButton, Modal } from '@/components/ui'
 import { announcementTexts } from '@/strings/announcement'
+import { MedallionCat } from './MedallionCat'
+import { ManekiPrice, PassPrices, PlanPerks } from './PlanCards'
 import styles from './PlanIntroModal.module.css'
 
 const PAGES = 4
@@ -36,26 +38,18 @@ export function PlanIntroModal({
     then()
   }
 
-  const list = (items: readonly string[]) => (
-    <ul className={styles.list}>
-      {items.map((item) => (
-        <li key={item}>
-          <Icon name="check" size={18} />
-          {item}
-        </li>
-      ))}
-    </ul>
-  )
-
   const pages: { title: string; content: ReactNode }[] = [
     { title: p.hello.title, content: <p>{p.hello.body}</p> },
     {
       title: p.further.title,
       content: (
         <>
-          <p className={styles.free}>{p.further.free}</p>
+          <p className={styles.free}>
+            <Icon name="heart" size={20} />
+            <span>{p.further.free}</span>
+          </p>
           <p>{p.further.body}</p>
-          {list(p.further.list)}
+          <PlanPerks items={p.further.list} icons={['chat', 'vibrate', 'bolt']} />
         </>
       ),
     },
@@ -64,17 +58,7 @@ export function PlanIntroModal({
       content: (
         <>
           <p>{p.pass.body}</p>
-          <dl className={styles.prices}>
-            {p.pass.prices.map(([period, price], index) => (
-              <div key={period}>
-                <dt>
-                  {period}
-                  {index === p.pass.prices.length - 1 && <small>{p.pass.perMonth}</small>}
-                </dt>
-                <dd>{price}</dd>
-              </div>
-            ))}
-          </dl>
+          <PassPrices prices={p.pass.prices} perMonth={p.pass.perMonth} />
           <p className={styles.note}>{p.pass.note}</p>
         </>
       ),
@@ -83,11 +67,8 @@ export function PlanIntroModal({
       title: p.maneki.title,
       content: (
         <>
-          <div className={styles.maneki}>
-            <span className={styles.slots}>{p.maneki.slots}</span>
-            <span className={styles.price}>{p.maneki.price}</span>
-          </div>
-          {list(p.maneki.perks)}
+          <ManekiPrice slots={p.maneki.slots} price={p.maneki.price} />
+          <PlanPerks items={p.maneki.perks} icons={['book', 'star', 'hanger']} gold />
           <textarea
             className={styles.field}
             rows={1}
@@ -110,11 +91,9 @@ export function PlanIntroModal({
       className={styles.modal}
       title={<span lang={locale}>{current.title}</span>}
       illustration={
-        <Cat
-          mood="cheer"
+        <MedallionCat
+          size={page === 0 ? 'large' : last ? 'small' : 'medium'}
           mascot={last ? 'mochi' : undefined}
-          size={page === 0 ? 144 : last ? 80 : 104}
-          label=""
         />
       }
       actions={

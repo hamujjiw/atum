@@ -1,0 +1,48 @@
+.medallion {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 168px;
+  margin-inline: auto;
+  border-radius: var(--radius-pill);
+  background: var(--color-feed-medallion);
+}
+
+.medallion[data-size='medium'] {
+  width: 96px;
+  height: 96px;
+}
+
+.medallion[data-size='small'] {
+  width: 72px;
+  height: 72px;
+}
+
+/* Bayangan lantai datar bertema; bayangan bawaan SVG disembunyikan. */
+.medallion::before {
+  position: absolute;
+  top: 83.5%;
+  left: 50%;
+  width: 39%;
+  height: 3.6%;
+  border-radius: var(--radius-pill);
+  background: var(--color-feed-shadow);
+  content: '';
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.medallion :global(.shadow),
+.medallion :global([data-s='shadow']) {
+  display: none;
+}
+
+/* viewBox rig menyisakan ruang atas kostum; geser ke atas agar tubuh kucing di tengah medalion. */
+.cat {
+  position: relative;
+  top: -11%;
+  z-index: 1;
+}
