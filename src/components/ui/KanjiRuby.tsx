@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { hasKanji, pieces, tokenize, type Segment } from '@/domain/hints'
 import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { observeJukugoRuby, rubyScopeOf } from '@/lib/alignJukugoRuby'
-import { displayGlossary } from '@/services/local/contentService'
+import { displayGlossary, loneKanjiReading } from '@/services/local/contentService'
 import styles from './Jp.module.css'
 
 export function WordRuby({
@@ -58,7 +58,9 @@ export function WordRuby({
 
 export function KanjiRuby({ text, kana }: { text: string; kana?: string }) {
   if (!hasKanji(text)) return text
-  if (kana) return <WordRuby segment={{ text, gloss: { kana, romaji: '', meaning: '' } }} />
+  const reading = kana ?? loneKanjiReading(text)
+  if (reading)
+    return <WordRuby segment={{ text, gloss: { kana: reading, romaji: '', meaning: '' } }} />
   return pieces(tokenize(text, displayGlossary)).map((segment, index) => (
     <WordRuby key={index} segment={segment} />
   ))

@@ -18,7 +18,7 @@ import {
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
-import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
+import { displayGlossary, kanjiReadings, loneKanjiReading } from '@/services/local/contentService'
 import styles from './Hint.module.css'
 import { cssRect, viewportWidth } from '@/lib/zoom'
 
@@ -193,7 +193,10 @@ export function HintText({
   const shownReading = useReading()
   const reading = readingOverride ?? shownReading
   const isKanjiLearned = useKanjiLearned()
-  const words = useMemo(() => contextualWords(text, kana, dictionary), [text, kana, dictionary])
+  const words = useMemo(
+    () => contextualWords(text, kana === undefined ? loneKanjiReading(text) : kana, dictionary),
+    [text, kana, dictionary],
+  )
   // Soal cara baca kanji mematikan furigana (`reading.furigana`), supaya bacaannya tidak bocor.
   const hasKanjiReading =
     reading.furigana &&
