@@ -34,7 +34,7 @@ dict(id='surat-tk3', limit='paw-226', stage=68, after='Tokyo tahap peta 5', send
  title=('Marunouchi dan Shinjuku', 'Marunouchi and Shinjuku'),
  paras=[
   ('こんにちは。エースです。げんきですか。', 'Halo. Saya Ace. Apakah kamu sehat?', 'Hello. It is Ace. How are you?'),
-  ('計画のうえでは、丸の内の仕事はあした終わるそうですね。昇進したうえは、私も責任をもってがんばります。', 'Katanya di atas kertas kerja Marunouchi selesai besok. Karena sudah naik jabatan, saya juga akan berusaha penuh tanggung jawab.', 'I hear on paper the Marunouchi work ends tomorrow. Now that I got promoted, I will work responsibly too.'),
+  ('計画のうえでは、丸の内の仕事は明日終わるそうですね。昇進したうえは、私も責任をもってがんばります。', 'Katanya di atas kertas kerja Marunouchi selesai besok. Karena sudah naik jabatan, saya juga akan berusaha penuh tanggung jawab.', 'I hear on paper the Marunouchi work ends tomorrow. Now that I got promoted, I will work responsibly too.'),
   ('場所からいうと、都庁は新宿駅の近くにあって便利ですね。裁判をつうじて、憲法が大切だと分かりますね。', 'Dilihat dari lokasinya, Balai Kota dekat Stasiun Shinjuku dan praktis, ya. Lewat persidangan, pentingnya konstitusi juga dipahami.', 'In terms of location, City Hall is near Shinjuku Station and convenient. Through trials, the importance of the constitution becomes clear too.'),
  ],
  sign='エースより', new=[],
@@ -87,7 +87,7 @@ dict(id='surat-tk7', limit='paw-238', stage=72, after='Tokyo tahap peta 11', sen
  paras=[
   ('こんにちは。エースです。', 'Halo. Saya Ace.', 'Hello. It is Ace.'),
   ('議論では、主張の根拠は確実であるにこしたことはありませんね。', 'Dalam diskusi, dasar argumen paling bagus memang yang pasti terjamin, ya.', 'In a discussion, nothing beats reliable grounds for a claim.'),
-  ('きのう、おだいばの新しい建築を見て、現代の革新がよく分かりました。', 'Kemarin, melihat arsitektur baru Odaiba, saya pahami inovasi modern dengan baik.', "Yesterday, seeing Odaiba's new architecture, I understood modern innovation well."),
+  ('昨日、おだいばの新しい建築を見て、現代の革新がよく分かりました。', 'Kemarin, melihat arsitektur baru Odaiba, saya pahami inovasi modern dengan baik.', "Yesterday, seeing Odaiba's new architecture, I understood modern innovation well."),
   ('忍耐することなしに、大きな成功はできません。努力のみが、成果につながる確実な道ですね。', 'Tanpa bersabar, sukses besar tak bisa diraih. Hanya usaha keras yang jadi jalan pasti menuju buah hasil.', 'Without patience, great success cannot be won. Effort alone is the sure path leading to results.'),
  ],
  sign='エースより', new=[],

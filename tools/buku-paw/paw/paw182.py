@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('入浴しては水を飲みます', 'ては', lead='Lengkapi:', hint='berulang lalu'),
-        fill('ろてんぶろにはいっては海を見ます', 'ては', lead='Lengkapi:', hint='berulang lalu'),
+        fill('ろてんぶろに入っては海を見ます', 'ては', lead='Lengkapi:', hint='berulang lalu'),
         fill('そうじやらじゅんびやらで忙しいです', 'やら', lead='Lengkapi:', hint='dan lainnya (pertama)'),
     ],
     vocab=[
@@ -25,16 +25,16 @@ BOOK = Book(
             'tokoro-ga-aru',
             '〜ところがある: punya sisi / kecenderungan ...',
             'V / いA(biasa); なAな + ところがある',
-            examples=['彼はすこししんちょうなところがあります', 'このおんせんはすこし不便なところがあります'],
+            examples=['彼は少ししんちょうなところがあります', 'このおんせんは少し不便なところがあります'],
             body='Pola *ところがある* (sopan: *ところがあります*) menyatakan bahwa seseorang atau sesuatu memiliki *sisi, bagian, atau kecenderungan* tertentu. Di sini *ところ* tidak merujuk tempat fisik, melainkan aspek sifat yang diungkapkan secara halus.',
             tips=[
                 'Sering dipadukan dengan すこし ("sedikit/agak") agar komentar tentang sifat orang atau tempat terdengar lembut dan sopan.',
                 'Untuk kata sifat な, jangan lupa sisipkan な sebelum ところ (しんちょうなところがあります).',
             ],
             exercise=[
-                fill('彼はすこししんちょうなところがあります', 'ところがあります', hint='punya sisi'),
-                order('このおんせんはすこし不便なところがあります', ['このおんせんは', 'すこし不便な', 'ところがあります']),
-                write('Tulis: "Onsen ini punya sisi yang agak tidak praktis."', 'このおんせんはすこし不便なところがあります'),
+                fill('彼は少ししんちょうなところがあります', 'ところがあります', hint='punya sisi'),
+                order('このおんせんは少し不便なところがあります', ['このおんせんは', '少し不便な', 'ところがあります']),
+                write('Tulis: "Onsen ini punya sisi yang agak tidak praktis."', 'このおんせんは少し不便なところがあります'),
             ],
         ),
         Pattern(
@@ -65,14 +65,14 @@ BOOK = Book(
         'title': 'Dari hangatnya onsen ke cerita musik',
         'intro': 'Sambil menikmati teh pagi sebelum berpindah ke arah barat menuju Hamamatsu, Rina dan Tanaka mengobrol tentang ryokan dan seruling buatan Hamamatsu.',
         'lines': [
-            ('Rina', 'このおんせんはすこし不便なところがあります'),
-            ('Tanaka', 'この旅館はすこし古いところがあります'),
-            ('Rina', '彼はすこししんちょうなところがあります'),
+            ('Rina', 'このおんせんは少し不便なところがあります'),
+            ('Tanaka', 'この旅館は少し古いところがあります'),
+            ('Rina', '彼は少ししんちょうなところがあります'),
             ('Tanaka', 'はままつで笛をつくりあげました'),
             ('Rina', '皆で交響曲をつくりあげました'),
         ],
         'questions': [
-            ask('Bagaimana kesan Tanaka tentang penginapan mereka?', 'Penginapan itu punya bagian yang agak tua (この旅館はすこし古いところがあります).'),
+            ask('Bagaimana kesan Tanaka tentang penginapan mereka?', 'Penginapan itu punya bagian yang agak tua (この旅館は少し古いところがあります).'),
             ask('Apa yang diselesaikan Tanaka di Hamamatsu?', 'Ia menyelesaikan sebuah seruling di Hamamatsu (はままつで笛をつくりあげました).'),
         ],
     },
@@ -87,9 +87,9 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('この旅館はすこし古いところがあります'),
+        read('この旅館は少し古いところがあります'),
         read('彼は長い歌をうたいあげました'),
-        write('Tulis: "Dia memiliki sisi yang agak berhati-hati."', '彼はすこししんちょうなところがあります'),
+        write('Tulis: "Dia memiliki sisi yang agak berhati-hati."', '彼は少ししんちょうなところがあります'),
         kanji_write(('こうのう', '効能'), ('かいみん', '快眠'), ('さわやか', '爽やか'), ('げん', '弦'), ('ふえ', '笛')),
     ],
     can=[

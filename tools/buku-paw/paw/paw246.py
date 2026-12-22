@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 底 宝 玉 珠 珍',
     ],
     warmup=[
-        fill('木炭をつかうということは、香りがよくなるのですね', 'ということは', lead='Lengkapi:', hint='berarti'),
+        fill('木炭を使うということは、香りがよくなるのですね', 'ということは', lead='Lengkapi:', hint='berarti'),
         fill('波浪をものともせず、船は松島へすすみます', 'をものともせず', lead='Lengkapi:', hint='tanpa gentar'),
-        fill('嵐をものともせず、古い木は島にたっています', 'をものともせず', lead='Lengkapi:', hint='tanpa gentar'),
+        fill('嵐をものともせず、古い木は島に立っています', 'をものともせず', lead='Lengkapi:', hint='tanpa gentar'),
     ],
     vocab=[
         ('Teluk dan pusaka', ['shiogama', 'yuuransen', 'uchiumi', 'kojima', 'tooasa', 'kokuhou']),

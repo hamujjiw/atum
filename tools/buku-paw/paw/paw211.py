@@ -25,7 +25,7 @@ BOOK = Book(
             'to-areba',
             'N・V(biasa)とあれば: kalau demi / kalau memang',
             'N / V(biasa) + とあれば + tekad/tindakan penuh',
-            examples=['お客様のためとあれば、接客のれんしゅうを毎日します', '必要なこととあれば、いつでもてつだいます'],
+            examples=['お客様のためとあれば、接客のれんしゅうを毎日します', '必要なこととあれば、いつでも手伝います'],
             body='Pola *とあれば* menegaskan tekad kuat pembicara: jika demi seseorang atau jika memang suatu hal penting, ia rela mengerahkan usaha ekstra. Sering dipakai dalam konteks pelayanan, keselamatan, maupun keluarga.',
             tips=[
                 'Gabungan paling umum adalah 〜のためとあれば (misalnya お客様のためとあれば atau 安全のためとあれば).',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('お客様のためとあれば、接客のれんしゅうを毎日します', 'とあれば', hint='kalau demi'),
-                order('必要なこととあれば、いつでもてつだいます', ['必要なこと', 'とあれば、', 'いつでも', 'てつだいます']),
-                write('Tulis: "Kalau memang hal yang perlu, saya siap membantu kapan saja."', '必要なこととあれば、いつでもてつだいます'),
+                order('必要なこととあれば、いつでも手伝います', ['必要なこと', 'とあれば、', 'いつでも', '手伝います']),
+                write('Tulis: "Kalau memang hal yang perlu, saya siap membantu kapan saja."', '必要なこととあれば、いつでも手伝います'),
             ],
         ),
         Pattern(
@@ -69,7 +69,7 @@ BOOK = Book(
             ('Tanaka', '安全のためとあれば、時間をかけても確認します'),
             ('Rina', '問い合わせが多いとすると、対応の人がたりません'),
             ('Tanaka', '会社が承知したとすると、明日から計画が始まります'),
-            ('Rina', '必要なこととあれば、いつでもてつだいます'),
+            ('Rina', '必要なこととあれば、いつでも手伝います'),
         ],
         'questions': [
             ask('Apa yang dilakukan Rina demi melayani pelanggan?', 'Ia berlatih melayani setiap hari (接客のれんしゅうを毎日します).'),
@@ -89,7 +89,7 @@ BOOK = Book(
     final=[
         read('お客様のためとあれば、接客のれんしゅうを毎日します'),
         read('会社が承知したとすると、明日から計画が始まります'),
-        write('Tulis: "Kalau memang hal yang perlu, saya siap membantu kapan saja."', '必要なこととあれば、いつでもてつだいます'),
+        write('Tulis: "Kalau memang hal yang perlu, saya siap membantu kapan saja."', '必要なこととあれば、いつでも手伝います'),
         kanji_write(('せっきゃく', '接客'), ('たいぐう', '待遇'), ('たいおう', '対応'), ('うかがう', '伺う'), ('しょうち', '承知')),
     ],
     can=[

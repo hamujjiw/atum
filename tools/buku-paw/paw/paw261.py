@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('文芸の本をよまないようでは、感想文はかけません', 'ようでは', lead='Lengkapi:', hint='kalau sampai tidak'),
-        fill('胃腸がよわくても、少しならたべないこともありません', 'こともありません', lead='Lengkapi:', hint='masih bisa'),
+        fill('胃腸がよわくても、少しなら食べないこともありません', 'こともありません', lead='Lengkapi:', hint='masih bisa'),
         fill('肝心な本なら、今日のうちによまないこともありません', 'こともありません', lead='Lengkapi:', hint='bisa saja'),
     ],
     vocab=[
@@ -41,7 +41,7 @@ BOOK = Book(
             'hodo-da',
             '〜ほどだ: sampai-sampai ... (sangat)',
             'V(biasa / ない) + ほどだ (sopan: ほどです)',
-            examples=['脈拍がはやくて、自分でも驚くほどです', '関節がいたくて、外をあるけないほどです'],
+            examples=['脈拍がはやくて、自分でも驚くほどです', '関節が痛くて、外をあるけないほどです'],
             body='Pola *ほどだ* menggambarkan *seberapa tinggi tingkat suatu keadaan atau rasa* dengan menyebut *akibat nyata atau perbandingan ekstrem* di depannya ("sampai-sampai saya terkejut", "sampai tak kuat berjalan").',
             tips=[
                 'Sebabnya sering disebut dulu dengan bentuk て (はやくて, いたくて, つかれて), lalu ditutup akibat + ほどです.',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('脈拍がはやくて、自分でも驚くほどです', 'ほどです', hint='sampai-sampai'),
-                order('関節がいたくて、外をあるけないほどです', ['関節がいたくて、', '外をあるけない', 'ほどです']),
-                write('Tulis: "Persendian sakit sampai tak kuat jalan di luar."', '関節がいたくて、外をあるけないほどです'),
+                order('関節が痛くて、外をあるけないほどです', ['関節が痛くて、', '外をあるけない', 'ほどです']),
+                write('Tulis: "Persendian sakit sampai tak kuat jalan di luar."', '関節が痛くて、外をあるけないほどです'),
             ],
         ),
     ],

@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 鉱 粗 軟 硬 緩',
     ],
     warmup=[
-        fill('職人にしてはじめて、この絹織物がつくれます', 'にしてはじめて', lead='Lengkapi:', hint='hanya ... yang bisa'),
+        fill('職人にしてはじめて、この絹織物が作れます', 'にしてはじめて', lead='Lengkapi:', hint='hanya ... yang bisa'),
         fill('蔵王で毎日雪がふってはかないません', 'てはかないません', lead='Lengkapi:', hint='tak sanggup kalau'),
         fill('山の道で熊にあってはかないません', 'てはかないません', lead='Lengkapi:', hint='tak sanggup kalau'),
     ],

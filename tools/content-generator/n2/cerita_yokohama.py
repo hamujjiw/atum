@@ -132,7 +132,7 @@ STORIES = [
                      'After a long survey, they found old ruins.', ['sue-ni'])]),
             _panel('rumah', 'Di rumah, kamar Atum sangat rapi.', 'At home, Atum keeps the room spotless.',
                    {'atum': 'cheer', 'me': 'happy'},
-                   [('me', 'この室内のくふうは見る人をおどろかせずにはおきません。',
+                   [('me', 'この室内の工夫は見る人をおどろかせずにはおきません。',
                      'Kiat kreatif ruang ini pasti membuat orang yang melihatnya takjub.',
                      "This room's ingenuity cannot fail to amaze those who see it.", ['zu-ni-wa-okanai'])]),
             _panel('kantor', 'Besoknya, ada masalah kerugian di kantor.', 'Next day, a loss issue comes up at work.',
@@ -199,7 +199,7 @@ STORIES = [
                      'Celebrating the award together brings pure joy.', ['kagiri-da'])]),
             _panel('taman', 'Mereka memuji tata warna festival.', 'They praise the festival color scheme.',
                    {'ace': 'cheer', 'me': 'happy'},
-                   [('me', '見たかぎりでは、色彩がいちばんきれいでした。', 'Sejauh yang saya lihat, tata warnanya paling indah.',
+                   [('me', '見たかぎりでは、色彩が一番きれいでした。', 'Sejauh yang saya lihat, tata warnanya paling indah.',
                      'From what I saw, the coloring was the prettiest.', ['kagiri-dewa'])]),
         ],
         'questions': [
@@ -229,7 +229,7 @@ STORIES = [
             _panel('stasiun', 'Kereta ke Tokyo tiba. Kamu berpamitan.', 'The Tokyo train arrives. You say goodbye.',
                    {'mochi': 'cheer', 'me': 'cheer'},
                    [('me', '横浜をはなれるのは惜しいですが、東京へ行くことになったしだいです。',
-                     'Sayang tinggalkan Yokohama, begitulah saya pindah ke Tokyo.',
+                     'Berat meninggalkan Yokohama, tapi saya jadi pindah ke Tokyo.',
                      'Sad to leave Yokohama, that is how I came to move to Tokyo.', ['shidai-da'])]),
         ],
         'questions': [

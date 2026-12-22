@@ -253,14 +253,14 @@
             "id": "Katakan: karena sibuk, ke danau pun tak sempat pergi.",
             "en": "Say: too busy, I cannot even visit the lake."
           },
-          "accept": ["^いそがしくて(?:みずうみ|湖)すらみにいけません$"],
-          "example": "いそがしくて、湖すらみにいけません",
+          "accept": ["^(?:忙しくて|いそがしくて)(?:みずうみ|湖)すらみにいけません$"],
+          "example": "忙しくて、湖すらみにいけません",
           "words": ["mizuumi"]
         },
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["hamanako", "mizuumi", "kosui", "numa", "numachi", "kohan"]
+          "words": ["hamanako", "mizuumi", "kosui", "numa", "kohan"]
         },
         {
           "kind": "drill",
@@ -273,12 +273,12 @@
               "en": "Lake Hamana"
             },
             {
-              "id": "danau",
-              "en": "lake"
+              "id": "Hamamatsu",
+              "en": "Hamamatsu"
             },
             {
-              "id": "warna suara, nada",
-              "en": "tone, timbre"
+              "id": "Shimizu",
+              "en": "Shimizu"
             }
           ],
           "answer": 0,
@@ -292,7 +292,7 @@
             "id": "partitur, lembaran not",
             "en": "sheet music, score"
           },
-          "choices": ["譜面", "湖", "歌声"],
+          "choices": ["譜面", "湖", "和音"],
           "answer": 0,
           "key": "one-05-l04"
         },
@@ -307,49 +307,38 @@
               "en": "lake"
             },
             {
-              "id": "Danau Hamana",
-              "en": "Lake Hamana"
+              "id": "judul lagu",
+              "en": "song title"
             },
             {
-              "id": "suara nyanyian",
-              "en": "singing voice"
+              "id": "akord, harmoni nada",
+              "en": "chord, harmony"
             }
           ],
           "answer": 0,
           "key": "one-03-l03"
         },
         {
-          "key": "one-06-l05",
-          "kind": "match",
-          "words": ["yokobue", "kuchibue", "hibiki", "fumen"]
-        },
-        {
           "kind": "drill",
-          "type": "L06",
-          "words": ["fumen", "all-n"],
-          "trains": "tsukusu",
-          "meaning": {
-            "id": "Saya membaca seluruh partitur sampai habis.",
-            "en": "I read through all the sheet music completely."
-          },
-          "tokens": ["譜面", "を", "全部", "よみつくしました"],
-          "distractors": ["じゅひ"],
-          "key": "one-12-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kare", "long", "song"],
-          "trains": "ageru",
-          "meaning": {
-            "id": "Dia menyanyikan lagu panjang sampai tuntas.",
-            "en": "He sang the long song all the way through."
-          },
-          "before": "彼は長い歌をうたい",
-          "after": "ました",
-          "choices": ["あげ", "ぎみ", "っぱなし"],
+          "type": "L02",
+          "words": ["onpu"],
+          "jp": "おんぷ",
+          "choices": [
+            {
+              "id": "not musik",
+              "en": "musical note"
+            },
+            {
+              "id": "danau",
+              "en": "lake"
+            },
+            {
+              "id": "biola",
+              "en": "violin"
+            }
+          ],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-17-l02"
         },
         {
           "kind": "drill",
@@ -366,18 +355,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["mizuumi"],
-          "meaning": {
-            "id": "danau",
-            "en": "lake"
-          },
-          "choices": ["湖", "はまなこ", "歌声"],
-          "answer": 0,
-          "key": "one-04-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["fumen", "all-n"],
           "trains": "tsukusu",
@@ -389,7 +366,48 @@
           "after": "ました",
           "choices": ["つくし", "ぎみ", "っぱなし"],
           "answer": 0,
-          "key": "one-13-l09"
+          "key": "one-11-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mizuumi"],
+          "meaning": {
+            "id": "danau",
+            "en": "lake"
+          },
+          "choices": ["湖", "曲名", "和音"],
+          "answer": 0,
+          "key": "one-04-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fumen", "all-n"],
+          "trains": "tsukusu",
+          "meaning": {
+            "id": "Saya membaca seluruh partitur sampai habis.",
+            "en": "I read through all the sheet music completely."
+          },
+          "tokens": ["譜面", "を", "全部", "よみつくしました"],
+          "distractors": ["じゅひ"],
+          "alternatives": [["全部", "譜面", "を", "よみつくしました"]],
+          "key": "one-10-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kare", "long", "song"],
+          "trains": "ageru",
+          "meaning": {
+            "id": "Dia menyanyikan lagu panjang sampai tuntas.",
+            "en": "He sang the long song all the way through."
+          },
+          "before": "彼は長い歌をうたい",
+          "after": "ました",
+          "choices": ["あげ", "ぎみ", "っぱなし"],
+          "answer": 0,
+          "key": "one-15-l09"
         },
         {
           "kind": "drill",
@@ -406,8 +424,8 @@
               "en": "marshland, wetland"
             },
             {
-              "id": "suara nyanyian",
-              "en": "singing voice"
+              "id": "akord, harmoni nada",
+              "en": "chord, harmony"
             }
           ],
           "answer": 0,
@@ -421,7 +439,7 @@
             "id": "rawa",
             "en": "marsh, swamp"
           },
-          "choices": ["沼", "沼地", "湖水"],
+          "choices": ["沼", "湖水", "湖"],
           "answer": 0,
           "key": "one-29-l04"
         },
@@ -436,12 +454,12 @@
               "en": "marshland, wetland"
             },
             {
-              "id": "rawa",
-              "en": "marsh, swamp"
-            },
-            {
               "id": "air danau",
               "en": "lake water"
+            },
+            {
+              "id": "danau",
+              "en": "lake"
             }
           ],
           "answer": 0,
@@ -455,7 +473,7 @@
             "id": "Danau Hamana",
             "en": "Lake Hamana"
           },
-          "choices": ["はまなこ", "沼地", "曲名"],
+          "choices": ["はまなこ", "はままつ", "清水"],
           "answer": 0,
           "key": "one-46-l04"
         },
@@ -470,12 +488,12 @@
               "en": "marsh, swamp"
             },
             {
-              "id": "lahan rawa",
-              "en": "marshland, wetland"
-            },
-            {
               "id": "air danau",
               "en": "lake water"
+            },
+            {
+              "id": "danau",
+              "en": "lake"
             }
           ],
           "answer": 0,
@@ -502,7 +520,7 @@
             "id": "air danau",
             "en": "lake water"
           },
-          "choices": ["湖水", "沼地", "歌声"],
+          "choices": ["湖水", "沼地", "和音"],
           "answer": 0,
           "key": "one-27-l04"
         },
@@ -527,7 +545,7 @@
             "id": "lahan rawa",
             "en": "marshland, wetland"
           },
-          "choices": ["沼地", "沼", "湖水"],
+          "choices": ["沼地", "湖水", "湖"],
           "answer": 0,
           "key": "one-31-l04"
         },
@@ -569,7 +587,29 @@
             }
           ],
           "answer": 0,
-          "key": "one-59-l03"
+          "key": "one-58-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["fumen"],
+          "jp": "譜面",
+          "choices": [
+            {
+              "id": "partitur, lembaran not",
+              "en": "sheet music, score"
+            },
+            {
+              "id": "tepi danau",
+              "en": "lakeside"
+            },
+            {
+              "id": "air danau",
+              "en": "lake water"
+            }
+          ],
+          "answer": 0,
+          "key": "one-75-l02"
         },
         {
           "kind": "drill",
@@ -579,31 +619,9 @@
             "id": "not musik",
             "en": "musical note"
           },
-          "choices": ["おんぷ", "こはん", "はまなこ"],
+          "choices": ["おんぷ", "こはん", "曲名"],
           "answer": 0,
-          "key": "one-76-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hamanako"],
-          "jp": "はまなこ",
-          "choices": [
-            {
-              "id": "Danau Hamana",
-              "en": "Lake Hamana"
-            },
-            {
-              "id": "tepi danau",
-              "en": "lakeside"
-            },
-            {
-              "id": "danau",
-              "en": "lake"
-            }
-          ],
-          "answer": 0,
-          "key": "one-77-l02"
+          "key": "one-78-l04"
         },
         {
           "kind": "drill",
@@ -616,22 +634,29 @@
           },
           "tokens": ["音楽会", "で", "バイオリン", "をひいてみせます"],
           "distractors": ["こはん"],
-          "key": "one-60-l06"
+          "key": "one-59-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["mikan", "sweet", "sanmi"],
-          "trains": "to-douji-ni",
-          "meaning": {
-            "id": "Jeruk mikan manis sekaligus punya rasa asam.",
-            "en": "The mikan is sweet and has sourness as well."
-          },
-          "before": "みかんは甘い",
-          "after": "酸味もあります",
-          "choices": ["とどうじに", "わりに", "ついでに"],
+          "type": "L02",
+          "words": ["taiko"],
+          "jp": "太鼓",
+          "choices": [
+            {
+              "id": "genderang, taiko",
+              "en": "drum, taiko"
+            },
+            {
+              "id": "tepi danau",
+              "en": "lakeside"
+            },
+            {
+              "id": "lahan rawa",
+              "en": "marshland, wetland"
+            }
+          ],
           "answer": 0,
-          "key": "one-74-l09"
+          "key": "one-79-l02"
         },
         {
           "kind": "drill",
@@ -649,7 +674,7 @@
               "en": "lakeside"
             }
           ],
-          "key": "one-61-l06j"
+          "key": "one-60-l06j"
         },
         {
           "kind": "drill",
@@ -671,7 +696,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-75-l03"
+          "key": "one-73-l03"
         },
         {
           "kind": "drill",
@@ -684,7 +709,7 @@
           },
           "tokens": ["きっと", "有名", "な", "音楽家", "になってみせます"],
           "distractors": ["こはん"],
-          "key": "one-62-l06"
+          "key": "one-61-l06"
         },
         {
           "kind": "drill",
@@ -696,7 +721,7 @@
           },
           "choices": ["こはん", "沼地", "沼"],
           "answer": 0,
-          "key": "one-81-l04"
+          "key": "one-74-l04"
         },
         {
           "kind": "drill",
@@ -714,29 +739,29 @@
               "en": "lake"
             }
           ],
-          "key": "one-63-l06j"
+          "key": "one-62-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["fumen"],
-          "jp": "譜面",
+          "type": "L03",
+          "words": ["onpu"],
+          "jp": "おんぷ",
           "choices": [
             {
-              "id": "partitur, lembaran not",
-              "en": "sheet music, score"
+              "id": "not musik",
+              "en": "musical note"
             },
             {
               "id": "tepi danau",
               "en": "lakeside"
             },
             {
-              "id": "air danau",
-              "en": "lake water"
+              "id": "judul lagu",
+              "en": "song title"
             }
           ],
           "answer": 0,
-          "key": "one-82-l02"
+          "key": "one-77-l03"
         }
       ],
       "sessions": [
@@ -782,14 +807,14 @@
             "one-01-l03",
             "one-05-l04",
             "one-03-l03",
-            "one-06-l05",
-            "s1-write-2",
-            "one-12-l06",
-            "one-18-l09",
+            "one-17-l02",
             "s1-write-1",
             "one-02-l06",
+            "one-11-l09",
             "one-04-l04",
-            "one-13-l09"
+            "s1-write-2",
+            "one-10-l06",
+            "one-15-l09"
           ]
         },
         {
@@ -819,18 +844,18 @@
             }
           ],
           "exercises": [
-            "one-59-l03",
+            "one-58-l03",
             "s1-match-1",
-            "one-76-l04",
-            "one-77-l02",
-            "one-60-l06",
-            "one-74-l09",
-            "one-61-l06j",
-            "one-75-l03",
-            "one-62-l06",
-            "one-81-l04",
-            "one-63-l06j",
-            "one-82-l02"
+            "one-75-l02",
+            "one-78-l04",
+            "one-59-l06",
+            "one-79-l02",
+            "one-60-l06j",
+            "one-73-l03",
+            "one-61-l06",
+            "one-74-l04",
+            "one-62-l06j",
+            "one-77-l03"
           ]
         }
       ]
@@ -946,7 +971,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-110-l03"
+          "key": "two-109-l03"
         },
         {
           "kind": "drill",
@@ -968,34 +993,34 @@
             }
           ],
           "answer": 0,
-          "key": "two-112-l02"
+          "key": "two-111-l02"
         },
         {
-          "key": "two-115-l05",
+          "key": "two-114-l05",
           "kind": "match",
-          "words": ["numa", "numachi", "kohan", "hansen"]
+          "words": ["numachi", "kohan", "hansen", "mure"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kosui"],
-          "jp": "湖水",
+          "words": ["hamanako"],
+          "jp": "はまなこ",
           "choices": [
             {
-              "id": "air danau",
-              "en": "lake water"
+              "id": "Danau Hamana",
+              "en": "Lake Hamana"
             },
             {
-              "id": "kawanan, gerombolan",
-              "en": "flock, herd"
+              "id": "Hamamatsu",
+              "en": "Hamamatsu"
             },
             {
-              "id": "danau",
-              "en": "lake"
+              "id": "Shimizu",
+              "en": "Shimizu"
             }
           ],
           "answer": 0,
-          "key": "two-114-l02"
+          "key": "two-113-l02"
         },
         {
           "kind": "drill",
@@ -1008,7 +1033,7 @@
           },
           "tokens": ["鳥", "の", "群れ", "はおろか、いちわもみえません"],
           "distractors": ["沼"],
-          "key": "two-113-l06"
+          "key": "two-112-l06"
         },
         {
           "kind": "drill",
@@ -1030,7 +1055,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
+          "key": "two-116-l03"
         },
         {
           "kind": "drill",
@@ -1052,7 +1077,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-118-l02"
+          "key": "two-117-l02"
         },
         {
           "kind": "drill",
@@ -1065,51 +1090,7 @@
           },
           "tokens": ["この", "帆船", "はおろか、ボートにものれません"],
           "distractors": ["沼地"],
-          "key": "two-111-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["onpu"],
-          "jp": "おんぷ",
-          "choices": [
-            {
-              "id": "not musik",
-              "en": "musical note"
-            },
-            {
-              "id": "kawanan, gerombolan",
-              "en": "flock, herd"
-            },
-            {
-              "id": "air danau",
-              "en": "lake water"
-            }
-          ],
-          "answer": 0,
-          "key": "two-121-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["numachi"],
-          "jp": "沼地",
-          "choices": [
-            {
-              "id": "lahan rawa",
-              "en": "marshland, wetland"
-            },
-            {
-              "id": "kawanan, gerombolan",
-              "en": "flock, herd"
-            },
-            {
-              "id": "kapal layar",
-              "en": "sailboat"
-            }
-          ],
-          "answer": 0,
-          "key": "two-122-l02"
+          "key": "two-110-l06"
         },
         {
           "kind": "drill",
@@ -1122,16 +1103,60 @@
               "en": "drum, taiko"
             },
             {
+              "id": "kawanan, gerombolan",
+              "en": "flock, herd"
+            },
+            {
+              "id": "kapal layar",
+              "en": "sailboat"
+            }
+          ],
+          "answer": 0,
+          "key": "two-120-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kosui"],
+          "jp": "湖水",
+          "choices": [
+            {
+              "id": "air danau",
+              "en": "lake water"
+            },
+            {
+              "id": "kawanan, gerombolan",
+              "en": "flock, herd"
+            },
+            {
+              "id": "danau",
+              "en": "lake"
+            }
+          ],
+          "answer": 0,
+          "key": "two-121-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kodou"],
+          "jp": "鼓動",
+          "choices": [
+            {
+              "id": "detak, denyut",
+              "en": "heartbeat, beat"
+            },
+            {
               "id": "sayap",
               "en": "wings"
             },
             {
-              "id": "ekor",
-              "en": "tail"
+              "id": "layar perahu",
+              "en": "sail"
             }
           ],
           "answer": 0,
-          "key": "two-180-l03"
+          "key": "two-179-l03"
         },
         {
           "kind": "drill",
@@ -1153,7 +1178,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-132-l03"
+          "key": "two-131-l03"
         },
         {
           "kind": "drill",
@@ -1175,7 +1200,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-133-l03"
+          "key": "two-132-l03"
         },
         {
           "kind": "drill",
@@ -1187,7 +1212,7 @@
           },
           "choices": ["羽ばたく", "沸く", "咲く"],
           "answer": 0,
-          "key": "two-135-l04"
+          "key": "two-134-l04"
         },
         {
           "kind": "drill",
@@ -1199,7 +1224,7 @@
           },
           "choices": ["帆船", "羽", "沼地"],
           "answer": 0,
-          "key": "two-149-l04"
+          "key": "two-148-l04"
         },
         {
           "kind": "drill",
@@ -1212,7 +1237,8 @@
           },
           "tokens": ["れんしゅう", "を", "全部", "やりつくしました"],
           "distractors": ["群れ"],
-          "key": "two-136-l06"
+          "alternatives": [["全部", "れんしゅう", "を", "やりつくしました"]],
+          "key": "two-135-l06"
         },
         {
           "kind": "drill",
@@ -1234,7 +1260,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-133-l03"
         },
         {
           "kind": "drill",
@@ -1252,7 +1278,7 @@
               "en": "lake water"
             }
           ],
-          "key": "two-137-l06j"
+          "key": "two-136-l06j"
         },
         {
           "kind": "drill",
@@ -1264,7 +1290,7 @@
           },
           "choices": ["群れ", "羽", "沼"],
           "answer": 0,
-          "key": "two-151-l04"
+          "key": "two-150-l04"
         },
         {
           "kind": "drill",
@@ -1277,7 +1303,7 @@
           },
           "tokens": ["次", "の", "音楽会", "で", "せいこう", "してみせます"],
           "distractors": ["帆船"],
-          "key": "two-138-l06"
+          "key": "two-137-l06"
         },
         {
           "kind": "drill",
@@ -1289,7 +1315,7 @@
           },
           "choices": ["帆", "羽", "帆船"],
           "answer": 0,
-          "key": "two-153-l04"
+          "key": "two-152-l04"
         },
         {
           "kind": "drill",
@@ -1311,7 +1337,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-162-l03"
+          "key": "two-161-l03"
         },
         {
           "kind": "drill",
@@ -1321,36 +1347,36 @@
             "id": "sayap",
             "en": "wings"
           },
-          "choices": ["翼", "尾", "帆"],
+          "choices": ["翼", "尾", "群れ"],
           "answer": 0,
-          "key": "two-165-l04"
+          "key": "two-164-l04"
         },
         {
-          "key": "two-178-l05",
+          "key": "two-177-l05",
           "kind": "match",
           "words": ["mure", "ho-sail", "hane", "habataku"]
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["onpu"],
-          "jp": "おんぷ",
+          "words": ["kodou"],
+          "jp": "鼓動",
           "choices": [
             {
-              "id": "not musik",
-              "en": "musical note"
+              "id": "detak, denyut",
+              "en": "heartbeat, beat"
             },
             {
               "id": "sayap",
               "en": "wings"
             },
             {
-              "id": "kapal layar",
-              "en": "sailboat"
+              "id": "layar perahu",
+              "en": "sail"
             }
           ],
           "answer": 0,
-          "key": "two-182-l02"
+          "key": "two-181-l02"
         },
         {
           "kind": "drill",
@@ -1362,7 +1388,7 @@
           },
           "choices": ["尾", "翼", "群れ"],
           "answer": 0,
-          "key": "two-163-l04"
+          "key": "two-162-l04"
         },
         {
           "kind": "drill",
@@ -1379,12 +1405,12 @@
               "en": "tail"
             },
             {
-              "id": "layar perahu",
-              "en": "sail"
+              "id": "kawanan, gerombolan",
+              "en": "flock, herd"
             }
           ],
           "answer": 0,
-          "key": "two-164-l03"
+          "key": "two-163-l03"
         },
         {
           "kind": "drill",
@@ -1395,9 +1421,9 @@
             "id": "Dia memiliki sisi yang agak berhati-hati.",
             "en": "He has a somewhat cautious side to him."
           },
-          "tokens": ["彼", "はすこし", "しんちょう", "なところがあります"],
-          "distractors": ["尾"],
-          "key": "two-166-l06"
+          "tokens": ["彼", "は少し", "しんちょう", "なところがあります"],
+          "distractors": ["帆"],
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
@@ -1419,7 +1445,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-187-l02"
+          "key": "two-186-l02"
         },
         {
           "kind": "drill",
@@ -1437,7 +1463,7 @@
               "en": "wings"
             }
           ],
-          "key": "two-167-l06j"
+          "key": "two-166-l06j"
         },
         {
           "kind": "drill",
@@ -1447,9 +1473,9 @@
             "id": "bulu unggas, sayap",
             "en": "feather, wing"
           },
-          "choices": ["羽", "翼", "帆"],
+          "choices": ["羽", "尾", "群れ"],
           "answer": 0,
-          "key": "two-181-l04"
+          "key": "two-180-l04"
         },
         {
           "kind": "drill",
@@ -1460,9 +1486,9 @@
             "id": "Onsen ini punya sisi yang agak tidak praktis.",
             "en": "This hot spring has a slightly inconvenient side."
           },
-          "tokens": ["この", "おんせん", "はすこし", "不便", "なところがあります"],
-          "distractors": ["尾"],
-          "key": "two-168-l06"
+          "tokens": ["この", "おんせん", "は少し", "不便", "なところがあります"],
+          "distractors": ["帆"],
+          "key": "two-167-l06"
         }
       ],
       "sessions": [
@@ -1505,18 +1531,18 @@
             }
           ],
           "exercises": [
-            "two-110-l03",
-            "two-112-l02",
-            "two-115-l05",
-            "two-114-l02",
+            "two-109-l03",
+            "two-111-l02",
+            "two-114-l05",
+            "two-113-l02",
             "s2-write-1",
-            "two-113-l06",
-            "two-117-l03",
-            "two-118-l02",
-            "two-111-l06",
-            "two-121-l03",
-            "two-122-l02",
-            "two-180-l03"
+            "two-112-l06",
+            "two-116-l03",
+            "two-117-l02",
+            "two-110-l06",
+            "two-120-l03",
+            "two-121-l02",
+            "two-179-l03"
           ]
         },
         {
@@ -1526,18 +1552,18 @@
             }
           ],
           "exercises": [
-            "two-132-l03",
+            "two-131-l03",
             "s2-match-1",
-            "two-133-l03",
-            "two-135-l04",
+            "two-132-l03",
+            "two-134-l04",
             "s2-write-3",
-            "two-149-l04",
-            "two-136-l06",
-            "two-134-l03",
-            "two-137-l06j",
-            "two-151-l04",
-            "two-138-l06",
-            "two-153-l04"
+            "two-148-l04",
+            "two-135-l06",
+            "two-133-l03",
+            "two-136-l06j",
+            "two-150-l04",
+            "two-137-l06",
+            "two-152-l04"
           ]
         },
         {
@@ -1547,17 +1573,17 @@
             }
           ],
           "exercises": [
-            "two-162-l03",
-            "two-165-l04",
-            "two-178-l05",
-            "two-182-l02",
-            "two-163-l04",
-            "two-164-l03",
-            "two-166-l06",
-            "two-187-l02",
-            "two-167-l06j",
-            "two-181-l04",
-            "two-168-l06",
+            "two-161-l03",
+            "two-164-l04",
+            "two-177-l05",
+            "two-181-l02",
+            "two-162-l04",
+            "two-163-l03",
+            "two-165-l06",
+            "two-186-l02",
+            "two-166-l06j",
+            "two-180-l04",
+            "two-167-l06",
             "s2-write-2"
           ]
         }
@@ -1630,8 +1656,8 @@
             "id": "Katakan: karena sibuk, ke danau pun tak sempat pergi.",
             "en": "Say: too busy, I cannot even visit the lake."
           },
-          "accept": ["^いそがしくて(?:みずうみ|湖)すらみにいけません$"],
-          "example": "いそがしくて、湖すらみにいけません",
+          "accept": ["^(?:忙しくて|いそがしくて)(?:みずうみ|湖)すらみにいけません$"],
+          "example": "忙しくて、湖すらみにいけません",
           "words": ["mizuumi"]
         },
         {
@@ -1649,7 +1675,79 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["hamanako", "mizuumi", "kosui", "numa"]
+          "words": ["hamanako", "mizuumi", "kosui", "numa", "tsubasa"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["numachi"],
+          "jp": "沼地",
+          "choices": [
+            {
+              "id": "lahan rawa",
+              "en": "marshland, wetland"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "ekor",
+              "en": "tail"
+            }
+          ],
+          "answer": 0,
+          "key": "three-211-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taiko"],
+          "meaning": {
+            "id": "genderang, taiko",
+            "en": "drum, taiko"
+          },
+          "choices": ["太鼓", "翼", "尾"],
+          "answer": 0,
+          "key": "three-226-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hamamatsu", "fue"],
+          "trains": "ageru",
+          "meaning": {
+            "id": "Di Hamamatsu saya menyelesaikan seruling.",
+            "en": "I finished making a flute in Hamamatsu."
+          },
+          "tokens": ["はままつ", "で", "笛", "をつくりあげました"],
+          "distractors": ["はまなこ"],
+          "key": "three-209-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "ryokan", "old"],
+          "trains": "tokoro-ga-aru",
+          "meaning": {
+            "id": "Penginapan ini punya bagian yang agak tua.",
+            "en": "This inn has a slightly old side to it."
+          },
+          "tokens": ["この", "旅館", "は少し", "古い", "ところがあります"],
+          "distractors": ["はまなこ"],
+          "key": "three-215-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kodou"],
+          "meaning": {
+            "id": "detak, denyut",
+            "en": "heartbeat, beat"
+          },
+          "choices": ["鼓動", "翼", "帆"],
+          "answer": 0,
+          "key": "three-242-l04"
         },
         {
           "kind": "drill",
@@ -1671,79 +1769,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-212-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["taiko"],
-          "meaning": {
-            "id": "genderang, taiko",
-            "en": "drum, taiko"
-          },
-          "choices": ["太鼓", "翼", "尾"],
-          "answer": 0,
-          "key": "three-227-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hamamatsu", "fue"],
-          "trains": "ageru",
-          "meaning": {
-            "id": "Di Hamamatsu saya menyelesaikan seruling.",
-            "en": "I finished making a flute in Hamamatsu."
-          },
-          "tokens": ["はままつ", "で", "笛", "をつくりあげました"],
-          "distractors": ["はまなこ"],
-          "key": "three-210-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "ryokan", "old"],
-          "trains": "tokoro-ga-aru",
-          "meaning": {
-            "id": "Penginapan ini punya bagian yang agak tua.",
-            "en": "This inn has a slightly old side to it."
-          },
-          "tokens": ["この", "旅館", "はすこし", "古い", "ところがあります"],
-          "distractors": ["沼"],
-          "key": "three-216-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kodou"],
-          "meaning": {
-            "id": "detak, denyut",
-            "en": "heartbeat, beat"
-          },
-          "choices": ["鼓動", "翼", "帆"],
-          "answer": 0,
-          "key": "three-243-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["taiko"],
-          "jp": "太鼓",
-          "choices": [
-            {
-              "id": "genderang, taiko",
-              "en": "drum, taiko"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "ekor",
-              "en": "tail"
-            }
-          ],
-          "answer": 0,
-          "key": "three-265-l02"
+          "key": "three-264-l02"
         },
         {
           "kind": "drill",
@@ -1756,7 +1782,7 @@
           },
           "tokens": ["皆", "で", "交響曲", "をつくりあげました"],
           "distractors": ["湖"],
-          "key": "three-230-l06"
+          "key": "three-229-l06"
         },
         {
           "kind": "drill",
@@ -1768,7 +1794,7 @@
           },
           "choices": ["聴力", "翼", "帆"],
           "answer": 0,
-          "key": "three-245-l04"
+          "key": "three-244-l04"
         },
         {
           "kind": "drill",
@@ -1786,16 +1812,16 @@
               "en": "Lake Hamana"
             }
           ],
-          "key": "three-231-l06j"
+          "key": "three-230-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["hamanako"],
           "jp": "はまなこ",
-          "choices": ["はまなこ", "翼", "群れ"],
+          "choices": ["はまなこ", "はままつ", "清水"],
           "answer": 0,
-          "key": "three-266-l02j"
+          "key": "three-265-l02j"
         },
         {
           "kind": "drill",
@@ -1808,7 +1834,7 @@
           },
           "tokens": ["彼", "は", "長い", "歌", "を", "うた", "いあげました"],
           "distractors": ["湖"],
-          "key": "three-232-l06"
+          "key": "three-231-l06"
         },
         {
           "kind": "drill",
@@ -1820,7 +1846,7 @@
           },
           "choices": ["ちょうしゅう", "翼", "尾"],
           "answer": 0,
-          "key": "three-247-l04"
+          "key": "three-246-l04"
         },
         {
           "kind": "drill",
@@ -1831,44 +1857,9 @@
             "id": "Saya berulang kali berendam lalu istirahat.",
             "en": "I keep soaking in the tub and resting."
           },
-          "tokens": ["湯船", "にはいっては", "休みます"],
+          "tokens": ["湯船", "に入っては", "休みます"],
           "distractors": ["湖"],
-          "key": "three-233-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kodou"],
-          "jp": "鼓動",
-          "choices": [
-            {
-              "id": "detak, denyut",
-              "en": "heartbeat, beat"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "layar perahu",
-              "en": "sail"
-            }
-          ],
-          "answer": 0,
-          "key": "three-263-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nyuuyoku", "water", "drink-masu"],
-          "trains": "te-wa-te",
-          "meaning": {
-            "id": "Saya berulang kali berendam lalu minum air.",
-            "en": "I keep bathing and drinking water."
-          },
-          "tokens": ["入浴", "しては", "水", "を", "飲みます"],
-          "distractors": ["沼"],
-          "key": "three-268-l06"
+          "key": "three-232-l06"
         },
         {
           "kind": "drill",
@@ -1890,80 +1881,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-281-l03"
+          "key": "three-262-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["taoru", "yukata", "bag"],
-          "trains": "yara-yara",
-          "meaning": {
-            "id": "Tas berat oleh handuk, yukata, dan lainnya.",
-            "en": "My bag is heavy with towels and yukata."
-          },
-          "tokens": ["タオル", "やら", "ゆかた", "やらで", "かばん", "がおもいです"],
-          "distractors": ["沼"],
-          "key": "three-269-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ongakukai"],
-          "meaning": {
-            "id": "konser musik",
-            "en": "concert"
-          },
-          "choices": ["音楽会", "翼", "帆"],
-          "answer": 0,
-          "key": "three-282-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["souji", "prep-n", "busy"],
-          "trains": "yara-yara",
-          "meaning": {
-            "id": "Saya sibuk bersih-bersih dan persiapan.",
-            "en": "I am busy with cleaning, prep, and more."
-          },
-          "tokens": ["そうじ", "やら", "じゅんび", "やらで", "忙しい", "です"],
-          "distractors": ["沼"],
-          "key": "three-270-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kodou"],
-          "jp": "鼓動",
-          "choices": [
-            {
-              "id": "detak, denyut",
-              "en": "heartbeat, beat"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "layar perahu",
-              "en": "sail"
-            }
-          ],
-          "answer": 0,
-          "key": "three-283-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rotenburo", "sea", "watch-masu"],
+          "words": ["nyuuyoku", "water", "drink-masu"],
           "trains": "te-wa-te",
           "meaning": {
-            "id": "Saya berendam di onsen luar lalu menatap laut.",
-            "en": "I keep soaking outside and watching the sea."
+            "id": "Saya berulang kali berendam lalu minum air.",
+            "en": "I keep bathing and drinking water."
           },
-          "tokens": ["ろてんぶろ", "にはいっては", "海", "を", "見ます"],
-          "distractors": ["はまなこ"],
-          "key": "three-271-l06"
+          "tokens": ["入浴", "しては", "水", "を", "飲みます"],
+          "distractors": ["沼"],
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
@@ -1985,19 +1916,45 @@
             }
           ],
           "answer": 0,
-          "key": "three-285-l03"
+          "key": "three-280-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["taoru", "yukata", "bag"],
+          "trains": "yara-yara",
+          "meaning": {
+            "id": "Tas berat oleh handuk, yukata, dan lainnya.",
+            "en": "My bag is heavy with towels and yukata."
+          },
+          "tokens": ["タオル", "やら", "ゆかた", "やらで", "かばん", "がおもいです"],
+          "distractors": ["沼"],
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ongakuka"],
+          "words": ["ongakukai"],
           "meaning": {
-            "id": "musisi",
-            "en": "musician"
+            "id": "konser musik",
+            "en": "concert"
           },
-          "choices": ["音楽家", "翼", "羽"],
+          "choices": ["音楽会", "翼", "帆"],
           "answer": 0,
-          "key": "three-286-l04"
+          "key": "three-281-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["souji", "prep-n", "busy"],
+          "trains": "yara-yara",
+          "meaning": {
+            "id": "Saya sibuk bersih-bersih dan persiapan.",
+            "en": "I am busy with cleaning, prep, and more."
+          },
+          "tokens": ["そうじ", "やら", "じゅんび", "やらで", "忙しい", "です"],
+          "distractors": ["沼"],
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
@@ -2019,7 +1976,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-287-l02"
+          "key": "three-282-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rotenburo", "sea", "watch-masu"],
+          "trains": "te-wa-te",
+          "meaning": {
+            "id": "Saya berendam di onsen luar lalu menatap laut.",
+            "en": "I keep soaking outside and watching the sea."
+          },
+          "tokens": ["ろてんぶろ", "に入っては", "海", "を", "見ます"],
+          "distractors": ["はまなこ"],
+          "key": "three-270-l06"
         },
         {
           "kind": "drill",
@@ -2041,19 +2011,75 @@
             }
           ],
           "answer": 0,
-          "key": "three-289-l03"
+          "key": "three-284-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["baiorin"],
+          "words": ["ongakuka"],
           "meaning": {
-            "id": "biola",
-            "en": "violin"
+            "id": "musisi",
+            "en": "musician"
           },
-          "choices": ["バイオリン", "翼", "帆船"],
+          "choices": ["音楽家", "翼", "羽"],
           "answer": 0,
-          "key": "three-290-l04"
+          "key": "three-285-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["choushuu"],
+          "jp": "ちょうしゅう",
+          "choices": [
+            {
+              "id": "penonton, pendengar",
+              "en": "audience, listeners"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "ekor",
+              "en": "tail"
+            }
+          ],
+          "answer": 0,
+          "key": "three-286-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["baiorin"],
+          "jp": "バイオリン",
+          "choices": [
+            {
+              "id": "biola",
+              "en": "violin"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "kapal layar",
+              "en": "sailboat"
+            }
+          ],
+          "answer": 0,
+          "key": "three-292-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["neiro"],
+          "meaning": {
+            "id": "warna suara, nada",
+            "en": "tone, timbre"
+          },
+          "choices": ["音色", "翼", "帆"],
+          "answer": 0,
+          "key": "three-293-l04"
         }
       ],
       "sessions": [
@@ -2072,14 +2098,14 @@
           "exercises": [
             "s3-carrier-湖",
             "s3-match-1",
-            "three-212-l02",
-            "three-227-l04",
+            "three-211-l02",
+            "three-226-l04",
             "s3-write-a",
             "s3-carrier-沼",
-            "three-210-l06",
+            "three-209-l06",
             "s3-carrier-帆",
             "s3-write-b",
-            "three-216-l06"
+            "three-215-l06"
           ]
         },
         {
@@ -2093,34 +2119,34 @@
           ],
           "exercises": [
             "s3-carrier-群",
-            "three-243-l04",
-            "three-265-l02",
+            "three-242-l04",
+            "three-264-l02",
             "s3-carrier-羽",
-            "three-230-l06",
-            "three-245-l04",
-            "three-231-l06j",
-            "three-266-l02j",
+            "three-229-l06",
+            "three-244-l04",
+            "three-230-l06j",
+            "three-265-l02j",
+            "three-231-l06",
+            "three-246-l04",
             "three-232-l06",
-            "three-247-l04",
-            "three-233-l06",
-            "three-263-l03"
+            "three-262-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-267-l06",
+            "three-280-l03",
             "three-268-l06",
-            "three-281-l03",
+            "three-281-l04",
             "three-269-l06",
-            "three-282-l04",
+            "three-282-l02",
             "three-270-l06",
-            "three-283-l02",
-            "three-271-l06",
-            "three-285-l03",
-            "three-286-l04",
-            "three-287-l02",
-            "three-289-l03",
-            "three-290-l04"
+            "three-284-l03",
+            "three-285-l04",
+            "three-286-l02",
+            "three-292-l03",
+            "three-293-l04"
           ]
         }
       ]
@@ -2184,7 +2210,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["habataku", "o-tail", "tsubasa"]
+          "words": ["numachi", "habataku", "o-tail", "tsubasa"]
         },
         {
           "kind": "drill",
@@ -2197,54 +2223,7 @@
           },
           "tokens": ["うれしい", "やら", "悲しい", "やらでねられません"],
           "distractors": ["湖"],
-          "key": "four-324-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["choushuu"],
-          "jp": "ちょうしゅう",
-          "choices": [
-            {
-              "id": "penonton, pendengar",
-              "en": "audience, listeners"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "ekor",
-              "en": "tail"
-            }
-          ],
-          "answer": 0,
-          "key": "four-326-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["neiro"],
-          "meaning": {
-            "id": "warna suara, nada",
-            "en": "tone, timbre"
-          },
-          "choices": ["音色", "翼", "帆"],
-          "answer": 0,
-          "key": "four-344-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ureshii", "kanashii", "sea", "watch-masu"],
-          "trains": "ni-tsuke",
-          "meaning": {
-            "id": "Saat senang maupun sedih, saya memandang laut.",
-            "en": "Whether happy or sad, I gaze out at the sea."
-          },
-          "tokens": ["うれしい", "につけ", "悲しい", "につけ、", "海", "を", "見ます"],
-          "distractors": ["沼地"],
-          "key": "four-327-l06"
+          "key": "four-323-l06"
         },
         {
           "kind": "drill",
@@ -2266,76 +2245,32 @@
             }
           ],
           "answer": 0,
-          "key": "four-329-l02"
+          "key": "four-325-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["ongakuka"],
-          "jp": "音楽家",
-          "choices": [
-            {
-              "id": "musisi",
-              "en": "musician"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "bulu unggas, sayap",
-              "en": "feather, wing"
-            }
-          ],
+          "type": "L04",
+          "words": ["baiorin"],
+          "meaning": {
+            "id": "biola",
+            "en": "violin"
+          },
+          "choices": ["バイオリン", "翼", "帆船"],
           "answer": 0,
-          "key": "four-325-l03"
+          "key": "four-343-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["good", "bad", "family"],
+          "words": ["ureshii", "kanashii", "sea", "watch-masu"],
           "trains": "ni-tsuke",
           "meaning": {
-            "id": "Baik maupun buruk, saya bercerita kepada keluarga.",
-            "en": "Whether good or bad, I talk with my family."
+            "id": "Saat senang maupun sedih, saya memandang laut.",
+            "en": "Whether happy or sad, I gaze out at the sea."
           },
-          "tokens": ["良い", "につけ", "悪い", "につけ、", "かぞく", "にはなします"],
-          "distractors": ["はまなこ"],
-          "key": "four-347-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["waon"],
-          "meaning": {
-            "id": "akord, harmoni nada",
-            "en": "chord, harmony"
-          },
-          "choices": ["和音", "翼", "群れ"],
-          "answer": 0,
-          "key": "four-348-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["baiorin"],
-          "jp": "バイオリン",
-          "choices": [
-            {
-              "id": "biola",
-              "en": "violin"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "kapal layar",
-              "en": "sailboat"
-            }
-          ],
-          "answer": 0,
-          "key": "four-370-l03"
+          "tokens": ["うれしい", "につけ", "悲しい", "につけ、", "海", "を", "見ます"],
+          "distractors": ["沼地"],
+          "key": "four-326-l06"
         },
         {
           "kind": "drill",
@@ -2357,41 +2292,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-372-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["winter", "umibe", "cold-weather"],
-          "trains": "to-mo-naruto",
-          "meaning": {
-            "id": "Begitu masuk musim dingin, tepi laut dingin.",
-            "en": "Once winter arrives, the seaside gets cold."
-          },
-          "tokens": ["冬", "ともなると、", "海辺", "は", "寒い", "です"],
-          "distractors": ["湖水"],
-          "key": "four-349-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["utagoe"],
-          "meaning": {
-            "id": "suara nyanyian",
-            "en": "singing voice"
-          },
-          "choices": ["歌声", "翼", "群れ"],
-          "answer": 0,
-          "key": "four-350-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kosui"],
-          "jp": "湖水",
-          "choices": ["湖水", "翼", "帆船"],
-          "answer": 0,
-          "key": "four-373-l02j"
+          "key": "four-328-l02"
         },
         {
           "kind": "drill",
@@ -2413,32 +2314,54 @@
             }
           ],
           "answer": 0,
-          "key": "four-375-l03"
+          "key": "four-327-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["winter", "aranami"],
-          "trains": "to-mo-naruto",
+          "words": ["good", "bad", "family"],
+          "trains": "ni-tsuke",
           "meaning": {
-            "id": "Begitu musim dingin, ombak besar makin kuat.",
-            "en": "Once winter arrives, rough waves grow strong."
+            "id": "Baik maupun buruk, saya bercerita kepada keluarga.",
+            "en": "Whether good or bad, I talk with my family."
           },
-          "tokens": ["冬", "ともなると、", "あらなみ", "がつよくなります"],
-          "distractors": ["湖水"],
-          "key": "four-351-l06"
+          "tokens": ["良い", "につけ", "悪い", "につけ、", "かぞく", "に話します"],
+          "distractors": ["沼地"],
+          "key": "four-346-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyokumei"],
+          "words": ["waon"],
           "meaning": {
-            "id": "judul lagu",
-            "en": "song title"
+            "id": "akord, harmoni nada",
+            "en": "chord, harmony"
           },
-          "choices": ["曲名", "翼", "群れ"],
+          "choices": ["和音", "翼", "群れ"],
           "answer": 0,
-          "key": "four-352-l04"
+          "key": "four-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ongakuka"],
+          "jp": "音楽家",
+          "choices": [
+            {
+              "id": "musisi",
+              "en": "musician"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "bulu unggas, sayap",
+              "en": "feather, wing"
+            }
+          ],
+          "answer": 0,
+          "key": "four-369-l03"
         },
         {
           "kind": "drill",
@@ -2460,7 +2383,42 @@
             }
           ],
           "answer": 0,
-          "key": "four-377-l02"
+          "key": "four-371-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["winter", "umibe", "cold-weather"],
+          "trains": "to-mo-naruto",
+          "meaning": {
+            "id": "Begitu masuk musim dingin, tepi laut dingin.",
+            "en": "Once winter arrives, the seaside gets cold."
+          },
+          "tokens": ["冬", "ともなると、", "海辺", "は", "寒い", "です"],
+          "distractors": ["湖水"],
+          "alternatives": [["海辺", "は", "冬", "ともなると、", "寒い", "です"]],
+          "key": "four-348-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["utagoe"],
+          "meaning": {
+            "id": "suara nyanyian",
+            "en": "singing voice"
+          },
+          "choices": ["歌声", "翼", "群れ"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kosui"],
+          "jp": "湖水",
+          "choices": ["湖水", "翼", "帆船"],
+          "answer": 0,
+          "key": "four-372-l02j"
         },
         {
           "kind": "drill",
@@ -2482,7 +2440,76 @@
             }
           ],
           "answer": 0,
-          "key": "four-380-l03"
+          "key": "four-374-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["winter", "aranami"],
+          "trains": "to-mo-naruto",
+          "meaning": {
+            "id": "Begitu musim dingin, ombak besar makin kuat.",
+            "en": "Once winter arrives, rough waves grow strong."
+          },
+          "tokens": ["冬", "ともなると、", "あらなみ", "がつよくなります"],
+          "distractors": ["湖水"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kyokumei"],
+          "meaning": {
+            "id": "judul lagu",
+            "en": "song title"
+          },
+          "choices": ["曲名", "翼", "群れ"],
+          "answer": 0,
+          "key": "four-351-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["neiro"],
+          "jp": "音色",
+          "choices": [
+            {
+              "id": "warna suara, nada",
+              "en": "tone, timbre"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "layar perahu",
+              "en": "sail"
+            }
+          ],
+          "answer": 0,
+          "key": "four-376-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["utagoe"],
+          "jp": "歌声",
+          "choices": [
+            {
+              "id": "suara nyanyian",
+              "en": "singing voice"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "kawanan, gerombolan",
+              "en": "flock, herd"
+            }
+          ],
+          "answer": 0,
+          "key": "four-379-l03"
         }
       ],
       "sessions": [
@@ -2491,32 +2518,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-324-l06",
-            "four-326-l02",
+            "four-323-l06",
+            "four-325-l02",
             "s4-write-a",
-            "four-344-l04",
+            "four-343-l04",
             "s4-write-a2",
-            "four-327-l06",
-            "four-329-l02",
-            "four-325-l03",
+            "four-326-l06",
+            "four-328-l02",
+            "four-327-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-347-l06",
-            "four-348-l04",
-            "four-370-l03",
-            "four-372-l02",
-            "four-349-l06",
-            "four-350-l04",
-            "four-373-l02j",
-            "four-375-l03",
-            "four-351-l06",
-            "four-352-l04",
-            "four-377-l02",
-            "four-380-l03"
+            "four-346-l06",
+            "four-347-l04",
+            "four-369-l03",
+            "four-371-l02",
+            "four-348-l06",
+            "four-349-l04",
+            "four-372-l02j",
+            "four-374-l03",
+            "four-350-l06",
+            "four-351-l04",
+            "four-376-l02",
+            "four-379-l03"
           ]
         }
       ]
@@ -2574,87 +2601,9 @@
             "id": "Saat hujan maupun berangin, garis pantai berubah.",
             "en": "In rain or wind, the coastline keeps changing."
           },
-          "tokens": ["雨", "につけ", "風", "につけ、", "海岸線", "はかわります"],
-          "distractors": ["はまなこ"],
-          "key": "palm-391-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["utagoe"],
-          "jp": "歌声",
-          "choices": [
-            {
-              "id": "suara nyanyian",
-              "en": "singing voice"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "kawanan, gerombolan",
-              "en": "flock, herd"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-401-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bihada"],
-          "meaning": {
-            "id": "kulit halus terawat",
-            "en": "beautiful skin"
-          },
-          "choices": ["美肌", "翼", "羽"],
-          "answer": 0,
-          "key": "palm-402-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["neiro"],
-          "jp": "音色",
-          "choices": [
-            {
-              "id": "warna suara, nada",
-              "en": "tone, timbre"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "layar perahu",
-              "en": "sail"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-403-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["summer", "izu", "umibe", "lively"],
-          "trains": "to-mo-naruto",
-          "meaning": {
-            "id": "Begitu masuk musim panas, tepi laut Izu ramai.",
-            "en": "Once summer arrives, the Izu shore is lively."
-          },
-          "tokens": ["夏", "ともなると、", "いず", "の", "海辺", "は", "にぎやか", "です"],
-          "distractors": ["沼"],
-          "key": "palm-392-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["numachi"],
-          "jp": "沼地",
-          "choices": ["沼地", "翼", "尾"],
-          "answer": 0,
-          "key": "palm-404-l02j"
+          "tokens": ["雨", "につけ", "風", "につけ、", "海岸線", "は変わります"],
+          "distractors": ["湖水"],
+          "key": "palm-390-l06"
         },
         {
           "kind": "drill",
@@ -2676,7 +2625,86 @@
             }
           ],
           "answer": 0,
-          "key": "palm-406-l03"
+          "key": "palm-400-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bihada"],
+          "meaning": {
+            "id": "kulit halus terawat",
+            "en": "beautiful skin"
+          },
+          "choices": ["美肌", "翼", "羽"],
+          "answer": 0,
+          "key": "palm-401-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["waon"],
+          "jp": "和音",
+          "choices": [
+            {
+              "id": "akord, harmoni nada",
+              "en": "chord, harmony"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "kawanan, gerombolan",
+              "en": "flock, herd"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-402-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["summer", "izu", "umibe", "lively"],
+          "trains": "to-mo-naruto",
+          "meaning": {
+            "id": "Begitu masuk musim panas, tepi laut Izu ramai.",
+            "en": "Once summer arrives, the Izu shore is lively."
+          },
+          "tokens": ["夏", "ともなると、", "いず", "の", "海辺", "は", "にぎやか", "です"],
+          "distractors": ["沼"],
+          "alternatives": [["いず", "の", "海辺", "は", "夏", "ともなると、", "にぎやか", "です"]],
+          "key": "palm-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["numachi"],
+          "jp": "沼地",
+          "choices": ["沼地", "翼", "尾"],
+          "answer": 0,
+          "key": "palm-403-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bihada"],
+          "jp": "美肌",
+          "choices": [
+            {
+              "id": "kulit halus terawat",
+              "en": "beautiful skin"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "bulu unggas, sayap",
+              "en": "feather, wing"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-405-l03"
         },
         {
           "kind": "drill",
@@ -2688,7 +2716,7 @@
           },
           "choices": ["効能", "翼", "尾"],
           "answer": 0,
-          "key": "palm-407-l04"
+          "key": "palm-406-l04"
         },
         {
           "kind": "drill",
@@ -2699,9 +2727,9 @@
             "id": "Sambil berjalan di hutan pinus, saya lihat laut.",
             "en": "While walking the pine grove, I watch the sea."
           },
-          "tokens": ["まつばら", "をあるきつつ、", "海", "を", "見ます"],
-          "distractors": ["湖"],
-          "key": "palm-393-l06"
+          "tokens": ["まつばら", "を歩きつつ、", "海", "を", "見ます"],
+          "distractors": ["こはん"],
+          "key": "palm-392-l06"
         }
       ],
       "sessions": [
@@ -2709,17 +2737,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-391-l06",
-            "palm-401-l03",
-            "palm-402-l04",
-            "palm-403-l02",
+            "palm-390-l06",
+            "palm-400-l03",
+            "palm-401-l04",
+            "palm-402-l02",
             "palm-write-b",
-            "palm-392-l06",
-            "palm-404-l02j",
-            "palm-406-l03",
+            "palm-391-l06",
+            "palm-403-l02j",
+            "palm-405-l03",
             "palm-write-b2",
-            "palm-407-l04",
-            "palm-393-l06"
+            "palm-406-l04",
+            "palm-392-l06"
           ]
         }
       ]
@@ -2740,8 +2768,8 @@
             "id": "Katakan: karena sibuk, ke danau pun tak sempat pergi.",
             "en": "Say: too busy, I cannot even visit the lake."
           },
-          "accept": ["^いそがしくて(?:みずうみ|湖)すらみにいけません$"],
-          "example": "いそがしくて、湖すらみにいけません",
+          "accept": ["^(?:忙しくて|いそがしくて)(?:みずうみ|湖)すらみにいけません$"],
+          "example": "忙しくて、湖すらみにいけません",
           "words": ["mizuumi"]
         },
         {
@@ -2783,7 +2811,7 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["hamanako", "mizuumi", "kosui", "numa"]
+          "words": ["hamanako", "mizuumi", "kosui", "numa", "tsubasa"]
         },
         {
           "key": "rev-match-2",
@@ -2793,66 +2821,7 @@
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["mure", "hane", "habataku", "o-tail", "tsubasa"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kikime"],
-          "meaning": {
-            "id": "daya manjur, efek",
-            "en": "effect, potency"
-          },
-          "choices": ["効き目", "翼", "帆"],
-          "answer": 0,
-          "key": "review-428-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["waon"],
-          "jp": "和音",
-          "choices": [
-            {
-              "id": "akord, harmoni nada",
-              "en": "chord, harmony"
-            },
-            {
-              "id": "sayap",
-              "en": "wings"
-            },
-            {
-              "id": "kawanan, gerombolan",
-              "en": "flock, herd"
-            }
-          ],
-          "answer": 0,
-          "key": "review-430-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ochiba", "park"],
-          "trains": "tsutsu",
-          "meaning": {
-            "id": "Sambil lihat daun gugur, saya jalan di taman.",
-            "en": "While viewing fallen leaves, I walk the park."
-          },
-          "tokens": ["落ち葉", "をみつつ、", "公園", "をあるきます"],
-          "distractors": ["沼地"],
-          "key": "review-435-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaimin"],
-          "meaning": {
-            "id": "tidur nyenyak",
-            "en": "sound sleep"
-          },
-          "choices": ["快眠", "翼", "帆船"],
-          "answer": 0,
-          "key": "review-432-l04"
+          "words": ["mure", "hane", "habataku", "o-tail"]
         },
         {
           "kind": "drill",
@@ -2874,7 +2843,54 @@
             }
           ],
           "answer": 0,
-          "key": "review-434-l02"
+          "key": "review-429-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ochiba", "park"],
+          "trains": "tsutsu",
+          "meaning": {
+            "id": "Sambil lihat daun gugur, saya jalan di taman.",
+            "en": "While viewing fallen leaves, I walk the park."
+          },
+          "tokens": ["落ち葉", "をみつつ、", "公園", "を歩きます"],
+          "distractors": ["湖水"],
+          "key": "review-434-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kaimin"],
+          "meaning": {
+            "id": "tidur nyenyak",
+            "en": "sound sleep"
+          },
+          "choices": ["快眠", "翼", "帆船"],
+          "answer": 0,
+          "key": "review-431-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kyokumei"],
+          "jp": "曲名",
+          "choices": [
+            {
+              "id": "judul lagu",
+              "en": "song title"
+            },
+            {
+              "id": "sayap",
+              "en": "wings"
+            },
+            {
+              "id": "kawanan, gerombolan",
+              "en": "flock, herd"
+            }
+          ],
+          "answer": 0,
+          "key": "review-433-l02"
         },
         {
           "kind": "drill",
@@ -2887,29 +2903,29 @@
           },
           "tokens": ["岬", "をこえて", "船", "がすすみます"],
           "distractors": ["沼地"],
-          "key": "review-439-l06"
+          "key": "review-438-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bihada"],
-          "jp": "美肌",
+          "words": ["kounou"],
+          "jp": "効能",
           "choices": [
             {
-              "id": "kulit halus terawat",
-              "en": "beautiful skin"
+              "id": "khasiat",
+              "en": "efficacy, benefit"
             },
             {
               "id": "sayap",
               "en": "wings"
             },
             {
-              "id": "bulu unggas, sayap",
-              "en": "feather, wing"
+              "id": "ekor",
+              "en": "tail"
             }
           ],
           "answer": 0,
-          "key": "review-429-l03"
+          "key": "review-428-l03"
         }
       ],
       "sessions": [
@@ -2918,18 +2934,17 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-428-l04",
-            "review-430-l02",
-            "review-435-l06",
+            "review-429-l02",
+            "review-434-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-432-l04",
-            "review-434-l02",
+            "review-431-l04",
+            "review-433-l02",
             "rev-write-a2",
-            "review-439-l06",
+            "review-438-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-429-l03"
+            "review-428-l03"
           ]
         }
       ]

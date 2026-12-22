@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('昇進しただけでは、せいこうしたことにはなりません', 'ことにはなりません', lead='Lengkapi:', hint='bukan berarti'),
         fill('人事部としては、採用のルールを守るべきです', 'としては', lead='Lengkapi:', hint='sebagai'),
-        fill('私としては、この選択がいちばん良いと思います', 'としては', lead='Lengkapi:', hint='dari posisi saya'),
+        fill('私としては、この選択が一番良いと思います', 'としては', lead='Lengkapi:', hint='dari posisi saya'),
     ],
     vocab=[
         ('Evaluasi dan karier', ['hyouban', 'hihan', 'hyouka', 'shoukyuu', 'keireki', 'tenshoku', 'gyouseki']),

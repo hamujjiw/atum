@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('新宿へ出るところへ、雨が降り出しました', 'ところへ', lead='Lengkapi:', hint='tepat saat'),
         fill('今から心配したところで、けっかはかわりません', 'ところで', lead='Lengkapi:', hint='kalaupun sudah'),
-        fill('停滞を批判したところで、復興ははじまりません', 'ところで', lead='Lengkapi:', hint='kalaupun sudah'),
+        fill('停滞を批判したところで、復興は始まりません', 'ところで', lead='Lengkapi:', hint='kalaupun sudah'),
     ],
     vocab=[
         ('Cita-cita dan ketabahan', ['shibou', 'nintai', 'kakugo', 'shiren', 'shiboukou', 'ketsui']),

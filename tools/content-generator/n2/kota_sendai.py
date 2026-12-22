@@ -37,3 +37,6 @@ sign('仙台駅', 'せんだいえき', 'Stasiun Sendai', 'Sendai Station', 'sta
 sign('青葉城', 'あおばじょう', 'Kastil Aoba', 'Aoba Castle', 'jalan')
 sign('松島湾', 'まつしまわん', 'Teluk Matsushima', 'Matsushima Bay', 'jalan')
 sign('蔵王', 'ざおう', 'Zao', 'Zao', 'jalan')
+
+# Bentuk yang ditulis kanji di kalimat Paw tanpa butir sendiri, supaya furigana dan bunyinya benar.
+gloss('開けない', 'あけない', 'tidak membuka', "don't open", always=True)

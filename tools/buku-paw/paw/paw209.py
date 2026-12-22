@@ -69,7 +69,7 @@ BOOK = Book(
             ('Tanaka', '承諾は社員のみならず、お客様からもえました'),
             ('Rina', '討論では譲る心のみならず、合意も大切です'),
             ('Tanaka', '横浜をかわきりに、首都圏の路線が拡大しました'),
-            ('Rina', '湾岸の軌道をかわきりに、新しい路線がつぎつぎとふえました'),
+            ('Rina', '湾岸の軌道をかわきりに、新しい路線がつぎつぎと増えました'),
         ],
         'questions': [
             ask('Selain perusahaan, siapa lagi yang mendapat manfaat dari usulan itu?', 'Daerah setempat (地域にも利益があります).'),

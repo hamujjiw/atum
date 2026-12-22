@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 創 製 誇 醸 酔',
     ],
     warmup=[
-        fill('伝統というものは長い時間をかけてまもるものです', 'というものは', lead='Lengkapi:', hint='yang namanya'),
+        fill('伝統というものは長い時間をかけて守るものです', 'というものは', lead='Lengkapi:', hint='yang namanya'),
         fill('東北といえども、夏の昼は暑いです', 'といえども', lead='Lengkapi:', hint='meskipun'),
         fill('職人といえども、毎日のれんしゅうが大切です', 'といえども', lead='Lengkapi:', hint='sekalipun'),
     ],

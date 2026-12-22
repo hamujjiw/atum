@@ -25,16 +25,16 @@ BOOK = Book(
             'tsutsu',
             'V(ます)つつ: sambil melakukan V (resmi)',
             'V(akar ます) + つつ + tindakan utama',
-            examples=['まつばらをあるきつつ、海を見ます', '落ち葉をみつつ、公園をあるきます'],
+            examples=['まつばらを歩きつつ、海を見ます', '落ち葉をみつつ、公園を歩きます'],
             body='Pola *Vつつ* adalah padanan lebih formal dan tertulis dari *Vながら* ("sambil ..."). Tempelkan pada akar *ます* kata kerja pertama (*あるきつつ* = sambil berjalan). Kedua tindakan harus dilakukan oleh *subjek yang sama*, dengan fokus utama di bagian belakang.',
             tips=[
                 'Dalam obrolan santai sehari-hari ながら lebih lazim, sedangkan つつ sering muncul di esai, catatan perjalanan, dan pengumuman resmi.',
                 'Pastikan kata kerja sebelum つつ menunjukkan aktivitas yang bisa berlangsung cukup lama (あるきつつ, みつつ, のみつつ).',
             ],
             exercise=[
-                fill('まつばらをあるきつつ、海を見ます', 'つつ', hint='sambil (resmi)'),
-                order('落ち葉をみつつ、公園をあるきます', ['落ち葉を', 'みつつ、', '公園を', 'あるきます']),
-                write('Tulis: "Sambil lihat daun gugur, saya jalan di taman."', '落ち葉をみつつ、公園をあるきます'),
+                fill('まつばらを歩きつつ、海を見ます', 'つつ', hint='sambil (resmi)'),
+                order('落ち葉をみつつ、公園を歩きます', ['落ち葉を', 'みつつ、', '公園を', '歩きます']),
+                write('Tulis: "Sambil lihat daun gugur, saya jalan di taman."', '落ち葉をみつつ、公園を歩きます'),
             ],
         ),
         Pattern(
@@ -65,15 +65,15 @@ BOOK = Book(
         'title': 'Menyusuri hutan pinus menuju pesisir Izu',
         'intro': 'Rina dan Tanaka berjalan santai di tepi hutan pinus sambil menikmati sari buah, lalu menatap kapal yang berlayar mengitari tanjung Semenanjung Izu.',
         'lines': [
-            ('Rina', 'まつばらをあるきつつ、海を見ます'),
-            ('Tanaka', 'かじゅうをのみつつ、友達とはなします'),
+            ('Rina', 'まつばらを歩きつつ、海を見ます'),
+            ('Tanaka', 'かじゅうをのみつつ、友達と話します'),
             ('Rina', '岬をこえて船がすすみます'),
-            ('Tanaka', '岩と崖をこえてどうくつにつきました'),
+            ('Tanaka', '岩と崖をこえてどうくつに着きました'),
             ('Rina', '国をこえていずへ観光客が来ます'),
         ],
         'questions': [
-            ask('Apa yang dilakukan Rina sambil berjalan di hutan pinus?', 'Ia melihat laut (まつばらをあるきつつ、海を見ます).'),
-            ask('Melewati apa Tanaka hingga tiba di gua?', 'Melewati batu karang dan tebing (岩と崖をこえてどうくつにつきました).'),
+            ask('Apa yang dilakukan Rina sambil berjalan di hutan pinus?', 'Ia melihat laut (まつばらを歩きつつ、海を見ます).'),
+            ask('Melewati apa Tanaka hingga tiba di gua?', 'Melewati batu karang dan tebing (岩と崖をこえてどうくつに着きました).'),
         ],
     },
     culture=[
@@ -87,8 +87,8 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('かじゅうをのみつつ、友達とはなします'),
-        read('岩と崖をこえてどうくつにつきました'),
+        read('かじゅうをのみつつ、友達と話します'),
+        read('岩と崖をこえてどうくつに着きました'),
         write('Tulis: "Perahu itu melaju melewati tanjung tersebut."', '岬をこえて船がすすみます'),
         kanji_write(('しげる', '茂る'), ('なえ', '苗'), ('さんみ', '酸味'), ('みさき', '岬'), ('いわ', '岩')),
     ],

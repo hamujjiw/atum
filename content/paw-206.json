@@ -200,7 +200,7 @@
             {
               "pattern": "no-amari",
               "words": ["kandou", "tou-tower", "word-n"],
-              "jp": "感動のあまり、塔のまえで言葉がでませんでした",
+              "jp": "感動のあまり、塔の前で言葉が出ませんでした",
               "meaning": {
                 "id": "Karena terlalu haru, saya terdiam di depan menara.",
                 "en": "Overwhelmed by emotion, I was speechless in front of the tower."
@@ -209,7 +209,7 @@
             {
               "pattern": "no-amari",
               "words": ["hakken"],
-              "jp": "うれしさのあまり、発見をきいておもわずなみだがでました",
+              "jp": "うれしさのあまり、発見をきいておもわず涙が出ました",
               "meaning": {
                 "id": "Karena terlalu senang dengar penemuan itu, air mata menetes.",
                 "en": "Out of sheer joy at hearing the discovery, tears welled up."
@@ -232,9 +232,9 @@
             "en": "Say: overwhelmed by emotion, I was speechless in front of the tower."
           },
           "accept": [
-            "^(?:かんどう|感動)のあまり(?:とう|塔)のまえで(?:ことば|言葉)がでませんでした$"
+            "^(?:かんどう|感動)のあまり(?:とう|塔)の(?:前|まえ)で(?:ことば|言葉)が(?:出ませんでした|でませんでした)$"
           ],
-          "example": "感動のあまり、塔のまえで言葉がでませんでした",
+          "example": "感動のあまり、塔の前で言葉が出ませんでした",
           "words": ["kandou", "tou-tower", "word-n"]
         },
         {
@@ -245,8 +245,10 @@
             "id": "Katakan: karena terlalu senang dengar penemuan itu, air mata menetes.",
             "en": "Say: out of sheer joy at hearing the discovery, tears welled up."
           },
-          "accept": ["^うれしさのあまり(?:はっけん|発見)をきいておもわずなみだがでました$"],
-          "example": "うれしさのあまり、発見をきいておもわずなみだがでました",
+          "accept": [
+            "^うれしさのあまり(?:はっけん|発見)をきいておもわず(?:涙|なみだ)が(?:出ました|でました)$"
+          ],
+          "example": "うれしさのあまり、発見をきいておもわず涙が出ました",
           "words": ["hakken"]
         },
         {
@@ -257,8 +259,10 @@
             "id": "Katakan: karena terlalu sedih, hati sakit di depan prasasti.",
             "en": "Say: out of grief, my heart ached before the monument."
           },
-          "accept": ["^かなしみのあまり(?:せきひ|石碑)のまえで(?:こころ|心)がいたくなりました$"],
-          "example": "かなしみのあまり、石碑のまえで心がいたくなりました",
+          "accept": [
+            "^かなしみのあまり(?:せきひ|石碑)の(?:前|まえ)で(?:こころ|心)がいたくなりました$"
+          ],
+          "example": "かなしみのあまり、石碑の前で心がいたくなりました",
           "words": ["sekihi", "kokoro"]
         },
         {
@@ -388,8 +392,9 @@
             "id": "Karena terlalu haru, saya terdiam di depan menara.",
             "en": "Overwhelmed by emotion, I was speechless in front of the tower."
           },
-          "tokens": ["感動", "のあまり、", "塔", "のまえで", "言葉", "がでませんでした"],
+          "tokens": ["感動", "のあまり、", "塔", "の前で", "言葉", "が出ませんでした"],
           "distractors": ["ほじょ"],
+          "alternatives": [["塔", "の前で", "感動", "のあまり、", "言葉", "が出ませんでした"]],
           "key": "one-02-l06"
         },
         {
@@ -467,8 +472,8 @@
             "id": "Usai diskusi panjang, prasasti dijaga jadi warisan.",
             "en": "After debate, they decided to guard the monument."
           },
-          "tokens": ["議論", "のすえに、", "石碑", "を", "遺産", "としてまもることにきめました"],
-          "distractors": ["塔"],
+          "tokens": ["議論", "のすえに、", "石碑", "を", "遺産", "として守ることに決めました"],
+          "distractors": ["発見"],
           "key": "one-30-l06"
         },
         {
@@ -488,7 +493,7 @@
           "type": "L06",
           "words": ["kandou", "tou-tower", "word-n"],
           "trains": "no-amari",
-          "jp": "感動のあまり、塔のまえで言葉がでませんでした",
+          "jp": "感動のあまり、塔の前で言葉が出ませんでした",
           "meaning": {
             "id": "Karena terlalu haru, saya terdiam di depan menara.",
             "en": "Overwhelmed by emotion, I was speechless in front of the tower."
@@ -536,6 +541,9 @@
             "終わりました"
           ],
           "distractors": ["塔"],
+          "alternatives": [
+            ["契約", "は", "長い", "こうしょう", "のあげく、", "失敗", "に", "終わりました"]
+          ],
           "key": "one-32-l06"
         },
         {
@@ -628,7 +636,7 @@
             "解決",
             "せずに",
             "会議",
-            "がおわりました"
+            "が終わりました"
           ],
           "distractors": ["中世"],
           "key": "one-61-l06"
@@ -660,15 +668,15 @@
           "type": "L06",
           "words": ["hakken"],
           "trains": "no-amari",
-          "jp": "うれしさのあまり、発見をきいておもわずなみだがでました",
+          "jp": "うれしさのあまり、発見をきいておもわず涙が出ました",
           "meaning": {
             "id": "Karena terlalu senang dengar penemuan itu, air mata menetes.",
             "en": "Out of sheer joy at hearing the discovery, tears welled up."
           },
           "decoys": [
             {
-              "id": "menara",
-              "en": "tower"
+              "id": "leluhur",
+              "en": "ancestor"
             }
           ],
           "key": "one-62-l06j"
@@ -730,6 +738,18 @@
             "をいためてしまいました"
           ],
           "distractors": ["発見"],
+          "alternatives": [
+            [
+              "武道",
+              "のむりな",
+              "れんしゅう",
+              "のあげく、",
+              "彼",
+              "は",
+              "体",
+              "をいためてしまいました"
+            ]
+          ],
           "key": "one-65-l06"
         },
         {
@@ -772,7 +792,7 @@
                 {
                   "pattern": "no-amari",
                   "words": ["kandou", "tou-tower", "word-n"],
-                  "jp": "感動のあまり、塔のまえで言葉がでませんでした",
+                  "jp": "感動のあまり、塔の前で言葉が出ませんでした",
                   "meaning": {
                     "id": "Karena terlalu haru, saya terdiam di depan menara.",
                     "en": "Overwhelmed by emotion, I was speechless in front of the tower."
@@ -781,7 +801,7 @@
                 {
                   "pattern": "no-amari",
                   "words": ["hakken"],
-                  "jp": "うれしさのあまり、発見をきいておもわずなみだがでました",
+                  "jp": "うれしさのあまり、発見をきいておもわず涙が出ました",
                   "meaning": {
                     "id": "Karena terlalu senang dengar penemuan itu, air mata menetes.",
                     "en": "Out of sheer joy at hearing the discovery, tears welled up."
@@ -877,7 +897,7 @@
             {
               "pattern": "kiri",
               "words": ["this-n", "ifuku", "buy-ta", "wear-ta"],
-              "jp": "この衣服は買ったきり、いちども着たことがありません",
+              "jp": "この衣服は買ったきり、一度も着たことがありません",
               "meaning": {
                 "id": "Pakaian ini sejak dibeli belum pernah dipakai.",
                 "en": "Since buying these clothes, I have never worn them."
@@ -886,7 +906,7 @@
             {
               "pattern": "kiri",
               "words": ["kagami", "room"],
-              "jp": "鏡は部屋においたきり、つかっていません",
+              "jp": "鏡は部屋においたきり、使っていません",
               "meaning": {
                 "id": "Cermin itu sejak ditaruh di kamar tak dipakai.",
                 "en": "Since putting the mirror in the room, it sits unused."
@@ -909,9 +929,9 @@
             "en": "Say: since buying these clothes, I have never worn them."
           },
           "accept": [
-            "^(?:この)(?:いふく|衣服)は(?:かった|買った)きりいちども(?:きた|着た)ことがありません$"
+            "^(?:この)(?:いふく|衣服)は(?:かった|買った)きり(?:一度|いちど)も(?:きた|着た)ことがありません$"
           ],
-          "example": "この衣服は買ったきり、いちども着たことがありません",
+          "example": "この衣服は買ったきり、一度も着たことがありません",
           "words": ["this-n", "ifuku", "buy-ta", "wear-ta"]
         },
         {
@@ -922,8 +942,8 @@
             "id": "Katakan: cermin itu sejak ditaruh di kamar tak dipakai.",
             "en": "Say: since putting the mirror in the room, it sits unused."
           },
-          "accept": ["^(?:かがみ|鏡)は(?:へや|部屋)においたきりつかっていません$"],
-          "example": "鏡は部屋においたきり、つかっていません",
+          "accept": ["^(?:かがみ|鏡)は(?:へや|部屋)においたきり(?:使って|つかって)いません$"],
+          "example": "鏡は部屋においたきり、使っていません",
           "words": ["kagami", "room"]
         },
         {
@@ -934,8 +954,8 @@
             "id": "Katakan: sejak topi masuk kantong, saya melupakannya.",
             "en": "Say: since putting the hat in the bag, I forgot it."
           },
-          "accept": ["^(?:ぼうし|帽子)を(?:ふくろ|袋)にいれたきりわすれていました$"],
-          "example": "帽子を袋にいれたきり、わすれていました",
+          "accept": ["^(?:ぼうし|帽子)を(?:ふくろ|袋)にいれたきり(?:忘れて|わすれて)いました$"],
+          "example": "帽子を袋にいれたきり、忘れていました",
           "words": ["hat", "fukuro"]
         },
         {
@@ -1057,8 +1077,8 @@
             "id": "Cermin itu sejak ditaruh di kamar tak dipakai.",
             "en": "Since putting the mirror in the room, it sits unused."
           },
-          "tokens": ["鏡", "は", "部屋", "においたきり、つかっていません"],
-          "distractors": ["きそ"],
+          "tokens": ["鏡", "は", "部屋", "においたきり、使っていません"],
+          "distractors": ["塔"],
           "key": "two-108-l06"
         },
         {
@@ -1191,15 +1211,15 @@
           "type": "L06",
           "words": ["this-n", "ifuku", "buy-ta", "wear-ta"],
           "trains": "kiri",
-          "jp": "この衣服は買ったきり、いちども着たことがありません",
+          "jp": "この衣服は買ったきり、一度も着たことがありません",
           "meaning": {
             "id": "Pakaian ini sejak dibeli belum pernah dipakai.",
             "en": "Since buying these clothes, I have never worn them."
           },
           "decoys": [
             {
-              "id": "penemuan",
-              "en": "discovery"
+              "id": "dekorasi, hiasan",
+              "en": "decoration"
             }
           ],
           "key": "two-137-l06j"
@@ -1337,15 +1357,15 @@
           "type": "L06",
           "words": ["kagami", "room"],
           "trains": "kiri",
-          "jp": "鏡は部屋においたきり、つかっていません",
+          "jp": "鏡は部屋においたきり、使っていません",
           "meaning": {
             "id": "Cermin itu sejak ditaruh di kamar tak dipakai.",
             "en": "Since putting the mirror in the room, it sits unused."
           },
           "decoys": [
             {
-              "id": "lengan baju",
-              "en": "sleeve"
+              "id": "dekorasi, hiasan",
+              "en": "decoration"
             }
           ],
           "key": "two-160-l06j"
@@ -1368,7 +1388,7 @@
           "words": ["yokohama", "seichou", "heion"],
           "trains": "te-yamanai",
           "meaning": {
-            "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+            "id": "Saya selalu berharap Yokohama berkembang dan damai.",
             "en": "I sincerely wish for Yokohama's growth and peace."
           },
           "tokens": ["横浜", "の", "成長", "と", "へいおん", "をのぞんでやみません"],
@@ -1455,7 +1475,7 @@
                 {
                   "pattern": "kiri",
                   "words": ["this-n", "ifuku", "buy-ta", "wear-ta"],
-                  "jp": "この衣服は買ったきり、いちども着たことがありません",
+                  "jp": "この衣服は買ったきり、一度も着たことがありません",
                   "meaning": {
                     "id": "Pakaian ini sejak dibeli belum pernah dipakai.",
                     "en": "Since buying these clothes, I have never worn them."
@@ -1464,7 +1484,7 @@
                 {
                   "pattern": "kiri",
                   "words": ["kagami", "room"],
-                  "jp": "鏡は部屋においたきり、つかっていません",
+                  "jp": "鏡は部屋においたきり、使っていません",
                   "meaning": {
                     "id": "Cermin itu sejak ditaruh di kamar tak dipakai.",
                     "en": "Since putting the mirror in the room, it sits unused."
@@ -1593,8 +1613,10 @@
             "id": "Katakan: karena terlalu sedih, hati sakit di depan prasasti.",
             "en": "Say: out of grief, my heart ached before the monument."
           },
-          "accept": ["^かなしみのあまり(?:せきひ|石碑)のまえで(?:こころ|心)がいたくなりました$"],
-          "example": "かなしみのあまり、石碑のまえで心がいたくなりました",
+          "accept": [
+            "^かなしみのあまり(?:せきひ|石碑)の(?:前|まえ)で(?:こころ|心)がいたくなりました$"
+          ],
+          "example": "かなしみのあまり、石碑の前で心がいたくなりました",
           "words": ["sekihi", "kokoro"]
         },
         {
@@ -1605,14 +1627,14 @@
             "id": "Katakan: sejak topi masuk kantong, saya melupakannya.",
             "en": "Say: since putting the hat in the bag, I forgot it."
           },
-          "accept": ["^(?:ぼうし|帽子)を(?:ふくろ|袋)にいれたきりわすれていました$"],
-          "example": "帽子を袋にいれたきり、わすれていました",
+          "accept": ["^(?:ぼうし|帽子)を(?:ふくろ|袋)にいれたきり(?:忘れて|わすれて)いました$"],
+          "example": "帽子を袋にいれたきり、忘れていました",
           "words": ["hat", "fukuro"]
         },
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["tou-tower", "kiso", "hakken", "seiki"]
+          "words": ["tou-tower", "kiso", "hakken", "seiki", "yubiwa"]
         },
         {
           "kind": "drill",
@@ -1815,8 +1837,8 @@
             "id": "Peringatan badai keluar, saya cemas soal keluarga.",
             "en": "With a storm warning out, I worry deeply for family."
           },
-          "tokens": ["暴風", "の", "警報", "がでて、", "かぞく", "がしんぱいでなりません"],
-          "distractors": ["中世"],
+          "tokens": ["暴風", "の", "警報", "がでて、", "かぞく", "が心配でなりません"],
+          "distractors": ["塔"],
           "key": "three-231-l06"
         },
         {
@@ -1882,9 +1904,9 @@
             "食べる",
             "ことは",
             "食べる",
-            "が、たくさんはたべられません"
+            "が、たくさんは食べられません"
           ],
-          "distractors": ["発見"],
+          "distractors": ["中世"],
           "key": "three-270-l06"
         },
         {
@@ -1943,7 +1965,7 @@
             "id": "Kalau bisa tinggal dekat Taman Yamashita, mau coba.",
             "en": "If I could live near Yamashita Park, I'd love to."
           },
-          "tokens": ["山下", "公園", "の", "近く", "にすめるものなら、すんでみたいです"],
+          "tokens": ["山下", "公園", "の", "近く", "に住めるものなら、住んでみたいです"],
           "distractors": ["せいき"],
           "key": "three-272-l06"
         },
@@ -2159,9 +2181,9 @@
             "en": "Say: overwhelmed by emotion, I was speechless in front of the tower."
           },
           "accept": [
-            "^(?:かんどう|感動)のあまり(?:とう|塔)のまえで(?:ことば|言葉)がでませんでした$"
+            "^(?:かんどう|感動)のあまり(?:とう|塔)の(?:前|まえ)で(?:ことば|言葉)が(?:出ませんでした|でませんでした)$"
           ],
-          "example": "感動のあまり、塔のまえで言葉がでませんでした",
+          "example": "感動のあまり、塔の前で言葉が出ませんでした",
           "words": ["kandou", "tou-tower", "word-n"]
         },
         {
@@ -2173,9 +2195,9 @@
             "en": "Say: since buying these clothes, I have never worn them."
           },
           "accept": [
-            "^(?:この)(?:いふく|衣服)は(?:かった|買った)きりいちども(?:きた|着た)ことがありません$"
+            "^(?:この)(?:いふく|衣服)は(?:かった|買った)きり(?:一度|いちど)も(?:きた|着た)ことがありません$"
           ],
-          "example": "この衣服は買ったきり、いちども着たことがありません",
+          "example": "この衣服は買ったきり、一度も着たことがありません",
           "words": ["this-n", "ifuku", "buy-ta", "wear-ta"]
         },
         {
@@ -2186,8 +2208,10 @@
             "id": "Katakan: karena terlalu senang dengar penemuan itu, air mata menetes.",
             "en": "Say: out of sheer joy at hearing the discovery, tears welled up."
           },
-          "accept": ["^うれしさのあまり(?:はっけん|発見)をきいておもわずなみだがでました$"],
-          "example": "うれしさのあまり、発見をきいておもわずなみだがでました",
+          "accept": [
+            "^うれしさのあまり(?:はっけん|発見)をきいておもわず(?:涙|なみだ)が(?:出ました|でました)$"
+          ],
+          "example": "うれしさのあまり、発見をきいておもわず涙が出ました",
           "words": ["hakken"]
         },
         {
@@ -2198,8 +2222,8 @@
             "id": "Katakan: cermin itu sejak ditaruh di kamar tak dipakai.",
             "en": "Say: since putting the mirror in the room, it sits unused."
           },
-          "accept": ["^(?:かがみ|鏡)は(?:へや|部屋)においたきりつかっていません$"],
-          "example": "鏡は部屋においたきり、つかっていません",
+          "accept": ["^(?:かがみ|鏡)は(?:へや|部屋)においたきり(?:使って|つかって)いません$"],
+          "example": "鏡は部屋においたきり、使っていません",
           "words": ["kagami", "room"]
         },
         {
@@ -2389,8 +2413,8 @@
             "id": "Padahal kalau tadi lihat prakiraan cuaca, saya bahkan tidak membawa payung.",
             "en": "If only I had checked the forecast, yet I brought no umbrella."
           },
-          "tokens": ["てんきよほうをみればよかったものを、", "かさ", "ももちませんでした"],
-          "distractors": ["塔"],
+          "tokens": ["天気予報をみればよかったものを、", "かさ", "ももちませんでした"],
+          "distractors": ["きそ"],
           "key": "four-347-l06"
         },
         {
@@ -2558,8 +2582,10 @@
             "id": "Katakan: karena terlalu senang dengar penemuan itu, air mata menetes.",
             "en": "Say: out of sheer joy at hearing the discovery, tears welled up."
           },
-          "accept": ["^うれしさのあまり(?:はっけん|発見)をきいておもわずなみだがでました$"],
-          "example": "うれしさのあまり、発見をきいておもわずなみだがでました",
+          "accept": [
+            "^うれしさのあまり(?:はっけん|発見)をきいておもわず(?:涙|なみだ)が(?:出ました|でました)$"
+          ],
+          "example": "うれしさのあまり、発見をきいておもわず涙が出ました",
           "words": ["hakken"]
         },
         {
@@ -2570,8 +2596,8 @@
             "id": "Katakan: cermin itu sejak ditaruh di kamar tak dipakai.",
             "en": "Say: since putting the mirror in the room, it sits unused."
           },
-          "accept": ["^(?:かがみ|鏡)は(?:へや|部屋)においたきりつかっていません$"],
-          "example": "鏡は部屋においたきり、つかっていません",
+          "accept": ["^(?:かがみ|鏡)は(?:へや|部屋)においたきり(?:使って|つかって)いません$"],
+          "example": "鏡は部屋においたきり、使っていません",
           "words": ["kagami", "room"]
         },
         {
@@ -2582,8 +2608,8 @@
             "id": "Katakan: sejak topi masuk kantong, saya melupakannya.",
             "en": "Say: since putting the hat in the bag, I forgot it."
           },
-          "accept": ["^(?:ぼうし|帽子)を(?:ふくろ|袋)にいれたきりわすれていました$"],
-          "example": "帽子を袋にいれたきり、わすれていました",
+          "accept": ["^(?:ぼうし|帽子)を(?:ふくろ|袋)にいれたきり(?:忘れて|わすれて)いました$"],
+          "example": "帽子を袋にいれたきり、忘れていました",
           "words": ["hat", "fukuro"]
         },
         {
@@ -2592,7 +2618,7 @@
           "words": ["kare", "doryoku", "kandou"],
           "trains": "mono-ga-aru",
           "meaning": {
-            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
+            "id": "Usahanya benar-benar mengharukan.",
             "en": "There is something truly moving in his effort."
           },
           "tokens": ["彼", "の", "努力", "には", "感動", "させるものがあります"],
@@ -2761,8 +2787,10 @@
             "id": "Katakan: karena terlalu sedih, hati sakit di depan prasasti.",
             "en": "Say: out of grief, my heart ached before the monument."
           },
-          "accept": ["^かなしみのあまり(?:せきひ|石碑)のまえで(?:こころ|心)がいたくなりました$"],
-          "example": "かなしみのあまり、石碑のまえで心がいたくなりました",
+          "accept": [
+            "^かなしみのあまり(?:せきひ|石碑)の(?:前|まえ)で(?:こころ|心)がいたくなりました$"
+          ],
+          "example": "かなしみのあまり、石碑の前で心がいたくなりました",
           "words": ["sekihi", "kokoro"]
         },
         {
@@ -2773,8 +2801,8 @@
             "id": "Katakan: sejak topi masuk kantong, saya melupakannya.",
             "en": "Say: since putting the hat in the bag, I forgot it."
           },
-          "accept": ["^(?:ぼうし|帽子)を(?:ふくろ|袋)にいれたきりわすれていました$"],
-          "example": "帽子を袋にいれたきり、わすれていました",
+          "accept": ["^(?:ぼうし|帽子)を(?:ふくろ|袋)にいれたきり(?:忘れて|わすれて)いました$"],
+          "example": "帽子を袋にいれたきり、忘れていました",
           "words": ["hat", "fukuro"]
         },
         {
@@ -2786,9 +2814,9 @@
             "en": "Say: overwhelmed by emotion, I was speechless in front of the tower."
           },
           "accept": [
-            "^(?:かんどう|感動)のあまり(?:とう|塔)のまえで(?:ことば|言葉)がでませんでした$"
+            "^(?:かんどう|感動)のあまり(?:とう|塔)の(?:前|まえ)で(?:ことば|言葉)が(?:出ませんでした|でませんでした)$"
           ],
-          "example": "感動のあまり、塔のまえで言葉がでませんでした",
+          "example": "感動のあまり、塔の前で言葉が出ませんでした",
           "words": ["kandou", "tou-tower", "word-n"]
         },
         {
@@ -2800,15 +2828,15 @@
             "en": "Say: since buying these clothes, I have never worn them."
           },
           "accept": [
-            "^(?:この)(?:いふく|衣服)は(?:かった|買った)きりいちども(?:きた|着た)ことがありません$"
+            "^(?:この)(?:いふく|衣服)は(?:かった|買った)きり(?:一度|いちど)も(?:きた|着た)ことがありません$"
           ],
-          "example": "この衣服は買ったきり、いちども着たことがありません",
+          "example": "この衣服は買ったきり、一度も着たことがありません",
           "words": ["this-n", "ifuku", "buy-ta", "wear-ta"]
         },
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["tou-tower", "kiso", "hakken", "seiki"]
+          "words": ["tou-tower", "kiso", "hakken", "seiki", "yubiwa"]
         },
         {
           "key": "rev-match-2",
@@ -2818,7 +2846,7 @@
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["ifuku", "kagami", "ishou", "sode", "yubiwa"]
+          "words": ["ifuku", "kagami", "ishou", "sode"]
         },
         {
           "kind": "drill",
@@ -2922,6 +2950,9 @@
             "ことができました"
           ],
           "distractors": ["年代"],
+          "alternatives": [
+            ["学生", "にして、", "彼", "は", "大きな", "成長", "を", "遂げる", "ことができました"]
+          ],
           "key": "review-436-l06"
         },
         {

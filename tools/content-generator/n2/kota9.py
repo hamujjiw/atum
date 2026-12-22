@@ -44,3 +44,5 @@ gloss('なしで', 'なしで', 'tanpa', 'without', always=True)
 gloss('うまく', 'うまく', 'dengan baik / lancar', 'well / smoothly', always=True)
 gloss('分かりました', 'わかりました', 'mengerti (lampau)', 'understood', always=True)
 gloss('住める', 'すめる', 'bisa tinggal', 'can live', always=True)
+# 日 sendirian dibaca にち di glosarium.
+gloss('寒い日', 'さむいひ', 'hari yang dingin', 'cold day', always=True)

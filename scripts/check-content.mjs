@@ -752,21 +752,51 @@ const blueprint = checkCities()
     }
     return out.join('/')
   }
+  // Urutan yang ditinjau satu per satu (Paw N2) boleh memindah topik atau keterangan melewati koma. Selain itu gagal.
+  const curated = JSON.parse(
+    readFileSync(new URL('../tools/content-generator/urutan_sah.json', import.meta.url), 'utf8'),
+  )
+  const listed = (name, exercise, order) =>
+    Number(name.slice(4, -5)) >= curated.mulai_paw &&
+    curated.kalimat[exercise.tokens.join('')]?.includes(order.join(''))
+  const tiles = (tokens) => tokens.toSorted().join('|')
+  const lines = new Set()
   const crossed = new Set()
   for (const name of readdirSync(new URL('../content/', import.meta.url)))
     if (/^paw-\d+\.json$/.test(name))
       for (const step of read(name).steps ?? [])
         for (const exercise of step.exercises ?? [])
           for (const order of exercise.alternatives ?? [])
-            if (exercise.tokens && clauses(order) !== clauses(exercise.tokens))
+            if (
+              exercise.tokens &&
+              clauses(order) !== clauses(exercise.tokens) &&
+              !listed(name, exercise, order)
+            )
               crossed.add(`${name} ${exercise.key}: ${order.join('')}`)
   for (const hit of crossed) problems.push(`Urutan lain lintas klausa: ${hit}`)
+  for (const name of readdirSync(new URL('../content/', import.meta.url)))
+    if (/^paw-\d+\.json$/.test(name) && Number(name.slice(4, -5)) >= curated.mulai_paw)
+      for (const step of read(name).steps ?? [])
+        for (const exercise of step.exercises ?? []) {
+          if (!exercise.tokens) continue
+          const jp = exercise.tokens.join('')
+          lines.add(jp)
+          const orders = (exercise.alternatives ?? []).map((order) => order.join(''))
+          for (const order of exercise.alternatives ?? [])
+            if (tiles(order) !== tiles(exercise.tokens))
+              problems.push(`Urutan lain memakai keping berbeda: ${name} ${exercise.key}`)
+          for (const order of curated.kalimat[jp] ?? [])
+            if (!orders.includes(order))
+              problems.push(`Urutan sah belum diterima: ${name} ${exercise.key}: ${order}`)
+        }
+  for (const jp of Object.keys(curated.kalimat))
+    if (!lines.has(jp)) problems.push(`urutan_sah.json: kalimat tidak dipakai soal susun: ${jp}`)
   console.log(`Urutan lain lintas klausa: ${crossed.size}.`)
 }
 
 // G44 (Pedoman): soal cacat tidak pernah boleh lolos, di kota mana pun dan tanpa pengecualian Cetak Biru.
 {
-  const { stale, stray, given } = checkG44()
+  const { stale, stray, given, near } = checkG44()
   const label = (q) => `${q.pawId} ${q.step}#${q.session + 1} ${q.exercise.key}`
   for (const q of stale)
     problems.push(`G44 soal isian materi lama (lebih dari 6 Paw sebelumnya): ${label(q)}`)
@@ -774,8 +804,10 @@ const blueprint = checkCities()
     problems.push(`G44 pengecoh tidak mirip jawaban: ${label(q)} (${q.pair.join(' / ')})`)
   for (const q of given)
     problems.push(`G44 jawaban ketahuan dari satu kata: ${label(q)} (${q.reason})`)
+  for (const q of near)
+    problems.push(`G44 dua pilihan artinya hampir sama: ${label(q)} (${q.pair.join(' / ')})`)
   console.log(
-    `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip, ${given.length} jawaban ketahuan dari satu kata.`,
+    `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip, ${given.length} jawaban ketahuan dari satu kata, ${near.length} pilihan yang artinya hampir sama.`,
   )
 }
 
@@ -832,6 +864,25 @@ const blueprint = checkCities()
   console.log(
     `Pemeriksaan G45: ${unread.length} kanji tanpa bacaan, ${misread.length} bacaan berbeda, ${kana.length} kanji ditulis kana.`,
   )
+}
+
+// Keping soal susun dibacakan sendiri saat diketuk, jadi bacaannya harus sama dengan bacaan di kalimat utuhnya
+// (日は berdiri sendiri terbaca にちは, di 寒い日は terbaca ひ). Mulai Paw N2; keping kanji tanpa bacaan dilewati.
+{
+  const plain = (text) => text.replace(/[、。？！\s]/g, '')
+  const wrong = new Set()
+  for (const name of readdirSync(new URL('../content/', import.meta.url)))
+    if (/^paw-\d+\.json$/.test(name) && Number(name.slice(4, -5)) >= 169)
+      for (const step of read(name).steps ?? [])
+        for (const { tokens } of step.exercises ?? []) {
+          if (!tokens) continue
+          const parts = tokens.map((token) => plain(kanaOf(token)))
+          if (parts.some((part) => /[一-鿿々]/.test(part))) continue
+          if (parts.join('') !== plain(kanaOf(tokens.join(''))))
+            wrong.add(`${name} ${tokens.join(' ')}`)
+        }
+  for (const hit of wrong) problems.push(`Bacaan keping susun berbeda dari kalimatnya: ${hit}`)
+  console.log(`Bacaan keping susun N2: ${wrong.size} berbeda dari kalimatnya.`)
 }
 
 for (const problem of blueprint.problems) problems.push(`Cetak biru kota: ${problem}`)

@@ -25,14 +25,14 @@ BOOK = Book(
             'to-iu-koto-wa',
             '〜ということは: artinya / berarti ...',
             'Bentuk biasa A + ということは、 + kesimpulan B',
-            examples=['木炭をつかうということは、香りがよくなるのですね', '暖炉に火があるということは、今日は寒いですね'],
+            examples=['木炭を使うということは、香りがよくなるのですね', '暖炉に火があるということは、今日は寒いですね'],
             body='Pola *ということは* mengulang atau merangkum fakta A lalu *menarik kesimpulan logis* B ("artinya ..."). Di akhir kalimat, pola ini sering berpasangan dengan *ことです* untuk menjelaskan makna atau *のですね* untuk memastikan pemahaman.',
             tips=[
                 'Cocok dipakai untuk mengecek apakah kesimpulanmu dari ucapan lawan bicara sudah benar.',
                 'Perhatikan pola penutupnya: jika subjeknya berupa definisi (薄味にするということは), akhiran ことです membuat kalimat rapi.',
             ],
             exercise=[
-                fill('木炭をつかうということは、香りがよくなるのですね', 'ということは', hint='artinya / berarti'),
+                fill('木炭を使うということは、香りがよくなるのですね', 'ということは', hint='artinya / berarti'),
                 order('暖炉に火があるということは、今日は寒いですね', ['暖炉に', '火がある', 'ということは、', '今日は寒いですね']),
                 write('Tulis: "Ada api di perapian berarti hari ini terasa dingin."', '暖炉に火があるということは、今日は寒いですね'),
             ],
@@ -41,7 +41,7 @@ BOOK = Book(
             'wo-monotomosezu',
             'Nをものともせず: tanpa gentar menghadapi N',
             'N (rintangan berat / bahaya) + をものともせず + aksi berani',
-            examples=['波浪をものともせず、船は松島へすすみます', '嵐をものともせず、古い木は島にたっています'],
+            examples=['波浪をものともせず、船は松島へすすみます', '嵐をものともせず、古い木は島に立っています'],
             body='Pola *をものともせず* menggambarkan seseorang atau sesuatu yang *tetap maju tanpa gentar* meski menghadapi rintangan besar seperti ombak tinggi, badai, atau angin kencang. Nadanya tegas, heroik, dan biasa muncul dalam laporan atau narasi.',
             tips=[
                 'N di depan をものともせず harus berupa kesulitan atau ancaman berat (波浪, 嵐, 強い風), bukan hal sepele.',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('波浪をものともせず、船は松島へすすみます', 'をものともせず', hint='tanpa gentar'),
-                order('嵐をものともせず、古い木は島にたっています', ['嵐を', 'ものともせず、', '古い木は', '島にたっています']),
-                write('Tulis: "Tanpa gentar badai, pohon tua berdiri di pulau itu."', '嵐をものともせず、古い木は島にたっています'),
+                order('嵐をものともせず、古い木は島に立っています', ['嵐を', 'ものともせず、', '古い木は', '島に立っています']),
+                write('Tulis: "Tanpa gentar badai, pohon tua berdiri di pulau itu."', '嵐をものともせず、古い木は島に立っています'),
             ],
         ),
     ],
@@ -67,7 +67,7 @@ BOOK = Book(
         'lines': [
             ('Rina', '暖炉に火があるということは、今日は寒いですね'),
             ('Tanaka', '薄味にするということは、ざいりょうの味をいかすことです'),
-            ('Rina', '木炭をつかうということは、香りがよくなるのですね'),
+            ('Rina', '木炭を使うということは、香りがよくなるのですね'),
             ('Tanaka', '波浪をものともせず、船は松島へすすみます'),
             ('Rina', '強い風をものともせず、鳥は海をとびます'),
         ],

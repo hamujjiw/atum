@@ -69,7 +69,7 @@ BOOK = Book(
             ('Tanaka', 'はまなこは鳥の声すらしません'),
             ('Rina', '鳥の群れはおろか、いちわもみえません'),
             ('Tanaka', 'この帆船はおろか、ボートにものれません'),
-            ('Rina', 'いそがしくて、湖すらみにいけません'),
+            ('Rina', '忙しくて、湖すらみにいけません'),
         ],
         'questions': [
             ask('Bagaimana suasana angin di pagi hari menurut Rina?', 'Bahkan angin pun tidak bertiup (朝は風すらふいていません).'),
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('いそがしくて、湖すらみにいけません'),
+        read('忙しくて、湖すらみにいけません'),
         read('はまなこはおろか、公園にもいけません'),
         write('Tulis: "Di pagi hari, bahkan angin pun tak bertiup."', '朝は風すらふいていません'),
         kanji_write(('みずうみ', '湖'), ('ぬま', '沼'), ('ほ', '帆'), ('むれ', '群れ'), ('はね', '羽')),

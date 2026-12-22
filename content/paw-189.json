@@ -210,8 +210,8 @@
               "words": ["this-n", "dousen"],
               "jp": "この銅線をつながないかぎり、つきません",
               "meaning": {
-                "id": "Selama kabel tembaga ini tak disambung, padam.",
-                "en": "Unless this copper wire connects, it stays off."
+                "id": "Selama kabel tembaga ini tak disambung, lampunya tak menyala.",
+                "en": "Unless this copper wire is joined, the light stays off."
               }
             }
           ],
@@ -239,8 +239,8 @@
           "kind": "write",
           "target": "nai-kagiri",
           "prompt": {
-            "id": "Katakan: selama kabel tembaga ini tak disambung, padam.",
-            "en": "Say: unless this copper wire connects, it stays off."
+            "id": "Katakan: selama kabel tembaga ini tak disambung, lampunya tak menyala.",
+            "en": "Say: unless this copper wire is joined, the light stays off."
           },
           "accept": ["^(?:この)(?:どうせん|銅線)をつながないかぎりつきません$"],
           "example": "この銅線をつながないかぎり、つきません",
@@ -254,14 +254,14 @@
             "id": "Katakan: selama lebar jalan tak diukur, tak bisa dibuat.",
             "en": "Say: unless we measure road width, we cannot build it."
           },
-          "accept": ["^(?:みち|道)の(?:はば|幅)をはからないかぎりつくれません$"],
-          "example": "道の幅をはからないかぎり、つくれません",
+          "accept": ["^(?:みち|道)の(?:はば|幅)をはからないかぎり(?:作れません|つくれません)$"],
+          "example": "道の幅をはからないかぎり、作れません",
           "words": ["road", "haba"]
         },
         {
           "key": "s2-match-1",
           "kind": "match",
-          "words": ["dousen", "seidou", "abura", "sekiyu", "haba", "habahiroi"]
+          "words": ["dousen", "seidou", "abura", "haba", "habahiroi"]
         },
         {
           "kind": "drill",
@@ -352,8 +352,8 @@
           "words": ["tenui", "naosu"],
           "trains": "hoka-nai",
           "meaning": {
-            "id": "Tak ada pilihan selain jahit tangan lagi.",
-            "en": "I have no choice but to sew it by hand."
+            "id": "Tak ada pilihan selain memperbaikinya dengan jahit tangan.",
+            "en": "I have no choice but to mend it by hand."
           },
           "before": "手縫いで直す",
           "after": "",
@@ -425,8 +425,8 @@
               "en": "width, breadth"
             },
             {
-              "id": "minyak, oli",
-              "en": "oil"
+              "id": "kabel tembaga",
+              "en": "copper wire"
             }
           ],
           "answer": 0,
@@ -491,8 +491,8 @@
           },
           "decoys": [
             {
-              "id": "minyak bumi",
-              "en": "petroleum, oil"
+              "id": "lebar",
+              "en": "width, breadth"
             }
           ],
           "key": "one-36-l06j"
@@ -505,7 +505,7 @@
             "id": "minyak bumi",
             "en": "petroleum, oil"
           },
-          "choices": ["石油", "幅", "油"],
+          "choices": ["石油", "幅", "銅線"],
           "answer": 0,
           "key": "one-32-l04"
         },
@@ -632,8 +632,8 @@
           "trains": "nai-kagiri",
           "jp": "この銅線をつながないかぎり、つきません",
           "meaning": {
-            "id": "Selama kabel tembaga ini tak disambung, padam.",
-            "en": "Unless this copper wire connects, it stays off."
+            "id": "Selama kabel tembaga ini tak disambung, lampunya tak menyala.",
+            "en": "Unless this copper wire is joined, the light stays off."
           },
           "decoys": [
             {
@@ -701,6 +701,10 @@
           },
           "tokens": ["仕事", "じょう、", "毎日", "二輪車", "に", "乗ります"],
           "distractors": ["銅線"],
+          "alternatives": [
+            ["仕事", "じょう、", "二輪車", "に", "毎日", "乗ります"],
+            ["毎日", "仕事", "じょう、", "二輪車", "に", "乗ります"]
+          ],
           "key": "one-66-l06"
         },
         {
@@ -754,8 +758,8 @@
                   "words": ["this-n", "dousen"],
                   "jp": "この銅線をつながないかぎり、つきません",
                   "meaning": {
-                    "id": "Selama kabel tembaga ini tak disambung, padam.",
-                    "en": "Unless this copper wire connects, it stays off."
+                    "id": "Selama kabel tembaga ini tak disambung, lampunya tak menyala.",
+                    "en": "Unless this copper wire is joined, the light stays off."
                   }
                 }
               ],
@@ -847,7 +851,7 @@
             {
               "pattern": "nai-wake-dewa-nai",
               "words": ["this-n", "kougu"],
-              "jp": "この工具がつかえないわけではありません",
+              "jp": "この工具が使えないわけではありません",
               "meaning": {
                 "id": "Bukannya perkakas ini tidak bisa dipakai.",
                 "en": "It is not that this tool cannot be used."
@@ -878,8 +882,8 @@
             "id": "Katakan: bukannya perkakas ini tidak bisa dipakai.",
             "en": "Say: it is not that this tool cannot be used."
           },
-          "accept": ["^(?:この)(?:こうぐ|工具)がつかえないわけではありません$"],
-          "example": "この工具がつかえないわけではありません",
+          "accept": ["^(?:この)(?:こうぐ|工具)が(?:使えない|つかえない)わけではありません$"],
+          "example": "この工具が使えないわけではありません",
           "words": ["this-n", "kougu"]
         },
         {
@@ -1147,15 +1151,15 @@
           "type": "L06",
           "words": ["this-n", "kougu"],
           "trains": "nai-wake-dewa-nai",
-          "jp": "この工具がつかえないわけではありません",
+          "jp": "この工具が使えないわけではありません",
           "meaning": {
             "id": "Bukannya perkakas ini tidak bisa dipakai.",
             "en": "It is not that this tool cannot be used."
           },
           "decoys": [
             {
-              "id": "kabel tembaga",
-              "en": "copper wire"
+              "id": "jumlah besar",
+              "en": "large quantity"
             }
           ],
           "key": "two-144-l06j"
@@ -1384,7 +1388,7 @@
                 {
                   "pattern": "nai-wake-dewa-nai",
                   "words": ["this-n", "kougu"],
-                  "jp": "この工具がつかえないわけではありません",
+                  "jp": "この工具が使えないわけではありません",
                   "meaning": {
                     "id": "Bukannya perkakas ini tidak bisa dipakai.",
                     "en": "It is not that this tool cannot be used."
@@ -1528,8 +1532,8 @@
             "id": "Katakan: selama lebar jalan tak diukur, tak bisa dibuat.",
             "en": "Say: unless we measure road width, we cannot build it."
           },
-          "accept": ["^(?:みち|道)の(?:はば|幅)をはからないかぎりつくれません$"],
-          "example": "道の幅をはからないかぎり、つくれません",
+          "accept": ["^(?:みち|道)の(?:はば|幅)をはからないかぎり(?:作れません|つくれません)$"],
+          "example": "道の幅をはからないかぎり、作れません",
           "words": ["road", "haba"]
         },
         {
@@ -1547,7 +1551,7 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["dousen", "seidou", "abura", "sekiyu"]
+          "words": ["dousen", "seidou", "abura", "haba", "enjin"]
         },
         {
           "kind": "drill",
@@ -1582,6 +1586,7 @@
           },
           "tokens": ["今日", "こそ", "ふろしき", "を", "買います"],
           "distractors": ["油"],
+          "alternatives": [["ふろしき", "を", "今日", "こそ", "買います"]],
           "key": "three-215-l06"
         },
         {
@@ -1593,8 +1598,8 @@
             "id": "Menunggu perlintasan, saya ketinggalan kereta.",
             "en": "Waiting at the crossing, I missed the train."
           },
-          "tokens": ["踏切", "でまって、", "電車", "にのりおくれました"],
-          "distractors": ["青銅"],
+          "tokens": ["踏切", "で待って、", "電車", "にのりおくれました"],
+          "distractors": ["幅広い"],
           "key": "three-219-l06"
         },
         {
@@ -1714,8 +1719,8 @@
             "id": "Sudah terlambat kalau mobil terlanjur lawan arah.",
             "en": "It is too late once a car goes the wrong way."
           },
-          "tokens": ["車", "が", "逆走", "してからではおそいです"],
-          "distractors": ["青銅"],
+          "tokens": ["車", "が", "逆走", "してからでは遅いです"],
+          "distractors": ["銅線"],
           "key": "three-236-l06"
         },
         {
@@ -2061,8 +2066,8 @@
             "id": "Katakan: bukannya perkakas ini tidak bisa dipakai.",
             "en": "Say: it is not that this tool cannot be used."
           },
-          "accept": ["^(?:この)(?:こうぐ|工具)がつかえないわけではありません$"],
-          "example": "この工具がつかえないわけではありません",
+          "accept": ["^(?:この)(?:こうぐ|工具)が(?:使えない|つかえない)わけではありません$"],
+          "example": "この工具が使えないわけではありません",
           "words": ["this-n", "kougu"]
         },
         {
@@ -2070,8 +2075,8 @@
           "kind": "write",
           "target": "nai-kagiri",
           "prompt": {
-            "id": "Katakan: selama kabel tembaga ini tak disambung, padam.",
-            "en": "Say: unless this copper wire connects, it stays off."
+            "id": "Katakan: selama kabel tembaga ini tak disambung, lampunya tak menyala.",
+            "en": "Say: unless this copper wire is joined, the light stays off."
           },
           "accept": ["^(?:この)(?:どうせん|銅線)をつながないかぎりつきません$"],
           "example": "この銅線をつながないかぎり、つきません",
@@ -2092,7 +2097,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["haguruma", "suuchi", "enjin"]
+          "words": ["sekiyu", "haguruma", "suuchi", "enjin"]
         },
         {
           "kind": "drill",
@@ -2442,8 +2447,8 @@
           "kind": "write",
           "target": "nai-kagiri",
           "prompt": {
-            "id": "Katakan: selama kabel tembaga ini tak disambung, padam.",
-            "en": "Say: unless this copper wire connects, it stays off."
+            "id": "Katakan: selama kabel tembaga ini tak disambung, lampunya tak menyala.",
+            "en": "Say: unless this copper wire is joined, the light stays off."
           },
           "accept": ["^(?:この)(?:どうせん|銅線)をつながないかぎりつきません$"],
           "example": "この銅線をつながないかぎり、つきません",
@@ -2607,7 +2612,7 @@
             "id": "Karena sibuk, ke danau pun tak sempat pergi.",
             "en": "Too busy, I cannot even visit the lake."
           },
-          "tokens": ["いそがしくて、", "湖", "すらみにいけません"],
+          "tokens": ["忙しくて、", "湖", "すらみにいけません"],
           "distractors": ["油"],
           "key": "palm-393-l06"
         }
@@ -2648,8 +2653,8 @@
             "id": "Katakan: selama lebar jalan tak diukur, tak bisa dibuat.",
             "en": "Say: unless we measure road width, we cannot build it."
           },
-          "accept": ["^(?:みち|道)の(?:はば|幅)をはからないかぎりつくれません$"],
-          "example": "道の幅をはからないかぎり、つくれません",
+          "accept": ["^(?:みち|道)の(?:はば|幅)をはからないかぎり(?:作れません|つくれません)$"],
+          "example": "道の幅をはからないかぎり、作れません",
           "words": ["road", "haba"]
         },
         {
@@ -2684,24 +2689,24 @@
             "id": "Katakan: bukannya perkakas ini tidak bisa dipakai.",
             "en": "Say: it is not that this tool cannot be used."
           },
-          "accept": ["^(?:この)(?:こうぐ|工具)がつかえないわけではありません$"],
-          "example": "この工具がつかえないわけではありません",
+          "accept": ["^(?:この)(?:こうぐ|工具)が(?:使えない|つかえない)わけではありません$"],
+          "example": "この工具が使えないわけではありません",
           "words": ["this-n", "kougu"]
         },
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["dousen", "seidou", "abura", "sekiyu"]
+          "words": ["dousen", "seidou", "abura", "haba", "enjin"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["haba", "habahiroi", "juuryou", "tairyou"]
+          "words": ["sekiyu", "habahiroi", "juuryou", "tairyou"]
         },
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["ryousan", "kougu", "haguruma", "suuchi", "enjin"]
+          "words": ["ryousan", "kougu", "haguruma", "suuchi"]
         },
         {
           "kind": "drill",
@@ -2773,6 +2778,7 @@
           },
           "tokens": ["譜面", "を", "全部", "よみつくしました"],
           "distractors": ["幅広い"],
+          "alternatives": [["全部", "譜面", "を", "よみつくしました"]],
           "key": "review-434-l06"
         },
         {

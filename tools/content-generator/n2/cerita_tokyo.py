@@ -66,7 +66,7 @@ STORIES = [
         'panels': [
             _panel('kantor', 'Ace memeriksa jadwal proyek kantor di Marunouchi.', 'Ace checks the office project schedule in Marunouchi.',
                    {'ace': 'idle', 'me': 'idle'},
-                   [('ace', '計画のうえでは、丸の内の仕事はあした終わります。', 'Di atas kertas, pekerjaan Marunouchi selesai besok.',
+                   [('ace', '計画のうえでは、丸の内の仕事は明日終わります。', 'Di atas kertas, pekerjaan Marunouchi selesai besok.',
                      'On paper, the Marunouchi work finishes tomorrow.', ['ue-de-wa'])]),
             _panel('kantor', 'Ace baru naik jabatan dan penuh tekad.', 'Ace was just promoted and feels determined.',
                    {'ace': 'cheer', 'me': 'happy'},
@@ -186,7 +186,7 @@ STORIES = [
                      'Nothing is better than reliable grounds for a claim.', ['ni-kosu-koto-wa-nai'])]),
             _panel('jalan', 'Kabar baik soal perkembangan kota tiba di ponsel mereka.', 'Good news on city growth arrives on their phone.',
                    {'ace': 'cheer', 'me': 'happy'},
-                   [('me', '停滞を心配しているところへ、発展のニュースがとどきました。', 'Tepat saat mencemaskan stagnasi, kabar perkembangan tiba.',
+                   [('me', '停滞を心配しているところへ、発展のニュースが届きました。', 'Tepat saat mencemaskan stagnasi, kabar perkembangan tiba.',
                      'Just as we worried over stagnation, growth news arrived.', ['tokoro-e'])]),
             _panel('taman', 'Ace mengingatkan bahwa kesabaran adalah kunci utama.', 'Ace reminds you that endurance is the main key.',
                    {'ace': 'happy', 'me': 'idle'},

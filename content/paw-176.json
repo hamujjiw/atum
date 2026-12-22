@@ -191,7 +191,7 @@
             {
               "pattern": "nara-tomokaku",
               "words": ["kanzume", "sashimi", "today"],
-              "jp": "かんづめならともかく、さしみは今日たべます",
+              "jp": "かんづめならともかく、さしみは今日食べます",
               "meaning": {
                 "id": "Makanan kaleng lain soal, sashimi dimakan hari ini.",
                 "en": "Canned food aside, I eat sashimi today."
@@ -222,8 +222,10 @@
             "id": "Katakan: makanan kaleng lain soal, sashimi dimakan hari ini.",
             "en": "Say: canned food aside, I eat sashimi today."
           },
-          "accept": ["^(?:かんづめ|缶詰)ならともかく(?:さしみ|刺身)は(?:きょう|今日)たべます$"],
-          "example": "かんづめならともかく、さしみは今日たべます",
+          "accept": [
+            "^(?:かんづめ|缶詰)ならともかく(?:さしみ|刺身)は(?:きょう|今日)(?:食べます|たべます)$"
+          ],
+          "example": "かんづめならともかく、さしみは今日食べます",
           "words": ["kanzume", "sashimi", "today"]
         },
         {
@@ -389,8 +391,8 @@
             "id": "Tak kenal pagi atau malam, pelabuhan bergerak.",
             "en": "Morning or night, the fishing port stays active."
           },
-          "tokens": ["朝", "といわず", "夜", "といわず", "ぎょこう", "はうごきます"],
-          "distractors": ["さしみ"],
+          "tokens": ["朝", "といわず", "夜", "といわず", "ぎょこう", "は動きます"],
+          "distractors": ["しゃめん"],
           "key": "one-18-l06"
         },
         {
@@ -411,7 +413,7 @@
           "words": ["summer", "winter", "kaisen", "ninki"],
           "trains": "to-iwazu",
           "meaning": {
-            "id": "Tak kenal panas atau dingin, hasil laut populer.",
+            "id": "Musim panas maupun musim dingin, hasil laut tetap laris.",
             "en": "Summer or winter, seafood remains popular."
           },
           "before": "夏",
@@ -431,12 +433,12 @@
               "en": "Shimizu"
             },
             {
-              "id": "sashimi",
-              "en": "sashimi"
+              "id": "Suruga",
+              "en": "Suruga"
             },
             {
-              "id": "ikan teri putih",
-              "en": "whitebait"
+              "id": "Shizuoka",
+              "en": "Shizuoka"
             }
           ],
           "answer": 0,
@@ -494,7 +496,7 @@
             "id": "Shimizu",
             "en": "Shimizu"
           },
-          "choices": ["清水", "煮物", "かんづめ"],
+          "choices": ["清水", "するが", "静岡"],
           "answer": 0,
           "key": "one-55-l04"
         },
@@ -543,7 +545,7 @@
             "en": "The moment I reached the falls, it started raining."
           },
           "before": "滝に着く",
-          "after": "、雨がふりだしました",
+          "after": "、雨が降りだしました",
           "choices": ["やいなや", "かわりに", "くせに"],
           "answer": 0,
           "key": "one-54-l09"
@@ -582,8 +584,8 @@
             "id": "Air terjun itu tampak seakan cahaya turun.",
             "en": "The waterfall looks as if light is falling."
           },
-          "before": "滝は光がふる",
-          "after": "みえます",
+          "before": "滝は光が降る",
+          "after": "見えます",
           "choices": ["かのように", "たびに", "くせに"],
           "answer": 0,
           "key": "one-57-l09"
@@ -665,8 +667,8 @@
             "id": "Makanan kaleng lain soal, sashimi dimakan hari ini.",
             "en": "Canned food aside, I eat sashimi today."
           },
-          "tokens": ["かんづめ", "ならともかく、", "さしみ", "は", "今日", "たべます"],
-          "distractors": ["ひもの"],
+          "tokens": ["かんづめ", "ならともかく、", "さしみ", "は", "今日", "食べます"],
+          "distractors": ["高原"],
           "key": "one-69-l06"
         },
         {
@@ -693,8 +695,9 @@
             "id": "Tak kenal siang atau malam, kapal tiba di pelabuhan.",
             "en": "Noon or night, boats arrive at the harbor."
           },
-          "tokens": ["昼", "といわず", "夜", "といわず", "船", "が", "港", "につきます"],
-          "distractors": ["ひもの"],
+          "tokens": ["昼", "といわず", "夜", "といわず", "船", "が", "港", "に着きます"],
+          "distractors": ["鮮度"],
+          "alternatives": [["船", "が", "昼", "といわず", "夜", "といわず", "港", "に着きます"]],
           "key": "one-71-l06"
         },
         {
@@ -718,8 +721,8 @@
             "id": "Tanpa ikan musiman, masakan tak bisa dibuat.",
             "en": "Without seasonal fish, dishes cannot be made."
           },
-          "tokens": ["旬", "の", "魚", "をぬきにしては", "料理", "はつくれません"],
-          "distractors": ["しおやき"],
+          "tokens": ["旬", "の", "魚", "をぬきにしては", "料理", "は作れません"],
+          "distractors": ["かんづめ"],
           "key": "one-73-l06"
         }
       ],
@@ -761,7 +764,7 @@
                 {
                   "pattern": "nara-tomokaku",
                   "words": ["kanzume", "sashimi", "today"],
-                  "jp": "かんづめならともかく、さしみは今日たべます",
+                  "jp": "かんづめならともかく、さしみは今日食べます",
                   "meaning": {
                     "id": "Makanan kaleng lain soal, sashimi dimakan hari ini.",
                     "en": "Canned food aside, I eat sashimi today."
@@ -1032,6 +1035,7 @@
           },
           "tokens": ["静岡", "は", "日本", "にとどまらず", "世界", "で", "有名", "です"],
           "distractors": ["農家"],
+          "alternatives": [["日本", "にとどまらず", "静岡", "は", "世界", "で", "有名", "です"]],
           "key": "two-121-l06"
         },
         {
@@ -1074,11 +1078,12 @@
           "words": ["summer", "winter", "kaisen", "ninki"],
           "trains": "to-iwazu",
           "meaning": {
-            "id": "Tak kenal panas atau dingin, hasil laut populer.",
+            "id": "Musim panas maupun musim dingin, hasil laut tetap laris.",
             "en": "Summer or winter, seafood remains popular."
           },
           "tokens": ["夏", "といわず", "冬", "といわず", "海鮮", "が", "人気", "です"],
           "distractors": ["鮮度"],
+          "alternatives": [["海鮮", "が", "夏", "といわず", "冬", "といわず", "人気", "です"]],
           "key": "two-125-l06"
         },
         {
@@ -1170,6 +1175,7 @@
           },
           "tokens": ["静岡", "は", "お茶", "にとどまらず", "米", "もつくります"],
           "distractors": ["収穫"],
+          "alternatives": [["お茶", "にとどまらず", "静岡", "は", "米", "もつくります"]],
           "key": "two-141-l06"
         },
         {
@@ -1319,12 +1325,12 @@
               "en": "Shimizu"
             },
             {
-              "id": "hasil pertanian",
-              "en": "farm produce"
+              "id": "Suruga",
+              "en": "Suruga"
             },
             {
-              "id": "ladang, kebun",
-              "en": "field, farm"
+              "id": "Shizuoka",
+              "en": "Shizuoka"
             }
           ],
           "answer": 0,
@@ -1400,15 +1406,15 @@
           "type": "L06",
           "words": ["kanzume", "sashimi", "today"],
           "trains": "nara-tomokaku",
-          "jp": "かんづめならともかく、さしみは今日たべます",
+          "jp": "かんづめならともかく、さしみは今日食べます",
           "meaning": {
             "id": "Makanan kaleng lain soal, sashimi dimakan hari ini.",
             "en": "Canned food aside, I eat sashimi today."
           },
           "decoys": [
             {
-              "id": "petani, keluarga tani",
-              "en": "farming family"
+              "id": "desa pertanian",
+              "en": "farming village"
             }
           ],
           "key": "two-167-l06j"
@@ -1799,15 +1805,15 @@
           "type": "L06",
           "words": ["shun", "fish", "cooking"],
           "trains": "wo-nuki-ni-shite",
-          "jp": "旬の魚をぬきにしては料理はつくれません",
+          "jp": "旬の魚をぬきにしては料理は作れません",
           "meaning": {
             "id": "Tanpa ikan musiman, masakan tak bisa dibuat.",
             "en": "Without seasonal fish, dishes cannot be made."
           },
           "decoys": [
             {
-              "id": "petani, keluarga tani",
-              "en": "farming family"
+              "id": "makanan kaleng",
+              "en": "canned food"
             }
           ],
           "key": "three-237-l06j"
@@ -1843,8 +1849,8 @@
             "id": "Begitu tiba di air terjun, hujan langsung mulai turun.",
             "en": "The moment I reached the falls, it started raining."
           },
-          "tokens": ["滝", "に", "着く", "やいなや、", "雨", "がふりだしました"],
-          "distractors": ["かんづめ"],
+          "tokens": ["滝", "に", "着く", "やいなや、", "雨", "が降りだしました"],
+          "distractors": ["さしみ"],
           "key": "three-272-l06"
         },
         {
@@ -1876,7 +1882,7 @@
           "trains": "to-iwazu",
           "jp": "夏といわず冬といわず海鮮が人気です",
           "meaning": {
-            "id": "Tak kenal panas atau dingin, hasil laut populer.",
+            "id": "Musim panas maupun musim dingin, hasil laut tetap laris.",
             "en": "Summer or winter, seafood remains popular."
           },
           "decoys": [
@@ -1945,6 +1951,7 @@
           },
           "tokens": ["静岡", "は", "町", "をあげて", "城", "をまもります"],
           "distractors": ["かんづめ"],
+          "alternatives": [["町", "をあげて", "静岡", "は", "城", "をまもります"]],
           "key": "three-275-l06"
         },
         {
@@ -2123,8 +2130,10 @@
             "id": "Katakan: makanan kaleng lain soal, sashimi dimakan hari ini.",
             "en": "Say: canned food aside, I eat sashimi today."
           },
-          "accept": ["^(?:かんづめ|缶詰)ならともかく(?:さしみ|刺身)は(?:きょう|今日)たべます$"],
-          "example": "かんづめならともかく、さしみは今日たべます",
+          "accept": [
+            "^(?:かんづめ|缶詰)ならともかく(?:さしみ|刺身)は(?:きょう|今日)(?:食べます|たべます)$"
+          ],
+          "example": "かんづめならともかく、さしみは今日食べます",
           "words": ["kanzume", "sashimi", "today"]
         },
         {
@@ -2172,7 +2181,7 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["ine", "shuukaku", "nouson", "nousanbutsu"]
+          "words": ["kanzume", "nimono", "himono", "sashimi"]
         },
         {
           "kind": "drill",
@@ -2183,7 +2192,7 @@
             "id": "Begitu musim semi tiba, salju mulai mencair.",
             "en": "The moment spring came, snowmelt began."
           },
-          "tokens": ["春", "が", "来る", "やいなや、", "雪解け", "がはじまりました"],
+          "tokens": ["春", "が", "来る", "やいなや、", "雪解け", "が始まりました"],
           "distractors": ["鮮度"],
           "key": "four-328-l06"
         },
@@ -2412,8 +2421,8 @@
             "id": "Baru saja awan muncul, hujan turun di sungai lembah.",
             "en": "No sooner did clouds form than rain hit the stream."
           },
-          "tokens": ["雲", "がでたかとおもうと、", "沢", "に", "雨", "がふりました"],
-          "distractors": ["かんづめ"],
+          "tokens": ["雲", "が出たかとおもうと、", "沢", "に", "雨", "がふりました"],
+          "distractors": ["鮮度"],
           "key": "four-355-l06"
         },
         {
@@ -2568,8 +2577,8 @@
             "id": "Air terjun itu tampak seakan cahaya turun.",
             "en": "The waterfall looks as if light is falling."
           },
-          "tokens": ["滝", "は", "光", "がふるかのようにみえます"],
-          "distractors": ["ひもの"],
+          "tokens": ["滝", "は", "光", "が降るかのように見えます"],
+          "distractors": ["しおやき"],
           "key": "palm-395-l06"
         },
         {
@@ -2760,8 +2769,10 @@
             "id": "Katakan: makanan kaleng lain soal, sashimi dimakan hari ini.",
             "en": "Say: canned food aside, I eat sashimi today."
           },
-          "accept": ["^(?:かんづめ|缶詰)ならともかく(?:さしみ|刺身)は(?:きょう|今日)たべます$"],
-          "example": "かんづめならともかく、さしみは今日たべます",
+          "accept": [
+            "^(?:かんづめ|缶詰)ならともかく(?:さしみ|刺身)は(?:きょう|今日)(?:食べます|たべます)$"
+          ],
+          "example": "かんづめならともかく、さしみは今日食べます",
           "words": ["kanzume", "sashimi", "today"]
         },
         {
@@ -2798,7 +2809,7 @@
           "type": "L04",
           "words": ["jouseki"],
           "meaning": {
-            "id": "bekas reruntuhan kastil",
+            "id": "reruntuhan kastil",
             "en": "castle ruins"
           },
           "choices": ["じょうせき", "農産物", "収穫"],
@@ -2885,6 +2896,7 @@
           },
           "tokens": ["言う", "までもなく、", "新茶", "は", "おいしい", "です"],
           "distractors": ["鮮度"],
+          "alternatives": [["新茶", "は", "言う", "までもなく、", "おいしい", "です"]],
           "key": "review-442-l06"
         },
         {

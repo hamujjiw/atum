@@ -10,8 +10,8 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 札 秀 繁 盛 儀',
     ],
     warmup=[
-        fill('毎日の努力いかんで、稼ぎはかわります', 'いかんで', lead='Lengkapi:', hint='tergantung pada'),
-        fill('手紙にかえて、たんざくに願いをかきます', 'にかえて', lead='Lengkapi:', hint='sebagai ganti'),
+        fill('毎日の努力いかんで、稼ぎは変わります', 'いかんで', lead='Lengkapi:', hint='tergantung pada'),
+        fill('手紙にかえて、たんざくに願いを書きます', 'にかえて', lead='Lengkapi:', hint='sebagai ganti'),
         fill('言葉にかえて、きれいな花をわたします', 'にかえて', lead='Lengkapi:', hint='sebagai ganti'),
     ],
     vocab=[

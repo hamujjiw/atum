@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('横浜は貿易の町にして、芸術の町でもあります', 'にして', lead='Lengkapi:', hint='sekaligus'),
         fill('努力してせいこうするのが成長というものです', 'というものです', lead='Lengkapi:', hint='begitulah'),
-        fill('通貨と紙幣をしるのは貿易のきほんというものです', 'というものです', lead='Lengkapi:', hint='itulah'),
+        fill('通貨と紙幣を知るのは貿易のきほんというものです', 'というものです', lead='Lengkapi:', hint='itulah'),
     ],
     vocab=[
         ('Transaksi dan tabungan', ['yokin', 'kingaku', 'furikomi', 'soukin', 'rishi', 'tesuuryou', 'hensai']),
@@ -25,7 +25,7 @@ BOOK = Book(
             'to-iu-mono-dewa-nai',
             '〜というものではない: bukan berarti asal ...',
             'Syarat (〜ば) + いい / N + というものではない',
-            examples=['預金の金額がおおければ幸せというものではありません', '値段がやすければいいというものではありません'],
+            examples=['預金の金額がおおければ幸せというものではありません', '値段が安ければいいというものではありません'],
             body='Pola *というものではない* dipakai untuk meluruskan anggapan yang terlalu menyederhanakan masalah. Pembicara mengakui faktor itu ada pengaruhnya, tetapi menegaskan "tidak berarti asal begitu pasti sudah cukup atau baik".',
             tips=[
                 'Sangat sering mengikuti bentuk syarat seperti おおければ atau やすければいい sebelum というものではありません.',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('預金の金額がおおければ幸せというものではありません', 'というものではありません', hint='bukan berarti'),
-                order('値段がやすければいいというものではありません', ['値段が', 'やすければ', 'いいという', 'ものではありません']),
-                write('Tulis: "Bukan berarti asal harganya murah pasti bagus."', '値段がやすければいいというものではありません'),
+                order('値段が安ければいいというものではありません', ['値段が', '安ければ', 'いいという', 'ものではありません']),
+                write('Tulis: "Bukan berarti asal harganya murah pasti bagus."', '値段が安ければいいというものではありません'),
             ],
         ),
         Pattern(
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Berbelanja bijak dan menghargai usaha',
         'intro': 'Seusai membeli tiket dan mengurus penukaran uang di stasiun Yokohama, Rina dan Tanaka mengobrol tentang nilai uang, kualitas barang, serta sejarah dagang.',
         'lines': [
-            ('Rina', '値段がやすければいいというものではありません'),
+            ('Rina', '値段が安ければいいというものではありません'),
             ('Tanaka', '預金の金額がおおければ幸せというものではありません'),
             ('Rina', '乗車券は早くかえばいいというものではありません'),
             ('Tanaka', '貿易の歴史には注目すべきものがあります'),

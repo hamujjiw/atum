@@ -9,7 +9,8 @@ import copy
 import itertools
 
 import rapi
-from n4.common import attach_n4_sessions, match, step, text, understand
+from kata_mirip import MULAI_PAW, mirip
+from n4.common import N4_KNOWN, attach_n4_sessions, match, step, text, understand
 
 PAWS = 24
 
@@ -25,11 +26,14 @@ def _pattern_steps(old):
     return out
 
 
-def groups_of(words, words_by_key=None):
+def groups_of(words, words_by_key=None, near=False):
     """Kata dibagi per empat untuk soal pasangan; sisa kurang dari tiga digabung ke kelompok sebelumnya. Dengan
     `words_by_key`, kata yang artinya sama dengan kata lain di kelompok itu (G20, misalnya ひつよう dan ひつようがあります
-    sama-sama "perlu") ditukar dengan kata sesudahnya, supaya ubin pasangan tidak kembar."""
+    sama-sama "perlu") ditukar dengan kata sesudahnya, supaya ubin pasangan tidak kembar.
+    `near`: kata yang artinya hampir sama (kata_mirip.py) dipisah ke kelompok lain (`_groups_apart`)."""
     words = list(words)
+    if near:
+        return _groups_apart(words, words_by_key)
     meaning = lambda k: (words_by_key or {}).get(k, {}).get('meaning', {}).get('id', k)  # noqa: E731
     if words_by_key:
         for j in range(len(words)):
@@ -45,6 +49,43 @@ def groups_of(words, words_by_key=None):
         tail = groups.pop()
         groups[-1] = groups[-1] + tail
     return groups
+
+
+def _clash(key, group, words_by_key):
+    """Kata `key` tidak boleh sekelompok pasangan dengan `group`: arti atau bunyinya kembar, atau artinya hampir sama."""
+    word = words_by_key.get(key)
+    return any(word is not None and other is not None and (word['jp'] == other['jp'] or mirip(word, other))
+               for other in (words_by_key.get(w) for w in group if w != key))
+
+
+def _groups_apart(words, words_by_key):
+    """Kelompok berempat tanpa dua kata yang artinya hampir sama. Sisa kurang dari tiga dititipkan ke kelompok lain; yang
+    tetap tidak muat jadi kelompok kecil sendiri (`_padded` menambahinya)."""
+    groups = []
+    for w in words:
+        place = next((g for g in groups if len(g) < 4 and not _clash(w, g, words_by_key)), None)
+        if place is None:
+            groups.append([w])
+        else:
+            place.append(w)
+    for small in [g for g in groups if len(g) < 3]:
+        for w in list(small):
+            place = next((g for g in groups if g is not small and 3 <= len(g) < 6 and not _clash(w, g, words_by_key)), None)
+            if place is not None:
+                small.remove(w)
+                place.append(w)
+    return [g for g in groups if g]
+
+
+def _padded(groups, words, words_by_key):
+    """Kelompok kecil dari `_groups_apart` ditambah kata lain Paw itu sampai tiga kata."""
+    for g in groups:
+        for w in words:
+            if len(g) >= 3:
+                break
+            if w not in g and not _clash(w, g, words_by_key):
+                g.append(w)
+    return [g for g in groups if len(g) >= 3]
 
 
 def assert_distinct_matches(paw):
@@ -237,6 +278,8 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
     carriers = [c for paw in old for c in paw['carriers']]
     assert len(carriers) == kanji_per * PAWS, len(carriers)
     words_by_key = {w['key']: w for paw in old for w in paw['words']}
+    # Kata kartu kanji bisa berasal dari kota sebelumnya.
+    known_words = {**N4_KNOWN, **words_by_key}
     pattern_meta = {k: v for paw in old for k, v in paw['patterns'].items()}
     # Kalimat contoh tiap pola, dari semua soal Paw lama (untuk jari ulang dan langkah gabungan).
     lines_of = {}
@@ -269,6 +312,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         own = {key_a, key_b}
         review_key = fingers[2 * i - 3][1] if i >= 2 else None
         kanji = kanji_of[i]
+        near = number >= MULAI_PAW
 
         def localize(st, new_key):
             st = copy.deepcopy(st)
@@ -310,7 +354,8 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             own_others = [w for w in same_paw if w != c['word']]
             shift = (i + idx_c) % len(own_others) if own_others else 0
             own_others = own_others[shift:] + own_others[:shift]
-            others = [*own_others, *earlier, *fallback][:2]
+            others = [w for w in [*own_others, *earlier, *fallback]
+                      if not (near and mirip(known_words[c['word']], known_words[w]))][:2]
             three_ex.append({'key': f's3-carrier-{c["char"]}', 'kind': 'carrier', 'target': c['word'],
                              'chars': [x['char'] for x in kanji if x['word'] == c['word']],
                              'choices': [c['word'], *others]})
@@ -417,7 +462,9 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
         # Kata yang belum dilatih di jari 1 dan 2 dilatih di jari 4 (pasangan paling sedikit 3 kata, maks 4 pasangan
         # agar jari 4 tidak pernah melampaui 4 sesi).
         loose = [w for w in introduced if w not in matched]
-        practice = groups_of(loose, words_by_key) if loose else []
+        practice = groups_of(loose, words_by_key, near) if loose else []
+        if near:
+            practice = _padded(practice, introduced, words_by_key)
         if practice and len(practice[-1]) < 3:
             extra = [w for w in introduced if w not in practice[-1]][: 3 - len(practice[-1])]
             practice[-1] += extra
@@ -428,7 +475,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
                 wjp = (words_by_key.get(w) or {}).get('jp', w)
                 target_g = next(
                     (g for g in sorted(practice, key=len)
-                     if all((words_by_key.get(x) or {}).get('meaning', {}).get('id', x) != wm for x in g)
+                     if not (near and _clash(w, g, words_by_key)) and all((words_by_key.get(x) or {}).get('meaning', {}).get('id', x) != wm for x in g)
                      and all((words_by_key.get(x) or {}).get('jp', x) != wjp for x in g)),
                     practice[-1],
                 )
@@ -439,7 +486,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             dict(copy.deepcopy(wb[-1]), key='s3-write-b'),
             *([dict(copy.deepcopy(wa[1]), key='s3-write-a2')] if len(wa) > 1 and not lean_writes else []),
             # Satu pasangan saja: dua L05 dalam satu sesi tidak boleh.
-            match('s3-match-1', list(groups_of(introduced, words_by_key)[0])),
+            match('s3-match-1', list(groups_of(introduced, words_by_key, near)[0])),
         ]
         three = step('three', 'Ulang dan kanji', 'Review and kanji', three_cards, three_ex)
         four = step('four', 'Latihan gabungan', 'Mixed practice', [], [
@@ -453,7 +500,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
                                exclude={la[0]['jp'], lb[1]['jp']}),
             dict(copy.deepcopy(wa[1 % len(wa)]), key='s4-write-a2'),
             dict(copy.deepcopy(wb[1 % len(wb)]), key='s4-write-b2'),
-            *(match(f's4-match-{n + 1}', g) for n, g in enumerate(practice or [list(groups_of(introduced, words_by_key)[-1])])),
+            *(match(f's4-match-{n + 1}', g) for n, g in enumerate(practice or [list(groups_of(introduced, words_by_key, near)[-1 if not near else 0])])),
         ])
         palm = step('palm', 'Tantangan', 'Challenge', [], [
             dict(copy.deepcopy(wa[1 % len(wa)]), key='palm-write-a'),
@@ -462,7 +509,9 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
             dict(copy.deepcopy(wb[2 % len(wb)]), key='palm-write-b2'),
             *single_understand('palm-listen', 'listen', la, lb, words=words_by_key),
         ])
-        groups = groups_of(introduced, words_by_key)
+        groups = groups_of(introduced, words_by_key, near)
+        if near:
+            groups = _padded(groups, introduced, words_by_key)
         review = step('review', 'Ingat lagi', 'Recall it', [], [
             dict(copy.deepcopy(wa[-1]), key='rev-write-a'),
             *([understand('rev-read-a', 'read', [la[2]], [la[0]], [lb[1]])] if len(la) > 2 else []),

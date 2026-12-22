@@ -64,7 +64,7 @@ dict(id='surat-sz5', limit='paw-184', stage=78, after='Shizuoka tahap peta 8', s
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
   ('熱海では湯船に入っては休みましたか。私はそうじやらじゅんびやらで毎日忙しいです。', 'Di Atami apakah kamu berulang kali berendam lalu istirahat? Saya sibuk setiap hari karena bersih-bersih, persiapan, dan lainnya.', 'In Atami, did you keep soaking in the tub and resting? I am busy every day with cleaning, prep, and more.'),
-  ('はままつで笛をつくりあげましたね。私も次の音楽会でバイオリンをひいてみせます。', 'Di Hamamatsu kamu sudah menyelesaikan seruling sampai tuntas, ya. Saya juga pasti akan bermain biola di konser berikutnya.', 'You finished making a flute in Hamamatsu. I will definitely play the violin at the next concert too.'),
+  ('はままつで笛を作りあげましたね。私も次の音楽会でバイオリンをひいてみせます。', 'Di Hamamatsu kamu sudah menyelesaikan seruling sampai tuntas, ya. Saya juga pasti akan bermain biola di konser berikutnya.', 'You finished making a flute in Hamamatsu. I will definitely play the violin at the next concert too.'),
   ('今週は休みはおろか、きゅうけいもありません。早くはまなこへ行きたいです。', 'Minggu ini jangankan hari libur, istirahat pun tidak ada. Saya ingin cepat pergi ke Danau Hamana.', 'This week, let alone a day off, there is no break. I want to go to Lake Hamana soon.'),
  ],
  sign='アトムより', new=[],
@@ -105,7 +105,7 @@ dict(id='surat-sz8', limit='paw-192', stage=81, after='Shizuoka tahap peta 12', 
  title=('Sampai Jumpa, Shizuoka', 'Goodbye, Shizuoka'),
  paras=[
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
-  ('クロさん、静岡はどうでしたか。にわかあめもかまわず、たくさん歩いたそうですね。', 'Kuro, Shizuoka bagaimana? Katanya kamu banyak berjalan tanpa peduli hujan rintik mendadak, ya.', 'Kuro, how was Shizuoka? I hear you walked a lot without caring about the sudden shower.'),
+  ('クロさん、静岡はどうでしたか。にわかあめもかまわず、たくさん歩いたそうですね。', 'Kuro, Shizuoka bagaimana? Katanya kamu banyak berjalan tanpa peduli hujan mendadak, ya.', 'Kuro, how was Shizuoka? I hear you walked a lot without caring about the sudden shower.'),
   ('絵はがきの郵送は三日というところです。旅路はかならずしもらくではありませんね。', 'Pengiriman kartu pos bergambar kira-kira tiga hari. Perjalanan tidak selalu terasa mudah, ya.', 'Mailing the picture postcard takes roughly three days. A trip is not necessarily easy.'),
   ('よこはまでも、体を大切にがんばってください。', 'Di Yokohama juga, jaga kesehatan dan semangat terus, ya.', 'In Yokohama too, take care of yourself and do your best.'),
  ],

@@ -25,7 +25,7 @@ BOOK = Book(
             'koto-mo-atte',
             '〜こともあって: antara lain karena ...',
             'V / いA(biasa); なAな; Nの + こともあって',
-            examples=['天気が良いこともあって、麦がそだちます', '今年は暖かいこともあって、たうえがはやいです'],
+            examples=['天気が良いこともあって、麦がそだちます', '今年は暖かいこともあって、たうえが早いです'],
             body='Pola *こともあって* menyebutkan *satu alasan* di antara beberapa faktor lain yang memicu suatu hasil ("antara lain karena cuaca baik, gandum tumbuh"). Partikel *も* memberi kesan halus bahwa ada penyebab pendukung lain yang tidak semuanya disebut.',
             tips=[
                 'Berbeda dari から yang terdengar langsung dan tegas, こともあって lebih lembut dan alami untuk menjelaskan kondisi cuaca atau situasi.',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('天気が良いこともあって、麦がそだちます', 'こともあって', hint='antara lain karena'),
-                order('今年は暖かいこともあって、たうえがはやいです', ['今年は', '暖かい', 'こともあって、', 'たうえがはやいです']),
-                write('Tulis: "Karena tahun ini hangat, tanam padi lebih awal."', '今年は暖かいこともあって、たうえがはやいです'),
+                order('今年は暖かいこともあって、たうえが早いです', ['今年は', '暖かい', 'こともあって、', 'たうえが早いです']),
+                write('Tulis: "Karena tahun ini hangat, tanam padi lebih awal."', '今年は暖かいこともあって、たうえが早いです'),
             ],
         ),
         Pattern(
@@ -65,14 +65,14 @@ BOOK = Book(
         'title': 'Melihat musim tanam dan panen di desa',
         'intro': 'Rina dan Tanaka mengunjungi kawasan persawahan dan ladang kacang di pinggiran Shizuoka. Udara hangat membuat tanaman tumbuh subur.',
         'lines': [
-            ('Tanaka', '今年は暖かいこともあって、たうえがはやいです'),
+            ('Tanaka', '今年は暖かいこともあって、たうえが早いです'),
             ('Rina', '天気が良いこともあって、麦がそだちます'),
             ('Tanaka', '土が良いこともあって、豆がおいしいです'),
             ('Rina', '水田をまもればこそ、稲がみのります'),
             ('Tanaka', '毎日はたらけばこそ、収穫がうれしいです'),
         ],
         'questions': [
-            ask('Mengapa penanaman padi tahun ini lebih awal menurut Tanaka?', 'Antara lain karena tahun ini hangat (今年は暖かいこともあって、たうえがはやいです).'),
+            ask('Mengapa penanaman padi tahun ini lebih awal menurut Tanaka?', 'Antara lain karena tahun ini hangat (今年は暖かいこともあって、たうえが早いです).'),
             ask('Mengapa panen terasa menyenangkan menurut Tanaka?', 'Justru karena bekerja setiap hari (毎日はたらけばこそ、収穫がうれしいです).'),
         ],
     },

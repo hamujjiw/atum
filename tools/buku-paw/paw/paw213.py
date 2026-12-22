@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('社員にせよお客様にせよ、感謝の心が大切です', 'にせよ', lead='Lengkapi:', hint='baik ...'),
-        fill('新刊は来年でるとのことです', 'とのことです', lead='Lengkapi:', hint='menurut kabar'),
+        fill('新刊は来年出るとのことです', 'とのことです', lead='Lengkapi:', hint='menurut kabar'),
         fill('横浜の記事が雑誌に掲載されるとのことです', 'とのことです', lead='Lengkapi:', hint='menurut kabar'),
     ],
     vocab=[

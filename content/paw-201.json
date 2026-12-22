@@ -209,7 +209,7 @@
             {
               "pattern": "to-iu-mono-dewa-nai",
               "words": ["price-n"],
-              "jp": "値段がやすければいいというものではありません",
+              "jp": "値段が安ければいいというものではありません",
               "meaning": {
                 "id": "Bukan berarti asal harganya murah pasti bagus.",
                 "en": "Being cheap does not automatically make it good."
@@ -245,8 +245,8 @@
             "id": "Katakan: bukan berarti asal harganya murah pasti bagus.",
             "en": "Say: being cheap does not automatically make it good."
           },
-          "accept": ["^(?:ねだん|値段)がやすければいいというものではありません$"],
-          "example": "値段がやすければいいというものではありません",
+          "accept": ["^(?:ねだん|値段)が(?:安ければ|やすければ)いいというものではありません$"],
+          "example": "値段が安ければいいというものではありません",
           "words": ["price-n"]
         },
         {
@@ -339,7 +339,7 @@
             "en": "He is both a teacher and a famous composer."
           },
           "before": "彼は先生",
-          "after": "、有名なさっきょくかでもあります",
+          "after": "、有名な作曲家でもあります",
           "choices": ["にして", "にかわって", "にくらべて"],
           "answer": 0,
           "key": "one-08-l09"
@@ -635,15 +635,15 @@
           "type": "L06",
           "words": ["price-n"],
           "trains": "to-iu-mono-dewa-nai",
-          "jp": "値段がやすければいいというものではありません",
+          "jp": "値段が安ければいいというものではありません",
           "meaning": {
             "id": "Bukan berarti asal harganya murah pasti bagus.",
             "en": "Being cheap does not automatically make it good."
           },
           "decoys": [
             {
-              "id": "jumlah uang",
-              "en": "amount of money"
+              "id": "biaya admin",
+              "en": "handling fee"
             }
           ],
           "key": "one-65-l06j"
@@ -669,8 +669,8 @@
             "id": "Dia adalah guru sekaligus komponis terkenal.",
             "en": "He is both a teacher and a famous composer."
           },
-          "tokens": ["彼", "は", "先生", "にして、", "有名", "なさっきょくかでもあります"],
-          "distractors": ["りょうがえ"],
+          "tokens": ["彼", "は", "先生", "にして、", "有名", "な作曲家でもあります"],
+          "distractors": ["金額"],
           "key": "one-66-l06"
         },
         {
@@ -694,7 +694,7 @@
             "id": "Mengenal mata uang dan uang kertas, itulah dasar perdagangan.",
             "en": "Knowing currency and banknotes is the basics of trade."
           },
-          "tokens": ["通貨", "と", "紙幣", "をしるのは", "貿易", "のきほんというものです"],
+          "tokens": ["通貨", "と", "紙幣", "を知るのは", "貿易", "のきほんというものです"],
           "distractors": ["乗車券"],
           "key": "one-68-l06"
         },
@@ -747,7 +747,7 @@
                 {
                   "pattern": "to-iu-mono-dewa-nai",
                   "words": ["price-n"],
-                  "jp": "値段がやすければいいというものではありません",
+                  "jp": "値段が安ければいいというものではありません",
                   "meaning": {
                     "id": "Bukan berarti asal harganya murah pasti bagus.",
                     "en": "Being cheap does not automatically make it good."
@@ -844,7 +844,7 @@
               "words": ["kare", "doryoku", "kandou"],
               "jp": "彼の努力には感動させるものがあります",
               "meaning": {
-                "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
+                "id": "Usahanya benar-benar mengharukan.",
                 "en": "There is something truly moving in his effort."
               }
             },
@@ -870,7 +870,7 @@
           "kind": "write",
           "target": "mono-ga-aru",
           "prompt": {
-            "id": "Katakan: dalam usahanya ada sesuatu yang sungguh haru.",
+            "id": "Katakan: usahanya benar-benar mengharukan.",
             "en": "Say: there is something truly moving in his effort."
           },
           "accept": ["^(?:かれ|彼)の(?:どりょく|努力)には(?:かんどう|感動)させるものがあります$"],
@@ -1004,6 +1004,7 @@
           },
           "tokens": ["改正", "にもとづいて、", "支援", "の", "内容", "が", "変わります"],
           "distractors": ["りょうがえ"],
+          "alternatives": [["支援", "の", "内容", "が", "改正", "にもとづいて、", "変わります"]],
           "key": "two-127-l06"
         },
         {
@@ -1090,7 +1091,7 @@
           "words": ["kare", "doryoku", "kandou"],
           "trains": "mono-ga-aru",
           "meaning": {
-            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
+            "id": "Usahanya benar-benar mengharukan.",
             "en": "There is something truly moving in his effort."
           },
           "tokens": ["彼", "の", "努力", "には", "感動", "させるものがあります"],
@@ -1141,7 +1142,7 @@
           "trains": "mono-ga-aru",
           "jp": "彼の努力には感動させるものがあります",
           "meaning": {
-            "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
+            "id": "Usahanya benar-benar mengharukan.",
             "en": "There is something truly moving in his effort."
           },
           "decoys": [
@@ -1247,8 +1248,9 @@
             "id": "Soal penjualan, dia paling tangguh di perusahaan.",
             "en": "When it comes to sales, he is strongest at work."
           },
-          "tokens": ["営業", "にかけては、", "彼", "は", "会社", "でいちばん", "強い", "です"],
+          "tokens": ["営業", "にかけては、", "彼", "は", "会社", "で一番", "強い", "です"],
           "distractors": ["外貨"],
+          "alternatives": [["彼", "は", "営業", "にかけては、", "会社", "で一番", "強い", "です"]],
           "key": "two-161-l06"
         },
         {
@@ -1278,15 +1280,15 @@
           "type": "L06",
           "words": ["kare", "teacher", "famous"],
           "trains": "ni-shite",
-          "jp": "彼は先生にして、有名なさっきょくかでもあります",
+          "jp": "彼は先生にして、有名な作曲家でもあります",
           "meaning": {
             "id": "Dia adalah guru sekaligus komponis terkenal.",
             "en": "He is both a teacher and a famous composer."
           },
           "decoys": [
             {
-              "id": "pengiriman uang",
-              "en": "remittance"
+              "id": "probabilitas, peluang",
+              "en": "probability"
             }
           ],
           "key": "two-162-l06j"
@@ -1314,6 +1316,9 @@
           },
           "tokens": ["彼", "は", "挑戦", "するきもちにかけては、", "だれ", "にもまけません"],
           "distractors": ["確率"],
+          "alternatives": [
+            ["挑戦", "するきもちにかけては、", "彼", "は", "だれ", "にもまけません"]
+          ],
           "key": "two-163-l06"
         },
         {
@@ -1343,7 +1348,7 @@
           "type": "L06",
           "words": ["tsuuka", "shihei", "boueki"],
           "trains": "to-iu-mono-da",
-          "jp": "通貨と紙幣をしるのは貿易のきほんというものです",
+          "jp": "通貨と紙幣を知るのは貿易のきほんというものです",
           "meaning": {
             "id": "Mengenal mata uang dan uang kertas, itulah dasar perdagangan.",
             "en": "Knowing currency and banknotes is the basics of trade."
@@ -1398,7 +1403,7 @@
                   "words": ["kare", "doryoku", "kandou"],
                   "jp": "彼の努力には感動させるものがあります",
                   "meaning": {
-                    "id": "Dalam usahanya ada sesuatu yang sungguh haru.",
+                    "id": "Usahanya benar-benar mengharukan.",
                     "en": "There is something truly moving in his effort."
                   }
                 },
@@ -1562,7 +1567,7 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["joushaken", "yokin", "kingaku", "ryougae"]
+          "words": ["joushaken", "yokin", "kingaku", "ryougae", "gaika"]
         },
         {
           "kind": "drill",
@@ -1609,6 +1614,9 @@
           },
           "tokens": ["料理", "の", "知識", "にかけては、", "先生", "が", "すばらしい", "です"],
           "distractors": ["手数料"],
+          "alternatives": [
+            ["先生", "が", "料理", "の", "知識", "にかけては、", "すばらしい", "です"]
+          ],
           "key": "three-214-l06"
         },
         {
@@ -1679,8 +1687,8 @@
             "id": "Di perusahaan, pendapat terbelah seputar masalah saham.",
             "en": "Opinions are divided at the enterprise over the stock issue."
           },
-          "tokens": ["株式", "の", "問題", "をめぐって、", "企業", "でいけんがわかれています"],
-          "distractors": ["金額"],
+          "tokens": ["株式", "の", "問題", "をめぐって、", "企業", "で意見がわかれています"],
+          "distractors": ["りょうがえ"],
           "key": "three-232-l06"
         },
         {
@@ -1713,7 +1721,7 @@
             "id": "kurs valuta asing",
             "en": "exchange rate"
           },
-          "choices": ["かわせ", "外貨", "確率"],
+          "choices": ["かわせ", "返済", "交換"],
           "answer": 0,
           "key": "three-248-l04"
         },
@@ -1806,8 +1814,8 @@
             "id": "Mempertimbangkan alasan kerugian, kami menentukan cara penyelesaiannya.",
             "en": "Taking the reason for the loss into account, we decided how to solve it."
           },
-          "tokens": ["損失", "の", "理由", "をふまえて、", "解決", "のほうほうをきめました"],
-          "distractors": ["乗車券"],
+          "tokens": ["損失", "の", "理由", "をふまえて、", "解決", "のほうほうを決めました"],
+          "distractors": ["手数料"],
           "key": "three-270-l06"
         },
         {
@@ -1833,6 +1841,9 @@
           },
           "tokens": ["あかれんが", "の", "倉庫", "は", "建物", "からして", "芸術", "のようです"],
           "distractors": ["預金"],
+          "alternatives": [
+            ["建物", "からして", "あかれんが", "の", "倉庫", "は", "芸術", "のようです"]
+          ],
           "key": "three-271-l06"
         },
         {
@@ -1879,6 +1890,20 @@
             "です"
           ],
           "distractors": ["ふりこみ"],
+          "alternatives": [
+            [
+              "演奏",
+              "の",
+              "音",
+              "からして",
+              "彼",
+              "が",
+              "作曲",
+              "したきょくは",
+              "すばらしい",
+              "です"
+            ]
+          ],
           "key": "three-272-l06"
         },
         {
@@ -2067,7 +2092,7 @@
           "kind": "write",
           "target": "mono-ga-aru",
           "prompt": {
-            "id": "Katakan: dalam usahanya ada sesuatu yang sungguh haru.",
+            "id": "Katakan: usahanya benar-benar mengharukan.",
             "en": "Say: there is something truly moving in his effort."
           },
           "accept": ["^(?:かれ|彼)の(?:どりょく|努力)には(?:かんどう|感動)させるものがあります$"],
@@ -2082,8 +2107,8 @@
             "id": "Katakan: bukan berarti asal harganya murah pasti bagus.",
             "en": "Say: being cheap does not automatically make it good."
           },
-          "accept": ["^(?:ねだん|値段)がやすければいいというものではありません$"],
-          "example": "値段がやすければいいというものではありません",
+          "accept": ["^(?:ねだん|値段)が(?:安ければ|やすければ)いいというものではありません$"],
+          "example": "値段が安ければいいというものではありません",
           "words": ["price-n"]
         },
         {
@@ -2111,8 +2136,8 @@
           "words": ["kigyou", "keiei", "kangaeru-v", "experience", "taisetsu", "think-masu"],
           "trains": "ni-tsukete",
           "meaning": {
-            "id": "Tiap pikirkan manajemen, pengalaman terasa penting.",
-            "en": "Whenever thinking of management, experience matters."
+            "id": "Tiap memikirkan manajemen, saya merasa pengalaman itu penting.",
+            "en": "Whenever I think of management, I feel experience matters."
           },
           "tokens": [
             "企業",
@@ -2181,10 +2206,10 @@
             "聞く",
             "につけて、",
             "経済",
-            "がしんぱいに",
+            "が心配に",
             "なります"
           ],
-          "distractors": ["手数料"],
+          "distractors": ["預金"],
           "key": "four-325-l06"
         },
         {
@@ -2388,6 +2413,20 @@
             "です"
           ],
           "distractors": ["金額"],
+          "alternatives": [
+            [
+              "歴史",
+              "があるだけに、",
+              "あかれんが",
+              "の",
+              "倉庫",
+              "は",
+              "観光客",
+              "が",
+              "多い",
+              "です"
+            ]
+          ],
           "key": "four-349-l06"
         },
         {
@@ -2435,12 +2474,12 @@
               "en": "exchange rate"
             },
             {
-              "id": "valuta asing",
-              "en": "foreign currency"
+              "id": "pelunasan utang",
+              "en": "repayment"
             },
             {
-              "id": "probabilitas, peluang",
-              "en": "probability"
+              "id": "pertukaran",
+              "en": "exchange"
             }
           ],
           "answer": 0,
@@ -2499,8 +2538,8 @@
             "id": "Katakan: bukan berarti asal harganya murah pasti bagus.",
             "en": "Say: being cheap does not automatically make it good."
           },
-          "accept": ["^(?:ねだん|値段)がやすければいいというものではありません$"],
-          "example": "値段がやすければいいというものではありません",
+          "accept": ["^(?:ねだん|値段)が(?:安ければ|やすければ)いいというものではありません$"],
+          "example": "値段が安ければいいというものではありません",
           "words": ["price-n"]
         },
         {
@@ -2752,7 +2791,7 @@
           "kind": "write",
           "target": "mono-ga-aru",
           "prompt": {
-            "id": "Katakan: dalam usahanya ada sesuatu yang sungguh haru.",
+            "id": "Katakan: usahanya benar-benar mengharukan.",
             "en": "Say: there is something truly moving in his effort."
           },
           "accept": ["^(?:かれ|彼)の(?:どりょく|努力)には(?:かんどう|感動)させるものがあります$"],
@@ -2762,7 +2801,7 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["joushaken", "yokin", "kingaku", "ryougae"]
+          "words": ["joushaken", "yokin", "kingaku", "ryougae", "gaika"]
         },
         {
           "key": "rev-match-2",
@@ -2772,7 +2811,7 @@
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["kakuritsu", "kozeni", "soukin", "hensai", "gaika"]
+          "words": ["kakuritsu", "kozeni", "soukin", "hensai"]
         },
         {
           "kind": "drill",
@@ -2819,6 +2858,9 @@
           },
           "tokens": ["展示", "が", "有名", "なだけに、", "週末", "は", "人", "が", "多い", "です"],
           "distractors": ["金額"],
+          "alternatives": [
+            ["週末", "は", "展示", "が", "有名", "なだけに、", "人", "が", "多い", "です"]
+          ],
           "key": "review-432-l06"
         },
         {
@@ -2844,12 +2886,12 @@
               "en": "exchange rate"
             },
             {
-              "id": "valuta asing",
-              "en": "foreign currency"
+              "id": "pelunasan utang",
+              "en": "repayment"
             },
             {
-              "id": "probabilitas, peluang",
-              "en": "probability"
+              "id": "pertukaran",
+              "en": "exchange"
             }
           ],
           "answer": 0,

@@ -25,7 +25,7 @@ BOOK = Book(
             'you-dewa',
             '〜ようでは: kalau terus-terusan begitu, nanti ...',
             'V(biasa / ない) / いA / なAな / Nの + ようでは、 + akibat negatif',
-            examples=['文芸の本をよまないようでは、感想文はかけません', '誘いをいつもことわるようでは、友達がへります'],
+            examples=['文芸の本をよまないようでは、感想文はかけません', '誘いをいつも断るようでは、友達がへります'],
             body='Pola *ようでは* mengkritik atau memperingatkan *akibat buruk yang akan muncul* jika sikap atau kondisi kurang baik di depan dibiarkan terus. Kalimat belakang selalu bernada negatif atau berupa peringatan agar pembicara/pendengar berbenah.',
             tips=[
                 'Pola ini sering berpasangan dengan bentuk negatif di depan (よまないようでは, したがわないようでは).',
@@ -33,22 +33,22 @@ BOOK = Book(
             ],
             exercise=[
                 fill('文芸の本をよまないようでは、感想文はかけません', 'ようでは', hint='kalau sampai tidak'),
-                order('誘いをいつもことわるようでは、友達がへります', ['誘いをいつも', 'ことわる', 'ようでは、', '友達がへります']),
-                write('Tulis: "Kalau selalu menolak ajakan, teman akan berkurang."', '誘いをいつもことわるようでは、友達がへります'),
+                order('誘いをいつも断るようでは、友達がへります', ['誘いをいつも', '断る', 'ようでは、', '友達がへります']),
+                write('Tulis: "Kalau selalu menolak ajakan, teman akan berkurang."', '誘いをいつも断るようでは、友達がへります'),
             ],
         ),
         Pattern(
             'nai-koto-mo-nai',
             'Vないこともない: bukan tidak mungkin / bisa saja',
             'Vない / いAくない / なA・Nではない + こともない (sopan: こともありません)',
-            examples=['胃腸がよわくても、少しならたべないこともありません', '毎日運動すれば、肺活量もふえないこともありません'],
+            examples=['胃腸がよわくても、少しなら食べないこともありません', '毎日運動すれば、肺活量もふえないこともありません'],
             body='Pola negasi ganda *ないこともない* secara harfiah berarti "tidak berarti tidak V", yakni *menyetujui atau mengakui kemungkinan secara tidak langsung dan bersyarat* ("bisa saja ...", "masih mungkin ..."). Nadanya berhati-hati dan tidak antusias berlebihan.',
             tips=[
                 'Biasanya disertai syarat ringan di depan seperti 少しなら ("kalau sedikit") atau 毎日運動すれば ("jika olahraga tiap hari").',
                 'Dua bentuk negatif (ない + こともない) menghasilkan makna positif yang lemah atau bersyarat.',
             ],
             exercise=[
-                fill('胃腸がよわくても、少しならたべないこともありません', 'こともありません', hint='masih bisa'),
+                fill('胃腸がよわくても、少しなら食べないこともありません', 'こともありません', hint='masih bisa'),
                 order('毎日運動すれば、肺活量もふえないこともありません', ['毎日運動すれば、', '肺活量も', 'ふえないことも', 'ありません']),
                 write('Tulis: "Jika olahraga tiap hari, kapasitas paru bisa naik."', '毎日運動すれば、肺活量もふえないこともありません'),
             ],
@@ -67,8 +67,8 @@ BOOK = Book(
         'lines': [
             ('Tanaka', '文芸の本をよまないようでは、感想文はかけません'),
             ('Rina', '肝心な本なら、今日のうちによまないこともありません'),
-            ('Tanaka', '誘いをいつもことわるようでは、友達がへります'),
-            ('Rina', '胃腸がよわくても、少しならたべないこともありません'),
+            ('Tanaka', '誘いをいつも断るようでは、友達がへります'),
+            ('Rina', '胃腸がよわくても、少しなら食べないこともありません'),
             ('Tanaka', '毎日運動すれば、肺活量もふえないこともありません'),
         ],
         'questions': [

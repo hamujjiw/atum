@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 香 蒸 焼 辛 皿',
     ],
     warmup=[
-        fill('開国にさきだって、横浜で議論がはじまりました', 'にさきだって', lead='Lengkapi:', hint='menjelang'),
+        fill('開国にさきだって、横浜で議論が始まりました', 'にさきだって', lead='Lengkapi:', hint='menjelang'),
         fill('中華街は天気をとわず観光客が多いです', 'をとわず', lead='Lengkapi:', hint='tanpa memandang'),
         fill('横浜の中華街はようびをとわずにぎやかです', 'をとわず', lead='Lengkapi:', hint='tanpa memandang'),
     ],

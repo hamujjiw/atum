@@ -41,7 +41,7 @@ BOOK = Book(
             'ni-kagiru',
             'N・Vにかぎる: paling mantap memang ...',
             'N / V(kamus / ない) + にかぎる (pendapat tegas)',
-            examples=['ごみの排出をへらすには、再生にかぎります', '寒いひは、温泉に入るにかぎります'],
+            examples=['ごみの排出をへらすには、再生にかぎります', '寒い日は、温泉に入るにかぎります'],
             body='Pola *Nにかぎる* atau *Vにかぎる* mengungkapkan keyakinan pribadi pembicara bahwa pilihan tersebut adalah yang paling cocok atau paling efektif dalam situasi tertentu ("tidak ada yang lebih mantap daripada ...").',
             tips=[
                 'Bisa menempel pada kata kerja kamus (入るにかぎります, 歩くにかぎります) maupun kata benda langsung (再生にかぎります).',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('ごみの排出をへらすには、再生にかぎります', 'にかぎります', hint='paling mantap memang'),
-                order('寒いひは、温泉に入るにかぎります', ['寒いひは、', '温泉に', '入る', 'にかぎります']),
-                write('Tulis: "Di hari dingin, paling mantap memang berendam onsen."', '寒いひは、温泉に入るにかぎります'),
+                order('寒い日は、温泉に入るにかぎります', ['寒い日は、', '温泉に', '入る', 'にかぎります']),
+                write('Tulis: "Di hari dingin, paling mantap memang berendam onsen."', '寒い日は、温泉に入るにかぎります'),
             ],
         ),
     ],

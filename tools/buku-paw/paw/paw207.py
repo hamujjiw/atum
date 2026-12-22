@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 衣 帽 袋 鏡 整',
     ],
     warmup=[
-        fill('感動のあまり、塔のまえで言葉がでませんでした', 'のあまり', lead='Lengkapi:', hint='karena terlalu'),
-        fill('鏡は部屋においたきり、つかっていません', 'たきり', lead='Lengkapi:', hint='sejak ... tak lagi'),
-        fill('帽子を袋にいれたきり、わすれていました', 'たきり', lead='Lengkapi:', hint='sejak ... tak lagi'),
+        fill('感動のあまり、塔の前で言葉が出ませんでした', 'のあまり', lead='Lengkapi:', hint='karena terlalu'),
+        fill('鏡は部屋においたきり、使っていません', 'たきり', lead='Lengkapi:', hint='sejak ... tak lagi'),
+        fill('帽子を袋にいれたきり、忘れていました', 'たきり', lead='Lengkapi:', hint='sejak ... tak lagi'),
     ],
     vocab=[
         ('Ruang dan penataan', ['shitsunai', 'seiri', 'seiketsu', 'tana', 'hikidashi', 'tenjou', 'kurashi']),
@@ -25,14 +25,14 @@ BOOK = Book(
             'koto-naku',
             'V(kamus)ことなく: tanpa (pernah) ...',
             'V(kamus) + ことなく + tindakan/keadaan',
-            examples=['彼は毎日やすむことなく、部屋の整理をつづけます', '努力をやめることなく、暮らしをよくしました'],
+            examples=['彼は毎日休むことなく、部屋の整理をつづけます', '努力をやめることなく、暮らしをよくしました'],
             body='Pola *ことなく* adalah ragam resmi dan tertulis dari "tanpa melakukan V". Dipakai untuk menekankan kelangsungan suatu kebiasaan tanpa henti atau keadaan yang berjalan mulus tanpa kendala berarti.',
             tips=[
                 'Langsung menempel pada kata kerja bentuk kamus (やすむことなく, やめることなく, おきることなく).',
                 'Lebih sering dipakai dalam tulisan, berita, atau pujian resmi; dalam obrolan santai lebih lazim *naide*.',
             ],
             exercise=[
-                fill('彼は毎日やすむことなく、部屋の整理をつづけます', 'ことなく', hint='tanpa'),
+                fill('彼は毎日休むことなく、部屋の整理をつづけます', 'ことなく', hint='tanpa'),
                 order('努力をやめることなく、暮らしをよくしました', ['努力を', 'やめる', 'ことなく、', '暮らしをよくしました']),
                 write('Tulis: "Tanpa henti berusaha, kehidupan pun membaik."', '努力をやめることなく、暮らしをよくしました'),
             ],
@@ -41,14 +41,14 @@ BOOK = Book(
             'zu-ni-wa-okanai',
             'V(ない)ずにはおかない: pasti membuat / takkan gagal',
             'V(akar ない) + ずにはおかない / ずにはおきません',
-            examples=['この室内の工夫はみる人をおどろかせずにはおきません', '装飾の自然さはお客様をよろこばせずにはおきません'],
+            examples=['この室内の工夫は見る人をおどろかせずにはおきません', '装飾の自然さはお客様をよろこばせずにはおきません'],
             body='Gunakan *ずにはおかない* untuk menegaskan bahwa daya tarik atau kekuatan sesuatu pasti membuat orang lain tergerak, kagum, atau bereaksi. Sering memakai kata kerja kausatif ("membuat orang terkejut atau senang").',
             tips=[
                 'Gabungan dua sangkalan (*zu* dan *okanai*) justru menghasilkan arti positif yang sangat tegas: "pasti ...".',
                 'Perhatikan bentuk kata kerja kausatif di depannya: おどろかせずにはおきません dan よろこばせずにはおきません.',
             ],
             exercise=[
-                fill('この室内の工夫はみる人をおどろかせずにはおきません', 'ずにはおきません', hint='pasti membuat'),
+                fill('この室内の工夫は見る人をおどろかせずにはおきません', 'ずにはおきません', hint='pasti membuat'),
                 order('装飾の自然さはお客様をよろこばせずにはおきません', ['装飾の自然さは', 'お客様を', 'よろこばせ', 'ずにはおきません']),
                 write('Tulis: "Kealamian dekorasi pasti membuat tamu senang."', '装飾の自然さはお客様をよろこばせずにはおきません'),
             ],
@@ -65,10 +65,10 @@ BOOK = Book(
         'title': 'Menata rumah bergaya Yamate',
         'intro': 'Usai berkeliling rumah bergaya Barat di bukit Yamate, Rina dan Tanaka membahas penataan ruang yang bersih, kiat kreatif, dan kenyamanan tinggal.',
         'lines': [
-            ('Rina', 'この室内の工夫はみる人をおどろかせずにはおきません'),
+            ('Rina', 'この室内の工夫は見る人をおどろかせずにはおきません'),
             ('Tanaka', '装飾の自然さはお客様をよろこばせずにはおきません'),
-            ('Rina', '彼は毎日やすむことなく、部屋の整理をつづけます'),
-            ('Tanaka', '室内はせいけつで、問題がおきることなく安心してくらせます'),
+            ('Rina', '彼は毎日休むことなく、部屋の整理をつづけます'),
+            ('Tanaka', '室内はせいけつで、問題が起きることなく安心してくらせます'),
             ('Rina', '努力をやめることなく、暮らしをよくしました'),
         ],
         'questions': [
@@ -87,8 +87,8 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('彼は毎日やすむことなく、部屋の整理をつづけます'),
-        read('この室内の工夫はみる人をおどろかせずにはおきません'),
+        read('彼は毎日休むことなく、部屋の整理をつづけます'),
+        read('この室内の工夫は見る人をおどろかせずにはおきません'),
         write('Tulis: "Tanpa henti berusaha, kehidupan pun membaik."', '努力をやめることなく、暮らしをよくしました'),
         kanji_write(('いふく', '衣服'), ('ぼうし', '帽子'), ('ふくろ', '袋'), ('かがみ', '鏡'), ('せいり', '整理')),
     ],

@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('鮮魚をぬきにしては市場はかたれません', 'をぬきにしては', lead='Lengkapi:', hint='tanpa ...'),
-        fill('旬の魚をぬきにしては料理はつくれません', 'をぬきにしては', lead='Lengkapi:', hint='tanpa ...'),
-        fill('昼といわず夜といわず船が港につきます', 'といわず', lead='Lengkapi:', hint='tak kenal (pertama)'),
+        fill('旬の魚をぬきにしては料理は作れません', 'をぬきにしては', lead='Lengkapi:', hint='tanpa ...'),
+        fill('昼といわず夜といわず船が港に着きます', 'といわず', lead='Lengkapi:', hint='tak kenal (pertama)'),
     ],
     vocab=[
         ('Olahan ikan dan kesegaran', ['kanzume', 'nimono', 'himono', 'sashimi', 'shioyaki', 'sendo']),
@@ -25,14 +25,14 @@ BOOK = Book(
             'nara-tomokaku',
             'Nならともかく: N lain soal, yang ini ...',
             'N + ならともかく + hal yang lebih penting',
-            examples=['かんづめならともかく、さしみは今日たべます', 'ひものならともかく、鮮魚は鮮度が大切です'],
+            examples=['かんづめならともかく、さしみは今日食べます', 'ひものならともかく、鮮魚は鮮度が大切です'],
             body='Pola *Nならともかく* berarti "kalau N sih lain soal / masih bisa dimaklumi, tetapi ..." untuk mengesampingkan *N* dan memusatkan perhatian pada hal di belakangnya. Sangat berguna saat membandingkan dua hal dengan perlakuan berbeda.',
             tips=[
                 'N sebelum ならともかく dianggap lebih ringan, tahan lama, atau bisa ditunda; bagian sesudah koma membawa poin utama atau syarat ketat.',
                 'Tidak perlu menambahkan だ sebelum ならともかく; langsung tempelkan pada kata benda (かんづめならともかく, 煮物ならともかく).',
             ],
             exercise=[
-                fill('かんづめならともかく、さしみは今日たべます', 'ならともかく', hint='lain soal'),
+                fill('かんづめならともかく、さしみは今日食べます', 'ならともかく', hint='lain soal'),
                 order('ひものならともかく、鮮魚は鮮度が大切です', ['ひもの', 'ならともかく、', '鮮魚は', '鮮度が大切です']),
                 write('Tulis: "Ikan kering lain soal, kesegaran ikan penting."', 'ひものならともかく、鮮魚は鮮度が大切です'),
             ],
@@ -65,14 +65,14 @@ BOOK = Book(
         'title': 'Belanja bahan makan dari laut dan desa',
         'intro': 'Selesai dari pasar ikan, Rina dan Tanaka membeli lauk olahan dan beras lokal Shizuoka sambil membahas cara menyimpan makanan segar.',
         'lines': [
-            ('Rina', 'かんづめならともかく、さしみは今日たべます'),
+            ('Rina', 'かんづめならともかく、さしみは今日食べます'),
             ('Tanaka', 'ひものならともかく、鮮魚は鮮度が大切です'),
             ('Rina', '煮物ならともかく、しおやきはすぐできます'),
             ('Tanaka', '静岡はお茶にとどまらず米もつくります'),
             ('Rina', 'この米は町にとどまらず東京にもとどきます'),
         ],
         'questions': [
-            ask('Apa yang harus dimakan hari ini menurut Rina?', 'Sashimi harus dimakan hari ini (かんづめならともかく、さしみは今日たべます).'),
+            ask('Apa yang harus dimakan hari ini menurut Rina?', 'Sashimi harus dimakan hari ini (かんづめならともかく、さしみは今日食べます).'),
             ask('Selain teh, apa lagi yang dihasilkan Shizuoka menurut Tanaka?', 'Shizuoka juga menghasilkan beras (静岡はお茶にとどまらず米もつくります).'),
         ],
     },

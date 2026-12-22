@@ -16,6 +16,9 @@ import re
 
 import rapi
 from ejaan import DEFAULT_READING, KANA_OF, USED, carrier_spellings, display, kana_of
+from urutan_sah import urutan_lain
+from kata_mirip import MULAI_PAW as MIRIP_FROM
+from kata_mirip import mirip
 from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
 
@@ -290,8 +293,8 @@ def word_class(word):
     return 'noun'
 
 
-# Paw N2 (169 ke atas) terkunci, jadi aturan nama tempat hanya berlaku sampai Paw 168.
-PLACE_RULE_UNTIL = 168
+# Aturan nama tempat berlaku di semua Paw, termasuk 96 Paw N2 yang masih terkunci.
+PLACE_RULE_UNTIL = 264
 NOT_PLACE_ID = {'TV', 'Wi-Fi'}
 MONTH_EN = re.compile(r'^(January|February|March|April|May|June|July|August|September|October|November|December)$')
 
@@ -383,6 +386,11 @@ class Pool:
             cached = [(entry[0], entry[2], entry[3]) for entry in cached]
             self._cache[key] = cached
         return cached
+
+    def near(self, a, b):
+        """G44: arti keduanya hampir sama (kata_mirip.py), jadi tidak boleh jadi pengecoh satu sama lain. Berlaku mulai
+        Paw N2."""
+        return self.current >= MIRIP_FROM and mirip(a, b)
 
     def place_entries(self):
         """Semua nama tempat yang sudah dikenalkan, terbaru dulu. Tanpa jendela G44: di 6 Paw terakhir sering hanya ada
@@ -1420,7 +1428,9 @@ class Builder:
                     ent = pool.words.get(w)
                     if ent and ent[0]:
                         mid, snd = ent[0]['meaning']['id'], hira_of(ent[0]['jp'])
-                        if w not in target_m['words'] and mid not in used_m and snd not in used_s:
+                        if (w not in target_m['words'] and mid not in used_m and snd not in used_s
+                                and not any(pool.near(ent[0], pool.words[k][0]) for k in target_m['words']
+                                            if k in pool.words and pool.words[k][0])):
                             target_m['words'] = [*target_m['words'], w]
                             used_m.add(mid)
                             used_s.add(snd)
@@ -1443,8 +1453,18 @@ class Builder:
                 elif matches:
                     # Cadangan bila make_match_for_words gagal (mis. sig sudah dipakai): gabung ke matches[0].
                     target_m = matches[0]
+                    others = [e for e in ready + warmup + follow if e['kind'] != 'match' and _sure(e)]
+
+                    def rivals(word):
+                        entry = pool.words.get(word)
+                        return [k for k in target_m['words'] if entry and entry[0] and k in pool.words
+                                and pool.words[k][0] and pool.near(entry[0], pool.words[k][0])]
                     for w in missing:
                         if w not in target_m['words']:
+                            # Kata yang artinya hampir sama keluar dari pasangan kalau sudah dilatih soal lain.
+                            clash = rivals(w)
+                            if clash and all(any(k in practice_ids(e) for e in others) for k in clash):
+                                target_m['words'] = [k for k in target_m['words'] if k not in clash]
                             target_m['words'] = [*target_m['words'], w]
             # G7: bila sesi ini punya kartu pola, pastikan ada minimal 1 soal bukan warmup-kata dan bukan produksi
             # agar soal tepat sesudah kartu pola (slot pertama `not _warmup_word_question`) tidak terpaksa L06/L07/L09.
@@ -1495,7 +1515,7 @@ class Builder:
                     continue
                 w = entry[0]
                 mid, snd = w['meaning']['id'], hira_of(w['jp'])
-                if mid in meanings or snd in sounds:
+                if mid in meanings or snd in sounds or any(pool.near(w, pool.words[c][0]) for c in chosen):
                     continue
                 meanings.add(mid)
                 sounds.add(snd)
@@ -1910,6 +1930,8 @@ class Builder:
             for start in range(0, max(0, len(keys) - 2)):
                 group = keys[start:start + 4]
                 sig = ('L05', tuple(sorted(group)))
+                if any(pool.near(pool.words[x][0], pool.words[y][0]) for x, y in itertools.combinations(group, 2)):
+                    continue
                 if len(group) >= 3 and sig not in self.used:
                     self.used.add(sig)
                     self.counter += 1
@@ -2003,6 +2025,7 @@ class Builder:
             if len(tokens) < 3 or ''.join(tokens) != jp:
                 return None
             orders = reorders(tokens, item)
+            orders += [o for o in urutan_lain(jp, tokens, int(paw['id'].split('-')[1])) if o not in orders]
             decoy = self.decoy(item, tokens, pool, shift)
             if not decoy:
                 return None
@@ -2024,13 +2047,16 @@ class Builder:
 
     def decoy(self, item, tokens, pool, shift=0):
         """Satu ubin pengecoh: kata lain yang sudah diajarkan, artinya beda dari semua kata di kalimat."""
-        meanings = {w['meaning']['id'] for k in item['words'] for w in [pool.words.get(k, (None,))[0]] if w}
+        said_words = [w for k in item['words'] for w in [pool.words.get(k, (None,))[0]] if w]
+        meanings = {w['meaning']['id'] for w in said_words}
         tok_set = set(tokens)
         item_jp = item['jp']
         recent = []
         for w in pool.sorted_words():
             wjp = shown(w, pool)
             if wjp in tok_set or wjp in item_jp or w['meaning']['id'] in meanings:
+                continue
+            if any(pool.near(w, said) for said in said_words):
                 continue
             if wjp.isascii() and any(c.isalpha() for c in wjp):
                 continue
@@ -2046,12 +2072,15 @@ class Builder:
     def decoy_meaning(self, item, pool, shift=0):
         said0, said1 = item['meaning']['id'].lower(), item['meaning']['en'].lower()
         item_words = set(item['words'])
+        said_words = [w for k in item['words'] for w in [pool.words.get(k, (None,))[0]] if w]
         recent = []
         for w in pool.sorted_words():
             if w['key'] in item_words:
                 continue
             mid = w['meaning']['id']
             if '(' in mid or mid.lower() in said0 or w['meaning']['en'].lower() in said1:
+                continue
+            if any(pool.near(w, said) for said in said_words):
                 continue
             recent.append(w['meaning'])
             if len(recent) >= 6:
@@ -2125,6 +2154,8 @@ class Builder:
             if not is_word and not similar_lines(item, other):
                 continue
             if is_word and word_class(other) != word_class(item):
+                continue
+            if is_word and pool.near(item, other):
                 continue
             if tense_only(item, other):
                 continue

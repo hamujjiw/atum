@@ -2,8 +2,8 @@
   "id": "paw-248",
   "prev": "paw-247",
   "title": {
-    "id": "Harta laut pesisir",
-    "en": "Coastal sea treasures"
+    "id": "Angin musim & senjata",
+    "en": "Seasonal storms & arms"
   },
   "words": [
     {
@@ -190,10 +190,10 @@
           "examples": [
             {
               "pattern": "nari-sugu",
-              "words": ["friend", "house", "return-v", "danro"],
-              "jp": "友達は家に帰るなり、暖炉のまえにすわりました",
+              "words": ["friend", "house", "return-v", "danro", "before-n"],
+              "jp": "友達は家に帰るなり、暖炉の前にすわりました",
               "meaning": {
-                "id": "Begitu pulang ke rumah, teman langsung duduk di perapian.",
+                "id": "Begitu sampai rumah, teman langsung duduk di depan perapian.",
                 "en": "The instant my friend got home, he sat by the fire."
               }
             },
@@ -219,14 +219,14 @@
           "kind": "write",
           "target": "nari-sugu",
           "prompt": {
-            "id": "Katakan: begitu pulang ke rumah, teman langsung duduk di perapian.",
+            "id": "Katakan: begitu sampai rumah, teman langsung duduk di depan perapian.",
             "en": "Say: the instant my friend got home, he sat by the fire."
           },
           "accept": [
-            "^(?:ともだち|友だち|友達)は(?:いえ|家)に(?:かえる|帰る)なり(?:だんろ|暖炉)のまえにすわりました$"
+            "^(?:ともだち|友だち|友達)は(?:いえ|家)に(?:かえる|帰る)なり(?:だんろ|暖炉)の(?:まえに|前に)すわりました$"
           ],
-          "example": "友達は家に帰るなり、暖炉のまえにすわりました",
-          "words": ["friend", "house", "return-v", "danro"]
+          "example": "友達は家に帰るなり、暖炉の前にすわりました",
+          "words": ["friend", "house", "return-v", "danro", "before-n"]
         },
         {
           "key": "s3-write-2",
@@ -298,8 +298,8 @@
               "en": "festival eve"
             },
             {
-              "id": "kalender bulan lama",
-              "en": "lunar calendar"
+              "id": "kristal es tanah",
+              "en": "frost column"
             }
           ],
           "answer": 0,
@@ -344,6 +344,9 @@
             "をとりました"
           ],
           "distractors": ["ひろせがわ"],
+          "alternatives": [
+            ["駅", "に", "着く", "なり、", "かぞく", "は", "宵祭り", "の", "写真", "をとりました"]
+          ],
           "key": "one-02-l06"
         },
         {
@@ -355,7 +358,7 @@
             "id": "Baru saja matahari terbit, embun beku pun mencair.",
             "en": "Hardly had the sun risen when the frost melted."
           },
-          "before": "太陽がでたかでない",
+          "before": "太陽が出たか出ない",
           "after": "、霜がとけました",
           "choices": ["かのうちに", "とおりに", "ついでに"],
           "answer": 0,
@@ -369,7 +372,7 @@
             "id": "kalender Masehi",
             "en": "Western calendar"
           },
-          "choices": ["西暦", "宵祭り", "きゅうれき"],
+          "choices": ["西暦", "宵祭り", "霜柱"],
           "answer": 0,
           "key": "one-04-l04"
         },
@@ -382,8 +385,8 @@
             "id": "Belum sempat buka jendela penuh, embun beku tampak.",
             "en": "Hardly had I opened the window when frost showed."
           },
-          "tokens": ["窓", "をあけたかあけないかのうちに、", "霜", "がみえました"],
-          "distractors": ["ひろせがわ"],
+          "tokens": ["窓", "を開けたか開けないかのうちに、", "霜", "が見えました"],
+          "distractors": ["宵祭り"],
           "key": "one-12-l06"
         },
         {
@@ -395,7 +398,7 @@
             "id": "Baru saja salju turun, langsung cair kena mentari.",
             "en": "As soon as snow falls, sunlight melts it away."
           },
-          "before": "雪はふった",
+          "before": "雪は降った",
           "after": "、太陽の光でとけます",
           "choices": ["そばから", "とおりに", "ついでに"],
           "answer": 0,
@@ -482,14 +485,28 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "house", "return-v", "danro"],
+          "words": ["friend", "house", "return-v", "danro", "before-n"],
           "trains": "nari-sugu",
           "meaning": {
-            "id": "Begitu pulang ke rumah, teman langsung duduk di perapian.",
+            "id": "Begitu sampai rumah, teman langsung duduk di depan perapian.",
             "en": "The instant my friend got home, he sat by the fire."
           },
-          "tokens": ["友達", "は", "家", "に", "帰る", "なり、", "暖炉", "のまえにすわりました"],
-          "distractors": ["青葉山"],
+          "tokens": [
+            "友達",
+            "は",
+            "家",
+            "に",
+            "帰る",
+            "なり、",
+            "暖炉",
+            "の",
+            "前に",
+            "すわりました"
+          ],
+          "distractors": ["瞬き"],
+          "alternatives": [
+            ["家", "に", "帰る", "なり、", "友達", "は", "暖炉", "の", "前に", "すわりました"]
+          ],
           "key": "one-29-l06"
         },
         {
@@ -513,7 +530,7 @@
             "id": "Baru saja matahari terbit, embun beku pun mencair.",
             "en": "Hardly had the sun risen when the frost melted."
           },
-          "tokens": ["太陽", "がでたかでないかのうちに、", "霜", "がとけました"],
+          "tokens": ["太陽", "が出たか出ないかのうちに、", "霜", "がとけました"],
           "distractors": ["瞬き"],
           "key": "one-31-l06"
         },
@@ -532,17 +549,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "house", "return-v", "danro"],
+          "words": ["friend", "house", "return-v", "danro", "before-n"],
           "trains": "nari-sugu",
-          "jp": "友達は家に帰るなり、暖炉のまえにすわりました",
+          "jp": "友達は家に帰るなり、暖炉の前にすわりました",
           "meaning": {
-            "id": "Begitu pulang ke rumah, teman langsung duduk di perapian.",
+            "id": "Begitu sampai rumah, teman langsung duduk di depan perapian.",
             "en": "The instant my friend got home, he sat by the fire."
           },
           "decoys": [
             {
-              "id": "Gunung Aoba",
-              "en": "Mt. Aoba"
+              "id": "kedipan mata",
+              "en": "blink, twinkle"
             }
           ],
           "key": "one-30-l06j"
@@ -639,8 +656,8 @@
             "id": "Baru saja salju turun, langsung cair kena mentari.",
             "en": "As soon as snow falls, sunlight melts it away."
           },
-          "tokens": ["雪", "はふったそばから、", "太陽", "の", "光", "でとけます"],
-          "distractors": ["春嵐"],
+          "tokens": ["雪", "は降ったそばから、", "太陽", "の", "光", "でとけます"],
+          "distractors": ["山陰"],
           "key": "one-60-l06"
         },
         {
@@ -704,8 +721,8 @@
           "words": ["hatsushimo", "morning-t", "wind"],
           "trains": "soba-kara",
           "meaning": {
-            "id": "Baru saja embun beku turun, langsung hilang ditiup.",
-            "en": "Right after first frost forms, wind melts it."
+            "id": "Embun beku pertama baru turun, langsung hilang kena angin pagi.",
+            "en": "Right after first frost forms, the morning wind melts it."
           },
           "tokens": ["初霜", "はおりたそばから、", "朝", "の", "風", "できえます"],
           "distractors": ["西暦"],
@@ -731,15 +748,15 @@
           "type": "L06",
           "words": ["rain", "sky", "niji"],
           "trains": "ka-nai-ka",
-          "jp": "雨がやんだかやまないかのうちに、空に虹がでました",
+          "jp": "雨がやんだかやまないかのうちに、空に虹が出ました",
           "meaning": {
             "id": "Baru saja hujan berhenti, pelangi muncul di langit.",
             "en": "Hardly had the rain stopped when a rainbow shone."
           },
           "decoys": [
             {
-              "id": "kalender Masehi",
-              "en": "Western calendar"
+              "id": "angin dingin awal musim",
+              "en": "cold wintry wind"
             }
           ],
           "key": "one-63-l06j"
@@ -747,12 +764,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yoizora"],
+          "words": ["hikage"],
           "meaning": {
-            "id": "langit senja awal malam",
-            "en": "early evening sky"
+            "id": "tempat teduh, bayangan",
+            "en": "shade, shady spot"
           },
-          "choices": ["宵空", "春嵐", "今宵"],
+          "choices": ["日陰", "山陰", "木枯らし"],
           "answer": 0,
           "key": "one-82-l04"
         }
@@ -773,10 +790,10 @@
               "examples": [
                 {
                   "pattern": "nari-sugu",
-                  "words": ["friend", "house", "return-v", "danro"],
-                  "jp": "友達は家に帰るなり、暖炉のまえにすわりました",
+                  "words": ["friend", "house", "return-v", "danro", "before-n"],
+                  "jp": "友達は家に帰るなり、暖炉の前にすわりました",
                   "meaning": {
-                    "id": "Begitu pulang ke rumah, teman langsung duduk di perapian.",
+                    "id": "Begitu sampai rumah, teman langsung duduk di depan perapian.",
                     "en": "The instant my friend got home, he sat by the fire."
                   }
                 },
@@ -890,7 +907,7 @@
             {
               "pattern": "ni-sokushite",
               "words": ["old", "kiroku", "shutsujin", "hata"],
-              "jp": "古い記録にそくして、出陣の旗をつくりました",
+              "jp": "古い記録にそくして、出陣の旗を作りました",
               "meaning": {
                 "id": "Berdasarkan catatan lama, panji pasukan dibuat ulang.",
                 "en": "Based on old records, we remade the battle flag."
@@ -927,9 +944,9 @@
             "en": "Say: based on old records, we remade the battle flag."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:きろく|記録)にそくして(?:しゅつじん|出陣)の(?:はた|旗)をつくりました$"
+            "^(?:ふるい|古い)(?:きろく|記録)にそくして(?:しゅつじん|出陣)の(?:はた|旗)を(?:作りました|つくりました)$"
           ],
-          "example": "古い記録にそくして、出陣の旗をつくりました",
+          "example": "古い記録にそくして、出陣の旗を作りました",
           "words": ["old", "kiroku", "shutsujin", "hata"]
         },
         {
@@ -1065,8 +1082,8 @@
             "id": "Baru saja hujan berhenti, pelangi muncul di langit.",
             "en": "Hardly had the rain stopped when a rainbow shone."
           },
-          "tokens": ["雨", "がやんだかやまないかのうちに、", "空", "に", "虹", "がでました"],
-          "distractors": ["旗"],
+          "tokens": ["雨", "がやんだかやまないかのうちに、", "空", "に", "虹", "が出ました"],
+          "distractors": ["西暦"],
           "key": "two-117-l06"
         },
         {
@@ -1124,8 +1141,8 @@
             "id": "Baru saja hafal istilah kalender lama, langsung lupa.",
             "en": "Right after I learn lunar terms, I forget them."
           },
-          "tokens": ["きゅうれき", "の", "言葉", "はおぼえたそばから、わすれてしまいます"],
-          "distractors": ["刀"],
+          "tokens": ["きゅうれき", "の", "言葉", "は覚えたそばから、忘れてしまいます"],
+          "distractors": ["瞬き"],
           "key": "two-121-l06"
         },
         {
@@ -1258,15 +1275,15 @@
           "type": "L06",
           "words": ["kyuureki", "word-n"],
           "trains": "soba-kara",
-          "jp": "きゅうれきの言葉はおぼえたそばから、わすれてしまいます",
+          "jp": "きゅうれきの言葉は覚えたそばから、忘れてしまいます",
           "meaning": {
             "id": "Baru saja hafal istilah kalender lama, langsung lupa.",
             "en": "Right after I learn lunar terms, I forget them."
           },
           "decoys": [
             {
-              "id": "pedang Jepang",
-              "en": "Japanese sword, katana"
+              "id": "anak panah",
+              "en": "arrow"
             }
           ],
           "key": "two-152-l06j"
@@ -1293,7 +1310,7 @@
             "en": "Based on old records, we remade the battle flag."
           },
           "before": "古い記録",
-          "after": "、出陣の旗をつくりました",
+          "after": "、出陣の旗を作りました",
           "choices": ["にそくして", "にとって", "にかわって"],
           "answer": 0,
           "key": "two-160-l09"
@@ -1323,20 +1340,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yoizora"],
-          "jp": "宵空",
+          "words": ["hikage"],
+          "jp": "日陰",
           "choices": [
             {
-              "id": "langit senja awal malam",
-              "en": "early evening sky"
+              "id": "tempat teduh, bayangan",
+              "en": "shade, shady spot"
             },
             {
-              "id": "badai musim semi",
-              "en": "spring storm"
+              "id": "prajurit, tentara",
+              "en": "soldier"
             },
             {
-              "id": "malam ini (puitis)",
-              "en": "this evening, tonight"
+              "id": "anak panah",
+              "en": "arrow"
             }
           ],
           "answer": 0,
@@ -1345,12 +1362,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hikage"],
+          "words": ["shunkan"],
           "meaning": {
-            "id": "tempat teduh, bayangan",
-            "en": "shade, shady spot"
+            "id": "momen, sekejap",
+            "en": "moment, instant"
           },
-          "choices": ["日陰", "兵士", "矢"],
+          "choices": ["瞬間", "兵士", "刀"],
           "answer": 0,
           "key": "two-191-l04"
         },
@@ -1502,7 +1519,7 @@
                 {
                   "pattern": "ni-sokushite",
                   "words": ["old", "kiroku", "shutsujin", "hata"],
-                  "jp": "古い記録にそくして、出陣の旗をつくりました",
+                  "jp": "古い記録にそくして、出陣の旗を作りました",
                   "meaning": {
                     "id": "Berdasarkan catatan lama, panji pasukan dibuat ulang.",
                     "en": "Based on old records, we remade the battle flag."
@@ -1668,12 +1685,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shunkan"],
+          "words": ["hatsushimo"],
           "meaning": {
-            "id": "momen, sekejap",
-            "en": "moment, instant"
+            "id": "embun beku pertama",
+            "en": "first frost of season"
           },
-          "choices": ["瞬間", "兵士", "刀"],
+          "choices": ["初霜", "兵士", "矢"],
           "answer": 0,
           "key": "three-232-l04"
         },
@@ -1686,8 +1703,8 @@
             "id": "Berdasarkan catatan lama, panji pasukan dibuat ulang.",
             "en": "Based on old records, we remade the battle flag."
           },
-          "tokens": ["古い", "記録", "にそくして、", "出陣", "の", "旗", "をつくりました"],
-          "distractors": ["瞬き"],
+          "tokens": ["古い", "記録", "にそくして、", "出陣", "の", "旗", "を作りました"],
+          "distractors": ["春嵐"],
           "key": "three-215-l06"
         },
         {
@@ -1701,37 +1718,38 @@
           },
           "tokens": ["遊覧船", "は", "安全", "なので、", "心配", "するにあたりません"],
           "distractors": ["宵祭り"],
+          "alternatives": [["安全", "なので、", "遊覧船", "は", "心配", "するにあたりません"]],
           "key": "three-224-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hatsushimo"],
+          "words": ["shimobashira"],
           "meaning": {
-            "id": "embun beku pertama",
-            "en": "first frost of season"
+            "id": "kristal es tanah",
+            "en": "frost column"
           },
-          "choices": ["初霜", "兵士", "矢"],
+          "choices": ["霜柱", "兵士", "旗"],
           "answer": 0,
           "key": "three-248-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hikage"],
-          "jp": "日陰",
+          "words": ["shunkan"],
+          "jp": "瞬間",
           "choices": [
             {
-              "id": "tempat teduh, bayangan",
-              "en": "shade, shady spot"
+              "id": "momen, sekejap",
+              "en": "moment, instant"
             },
             {
               "id": "prajurit, tentara",
               "en": "soldier"
             },
             {
-              "id": "anak panah",
-              "en": "arrow"
+              "id": "pedang Jepang",
+              "en": "Japanese sword, katana"
             }
           ],
           "answer": 0,
@@ -1748,17 +1766,18 @@
           },
           "tokens": ["内海", "の", "波", "は", "小島", "とあいまって", "きれい", "です"],
           "distractors": ["宵祭り"],
+          "alternatives": [["小島", "とあいまって", "内海", "の", "波", "は", "きれい", "です"]],
           "key": "three-235-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shimobashira"],
+          "words": ["kyuureki"],
           "meaning": {
-            "id": "kristal es tanah",
-            "en": "frost column"
+            "id": "kalender bulan lama",
+            "en": "lunar calendar"
           },
-          "choices": ["霜柱", "兵士", "旗"],
+          "choices": ["きゅうれき", "兵士", "出陣"],
           "answer": 0,
           "key": "three-250-l04"
         },
@@ -1767,15 +1786,15 @@
           "type": "L06",
           "words": ["old", "kiroku", "shutsujin", "hata"],
           "trains": "ni-sokushite",
-          "jp": "古い記録にそくして、出陣の旗をつくりました",
+          "jp": "古い記録にそくして、出陣の旗を作りました",
           "meaning": {
             "id": "Berdasarkan catatan lama, panji pasukan dibuat ulang.",
             "en": "Based on old records, we remade the battle flag."
           },
           "decoys": [
             {
-              "id": "kedipan mata",
-              "en": "blink, twinkle"
+              "id": "badai musim semi",
+              "en": "spring storm"
             }
           ],
           "key": "three-236-l06j"
@@ -1811,17 +1830,20 @@
             "です"
           ],
           "distractors": ["西暦"],
+          "alternatives": [
+            ["塩", "の", "味", "とあいまって", "焼きのり", "の", "香り", "は", "おいしい", "です"]
+          ],
           "key": "three-237-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kyuureki"],
+          "words": ["kokage"],
           "meaning": {
-            "id": "kalender bulan lama",
-            "en": "lunar calendar"
+            "id": "teduhan pohon",
+            "en": "shade of a tree"
           },
-          "choices": ["きゅうれき", "兵士", "出陣"],
+          "choices": ["木陰", "兵士", "刀"],
           "answer": 0,
           "key": "three-252-l04"
         },
@@ -1847,6 +1869,9 @@
             "です"
           ],
           "distractors": ["木枯らし"],
+          "alternatives": [
+            ["松島", "の", "海", "とあいまって", "朝", "の", "光", "は", "すばらしい", "です"]
+          ],
           "key": "three-238-l06"
         },
         {
@@ -1880,104 +1905,9 @@
             "id": "Memakai arang kayu berarti aromanya jadi harum.",
             "en": "Using wood charcoal means the aroma turns rich."
           },
-          "tokens": ["木炭", "をつかうということは、", "香り", "がよくなるのですね"],
-          "distractors": ["春嵐"],
-          "key": "three-273-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yoizora"],
-          "jp": "宵空",
-          "choices": [
-            {
-              "id": "langit senja awal malam",
-              "en": "early evening sky"
-            },
-            {
-              "id": "badai musim semi",
-              "en": "spring storm"
-            },
-            {
-              "id": "malam ini (puitis)",
-              "en": "this evening, tonight"
-            }
-          ],
-          "answer": 0,
-          "key": "three-286-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["danro", "fire-n", "today", "cold-weather"],
-          "trains": "to-iu-koto-wa",
-          "meaning": {
-            "id": "Ada api di perapian berarti hari ini terasa dingin.",
-            "en": "A fire in the hearth means today is quite cold."
-          },
-          "tokens": ["暖炉", "に", "火", "があるということは、", "今日", "は", "寒い", "ですね"],
-          "distractors": ["木枯らし"],
-          "key": "three-274-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kokage"],
-          "meaning": {
-            "id": "teduhan pohon",
-            "en": "shade of a tree"
-          },
-          "choices": ["木陰", "兵士", "刀"],
-          "answer": 0,
-          "key": "three-287-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["harou", "boat", "matsushima"],
-          "trains": "wo-monotomosezu",
-          "meaning": {
-            "id": "Tanpa gentar ombak besar, kapal melaju ke Matsushima.",
-            "en": "Undaunted by high swells, the boat nears Matsushima."
-          },
-          "tokens": ["波浪", "をものともせず、", "船", "は", "松島", "へすすみます"],
-          "distractors": ["宵祭り"],
-          "key": "three-275-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shunkan"],
-          "jp": "瞬間",
-          "choices": [
-            {
-              "id": "momen, sekejap",
-              "en": "moment, instant"
-            },
-            {
-              "id": "prajurit, tentara",
-              "en": "soldier"
-            },
-            {
-              "id": "pedang Jepang",
-              "en": "Japanese sword, katana"
-            }
-          ],
-          "answer": 0,
-          "key": "three-288-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["arashi", "old", "tree", "island"],
-          "trains": "wo-monotomosezu",
-          "meaning": {
-            "id": "Tanpa gentar badai, pohon tua berdiri di pulau itu.",
-            "en": "Undaunted by storms, the old tree stands on the isle."
-          },
-          "tokens": ["嵐", "をものともせず、", "古い", "木", "は", "島", "にたっています"],
+          "tokens": ["木炭", "を使うということは、", "香り", "がよくなるのですね"],
           "distractors": ["西暦"],
-          "key": "three-276-l06"
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
@@ -1999,7 +1929,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-290-l03"
+          "key": "three-286-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["danro", "fire-n", "today", "cold-weather"],
+          "trains": "to-iu-koto-wa",
+          "meaning": {
+            "id": "Ada api di perapian berarti hari ini terasa dingin.",
+            "en": "A fire in the hearth means today is quite cold."
+          },
+          "tokens": ["暖炉", "に", "火", "があるということは、", "今日", "は", "寒い", "ですね"],
+          "distractors": ["木枯らし"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
@@ -2011,7 +1954,21 @@
           },
           "choices": ["一瞬", "兵士", "刀"],
           "answer": 0,
-          "key": "three-291-l04"
+          "key": "three-287-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["harou", "boat", "matsushima"],
+          "trains": "wo-monotomosezu",
+          "meaning": {
+            "id": "Tanpa gentar ombak besar, kapal melaju ke Matsushima.",
+            "en": "Undaunted by high swells, the boat nears Matsushima."
+          },
+          "tokens": ["波浪", "をものともせず、", "船", "は", "松島", "へすすみます"],
+          "distractors": ["宵祭り"],
+          "alternatives": [["船", "は", "波浪", "をものともせず、", "松島", "へすすみます"]],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
@@ -2033,7 +1990,21 @@
             }
           ],
           "answer": 0,
-          "key": "three-292-l02"
+          "key": "three-288-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["arashi", "old", "tree", "island"],
+          "trains": "wo-monotomosezu",
+          "meaning": {
+            "id": "Tanpa gentar badai, pohon tua berdiri di pulau itu.",
+            "en": "Undaunted by storms, the old tree stands on the isle."
+          },
+          "tokens": ["嵐", "をものともせず、", "古い", "木", "は", "島", "に立っています"],
+          "distractors": ["春嵐"],
+          "alternatives": [["古い", "木", "は", "嵐", "をものともせず、", "島", "に立っています"]],
+          "key": "three-276-l06"
         },
         {
           "kind": "drill",
@@ -2055,7 +2026,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-294-l03"
+          "key": "three-290-l03"
         },
         {
           "kind": "drill",
@@ -2066,6 +2037,62 @@
             "en": "rainbow-colored"
           },
           "choices": ["虹色", "兵士", "弓"],
+          "answer": 0,
+          "key": "three-291-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shimobashira"],
+          "jp": "霜柱",
+          "choices": [
+            {
+              "id": "kristal es tanah",
+              "en": "frost column"
+            },
+            {
+              "id": "prajurit, tentara",
+              "en": "soldier"
+            },
+            {
+              "id": "bendera, panji",
+              "en": "flag, banner"
+            }
+          ],
+          "answer": 0,
+          "key": "three-292-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hatsushimo"],
+          "jp": "初霜",
+          "choices": [
+            {
+              "id": "embun beku pertama",
+              "en": "first frost of season"
+            },
+            {
+              "id": "prajurit, tentara",
+              "en": "soldier"
+            },
+            {
+              "id": "anak panah",
+              "en": "arrow"
+            }
+          ],
+          "answer": 0,
+          "key": "three-294-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kokuhou"],
+          "meaning": {
+            "id": "pusaka nasional",
+            "en": "national treasure"
+          },
+          "choices": ["国宝", "兵士", "出陣"],
           "answer": 0,
           "key": "three-295-l04"
         }
@@ -2152,14 +2179,14 @@
           "kind": "write",
           "target": "nari-sugu",
           "prompt": {
-            "id": "Katakan: begitu pulang ke rumah, teman langsung duduk di perapian.",
+            "id": "Katakan: begitu sampai rumah, teman langsung duduk di depan perapian.",
             "en": "Say: the instant my friend got home, he sat by the fire."
           },
           "accept": [
-            "^(?:ともだち|友だち|友達)は(?:いえ|家)に(?:かえる|帰る)なり(?:だんろ|暖炉)のまえにすわりました$"
+            "^(?:ともだち|友だち|友達)は(?:いえ|家)に(?:かえる|帰る)なり(?:だんろ|暖炉)の(?:まえに|前に)すわりました$"
           ],
-          "example": "友達は家に帰るなり、暖炉のまえにすわりました",
-          "words": ["friend", "house", "return-v", "danro"]
+          "example": "友達は家に帰るなり、暖炉の前にすわりました",
+          "words": ["friend", "house", "return-v", "danro", "before-n"]
         },
         {
           "key": "s4-write-b",
@@ -2198,15 +2225,15 @@
             "en": "Say: based on old records, we remade the battle flag."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:きろく|記録)にそくして(?:しゅつじん|出陣)の(?:はた|旗)をつくりました$"
+            "^(?:ふるい|古い)(?:きろく|記録)にそくして(?:しゅつじん|出陣)の(?:はた|旗)を(?:作りました|つくりました)$"
           ],
-          "example": "古い記録にそくして、出陣の旗をつくりました",
+          "example": "古い記録にそくして、出陣の旗を作りました",
           "words": ["old", "kiroku", "shutsujin", "hata"]
         },
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["ya-arrow", "hata", "shutsujin", "heishi"]
+          "words": ["seireki", "mabataki", "haruarashi", "kogarashi"]
         },
         {
           "kind": "drill",
@@ -2220,53 +2247,6 @@
           "tokens": ["薄味", "にするということは、", "ざいりょう", "の", "味", "をいかすことです"],
           "distractors": ["瞬き"],
           "key": "four-329-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shimobashira"],
-          "jp": "霜柱",
-          "choices": [
-            {
-              "id": "kristal es tanah",
-              "en": "frost column"
-            },
-            {
-              "id": "prajurit, tentara",
-              "en": "soldier"
-            },
-            {
-              "id": "bendera, panji",
-              "en": "flag, banner"
-            }
-          ],
-          "answer": 0,
-          "key": "four-331-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koyoi"],
-          "meaning": {
-            "id": "malam ini (puitis)",
-            "en": "this evening, tonight"
-          },
-          "choices": ["今宵", "春嵐", "宵空"],
-          "answer": 0,
-          "key": "four-349-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["strong-a", "wind", "bird", "sea"],
-          "trains": "wo-monotomosezu",
-          "meaning": {
-            "id": "Tanpa gentar angin kencang, burung terbang di laut.",
-            "en": "Undaunted by strong winds, birds fly over the sea."
-          },
-          "tokens": ["強い", "風", "をものともせず、", "鳥", "は", "海", "をとびます"],
-          "distractors": ["木枯らし"],
-          "key": "four-332-l06"
         },
         {
           "kind": "drill",
@@ -2288,54 +2268,55 @@
             }
           ],
           "answer": 0,
-          "key": "four-334-l02"
+          "key": "four-331-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["hatsushimo"],
-          "jp": "初霜",
+          "type": "L04",
+          "words": ["tama-gem"],
+          "meaning": {
+            "id": "permata, butiran bulat",
+            "en": "jewel, orb, bead"
+          },
+          "choices": ["玉", "兵士", "出陣"],
+          "answer": 0,
+          "key": "four-349-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["strong-a", "wind", "bird", "sea"],
+          "trains": "wo-monotomosezu",
+          "meaning": {
+            "id": "Tanpa gentar angin kencang, burung terbang di laut.",
+            "en": "Undaunted by strong winds, birds fly over the sea."
+          },
+          "tokens": ["強い", "風", "をものともせず、", "鳥", "は", "海", "をとびます"],
+          "distractors": ["木枯らし"],
+          "alternatives": [["鳥", "は", "強い", "風", "をものともせず、", "海", "をとびます"]],
+          "key": "four-332-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kokage"],
+          "jp": "木陰",
           "choices": [
             {
-              "id": "embun beku pertama",
-              "en": "first frost of season"
+              "id": "teduhan pohon",
+              "en": "shade of a tree"
             },
             {
               "id": "prajurit, tentara",
               "en": "soldier"
             },
             {
-              "id": "anak panah",
-              "en": "arrow"
+              "id": "pedang Jepang",
+              "en": "Japanese sword, katana"
             }
           ],
           "answer": 0,
-          "key": "four-330-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gyutan", "sendai", "famous", "food"],
-          "trains": "to-ittemo-ii",
-          "meaning": {
-            "id": "Gyutan boleh dibilang makanan terkenal di Sendai.",
-            "en": "You could say gyutan is a famed Sendai dish."
-          },
-          "tokens": ["牛たん", "は", "仙台", "の", "有名", "な", "食べ物", "といってもいいです"],
-          "distractors": ["春嵐"],
-          "key": "four-352-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kokuhou"],
-          "meaning": {
-            "id": "pusaka nasional",
-            "en": "national treasure"
-          },
-          "choices": ["国宝", "兵士", "出陣"],
-          "answer": 0,
-          "key": "four-353-l04"
+          "key": "four-334-l02"
         },
         {
           "kind": "drill",
@@ -2357,17 +2338,64 @@
             }
           ],
           "answer": 0,
+          "key": "four-330-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gyutan", "sendai", "famous", "food"],
+          "trains": "to-ittemo-ii",
+          "meaning": {
+            "id": "Gyutan boleh dibilang makanan terkenal di Sendai.",
+            "en": "You could say gyutan is a famed Sendai dish."
+          },
+          "tokens": ["牛たん", "は", "仙台", "の", "有名", "な", "食べ物", "といってもいいです"],
+          "distractors": ["春嵐"],
+          "key": "four-352-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shiogama"],
+          "meaning": {
+            "id": "Shiogama",
+            "en": "Shiogama"
+          },
+          "choices": ["しおがま", "みやぎ", "青葉山"],
+          "answer": 0,
+          "key": "four-353-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kyuureki"],
+          "jp": "きゅうれき",
+          "choices": [
+            {
+              "id": "kalender bulan lama",
+              "en": "lunar calendar"
+            },
+            {
+              "id": "prajurit, tentara",
+              "en": "soldier"
+            },
+            {
+              "id": "keberangkatan ke medan",
+              "en": "departure for battle"
+            }
+          ],
+          "answer": 0,
           "key": "four-375-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kokage"],
-          "jp": "木陰",
+          "words": ["isshun"],
+          "jp": "一瞬",
           "choices": [
             {
-              "id": "teduhan pohon",
-              "en": "shade of a tree"
+              "id": "sekejap mata",
+              "en": "a split second"
             },
             {
               "id": "prajurit, tentara",
@@ -2390,19 +2418,19 @@
             "id": "Gyutan panggang arang boleh dibilang bercita rasa khas.",
             "en": "Charcoal-grilled gyutan has a special taste."
           },
-          "tokens": ["炭火", "でやく", "牛たん", "は", "特別", "な", "味", "といってもいいです"],
-          "distractors": ["木枯らし"],
+          "tokens": ["炭火", "で焼く", "牛たん", "は", "特別", "な", "味", "といってもいいです"],
+          "distractors": ["宵祭り"],
           "key": "four-354-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tama-gem"],
+          "words": ["yuuransen"],
           "meaning": {
-            "id": "permata, butiran bulat",
-            "en": "jewel, orb, bead"
+            "id": "kapal wisata",
+            "en": "sightseeing boat"
           },
-          "choices": ["玉", "兵士", "出陣"],
+          "choices": ["遊覧船", "兵士", "刀"],
           "answer": 0,
           "key": "four-355-l04"
         },
@@ -2418,20 +2446,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyuureki"],
-          "jp": "きゅうれき",
+          "words": ["kokage"],
+          "jp": "木陰",
           "choices": [
             {
-              "id": "kalender bulan lama",
-              "en": "lunar calendar"
+              "id": "teduhan pohon",
+              "en": "shade of a tree"
             },
             {
               "id": "prajurit, tentara",
               "en": "soldier"
             },
             {
-              "id": "keberangkatan ke medan",
-              "en": "departure for battle"
+              "id": "pedang Jepang",
+              "en": "Japanese sword, katana"
             }
           ],
           "answer": 0,
@@ -2453,32 +2481,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shiogama"],
+          "words": ["chinmi"],
           "meaning": {
-            "id": "Shiogama",
-            "en": "Shiogama"
+            "id": "hidangan langka",
+            "en": "rare delicacy"
           },
-          "choices": ["しおがま", "兵士", "矢"],
+          "choices": ["珍味", "兵士", "矢"],
           "answer": 0,
           "key": "four-357-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["isshun"],
-          "jp": "一瞬",
+          "words": ["nijiiro"],
+          "jp": "虹色",
           "choices": [
             {
-              "id": "sekejap mata",
-              "en": "a split second"
+              "id": "warna pelangi",
+              "en": "rainbow-colored"
             },
             {
               "id": "prajurit, tentara",
               "en": "soldier"
             },
             {
-              "id": "pedang Jepang",
-              "en": "Japanese sword, katana"
+              "id": "busur panah",
+              "en": "bow"
             }
           ],
           "answer": 0,
@@ -2487,12 +2515,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kokage"],
-          "jp": "木陰",
+          "words": ["isshun"],
+          "jp": "一瞬",
           "choices": [
             {
-              "id": "teduhan pohon",
-              "en": "shade of a tree"
+              "id": "sekejap mata",
+              "en": "a split second"
             },
             {
               "id": "prajurit, tentara",
@@ -2574,9 +2602,9 @@
             "en": "Say: based on old records, we remade the battle flag."
           },
           "accept": [
-            "^(?:ふるい|古い)(?:きろく|記録)にそくして(?:しゅつじん|出陣)の(?:はた|旗)をつくりました$"
+            "^(?:ふるい|古い)(?:きろく|記録)にそくして(?:しゅつじん|出陣)の(?:はた|旗)を(?:作りました|つくりました)$"
           ],
-          "example": "古い記録にそくして、出陣の旗をつくりました",
+          "example": "古い記録にそくして、出陣の旗を作りました",
           "words": ["old", "kiroku", "shutsujin", "hata"]
         },
         {
@@ -2609,40 +2637,6 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["isshun"],
-          "jp": "一瞬",
-          "choices": [
-            {
-              "id": "sekejap mata",
-              "en": "a split second"
-            },
-            {
-              "id": "prajurit, tentara",
-              "en": "soldier"
-            },
-            {
-              "id": "pedang Jepang",
-              "en": "Japanese sword, katana"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-406-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yuuransen"],
-          "meaning": {
-            "id": "kapal wisata",
-            "en": "sightseeing boat"
-          },
-          "choices": ["遊覧船", "兵士", "刀"],
-          "answer": 0,
-          "key": "palm-407-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["nijiiro"],
           "jp": "虹色",
           "choices": [
@@ -2657,6 +2651,40 @@
             {
               "id": "busur panah",
               "en": "bow"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-406-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tooasa"],
+          "meaning": {
+            "id": "pantai landai dangkal",
+            "en": "gently shelving shoal"
+          },
+          "choices": ["遠浅", "兵士", "弓"],
+          "answer": 0,
+          "key": "palm-407-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kokuhou"],
+          "jp": "国宝",
+          "choices": [
+            {
+              "id": "pusaka nasional",
+              "en": "national treasure"
+            },
+            {
+              "id": "prajurit, tentara",
+              "en": "soldier"
+            },
+            {
+              "id": "keberangkatan ke medan",
+              "en": "departure for battle"
             }
           ],
           "answer": 0,
@@ -2687,20 +2715,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nijiiro"],
-          "jp": "虹色",
+          "words": ["kokuhou"],
+          "jp": "国宝",
           "choices": [
             {
-              "id": "warna pelangi",
-              "en": "rainbow-colored"
+              "id": "pusaka nasional",
+              "en": "national treasure"
             },
             {
               "id": "prajurit, tentara",
               "en": "soldier"
             },
             {
-              "id": "busur panah",
-              "en": "bow"
+              "id": "keberangkatan ke medan",
+              "en": "departure for battle"
             }
           ],
           "answer": 0,
@@ -2709,12 +2737,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chinmi"],
+          "words": ["yakinori"],
           "meaning": {
-            "id": "hidangan laut langka",
-            "en": "rare delicacy"
+            "id": "rumput laut panggang",
+            "en": "roasted seaweed, nori"
           },
-          "choices": ["珍味", "兵士", "矢"],
+          "choices": ["焼きのり", "兵士", "刀"],
           "answer": 0,
           "key": "palm-412-l04"
         },
@@ -2793,14 +2821,14 @@
           "kind": "write",
           "target": "nari-sugu",
           "prompt": {
-            "id": "Katakan: begitu pulang ke rumah, teman langsung duduk di perapian.",
+            "id": "Katakan: begitu sampai rumah, teman langsung duduk di depan perapian.",
             "en": "Say: the instant my friend got home, he sat by the fire."
           },
           "accept": [
-            "^(?:ともだち|友だち|友達)は(?:いえ|家)に(?:かえる|帰る)なり(?:だんろ|暖炉)のまえにすわりました$"
+            "^(?:ともだち|友だち|友達)は(?:いえ|家)に(?:かえる|帰る)なり(?:だんろ|暖炉)の(?:まえに|前に)すわりました$"
           ],
-          "example": "友達は家に帰るなり、暖炉のまえにすわりました",
-          "words": ["friend", "house", "return-v", "danro"]
+          "example": "友達は家に帰るなり、暖炉の前にすわりました",
+          "words": ["friend", "house", "return-v", "danro", "before-n"]
         },
         {
           "key": "rev-write-b2",
@@ -2834,32 +2862,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tooasa"],
+          "words": ["uchiumi"],
           "meaning": {
-            "id": "pantai landai dangkal",
-            "en": "gently shelving shoal"
+            "id": "laut pedalaman, teluk",
+            "en": "inland sea"
           },
-          "choices": ["遠浅", "兵士", "弓"],
+          "choices": ["内海", "兵士", "弓"],
           "answer": 0,
           "key": "review-432-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["koyoi"],
-          "jp": "今宵",
+          "words": ["shiogama"],
+          "jp": "しおがま",
           "choices": [
             {
-              "id": "malam ini (puitis)",
-              "en": "this evening, tonight"
+              "id": "Shiogama",
+              "en": "Shiogama"
             },
             {
-              "id": "badai musim semi",
-              "en": "spring storm"
+              "id": "Prefektur Miyagi",
+              "en": "Miyagi Prefecture"
             },
             {
-              "id": "langit senja awal malam",
-              "en": "early evening sky"
+              "id": "Gunung Aoba",
+              "en": "Mt. Aoba"
             }
           ],
           "answer": 0,
@@ -2881,32 +2909,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yakinori"],
+          "words": ["kojima"],
           "meaning": {
-            "id": "rumput laut panggang",
-            "en": "roasted seaweed, nori"
+            "id": "pulau kecil",
+            "en": "small islet"
           },
-          "choices": ["焼きのり", "兵士", "刀"],
+          "choices": ["小島", "兵士", "弓"],
           "answer": 0,
           "key": "review-436-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kokuhou"],
-          "jp": "国宝",
+          "words": ["yuuransen"],
+          "jp": "遊覧船",
           "choices": [
             {
-              "id": "pusaka nasional",
-              "en": "national treasure"
+              "id": "kapal wisata",
+              "en": "sightseeing boat"
             },
             {
               "id": "prajurit, tentara",
               "en": "soldier"
             },
             {
-              "id": "keberangkatan ke medan",
-              "en": "departure for battle"
+              "id": "pedang Jepang",
+              "en": "Japanese sword, katana"
             }
           ],
           "answer": 0,
@@ -2928,20 +2956,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koyoi"],
-          "jp": "今宵",
+          "words": ["tama-gem"],
+          "jp": "玉",
           "choices": [
             {
-              "id": "malam ini (puitis)",
-              "en": "this evening, tonight"
+              "id": "permata, butiran bulat",
+              "en": "jewel, orb, bead"
             },
             {
-              "id": "badai musim semi",
-              "en": "spring storm"
+              "id": "prajurit, tentara",
+              "en": "soldier"
             },
             {
-              "id": "langit senja awal malam",
-              "en": "early evening sky"
+              "id": "keberangkatan ke medan",
+              "en": "departure for battle"
             }
           ],
           "answer": 0,

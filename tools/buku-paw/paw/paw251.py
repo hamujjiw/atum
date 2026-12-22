@@ -25,16 +25,16 @@ BOOK = Book(
             'ni-hikitsuzuki',
             'Nにひきつづき: melanjutkan / menyusul N',
             'N + にひきつづき、 + acara / tindakan lanjutan',
-            examples=['去年にひきつづき、今年も和室でお茶をのみます', '屋根にひきつづき、ふすまとしょうじもあたらしくしました'],
+            examples=['去年にひきつづき、今年も和室でお茶を飲みます', '屋根にひきつづき、ふすまとしょうじも新しくしました'],
             body='Pola *にひきつづき* berarti *"melanjutkan N"* atau *"menyusul tepat setelah N"*. Maknanya dekat dengan *につづいて*, tetapi terasa lebih resmi dan rapi, sehingga sering dipakai dalam pengumuman, pemanduan pameran, atau laporan rutin tahunan.',
             tips=[
                 'Sering berpasangan dengan waktu berulang (去年 → 今年) atau rangkaian acara yang tanpa jeda panjang.',
                 'Karena bentuk にひきつづき bergaya resmi, hindari memakainya untuk obrolan santai sehari-hari.',
             ],
             exercise=[
-                fill('去年にひきつづき、今年も和室でお茶をのみます', 'にひきつづき', hint='melanjutkan'),
-                order('屋根にひきつづき、ふすまとしょうじもあたらしくしました', ['屋根にひきつづき、', 'ふすまと', 'しょうじも', 'あたらしくしました']),
-                write('Tulis: "Menyusul atap, fusuma dan shoji juga diperbarui."', '屋根にひきつづき、ふすまとしょうじもあたらしくしました'),
+                fill('去年にひきつづき、今年も和室でお茶を飲みます', 'にひきつづき', hint='melanjutkan'),
+                order('屋根にひきつづき、ふすまとしょうじも新しくしました', ['屋根にひきつづき、', 'ふすまと', 'しょうじも', '新しくしました']),
+                write('Tulis: "Menyusul atap, fusuma dan shoji juga diperbarui."', '屋根にひきつづき、ふすまとしょうじも新しくしました'),
             ],
         ),
         Pattern(
@@ -65,14 +65,14 @@ BOOK = Book(
         'title': 'Dari ruang teh menuju Gunung Zao',
         'intro': 'Usai menikmati teh di ruang washitsu yang baru direnovasi, Tanaka memandu Rina melihat pameran paviliun sambil membicarakan rencana kunjungan ke Gunung Zao.',
         'lines': [
-            ('Tanaka', '去年にひきつづき、今年も和室でお茶をのみます'),
-            ('Rina', '屋根にひきつづき、ふすまとしょうじもあたらしくしました'),
-            ('Tanaka', '広間にひきつづき、別棟の展示もあんないします'),
+            ('Tanaka', '去年にひきつづき、今年も和室でお茶を飲みます'),
+            ('Rina', '屋根にひきつづき、ふすまとしょうじも新しくしました'),
+            ('Tanaka', '広間にひきつづき、別棟の展示も案内します'),
             ('Rina', '仙台の旅行はおいしい食べ物とお土産にことかきません'),
             ('Tanaka', '蔵王の山はきれいな景色にことかきません'),
         ],
         'questions': [
-            ask('Bagian bangunan apa saja yang diperbarui setelah atap?', 'Fusuma dan shoji juga diperbarui (屋根にひきつづき、ふすまとしょうじもあたらしくしました).'),
+            ask('Bagian bangunan apa saja yang diperbarui setelah atap?', 'Fusuma dan shoji juga diperbarui (屋根にひきつづき、ふすまとしょうじも新しくしました).'),
             ask('Mengapa wisata Sendai dan Gunung Zao menarik menurut Rina dan Tanaka?', 'Sendai tak pernah kekurangan makanan enak dan suvenir, sedangkan Gunung Zao tak pernah kekurangan pemandangan indah.'),
         ],
     },
@@ -87,9 +87,9 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('去年にひきつづき、今年も和室でお茶をのみます'),
+        read('去年にひきつづき、今年も和室でお茶を飲みます'),
         read('蔵王の山はきれいな景色にことかきません'),
-        write('Tulis: "Hutan Zao tak pernah kurang tempat lihat sarang."', '蔵王の森は鳥の巣をみる場所にことかきません'),
+        write('Tulis: "Hutan Zao tak pernah kurang tempat lihat sarang."', '蔵王の森は鳥の巣を見る場所にことかきません'),
         kanji_write(('たな', '棚'), ('そで', '袖'), ('おび', '帯'), ('きぬいと', '絹糸'), ('け', '毛')),
     ],
     can=[

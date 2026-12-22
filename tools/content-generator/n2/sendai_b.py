@@ -33,7 +33,7 @@ def s9(kanji):
         W('koudo', 'こうど', 'tingkat kekerasan', 'hardness', '硬度'),
         W('kousen', 'こうせん', 'mata air mineral', 'mineral spring', '鉱泉'),
         W('yurumu', 'ゆるむ', 'mengendur', 'to loosen, slacken', '緩む'),
-        W('yurumeru', 'ゆるめる', 'melonggarkan', 'to loosen, ease', '緩める'),
+        W('yurumeru', 'ゆるめる', 'melonggarkan', 'to make looser, ease', '緩める'),
         W('yurui', 'ゆるい', 'longgar, kendur', 'loose, slack', '緩い'),
         W('kintou', 'きんとう', 'merata setara', 'equal, even', '均等'),
         W('kinitsu', 'きんいつ', 'seragam sama', 'uniform, flat', '均一'),
@@ -79,7 +79,7 @@ def s9(kanji):
           ['okuyuki', 'okufukai', 'chishitsu', 'chisou', 'shitsukan', 'kibori'], [
               ('{chishitsu}の{notebook}を{saigo}までよみかえします', 'Saya membaca ulang catatan geologi sampai akhir.', 'I reread the geology notebook to the end.'),
               ('{chisou}の{photo}を{minna}でみかえしました', 'Kami melihat kembali foto lapisan tanah bersama.', 'We looked back at the strata photos together.'),
-              ('{teacher}に{meaning-n}をもういちどききかえしました', 'Saya menanyakan kembali artinya kepada guru.', 'I asked the teacher the meaning once more.'),
+              ('{teacher}に{meaning-n}を{もう一度:もういちど}ききかえしました', 'Saya menanyakan kembali artinya kepada guru.', 'I asked the teacher the meaning once more.'),
               ('{old}{kibori}をみて、{rekishi}をおもいかえしました', 'Melihat ukiran kayu tua, saya mengenang sejarah.', 'Seeing old wood carvings, I recalled history.'),
               ('{shokunin}の{kibori}の{photo}をみかえします', 'Saya meninjau ulang foto ukiran kayu perajin.', 'I look back at photos of the wood carving.'),
           ])
@@ -103,7 +103,7 @@ def s10(kanji):
         W('gakuryoku', 'がくりょく', 'kemampuan akademik', 'academic ability', '学力'),
         W('doukyuusei', 'どうきゅうせい', 'teman sekelas', 'classmate', '同級生'),
         W('kihan', 'きはん', 'norma aturan', 'norm, standard', '規範'),
-        W('jiten', 'じてん', 'kamus referensi', 'dictionary', '辞典'),
+        W('jiten', 'じてん', 'kamus', 'dictionary', '辞典'),
         W('shutten', 'しゅってん', 'sumber rujukan', 'source, citation', '出典'),
         W('tensuu', 'てんすう', 'skor nilai', 'score, points', '点数'),
         W('manten', 'まんてん', 'nilai sempurna', 'full marks', '満点'),
@@ -116,7 +116,7 @@ def s10(kanji):
            'Use せいぜい before an amount to mean "at most / at best …"'),
           ('Paling banyak …', 'At most'),
           ['bai', 'nibai', 'bairitsu', 'ichioku', 'icchou', 'reiten', 'reido'], [
-              ('{this-year}の{bairitsu}はせいぜい{nibai}です', 'Rasio persaingan tahun ini paling banyak dua kali.', 'This year the ratio is at most twice as high.'),
+              ('{this-year}の{bairitsu}はせいぜい{nibai}です', 'Persaingan tahun ini paling ketat 2 banding 1.', 'This year the ratio is at most two to one.'),
               ('{benkyou}の{hours-time}はせいぜいにじかんです', 'Waktu belajarnya paling lama hanya dua jam.', 'Study time is at most two hours a day.'),
               ('{travel}の{hiyou}はせいぜいごせんえんです', 'Biaya perjalanannya paling banyak lima ribu yen.', 'The travel cost is five thousand yen at most.'),
               ('{today}の{kion}はせいぜい{reido}でしょう', 'Suhu hari ini paling tinggi mungkin nol derajat.', 'Today the temperature will be zero at most.'),
@@ -142,9 +142,9 @@ def s10(kanji):
            'Pair いかに with か to mean "how / to what extent …"'),
           ('Betapa / seberapa', 'How / to what degree'),
           ['doukyuusei', 'kihan', 'jiten', 'shutten', 'tensuu', 'manten', 'nyuushi'], [
-              ('{jiten}がいかに{convenient}かよくわかりました', 'Saya paham benar betapa praktisnya kamus itu.', 'I clearly realized how handy a dictionary is.'),
+              ('{jiten}がいかに{convenient}かよく{分かりました:わかりました}', 'Saya paham benar betapa praktisnya kamus itu.', 'I clearly realized how handy a dictionary is.'),
               ('{nyuushi}がいかに{difficult-a}か{senpai}にききました', 'Saya dengar dari senior betapa sulitnya ujian masuk.', 'I heard how tough the entrance exam is.'),
-              ('{every-day}の{doryoku}がいかに{taisetsu}かわかります', 'Saya mengerti betapa pentingnya usaha tiap hari.', 'I understand how vital daily effort is.'),
+              ('{every-day}の{doryoku}がいかに{taisetsu}か{分かります:わかります}', 'Saya mengerti betapa pentingnya usaha tiap hari.', 'I understand how vital daily effort is.'),
               ('{shutten}の{kakunin}がいかに{juuyou}かわかりました', 'Saya mengerti betapa pentingnya cek sumber rujukan.', 'I realized how vital checking citations is.'),
               ('{manten}をとるのがいかに{difficult-a}かしりました', 'Saya tahu betapa sulitnya meraih nilai sempurna.', 'I learned how hard getting full marks is.'),
           ])
@@ -181,7 +181,7 @@ def s11(kanji):
           ('Toh / bagaimanapun', 'Anyway / in any case'),
           ['kakomu', 'kakoi', 'tsutsumigami', 'harigami', 'haritsukeru', 'migakiageru'], [
               ('どうせ{outside}は{rain}なので、{harigami}は{inside}にします', 'Toh di luar hujan, poster kita pasang di dalam.', 'Since it is raining, put the poster inside.'),
-              ('どうせ{tsutsumigami}をつかうなら、{pretty}な{color}にします', 'Kalau toh pakai kertas bungkus, pilih warna indah.', 'If using wrapping paper anyway, pick a nice color.'),
+              ('どうせ{tsutsumigami}を{使う:つかう}なら、{pretty}な{color}にします', 'Kalau toh pakai kertas bungkus, pilih warna indah.', 'If using wrapping paper anyway, pick a nice color.'),
               ('どうせ{tomorrow}も{busy}ので、{today}やりましょう', 'Toh besok juga sibuk, ayo kerjakan hari ini.', 'We are busy tomorrow anyway, so do it today.'),
               ('どうせ{prep-n}は{hours-time}がかかるでしょう', 'Bagaimanapun juga persiapannya akan makan waktu.', 'Preparation will take time anyway.'),
               ('どうせつくるなら、{saigo}まで{migaku}つもりです', 'Kalau toh membuatnya, saya akan poles sampai akhir.', 'If making it anyway, I will polish it fully.'),
@@ -206,7 +206,7 @@ def s11(kanji):
            'Pair けっして with a negative verb to mean "never / not at all …"'),
           ('Tidak akan pernah', 'Never / by no means'),
           ['kokeshi', 'chiyogami', 'kazaritsuke', 'mokkou', 'shiage', 'tesagyou'], [
-              ('{this-n}{kokeshi}の{memory-n}は{kesshite}わすれません', 'Kenangan boneka kokeshi ini takkan saya lupakan.', 'I will never forget this kokeshi doll memory.'),
+              ('{this-n}{kokeshi}の{memory-n}は{kesshite}{忘れません:わすれません}', 'Kenangan boneka kokeshi ini takkan saya lupakan.', 'I will never forget this kokeshi doll memory.'),
               ('{tesagyou}の{doryoku}は{kesshite}{muda}ではありません', 'Usaha pengerjaan tangan tidak pernah sia-sia.', 'The effort of handwork is never wasted.'),
               ('{mokkou}の{shiage}では{kesshite}いそぎません', 'Pada tahap akhir kriya kayu, kami tidak pernah tergesa.', 'During wood finishing, we never rush at all.'),
               ('{kazaritsuke}は{kesshite}{hitori}ではおわりません', 'Penataan dekorasi tak mungkin selesai sendiri.', 'The decorations will never finish alone.'),
@@ -247,7 +247,7 @@ def s12(kanji):
           ['etsuran', 'etsuranshitsu', 'ichiran', 'gekkanshi', 'shoseki', 'zaiseki', 'atena'], [
               ('{etsuranshitsu}は{quiet}だとおもいきや、{person}が{many-a}です', 'Dikira ruang baca sepi, ternyata banyak orang.', 'I expected a quiet reading room, yet it is full.'),
               ('{old}{shoseki}だとおもいきや、{new}{gekkanshi}でした', 'Dikira buku lama, ternyata majalah bulanan baru.', 'I thought it was an old book, yet a new issue.'),
-              ('{library}はあいているとおもいきや、{today}は{day-off}でした', 'Dikira perpustakaan buka, ternyata hari ini tutup.', 'I thought the library was open, yet it was closed.'),
+              ('{library}は{開いている:あいている}とおもいきや、{today}は{day-off}でした', 'Dikira perpustakaan buka, ternyata hari ini tutup.', 'I thought the library was open, yet it was closed.'),
               ('{today}は{rain}がやんだとおもいきや、また{wind}がふきました', 'Dikira hujan hari ini reda, malah angin bertiup.', 'Thought the rain stopped, yet the wind blew.'),
               ('{chousa}がおわったとおもいきや、まだ{shiryou}がありました', 'Dikira survei selesai, ternyata masih ada bahan.', 'I thought research was done, yet more remained.'),
           ])
@@ -260,7 +260,7 @@ def s12(kanji):
           ['torikaeru', 'kirikaeru', 'irekae', 'hosoku', 'hoshuu', 'hokyou'], [
               ('{old}{shoseki}の{hoshuu}が{hayai-early}かといえば、そうではありません', 'Kalau ditanya perbaikan buku cepat, tidak juga.', 'If asked if book repair is fast, not really.'),
               ('{this-n}{hosoku}が{juubun}かといえば、まだたりません', 'Kalau ditanya tambahan ini cukup, masih kurang.', 'If asked if this note suffices, not yet.'),
-              ('{irekae}が{today}おわるかといえば、{little}{difficult-a}です', 'Kalau ditanya penukaran selesai hari ini, agak sulit.', 'If asked if the swap ends today, it is tough.'),
+              ('{irekae}が{today}{終わる:おわる}かといえば、{little}{difficult-a}です', 'Kalau ditanya penukaran selesai hari ini, agak sulit.', 'If asked if the swap ends today, it is tough.'),
               ('{new}{gekkanshi}が{expensive}かといえば、それほどではありません', 'Kalau ditanya majalah baru mahal, tidak juga.', 'If asked if the new magazine is pricey, not really.'),
               ('{hokyou}すれば{safe-na}かといえば、まだ{kakunin}がいります', 'Kalau ditanya sudah aman usai dikuatkan, perlu dicek.', 'If reinforced, is it safe? We still must check.'),
           ])
@@ -311,7 +311,7 @@ def s13(kanji):
           ['noberu', 'kijutsu', 'chosha', 'chosaku', 'shouronbun', 'tomonau'], [
               ('{chosha}は{long}{hours-time}をかけたものとおもわれます', 'Pengarang diperkirakan menghabiskan waktu lama.', 'The author is thought to have spent long hours.'),
               ('{this-n}{kijutsu}には{fukai}{meaning-n}があるものとおもわれます', 'Uraian ini diduga menyimpan makna yang dalam.', 'This passage is thought to hold deep meaning.'),
-              ('{shouronbun}をかく{student}がふえるものとおもわれます', 'Mahasiswa yang menulis esai diperkirakan bertambah.', 'More students are expected to write essays.'),
+              ('{shouronbun}を{書く:かく}{student}が{増える:ふえる}ものとおもわれます', 'Mahasiswa yang menulis esai diperkirakan bertambah.', 'More students are expected to write essays.'),
               ('{this-n}{chosaku}は{many}の{person}によまれるものとおもわれます', 'Karya ini diperkirakan dibaca banyak orang.', 'This work is thought to be read by many people.'),
               ('{keikaku}は{junchou}にすすむものとおもわれます', 'Rencana ini diperkirakan berjalan dengan lancar.', 'The plan is expected to progress smoothly.'),
           ])
@@ -336,7 +336,7 @@ def s13(kanji):
           ('Kalau begini terus', 'If it stays like this'),
           ['yure', 'sasoi', 'kyanpasu', 'bungei', 'tabibito', 'kansoubun'], [
               ('{bungei}の{book}をよまないようでは、{kansoubun}はかけません', 'Kalau tak baca buku sastra, tak bisa tulis ulasan.', 'If you skip reading, you cannot write a report.'),
-              ('{sasoi}をいつもことわるようでは、{friend}がへります', 'Kalau selalu menolak ajakan, teman akan berkurang.', 'If you always decline invites, friends dwindle.'),
+              ('{sasoi}をいつも{断る:ことわる}ようでは、{friend}がへります', 'Kalau selalu menolak ajakan, teman akan berkurang.', 'If you always decline invites, friends dwindle.'),
               ('{kisoku}にしたがわないようでは、{shakai}でこまります', 'Kalau tak patuh aturan, nanti repot di masyarakat.', 'If you ignore rules, society will be tough.'),
               ('{kyanpasu}でねてばかりいるようでは、{exam-n}にうかりません', 'Kalau terus tidur di kampus, sulit lulus ujian.', 'If you keep sleeping on campus, you will fail.'),
               ('{little}の{yure}でおどろくようでは、{boat}の{travel}はむりです', 'Kalau kaget oleh guncangan kecil, sulit naik kapal.', 'If tiny sways scare you, boat travel is tough.'),
@@ -373,7 +373,7 @@ def s14(kanji):
            'Use ないこともない after the negative stem to mean "not impossible to …"'),
           ('Bukannya tidak bisa', 'Not impossible to'),
           ['ichou', 'shouchou', 'daichou', 'haikatsuryou', 'ryouhai', 'kanjin'], [
-              ('{ichou}がよわくても、{little}ならたべないこともありません', 'Walau lambung lemah, makan sedikit masih bisa.', 'Even with a weak stomach, I can eat a bit.'),
+              ('{ichou}がよわくても、{little}なら{食べない:たべない}こともありません', 'Walau lambung lemah, makan sedikit masih bisa.', 'Even with a weak stomach, I can eat a bit.'),
               ('{every-day}{undou}すれば、{haikatsuryou}もふえないこともありません', 'Jika olahraga tiap hari, kapasitas paru bisa naik.', 'With daily exercise, lung capacity may grow.'),
               ('{kanjin}な{book}なら、{today}のうちによまないこともありません', 'Kalau buku penting, bisa saja saya baca hari ini.', 'If the book is vital, I might read it today.'),
               ('{medicine}をのめば、{tomorrow}は{company}へいかないこともありません', 'Jika minum obat, besok bisa saja masuk kantor.', 'With medicine, I might go to work tomorrow.'),
@@ -387,7 +387,7 @@ def s14(kanji):
           ('Sebaiknya tidak …', 'Should not'),
           ['nou', 'tekubi', 'hiza', 'ashikubi', 'ude', 'mune'], [
               ('{hiza}が{painful}ときは、{outside}を{run-v}べきではありません', 'Saat lutut sakit, sebaiknya tidak lari di luar.', 'When your knee hurts, do not run outside.'),
-              ('{ude}や{tekubi}が{painful}ときは、{heavy-a}{luggage}を{hold-v}べきではありません', 'Saat lengan sakit, jangan angkat barang berat.', 'With a sore arm or wrist, avoid heavy bags.'),
+              ('{ude}や{tekubi}が{painful}ときは、{heavy-a}{luggage}を{hold-v}べきではありません', 'Kalau lengan atau tangan sakit, jangan angkat barang berat.', 'With a sore arm or wrist, avoid heavy bags.'),
               ('{mune}が{painful}ときは、{undou}をするべきではありません', 'Saat dada terasa nyeri, sebaiknya tak olahraga.', 'When your chest hurts, you should not exercise.'),
               ('{ichou}のため、{night}おそくに{many}{eat}べきではありません', 'Demi lambung, jangan makan banyak larut malam.', 'For your stomach, do not eat a lot late at night.'),
               ('{ashikubi}をいためたときは、{long}{road}を{walk-v}べきではありません', 'Saat pergelangan kaki cedera, jangan jalan jauh.', 'With a sore ankle, avoid walking long roads.'),
@@ -400,7 +400,7 @@ def s14(kanji):
           ('Sampai-sampai …', 'To the extent that'),
           ['kyoubu', 'kokyuu', 'shinkokyuu', 'myakuhaku', 'shinkei', 'kansetsu', 'shouka'], [
               ('{myakuhaku}がはやくて、{self-by}でも{odoroku}ほどです', 'Denyut nadi sangat cepat sampai saya terkejut.', 'My pulse is so fast that even I am surprised.'),
-              ('{kansetsu}がいたくて、{outside}をあるけないほどです', 'Persendian sakit sampai tak kuat jalan di luar.', 'My joints hurt so much I cannot walk outside.'),
+              ('{kansetsu}が{痛くて:いたくて}、{outside}をあるけないほどです', 'Persendian sakit sampai tak kuat jalan di luar.', 'My joints hurt so much I cannot walk outside.'),
               ('{today}はつかれて、{ude}があがらないほどです', 'Hari ini sangat lelah sampai lengan tak terangkat.', 'Today I am so tired my arm will not lift.'),
               ('{shinkei}をつかって、{head}が{painful}ほどです', 'Terlalu tegang sampai kepala terasa berdenyut.', 'I am so tense that my head actually hurts.'),
               ('{mune}がいっぱいで、{word-n}がでないほどです', 'Dada terasa penuh sampai kata-kata tak terucap.', 'My chest is so full that words will not come out.'),
@@ -426,7 +426,7 @@ def s15(kanji):
         W('kasegi', 'かせぎ', 'hasil penghasilan', 'earnings', '稼ぎ'),
         W('saimu', 'さいむ', 'kewajiban utang', 'debt, obligation', '債務'),
         W('fusai', 'ふさい', 'tanggungan utang', 'liabilities, debt', '負債'),
-        W('roudou', 'ろうどう', 'tenaga kerja', 'labor', '労働'),
+        W('roudou', 'ろうどう', 'kerja, perburuhan', 'labor, work', '労働'),
         W('fukeiki', 'ふけいき', 'kelesuan ekonomi', 'recession', '不景気'),
         W('shotoku', 'しょとく', 'jumlah pendapatan', 'income', '所得'),
     ], kanji)
@@ -437,9 +437,9 @@ def s15(kanji):
            'Use となっては after a noun to mean "now that it has become …"'),
           ('Kalau sudah menjadi …', 'Now that it is'),
           ['shinryou', 'shinryoujo', 'shoshin', 'iryouhi', 'kango', 'yakuzaishi'], [
-              ('{now-t}となっては、{shinryoujo}へいくしかありません', 'Kalau sudah begini, hanya bisa pergi ke klinik.', 'Now, there is no choice but to visit the clinic.'),
+              ('{now-t}となっては、{shinryoujo}へ{行く:いく}しかありません', 'Kalau sudah begini, hanya bisa pergi ke klinik.', 'Now, there is no choice but to visit the clinic.'),
               ('{this-n}{joutai}となっては、{kango}が{hitsuyou}です', 'Dengan kondisi ini, perawatan pasien diperlukan.', 'In this condition, nursing care is required.'),
-              ('{that-n}{joukyou}となっては、{shinryou}をうけるほかありません', 'Dalam situasi itu, tak ada jalan selain diperiksa.', 'In that situation, we must get a medical exam.'),
+              ('{that-n}{joukyou}となっては、{shinryou}を{受ける:うける}ほかありません', 'Dalam situasi itu, tak ada jalan selain diperiksa.', 'In that situation, we must get a medical exam.'),
               ('{illness}となっては、{company}をやすむしかありません', 'Kalau sudah sakit, hanya bisa izin dari kantor.', 'Now that I am ill, I must take leave from work.'),
               ('{winter}となっては、{morning-t}はすっかり{cold-weather}です', 'Begitu masuk musim dingin, pagi terasa dingin.', 'Now that it is winter, mornings are quite cold.'),
           ])
@@ -463,9 +463,9 @@ def s15(kanji):
            'Use いかんで after a noun to mean "depending on …"'),
           ('Tergantung pada …', 'Depending on'),
           ['kasegi', 'saimu', 'fusai', 'roudou', 'fukeiki', 'shotoku'], [
-              ('{every-day}の{doryoku}いかんで、{kasegi}はかわります', 'Tergantung usaha tiap hari, penghasilan berubah.', 'Depending on daily effort, earnings will change.'),
+              ('{every-day}の{doryoku}いかんで、{kasegi}は{変わります:かわります}', 'Tergantung usaha tiap hari, penghasilan berubah.', 'Depending on daily effort, earnings will change.'),
               ('{fukeiki}の{joukyou}いかんで、{chingin}がきまります', 'Tergantung situasi ekonomi, upah akan ditentukan.', 'Depending on the economy, wages are decided.'),
-              ('{shohou}いかんで、{chiryou}の{kekka}がかわります', 'Tergantung resep obat, hasil pengobatan berubah.', 'Depending on the prescription, results vary.'),
+              ('{shohou}いかんで、{chiryou}の{kekka}が{変わります:かわります}', 'Tergantung resep obat, hasil pengobatan berubah.', 'Depending on the prescription, results vary.'),
               ('{keikaku}いかんで、{fusai}をへらすことができます', 'Tergantung rencana, tanggungan utang bisa turun.', 'Depending on the plan, debt can be reduced.'),
               ('{roudou}の{hours-time}いかんで、{shotoku}がふえます', 'Tergantung jam kerja, pendapatan bisa bertambah.', 'Depending on work hours, income will increase.'),
           ])
@@ -501,8 +501,8 @@ def s16(kanji):
            'Use にかえて after a noun to mean "in place of / instead of …"'),
           ('Sebagai pengganti', 'In place of'),
           ['tanabata', 'tanzaku', 'fukinagashi', 'amanogawa', 'kichou', 'kichouhin'], [
-              ('{letter}にかえて、{tanzaku}に{negai}をかきます', 'Sebagai ganti surat, saya tulis harapan di tanzaku.', 'In place of a letter, I write on a wish strip.'),
-              ('{present}にかえて、{kichou}な{photo}をおくります', 'Sebagai ganti hadiah, saya kirim foto berharga.', 'In place of a gift, I send a precious photo.'),
+              ('{letter}にかえて、{tanzaku}に{negai}を{書きます:かきます}', 'Sebagai ganti surat, saya tulis harapan di tanzaku.', 'In place of a letter, I write on a wish strip.'),
+              ('{present}にかえて、{kichou}な{photo}を{送ります:おくります}', 'Sebagai ganti hadiah, saya kirim foto berharga.', 'In place of a gift, I send a precious photo.'),
               ('{word-n}にかえて、{pretty}な{flower}をわたします', 'Sebagai ganti kata-kata, saya serahkan bunga.', 'Instead of words, I hand over pretty flowers.'),
               ('{phone-n}にかえて、{email}で{contact-n}します', 'Sebagai ganti telepon, saya hubungi lewat surel.', 'Instead of calling, I reach out by email.'),
               ('{cash-n}にかえて、{card-n}で{ryoukin}をはらいます', 'Sebagai ganti tunai, saya bayar dengan kartu.', 'Instead of cash, I pay the fee by card.'),

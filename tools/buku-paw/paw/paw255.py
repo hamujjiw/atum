@@ -41,14 +41,14 @@ BOOK = Book(
             'ikani',
             'いかに〜か: betapa ...-nya ...',
             'いかに + いA / なA / V + か + わかる / きく',
-            examples=['辞典がいかに便利かよくわかりました', '入試がいかに難しいかせんぱいにききました'],
+            examples=['辞典がいかに便利かよく分かりました', '入試がいかに難しいかせんぱいにききました'],
             body='Kata *いかに* bersama *か* berarti *"betapa ..."* untuk menyoroti seberapa besar tingkat suatu sifat, pentingnya sesuatu, atau sulitnya suatu hal. Gayanya lebih tegas dan agak tertulis dibanding ungkapan sehari-hari.',
             tips=[
                 'Setelah いかに, kata sifat い tetap (いかに難しいか), sedangkan kata sifat な langsung ke か (いかに便利か, いかに大切か).',
                 'Klausa いかに〜か sering menjadi objek kata kerja pemahaman seperti わかりました atau ききました.',
             ],
             exercise=[
-                fill('辞典がいかに便利かよくわかりました', 'いかに', hint='betapa'),
+                fill('辞典がいかに便利かよく分かりました', 'いかに', hint='betapa'),
                 order('入試がいかに難しいかせんぱいにききました', ['入試が', 'いかに難しいか', 'せんぱいに', 'ききました']),
                 write('Tulis: "Saya dengar dari senior betapa sulitnya ujian masuk."', '入試がいかに難しいかせんぱいにききました'),
             ],
@@ -68,8 +68,8 @@ BOOK = Book(
             ('Rina', 'はたして試験に合格できるでしょうか'),
             ('Tanaka', 'はたして明日の朝は零下でしょうか'),
             ('Rina', '入試がいかに難しいかせんぱいにききました'),
-            ('Tanaka', '辞典がいかに便利かよくわかりました'),
-            ('Rina', '毎日の努力がいかに大切かわかります'),
+            ('Tanaka', '辞典がいかに便利かよく分かりました'),
+            ('Rina', '毎日の努力がいかに大切か分かります'),
         ],
         'questions': [
             ask('Apa yang dikhawatirkan Rina menjelang ujian?', 'Ia ragu apakah benar-benar bisa lulus ujian, dan sudah mendengar dari senior betapa sulitnya ujian masuk.'),
@@ -88,7 +88,7 @@ BOOK = Book(
     ],
     final=[
         read('はたして上級の授業にすすめるでしょうか'),
-        read('毎日の努力がいかに大切かわかります'),
+        read('毎日の努力がいかに大切か分かります'),
         write('Tulis: "Apakah saya benar-benar bisa lulus ujian?"', 'はたして試験に合格できるでしょうか'),
         kanji_write(('いっちょう', '一兆'), ('れいてん', '零点'), ('しょきゅう', '初級'), ('きはん', '規範'), ('じてん', '辞典')),
     ],

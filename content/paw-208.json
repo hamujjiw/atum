@@ -209,7 +209,7 @@
             {
               "pattern": "zaru-wo-enai",
               "words": ["goui", "dakyou"],
-              "jp": "合意のために、すこし妥協せざるをえませんでした",
+              "jp": "合意のために、少し妥協せざるをえませんでした",
               "meaning": {
                 "id": "Demi kesepakatan, kami terpaksa sedikit kompromi.",
                 "en": "For mutual agreement, we had to compromise slightly."
@@ -245,8 +245,10 @@
             "id": "Katakan: demi kesepakatan, kami terpaksa sedikit kompromi.",
             "en": "Say: for mutual agreement, we had to compromise slightly."
           },
-          "accept": ["^(?:ごうい|合意)のためにすこし(?:だきょう|妥協)せざるをえませんでした$"],
-          "example": "合意のために、すこし妥協せざるをえませんでした",
+          "accept": [
+            "^(?:ごうい|合意)のために(?:少し|すこし)(?:だきょう|妥協)せざるをえませんでした$"
+          ],
+          "example": "合意のために、少し妥協せざるをえませんでした",
           "words": ["goui", "dakyou"]
         },
         {
@@ -254,7 +256,7 @@
           "kind": "write",
           "target": "zaru-wo-enai",
           "prompt": {
-            "id": "Katakan: karena soal tarif, aturan lama terpaksa dihapus.",
+            "id": "Katakan: karena soal tarif, pembatasan lama terpaksa dihapus.",
             "en": "Say: due to fare issues, we must abolish the old limit."
           },
           "accept": [
@@ -360,8 +362,13 @@
             "id": "Dia terus rapikan kamar tiap hari tanpa libur.",
             "en": "He keeps tidying the room daily without a break."
           },
-          "tokens": ["彼", "は", "毎日", "やすむことなく、", "部屋", "の", "整理", "をつづけます"],
-          "distractors": ["妥協"],
+          "tokens": ["彼", "は", "毎日", "休むことなく、", "部屋", "の", "整理", "をつづけます"],
+          "distractors": ["潮風"],
+          "alternatives": [
+            ["毎日", "彼", "は", "休むことなく、", "部屋", "の", "整理", "をつづけます"],
+            ["彼", "は", "休むことなく、", "毎日", "部屋", "の", "整理", "をつづけます"],
+            ["毎日", "休むことなく、", "彼", "は", "部屋", "の", "整理", "をつづけます"]
+          ],
           "key": "one-08-l06"
         },
         {
@@ -406,11 +413,11 @@
             "せいけつ",
             "で、",
             "問題",
-            "がおきることなく",
+            "が起きることなく",
             "安心",
             "してくらせます"
           ],
-          "distractors": ["合意"],
+          "distractors": ["砂浜"],
           "key": "one-13-l06"
         },
         {
@@ -435,7 +442,7 @@
             "en": "Since putting the mirror in the room, it sits unused."
           },
           "before": "鏡は部屋においた",
-          "after": "、つかっていません",
+          "after": "、使っていません",
           "choices": ["きり", "わりに", "くせに"],
           "answer": 0,
           "key": "one-14-l09"
@@ -531,14 +538,23 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "shitsunai", "kufuu", "person"],
+          "words": ["this-n", "shitsunai", "kufuu", "watch-v", "person"],
           "trains": "zu-ni-wa-okanai",
           "meaning": {
             "id": "Kiat ruang ini pasti membuat orang yang melihatnya takjub.",
             "en": "This room's ingenuity cannot fail to amaze those who see it."
           },
-          "tokens": ["この", "室内", "の", "工夫", "はみる", "人", "をおどろかせずにはおきません"],
-          "distractors": ["譲歩"],
+          "tokens": [
+            "この",
+            "室内",
+            "の",
+            "工夫",
+            "は",
+            "見る",
+            "人",
+            "をおどろかせずにはおきません"
+          ],
+          "distractors": ["妥協"],
           "key": "one-41-l06"
         },
         {
@@ -606,7 +622,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-62-l03"
+          "key": "one-61-l03"
         },
         {
           "kind": "drill",
@@ -628,10 +644,10 @@
             }
           ],
           "answer": 0,
-          "key": "one-64-l02"
+          "key": "one-63-l02"
         },
         {
-          "key": "one-78-l05",
+          "key": "one-77-l05",
           "kind": "match",
           "words": ["tekkai", "goui", "haishi", "jouho"]
         },
@@ -645,7 +661,7 @@
           },
           "choices": ["廃止", "対立", "ほりゅう"],
           "answer": 0,
-          "key": "one-81-l04"
+          "key": "one-80-l04"
         },
         {
           "kind": "drill",
@@ -658,7 +674,7 @@
           },
           "tokens": ["損失", "がおおきくて、", "計画", "を", "撤回", "せざるをえません"],
           "distractors": ["廃止"],
-          "key": "one-66-l06"
+          "key": "one-65-l06"
         },
         {
           "kind": "drill",
@@ -670,7 +686,7 @@
           },
           "choices": ["ほりゅう", "対立", "廃止"],
           "answer": 0,
-          "key": "one-63-l04"
+          "key": "one-62-l04"
         },
         {
           "kind": "drill",
@@ -681,9 +697,9 @@
             "id": "Demi kesepakatan, kami terpaksa sedikit kompromi.",
             "en": "For mutual agreement, we had to compromise slightly."
           },
-          "tokens": ["合意", "のために、すこし", "妥協", "せざるをえませんでした"],
-          "distractors": ["対立"],
-          "key": "one-68-l06"
+          "tokens": ["合意", "のために、少し", "妥協", "せざるをえませんでした"],
+          "distractors": ["廃止"],
+          "key": "one-67-l06"
         },
         {
           "kind": "drill",
@@ -705,7 +721,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-80-l03"
+          "key": "one-79-l03"
         },
         {
           "kind": "drill",
@@ -723,7 +739,7 @@
               "en": "abolition"
             }
           ],
-          "key": "one-67-l06j"
+          "key": "one-66-l06j"
         },
         {
           "kind": "drill",
@@ -735,7 +751,7 @@
           },
           "choices": ["対立", "ほりゅう", "撤回"],
           "answer": 0,
-          "key": "one-65-l04"
+          "key": "one-64-l04"
         },
         {
           "kind": "drill",
@@ -744,8 +760,8 @@
           "jp": "せいけつ",
           "choices": [
             {
-              "id": "kebersihan",
-              "en": "cleanliness"
+              "id": "bersih, higienis",
+              "en": "clean, hygienic"
             },
             {
               "id": "pertentangan",
@@ -757,7 +773,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-82-l02"
+          "key": "one-81-l02"
         }
       ],
       "sessions": [
@@ -807,7 +823,7 @@
                 {
                   "pattern": "zaru-wo-enai",
                   "words": ["goui", "dakyou"],
-                  "jp": "合意のために、すこし妥協せざるをえませんでした",
+                  "jp": "合意のために、少し妥協せざるをえませんでした",
                   "meaning": {
                     "id": "Demi kesepakatan, kami terpaksa sedikit kompromi.",
                     "en": "For mutual agreement, we had to compromise slightly."
@@ -840,18 +856,18 @@
             }
           ],
           "exercises": [
-            "one-62-l03",
-            "one-64-l02",
-            "one-78-l05",
-            "one-81-l04",
+            "one-61-l03",
+            "one-63-l02",
+            "one-77-l05",
+            "one-80-l04",
             "s1-write-3",
-            "one-66-l06",
-            "one-63-l04",
-            "one-68-l06",
-            "one-80-l03",
-            "one-67-l06j",
-            "one-65-l04",
-            "one-82-l02"
+            "one-65-l06",
+            "one-62-l04",
+            "one-67-l06",
+            "one-79-l03",
+            "one-66-l06j",
+            "one-64-l04",
+            "one-81-l02"
           ]
         }
       ]
@@ -973,7 +989,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-107-l03"
+          "key": "two-106-l03"
         },
         {
           "kind": "drill",
@@ -995,7 +1011,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-109-l02"
+          "key": "two-108-l02"
         },
         {
           "kind": "drill",
@@ -1017,10 +1033,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-111-l03"
+          "key": "two-110-l03"
         },
         {
-          "key": "two-113-l05",
+          "key": "two-112-l05",
           "kind": "match",
           "words": ["touron", "kyohi", "shinpan"]
         },
@@ -1034,7 +1050,7 @@
           },
           "choices": ["討論", "審判", "廃止"],
           "answer": 0,
-          "key": "two-108-l04"
+          "key": "two-107-l04"
         },
         {
           "kind": "drill",
@@ -1047,7 +1063,7 @@
           },
           "tokens": ["装飾", "の", "自然さ", "は", "お客様", "をよろこばせずにはおきません"],
           "distractors": ["合意"],
-          "key": "two-114-l06"
+          "key": "two-113-l06"
         },
         {
           "kind": "drill",
@@ -1069,7 +1085,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-124-l02"
+          "key": "two-123-l02"
         },
         {
           "kind": "drill",
@@ -1081,7 +1097,7 @@
           },
           "choices": ["拒否", "審判", "討論"],
           "answer": 0,
-          "key": "two-110-l04"
+          "key": "two-109-l04"
         },
         {
           "kind": "drill",
@@ -1094,7 +1110,7 @@
           },
           "tokens": ["努力", "をやめることなく、", "暮らし", "をよくしました"],
           "distractors": ["討論"],
-          "key": "two-118-l06"
+          "key": "two-117-l06"
         },
         {
           "kind": "drill",
@@ -1106,7 +1122,7 @@
           },
           "choices": ["審判", "拒否", "対立"],
           "answer": 0,
-          "key": "two-112-l04"
+          "key": "two-111-l04"
         },
         {
           "kind": "drill",
@@ -1128,7 +1144,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-119-l03"
+          "key": "two-118-l03"
         },
         {
           "kind": "drill",
@@ -1150,7 +1166,7 @@
             "をあつめずにはおきません"
           ],
           "distractors": ["合意"],
-          "key": "two-122-l06"
+          "key": "two-121-l06"
         },
         {
           "kind": "drill",
@@ -1172,7 +1188,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-139-l03"
+          "key": "two-138-l03"
         },
         {
           "kind": "drill",
@@ -1194,7 +1210,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-141-l02"
+          "key": "two-140-l02"
         },
         {
           "kind": "drill",
@@ -1206,7 +1222,7 @@
           },
           "choices": ["整理", "議長", "審判"],
           "answer": 0,
-          "key": "two-158-l04"
+          "key": "two-157-l04"
         },
         {
           "kind": "drill",
@@ -1228,7 +1244,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-143-l02"
+          "key": "two-142-l02"
         },
         {
           "kind": "drill",
@@ -1239,9 +1255,10 @@
             "id": "Karena terlalu haru, saya terdiam di depan menara.",
             "en": "Overwhelmed by emotion, I was speechless in front of the tower."
           },
-          "tokens": ["感動", "のあまり、", "塔", "のまえで", "言葉", "がでませんでした"],
+          "tokens": ["感動", "のあまり、", "塔", "の前で", "言葉", "が出ませんでした"],
           "distractors": ["妥協"],
-          "key": "two-148-l06"
+          "alternatives": [["塔", "の前で", "感動", "のあまり、", "言葉", "が出ませんでした"]],
+          "key": "two-147-l06"
         },
         {
           "kind": "drill",
@@ -1253,25 +1270,25 @@
           },
           "choices": ["議題", "議長", "拒否"],
           "answer": 0,
-          "key": "two-140-l04"
+          "key": "two-139-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["goui", "dakyou"],
           "trains": "zaru-wo-enai",
-          "jp": "合意のために、すこし妥協せざるをえませんでした",
+          "jp": "合意のために、少し妥協せざるをえませんでした",
           "meaning": {
             "id": "Demi kesepakatan, kami terpaksa sedikit kompromi.",
             "en": "For mutual agreement, we had to compromise slightly."
           },
           "decoys": [
             {
-              "id": "ketua rapat",
-              "en": "chairperson"
+              "id": "penolakan",
+              "en": "refusal"
             }
           ],
-          "key": "two-149-l06j"
+          "key": "two-148-l06j"
         },
         {
           "kind": "drill",
@@ -1283,7 +1300,7 @@
           },
           "choices": ["議長", "議題", "討論"],
           "answer": 0,
-          "key": "two-142-l04"
+          "key": "two-141-l04"
         },
         {
           "kind": "drill",
@@ -1305,7 +1322,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-167-l03"
+          "key": "two-166-l03"
         },
         {
           "kind": "drill",
@@ -1327,19 +1344,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-184-l02"
+          "key": "two-183-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["seiketsu"],
           "meaning": {
-            "id": "kebersihan",
-            "en": "cleanliness"
+            "id": "bersih, higienis",
+            "en": "clean, hygienic"
           },
           "choices": ["せいけつ", "発言", "審判"],
           "answer": 0,
-          "key": "two-188-l04"
+          "key": "two-187-l04"
         },
         {
           "kind": "drill",
@@ -1352,7 +1369,7 @@
           },
           "tokens": ["討論", "では、おこりうる", "問題", "を", "皆", "ではなしあいます"],
           "distractors": ["拒否"],
-          "key": "two-168-l06"
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
@@ -1364,7 +1381,7 @@
           },
           "choices": ["発言", "議長", "拒否"],
           "answer": 0,
-          "key": "two-183-l04"
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
@@ -1377,7 +1394,7 @@
           },
           "tokens": ["審判", "の", "判断", "を", "拒否", "することはありえません"],
           "distractors": ["妥協"],
-          "key": "two-170-l06"
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
@@ -1386,8 +1403,8 @@
           "jp": "せいけつ",
           "choices": [
             {
-              "id": "kebersihan",
-              "en": "cleanliness"
+              "id": "bersih, higienis",
+              "en": "clean, hygienic"
             },
             {
               "id": "pernyataan di rapat",
@@ -1399,7 +1416,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-182-l03"
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
@@ -1417,7 +1434,7 @@
               "en": "refusal"
             }
           ],
-          "key": "two-169-l06j"
+          "key": "two-168-l06j"
         },
         {
           "kind": "drill",
@@ -1439,7 +1456,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-189-l02"
+          "key": "two-188-l02"
         },
         {
           "kind": "drill",
@@ -1461,7 +1478,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-187-l03"
+          "key": "two-186-l03"
         }
       ],
       "sessions": [
@@ -1472,18 +1489,18 @@
             }
           ],
           "exercises": [
-            "two-107-l03",
-            "two-109-l02",
-            "two-111-l03",
-            "two-113-l05",
-            "two-108-l04",
-            "two-114-l06",
-            "two-124-l02",
-            "two-110-l04",
-            "two-118-l06",
-            "two-112-l04",
-            "two-119-l03",
-            "two-122-l06"
+            "two-106-l03",
+            "two-108-l02",
+            "two-110-l03",
+            "two-112-l05",
+            "two-107-l04",
+            "two-113-l06",
+            "two-123-l02",
+            "two-109-l04",
+            "two-117-l06",
+            "two-111-l04",
+            "two-118-l03",
+            "two-121-l06"
           ]
         },
         {
@@ -1525,16 +1542,16 @@
             }
           ],
           "exercises": [
-            "two-139-l03",
-            "two-141-l02",
-            "two-158-l04",
-            "two-143-l02",
+            "two-138-l03",
+            "two-140-l02",
+            "two-157-l04",
+            "two-142-l02",
             "s2-write-1",
-            "two-148-l06",
+            "two-147-l06",
             "s2-write-2",
-            "two-140-l04",
-            "two-149-l06j",
-            "two-142-l04"
+            "two-139-l04",
+            "two-148-l06j",
+            "two-141-l04"
           ]
         },
         {
@@ -1544,18 +1561,18 @@
             }
           ],
           "exercises": [
-            "two-167-l03",
+            "two-166-l03",
             "s2-match-1",
-            "two-184-l02",
-            "two-188-l04",
+            "two-183-l02",
+            "two-187-l04",
             "s2-write-3",
-            "two-168-l06",
-            "two-183-l04",
-            "two-170-l06",
-            "two-182-l03",
-            "two-169-l06j",
-            "two-189-l02",
-            "two-187-l03"
+            "two-167-l06",
+            "two-182-l04",
+            "two-169-l06",
+            "two-181-l03",
+            "two-168-l06j",
+            "two-188-l02",
+            "two-186-l03"
           ]
         }
       ]
@@ -1624,7 +1641,7 @@
           "kind": "write",
           "target": "zaru-wo-enai",
           "prompt": {
-            "id": "Katakan: karena soal tarif, aturan lama terpaksa dihapus.",
+            "id": "Katakan: karena soal tarif, pembatasan lama terpaksa dihapus.",
             "en": "Say: due to fare issues, we must abolish the old limit."
           },
           "accept": [
@@ -1650,7 +1667,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["dakyou", "tekkai", "haishi", "goui"]
+          "words": ["dakyou", "tekkai", "haishi", "goui", "hatsugen"]
         },
         {
           "kind": "drill",
@@ -1672,7 +1689,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-217-l02"
+          "key": "three-216-l02"
         },
         {
           "kind": "drill",
@@ -1684,7 +1701,7 @@
           },
           "choices": ["室内", "発言", "拒否"],
           "answer": 0,
-          "key": "three-232-l04"
+          "key": "three-231-l04"
         },
         {
           "kind": "drill",
@@ -1695,9 +1712,9 @@
             "id": "Karena terlalu senang dengar penemuan itu, air mata menetes.",
             "en": "Out of sheer joy at hearing the discovery, tears welled up."
           },
-          "tokens": ["うれしさのあまり、", "発見", "をきいておもわずなみだがでました"],
-          "distractors": ["妥協"],
-          "key": "three-215-l06"
+          "tokens": ["うれしさのあまり、", "発見", "をきいておもわず涙が出ました"],
+          "distractors": ["ほりゅう"],
+          "key": "three-214-l06"
         },
         {
           "kind": "drill",
@@ -1708,9 +1725,10 @@
             "id": "Karena terlalu sedih, hati sakit di depan prasasti.",
             "en": "Out of grief, my heart ached before the monument."
           },
-          "tokens": ["かなしみのあまり、", "石碑", "のまえで", "心", "がいたくなりました"],
-          "distractors": ["譲歩"],
-          "key": "three-224-l06"
+          "tokens": ["かなしみのあまり、", "石碑", "の前で", "心", "がいたくなりました"],
+          "distractors": ["撤回"],
+          "alternatives": [["石碑", "の前で", "かなしみのあまり、", "心", "がいたくなりました"]],
+          "key": "three-223-l06"
         },
         {
           "kind": "drill",
@@ -1722,7 +1740,7 @@
           },
           "choices": ["暮らし", "発言", "審判"],
           "answer": 0,
-          "key": "three-248-l04"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
@@ -1744,7 +1762,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-270-l02"
+          "key": "three-269-l02"
         },
         {
           "kind": "drill",
@@ -1755,9 +1773,9 @@
             "id": "Pakaian ini sejak dibeli belum pernah dipakai.",
             "en": "Since buying these clothes, I have never worn them."
           },
-          "tokens": ["この", "衣服", "は", "買った", "きり、いちども", "着た", "ことがありません"],
-          "distractors": ["ほりゅう"],
-          "key": "three-235-l06"
+          "tokens": ["この", "衣服", "は", "買った", "きり、一度も", "着た", "ことがありません"],
+          "distractors": ["撤回"],
+          "key": "three-234-l06"
         },
         {
           "kind": "drill",
@@ -1769,7 +1787,7 @@
           },
           "choices": ["たな", "発言", "審判"],
           "answer": 0,
-          "key": "three-250-l04"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
@@ -1787,7 +1805,7 @@
               "en": "concession"
             }
           ],
-          "key": "three-236-l06j"
+          "key": "three-235-l06j"
         },
         {
           "kind": "drill",
@@ -1796,7 +1814,7 @@
           "jp": "妥協",
           "choices": ["妥協", "発言", "議長"],
           "answer": 0,
-          "key": "three-271-l02j"
+          "key": "three-270-l02j"
         },
         {
           "kind": "drill",
@@ -1807,9 +1825,9 @@
             "id": "Cermin itu sejak ditaruh di kamar tak dipakai.",
             "en": "Since putting the mirror in the room, it sits unused."
           },
-          "tokens": ["鏡", "は", "部屋", "においたきり、つかっていません"],
-          "distractors": ["廃止"],
-          "key": "three-237-l06"
+          "tokens": ["鏡", "は", "部屋", "においたきり、使っていません"],
+          "distractors": ["撤回"],
+          "key": "three-236-l06"
         },
         {
           "kind": "drill",
@@ -1821,7 +1839,7 @@
           },
           "choices": ["引き出し", "発言", "議題"],
           "answer": 0,
-          "key": "three-252-l04"
+          "key": "three-251-l04"
         },
         {
           "kind": "drill",
@@ -1839,7 +1857,7 @@
               "en": "deferment, on hold"
             }
           ],
-          "key": "three-238-l06j"
+          "key": "three-237-l06j"
         },
         {
           "kind": "drill",
@@ -1861,7 +1879,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-268-l03"
+          "key": "three-267-l03"
         },
         {
           "kind": "drill",
@@ -1872,9 +1890,9 @@
             "id": "Sejak topi masuk kantong, saya melupakannya.",
             "en": "Since putting the hat in the bag, I forgot it."
           },
-          "tokens": ["帽子", "を", "袋", "にいれたきり、わすれていました"],
-          "distractors": ["妥協"],
-          "key": "three-273-l06"
+          "tokens": ["帽子", "を", "袋", "にいれたきり、忘れていました"],
+          "distractors": ["譲歩"],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
@@ -1896,7 +1914,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-286-l03"
+          "key": "three-285-l03"
         },
         {
           "kind": "drill",
@@ -1909,7 +1927,7 @@
           },
           "tokens": ["長い", "ちょうさ", "のすえに、", "古い", "遺跡", "をみつけました"],
           "distractors": ["譲歩"],
-          "key": "three-274-l06"
+          "key": "three-273-l06"
         },
         {
           "kind": "drill",
@@ -1921,7 +1939,7 @@
           },
           "choices": ["てんじょう", "発言", "審判"],
           "answer": 0,
-          "key": "three-287-l04"
+          "key": "three-286-l04"
         },
         {
           "kind": "drill",
@@ -1932,9 +1950,9 @@
             "id": "Usai diskusi panjang, prasasti dijaga jadi warisan.",
             "en": "After debate, they decided to guard the monument."
           },
-          "tokens": ["議論", "のすえに、", "石碑", "を", "遺産", "としてまもることにきめました"],
-          "distractors": ["妥協"],
-          "key": "three-275-l06"
+          "tokens": ["議論", "のすえに、", "石碑", "を", "遺産", "として守ることに決めました"],
+          "distractors": ["撤回"],
+          "key": "three-274-l06"
         },
         {
           "kind": "drill",
@@ -1956,7 +1974,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-288-l02"
+          "key": "three-287-l02"
         },
         {
           "kind": "drill",
@@ -1978,7 +1996,10 @@
             "終わりました"
           ],
           "distractors": ["妥協"],
-          "key": "three-276-l06"
+          "alternatives": [
+            ["契約", "は", "長い", "こうしょう", "のあげく、", "失敗", "に", "終わりました"]
+          ],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
@@ -2000,7 +2021,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-290-l03"
+          "key": "three-289-l03"
         },
         {
           "kind": "drill",
@@ -2012,7 +2033,7 @@
           },
           "choices": ["工夫", "発言", "議長"],
           "answer": 0,
-          "key": "three-291-l04"
+          "key": "three-290-l04"
         },
         {
           "kind": "drill",
@@ -2034,7 +2055,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-292-l02"
+          "key": "three-291-l02"
         },
         {
           "kind": "drill",
@@ -2056,7 +2077,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-294-l03"
+          "key": "three-293-l03"
         },
         {
           "kind": "drill",
@@ -2068,7 +2089,7 @@
           },
           "choices": ["自然さ", "発言", "拒否"],
           "answer": 0,
-          "key": "three-295-l04"
+          "key": "three-294-l04"
         }
       ],
       "sessions": [
@@ -2087,14 +2108,14 @@
           "exercises": [
             "s3-carrier-討",
             "s3-match-1",
-            "three-217-l02",
-            "three-232-l04",
+            "three-216-l02",
+            "three-231-l04",
             "s3-write-a",
             "s3-carrier-妥",
-            "three-215-l06",
+            "three-214-l06",
             "s3-carrier-拒",
             "s3-write-b",
-            "three-224-l06"
+            "three-223-l06"
           ]
         },
         {
@@ -2108,34 +2129,34 @@
           ],
           "exercises": [
             "s3-carrier-撤",
-            "three-248-l04",
-            "three-270-l02",
+            "three-247-l04",
+            "three-269-l02",
             "s3-carrier-廃",
-            "three-235-l06",
-            "three-250-l04",
-            "three-236-l06j",
-            "three-271-l02j",
-            "three-237-l06",
-            "three-252-l04",
-            "three-238-l06j",
-            "three-268-l03"
+            "three-234-l06",
+            "three-249-l04",
+            "three-235-l06j",
+            "three-270-l02j",
+            "three-236-l06",
+            "three-251-l04",
+            "three-237-l06j",
+            "three-267-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-272-l06",
+            "three-285-l03",
             "three-273-l06",
-            "three-286-l03",
+            "three-286-l04",
             "three-274-l06",
-            "three-287-l04",
+            "three-287-l02",
             "three-275-l06",
-            "three-288-l02",
-            "three-276-l06",
-            "three-290-l03",
-            "three-291-l04",
-            "three-292-l02",
-            "three-294-l03",
-            "three-295-l04"
+            "three-289-l03",
+            "three-290-l04",
+            "three-291-l02",
+            "three-293-l03",
+            "three-294-l04"
           ]
         }
       ]
@@ -2184,8 +2205,10 @@
             "id": "Katakan: demi kesepakatan, kami terpaksa sedikit kompromi.",
             "en": "Say: for mutual agreement, we had to compromise slightly."
           },
-          "accept": ["^(?:ごうい|合意)のためにすこし(?:だきょう|妥協)せざるをえませんでした$"],
-          "example": "合意のために、すこし妥協せざるをえませんでした",
+          "accept": [
+            "^(?:ごうい|合意)のために(?:少し|すこし)(?:だきょう|妥協)せざるをえませんでした$"
+          ],
+          "example": "合意のために、少し妥協せざるをえませんでした",
           "words": ["goui", "dakyou"]
         },
         {
@@ -2224,10 +2247,10 @@
             "解決",
             "せずに",
             "会議",
-            "がおわりました"
+            "が終わりました"
           ],
           "distractors": ["ほりゅう"],
-          "key": "four-329-l06"
+          "key": "four-328-l06"
         },
         {
           "kind": "drill",
@@ -2249,7 +2272,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-331-l02"
+          "key": "four-330-l02"
         },
         {
           "kind": "drill",
@@ -2261,7 +2284,7 @@
           },
           "choices": ["かいてき", "発言", "討論"],
           "answer": 0,
-          "key": "four-349-l04"
+          "key": "four-348-l04"
         },
         {
           "kind": "drill",
@@ -2274,7 +2297,7 @@
           },
           "tokens": ["努力", "のすえに、", "文化財", "の", "展示", "をひらきました"],
           "distractors": ["撤回"],
-          "key": "four-332-l06"
+          "key": "four-331-l06"
         },
         {
           "kind": "drill",
@@ -2296,7 +2319,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-334-l02"
+          "key": "four-333-l02"
         },
         {
           "kind": "drill",
@@ -2318,7 +2341,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-330-l03"
+          "key": "four-329-l03"
         },
         {
           "kind": "drill",
@@ -2340,7 +2363,19 @@
             "をいためてしまいました"
           ],
           "distractors": ["撤回"],
-          "key": "four-352-l06"
+          "alternatives": [
+            [
+              "武道",
+              "のむりな",
+              "れんしゅう",
+              "のあげく、",
+              "彼",
+              "は",
+              "体",
+              "をいためてしまいました"
+            ]
+          ],
+          "key": "four-351-l06"
         },
         {
           "kind": "drill",
@@ -2352,7 +2387,7 @@
           },
           "choices": ["きぬ", "発言", "議題"],
           "answer": 0,
-          "key": "four-353-l04"
+          "key": "four-352-l04"
         },
         {
           "kind": "drill",
@@ -2374,7 +2409,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-375-l03"
+          "key": "four-374-l03"
         },
         {
           "kind": "drill",
@@ -2396,7 +2431,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-377-l02"
+          "key": "four-376-l02"
         },
         {
           "kind": "drill",
@@ -2409,7 +2444,7 @@
           },
           "tokens": ["災害", "のあと、", "町", "の", "へいおん", "をのぞんでやみません"],
           "distractors": ["ほりゅう"],
-          "key": "four-354-l06"
+          "key": "four-353-l06"
         },
         {
           "kind": "drill",
@@ -2421,7 +2456,7 @@
           },
           "choices": ["布", "発言", "討論"],
           "answer": 0,
-          "key": "four-355-l04"
+          "key": "four-354-l04"
         },
         {
           "kind": "drill",
@@ -2430,7 +2465,7 @@
           "jp": "撤回",
           "choices": ["撤回", "発言", "議題"],
           "answer": 0,
-          "key": "four-378-l02j"
+          "key": "four-377-l02j"
         },
         {
           "kind": "drill",
@@ -2452,7 +2487,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-380-l03"
+          "key": "four-379-l03"
         },
         {
           "kind": "drill",
@@ -2465,7 +2500,7 @@
           },
           "tokens": ["きゅうじょたいの", "安全", "をいのってやみません"],
           "distractors": ["廃止"],
-          "key": "four-356-l06"
+          "key": "four-355-l06"
         },
         {
           "kind": "drill",
@@ -2477,7 +2512,7 @@
           },
           "choices": ["うでどけい", "発言", "審判"],
           "answer": 0,
-          "key": "four-357-l04"
+          "key": "four-356-l04"
         },
         {
           "kind": "drill",
@@ -2499,7 +2534,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-382-l02"
+          "key": "four-381-l02"
         },
         {
           "kind": "drill",
@@ -2521,7 +2556,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-390-l03"
+          "key": "four-389-l03"
         }
       ],
       "sessions": [
@@ -2530,32 +2565,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-329-l06",
-            "four-331-l02",
+            "four-328-l06",
+            "four-330-l02",
             "s4-write-a",
-            "four-349-l04",
+            "four-348-l04",
             "s4-write-a2",
-            "four-332-l06",
-            "four-334-l02",
-            "four-330-l03",
+            "four-331-l06",
+            "four-333-l02",
+            "four-329-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-352-l06",
-            "four-353-l04",
-            "four-375-l03",
-            "four-377-l02",
-            "four-354-l06",
-            "four-355-l04",
-            "four-378-l02j",
-            "four-380-l03",
-            "four-356-l06",
-            "four-357-l04",
-            "four-382-l02",
-            "four-390-l03"
+            "four-351-l06",
+            "four-352-l04",
+            "four-374-l03",
+            "four-376-l02",
+            "four-353-l06",
+            "four-354-l04",
+            "four-377-l02j",
+            "four-379-l03",
+            "four-355-l06",
+            "four-356-l04",
+            "four-381-l02",
+            "four-389-l03"
           ]
         }
       ]
@@ -2576,8 +2611,10 @@
             "id": "Katakan: demi kesepakatan, kami terpaksa sedikit kompromi.",
             "en": "Say: for mutual agreement, we had to compromise slightly."
           },
-          "accept": ["^(?:ごうい|合意)のためにすこし(?:だきょう|妥協)せざるをえませんでした$"],
-          "example": "合意のために、すこし妥協せざるをえませんでした",
+          "accept": [
+            "^(?:ごうい|合意)のために(?:少し|すこし)(?:だきょう|妥協)せざるをえませんでした$"
+          ],
+          "example": "合意のために、少し妥協せざるをえませんでした",
           "words": ["goui", "dakyou"]
         },
         {
@@ -2619,7 +2656,7 @@
           },
           "tokens": ["救助", "の", "支援", "には", "感謝", "にたえません"],
           "distractors": ["ほりゅう"],
-          "key": "palm-396-l06"
+          "key": "palm-395-l06"
         },
         {
           "kind": "drill",
@@ -2641,7 +2678,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-406-l03"
+          "key": "palm-405-l03"
         },
         {
           "kind": "drill",
@@ -2653,7 +2690,7 @@
           },
           "choices": ["塔", "発言", "議長"],
           "answer": 0,
-          "key": "palm-407-l04"
+          "key": "palm-406-l04"
         },
         {
           "kind": "drill",
@@ -2675,7 +2712,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-408-l02"
+          "key": "palm-407-l02"
         },
         {
           "kind": "drill",
@@ -2688,7 +2725,7 @@
           },
           "tokens": ["災害", "の", "ひがい", "は", "見る", "にたえません"],
           "distractors": ["ほりゅう"],
-          "key": "palm-397-l06"
+          "key": "palm-396-l06"
         },
         {
           "kind": "drill",
@@ -2697,7 +2734,7 @@
           "jp": "合意",
           "choices": ["合意", "発言", "議題"],
           "answer": 0,
-          "key": "palm-409-l02j"
+          "key": "palm-408-l02j"
         },
         {
           "kind": "drill",
@@ -2719,7 +2756,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-411-l03"
+          "key": "palm-410-l03"
         },
         {
           "kind": "drill",
@@ -2731,7 +2768,7 @@
           },
           "choices": ["発見", "発言", "議長"],
           "answer": 0,
-          "key": "palm-412-l04"
+          "key": "palm-411-l04"
         },
         {
           "kind": "drill",
@@ -2739,12 +2776,12 @@
           "words": ["yokohama", "seichou", "heion"],
           "trains": "te-yamanai",
           "meaning": {
-            "id": "Saya terus berharap pertumbuhan dan damai Yokohama.",
+            "id": "Saya selalu berharap Yokohama berkembang dan damai.",
             "en": "I sincerely wish for Yokohama's growth and peace."
           },
           "tokens": ["横浜", "の", "成長", "と", "へいおん", "をのぞんでやみません"],
           "distractors": ["廃止"],
-          "key": "palm-398-l06"
+          "key": "palm-397-l06"
         }
       ],
       "sessions": [
@@ -2752,17 +2789,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-396-l06",
-            "palm-406-l03",
-            "palm-407-l04",
-            "palm-408-l02",
+            "palm-395-l06",
+            "palm-405-l03",
+            "palm-406-l04",
+            "palm-407-l02",
             "palm-write-b",
-            "palm-397-l06",
-            "palm-409-l02j",
-            "palm-411-l03",
+            "palm-396-l06",
+            "palm-408-l02j",
+            "palm-410-l03",
             "palm-write-b2",
-            "palm-412-l04",
-            "palm-398-l06"
+            "palm-411-l04",
+            "palm-397-l06"
           ]
         }
       ]
@@ -2780,7 +2817,7 @@
           "kind": "write",
           "target": "zaru-wo-enai",
           "prompt": {
-            "id": "Katakan: karena soal tarif, aturan lama terpaksa dihapus.",
+            "id": "Katakan: karena soal tarif, pembatasan lama terpaksa dihapus.",
             "en": "Say: due to fare issues, we must abolish the old limit."
           },
           "accept": [
@@ -2834,7 +2871,7 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["dakyou", "tekkai", "haishi", "goui"]
+          "words": ["dakyou", "tekkai", "haishi", "goui", "hatsugen"]
         },
         {
           "key": "rev-match-2",
@@ -2844,7 +2881,7 @@
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["kyohi", "shinpan", "gidai", "gichou", "hatsugen"]
+          "words": ["kyohi", "shinpan", "gidai", "gichou"]
         },
         {
           "kind": "drill",
@@ -2856,7 +2893,7 @@
           },
           "choices": ["きそ", "発言", "議題"],
           "answer": 0,
-          "key": "review-432-l04"
+          "key": "review-431-l04"
         },
         {
           "kind": "drill",
@@ -2878,7 +2915,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-434-l02"
+          "key": "review-433-l02"
         },
         {
           "kind": "drill",
@@ -2891,7 +2928,7 @@
           },
           "tokens": ["ぼうさい", "への", "信頼", "をうしなったことは", "残念", "にたえません"],
           "distractors": ["ほりゅう"],
-          "key": "review-439-l06"
+          "key": "review-438-l06"
         },
         {
           "kind": "drill",
@@ -2903,7 +2940,7 @@
           },
           "choices": ["せいき", "発言", "議長"],
           "answer": 0,
-          "key": "review-436-l04"
+          "key": "review-435-l04"
         },
         {
           "kind": "drill",
@@ -2925,7 +2962,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-438-l02"
+          "key": "review-437-l02"
         },
         {
           "kind": "drill",
@@ -2949,7 +2986,7 @@
             "です"
           ],
           "distractors": ["譲歩"],
-          "key": "review-443-l06"
+          "key": "review-442-l06"
         },
         {
           "kind": "drill",
@@ -2971,7 +3008,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-433-l03"
+          "key": "review-432-l03"
         }
       ],
       "sessions": [
@@ -2980,18 +3017,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-432-l04",
-            "review-434-l02",
-            "review-439-l06",
+            "review-431-l04",
+            "review-433-l02",
+            "review-438-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-436-l04",
-            "review-438-l02",
+            "review-435-l04",
+            "review-437-l02",
             "rev-write-a2",
-            "review-443-l06",
+            "review-442-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-433-l03"
+            "review-432-l03"
           ]
         }
       ]

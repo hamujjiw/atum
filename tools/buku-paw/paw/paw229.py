@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('温暖化ゆえに、夏の東京はひじょうに暑いです', 'ゆえに', lead='Lengkapi:', hint='oleh karena'),
-        fill('寒いひは、温泉に入るにかぎります', 'にかぎります', lead='Lengkapi:', hint='paling mantap'),
+        fill('寒い日は、温泉に入るにかぎります', 'にかぎります', lead='Lengkapi:', hint='paling mantap'),
         fill('ごみの排出をへらすには、再生にかぎります', 'にかぎります', lead='Lengkapi:', hint='paling mantap'),
     ],
     vocab=[

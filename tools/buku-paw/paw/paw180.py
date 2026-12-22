@@ -10,8 +10,8 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 崖 洞 陸 隅 央',
     ],
     warmup=[
-        fill('落ち葉をみつつ、公園をあるきます', 'つつ', lead='Lengkapi:', hint='sambil (resmi)'),
-        fill('岩と崖をこえてどうくつにつきました', 'をこえて', lead='Lengkapi:', hint='melewati'),
+        fill('落ち葉をみつつ、公園を歩きます', 'つつ', lead='Lengkapi:', hint='sambil (resmi)'),
+        fill('岩と崖をこえてどうくつに着きました', 'をこえて', lead='Lengkapi:', hint='melewati'),
         fill('国をこえていずへ観光客が来ます', 'をこえて', lead='Lengkapi:', hint='melampaui'),
     ],
     vocab=[
@@ -25,7 +25,7 @@ BOOK = Book(
             'ni-tsuke',
             '〜につけ〜につけ: baik ... maupun ...',
             'A + につけ + B + につけ + reaksi / keadaan sama',
-            examples=['うれしいにつけ悲しいにつけ、海を見ます', '雨につけ風につけ、海岸線はかわります'],
+            examples=['うれしいにつけ悲しいにつけ、海を見ます', '雨につけ風につけ、海岸線は変わります'],
             body='Pola berpasangan *〜につけ〜につけ* berarti "baik saat A maupun saat B" atau "ketika A maupun B". Umumnya *A* dan *B* adalah pasangan makna berlawanan (*うれしい / 悲しい*, *良い / 悪い*, *雨 / 風*) yang memicu reaksi atau akibat serupa.',
             tips=[
                 'Bentuk ini bisa ditempelkan langsung pada kata sifat い (うれしいにつけ), kata benda (雨につけ), atau bentuk kamus kata kerja.',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('うれしいにつけ悲しいにつけ、海を見ます', 'につけ', lead='Lengkapi:', hint='baik saat (pertama)'),
-                order('雨につけ風につけ、海岸線はかわります', ['雨につけ', '風につけ、', '海岸線は', 'かわります']),
-                write('Tulis: "Saat hujan maupun berangin, garis pantai berubah."', '雨につけ風につけ、海岸線はかわります'),
+                order('雨につけ風につけ、海岸線は変わります', ['雨につけ', '風につけ、', '海岸線は', '変わります']),
+                write('Tulis: "Saat hujan maupun berangin, garis pantai berubah."', '雨につけ風につけ、海岸線は変わります'),
             ],
         ),
         Pattern(
@@ -66,8 +66,8 @@ BOOK = Book(
         'intro': 'Sambil duduk memandang deburan ombak di tepi Semenanjung Izu, Rina dan Tanaka mengobrol tentang kebiasaan memandang laut dan wajah pantai Izu di tiap musim.',
         'lines': [
             ('Rina', 'うれしいにつけ悲しいにつけ、海を見ます'),
-            ('Tanaka', '良いにつけ悪いにつけ、かぞくにはなします'),
-            ('Rina', '雨につけ風につけ、海岸線はかわります'),
+            ('Tanaka', '良いにつけ悪いにつけ、かぞくに話します'),
+            ('Rina', '雨につけ風につけ、海岸線は変わります'),
             ('Tanaka', '冬ともなると、あらなみがつよくなります'),
             ('Rina', '夏ともなると、いずの海辺はにぎやかです'),
         ],
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('良いにつけ悪いにつけ、かぞくにはなします'),
+        read('良いにつけ悪いにつけ、かぞくに話します'),
         read('冬ともなると、あらなみがつよくなります'),
         write('Tulis: "Begitu masuk musim dingin, tepi laut dingin."', '冬ともなると、海辺は寒いです'),
         kanji_write(('がけ', '崖'), ('りくち', '陸地'), ('ちゅうおう', '中央')),

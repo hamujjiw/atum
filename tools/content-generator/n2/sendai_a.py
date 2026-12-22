@@ -44,11 +44,11 @@ def s1(kanji):
         W('inoru', 'いのる', 'berdoa, memohon', 'to pray', '祈る'),
         W('sougyou', 'そうぎょう', 'pendirian usaha', 'founding of a business', '創業'),
         W('hokoru', 'ほこる', 'membanggakan', 'to take pride in', '誇る'),
-        W('tohoku', 'とうほく', 'wilayah Tohoku', 'Tohoku region', '東北'),
+        W('tohoku', 'とうほく', 'Tohoku (wilayah timur laut)', 'Tohoku (northeast region)', '東北'),
         W('toutoi', 'とうとい', 'mulia, sangat berharga', 'noble, precious', '尊い'),
         W('isshuu', 'いっしゅう', 'satu putaran penuh', 'one full lap, circuit', '一周'),
         W('seizou', 'せいぞう', 'pembuatan, produksi', 'manufacturing, production', '製造'),
-        W('inori', 'いのり', 'doa, permohonan', 'prayer, wish', '祈り'),
+        W('inori', 'いのり', 'doa, permohonan', 'prayer', '祈り'),
         W('suginamiki', 'すぎなみき', 'deretan pohon cedar', 'cedar-lined avenue', '杉並木'),
         W('miyagi', 'みやぎ', 'Prefektur Miyagi', 'Miyagi Prefecture', '宮城'),
         W('aobayama', 'あおばやま', 'Gunung Aoba', 'Mt. Aoba', '青葉山'),
@@ -64,8 +64,8 @@ def s1(kanji):
            'Use というものは after a noun to mean "what is called … / by nature, …"'),
           ('Hakikat suatu hal', 'By nature'),
           ['sendai', 'aoba', 'sugi', 'inoru', 'sougyou', 'hokoru'], [
-              ('{dentou}というものは{long}{hours-time}をかけてまもるものです', 'Yang namanya tradisi dijaga dalam waktu lama.', 'Tradition is something guarded over long years.'),
-              ('{sougyou}というものは{doryoku}と{kufuu}からうまれます', 'Yang namanya pendirian usaha lahir dari upaya.', 'Founding a business grows from effort and ideas.'),
+              ('{dentou}というものは{long}{hours-time}をかけて{守る:まもる}ものです', 'Yang namanya tradisi dijaga dalam waktu lama.', 'Tradition is something guarded over long years.'),
+              ('{sougyou}というものは{doryoku}と{kufuu}からうまれます', 'Yang namanya mendirikan usaha lahir dari kerja keras dan ide.', 'Founding a business grows from effort and ideas.'),
               ('{old}{sugi}というものは{quiet}な{chikara}をもっています', 'Pohon cedar tua itu punya kekuatan yang tenang.', 'Old Japanese cedar holds a quiet kind of power.'),
               ('{aoba}というものは{person}の{kokoro}を{odayaka}にします', 'Daun muda hijau itu membuat hati terasa tenang.', 'Fresh green leaves make the human heart feel calm.'),
               ('{bunka}というものは{chiiki}の{person}がそだてるものです', 'Yang namanya budaya dirawat oleh warga setempat.', 'Culture is something that local people nurture.'),
@@ -193,7 +193,7 @@ def s3(kanji):
           ('Boleh dibilang', 'Fair to say'),
           ['gyutan', 'shitazawari', 'sumibi', 'robata', 'tsukemono', 'atsugiri'], [
               ('{gyutan}は{sendai}の{famous}な{food}といってもいいです', 'Gyutan boleh dibilang makanan terkenal di Sendai.', 'You could say gyutan is a famed Sendai dish.'),
-              ('{sumibi}でやく{gyutan}は{tokubetsu}な{aji}といってもいいです', 'Gyutan panggang arang boleh dibilang bercita rasa khas.', 'Charcoal-grilled gyutan has a special taste.'),
+              ('{sumibi}で{焼く:やく}{gyutan}は{tokubetsu}な{aji}といってもいいです', 'Gyutan panggang arang boleh dibilang bercita rasa khas.', 'Charcoal-grilled gyutan has a special taste.'),
               ('{atsugiri}の{beef}は{yawarakai-a}といってもいいです', 'Daging sapi potong tebal ini boleh dibilang empuk.', 'This thick-cut beef is fairly tender to eat.'),
               ('{this-n}{tsukemono}は{miyagi}の{aji}といってもいいです', 'Acar ini boleh dibilang rasa khas dari Miyagi.', 'You could call these pickles the taste of Miyagi.'),
               ('{robata}の{cooking}は{sendai}の{miryoku}といってもいいです', 'Masakan tepi perapian boleh dibilang daya tarik Sendai.', 'Hearthside cooking is part of Sendai charm.'),
@@ -218,7 +218,7 @@ def s3(kanji):
            'Use ということは after a plain form to mean "which means / so that means …"'),
           ('Itu berarti', 'Which means'),
           ['mokutan', 'danro', 'asazuke', 'usugiri', 'usuaji', 'atsumi'], [
-              ('{mokutan}をつかうということは、{kaori}がよくなるのですね', 'Memakai arang kayu berarti aromanya jadi harum.', 'Using wood charcoal means the aroma turns rich.'),
+              ('{mokutan}を{使う:つかう}ということは、{kaori}がよくなるのですね', 'Memakai arang kayu berarti aromanya jadi harum.', 'Using wood charcoal means the aroma turns rich.'),
               ('{danro}に{fire-n}があるということは、{today}は{cold-weather}ですね', 'Ada api di perapian berarti hari ini terasa dingin.', 'A fire in the hearth means today is quite cold.'),
               ('{usuaji}にするということは、{zairyou-n3}の{aji}をいかすことです', 'Memakai bumbu ringan berarti menonjolkan rasa bahan.', 'Light seasoning means letting ingredients shine.'),
               ('{asazuke}ができたということは、{meal-n}の{prep-n}がおわりましたね', 'Acar segar sudah jadi berarti makan siap disajikan.', 'Fresh pickles are done, so the meal is ready.'),
@@ -240,7 +240,7 @@ def s4(kanji):
         W('shiogama', 'しおがま', 'Shiogama', 'Shiogama', '塩釜'),
         W('yuuransen', 'ゆうらんせん', 'kapal wisata', 'sightseeing boat', '遊覧船'),
         W('kokuhou', 'こくほう', 'pusaka nasional', 'national treasure', '国宝'),
-        W('chinmi', 'ちんみ', 'hidangan laut langka', 'rare delicacy', '珍味'),
+        W('chinmi', 'ちんみ', 'hidangan langka', 'rare delicacy', '珍味'),
         W('tooasa', 'とおあさ', 'pantai landai dangkal', 'gently shelving shoal', '遠浅'),
         W('takara', 'たから', 'harta berharga', 'treasure', '宝'),
         W('hougyoku', 'ほうぎょく', 'batu permata mulia', 'precious jewel, gem', '宝玉'),
@@ -258,7 +258,7 @@ def s4(kanji):
           ('Tanpa gentar', 'Undaunted by'),
           ['matsushima', 'harou', 'asai', 'kaitei', 'takaramono', 'shinju', 'mezurashii'], [
               ('{harou}をものともせず、{boat}は{matsushima}へすすみます', 'Tanpa gentar ombak besar, kapal melaju ke Matsushima.', 'Undaunted by high swells, the boat nears Matsushima.'),
-              ('{arashi}をものともせず、{old}{tree}は{island}にたっています', 'Tanpa gentar badai, pohon tua berdiri di pulau itu.', 'Undaunted by storms, the old tree stands on the isle.'),
+              ('{arashi}をものともせず、{old}{tree}は{island}に{立って:たって}います', 'Tanpa gentar badai, pohon tua berdiri di pulau itu.', 'Undaunted by storms, the old tree stands on the isle.'),
               ('{strong-a}{wind}をものともせず、{bird}は{sea}をとびます', 'Tanpa gentar angin kencang, burung terbang di laut.', 'Undaunted by strong winds, birds fly over the sea.'),
               ('{cold}{rain}をものともせず、{kaitei}の{work-n}をつづけます', 'Tanpa gentar hujan dingin, kerja dasar laut berlanjut.', 'Despite cold rain, work on the seabed continues.'),
               ('{samusa}をものともせず、{kankoukyaku}は{matsushima}へ{go-masu}', 'Tanpa gentar hawa dingin, turis pergi ke Matsushima.', 'Undaunted by the cold, tourists visit Matsushima.'),
@@ -321,9 +321,9 @@ def s5(kanji):
            'Use V-た + か + V-ないかのうちに to mean "hardly had … when …"'),
           ('Hampir belum selesai', 'Hardly had … when'),
           ['shimo', 'koyomi', 'yoizora', 'hikage', 'shunkan', 'tokasu'], [
-              ('{window}をあけたかあけないかのうちに、{shimo}がみえました', 'Belum sempat buka jendela penuh, embun beku tampak.', 'Hardly had I opened the window when frost showed.'),
-              ('{taiyou}がでたかでないかのうちに、{shimo}がとけました', 'Baru saja matahari terbit, embun beku pun mencair.', 'Hardly had the sun risen when the frost melted.'),
-              ('{rain}がやんだかやまないかのうちに、{sky}に{niji}がでました', 'Baru saja hujan berhenti, pelangi muncul di langit.', 'Hardly had the rain stopped when a rainbow shone.'),
+              ('{window}を{開けた:あけた}か{開けない:あけない}かのうちに、{shimo}が{見えました:みえました}', 'Belum sempat buka jendela penuh, embun beku tampak.', 'Hardly had I opened the window when frost showed.'),
+              ('{taiyou}が{出た:でた}か{出ない:でない}かのうちに、{shimo}がとけました', 'Baru saja matahari terbit, embun beku pun mencair.', 'Hardly had the sun risen when the frost melted.'),
+              ('{rain}がやんだかやまないかのうちに、{sky}に{niji}が{出ました:でました}', 'Baru saja hujan berhenti, pelangi muncul di langit.', 'Hardly had the rain stopped when a rainbow shone.'),
               ('{house}をでたかでないかのうちに、{cold}{wind}がふきました', 'Baru saja keluar rumah, angin dingin langsung bertiup.', 'Hardly had I left home when a cold wind blew.'),
               ('{yoizora}をみあげたかみあげないかのうちに、{hikari}がきえました', 'Baru saja menengadah ke langit senja, cahaya padam.', 'Hardly had I looked up when the light faded.'),
           ])
@@ -334,9 +334,9 @@ def s5(kanji):
            'Use そばから after V-た to mean "as soon as … / right after …"'),
           ('Baru saja, langsung lagi', 'Right after'),
           ['shimobashira', 'kyuureki', 'kokage', 'isshun', 'hatsushimo', 'nijiiro', 'koyoi'], [
-              ('{snow}はふったそばから、{taiyou}の{hikari}でとけます', 'Baru saja salju turun, langsung cair kena mentari.', 'As soon as snow falls, sunlight melts it away.'),
-              ('{hatsushimo}はおりたそばから、{morning-t}の{wind}できえます', 'Baru saja embun beku turun, langsung hilang ditiup.', 'Right after first frost forms, wind melts it.'),
-              ('{kyuureki}の{word-n}はおぼえたそばから、わすれてしまいます', 'Baru saja hafal istilah kalender lama, langsung lupa.', 'Right after I learn lunar terms, I forget them.'),
+              ('{snow}は{降った:ふった}そばから、{taiyou}の{hikari}でとけます', 'Baru saja salju turun, langsung cair kena mentari.', 'As soon as snow falls, sunlight melts it away.'),
+              ('{hatsushimo}はおりたそばから、{morning-t}の{wind}できえます', 'Embun beku pertama baru turun, langsung hilang kena angin pagi.', 'Right after first frost forms, the morning wind melts it.'),
+              ('{kyuureki}の{word-n}は{覚えた:おぼえた}そばから、{忘れて:わすれて}しまいます', 'Baru saja hafal istilah kalender lama, langsung lupa.', 'Right after I learn lunar terms, I forget them.'),
               ('{shimobashira}はできたそばから、{warm}{wind}でとけます', 'Baru saja kristal es jadi, langsung cair kena angin.', 'Right after frost columns form, warm wind melts them.'),
               ('{souji}をしたそばから、{kokage}に{leaf}がおちてきます', 'Baru saja disapu, daun gugur jatuh di teduhan pohon.', 'Right after I sweep, leaves fall in the shade.'),
           ])
@@ -347,7 +347,7 @@ def s5(kanji):
            'Use なり after a dictionary verb to mean "the instant … / as soon as …"'),
           ('Seketika setelah', 'The instant'),
           ['seireki', 'mabataki', 'haruarashi', 'kogarashi', 'yamakage', 'yoimatsuri'], [
-              ('{friend}は{house}に{return-v}なり、{danro}のまえにすわりました', 'Begitu pulang ke rumah, teman langsung duduk di perapian.', 'The instant my friend got home, he sat by the fire.'),
+              ('{friend}は{house}に{return-v}なり、{danro}の{before-n}すわりました', 'Begitu sampai rumah, teman langsung duduk di depan perapian.', 'The instant my friend got home, he sat by the fire.'),
               ('{family}は{station}に{arrive-v}なり、{yoimatsuri}の{photo}をとりました', 'Begitu tiba di stasiun, keluarga memotret malam festival.', 'The instant we arrived, my family took photos.'),
               ('{child}は{window}を{open-tr}なり、{samusa}ですぐにしめました', 'Begitu buka jendela, anak itu langsung menutupnya.', 'The instant he opened the window, he shut it.'),
               ('{teacher}は{koyomi}を{watch-v}なり、{seireki}の{kiroku}をかきました', 'Begitu melihat kalender, guru langsung mencatat Masehi.', 'The instant the teacher looked, he wrote a note.'),
@@ -364,8 +364,8 @@ def s6(kanji):
         W('hata', 'はた', 'bendera, panji', 'flag, banner', '旗'),
         W('shutsujin', 'しゅつじん', 'keberangkatan ke medan', 'departure for battle', '出陣'),
         W('heishi', 'へいし', 'prajurit, tentara', 'soldier', '兵士'),
-        W('date', 'だて', 'klan Date', 'Date clan'),
-        W('masamune', 'まさむね', 'Masamune', 'Masamune', '正宗'),
+        W('date', 'だて', 'Date (klan samurai)', 'Date (samurai clan)'),
+        W('masamune', 'まさむね', 'Masamune', 'Masamune', '政宗'),
         W('touken', 'とうけん', 'pedang dan bilah', 'swords and blades', '刀剣'),
         W('yumiya', 'ゆみや', 'busur dan panah', 'bow and arrow', '弓矢'),
         W('hatajirushi', 'はたじるし', 'panji lambang pasukan', 'banner, emblem flag', '旗印'),
@@ -386,7 +386,7 @@ def s6(kanji):
           ('Berdasarkan pada', 'In accordance with'),
           ['katana', 'yumi', 'ya-arrow', 'hata', 'shutsujin', 'heishi'], [
               ('{rekishi}の{jijitsu}にそくして、{katana}の{tenji}をひらきます', 'Berdasarkan fakta sejarah, kami buka pameran pedang.', 'Based on historic facts, we open a sword exhibit.'),
-              ('{old}{kiroku}にそくして、{shutsujin}の{hata}をつくりました', 'Berdasarkan catatan lama, panji pasukan dibuat ulang.', 'Based on old records, we remade the battle flag.'),
+              ('{old}{kiroku}にそくして、{shutsujin}の{hata}を{作りました:つくりました}', 'Berdasarkan catatan lama, panji pasukan dibuat ulang.', 'Based on old records, we remade the battle flag.'),
               ('{kisoku}にそくして、{yumi}と{ya-arrow}の{practice-n}をします', 'Sesuai dengan aturan, kami berlatih busur dan panah.', 'Following the rules, we practice bow and arrow.'),
               ('{shiryou}にそくして、{heishi}の{kurashi}を{setsumei}します', 'Berdasarkan dokumen, kami jelaskan hidup prajurit.', "Based on archives, we explain a soldier's life."),
               ('{joukyou}にそくして、{shiro}の{hozon}の{keikaku}をかえます', 'Sesuai kondisi, kami ubah rencana pelestarian kastil.', 'Based on conditions, we adjust the preservation plan.'),
@@ -398,7 +398,7 @@ def s6(kanji):
            'Use をはいけいに after a noun to mean "against the backdrop / background of …"'),
           ('Berlatar belakang', 'Against the backdrop'),
           ['date', 'masamune', 'touken', 'yumiya', 'hatajirushi', 'samurai'], [
-              ('{aobayama}をはいけいに、{masamune}の{photo}をとりました', 'Berlatar Gunung Aoba, saya memotret Masamune.', 'With Mt. Aoba behind, I took a photo of Masamune.'),
+              ('{aobayama}をはいけいに、{masamune}の{photo}をとりました', 'Berlatar Gunung Aoba, saya memotret patung Masamune.', "With Mt. Aoba behind, I photographed Masamune's statue."),
               ('{touken}の{ninki}をはいけいに、{kankoukyaku}がふえています', 'Berlatar kepopuleran pedang, jumlah turis meningkat.', 'With rising sword popularity, tourist numbers grow.'),
               ('{date}の{rekishi}をはいけいに、{sendai}の{bunka}はそだちました', 'Berlatar sejarah Date, budaya Sendai pun berkembang.', 'Against Date history, Sendai culture flourished.'),
               ('{old}{shiro}をはいけいに、{samurai}の{hatajirushi}がならびます', 'Berlatar kastil tua, panji samurai berjajar rapi.', 'Against the old castle, samurai banners line up.'),
@@ -475,9 +475,9 @@ def s7(kanji):
            'Use にひきつづき after a noun to mean "continuing from / immediately after …"'),
           ('Melanjutkan dari', 'Continuing from'),
           ['fusuma', 'washitsu', 'yane', 'ikegaki', 'nagasode', 'hiroma'], [
-              ('{last-year}にひきつづき、{this-year}も{washitsu}で{tea}をのみます', 'Melanjutkan tahun lalu, tahun ini kami minum teh lagi.', 'As last year, we drink tea in the Japanese room.'),
-              ('{yane}にひきつづき、{fusuma}と{shouji}もあたらしくしました', 'Menyusul atap, fusuma dan shoji juga diperbarui.', 'Following the roof, fusuma and shoji were renewed.'),
-              ('{hiroma}にひきつづき、{bettou}の{tenji}もあんないします', 'Menyusul balai luas, pameran paviliun ikut dipandu.', 'After the main hall, we also guide the annex show.'),
+              ('{last-year}にひきつづき、{this-year}も{washitsu}で{tea}を{飲みます:のみます}', 'Seperti tahun lalu, tahun ini kami minum teh di ruang tatami.', 'As last year, we drink tea in the Japanese room.'),
+              ('{yane}にひきつづき、{fusuma}と{shouji}も{新しく:あたらしく}しました', 'Menyusul atap, fusuma dan shoji juga diperbarui.', 'Following the roof, fusuma and shoji were renewed.'),
+              ('{hiroma}にひきつづき、{bettou}の{tenji}も{案内:あんない}します', 'Menyusul balai luas, pameran paviliun ikut dipandu.', 'After the main hall, we also guide the annex show.'),
               ('{ikegaki}にひきつづき、{garden}の{sugi}も{teinei}にまもります', 'Menyusul pagar tanaman, cedar taman tetap dijaga.', 'Following the hedge, we guard the garden cedars.'),
               ('{furisode}にひきつづき、{nagasode}の{kimono}も{ninki}です', 'Menyusul furisode, kimono lengan panjang juga laris.', 'Following furisode, long-sleeved kimono stay popular.'),
           ])
@@ -515,7 +515,7 @@ def s8(kanji):
           ['zao', 'tsume', 'torinosu', 'kuma', 'ke-fur', 'kinuito'], [
               ('{zao}の{mountain}は{pretty}な{scenery}にことかきません', 'Gunung Zao tak pernah kekurangan pemandangan indah.', 'Mt. Zao is never short of pretty mountain scenery.'),
               ('{sendai}の{travel}は{delicious}{food}と{souvenir}にことかきません', 'Wisata Sendai tak pernah kurang makanan dan suvenir.', 'A Sendai trip is never short of food and gifts.'),
-              ('{zao}の{woods}は{torinosu}をみる{basho}にことかきません', 'Hutan Zao tak pernah kurang tempat lihat sarang.', 'Zao woods are never short of bird-nest spots.'),
+              ('{zao}の{woods}は{torinosu}を{見る:みる}{basho}にことかきません', 'Hutan Zao tak pernah kurang tempat lihat sarang.', 'Zao woods are never short of bird-nest spots.'),
               ('{this-n}{chiiki}は{kinuito}の{zairyou-n3}にことかきません', 'Wilayah ini tak pernah kekurangan bahan benang sutra.', 'This region is never short of silk-thread material.'),
               ('{tohoku}は{season}ごとの{shizen}の{miryoku}にことかきません', 'Tohoku tak pernah kurang pesona alam tiap musim.', 'Tohoku is never short of seasonal natural charm.'),
           ])
@@ -526,9 +526,9 @@ def s8(kanji):
            'Use にしてはじめて after a noun to mean "only by / only in … can one …"'),
           ('Hanya oleh itu', 'Only then / only by'),
           ['shikanotsuno', 'kegawa', 'subako', 'kojika', 'koguma', 'kinuorimono'], [
-              ('{shokunin}にしてはじめて、{this-n}{kinuorimono}がつくれます', 'Hanya perajin ahli yang bisa membuat kain sutra ini.', 'Only a true artisan can make this silk fabric.'),
+              ('{shokunin}にしてはじめて、{this-n}{kinuorimono}が{作れます:つくれます}', 'Hanya perajin ahli yang bisa membuat kain sutra ini.', 'Only a true artisan can make this silk fabric.'),
               ('{zao}にしてはじめて、{this-n}{subarashii}{scenery}にであえます', 'Hanya di Gunung Zao kita jumpai pemandangan ini.', 'Only at Mt. Zao can you see such splendid views.'),
-              ('{yutaka}な{woods}にしてはじめて、{kojika}や{koguma}がそだちます', 'Hanya di hutan subur anak rusa dan beruang tumbuh.', 'Only in lush woods can fawns and cubs grow up.'),
+              ('{yutaka}な{woods}にしてはじめて、{kojika}や{koguma}がそだちます', 'Hanya di hutan subur anak rusa dan anak beruang bisa tumbuh.', 'Only in lush woods can fawns and cubs grow up.'),
               ('{adult}にしてはじめて、{tohoku}の{dentou}の{kachi}がわかります', 'Baru saat dewasa kita paham nilai tradisi Tohoku.', 'Only as an adult do you grasp Tohoku tradition.'),
               ('{teacher}にしてはじめて、{shikanotsuno}の{rekishi}をかたれます', 'Hanya guru yang mampu kisahkan sejarah tanduk rusa.', "Only the teacher can tell the antlers' history."),
           ])
@@ -541,7 +541,7 @@ def s8(kanji):
           ['juhyou', 'okama', 'saru', 'tanuki', 'usagi', 'kamoshika', 'sudachi'], [
               ('{zao}で{every-day}{snow}がふってはかないません', 'Saya tak sanggup kalau Zao turun salju tiap hari.', 'I cannot stand it if snow falls at Zao daily.'),
               ('{mountain}の{road}で{kuma}にあってはかないません', 'Saya tak sanggup kalau bertemu beruang di jalan.', 'I cannot stand meeting a bear on the trail.'),
-              ('{juhyou}のまえで{kiri}がでてはかないません', 'Tak sanggup kalau kabut muncul di depan pohon es.', 'I cannot stand fog rising before the frost trees.'),
+              ('{juhyou}の{前:まえ}で{kiri}がでてはかないません', 'Tak sanggup kalau kabut muncul di depan pohon es.', 'I cannot stand fog rising before the frost trees.'),
               ('{okama}で{saru}に{fruit}をとられてはかないません', 'Tak sanggup kalau buah diambil monyet di Okama.', 'I cannot stand monkeys taking fruit at Okama.'),
               ('{strong-a}{wind}で{subako}がおちてはかないません', 'Tak sanggup kalau kotak sarang jatuh kena angin.', 'I cannot stand wind knocking down the nest box.'),
           ])

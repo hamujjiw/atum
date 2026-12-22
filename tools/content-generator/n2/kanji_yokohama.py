@@ -11,7 +11,7 @@ _DATA = """
 193|貿|ボウ|-|perdagangan|trade|貿易|ぼうえき|perdagangan|trade
 193|契|ケイ|ちぎ.る|janji; kontrak|pledge, contract|契約|けいやく|kontrak|contract
 193|航|コウ|-|berlayar; penerbangan|navigate, sail|航海|こうかい|pelayaran|voyage
-193|泊|ハク|と.まる・と.める|menginap|stay overnight|宿泊|しゅくはく|penginapan|lodging
+193|泊|ハク|と.まる・と.める|menginap|stay overnight|宿泊|しゅくはく|menginap, bermalam|staying overnight
 193|眺|チョウ|なが.める|memandang|gaze at, view|眺める|ながめる|memandang|to gaze at
 193|灯|トウ|ひ・あかり|lampu; lentera|lamp, light|灯台|とうだい|mercusuar|lighthouse
 193|華|カ・ケ|はな|megah; Tionghoa|splendor, flower|中華街|ちゅうかがい|Pecinan|Chinatown

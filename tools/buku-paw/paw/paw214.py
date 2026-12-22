@@ -41,14 +41,14 @@ BOOK = Book(
             'kagiri-dewa',
             '〜かぎりでは: sejauh yang saya tahu/lihat',
             'V(kamus/ている/た) / Nの + かぎりでは + informasi',
-            examples=['見たかぎりでは、色彩がいちばんきれいでした', '聞いたかぎりでは、宴会には観光客も来ます'],
+            examples=['見たかぎりでは、色彩が一番きれいでした', '聞いたかぎりでは、宴会には観光客も来ます'],
             body='Gunakan *かぎりでは* untuk memberi batas sopan bahwa pernyataanmu hanya berdasarkan informasi yang kamu ketahui, dengar, atau lihat sendiri. Cara ini menjaga agar ucapan tetap hati-hati dan akurat.',
             tips=[
                 'Tiga bentuk yang paling sering dipakai adalah 知っているかぎりでは, 聞いたかぎりでは, dan 見たかぎりでは.',
                 'Berbeda dari かぎりだ (puncak perasaan), かぎりでは membatasi ruang lingkup pengetahuan atau pengamatan.',
             ],
             exercise=[
-                fill('見たかぎりでは、色彩がいちばんきれいでした', 'かぎりでは', hint='sejauh'),
+                fill('見たかぎりでは、色彩が一番きれいでした', 'かぎりでは', hint='sejauh'),
                 order('聞いたかぎりでは、宴会には観光客も来ます', ['聞いた', 'かぎりでは、', '宴会には', '観光客も来ます']),
                 write('Tulis: "Sejauh yang saya dengar, turis juga datang."', '聞いたかぎりでは、宴会には観光客も来ます'),
             ],
@@ -66,13 +66,13 @@ BOOK = Book(
         'intro': 'Di tengah sorak penonton dan warna-warni lampion festival, Tanaka dan Rina merayakan keberhasilan acara serta penghargaan yang diterima tim mereka.',
         'lines': [
             ('Tanaka', '受賞を皆で祝うことができて、うれしいかぎりです'),
-            ('Rina', '横浜のあたたかい歓迎は、心からありがたいかぎりです'),
+            ('Rina', '横浜の温かい歓迎は、心からありがたいかぎりです'),
             ('Tanaka', '祭りの開催がせいこうして、よろこばしいかぎりです'),
-            ('Rina', '見たかぎりでは、色彩がいちばんきれいでした'),
+            ('Rina', '見たかぎりでは、色彩が一番きれいでした'),
             ('Tanaka', '聞いたかぎりでは、宴会には観光客も来ます'),
         ],
         'questions': [
-            ask('Apa yang paling indah dari festival sejauh pengamatan Rina?', 'Tata warnanya (色彩がいちばんきれいでした).'),
+            ask('Apa yang paling indah dari festival sejauh pengamatan Rina?', 'Tata warnanya (色彩が一番きれいでした).'),
             ask('Siapa yang kabarnya juga akan menghadiri jamuan pesta?', 'Para wisatawan (観光客も来ます).'),
         ],
     },
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('横浜のあたたかい歓迎は、心からありがたいかぎりです'),
+        read('横浜の温かい歓迎は、心からありがたいかぎりです'),
         read('私が知っているかぎりでは、祭りの開催はせいこうでした'),
         write('Tulis: "Sejauh yang saya dengar, turis juga datang."', '聞いたかぎりでは、宴会には観光客も来ます'),
         kanji_write(('いわう', '祝う'), ('かいさい', '開催'), ('えんかい', '宴会'), ('はくしゅ', '拍手'), ('しきさい', '色彩')),

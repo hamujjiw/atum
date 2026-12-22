@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 涙 肩 腰 湿 乾',
     ],
     warmup=[
-        fill('今はねているばあいではありません', 'ばあいではありません', lead='Lengkapi:', hint='bukan waktunya'),
+        fill('今は寝ているばあいではありません', 'ばあいではありません', lead='Lengkapi:', hint='bukan waktunya'),
         fill('テストの朝、わらっているばあいではありません', 'ばあいではありません', lead='Lengkapi:', hint='bukan waktunya'),
-        fill('血がでたら、部屋でまってはいられません', 'はいられません', lead='Lengkapi:', hint='tak bisa terus'),
+        fill('血が出たら、部屋で待ってはいられません', 'はいられません', lead='Lengkapi:', hint='tak bisa terus'),
     ],
     vocab=[
         ('Perasaan dan pegal tubuh', ['namida', 'namidame', 'kata', 'katakori', 'koshi', 'youtsuu']),
@@ -41,7 +41,7 @@ BOOK = Book(
             'mo-kamawazu',
             'Nもかまわず: tanpa peduli pada N',
             'N(gangguan / cuaca / pandangan) + もかまわず',
-            examples=['今日はにわかあめもかまわず、はしりました', '朝露もかまわず、あるきました'],
+            examples=['今日はにわかあめもかまわず、はしりました', '朝露もかまわず、歩きました'],
             body='Pola *Nもかまわず* menyatakan kamu melakukan sesuatu *tanpa memedulikan* gangguan, cuaca, atau hal yang biasanya dihindari (*朝露もかまわず* = tanpa peduli embun pagi). Nuansanya menonjolkan fokus penuh atau sikap tidak gentar pada kondisi luar.',
             tips=[
                 'Bedakan dari をよそに: をよそに mengabaikan perasaan atau pendapat orang lain, sedangkan もかまわず mengabaikan gangguan fisik atau sekitar (hujan, lembap, tatapan).',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('今日はにわかあめもかまわず、はしりました', 'もかまわず', hint='tanpa peduli'),
-                order('朝露もかまわず、あるきました', ['朝露も', 'かまわず、', 'あるきました']),
-                write('Tulis: "Tanpa peduli embun pagi, saya berjalan."', '朝露もかまわず、あるきました'),
+                order('朝露もかまわず、歩きました', ['朝露も', 'かまわず、', '歩きました']),
+                write('Tulis: "Tanpa peduli embun pagi, saya berjalan."', '朝露もかまわず、歩きました'),
             ],
         ),
     ],
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Pagi berembun sebelum hari terakhir',
         'intro': 'Sambil berjalan santai di pagi yang lembap dengan embun tipis, Rina dan Tanaka mengobrol tentang pentingnya mendengar nasihat kesehatan dan cuaca Shizuoka.',
         'lines': [
-            ('Rina', '朝露もかまわず、あるきました'),
+            ('Rina', '朝露もかまわず、歩きました'),
             ('Tanaka', '今日はにわかあめもかまわず、はしりました'),
             ('Rina', '湿気もかまわず、窓をあけました'),
             ('Tanaka', '医者のちゅういをよそに、運動します'),

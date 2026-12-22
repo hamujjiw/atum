@@ -7,7 +7,7 @@ dict(id='surat-sd1', limit='paw-244', stage=82, after='Sendai tahap peta 2', sen
  title=('Tiba di Sendai dan Jalan Aoba', 'Arriving in Sendai and Aoba-dori'),
  paras=[
   ('こんにちは。アトムです。げんきですか。', 'Halo. Saya Atum. Apakah kamu sehat?', 'Hello. It is Atum. How are you?'),
-  ('クロさんは、仙台に着いたそうですね。青葉というものは人の心をおだやかにします。', 'Katanya Kuro sudah sampai di Sendai, ya. Daun muda hijau itu membuat hati terasa tenang.', 'I hear you arrived in Sendai, Kuro. Fresh green leaves make the heart feel calm.'),
+  ('クロさんは、仙台に着いたそうですね。青葉というものは人の心を穏やかにします。', 'Katanya Kuro sudah sampai di Sendai, ya. Daun muda hijau itu membuat hati terasa tenang.', 'I hear you arrived in Sendai, Kuro. Fresh green leaves make the heart feel calm.'),
   ('春といえども、仙台の朝は寒いですね。みやぎでは、昔ながらにみそを作り続けているそうです。', 'Walau sudah musim semi, pagi di Sendai tetap dingin, ya. Katanya di Miyagi, miso terus dibuat dengan cara lama.', 'Even in spring, Sendai mornings feel cold. I hear Miyagi keeps making miso in the traditional way.'),
   ('牛たんは仙台の有名な食べ物といってもいいです。また、いっしょにずんだも食べましょう。', 'Gyutan boleh dibilang makanan terkenal di Sendai. Lain kali, ayo makan zunda juga bersama.', 'You could say gyutan is a famed Sendai dish. Let us eat zunda together next time too.'),
  ],
@@ -21,7 +21,7 @@ dict(id='surat-sd2', limit='paw-246', stage=83, after='Sendai tahap peta 3', sen
  title=('Kuliner Sendai dan Teluk Matsushima', 'Sendai Cuisine and Matsushima Bay'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
-  ('炭火で焼く牛たんは、特別な味といってもいいですね。ずんだは甘いというか、さわやかな味ですか。', 'Gyutan panggang arang boleh dibilang punya rasa istimewa, ya. Apakah zunda itu manis, atau tepatnya bercita rasa segar?', 'Charcoal-grilled gyutan has a special taste. Is zunda sweet, or rather fresh in flavor?'),
+  ('炭火で焼く牛たんは、特別な味といってもいいですね。ずんだは甘いというか、爽やかな味ですか。', 'Gyutan panggang arang boleh dibilang punya rasa istimewa, ya. Apakah zunda itu manis, atau tepatnya bercita rasa segar?', 'Charcoal-grilled gyutan has a special taste. Is zunda sweet, or rather fresh in flavor?'),
   ('松島が人気なのは、おどろくにあたりません。朝の光は松島の海とあいまってすばらしいです。', 'Matsushima sangat populer, itu tidak mengherankan. Cahaya pagi berpadu dengan laut Matsushima amat memukau.', 'Matsushima being popular is no surprise at all. Morning light pairs with the Matsushima sea magnificently.'),
   ('ゆうらんせんは安全なので、心配するにあたりません。私も松島の小島を見てみたいです。', 'Kapal wisata itu aman, jadi tidak perlu khawatir. Saya juga ingin melihat pulau-pulau kecil di Matsushima.', 'The sightseeing boat is safe, so there is no need to worry. I want to see the Matsushima islets too.'),
  ],
@@ -35,7 +35,7 @@ dict(id='surat-sd3', limit='paw-250', stage=84, after='Sendai tahap peta 5', sen
  title=('Musim Tohoku dan Kastil Aoba', 'Tohoku Seasons and Aoba Castle'),
  paras=[
   ('こんにちは。エースです。げんきですか。', 'Halo. Saya Ace. Apakah kamu sehat?', 'Hello. It is Ace. How are you?'),
-  ('雨がやんだかやまないかのうちに、空に虹が出たそうですね。窓をあけたかあけないかのうちに、霜が見えました。', 'Katanya baru saja hujan berhenti, pelangi langsung muncul di langit, ya. Baru saja saya membuka jendela, embun beku langsung terlihat.', 'I hear a rainbow appeared the moment the rain stopped. Hardly had I opened the window when frost showed.'),
+  ('雨がやんだかやまないかのうちに、空に虹が出たそうですね。窓を開けたか開けないかのうちに、霜が見えました。', 'Katanya baru saja hujan berhenti, pelangi langsung muncul di langit, ya. Baru saja saya membuka jendela, embun beku langsung terlihat.', 'I hear a rainbow appeared the moment the rain stopped. Hardly had I opened the window when frost showed.'),
   ('だての歴史をはいけいに、仙台の文化が有名になりました。青葉山をはいけいに、まさむねの写真をとりましたか。', 'Berlatar sejarah klan Date, budaya Sendai menjadi terkenal. Apakah kamu memotret Masamune berlatar Gunung Aoba?', 'Against Date history, Sendai culture became famous. Did you take a photo of Masamune with Mt. Aoba behind?'),
   ('祭りの開催にさきんじて、かぶととよろいが見られます。歴史のじじつにそくして、刀の展示を見に行きましょう。', 'Sebelum festival digelar, helm dan zirah sudah bisa dilihat. Ayo kita lihat pameran pedang yang berdasar fakta sejarah.', 'Ahead of the festival, the helmet and armor can already be seen. Let us visit the sword exhibit based on historic facts.'),
  ],
@@ -64,7 +64,7 @@ dict(id='surat-sd5', limit='paw-256', stage=86, after='Sendai tahap peta 8', sen
  paras=[
   ('こんにちは。アトムです。', 'Halo. Saya Atum.', 'Hello. It is Atum.'),
   ('鉱泉の報告を書きおえましたか。私は昨日、軟水と硬水を調べおえました。', 'Apakah kamu sudah selesai menulis laporan mata air mineral? Kemarin saya selesai memeriksa air lunak dan air sadah.', 'Did you finish writing the mineral spring report? Yesterday I finished examining soft and hard water.'),
-  ('職人の木彫りの写真をみかえしました。辞典がいかに便利かよく分かりました。', 'Saya melihat kembali foto ukiran kayu perajin. Saya paham benar betapa praktisnya kamus referensi.', 'I looked back at photos of artisan wood carvings. I realized how handy a dictionary is.'),
+  ('職人の木彫りの写真をみかえしました。辞典がいかに便利かよく分かりました。', 'Saya melihat kembali foto ukiran kayu perajin. Saya paham benar betapa praktisnya kamus.', 'I looked back at photos of artisan wood carvings. I realized how handy a dictionary is.'),
   ('毎日の努力がいかに大切か分かりますね。せっかくの休みなので、ゆっくり休んでください。', 'Saya mengerti betapa pentingnya usaha setiap hari, ya. Mumpung hari libur, istirahatlah dengan santai.', 'I understand how vital daily effort is. Since it is a precious day off, please rest calmly.'),
  ],
  sign='アトムより', new=[],
@@ -77,9 +77,9 @@ dict(id='surat-sd6', limit='paw-258', stage=87, after='Sendai tahap peta 9', sen
  title=('Boneka Kokeshi dan Perpustakaan', 'Kokeshi Dolls and the Library'),
  paras=[
   ('こんにちは。ミコです。', 'Halo. Saya Miko.', 'Hello. It is Miko.'),
-  ('このこけしの思い出はけっして忘れません。手作業の努力はけっしてむだではありませんね。', 'Kenangan boneka kokeshi ini tidak akan pernah saya lupakan. Usaha pengerjaan tangan tidak pernah sia-sia, ya.', 'I will never forget this kokeshi doll memory. The effort of handwork is never wasted.'),
-  ('えつらんしつは静かだとおもいきや、人が多いそうです。あしたは資料室が休みだとか。', 'Dikira ruang baca sepi, ternyata banyak orang, ya. Katanya besok ruang dokumentasi sedang tutup.', 'I expected a quiet reading room, yet it is full of people. I heard the reference room is closed tomorrow.'),
-  ('この書籍は貸出できないとか。クロさんも、よい本を見つけましたか。', 'Katanya buku ini tidak bisa dipinjam keluar. Kuro, apakah kamu juga menemukan buku yang bagus?', 'I heard this book cannot be checked out. Kuro, did you find a good book too?'),
+  ('このこけしの思い出は決して忘れません。手作業の努力は決してむだではありませんね。', 'Kenangan boneka kokeshi ini tidak akan pernah saya lupakan. Usaha pengerjaan tangan tidak pernah sia-sia, ya.', 'I will never forget this kokeshi doll memory. The effort of handwork is never wasted.'),
+  ('えつらんしつは静かだとおもいきや、人が多いそうです。明日は資料室が休みだとか。', 'Dikira ruang baca sepi, ternyata banyak orang, ya. Katanya besok ruang dokumentasi sedang tutup.', 'I expected a quiet reading room, yet it is full of people. I heard the reference room is closed tomorrow.'),
+  ('この書籍は貸出できないとか。クロさんも、良い本を見つけましたか。', 'Katanya buku ini tidak bisa dipinjam keluar. Kuro, apakah kamu juga menemukan buku yang bagus?', 'I heard this book cannot be checked out. Kuro, did you find a good book too?'),
  ],
  sign='ミコより', new=[],
  ask=[('Bagaimana keadaan ruang baca menurut kabar yang didengar Miko?', 'What is the reading room like according to Miko?', ['Ternyata banyak orang', 'Sepi tanpa pengunjung', 'Sedang direnovasi besar'], ['It is full of people', 'Quiet with no visitors', 'Under major renovation']),

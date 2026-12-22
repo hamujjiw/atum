@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 替 補 乱 覧 閲',
     ],
     warmup=[
-        fill('このこけしの思い出は決してわすれません', '決して', lead='Lengkapi:', hint='takkan pernah'),
+        fill('このこけしの思い出は決して忘れません', '決して', lead='Lengkapi:', hint='takkan pernah'),
         fill('閲覧室は静かだとおもいきや、人が多いです', 'とおもいきや', lead='Lengkapi:', hint='dikira ... ternyata'),
-        fill('図書館はあいているとおもいきや、今日は休みでした', 'とおもいきや', lead='Lengkapi:', hint='dikira ... ternyata'),
+        fill('図書館は開いているとおもいきや、今日は休みでした', 'とおもいきや', lead='Lengkapi:', hint='dikira ... ternyata'),
     ],
     vocab=[
         ('Perawatan dan ganti', ['torikaeru', 'kirikaeru', 'irekae', 'hosoku', 'hoshuu', 'hokyou', 'midareru']),
@@ -66,13 +66,13 @@ BOOK = Book(
         'intro': 'Saat mencari catatan sejarah kota di ruang dokumentasi, Tanaka dan Rina membicarakan progres perbaikan buku lama serta kabar jadwal ruang arsip.',
         'lines': [
             ('Rina', '古い書籍の補修が早いかといえば、そうではありません'),
-            ('Tanaka', '入れ替えが今日おわるかといえば、少し難しいです'),
+            ('Tanaka', '入れ替えが今日終わるかといえば、少し難しいです'),
             ('Rina', '明日は資料室が休みだとか'),
             ('Tanaka', 'アーカイブの目録がもうすぐ完成するとか'),
             ('Rina', 'この書籍は貸出できないとか'),
         ],
         'questions': [
-            ask('Apakah pertukaran isi arsip bisa selesai hari ini?', 'Agak sulit untuk selesai hari ini (入れ替えが今日おわるかといえば、少し難しいです).'),
+            ask('Apakah pertukaran isi arsip bisa selesai hari ini?', 'Agak sulit untuk selesai hari ini (入れ替えが今日終わるかといえば、少し難しいです).'),
             ask('Dua kabar apa yang disampaikan Rina tentang ruang dokumentasi dan buku tersebut?', 'Katanya besok ruang dokumentasi tutup, dan buku itu tidak bisa dipinjam keluar.'),
         ],
     },
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('入れ替えが今日おわるかといえば、少し難しいです'),
+        read('入れ替えが今日終わるかといえば、少し難しいです'),
         read('この書籍は貸出できないとか'),
         write('Tulis: "Katanya besok ruang dokumentasi sedang tutup."', '明日は資料室が休みだとか'),
         kanji_write(('とりかえる', '取り替える'), ('ほそく', '補足'), ('みだれる', '乱れる'), ('いちらん', '一覧'), ('えつらん', '閲覧')),

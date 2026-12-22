@@ -37,6 +37,7 @@ export function originIndex(paws) {
   const line = new Map()
   const meaningLines = new Map()
   const wordJp = new Map()
+  const wordShown = new Map()
   const wordMeaning = new Map()
   const wordEntry = new Map()
   const first = (map, key, value) => {
@@ -54,6 +55,10 @@ export function originIndex(paws) {
       ]) {
         if (!map.has(value)) map.set(value, [])
         map.get(value).push(key)
+      }
+      for (const name of formsOf(entry)) {
+        if (!wordShown.has(name)) wordShown.set(name, [])
+        wordShown.get(name).push(key)
       }
     }
     // Nama diri tanpa kartu kata (リナさん) tetap kata isi dan pokok kalimat.
@@ -86,7 +91,7 @@ export function originIndex(paws) {
       }
     }
   }
-  return { word, pattern, kanji, line, meaningLines, wordJp, wordMeaning, wordEntry }
+  return { word, pattern, kanji, line, meaningLines, wordJp, wordShown, wordMeaning, wordEntry }
 }
 
 const sentenceOf = (exercise) => {
@@ -265,8 +270,8 @@ export function wordClass(word) {
   return 'noun'
 }
 
-// Paw N2 (169 ke atas) terkunci; aturan nama tempat berlaku sampai Paw 168, sama dengan `is_place` di sessions.py.
-const PLACE_RULE_UNTIL = 168
+// Aturan nama tempat berlaku di semua Paw (N5 sampai N2), sama dengan `PLACE_RULE_UNTIL` di sessions.py.
+const PLACE_RULE_UNTIL = 264
 const NOT_PLACE_ID = new Set(['TV', 'Wi-Fi'])
 const MONTH_EN =
   /^(January|February|March|April|May|June|July|August|September|October|November|December)$/
@@ -279,6 +284,81 @@ export const isPlace = (word) =>
   !NOT_PLACE_ID.has(word.meaning.id) &&
   !MONTH_EN.test(word.meaning.en) &&
   wordClass(word) === 'noun'
+
+const SIMILAR_MEANINGS = JSON.parse(
+  readFileSync(new URL('../tools/content-generator/kata_mirip.json', import.meta.url), 'utf8'),
+)
+const similarGroups = new Map()
+for (const [n, group] of SIMILAR_MEANINGS.kelompok.entries())
+  for (const name of group) similarGroups.set(name, [...(similarGroups.get(name) ?? []), n])
+const senses = (text) =>
+  text
+    .replace(/\([^)]*\)/g, '')
+    .toLowerCase()
+    .split(/[;,/]/)
+    .map((part) => part.trim().replace(/^(?:to|the|a|an) /, ''))
+    .filter(Boolean)
+const groupsOf = (word) => formsOf(word).flatMap((name) => similarGroups.get(name) ?? [])
+const overlap = (a, b) => a.some((item) => b.includes(item))
+
+/** Dua kata yang artinya hampir sama, aturan yang sama dengan tools/content-generator/kata_mirip.py. */
+export const nearSynonyms = (a, b) =>
+  overlap(senses(a.meaning.id), senses(b.meaning.id)) ||
+  overlap(senses(a.meaning.en), senses(b.meaning.en)) ||
+  overlap(groupsOf(a), groupsOf(b))
+
+/** Pasangan kata yang artinya hampir sama di satu soal kata (mulai Paw `mulai_paw`): dua pilihan jadi sama benarnya. */
+export function nearChoices(exercise, index, paw) {
+  if (paw < SIMILAR_MEANINGS.mulai_paw) return []
+  const entry = (key) => index.wordEntry.get(key)
+  const pairs = []
+  const compare = (answer, others) => {
+    for (const other of others)
+      if (answer && other && other !== answer && nearSynonyms(answer, other))
+        pairs.push([answer.jp, other.jp])
+  }
+  if (exercise.kind === 'match')
+    for (const [i, key] of exercise.words.entries())
+      compare(entry(key), exercise.words.slice(i + 1).map(entry))
+  if (exercise.kind === 'carrier')
+    compare(
+      entry(exercise.target),
+      exercise.choices.filter((key) => key !== exercise.target).map(entry),
+    )
+  if (
+    exercise.kind === 'drill' &&
+    exercise.type !== 'L09' &&
+    exercise.words?.length === 1 &&
+    exercise.choices &&
+    !index.line.has(sentenceOf(exercise) ?? '')
+  ) {
+    const answer = entry(exercise.words[0])
+    for (const other of exercise.choices.slice(1)) {
+      // Satu bunyi atau arti bisa milik beberapa kata; cacat kalau semuanya mirip jawaban.
+      const candidates = (
+        (typeof other === 'string'
+          ? index.wordShown.get(other)
+          : index.wordMeaning.get(other.id)) ?? []
+      ).map(entry)
+      if (answer && candidates.length && candidates.every((word) => nearSynonyms(answer, word)))
+        pairs.push([answer.jp, candidates[0].jp])
+    }
+  }
+  // Ubin pengecoh soal susun: tidak boleh bisa menggantikan kata yang ada di kalimatnya.
+  if (exercise.kind === 'drill' && exercise.type === 'L06')
+    for (const tile of [...(exercise.distractors ?? []), ...(exercise.decoys ?? [])]) {
+      const candidates = (
+        (typeof tile === 'string' ? index.wordShown.get(tile) : index.wordMeaning.get(tile.id)) ??
+        []
+      ).map(entry)
+      const said = (exercise.words ?? []).map(entry).filter(Boolean)
+      const hit = said.find(
+        (word) => candidates.length && candidates.every((other) => nearSynonyms(word, other)),
+      )
+      if (hit) pairs.push([hit.jp, candidates[0].jp])
+    }
+  return pairs
+}
 
 const FORM_ENDINGS = [
   'ませんでした',
@@ -595,13 +675,15 @@ export function checkG44(paws = loadPaws()) {
   const stale = []
   const stray = []
   const given = []
+  const near = []
   for (const q of sessionQuestions(paws)) {
     // Poin 3 berlaku di semua Paw, termasuk Paw 1 sampai 6.
     const reason = giveaway(q.exercise, index) ?? tenseOnly(q.exercise, index)
     if (reason) given.push({ ...q, reason })
+    for (const pair of nearChoices(q.exercise, index, q.paw)) near.push({ ...q, pair })
     if (q.paw <= WINDOW) continue
     if (freshest(q.exercise, index) < q.paw - WINDOW) stale.push(q)
     for (const pair of strayChoices(q.exercise, index, q.paw)) stray.push({ ...q, pair })
   }
-  return { stale, stray, given }
+  return { stale, stray, given, near }
 }

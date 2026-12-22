@@ -66,7 +66,7 @@ BOOK = Book(
         'intro': 'Pada sore yang tenang di ruang riset kampus, Tanaka dan Rina beristirahat dari penyusunan makalah sambil mengobrol tentang esai penulis favorit mereka.',
         'lines': [
             ('Rina', '研究室で論文を書くのが、わけもなく楽しいです'),
-            ('Tanaka', '古い記憶をおもいだして、わけもなくさびしくなりました'),
+            ('Tanaka', '古い記憶を思い出して、わけもなくさびしくなりました'),
             ('Rina', 'この作家の随筆には言葉ではあらわしがたい魅力があります'),
             ('Tanaka', '有名な戯曲には理解しがたいところもあります'),
             ('Rina', '分析が終わったからといって、検証がいらないというわけではありません'),
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('古い記憶をおもいだして、わけもなくさびしくなりました'),
+        read('古い記憶を思い出して、わけもなくさびしくなりました'),
         read('この作家の随筆には言葉ではあらわしがたい魅力があります'),
         write('Tulis: "Karya maestro itu indah luar biasa, sulit dijelaskan kata."', '名匠の作品は言葉で説明しがたいほどすばらしいです'),
         kanji_write(('ぶんせき', '分析'), ('そうぞう', '想像'), ('きおく', '記憶'), ('ずいひつ', '随筆'), ('ぎきょく', '戯曲')),

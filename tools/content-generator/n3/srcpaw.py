@@ -3,6 +3,7 @@
 Satu Paw sumber berisi tiga pola. Tiap pola jadi satu jari utuh (kata, kartu pola, soal dengar, baca, tulis, dan
 pasangan) yang nanti dipakai `n4.split24` untuk menyusun 24 Paw kota, sama seperti Kobe.
 """
+from kata_mirip import MULAI_PAW
 from n4.common import N4_KNOWN, N4Paw, match, step, text, understand
 from n4.split24 import groups_of
 
@@ -63,6 +64,7 @@ class SrcPaw:
         L = [p.line(*spec[:3], key) for spec in lines]
         example = p.render(lines[0][0], kana=True)
         n = len(self.steps)
+        near = p.number >= MULAI_PAW
         k = f's{n + 1}'
         fmt = _quoted if self.quote_prompts else _prompt
         writes = [p.write(f'{k}-write-{j + 1}', key, [spec[0], *spec[3]] if len(spec) > 3 else spec[0],
@@ -73,7 +75,7 @@ class SrcPaw:
             writes[0],
             understand(f'{k}-read', 'read', [L[1]], [L[2]], [L[3]]),
             *writes[1:],
-            *(match(f'{k}-match-{j + 1}', g) for j, g in enumerate(groups_of(words)) if len(g) >= 3),
+            *(match(f'{k}-match-{j + 1}', g) for j, g in enumerate(groups_of(words, N4_KNOWN if near else None, near)) if len(g) >= 3),
         ]
         cards = [{'words': list(words)},
                  p.pattern(key, f'{body[0]}: {example}.', f'{body[1]}: {example}.', L[0], L[1])]

@@ -223,7 +223,7 @@ LOOKALIKE = {
 # Tulisan sungguhan yang tidak ada di materi Paw tetapi tidak boleh jadi pengecoh tulis kanji karena juga benar: kata
 # lain berbacaan sama (放言 dibaca ほうげん seperti 方言) dan ejaan lain (坐った untuk 座った). Tambahkan di sini kalau
 # ada pengecoh baru yang ternyata kata sungguhan.
-REAL_SPELLINGS = frozenset({'放言', '坐った', '鍛練', '古郷', '気笛', '最少'})
+REAL_SPELLINGS = frozenset({'放言', '坐った', '鍛練', '古郷', '気笛', '最少', '授賞'})
 # Bacaan kamus alternatif yang juga sah untuk ejaan berkanji tertentu tanpa konteks, jadi tidak boleh jadi pengecoh baca.
 REAL_READINGS = {
     '皆': frozenset({'みな'}),
@@ -232,6 +232,7 @@ REAL_READINGS = {
     '面倒くさい': frozenset({'めんどくさい'}),
     '水底': frozenset({'みなぞこ'}),
     '湿気': frozenset({'しけ'}),
+    '行き先': frozenset({'ゆきさき'}),
 }
 # Akhiran terikat tanpa konteks (月 = がつ) dan kata bantu yang lazim ditulis kana (出来る) tidak dijadikan soal baca/tulis.
 SKIP_VOCAB = frozenset({'month-o', 'can-v'})

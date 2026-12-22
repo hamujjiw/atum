@@ -41,14 +41,14 @@ BOOK = Book(
             'tokoro-de',
             'Vたところで: kalaupun sudah ..., tetap percuma',
             'V(た) + ところで + hasil negatif / tidak berubah',
-            examples=['停滞を批判したところで、復興ははじまりません', '今から心配したところで、けっかはかわりません'],
+            examples=['停滞を批判したところで、復興は始まりません', '今から心配したところで、けっかはかわりません'],
             body='Pola *Vたところで* mengungkapkan penilaian bahwa meskipun aksi V dilakukan, hasilnya tetap tidak berubah atau tidak sepadan. Bagian belakang hampir selalu berupa kalimat negatif atau ungkapan pesimistis.',
             tips=[
                 'Cukup pakai bentuk lampau V(た) lalu ところで (心配したところで, 批判したところで, まったところで).',
                 'Jangan gunakan dengan hasil positif di belakangnya; polanya mirip dengan ても, tetapi jauh lebih menekankan kesan sia-sia.',
             ],
             exercise=[
-                fill('停滞を批判したところで、復興ははじまりません', 'ところで', hint='kalaupun sudah'),
+                fill('停滞を批判したところで、復興は始まりません', 'ところで', hint='kalaupun sudah'),
                 order('今から心配したところで、けっかはかわりません', ['今から', '心配した', 'ところで、', 'けっかはかわりません']),
                 write('Tulis: "Kalaupun cemas dari sekarang, hasilnya tidak akan berubah."', '今から心配したところで、けっかはかわりません'),
             ],
@@ -68,7 +68,7 @@ BOOK = Book(
             ('Rina', '新宿へ出るところへ、雨が降り出しました'),
             ('Tanaka', '衰退の原因を相談しているところへ、社長が来ました'),
             ('Rina', '停滞を心配しているところへ、発展のニュースが届きました'),
-            ('Tanaka', '停滞を批判したところで、復興ははじまりません'),
+            ('Tanaka', '停滞を批判したところで、復興は始まりません'),
             ('Rina', '新しい計画をまったところで、問題は解決しません'),
         ],
         'questions': [
@@ -89,7 +89,7 @@ BOOK = Book(
     final=[
         read('停滞を心配しているところへ、発展のニュースが届きました'),
         read('新しい計画をまったところで、問題は解決しません'),
-        write('Tulis: "Kalaupun mengkritik stagnasi, kebangkitan tidak akan mulai."', '停滞を批判したところで、復興ははじまりません'),
+        write('Tulis: "Kalaupun mengkritik stagnasi, kebangkitan tidak akan mulai."', '停滞を批判したところで、復興は始まりません'),
         kanji_write(('ていたい', '停滞'), ('すいたい', '衰退'), ('ふっこう', '復興'), ('けんちく', '建築')),
     ],
     can=[

@@ -770,6 +770,13 @@ def write(root):
             g['romaji'] = _ROMAJI_FIX[jp]
         elif g.get('romaji', '').endswith('、'):
             g['romaji'] = g['romaji'].rstrip('、')
+    # Entri yang dipakai Paw 1 sampai 168 tetapi asalnya dari naskah N2: isinya tetap walau naskah N2 berubah.
+    with open(f'{os.path.dirname(os.path.abspath(__file__))}/glosarium_tetap.json') as f:
+        kept = json.load(f)
+    fixed = {entry['jp']: entry for entry in kept['entri']}
+    for meaning, english in kept['en'].items():
+        core.EN.setdefault(meaning, english)
+    glossary = [fixed.pop(g['jp'], g) for g in glossary] + list(fixed.values())
     # Saring ulang entri hiragana murni yang bacaannya berbeda dari tulisannya (mis. し -> よん dari kamus.gloss).
     glossary = [
         g for g in glossary

@@ -24,7 +24,7 @@ def s1(kanji):
         W('boueki', 'ぼうえき', 'perdagangan', 'trade', '貿易'),
         W('keiyaku', 'けいやく', 'kontrak', 'contract', '契約'),
         W('koukai', 'こうかい', 'pelayaran', 'voyage', '航海', new_sense=True),
-        W('shukuhaku', 'しゅくはく', 'penginapan', 'lodging', '宿泊'),
+        W('shukuhaku', 'しゅくはく', 'menginap, bermalam', 'staying overnight', '宿泊'),
         W('nagameru', 'ながめる', 'memandang', 'to gaze at', '眺める'),
         W('toudai', 'とうだい', 'mercusuar', 'lighthouse', '灯台'),
         W('minatomirai', 'みなとみらい', 'Minato Mirai', 'Minato Mirai'),
@@ -46,7 +46,7 @@ def s1(kanji):
           ('Pada saat resmi', 'On the occasion of'),
           ['yokohama', 'keiyaku', 'shukuhaku', 'zeikan', 'kouro', 'teihaku'], [
               ('{keiyaku}にさいして、{naiyou}をよく{kangaemasu}', 'Pada saat kontrak, saya pikirkan isinya baik-baik.', 'On signing the contract, I think it over carefully.'),
-              ('{yokohama}での{shukuhaku}にさいして、{yotei}をきめました', 'Saat menginap di Yokohama, saya menentukan jadwal.', 'Ahead of staying in Yokohama, I set the schedule.'),
+              ('{yokohama}での{shukuhaku}にさいして、{yotei}を{決めました:きめました}', 'Saat menginap di Yokohama, saya menentukan jadwal.', 'Ahead of staying in Yokohama, I set the schedule.'),
               ('{keiyaku}にさいして、{shain}が{teinei}に{setsumei}します', 'Saat kontrak, karyawan menjelaskan dengan sopan.', 'Upon signing the contract, an employee explains politely.'),
               ('{shukuhaku}にさいして、{ryoukin}と{yotei}を{shirabemasu}', 'Saat menginap, saya memeriksa tarif dan jadwal.', 'Ahead of lodging, I check the fee and schedule.'),
               ('{yokohama}での{keiyaku}にさいして、{company}へ{go-masu}', 'Dalam rangka kontrak di Yokohama, saya ke kantor.', 'For the Yokohama contract, I go to the company.'),
@@ -72,7 +72,7 @@ def s1(kanji):
           ('Menjelang acara', 'Prior to'),
           ['nagameru', 'toudai', 'minatomirai', 'kaikoku', 'hatoba', 'kyakusen'], [
               ('{koukai}にさきだって、{toudai}や{sea}の{safe-na}を{shirabemasu}', 'Menjelang pelayaran, saya memeriksa keselamatan mercusuar dan laut.', 'Prior to the voyage, I check the safety of the lighthouse and sea.'),
-              ('{kaikoku}にさきだって、{yokohama}で{giron}がはじまりました', 'Menjelang pembukaan negara, diskusi dimulai di Yokohama.', 'Prior to opening the country, debate began in Yokohama.'),
+              ('{kaikoku}にさきだって、{yokohama}で{giron}が{始まりました:はじまりました}', 'Menjelang pembukaan negara, diskusi dimulai di Yokohama.', 'Prior to opening the country, debate began in Yokohama.'),
               ('{minatomirai}の{keikaku}にさきだって、{naiyou}を{shirabemasu}', 'Menjelang rencana Minato Mirai, saya cek isinya.', 'Ahead of the Minato Mirai plan, I check details.'),
               ('{boueki}にさきだって、{company}で{keiyaku}をきめました', 'Menjelang perdagangan, kantor menetapkan kontrak.', 'Prior to trade, the company settled the contract.'),
               ('{kaikoku}にさきだって、{yokohama}の{wangan}の{keikaku}がきまりました', 'Menjelang pembukaan negara, rencana tepi teluk Yokohama ditetapkan.', 'Prior to opening the country, the Yokohama bayfront plan was set.'),
@@ -136,7 +136,7 @@ def s2(kanji):
           ('Sesuai reputasi', 'Living up to'),
           ['honba', 'chouri', 'ryouriya', 'ajiwau', 'gaishoku', 'bunryou', 'futtou'], [
               ('{honba}の{ryouriya}だけあって、{kaori}が{subarashii}です', 'Sesuai reputasi kedai asli, aromanya luar biasa.', 'True to an authentic eatery, the aroma is lovely.'),
-              ('{honba}の{shokuzai}をつかっているだけあって、{nikuman}が{delicious}です', 'Karena memakai bahan asli, pantas bakpaonya enak sekali.', 'Since it uses authentic ingredients, no wonder the meat bun is delicious.'),
+              ('{honba}の{shokuzai}を{使って:つかって}いるだけあって、{nikuman}が{delicious}です', 'Karena memakai bahan asli, pantas bakpaonya enak sekali.', 'Since it uses authentic ingredients, no wonder the meat bun is delicious.'),
               ('{chuukagai}で{famous}な{ryouriya}だけあって、{chouri}が{teinei}です', 'Sesuai kedai terkenal Pecinan, masakannya teliti.', 'True to a famous Chinatown eatery, cooking is neat.'),
               ('{honba}のむした{food}だけあって、{aji}が{subarashii}です', 'Sesuai masakan kukus asli, rasanya luar biasa.', 'True to authentic steamed food, the taste is great.'),
               ('{yokohama}の{chuukagai}だけあって、{shop}の{building}も{pretty}です', 'Sesuai nama Pecinan Yokohama, bangunan tokonya juga indah.', 'True to Yokohama Chinatown, even the shop buildings are pretty.'),
@@ -238,8 +238,8 @@ def s4(kanji):
            'Use につけて after a plain verb to mean "every time … I cannot help …"'),
           ('Setiap kali selalu', 'Whenever'),
           ['kigyou', 'keiei', 'zeikin', 'kabuka', 'kabunushi', 'keiri', 'kessan'], [
-              ('{kigyou}の{keiei}を{kangaeru-v}につけて、{experience}が{taisetsu}だと{think-masu}', 'Tiap pikirkan manajemen, pengalaman terasa penting.', 'Whenever thinking of management, experience matters.'),
-              ('{zeikin}の{news-n}を{listen-v}につけて、{keizai}がしんぱいに{naru-masu}', 'Tiap dengar berita pajak, saya jadi khawatir soal ekonomi.', 'Whenever I hear tax news, I grow worried about the economy.'),
+              ('{kigyou}の{keiei}を{kangaeru-v}につけて、{experience}が{taisetsu}だと{think-masu}', 'Tiap memikirkan manajemen, saya merasa pengalaman itu penting.', 'Whenever I think of management, I feel experience matters.'),
+              ('{zeikin}の{news-n}を{listen-v}につけて、{keizai}が{心配:しんぱい}に{naru-masu}', 'Tiap dengar berita pajak, saya jadi khawatir soal ekonomi.', 'Whenever I hear tax news, I grow worried about the economy.'),
               ('{yokohama}の{sea}を{watch-v}につけて、{family}を{omoidashimasu}', 'Tiap melihat laut Yokohama, saya teringat keluarga.', 'Whenever I see the Yokohama sea, I think of my family.'),
               ('{eigyou}の{work-n}を{kangaeru-v}につけて、{okyakusama}のきもちが{taisetsu}だと{think-masu}', 'Tiap memikirkan kerja penjualan, perasaan pelanggan terasa penting.', "Whenever thinking of sales work, I feel customers' feelings matter."),
               ('{chousa}の{kekka}を{read-v}につけて、{doryoku}が{hitsuyou}だと{think-masu}', 'Tiap baca hasil survei, saya merasa usaha keras diperlukan.', 'Whenever reading the survey results, I feel hard effort is needed.'),
@@ -252,7 +252,7 @@ def s4(kanji):
           ('Seputar isu', 'Surrounding'),
           ['hanbai', 'kabushiki', 'sonshitsu', 'juyou', 'kyoukyuu', 'shouhizei'], [
               ('{zeikin}の{mondai}をめぐって、{giron}がつづいています', 'Perdebatan seputar masalah pajak terus berlanjut.', 'Debate over the tax issue continues.'),
-              ('{kabushiki}の{mondai}をめぐって、{kigyou}でいけんがわかれています', 'Di perusahaan, pendapat terbelah seputar masalah saham.', 'Opinions are divided at the enterprise over the stock issue.'),
+              ('{kabushiki}の{mondai}をめぐって、{kigyou}で{意見:いけん}がわかれています', 'Di perusahaan, pendapat terbelah seputar masalah saham.', 'Opinions are divided at the enterprise over the stock issue.'),
               ('{sonshitsu}の{riyuu}をめぐって、{shain}がはなしあっています', 'Para karyawan saling berdiskusi seputar alasan kerugian.', 'Employees are discussing the reason for the loss.'),
               ('{hanbai}の{keikaku}をめぐって、{kigyou}で{giron}をします', 'Di perusahaan, kami berdebat seputar rencana penjualan.', 'At the enterprise, we debate the sales plan.'),
               ('{keiei}の{keikaku}をめぐって、{meeting-n}で{giron}が{begin-masu}', 'Di rapat, perdebatan dimulai seputar rencana manajemen.', 'In the meeting, debate begins over the management plan.'),
@@ -266,7 +266,7 @@ def s4(kanji):
           ['rieki', 'torihiki', 'senryoku', 'akaji', 'kuroji', 'ryuutsuu', 'uriage'], [
               ('{shippai}の{experience}をふまえて、{new}{keikaku}を{make-mashita}', 'Mempertimbangkan kegagalan, kami buat rencana baru.', 'Taking failure into account, we made a new plan.'),
               ('{torihiki}の{kekka}をふまえて、{hanbai}の{keikaku}を{kangaemasu}', 'Berdasarkan hasil transaksi, saya memikirkan rencana penjualan.', 'Based on transaction results, I think over the sales plan.'),
-              ('{sonshitsu}の{riyuu}をふまえて、{kaiketsu}のほうほうをきめました', 'Mempertimbangkan alasan kerugian, kami menentukan cara penyelesaiannya.', 'Taking the reason for the loss into account, we decided how to solve it.'),
+              ('{sonshitsu}の{riyuu}をふまえて、{kaiketsu}のほうほうを{決めました:きめました}', 'Mempertimbangkan alasan kerugian, kami menentukan cara penyelesaiannya.', 'Taking the reason for the loss into account, we decided how to solve it.'),
               ('{rieki}と{senryoku}をふまえて、{kigyou}の{keiei}を{kangaemasu}', 'Berdasarkan laba dan kekuatan, saya tinjau manajemen.', 'Based on profit and strength, I review management.'),
               ('{giron}の{naiyou}をふまえて、{handan}をします', 'Mempertimbangkan isi diskusi, saya buat penilaian.', 'Based on the discussion, I make a judgment.'),
           ])
@@ -315,7 +315,7 @@ def s5(kanji):
            'Use にかけては after a noun to mean "when it comes to skill in …"'),
           ('Kalau soal keahlian', 'Unmatched in'),
           ['kakudai', 'chousen', 'seiseki', 'renkei', 'suikou', 'tanshuku'], [
-              ('{eigyou}にかけては、{kare}は{company}でいちばん{strong-a}です', 'Soal penjualan, dia paling tangguh di perusahaan.', 'When it comes to sales, he is strongest at work.'),
+              ('{eigyou}にかけては、{kare}は{company}で{一番:いちばん}{strong-a}です', 'Soal penjualan, dia paling tangguh di perusahaan.', 'When it comes to sales, he is strongest at work.'),
               ('{kare}は{chousen}するきもちにかけては、{who}にもまけません', 'Soal semangat menantang, dia tak kalah dari siapa pun.', 'In spirit of challenge, he loses to no one.'),
               ('{cooking}の{chishiki}にかけては、{teacher}が{subarashii}です', 'Soal pengetahuan masakan, guru itu luar biasa.', 'In cooking knowledge, the teacher is wonderful.'),
               ('{torihiki}の{kakudai}にかけては、{this-n}{kigyou}が{famous}です', 'Soal perluasan transaksi, perusahaan ini terkenal.', 'In expanding deals, this enterprise is famous.'),
@@ -330,7 +330,7 @@ def s5(kanji):
           ['togeru', 'tassei', 'danketsu', 'dandori', 'hojo', 'torikumu', 'kyoudou'], [
               ('{kare}は{student}にして、{ookina}{seichou}を{togeru}ことができました', 'Masih mahasiswa, dia mencapai pertumbuhan besar.', 'Still a student, he achieved great growth.'),
               ('{yokohama}は{boueki}の{town}にして、{geijutsu}の{town}でもあります', 'Yokohama kota perdagangan sekaligus kota seni.', 'Yokohama is both a trade city and an art city.'),
-              ('{kare}は{teacher}にして、{famous}なさっきょくかでもあります', 'Dia adalah guru sekaligus komponis terkenal.', 'He is both a teacher and a famous composer.'),
+              ('{kare}は{teacher}にして、{famous}な{作曲家:さっきょくか}でもあります', 'Dia adalah guru sekaligus komponis terkenal.', 'He is both a teacher and a famous composer.'),
               ('{this-n}{kigyou}はわかい{kigyou}にして、{mokuhyou}を{tassei}しました', 'Masih perusahaan muda, mereka sudah mencapai target.', 'Even as a young enterprise, it achieved the goal.'),
               ('{kare}はわかい{shain}にして、{kigyou}の{senryoku}に{naru-mashita}', 'Masih karyawan muda, dia sudah jadi tenaga andalan.', 'Even as a young employee, he became a key strength.'),
           ])
@@ -368,7 +368,7 @@ def s6(kanji):
           ['tsuuka', 'shihei', 'kawase', 'shikin', 'kouza', 'zandaka'], [
               ('{kawase}がかわれば{bukka}もかわるのが{keizai}というものです', 'Kurs berubah harga pun berubah, begitulah ekonomi.', 'Rates shift and prices shift; that is economics.'),
               ('{doryoku}して{seikou}するのが{seichou}というものです', 'Berusaha keras lalu berhasil, begitulah bertumbuh.', 'Working hard to succeed is what growth really is.'),
-              ('{tsuuka}と{shihei}をしるのは{boueki}のきほんというものです', 'Mengenal mata uang dan uang kertas, itulah dasar perdagangan.', 'Knowing currency and banknotes is the basics of trade.'),
+              ('{tsuuka}と{shihei}を{知る:しる}のは{boueki}のきほんというものです', 'Mengenal mata uang dan uang kertas, itulah dasar perdagangan.', 'Knowing currency and banknotes is the basics of trade.'),
               ('{shikin}を{taisetsu}に{use-v}のが{keiei}というものです', 'Memakai dana secara bijak, begitulah manajemen.', 'Using capital wisely is what management really is.'),
               ('{shippai}からまなぶのが{experience}というものです', 'Belajar dari kegagalan, begitulah pengalaman.', 'Learning from failure is what experience really is.'),
           ])
@@ -380,7 +380,7 @@ def s6(kanji):
           ('Tidak sekadar itu', 'Not simply a matter of'),
           ['joushaken', 'yokin', 'kingaku', 'ryougae', 'furikomi', 'tesuuryou', 'rishi'], [
               ('{yokin}の{kingaku}がおおければ{shiawase}というものではありません', 'Bukan berarti tabungan banyak pasti bahagia.', 'Having large deposits does not guarantee happiness.'),
-              ('{price-n}がやすければいいというものではありません', 'Bukan berarti asal harganya murah pasti bagus.', 'Being cheap does not automatically make it good.'),
+              ('{price-n}が{安ければ:やすければ}いいというものではありません', 'Bukan berarti asal harganya murah pasti bagus.', 'Being cheap does not automatically make it good.'),
               ('{joushaken}は{hayaku}かえばいいというものではありません', 'Tiket bukan soal asal cepat beli saja.', 'Buying a ticket is not just about buying early.'),
               ('{shikin}はただつかわなければいいというものではありません', 'Soal dana bukan asal tidak dipakai saja.', 'Managing funds is not just about never spending them.'),
               ('{bukka}がひくければ{keizai}がいいというものではありません', 'Bukan berarti harga barang rendah lantas ekonomi bagus.', 'Low prices alone do not mean a good economy.'),
@@ -392,7 +392,7 @@ def s6(kanji):
            'Use ものがある after an adjective or verb to mean "there is something deeply …"'),
           ('Terasa mendalam', 'Something deeply felt'),
           ['koukan', 'kakuritsu', 'kozeni', 'soukin', 'hensai', 'gaika'], [
-              ('{kare}の{doryoku}には{kandou}させるものがあります', 'Dalam usahanya ada sesuatu yang sungguh haru.', 'There is something truly moving in his effort.'),
+              ('{kare}の{doryoku}には{kandou}させるものがあります', 'Usahanya benar-benar mengharukan.', 'There is something truly moving in his effort.'),
               ('{boueki}の{rekishi}には{chuumoku}すべきものがあります', 'Dalam sejarah dagang ada hal yang patut disorot.', 'There is something noteworthy in trade history.'),
               ('{seikou}の{kakuritsu}にはかんがえさせられるものがあります', 'Dalam peluang keberhasilan ada hal yang membuat kita berpikir.', 'There is something thought-provoking about the odds of success.'),
               ('{setsuyaku}を{tsuzukeru-v}{kokoro}には{subarashii}ものがあります', 'Dalam tekad berhemat ada hal yang luar biasa.', 'There is something admirable in steady saving.'),
@@ -430,7 +430,7 @@ def s7(kanji):
            'Use ものなら after a potential verb to mean "if it were possible to …"'),
           ('Kalau memang bisa', 'If I possibly could'),
           ['shiokaze', 'sunahama', 'moguru', 'yamashita', 'michishio', 'hikishio'], [
-              ('{yamashita}{park}の{near}にすめるものなら、すんでみたいです', 'Kalau bisa tinggal dekat Taman Yamashita, mau coba.', "If I could live near Yamashita Park, I'd love to."),
+              ('{yamashita}{park}の{near}に{住める:すめる}ものなら、{住んで:すんで}みたいです', 'Kalau bisa tinggal dekat Taman Yamashita, mau coba.', "If I could live near Yamashita Park, I'd love to."),
               ('{sea}にもぐれるものなら、{fish}をみたいです', 'Kalau bisa menyelam di laut, saya mau lihat ikan.', "If I could dive in the sea, I'd love to see fish."),
               ('{shiokaze}のふく{sunahama}へいけるものなら、{every-day}いきたいです', 'Kalau bisa ke pantai berangin, saya mau tiap hari.', "If I could visit the breezy beach, I'd go daily."),
               ('{mukashi}の{yokohama}へもどれるものなら、{koukai}をみたいです', 'Kalau bisa kembali ke Yokohama dulu, mau lihat pelayaran.', "If I could return to old Yokohama, I'd watch the voyages."),
@@ -445,7 +445,7 @@ def s7(kanji):
           ['oki', 'gyogyou', 'ami', 'tsuru', 'gyosen', 'engan'], [
               ('{hayaku}きけばよかったものを、{shippai}してしまいました', 'Padahal kalau tadi cepat tanya, takkan gagal.', 'If only I had asked earlier, yet I went and failed.'),
               ('{ami}をしらべればよかったものを、{boat}はそのままかえってしまいました', 'Padahal kalau jaring dicek, kapal malah pulang begitu saja.', 'If only we had checked the net, yet the boat went straight back.'),
-              ('てんきよほうをみればよかったものを、{umbrella}ももちませんでした', 'Padahal kalau tadi lihat prakiraan cuaca, saya bahkan tidak membawa payung.', 'If only I had checked the forecast, yet I brought no umbrella.'),
+              ('{天気予報:てんきよほう}をみればよかったものを、{umbrella}ももちませんでした', 'Padahal kalau tadi lihat prakiraan cuaca, saya bahkan tidak membawa payung.', 'If only I had checked the forecast, yet I brought no umbrella.'),
               ('{yotei}をはなせばよかったものを、{who}にもはなしませんでした', 'Padahal kalau tadi bilang jadwal, saya tidak memberi tahu siapa pun.', 'If only I had shared the schedule, yet I told no one.'),
               ('{shinsen}な{fish}をかえばよかったものを、{shop}がしまりました', 'Padahal kalau tadi beli ikan segar, toko keburu tutup.', 'If only I bought fresh fish, yet the shop closed.'),
           ])
@@ -458,7 +458,7 @@ def s7(kanji):
           ['akagai', 'hamabe', 'kamome', 'kairyuu', 'bouhatei', 'kaisui', 'tadayou'], [
               ('{akagai}は{delicious}ことは{delicious}が、{price-n}が{expensive}です', 'Kerang merah memang enak sih, tapi harganya mahal.', 'Ark shell is tasty indeed, but the price is high.'),
               ('{yokohama}の{sunahama}は{pretty}なことは{pretty}だが、{shiokaze}が{strong-a}です', 'Pantai berpasir Yokohama memang indah, tapi angin lautnya kuat.', "Yokohama's sandy beach is pretty, but the sea breeze is strong."),
-              ('{spicy}{food}を{eat}ことは{eat}が、たくさんはたべられません', 'Makanan pedas sih saya makan, tapi tidak bisa makan banyak.', 'I do eat spicy food, though I cannot eat a lot.'),
+              ('{spicy}{food}を{eat}ことは{eat}が、たくさんは{食べられません:たべられません}', 'Makanan pedas sih saya makan, tapi tidak bisa makan banyak.', 'I do eat spicy food, though I cannot eat a lot.'),
               ('{moguru}ことは{moguru}が、まだ{oki}ではもぐれません', 'Menyelam sih menyelam, tapi saya belum bisa menyelam di lepas pantai.', 'I do dive, though I cannot dive offshore yet.'),
               ('{hamabe}で{kamome}を{watch-v}ことは{watch-v}が、{morning-t}がはやいのでたいへんです', 'Lihat camar di pantai sih ya, tapi karena pagi sekali jadi repot.', 'I do watch seagulls on shore, though the early morning is tough.'),
           ])
@@ -494,7 +494,7 @@ def s8(kanji):
            'Use てならない after a feeling or adjective to mean "unbearably …"'),
           ('Terasa sangat', 'Cannot help feeling'),
           ['boufuu', 'saigai', 'keihou', 'higai', 'gouu', 'noumu'], [
-              ('{boufuu}の{keihou}がでて、{family}がしんぱいでなりません', 'Peringatan badai keluar, saya cemas soal keluarga.', 'With a storm warning out, I worry deeply for family.'),
+              ('{boufuu}の{keihou}がでて、{family}が{心配:しんぱい}でなりません', 'Peringatan badai keluar, saya cemas soal keluarga.', 'With a storm warning out, I worry deeply for family.'),
               ('{saigai}の{higai}を{watch-te}、かなしくてなりません', 'Melihat kerusakan bencana, saya merasa sangat sedih.', 'Seeing disaster damage, I feel unbearably sad.'),
               ('{kiri}がこくて、{oki}の{boat}が{worry-n}でなりません', 'Kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai.', 'The fog is so thick that I cannot stop worrying about the boats offshore.'),
               ('{boufuu}のあとで{friend}にあえて、うれしくてなりません', 'Bisa bertemu teman usai badai, saya amat senang.', "Meeting my friend after the storm, I'm overjoyed."),
@@ -509,7 +509,7 @@ def s8(kanji):
           ['hinan', 'kyuujo', 'heion', 'tsunami', 'kasai', 'shinsui', 'chuuihou'], [
               ('{saigai}のあと、{town}の{heion}をのぞんでやみません', 'Usai bencana, saya terus berharap kota tenang.', 'After the disaster, I endlessly wish for town peace.'),
               ('きゅうじょたいの{safe-na}をいのってやみません', 'Saya tiada henti mendoakan keselamatan tim penyelamat.', "I pray endlessly for the rescue team's safety."),
-              ('{yokohama}の{seichou}と{heion}をのぞんでやみません', 'Saya terus berharap pertumbuhan dan damai Yokohama.', "I sincerely wish for Yokohama's growth and peace."),
+              ('{yokohama}の{seichou}と{heion}をのぞんでやみません', 'Saya selalu berharap Yokohama berkembang dan damai.', "I sincerely wish for Yokohama's growth and peace."),
               ('{friend}の{seikou}を{kokoro}からいのってやみません', 'Saya mendoakan sukses teman sepenuh hati.', 'I pray endlessly from the heart for my friend.'),
               ('{hinan}した{person}の{kenkou}をのぞんでやみません', 'Saya terus berharap kesehatan para pengungsi.', "I endlessly wish for the evacuees' good health."),
           ])

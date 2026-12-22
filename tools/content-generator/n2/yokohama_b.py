@@ -33,7 +33,7 @@ def s9(kanji):
           ('Setelah proses panjang', 'After long effort'),
           ['sekihi', 'isan', 'iseki', 'bunkazai', 'hakkutsu', 'kinenhi'], [
               ('{long}{chousa}のすえに、{old}{iseki}をみつけました', 'Setelah survei panjang, ditemukan situs tua.', 'After a long survey, old ruins were found.'),
-              ('{giron}のすえに、{sekihi}を{isan}としてまもることにきめました', 'Usai diskusi panjang, prasasti dijaga jadi warisan.', 'After debate, they decided to guard the monument.'),
+              ('{giron}のすえに、{sekihi}を{isan}として{守る:まもる}ことに{決めました:きめました}', 'Usai diskusi panjang, prasasti dijaga jadi warisan.', 'After debate, they decided to guard the monument.'),
               ('{doryoku}のすえに、{bunkazai}の{tenji}をひらきました', 'Setelah usaha panjang, pameran cagar budaya dibuka.', 'After long effort, a heritage exhibit was opened.'),
               ('{chousa}のすえに、{bunkazai}と{isan}の{rekishi}がわかりました', 'Usai survei panjang, sejarah cagar budaya terungkap.', 'After long study, heritage history became clear.'),
               ('{kenkyuu}のすえに、{old}{sekihi}のいみがわかりました', 'Setelah riset panjang, arti prasasti tua pun terungkap.', "After long research, the old monument's meaning became clear."),
@@ -46,7 +46,7 @@ def s9(kanji):
           ('Ujung-ujungnya', 'In the end (bad)'),
           ['budou', 'bakufu', 'koushou', 'bushi', 'shougun', 'daimyou'], [
               ('{long}{koushou}のあげく、{keiyaku}は{shippai}に{owarimashita}', 'Usai rundingan panjang, ujung-ujungnya kontrak gagal.', 'After long talks, the contract ended in failure.'),
-              ('{giron}のあげく、{mondai}が{kaiketsu}せずに{meeting-n}がおわりました', 'Usai debat lama, rapat berakhir tanpa masalah terpecahkan.', 'After long debate, the meeting ended with the issue unresolved.'),
+              ('{giron}のあげく、{mondai}が{kaiketsu}せずに{meeting-n}が{終わりました:おわりました}', 'Usai debat lama, rapat berakhir tanpa masalah terpecahkan.', 'After long debate, the meeting ended with the issue unresolved.'),
               ('{kare}は{budou}のむりな{practice-n}のあげく、{body}をいためてしまいました', 'Usai latihan bela diri berlebih, badannya cedera.', 'After overdoing martial arts training, he hurt his body.'),
               ('{bakufu}をめぐる{giron}のあげく、{keikaku}がおくれました', 'Ujung-ujungnya rencana tertunda usai debat kesyogunan.', 'After debates over the shogunate, the plan got delayed.'),
               ('ながいあいだまよったあげく、{joushaken}をかえずにかえりました', 'Setelah lama ragu, ujung-ujungnya pulang tanpa beli tiket.', 'After hesitating a long time, I went home without a ticket.'),
@@ -58,9 +58,9 @@ def s9(kanji):
            'Use のあまり after an emotion noun to mean "out of excessive …"'),
           ('Karena terlalu', 'Out of excessive'),
           ['tou-tower', 'kiso', 'hakken', 'seiki', 'nendai', 'chuusei', 'senzo'], [
-              ('{kandou}のあまり、{tou-tower}のまえで{word-n}がでませんでした', 'Karena terlalu haru, saya terdiam di depan menara.', 'Overwhelmed by emotion, I was speechless in front of the tower.'),
-              ('うれしさのあまり、{hakken}をきいておもわずなみだがでました', 'Karena terlalu senang dengar penemuan itu, air mata menetes.', 'Out of sheer joy at hearing the discovery, tears welled up.'),
-              ('かなしみのあまり、{sekihi}のまえで{kokoro}がいたくなりました', 'Karena terlalu sedih, hati sakit di depan prasasti.', 'Out of grief, my heart ached before the monument.'),
+              ('{kandou}のあまり、{tou-tower}の{前:まえ}で{word-n}が{出ませんでした:でませんでした}', 'Karena terlalu haru, saya terdiam di depan menara.', 'Overwhelmed by emotion, I was speechless in front of the tower.'),
+              ('うれしさのあまり、{hakken}をきいておもわず{涙:なみだ}が{出ました:でました}', 'Karena terlalu senang dengar penemuan itu, air mata menetes.', 'Out of sheer joy at hearing the discovery, tears welled up.'),
+              ('かなしみのあまり、{sekihi}の{前:まえ}で{kokoro}がいたくなりました', 'Karena terlalu sedih, hati sakit di depan prasasti.', 'Out of grief, my heart ached before the monument.'),
               ('あせりのあまり、{kiso}の{chousa}をわすれてしまいました', 'Karena terlalu tergesa-gesa, saya lupa survei dasar.', 'Out of anxious haste, I forgot the basic survey.'),
               ('{kandou}のあまり、{iseki}の{tenji}のまえでうごけなくなりました', 'Karena terlalu haru, saya terpaku di depan pameran situs.', 'Overcome with emotion, I froze before the ruins exhibit.'),
           ])
@@ -73,7 +73,7 @@ def s10(kanji):
         W('ifuku', 'いふく', 'pakaian', 'clothing', '衣服'),
         W('kagami', 'かがみ', 'cermin', 'mirror', '鏡'),
         W('seiri', 'せいり', 'perapian, penataan', 'organizing', '整理'),
-        W('seiketsu', 'せいけつ', 'kebersihan', 'cleanliness'),
+        W('seiketsu', 'せいけつ', 'bersih, higienis', 'clean, hygienic'),
         W('kurashi', 'くらし', 'kehidupan sehari-hari', 'daily living', '暮らし'),
         W('shitsunai', 'しつない', 'dalam ruangan', 'indoors', '室内'),
         W('kaiteki', 'かいてき', 'nyaman', 'comfortable'),
@@ -96,9 +96,9 @@ def s10(kanji):
            'Use きり after past plain verb to mean "ever since …, never again"'),
           ('Sejak … tak lagi', 'Ever since'),
           ['soushoku', 'ifuku', 'kagami', 'ishou', 'sode', 'yubiwa'], [
-              ('{this-n}{ifuku}は{buy-ta}きり、いちども{wear-ta}ことがありません', 'Pakaian ini sejak dibeli belum pernah dipakai.', 'Since buying these clothes, I have never worn them.'),
-              ('{kagami}は{room}においたきり、つかっていません', 'Cermin itu sejak ditaruh di kamar tak dipakai.', 'Since putting the mirror in the room, it sits unused.'),
-              ('{hat}を{fukuro}にいれたきり、わすれていました', 'Sejak topi masuk kantong, saya melupakannya.', 'Since putting the hat in the bag, I forgot it.'),
+              ('{this-n}{ifuku}は{buy-ta}きり、{一度:いちど}も{wear-ta}ことがありません', 'Pakaian ini sejak dibeli belum pernah dipakai.', 'Since buying these clothes, I have never worn them.'),
+              ('{kagami}は{room}においたきり、{使って:つかって}いません', 'Cermin itu sejak ditaruh di kamar tak dipakai.', 'Since putting the mirror in the room, it sits unused.'),
+              ('{hat}を{fukuro}にいれたきり、{忘れて:わすれて}いました', 'Sejak topi masuk kantong, saya melupakannya.', 'Since putting the hat in the bag, I forgot it.'),
               ('{soushoku}は{spring}にかざったきり、そのままです', 'Dekorasi itu sejak dipajang musim semi dibiarkan.', 'Since putting up spring decor, it stayed as is.'),
               ('{kare}は{yokohama}へ{go-ta}きり、{letter}がきません', 'Sejak dia pergi ke Yokohama, tak ada surat lagi.', 'Since going to Yokohama, no letter has arrived.'),
           ])
@@ -109,8 +109,8 @@ def s10(kanji):
            'Use ことなく after a dictionary verb to mean "without ever …"'),
           ('Tanpa sama sekali', 'Without ever'),
           ['seiri', 'seiketsu', 'kurashi', 'shitsunai', 'tana', 'hikidashi', 'tenjou'], [
-              ('{kare}は{every-day}やすむことなく、{room}の{seiri}をつづけます', 'Dia terus rapikan kamar tiap hari tanpa libur.', 'He keeps tidying the room daily without a break.'),
-              ('{shitsunai}は{seiketsu}で、{mondai}がおきることなく{anshin}してくらせます', 'Dalam ruangan bersih, bisa tinggal tenang tanpa masalah.', 'Indoors is clean, letting you live peacefully without trouble.'),
+              ('{kare}は{every-day}{休む:やすむ}ことなく、{room}の{seiri}をつづけます', 'Dia terus rapikan kamar tiap hari tanpa libur.', 'He keeps tidying the room daily without a break.'),
+              ('{shitsunai}は{seiketsu}で、{mondai}が{起きる:おきる}ことなく{anshin}してくらせます', 'Dalam ruangan bersih, bisa tinggal tenang tanpa masalah.', 'Indoors is clean, letting you live peacefully without trouble.'),
               ('{doryoku}をやめることなく、{kurashi}をよくしました', 'Tanpa henti berusaha, kehidupan pun membaik.', 'Without stopping effort, daily living improved.'),
               ('{ifuku}はかたちがかわることなく、ながくつかえます', 'Pakaian ini awet dipakai lama tanpa berubah bentuk.', 'These clothes last long without losing shape.'),
               ('{kare}はまようことなく{yokohama}で{work-v}ことにきめました', 'Dia mantap bekerja di Yokohama tanpa ragu sedikit pun.', 'He decided to work in Yokohama without hesitation.'),
@@ -122,7 +122,7 @@ def s10(kanji):
            'Use ずにはおかない after negative stem to mean "cannot fail to …"'),
           ('Pasti membuat', 'Cannot fail to'),
           ['kaiteki', 'kufuu', 'shizensa', 'kinu', 'nuno', 'udedokei'], [
-              ('{this-n}{shitsunai}の{kufuu}はみる{person}をおどろかせずにはおきません', 'Kiat ruang ini pasti membuat orang yang melihatnya takjub.', "This room's ingenuity cannot fail to amaze those who see it."),
+              ('{this-n}{shitsunai}の{kufuu}は{watch-v}{person}をおどろかせずにはおきません', 'Kiat ruang ini pasti membuat orang yang melihatnya takjub.', "This room's ingenuity cannot fail to amaze those who see it."),
               ('{soushoku}の{shizensa}は{okyakusama}をよろこばせずにはおきません', 'Kealamian dekorasi pasti membuat tamu senang.', "The decor's naturalness is sure to delight guests."),
               ('{kaiteki}な{kurashi}の{kufuu}は{chuumoku}をあつめずにはおきません', 'Kiat hidup nyaman pasti menarik perhatian publik.', 'Cozy living tips are bound to draw attention.'),
               ('{kare}の{geijutsu}は{world-n}の{person}を{kandou}させずにはおきません', 'Karya seninya pasti menggerakkan orang sedunia.', 'His art cannot fail to move people worldwide.'),
@@ -162,8 +162,8 @@ def s11(kanji):
           ('Terpaksa harus', 'Have no choice but'),
           ['dakyou', 'tekkai', 'haishi', 'goui', 'jouho', 'horyuu', 'tairitsu'], [
               ('{sonshitsu}がおおきくて、{keikaku}を{tekkai}せざるをえません', 'Kerugian terlalu besar, rencana terpaksa dicabut.', 'With huge losses, we must withdraw the plan.'),
-              ('{goui}のために、すこし{dakyou}せざるをえませんでした', 'Demi kesepakatan, kami terpaksa sedikit kompromi.', 'For mutual agreement, we had to compromise slightly.'),
-              ('{ryoukin}の{mondai}で、{old}{seigen}を{haishi}せざるをえません', 'Karena soal tarif, aturan lama terpaksa dihapus.', 'Due to fare issues, we must abolish the old limit.'),
+              ('{goui}のために、{少し:すこし}{dakyou}せざるをえませんでした', 'Demi kesepakatan, kami terpaksa sedikit kompromi.', 'For mutual agreement, we had to compromise slightly.'),
+              ('{ryoukin}の{mondai}で、{old}{seigen}を{haishi}せざるをえません', 'Karena soal tarif, pembatasan lama terpaksa dihapus.', 'Due to fare issues, we must abolish the old limit.'),
               ('{shippai}したので、{new}{keikaku}をかんがえざるをえません', 'Karena gagal, kami terpaksa pikirkan rencana baru.', 'Having failed, we have no choice but to rethink.'),
               ('{hours-time}がないので、{meeting-n}をおえざるをえませんでした', 'Karena habis waktu, kami terpaksa mengakhiri rapat.', 'Out of time, we had no choice but to end the meeting.'),
           ])
@@ -226,7 +226,7 @@ def s12(kanji):
           ('Dimulai dari', 'Starting with'),
           ['kidou', 'shutoken', 'rosen', 'koutsuu-n2', 'tetsudou', 'senro'], [
               ('{yokohama}をかわきりに、{shutoken}の{rosen}が{kakudai}しました', 'Dimulai dari Yokohama, jalur kereta ibu kota meluas.', 'Starting in Yokohama, capital rail lines expanded.'),
-              ('{wangan}の{kidou}をかわきりに、{new}{rosen}がつぎつぎとふえました', 'Dimulai dari jalur teluk, rute baru bertambah satu per satu.', 'Starting with the bay track, new rail lines increased one by one.'),
+              ('{wangan}の{kidou}をかわきりに、{new}{rosen}がつぎつぎと{増えました:ふえました}', 'Dimulai dari jalur teluk, rute baru bertambah satu per satu.', 'Starting with the bay track, new rail lines increased one by one.'),
               ('{shutoken}をかわきりに、{kankyou}の{shien}が{begin-masu}', 'Dimulai dari ibu kota, dukungan lingkungan dimulai.', 'Starting in the capital, eco support begins.'),
               ('{yokohama}{station}をかわきりに、{shutoken}の{station}がつぎつぎとあたらしくなりました', 'Dimulai dari Stasiun Yokohama, stasiun ibu kota diperbarui satu per satu.', 'Starting with Yokohama Station, capital stations were renewed one by one.'),
               ('{chuukagai}をかわきりに、{yokohama}への{chuumoku}が{world-n}のいろいろな{country}へひろがりました', 'Dimulai dari Pecinan, sorotan pada Yokohama meluas ke berbagai negara.', 'Starting with Chinatown, attention on Yokohama spread to many countries.'),
@@ -292,7 +292,7 @@ def s13(kanji):
               ('{okyakusama}のためとあれば、{sekkyaku}の{practice-n}を{every-day}します', 'Kalau demi pelanggan, saya latihan melayani setiap hari.', 'If it is for customers, I practice serving every day.'),
               ('{safe-na}のためとあれば、{hours-time}をかけても{kakunin}します', 'Kalau demi keselamatan, meski makan waktu saya akan periksa.', 'If it is for safety, I check even if it takes time.'),
               ('{company}のためとあれば、{keigo}もいっしょうけんめい{benkyou}します', 'Kalau demi perusahaan, bahasa hormat pun saya pelajari sungguh-sungguh.', 'If it is for the company, I will study honorifics hard too.'),
-              ('{hitsuyou}なこととあれば、いつでもてつだいます', 'Kalau memang hal yang perlu, saya siap membantu kapan saja.', 'If it is something necessary, I will gladly help anytime.'),
+              ('{hitsuyou}なこととあれば、いつでも{手伝います:てつだいます}', 'Kalau memang hal yang perlu, saya siap membantu kapan saja.', 'If it is something necessary, I will gladly help anytime.'),
               ('ご{youbou}とあれば、{tomorrow}でも{yokohama}へうかがいます', 'Kalau memang ada permintaan, besok pun saya datang ke Yokohama.', 'If it is requested, I will gladly visit Yokohama even tomorrow.'),
           ])
     s.pat('to-suru-to', '〜とすると',
@@ -304,7 +304,7 @@ def s13(kanji):
           ['taiou', 'shouchi', 'toiawase', 'shazai', 'teineigo', 'uketamawaru', 'henshin'], [
               ('{toiawase}が{many-a}とすると、{taiou}の{person}がたりません', 'Kalau benar pertanyaan banyak, staf penanganan kurang.', 'Assuming inquiries are many, response staff is short.'),
               ('{company}が{shouchi}したとすると、{tomorrow}から{keikaku}が{begin-masu}', 'Kalau benar perusahaan setuju, rencana dimulai besok.', 'Assuming the company agreed, the plan starts tomorrow.'),
-              ('{ryoukin}の{kingaku}がちがうとすると、{company}へ{go-v}べきです', 'Kalau benar tarifnya salah, sebaiknya ke kantor.', 'If the fee amount is wrong, you should go there.'),
+              ('{ryoukin}が{違う:ちがう}とすると、{company}へ{go-v}べきです', 'Kalau benar tarifnya salah, sebaiknya ke kantor.', 'If the fee is wrong, you should go to the office.'),
               ('{keigo}の{benkyou}に{hours-time}がかかるとすると、{hayaku}{hajimeru-v}べきです', 'Kalau belajar bahasa hormat makan waktu, mulai lebih cepat.', 'If studying honorifics takes time, you should start early.'),
               ('{taiou}がおくれたとすると、{shinrai}をうしなうかもしれません', 'Kalau penanganannya telat, kepercayaan bisa hilang.', 'If response was delayed, we might lose trust.'),
           ])
@@ -353,7 +353,7 @@ def s14(kanji):
            'Use とのことだ after a clause to mean "word has it that …"'),
           ('Menurut kabar', 'Word has it'),
           ['shinkan', 'keisai', 'kiji', 'houdou', 'kisha', 'sokuhou'], [
-              ('{shinkan}は{next-year}でるとのことです', 'Menurut kabar, buku terbitan baru keluar tahun depan.', 'Word has it the new publication comes out next year.'),
+              ('{shinkan}は{next-year}{出る:でる}とのことです', 'Menurut kabar, buku terbitan baru keluar tahun depan.', 'Word has it the new publication comes out next year.'),
               ('{yokohama}の{kiji}が{magazine}に{keisai}されるとのことです', 'Katanya artikel Yokohama dimuat di majalah.', 'I heard the Yokohama article will run in a magazine.'),
               ('{houdou}によると、{tenrankai}は{seikou}したとのことです', 'Menurut peliputan, pameran seninya berhasil.', 'According to coverage, the exhibition succeeded.'),
               ('{kiji}の{naiyou}が{tomorrow}かわるとのことです', 'Katanya isi artikel itu akan berubah besok.', "Word has it the article's contents change tomorrow."),
@@ -418,7 +418,7 @@ def s15(kanji):
           ('Sungguh sangat', 'Utmost feeling'),
           ['iwau', 'kaisai', 'kangei', 'jushou', 'shikiten', 'hyoushou'], [
               ('{jushou}を{minna}で{iwau}ことができて、{ureshii}かぎりです', 'Bisa rayakan penghargaan bersama, sungguh bahagia.', 'Celebrating the award together brings pure joy.'),
-              ('{yokohama}のあたたかい{kangei}は、{kokoro}からありがたいかぎりです', 'Penyambutan hangat Yokohama sungguh amat saya syukuri.', "Yokohama's warm welcome leaves me deeply grateful."),
+              ('{yokohama}の{温かい:あたたかい}{kangei}は、{kokoro}からありがたいかぎりです', 'Penyambutan hangat Yokohama sungguh amat saya syukuri.', "Yokohama's warm welcome leaves me deeply grateful."),
               ('{matsuri}の{kaisai}が{seikou}して、よろこばしいかぎりです', 'Festival terselenggara sukses, sungguh amat menggembirakan.', 'With the festival succeeding, it is joyful beyond words.'),
               ('{friend}とわかれるのは、{lonely-a}かぎりです', 'Berpisah dengan teman rasanya sungguh amat sepi.', 'Parting with friends feels lonely in the extreme.'),
               ('{yokohama}のかんげいかいによばれて、{kansha}のかぎりです', 'Diundang ke pesta sambutan Yokohama, sungguh berterima kasih.', "Invited to Yokohama's welcome party, I am endlessly grateful."),
@@ -431,8 +431,8 @@ def s15(kanji):
           ('Sejauh yang tahu', 'As far as I know'),
           ['enkai', 'hakushu', 'shikisai', 'kanpai', 'gyouji', 'seien', 'kangeikai'], [
               ('{self}が{shitteiru}かぎりでは、{matsuri}の{kaisai}は{seikou}でした', 'Sejauh yang saya tahu, festivalnya berlangsung sukses.', 'As far as I know, the festival was a success.'),
-              ('{kiita}かぎりでは、{enkai}には{kankoukyaku}も{come-masu}', 'Sejauh yang saya dengar, turis juga datang.', 'From what I heard, tourists join the banquet too.'),
-              ('{see-ta}かぎりでは、{shikisai}がいちばん{pretty}でした', 'Sejauh yang saya lihat, tata warnanya terindah.', 'From what I saw, the coloring was the prettiest.'),
+              ('{kiita}かぎりでは、{enkai}には{kankoukyaku}も{come-masu}', 'Sejauh yang saya dengar, turis juga datang ke jamuan itu.', 'From what I heard, tourists join the banquet too.'),
+              ('{see-ta}かぎりでは、{shikisai}が{一番:いちばん}{pretty}でした', 'Sejauh yang saya lihat, tata warnanya terindah.', 'From what I saw, the coloring was the prettiest.'),
               ('{shirabeta}かぎりでは、{this-year}{jushou}した{person}は3にんでした', 'Sejauh yang saya cek, penerima penghargaan tahun ini 3 orang.', 'As far as I checked, three people won the award this year.'),
               ('{read-ta}かぎりでは、{yokohama}の{matsuri}は{next-year}も{kaisai}されます', 'Sejauh yang saya baca, festivalnya ada lagi.', 'From what I read, the festival returns next year.'),
           ])
@@ -444,7 +444,7 @@ def s15(kanji):
           ('Berakhir di batas', 'Ending with'),
           ['okurimono', 'hanabi-n2', 'seidai', 'kinenhin', 'soubetsukai', 'shoukin'], [
               ('{today}の{enkai}をかぎりに、{yokohama}の{work-n}が{end-masu}', 'Dengan jamuan hari ini, kerja di Yokohama usai.', "Ending with today's banquet, Yokohama work ends."),
-              ('{this-n}はなびの{hanabi-n2}をかぎりに、{summer}の{matsuri}が{end-masu}', 'Dengan peluncuran kembang api ini, festival musim panas berakhir.', 'With this fireworks launch, the summer festival ends.'),
+              ('{this-n}{花火:はなび}の{hanabi-n2}をかぎりに、{summer}の{matsuri}が{end-masu}', 'Dengan peluncuran kembang api ini, festival musim panas berakhir.', 'With this fireworks launch, the summer festival ends.'),
               ('{this-month}をかぎりに、{old}{souko}の{tenji}が{end-masu}', 'Berakhir bulan ini, pameran di gudang lama tutup.', 'Ending this month, the old warehouse show closes.'),
               ('{today}をかぎりに、{kare}は{this-n}{company}をやめます', 'Dengan hari ini sebagai hari terakhir, dia berhenti dari perusahaan ini.', 'Ending with today, he is leaving this company.'),
               ('{this-n}{seidai}な{ensou}をかぎりに、{gekijou}は{day-off}に{naru-masu}', 'Usai konser megah ini, gedung teater mulai libur.', 'After this grand concert, the theater takes a break.'),
@@ -471,7 +471,7 @@ def s16(kanji):
         W('tayori', 'たより', 'kabar, surat', 'news, tidings', '便り'),
         W('miokuri', 'みおくり', 'mengantar kepergian', 'seeing someone off', '見送り'),
         W('demukae', 'でむかえ', 'menyambut kedatangan', 'meeting on arrival', '出迎え'),
-        W('yukisaki', 'ゆきさき', 'tempat tujuan', 'destination', '行き先'),
+        W('yukisaki', 'いきさき', 'tempat tujuan', 'destination', '行き先'),
         W('ijuu', 'いじゅう', 'pindah menetap', 'relocating, migration', '移住'),
         W('kikoku', 'きこく', 'pulang ke negara asal', "returning to one's country", '帰国'),
     ], kanji)
@@ -482,9 +482,9 @@ def s16(kanji):
            'Use てこそ after て-form to mean "only by doing …"'),
           ('Justru setelah', 'Only after doing'),
           ['kokyou', 'natsukashii', 'nobiru', 'tabidachi', 'kisei', 'furikaeru', 'dousoukai'], [
-              ('{kokyou}をはなれてこそ、{family}の{taisetsu}さが{understand-masu}', 'Setelah tinggalkan kampung, baru terasa keluarga.', 'Only after leaving home do you value your family.'),
+              ('{kokyou}をはなれてこそ、{family}の{taisetsu}さが{understand-masu}', 'Setelah jauh dari kampung, baru terasa pentingnya keluarga.', 'Only after leaving home do you value your family.'),
               ('{doryoku}してこそ、{nouryoku}は{nobiru}でしょう', 'Dengan berusaha keras, barulah kemampuan tumbuh.', 'Only by working hard will your ability grow.'),
-              ('{yokohama}にすんでこそ、{shiokaze}のよさが{understand-masu}', 'Setelah tinggal di Yokohama, terasa angin laut.', 'Only by living in Yokohama do you love its breeze.'),
+              ('{yokohama}に{住んで:すんで}こそ、{shiokaze}のよさが{understand-masu}', 'Setelah tinggal di Yokohama, baru terasa enaknya angin laut.', 'Only by living in Yokohama do you love its breeze.'),
               ('{tabidachi}を{experience}してこそ、{natsukashii}きもちが{understand-masu}', 'Setelah alami keberangkatan, paham perasaan penuh kenangan.', 'Only after setting off do you understand nostalgia.'),
               ('{chousen}してこそ、{new}{mirai}がひらけます', 'Dengan menantang diri, barulah masa depan terbuka.', 'Only by taking challenges does a new future open.'),
           ])
@@ -495,8 +495,8 @@ def s16(kanji):
            'Use てからというもの after て-form to mean "ever since … (ongoing change)"'),
           ('Sejak … terus berubah', 'Ever since (change)'),
           ['oufuku', 'henkan', 'shitau', 'katamichi', 'henkyaku', 'tayori'], [
-              ('{yokohama}へきてからというもの、{every-day}がたのしくなりました', 'Sejak ke Yokohama, tiap hari terus menyenangkan.', 'Ever since coming to Yokohama, every day is fun.'),
-              ('{teacher}を{shitau}ようになってからというもの、{seiseki}が{nobiru}ように{naru-mashita}', 'Sejak kagumi guru, nilai saya terus berkembang.', 'Ever since admiring my teacher, my grades have kept growing.'),
+              ('{yokohama}へきてからというもの、{every-day}が{楽しく:たのしく}なりました', 'Sejak ke Yokohama, tiap hari terus menyenangkan.', 'Ever since coming to Yokohama, every day is fun.'),
+              ('{teacher}を{shitau}ようになってからというもの、{seiseki}が{nobiru}ように{naru-mashita}', 'Sejak mengagumi guru saya, nilai saya terus naik.', 'Ever since admiring my teacher, my grades have kept growing.'),
               ('{tokyo}で{work-v}ようになってからというもの、{every-day}{oufuku}しています', 'Sejak bekerja di Tokyo, saya terus pulang-pergi setiap hari.', 'Ever since working in Tokyo, I have been making the round trip daily.'),
               ('{this-n}{shinkan}を{read-te}からというもの、{every-day}{book}を{read-v}ように{naru-mashita}', 'Sejak membaca buku baru ini, saya jadi membaca buku tiap hari.', 'Ever since reading this new publication, I started reading books daily.'),
               ('{wangan}を{aruite}からというもの、{sea}が{like-na}に{naru-mashita}', 'Sejak jalan di teluk, saya jadi suka laut.', 'Ever since walking the bayfront, I love the sea.'),
@@ -508,9 +508,9 @@ def s16(kanji):
            'Use しだいだ after a clause to mean "such is how it happened"'),
           ('Begitulah kronologinya', 'Such is how it happened'),
           ['oshii', 'shuppatsu-n2', 'miokuri', 'demukae', 'yukisaki', 'ijuu', 'kikoku'], [
-              ('{yokohama}をはなれるのは{oshii}ですが、{tokyo}へいくことになったしだいです', 'Sayang tinggalkan Yokohama, begitulah ke Tokyo.', "Sad to leave Yokohama, that's how I go to Tokyo."),
-              ('{shuppatsu-n2}をかんがえたすえに、{tabidachi}をきめたしだいです', 'Usai pikirkan masa depan, saya putuskan berangkat.', 'After weighing my path, I decided to set off.'),
-              ('{kansha}をつたえたくて、{okurimono}をおくったしだいです', 'Ingin berterima kasih, begitulah saya kirim kado.', "Wanting to give thanks, that's why I sent a gift."),
+              ('{yokohama}をはなれるのは{oshii}ですが、{tokyo}へ{行く:いく}ことになったしだいです', 'Berat meninggalkan Yokohama, tapi saya jadi pindah ke Tokyo.', 'I am sad to leave Yokohama, but I am moving to Tokyo.'),
+              ('{shuppatsu-n2}をかんがえたすえに、{tabidachi}を{決めた:きめた}しだいです', 'Setelah memikirkan masa depan, saya memutuskan berangkat.', 'After weighing my path, I decided to set off.'),
+              ('{kansha}を{伝えた:つたえた}くて、{okurimono}を{送った:おくった}しだいです', 'Ingin berterima kasih, begitulah saya kirim kado.', "Wanting to give thanks, that's why I sent a gift."),
               ('{yokohama}での{experience}をいかしたくて、おもいでをむねに{new}{chousen}をはじめるしだいです', 'Ingin memanfaatkan pengalaman di Yokohama, dengan kenangan di dada saya memulai tantangan baru.', 'Wanting to apply my Yokohama experience, I begin a new challenge holding memories close.'),
               ('{goui}をえたので、{tenrankai}を{kaisai}することになったしだいです', 'Karena sudah mendapat kesepakatan, begitulah pameran seni digelar.', "Having gained agreement, that's how we came to hold the exhibition."),
           ])

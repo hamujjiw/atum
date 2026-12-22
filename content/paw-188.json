@@ -193,8 +193,8 @@
               "words": ["tenui", "naosu"],
               "jp": "手縫いで直すほかありません",
               "meaning": {
-                "id": "Tak ada pilihan selain jahit tangan lagi.",
-                "en": "I have no choice but to sew it by hand."
+                "id": "Tak ada pilihan selain memperbaikinya dengan jahit tangan.",
+                "en": "I have no choice but to mend it by hand."
               }
             },
             {
@@ -219,8 +219,8 @@
           "kind": "write",
           "target": "hoka-nai",
           "prompt": {
-            "id": "Katakan: tak ada pilihan selain jahit tangan lagi.",
-            "en": "Say: I have no choice but to sew it by hand."
+            "id": "Katakan: tak ada pilihan selain memperbaikinya dengan jahit tangan.",
+            "en": "Say: I have no choice but to mend it by hand."
           },
           "accept": ["^(?:てぬい|手縫い)で(?:なおす|直す)ほかありません$"],
           "example": "手縫いで直すほかありません",
@@ -253,7 +253,7 @@
         {
           "key": "s3-match-1",
           "kind": "match",
-          "words": ["tenui", "ito", "kiito", "nunoji", "momen", "wata"]
+          "words": ["tenui", "ito", "kiito", "nunoji", "momen"]
         },
         {
           "kind": "drill",
@@ -318,6 +318,19 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["new", "ito", "buy-v"],
+          "trains": "hoka-nai",
+          "meaning": {
+            "id": "Tak ada pilihan selain beli benang baru.",
+            "en": "I have no choice but to buy new thread."
+          },
+          "tokens": ["新しい", "糸", "を", "買う", "ほかありません"],
+          "distractors": ["手縫い"],
+          "key": "one-04-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["tenui"],
           "jp": "手縫い",
@@ -351,7 +364,7 @@
           "after": "ありません",
           "choices": ["までも", "たびに", "くせに"],
           "answer": 0,
-          "key": "one-13-l09"
+          "key": "one-12-l09"
         },
         {
           "kind": "drill",
@@ -359,8 +372,8 @@
           "words": ["tenui", "naosu"],
           "trains": "hoka-nai",
           "meaning": {
-            "id": "Tak ada pilihan selain jahit tangan lagi.",
-            "en": "I have no choice but to sew it by hand."
+            "id": "Tak ada pilihan selain memperbaikinya dengan jahit tangan.",
+            "en": "I have no choice but to mend it by hand."
           },
           "tokens": ["手縫い", "で", "直す", "ほかありません"],
           "distractors": ["効能"],
@@ -386,7 +399,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-15-l02"
+          "key": "one-14-l02"
         },
         {
           "kind": "drill",
@@ -401,7 +414,7 @@
           "after": "ふろしきを買います",
           "choices": ["こそ", "おき", "ほど"],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-16-l09"
         },
         {
           "kind": "drill",
@@ -445,7 +458,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-31-l02"
+          "key": "one-30-l02"
         },
         {
           "kind": "drill",
@@ -467,7 +480,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-33-l03"
+          "key": "one-31-l03"
         },
         {
           "kind": "drill",
@@ -480,19 +493,22 @@
           },
           "tokens": ["漆塗り", "こそ", "日本", "の", "伝統", "です"],
           "distractors": ["手縫い"],
-          "key": "one-35-l06"
+          "key": "one-32-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kiito"],
+          "type": "L09",
+          "words": ["kikansha", "kiteki"],
+          "trains": "sokonau",
           "meaning": {
-            "id": "benang sutra mentah",
-            "en": "raw silk thread"
+            "id": "Saya terlewat mendengar peluit lokomotif.",
+            "en": "I missed hearing the locomotive whistle."
           },
-          "choices": ["生糸", "木綿", "手織り"],
+          "before": "機関車の汽笛をきき",
+          "after": "ました",
+          "choices": ["そこない", "っぱなし", "がち"],
           "answer": 0,
-          "key": "one-30-l04"
+          "key": "one-45-l09"
         },
         {
           "kind": "drill",
@@ -501,8 +517,8 @@
           "trains": "hoka-nai",
           "jp": "手縫いで直すほかありません",
           "meaning": {
-            "id": "Tak ada pilihan selain jahit tangan lagi.",
-            "en": "I have no choice but to sew it by hand."
+            "id": "Tak ada pilihan selain memperbaikinya dengan jahit tangan.",
+            "en": "I have no choice but to mend it by hand."
           },
           "decoys": [
             {
@@ -510,19 +526,19 @@
               "en": "cloth, fabric"
             }
           ],
-          "key": "one-36-l06j"
+          "key": "one-33-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nunoji"],
+          "words": ["tenui"],
           "meaning": {
-            "id": "bahan kain",
-            "en": "cloth, fabric"
+            "id": "jahit tangan",
+            "en": "hand-sewing"
           },
-          "choices": ["布地", "木綿", "生糸"],
+          "choices": ["手縫い", "木綿", "糸"],
           "answer": 0,
-          "key": "one-32-l04"
+          "key": "one-46-l04"
         },
         {
           "kind": "drill",
@@ -535,19 +551,7 @@
           },
           "tokens": ["職人", "の", "ぎじゅつ", "こそ", "大切", "です"],
           "distractors": ["手縫い"],
-          "key": "one-37-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["momen"],
-          "meaning": {
-            "id": "katun",
-            "en": "cotton"
-          },
-          "choices": ["木綿", "布地", "生糸"],
-          "answer": 0,
-          "key": "one-34-l04"
+          "key": "one-34-l06"
         },
         {
           "kind": "drill",
@@ -560,28 +564,33 @@
               "en": "cotton wool, batting"
             },
             {
-              "id": "katun",
-              "en": "cotton"
+              "id": "bahan kain",
+              "en": "cloth, fabric"
             },
             {
-              "id": "tenun tangan",
-              "en": "hand-weaving"
+              "id": "kain celup",
+              "en": "dyed fabric, dyeing"
             }
           ],
           "answer": 0,
-          "key": "one-60-l03"
+          "key": "one-58-l03"
+        },
+        {
+          "key": "one-72-l05",
+          "kind": "match",
+          "words": ["tenui", "ito", "kiito", "nunoji"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tenui"],
+          "words": ["ito"],
           "meaning": {
-            "id": "jahit tangan",
-            "en": "hand-sewing"
+            "id": "benang",
+            "en": "thread, yarn"
           },
-          "choices": ["手縫い", "綿", "生糸"],
+          "choices": ["糸", "綿", "手縫い"],
           "answer": 0,
-          "key": "one-76-l04"
+          "key": "one-75-l04"
         },
         {
           "kind": "drill",
@@ -603,7 +612,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-77-l02"
+          "key": "one-76-l02"
         },
         {
           "kind": "drill",
@@ -616,7 +625,37 @@
           },
           "tokens": ["この", "縫い目", "は", "直す", "までもありません"],
           "distractors": ["糸"],
-          "key": "one-61-l06"
+          "key": "one-60-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wata"],
+          "meaning": {
+            "id": "kapas",
+            "en": "cotton wool, batting"
+          },
+          "choices": ["綿", "布地", "染め物"],
+          "answer": 0,
+          "key": "one-59-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["new", "ito", "buy-v"],
+          "trains": "hoka-nai",
+          "jp": "新しい糸を買うほかありません",
+          "meaning": {
+            "id": "Tak ada pilihan selain beli benang baru.",
+            "en": "I have no choice but to buy new thread."
+          },
+          "decoys": [
+            {
+              "id": "jahit tangan",
+              "en": "hand-sewing"
+            }
+          ],
+          "key": "one-61-l06j"
         },
         {
           "kind": "drill",
@@ -638,37 +677,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-75-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["new", "ito", "buy-v"],
-          "trains": "hoka-nai",
-          "jp": "新しい糸を買うほかありません",
-          "meaning": {
-            "id": "Tak ada pilihan selain beli benang baru.",
-            "en": "I have no choice but to buy new thread."
-          },
-          "decoys": [
-            {
-              "id": "jahit tangan",
-              "en": "hand-sewing"
-            }
-          ],
-          "key": "one-62-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["urushi"],
-          "meaning": {
-            "id": "pernis urushi",
-            "en": "lacquer"
-          },
-          "choices": ["漆", "綿", "木綿"],
-          "answer": 0,
-          "key": "one-81-l04"
+          "key": "one-74-l03"
         },
         {
           "kind": "drill",
@@ -681,7 +690,7 @@
           },
           "tokens": ["先生", "に", "聞く", "までもありません"],
           "distractors": ["木綿"],
-          "key": "one-63-l06"
+          "key": "one-62-l06"
         },
         {
           "kind": "drill",
@@ -703,7 +712,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-82-l02"
+          "key": "one-81-l02"
         },
         {
           "kind": "drill",
@@ -721,7 +730,7 @@
               "en": "raw silk thread"
             }
           ],
-          "key": "one-64-l06j"
+          "key": "one-63-l06j"
         },
         {
           "kind": "drill",
@@ -743,7 +752,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-80-l03"
+          "key": "one-79-l03"
         }
       ],
       "sessions": [
@@ -765,8 +774,8 @@
                   "words": ["tenui", "naosu"],
                   "jp": "手縫いで直すほかありません",
                   "meaning": {
-                    "id": "Tak ada pilihan selain jahit tangan lagi.",
-                    "en": "I have no choice but to sew it by hand."
+                    "id": "Tak ada pilihan selain memperbaikinya dengan jahit tangan.",
+                    "en": "I have no choice but to mend it by hand."
                   }
                 },
                 {
@@ -791,12 +800,13 @@
             "one-03-l03",
             "one-06-l05",
             "s3-write-1",
+            "one-04-l06",
             "one-10-l02",
-            "one-13-l09",
+            "one-12-l09",
             "one-02-l06",
             "s3-write-2",
-            "one-15-l02",
-            "one-18-l09"
+            "one-14-l02",
+            "one-16-l09"
           ]
         },
         {
@@ -807,15 +817,15 @@
           ],
           "exercises": [
             "one-29-l03",
-            "one-31-l02",
-            "one-33-l03",
+            "one-30-l02",
+            "one-31-l03",
+            "s3-match-1",
             "s3-write-3",
-            "one-35-l06",
-            "one-30-l04",
-            "one-36-l06j",
-            "one-32-l04",
-            "one-37-l06",
-            "one-34-l04"
+            "one-32-l06",
+            "one-45-l09",
+            "one-33-l06j",
+            "one-46-l04",
+            "one-34-l06"
           ]
         },
         {
@@ -825,18 +835,18 @@
             }
           ],
           "exercises": [
-            "one-60-l03",
-            "s3-match-1",
-            "one-76-l04",
-            "one-77-l02",
-            "one-61-l06",
-            "one-75-l03",
-            "one-62-l06j",
-            "one-81-l04",
-            "one-63-l06",
-            "one-82-l02",
-            "one-64-l06j",
-            "one-80-l03"
+            "one-58-l03",
+            "one-72-l05",
+            "one-75-l04",
+            "one-76-l02",
+            "one-60-l06",
+            "one-59-l04",
+            "one-61-l06j",
+            "one-74-l03",
+            "one-62-l06",
+            "one-81-l02",
+            "one-63-l06j",
+            "one-79-l03"
           ]
         }
       ]
@@ -934,7 +944,7 @@
         {
           "key": "s1-match-1",
           "kind": "match",
-          "words": ["sharin", "nirinsha", "jiku", "shajiku", "hagane", "tekkou"]
+          "words": ["sharin", "nirinsha", "jiku", "shajiku", "hagane"]
         },
         {
           "kind": "drill",
@@ -956,7 +966,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-111-l03"
+          "key": "two-110-l03"
         },
         {
           "kind": "drill",
@@ -968,7 +978,7 @@
           },
           "choices": ["軸", "鋼", "布地"],
           "answer": 0,
-          "key": "two-114-l04"
+          "key": "two-113-l04"
         },
         {
           "kind": "drill",
@@ -990,10 +1000,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-114-l03"
         },
         {
-          "key": "two-117-l05",
+          "key": "two-116-l05",
           "kind": "match",
           "words": ["sharin", "jiku", "hagane"]
         },
@@ -1017,7 +1027,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-124-l02"
+          "key": "two-123-l02"
         },
         {
           "kind": "drill",
@@ -1039,7 +1049,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-113-l03"
+          "key": "two-112-l03"
         },
         {
           "kind": "drill",
@@ -1052,7 +1062,7 @@
           },
           "tokens": ["わざわざ", "染める", "までもありません"],
           "distractors": ["鋼"],
-          "key": "two-118-l06"
+          "key": "two-117-l06"
         },
         {
           "kind": "drill",
@@ -1064,7 +1074,7 @@
           },
           "choices": ["車輪", "鋼", "軸"],
           "answer": 0,
-          "key": "two-112-l04"
+          "key": "two-111-l04"
         },
         {
           "kind": "drill",
@@ -1086,7 +1096,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-128-l02"
+          "key": "two-127-l02"
         },
         {
           "kind": "drill",
@@ -1098,7 +1108,7 @@
           },
           "choices": ["鋼", "軸", "車輪"],
           "answer": 0,
-          "key": "two-116-l04"
+          "key": "two-115-l04"
         },
         {
           "kind": "drill",
@@ -1111,7 +1121,8 @@
           },
           "tokens": ["今日", "こそ", "ふろしき", "を", "買います"],
           "distractors": ["軸"],
-          "key": "two-122-l06"
+          "alternatives": [["ふろしき", "を", "今日", "こそ", "買います"]],
+          "key": "two-121-l06"
         },
         {
           "kind": "drill",
@@ -1133,7 +1144,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-132-l02"
+          "key": "two-130-l02"
         },
         {
           "kind": "drill",
@@ -1155,7 +1166,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-143-l03"
+          "key": "two-142-l03"
         },
         {
           "kind": "drill",
@@ -1177,19 +1188,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-145-l02"
+          "key": "two-143-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ito"],
+          "words": ["kiito"],
           "meaning": {
-            "id": "benang",
-            "en": "thread, yarn"
+            "id": "benang sutra mentah",
+            "en": "raw silk thread"
           },
-          "choices": ["糸", "車軸", "車輪"],
+          "choices": ["生糸", "車軸", "車輪"],
           "answer": 0,
-          "key": "two-147-l04"
+          "key": "two-144-l04"
         },
         {
           "kind": "drill",
@@ -1200,9 +1211,9 @@
             "id": "Menunggu perlintasan, saya ketinggalan kereta.",
             "en": "Waiting at the crossing, I missed the train."
           },
-          "tokens": ["踏切", "でまって、", "電車", "にのりおくれました"],
-          "distractors": ["鋼"],
-          "key": "two-152-l06"
+          "tokens": ["踏切", "で待って、", "電車", "にのりおくれました"],
+          "distractors": ["手縫い"],
+          "key": "two-149-l06"
         },
         {
           "kind": "drill",
@@ -1214,7 +1225,7 @@
           },
           "choices": ["二輪車", "車軸", "鋼"],
           "answer": 0,
-          "key": "two-144-l04"
+          "key": "two-159-l04"
         },
         {
           "kind": "drill",
@@ -1232,7 +1243,7 @@
               "en": "axis, shaft"
             }
           ],
-          "key": "two-153-l06j"
+          "key": "two-150-l06j"
         },
         {
           "kind": "drill",
@@ -1244,20 +1255,7 @@
           },
           "choices": ["車軸", "二輪車", "車輪"],
           "answer": 0,
-          "key": "two-146-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["big", "jiko"],
-          "trains": "te-kara-dewa-osoi",
-          "meaning": {
-            "id": "Sudah terlambat kalau kecelakaan besar terjadi.",
-            "en": "It is too late once a big accident happens."
-          },
-          "tokens": ["大きい", "事故", "がおきてからではおそいです"],
-          "distractors": ["車輪"],
-          "key": "two-154-l06"
+          "key": "two-161-l04"
         },
         {
           "kind": "drill",
@@ -1274,12 +1272,29 @@
               "en": "axle"
             },
             {
-              "id": "baja",
-              "en": "steel"
+              "id": "poros, sumbu",
+              "en": "axis, shaft"
             }
           ],
           "answer": 0,
-          "key": "two-171-l03"
+          "key": "two-168-l03"
+        },
+        {
+          "key": "two-182-l05",
+          "kind": "match",
+          "words": ["sharin", "jiku", "hagane", "nirinsha"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nunoji"],
+          "meaning": {
+            "id": "bahan kain",
+            "en": "cloth, fabric"
+          },
+          "choices": ["布地", "鉄鋼", "車軸"],
+          "answer": 0,
+          "key": "two-185-l04"
         },
         {
           "kind": "drill",
@@ -1301,19 +1316,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-188-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shikki"],
-          "meaning": {
-            "id": "perkakas pernis",
-            "en": "lacquerware"
-          },
-          "choices": ["しっき", "鉄鋼", "鋼"],
-          "answer": 0,
-          "key": "two-192-l04"
+          "key": "two-186-l02"
         },
         {
           "kind": "drill",
@@ -1326,6 +1329,31 @@
           },
           "tokens": ["安全", "じょう、", "車輪", "を", "確認", "します"],
           "distractors": ["鉄鋼"],
+          "key": "two-170-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tekkou"],
+          "meaning": {
+            "id": "besi dan baja",
+            "en": "iron and steel"
+          },
+          "choices": ["鉄鋼", "車軸", "軸"],
+          "answer": 0,
+          "key": "two-169-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["safe-na", "hagane", "jiku", "use-masu"],
+          "trains": "jou-wa",
+          "meaning": {
+            "id": "Demi keamanan, kami memakai poros baja.",
+            "en": "For safety, we use a steel shaft."
+          },
+          "tokens": ["安全", "じょう、", "鋼", "の", "軸", "を", "使います"],
+          "distractors": ["生糸"],
           "key": "two-172-l06"
         },
         {
@@ -1348,32 +1376,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-186-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["safe-na", "hagane", "jiku", "use-masu"],
-          "trains": "jou-wa",
-          "meaning": {
-            "id": "Demi keamanan, kami memakai poros baja.",
-            "en": "For safety, we use a steel shaft."
-          },
-          "tokens": ["安全", "じょう、", "鋼", "の", "軸", "を", "使います"],
-          "distractors": ["糸"],
-          "key": "two-174-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tekkou"],
-          "meaning": {
-            "id": "besi dan baja",
-            "en": "iron and steel"
-          },
-          "choices": ["鉄鋼", "車軸", "鋼"],
-          "answer": 0,
-          "key": "two-187-l04"
+          "key": "two-184-l03"
         },
         {
           "kind": "drill",
@@ -1391,7 +1394,7 @@
               "en": "iron and steel"
             }
           ],
-          "key": "two-173-l06j"
+          "key": "two-171-l06j"
         },
         {
           "kind": "drill",
@@ -1413,7 +1416,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-193-l02"
+          "key": "two-191-l02"
         },
         {
           "kind": "drill",
@@ -1435,7 +1438,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-191-l03"
+          "key": "two-189-l03"
         }
       ],
       "sessions": [
@@ -1446,18 +1449,18 @@
             }
           ],
           "exercises": [
-            "two-111-l03",
-            "two-114-l04",
-            "two-115-l03",
-            "two-117-l05",
-            "two-124-l02",
-            "two-113-l03",
-            "two-118-l06",
-            "two-112-l04",
-            "two-128-l02",
-            "two-116-l04",
-            "two-122-l06",
-            "two-132-l02"
+            "two-110-l03",
+            "two-113-l04",
+            "two-114-l03",
+            "two-116-l05",
+            "two-123-l02",
+            "two-112-l03",
+            "two-117-l06",
+            "two-111-l04",
+            "two-127-l02",
+            "two-115-l04",
+            "two-121-l06",
+            "two-130-l02"
           ]
         },
         {
@@ -1499,16 +1502,16 @@
             }
           ],
           "exercises": [
-            "two-143-l03",
-            "two-145-l02",
-            "two-147-l04",
-            "s1-write-1",
-            "two-152-l06",
+            "two-142-l03",
+            "two-143-l02",
             "two-144-l04",
+            "s1-match-1",
+            "s1-write-1",
+            "two-149-l06",
             "s1-write-2",
-            "two-153-l06j",
-            "two-146-l04",
-            "two-154-l06"
+            "two-159-l04",
+            "two-150-l06j",
+            "two-161-l04"
           ]
         },
         {
@@ -1518,18 +1521,18 @@
             }
           ],
           "exercises": [
-            "two-171-l03",
-            "s1-match-1",
-            "two-188-l02",
-            "two-192-l04",
+            "two-168-l03",
+            "two-182-l05",
+            "two-185-l04",
+            "two-186-l02",
             "s1-write-3",
+            "two-170-l06",
+            "two-169-l04",
             "two-172-l06",
-            "two-186-l03",
-            "two-174-l06",
-            "two-187-l04",
-            "two-173-l06j",
-            "two-193-l02",
-            "two-191-l03"
+            "two-184-l03",
+            "two-171-l06j",
+            "two-191-l02",
+            "two-189-l03"
           ]
         }
       ]
@@ -1622,7 +1625,7 @@
         {
           "key": "s3-match-1-2",
           "kind": "match",
-          "words": ["tenui", "ito", "kiito", "nunoji"]
+          "words": ["tenui", "ito", "kiito", "nunoji", "tekkou"]
         },
         {
           "kind": "drill",
@@ -1644,32 +1647,32 @@
             }
           ],
           "answer": 0,
-          "key": "three-221-l02"
+          "key": "three-219-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wata"],
+          "words": ["momen"],
           "meaning": {
-            "id": "kapas",
-            "en": "cotton wool, batting"
+            "id": "katun",
+            "en": "cotton"
           },
-          "choices": ["綿", "鉄鋼", "車輪"],
+          "choices": ["木綿", "鉄鋼", "車軸"],
           "answer": 0,
-          "key": "three-236-l04"
+          "key": "three-234-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["car", "gyakusou"],
+          "words": ["big", "jiko"],
           "trains": "te-kara-dewa-osoi",
           "meaning": {
-            "id": "Sudah terlambat kalau mobil terlanjur lawan arah.",
-            "en": "It is too late once a car goes the wrong way."
+            "id": "Sudah terlambat kalau kecelakaan besar terjadi.",
+            "en": "It is too late once a big accident happens."
           },
-          "tokens": ["車", "が", "逆走", "してからではおそいです"],
-          "distractors": ["生糸"],
-          "key": "three-219-l06"
+          "tokens": ["大きい", "事故", "がおきてからではおそいです"],
+          "distractors": ["手縫い"],
+          "key": "three-217-l06"
         },
         {
           "kind": "drill",
@@ -1682,19 +1685,19 @@
           },
           "tokens": ["次", "の", "駅", "でおりおくれました"],
           "distractors": ["木綿"],
-          "key": "three-222-l06"
+          "key": "three-223-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nuru"],
+          "words": ["urushi"],
           "meaning": {
-            "id": "mengoles, mengecat",
-            "en": "to paint, coat"
+            "id": "pernis urushi",
+            "en": "lacquer"
           },
-          "choices": ["塗る", "織る", "染める"],
+          "choices": ["漆", "鉄鋼", "車軸"],
           "answer": 0,
-          "key": "three-252-l04"
+          "key": "three-250-l04"
         },
         {
           "kind": "drill",
@@ -1711,37 +1714,37 @@
               "en": "axle"
             },
             {
-              "id": "baja",
-              "en": "steel"
+              "id": "poros, sumbu",
+              "en": "axis, shaft"
             }
           ],
           "answer": 0,
-          "key": "three-274-l02"
+          "key": "three-272-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "ressha"],
+          "words": ["car", "gyakusou"],
           "trains": "te-kara-dewa-osoi",
           "meaning": {
-            "id": "Sudah terlambat kalau kereta ini berangkat.",
-            "en": "It is too late once this train has left."
+            "id": "Sudah terlambat kalau mobil terlanjur lawan arah.",
+            "en": "It is too late once a car goes the wrong way."
           },
-          "tokens": ["この", "列車", "がでてからではおそいです"],
+          "tokens": ["車", "が", "逆走", "してからでは遅いです"],
           "distractors": ["手縫い"],
-          "key": "three-239-l06"
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["toryou"],
+          "words": ["shikki"],
           "meaning": {
-            "id": "cat, bahan pelapis",
-            "en": "paint, coating"
+            "id": "perkakas pernis",
+            "en": "lacquerware"
           },
-          "choices": ["塗料", "鉄鋼", "車輪"],
+          "choices": ["しっき", "鉄鋼", "鋼"],
           "answer": 0,
-          "key": "three-254-l04"
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
@@ -1759,7 +1762,7 @@
               "en": "cotton wool, batting"
             }
           ],
-          "key": "three-240-l06j"
+          "key": "three-238-l06j"
         },
         {
           "kind": "drill",
@@ -1768,7 +1771,32 @@
           "jp": "手縫い",
           "choices": ["手縫い", "鉄鋼", "鋼"],
           "answer": 0,
-          "key": "three-275-l02j"
+          "key": "three-273-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "ressha"],
+          "trains": "te-kara-dewa-osoi",
+          "meaning": {
+            "id": "Sudah terlambat kalau kereta ini berangkat.",
+            "en": "It is too late once this train has left."
+          },
+          "tokens": ["この", "列車", "がでてからではおそいです"],
+          "distractors": ["手縫い"],
+          "key": "three-239-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nuru"],
+          "meaning": {
+            "id": "mengoles, mengecat",
+            "en": "to paint, coat"
+          },
+          "choices": ["塗る", "織る", "染める"],
+          "answer": 0,
+          "key": "three-254-l04"
         },
         {
           "kind": "drill",
@@ -1781,32 +1809,7 @@
           },
           "tokens": ["だれ", "であれ、", "野鳥", "にはさわってはいけません"],
           "distractors": ["手縫い"],
-          "key": "three-241-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["furoshiki"],
-          "meaning": {
-            "id": "kain pembungkus Jepang",
-            "en": "wrapping cloth"
-          },
-          "choices": ["ふろしき", "鉄鋼", "車輪"],
-          "answer": 0,
-          "key": "three-256-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["which-n", "season", "mizudori"],
-          "trains": "de-are",
-          "meaning": {
-            "id": "Musim apa pun, burung air ada di sini.",
-            "en": "Whatever the season, waterbirds are here."
-          },
-          "tokens": ["どの", "季節", "であれ、", "水鳥", "がいます"],
-          "distractors": ["生糸"],
-          "key": "three-242-l06"
+          "key": "three-240-l06"
         },
         {
           "kind": "drill",
@@ -1828,20 +1831,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-272-l03"
+          "key": "three-270-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kikansha", "kiteki"],
-          "trains": "sokonau",
+          "words": ["which-n", "season", "mizudori"],
+          "trains": "de-are",
           "meaning": {
-            "id": "Saya terlewat mendengar peluit lokomotif.",
-            "en": "I missed hearing the locomotive whistle."
+            "id": "Musim apa pun, burung air ada di sini.",
+            "en": "Whatever the season, waterbirds are here."
           },
-          "tokens": ["機関車", "の", "汽笛", "をききそこないました"],
-          "distractors": ["布地"],
-          "key": "three-277-l06"
+          "tokens": ["どの", "季節", "であれ、", "水鳥", "がいます"],
+          "distractors": ["生糸"],
+          "key": "three-275-l06"
         },
         {
           "kind": "drill",
@@ -1863,7 +1866,32 @@
             }
           ],
           "answer": 0,
-          "key": "three-290-l03"
+          "key": "three-288-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kikansha", "kiteki"],
+          "trains": "sokonau",
+          "meaning": {
+            "id": "Saya terlewat mendengar peluit lokomotif.",
+            "en": "I missed hearing the locomotive whistle."
+          },
+          "tokens": ["機関車", "の", "汽笛", "をききそこないました"],
+          "distractors": ["布地"],
+          "key": "three-276-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["toryou"],
+          "meaning": {
+            "id": "cat, bahan pelapis",
+            "en": "paint, coating"
+          },
+          "choices": ["塗料", "鉄鋼", "車輪"],
+          "answer": 0,
+          "key": "three-289-l04"
         },
         {
           "kind": "drill",
@@ -1876,89 +1904,7 @@
           },
           "tokens": ["えんとつ", "の", "写真", "をとりそこないました"],
           "distractors": ["糸"],
-          "key": "three-278-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nuime"],
-          "meaning": {
-            "id": "jahitan, kelim",
-            "en": "seam, stitch"
-          },
-          "choices": ["縫い目", "鉄鋼", "車輪"],
-          "answer": 0,
-          "key": "three-291-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hakuchou", "kame", "esa"],
-          "trains": "de-are",
-          "meaning": {
-            "id": "Baik angsa maupun kura-kura tak diberi makan.",
-            "en": "Swan or turtle alike, we do not feed them."
-          },
-          "tokens": ["白鳥", "であれ", "かめ", "であれ、", "えさ", "はあげません"],
-          "distractors": ["綿"],
-          "key": "three-279-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["someru"],
-          "jp": "染める",
-          "choices": [
-            {
-              "id": "mencelup warna",
-              "en": "to dye"
-            },
-            {
-              "id": "menenun",
-              "en": "to weave"
-            },
-            {
-              "id": "mengoles, mengecat",
-              "en": "to paint, coat"
-            }
-          ],
-          "answer": 0,
-          "key": "three-296-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kisen", "ticket"],
-          "trains": "sokonau",
-          "meaning": {
-            "id": "Saya gagal membeli tiket kapal uap.",
-            "en": "I failed to buy a steamship ticket."
-          },
-          "tokens": ["汽船", "の", "きっぷ", "をかいそこないました"],
-          "distractors": ["生糸"],
-          "key": "three-280-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["toryou"],
-          "jp": "塗料",
-          "choices": [
-            {
-              "id": "cat, bahan pelapis",
-              "en": "paint, coating"
-            },
-            {
-              "id": "besi dan baja",
-              "en": "iron and steel"
-            },
-            {
-              "id": "roda",
-              "en": "wheel"
-            }
-          ],
-          "answer": 0,
-          "key": "three-294-l03"
+          "key": "three-277-l06"
         },
         {
           "kind": "drill",
@@ -1980,29 +1926,30 @@
             }
           ],
           "answer": 0,
-          "key": "three-292-l02"
+          "key": "three-290-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["someru"],
+          "type": "L06",
+          "words": ["hakuchou", "kame", "esa"],
+          "trains": "de-are",
           "meaning": {
-            "id": "mencelup warna",
-            "en": "to dye"
+            "id": "Baik angsa maupun kura-kura tak diberi makan.",
+            "en": "Swan or turtle alike, we do not feed them."
           },
-          "choices": ["染める", "織る", "塗る"],
-          "answer": 0,
-          "key": "three-295-l04"
+          "tokens": ["白鳥", "であれ", "かめ", "であれ、", "えさ", "はあげません"],
+          "distractors": ["綿"],
+          "key": "three-278-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["furoshiki"],
-          "jp": "ふろしき",
+          "words": ["toryou"],
+          "jp": "塗料",
           "choices": [
             {
-              "id": "kain pembungkus Jepang",
-              "en": "wrapping cloth"
+              "id": "cat, bahan pelapis",
+              "en": "paint, coating"
             },
             {
               "id": "besi dan baja",
@@ -2014,29 +1961,75 @@
             }
           ],
           "answer": 0,
-          "key": "three-298-l03"
+          "key": "three-292-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["furoshiki"],
+          "meaning": {
+            "id": "kain pembungkus Jepang",
+            "en": "wrapping cloth"
+          },
+          "choices": ["ふろしき", "鉄鋼", "車輪"],
+          "answer": 0,
+          "key": "three-293-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["somaru"],
-          "jp": "染まる",
+          "words": ["someru"],
+          "jp": "染める",
           "choices": [
             {
-              "id": "terwarnai",
-              "en": "to be dyed, tinted"
+              "id": "mencelup warna",
+              "en": "to dye"
             },
             {
               "id": "menenun",
               "en": "to weave"
             },
             {
-              "id": "mencelup warna",
-              "en": "to dye"
+              "id": "mengoles, mengecat",
+              "en": "to paint, coat"
             }
           ],
           "answer": 0,
-          "key": "three-300-l02"
+          "key": "three-294-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nuime"],
+          "jp": "縫い目",
+          "choices": [
+            {
+              "id": "jahitan, kelim",
+              "en": "seam, stitch"
+            },
+            {
+              "id": "besi dan baja",
+              "en": "iron and steel"
+            },
+            {
+              "id": "roda",
+              "en": "wheel"
+            }
+          ],
+          "answer": 0,
+          "key": "three-300-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["somaru"],
+          "meaning": {
+            "id": "terwarnai",
+            "en": "to be dyed, tinted"
+          },
+          "choices": ["染まる", "織る", "染める"],
+          "answer": 0,
+          "key": "three-305-l04"
         }
       ],
       "sessions": [
@@ -2055,14 +2048,14 @@
           "exercises": [
             "s3-carrier-糸",
             "s3-match-1-2",
-            "three-221-l02",
-            "three-236-l04",
+            "three-219-l02",
+            "three-234-l04",
             "s3-write-a",
             "s3-carrier-布",
-            "three-219-l06",
+            "three-217-l06",
             "s3-carrier-綿",
             "s3-write-b",
-            "three-222-l06"
+            "three-223-l06"
           ]
         },
         {
@@ -2076,34 +2069,34 @@
           ],
           "exercises": [
             "s3-carrier-輪",
-            "three-252-l04",
-            "three-274-l02",
+            "three-250-l04",
+            "three-272-l02",
             "s3-carrier-軸",
+            "three-237-l06",
+            "three-252-l04",
+            "three-238-l06j",
+            "three-273-l02j",
             "three-239-l06",
             "three-254-l04",
-            "three-240-l06j",
-            "three-275-l02j",
-            "three-241-l06",
-            "three-256-l04",
-            "three-242-l06",
-            "three-272-l03"
+            "three-240-l06",
+            "three-270-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-275-l06",
+            "three-288-l03",
+            "three-276-l06",
+            "three-289-l04",
             "three-277-l06",
-            "three-290-l03",
+            "three-290-l02",
             "three-278-l06",
-            "three-291-l04",
-            "three-279-l06",
-            "three-296-l02",
-            "three-280-l06",
-            "three-294-l03",
-            "three-292-l02",
-            "three-295-l04",
-            "three-298-l03",
-            "three-300-l02"
+            "three-292-l03",
+            "three-293-l04",
+            "three-294-l02",
+            "three-300-l03",
+            "three-305-l04"
           ]
         }
       ]
@@ -2121,8 +2114,8 @@
           "kind": "write",
           "target": "hoka-nai",
           "prompt": {
-            "id": "Katakan: tak ada pilihan selain jahit tangan lagi.",
-            "en": "Say: I have no choice but to sew it by hand."
+            "id": "Katakan: tak ada pilihan selain memperbaikinya dengan jahit tangan.",
+            "en": "Say: I have no choice but to mend it by hand."
           },
           "accept": ["^(?:てぬい|手縫い)で(?:なおす|直す)ほかありません$"],
           "example": "手縫いで直すほかありません",
@@ -2169,7 +2162,54 @@
         {
           "key": "s4-match-1",
           "kind": "match",
-          "words": ["jiku", "shajiku", "hagane", "tekkou"]
+          "words": ["wata", "tekkou", "tenui"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kisen", "ticket"],
+          "trains": "sokonau",
+          "meaning": {
+            "id": "Saya gagal membeli tiket kapal uap.",
+            "en": "I failed to buy a steamship ticket."
+          },
+          "tokens": ["汽船", "の", "きっぷ", "をかいそこないました"],
+          "distractors": ["生糸"],
+          "key": "four-331-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["somaru"],
+          "jp": "染まる",
+          "choices": [
+            {
+              "id": "terwarnai",
+              "en": "to be dyed, tinted"
+            },
+            {
+              "id": "menenun",
+              "en": "to weave"
+            },
+            {
+              "id": "mencelup warna",
+              "en": "to dye"
+            }
+          ],
+          "answer": 0,
+          "key": "four-333-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nuime"],
+          "meaning": {
+            "id": "jahitan, kelim",
+            "en": "seam, stitch"
+          },
+          "choices": ["縫い目", "鉄鋼", "車輪"],
+          "answer": 0,
+          "key": "four-351-l04"
         },
         {
           "kind": "drill",
@@ -2182,7 +2222,7 @@
           },
           "tokens": ["朝", "は", "風", "すらふいていません"],
           "distractors": ["綿"],
-          "key": "four-332-l06"
+          "key": "four-334-l06"
         },
         {
           "kind": "drill",
@@ -2204,19 +2244,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-334-l02"
+          "key": "four-336-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["somaru"],
-          "meaning": {
-            "id": "terwarnai",
-            "en": "to be dyed, tinted"
-          },
-          "choices": ["染まる", "織る", "染める"],
+          "type": "L03",
+          "words": ["furoshiki"],
+          "jp": "ふろしき",
+          "choices": [
+            {
+              "id": "kain pembungkus Jepang",
+              "en": "wrapping cloth"
+            },
+            {
+              "id": "besi dan baja",
+              "en": "iron and steel"
+            },
+            {
+              "id": "roda",
+              "en": "wheel"
+            }
+          ],
           "answer": 0,
-          "key": "four-352-l04"
+          "key": "four-332-l03"
         },
         {
           "kind": "drill",
@@ -2229,7 +2279,19 @@
           },
           "tokens": ["はまなこ", "は", "鳥", "の", "声", "すらしません"],
           "distractors": ["布地"],
-          "key": "four-335-l06"
+          "key": "four-354-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["someru"],
+          "meaning": {
+            "id": "mencelup warna",
+            "en": "to dye"
+          },
+          "choices": ["染める", "織る", "塗る"],
+          "answer": 0,
+          "key": "four-355-l04"
         },
         {
           "kind": "drill",
@@ -2251,132 +2313,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-337-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nuime"],
-          "jp": "縫い目",
-          "choices": [
-            {
-              "id": "jahitan, kelim",
-              "en": "seam, stitch"
-            },
-            {
-              "id": "besi dan baja",
-              "en": "iron and steel"
-            },
-            {
-              "id": "roda",
-              "en": "wheel"
-            }
-          ],
-          "answer": 0,
-          "key": "four-333-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "hansen"],
-          "trains": "wa-oroka",
-          "meaning": {
-            "id": "Jangankan kapal layar ini, perahu pun tidak.",
-            "en": "Let alone this sailboat, I cannot ride a boat."
-          },
-          "tokens": ["この", "帆船", "はおろか、ボートにものれません"],
-          "distractors": ["綿"],
-          "key": "four-355-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["somemono"],
-          "meaning": {
-            "id": "kain celup",
-            "en": "dyed fabric, dyeing"
-          },
-          "choices": ["染め物", "鉄鋼", "車輪"],
-          "answer": 0,
-          "key": "four-356-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["someru"],
-          "jp": "染める",
-          "choices": [
-            {
-              "id": "mencelup warna",
-              "en": "to dye"
-            },
-            {
-              "id": "mengoles, mengecat",
-              "en": "to paint, coat"
-            },
-            {
-              "id": "terwarnai",
-              "en": "to be dyed, tinted"
-            }
-          ],
-          "answer": 0,
-          "key": "four-378-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teori"],
-          "jp": "手織り",
-          "choices": [
-            {
-              "id": "tenun tangan",
-              "en": "hand-weaving"
-            },
-            {
-              "id": "besi dan baja",
-              "en": "iron and steel"
-            },
-            {
-              "id": "poros, sumbu",
-              "en": "axis, shaft"
-            }
-          ],
-          "answer": 0,
-          "key": "four-380-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bird", "mure"],
-          "trains": "wa-oroka",
-          "meaning": {
-            "id": "Jangankan kawanan burung, seekor pun tiada.",
-            "en": "Let alone a flock, not even one bird shows."
-          },
-          "tokens": ["鳥", "の", "群れ", "はおろか、いちわもみえません"],
-          "distractors": ["木綿"],
-          "key": "four-357-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oru"],
-          "meaning": {
-            "id": "menenun",
-            "en": "to weave"
-          },
-          "choices": ["織る", "塗る", "染める"],
-          "answer": 0,
-          "key": "four-358-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kiito"],
-          "jp": "生糸",
-          "choices": ["生糸", "鉄鋼", "軸"],
-          "answer": 0,
-          "key": "four-381-l02j"
+          "key": "four-379-l02"
         },
         {
           "kind": "drill",
@@ -2398,54 +2335,110 @@
             }
           ],
           "answer": 0,
-          "key": "four-383-l03"
+          "key": "four-382-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["mizuumi"],
-          "trains": "sura",
+          "words": ["this-n", "hansen"],
+          "trains": "wa-oroka",
           "meaning": {
-            "id": "Karena sibuk, ke danau pun tak sempat pergi.",
-            "en": "Too busy, I cannot even visit the lake."
+            "id": "Jangankan kapal layar ini, perahu pun tidak.",
+            "en": "Let alone this sailboat, I cannot ride a boat."
           },
-          "tokens": ["いそがしくて、", "湖", "すらみにいけません"],
-          "distractors": ["糸"],
-          "key": "four-359-l06"
+          "tokens": ["この", "帆船", "はおろか、ボートにものれません"],
+          "distractors": ["綿"],
+          "key": "four-356-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teori"],
+          "words": ["somemono"],
           "meaning": {
-            "id": "tenun tangan",
-            "en": "hand-weaving"
+            "id": "kain celup",
+            "en": "dyed fabric, dyeing"
           },
-          "choices": ["手織り", "鉄鋼", "軸"],
+          "choices": ["染め物", "鉄鋼", "車輪"],
           "answer": 0,
-          "key": "four-360-l04"
+          "key": "four-357-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["someru"],
+          "jp": "染める",
+          "choices": [
+            {
+              "id": "mencelup warna",
+              "en": "to dye"
+            },
+            {
+              "id": "mengoles, mengecat",
+              "en": "to paint, coat"
+            },
+            {
+              "id": "terwarnai",
+              "en": "to be dyed, tinted"
+            }
+          ],
+          "answer": 0,
+          "key": "four-377-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["fumikiri"],
-          "jp": "踏切",
+          "words": ["kiito"],
+          "jp": "生糸",
+          "choices": ["生糸", "鉄鋼", "軸"],
+          "answer": 0,
+          "key": "four-380-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bird", "mure"],
+          "trains": "wa-oroka",
+          "meaning": {
+            "id": "Jangankan kawanan burung, seekor pun tiada.",
+            "en": "Let alone a flock, not even one bird shows."
+          },
+          "tokens": ["鳥", "の", "群れ", "はおろか、いちわもみえません"],
+          "distractors": ["木綿"],
+          "key": "four-358-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["oru"],
+          "meaning": {
+            "id": "menenun",
+            "en": "to weave"
+          },
+          "choices": ["織る", "塗る", "染める"],
+          "answer": 0,
+          "key": "four-359-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teori"],
+          "jp": "手織り",
           "choices": [
             {
-              "id": "perlintasan kereta",
-              "en": "railroad crossing"
+              "id": "tenun tangan",
+              "en": "hand-weaving"
             },
             {
               "id": "besi dan baja",
               "en": "iron and steel"
             },
             {
-              "id": "kendaraan roda dua",
-              "en": "motorcycle, two-wheeler"
+              "id": "poros, sumbu",
+              "en": "axis, shaft"
             }
           ],
           "answer": 0,
-          "key": "four-385-l02"
+          "key": "four-384-l02"
         },
         {
           "kind": "drill",
@@ -2467,7 +2460,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-388-l03"
+          "key": "four-387-l03"
         }
       ],
       "sessions": [
@@ -2476,32 +2469,32 @@
           "exercises": [
             "s4-write-b",
             "s4-match-1",
-            "four-332-l06",
-            "four-334-l02",
+            "four-331-l06",
+            "four-333-l02",
             "s4-write-a",
-            "four-352-l04",
+            "four-351-l04",
             "s4-write-a2",
-            "four-335-l06",
-            "four-337-l02",
-            "four-333-l03",
+            "four-334-l06",
+            "four-336-l02",
+            "four-332-l03",
             "s4-write-b2"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-355-l06",
-            "four-356-l04",
-            "four-378-l03",
-            "four-380-l02",
-            "four-357-l06",
-            "four-358-l04",
-            "four-381-l02j",
-            "four-383-l03",
-            "four-359-l06",
-            "four-360-l04",
-            "four-385-l02",
-            "four-388-l03"
+            "four-354-l06",
+            "four-355-l04",
+            "four-379-l02",
+            "four-382-l03",
+            "four-356-l06",
+            "four-357-l04",
+            "four-377-l03",
+            "four-380-l02j",
+            "four-358-l06",
+            "four-359-l04",
+            "four-384-l02",
+            "four-387-l03"
           ]
         }
       ]
@@ -2557,15 +2550,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hamanako", "park"],
-          "trains": "wa-oroka",
+          "words": ["mizuumi"],
+          "trains": "sura",
           "meaning": {
-            "id": "Jangankan Danau Hamana, ke taman pun tidak.",
-            "en": "Let alone Lake Hamana, I cannot go to a park."
+            "id": "Karena sibuk, ke danau pun tak sempat pergi.",
+            "en": "Too busy, I cannot even visit the lake."
           },
-          "tokens": ["はまなこ", "はおろか、", "公園", "にもいけません"],
-          "distractors": ["手縫い"],
-          "key": "palm-399-l06"
+          "tokens": ["忙しくて、", "湖", "すらみにいけません"],
+          "distractors": ["糸"],
+          "key": "palm-398-l06"
         },
         {
           "kind": "drill",
@@ -2587,54 +2580,54 @@
             }
           ],
           "answer": 0,
-          "key": "palm-409-l03"
+          "key": "palm-408-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fumikiri"],
+          "words": ["teori"],
           "meaning": {
-            "id": "perlintasan kereta",
-            "en": "railroad crossing"
+            "id": "tenun tangan",
+            "en": "hand-weaving"
           },
-          "choices": ["踏切", "鉄鋼", "二輪車"],
+          "choices": ["手織り", "鉄鋼", "軸"],
           "answer": 0,
-          "key": "palm-410-l04"
+          "key": "palm-409-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["chuusharyou"],
-          "jp": "駐車料",
+          "words": ["fumikiri"],
+          "jp": "踏切",
           "choices": [
             {
-              "id": "biaya parkir",
-              "en": "parking fee"
+              "id": "perlintasan kereta",
+              "en": "railroad crossing"
             },
             {
               "id": "besi dan baja",
               "en": "iron and steel"
             },
             {
-              "id": "as roda",
-              "en": "axle"
+              "id": "kendaraan roda dua",
+              "en": "motorcycle, two-wheeler"
             }
           ],
           "answer": 0,
-          "key": "palm-411-l02"
+          "key": "palm-410-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["fumen", "all-n"],
-          "trains": "tsukusu",
+          "words": ["hamanako", "park"],
+          "trains": "wa-oroka",
           "meaning": {
-            "id": "Saya membaca seluruh partitur sampai habis.",
-            "en": "I read through all the sheet music completely."
+            "id": "Jangankan Danau Hamana, ke taman pun tidak.",
+            "en": "Let alone Lake Hamana, I cannot go to a park."
           },
-          "tokens": ["譜面", "を", "全部", "よみつくしました"],
-          "distractors": ["綿"],
-          "key": "palm-400-l06"
+          "tokens": ["はまなこ", "はおろか、", "公園", "にもいけません"],
+          "distractors": ["手縫い"],
+          "key": "palm-399-l06"
         },
         {
           "kind": "drill",
@@ -2643,7 +2636,7 @@
           "jp": "布地",
           "choices": ["布地", "鉄鋼", "車軸"],
           "answer": 0,
-          "key": "palm-412-l02j"
+          "key": "palm-411-l02j"
         },
         {
           "kind": "drill",
@@ -2665,32 +2658,33 @@
             }
           ],
           "answer": 0,
-          "key": "palm-414-l03"
+          "key": "palm-413-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chuusharyou"],
+          "words": ["fumikiri"],
           "meaning": {
-            "id": "biaya parkir",
-            "en": "parking fee"
+            "id": "perlintasan kereta",
+            "en": "railroad crossing"
           },
-          "choices": ["駐車料", "鉄鋼", "車軸"],
+          "choices": ["踏切", "鉄鋼", "二輪車"],
           "answer": 0,
-          "key": "palm-415-l04"
+          "key": "palm-414-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hamamatsu", "music"],
+          "words": ["fumen", "all-n"],
           "trains": "tsukusu",
           "meaning": {
-            "id": "Saya mendengarkan semua musik Hamamatsu.",
-            "en": "I listened to all the music of Hamamatsu."
+            "id": "Saya membaca seluruh partitur sampai habis.",
+            "en": "I read through all the sheet music completely."
           },
-          "tokens": ["はままつ", "の", "音楽", "をききつくしました"],
-          "distractors": ["糸"],
-          "key": "palm-401-l06"
+          "tokens": ["譜面", "を", "全部", "よみつくしました"],
+          "distractors": ["綿"],
+          "alternatives": [["全部", "譜面", "を", "よみつくしました"]],
+          "key": "palm-400-l06"
         }
       ],
       "sessions": [
@@ -2698,17 +2692,17 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-399-l06",
-            "palm-409-l03",
-            "palm-410-l04",
-            "palm-411-l02",
+            "palm-398-l06",
+            "palm-408-l03",
+            "palm-409-l04",
+            "palm-410-l02",
             "palm-write-b",
-            "palm-400-l06",
-            "palm-412-l02j",
-            "palm-414-l03",
+            "palm-399-l06",
+            "palm-411-l02j",
+            "palm-413-l03",
             "palm-write-b2",
-            "palm-415-l04",
-            "palm-401-l06"
+            "palm-414-l04",
+            "palm-400-l06"
           ]
         }
       ]
@@ -2752,8 +2746,8 @@
           "kind": "write",
           "target": "hoka-nai",
           "prompt": {
-            "id": "Katakan: tak ada pilihan selain jahit tangan lagi.",
-            "en": "Say: I have no choice but to sew it by hand."
+            "id": "Katakan: tak ada pilihan selain memperbaikinya dengan jahit tangan.",
+            "en": "Say: I have no choice but to mend it by hand."
           },
           "accept": ["^(?:てぬい|手縫い)で(?:なおす|直す)ほかありません$"],
           "example": "手縫いで直すほかありません",
@@ -2774,64 +2768,29 @@
         {
           "key": "rev-match-1",
           "kind": "match",
-          "words": ["tenui", "ito", "kiito", "nunoji"]
+          "words": ["tenui", "ito", "kiito", "nunoji", "tekkou"]
         },
         {
           "key": "rev-match-2",
           "kind": "match",
-          "words": ["momen", "wata", "sharin", "nirinsha"]
+          "words": ["momen", "sharin", "nirinsha", "jiku"]
         },
         {
           "key": "rev-match-3",
           "kind": "match",
-          "words": ["jiku", "shajiku", "hagane", "tekkou"]
+          "words": ["wata", "shajiku", "hagane"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["enchou"],
+          "words": ["chuusharyou"],
           "meaning": {
-            "id": "perpanjangan",
-            "en": "extension"
+            "id": "biaya parkir",
+            "en": "parking fee"
           },
-          "choices": ["延長", "鉄鋼", "二輪車"],
+          "choices": ["駐車料", "鉄鋼", "車軸"],
           "answer": 0,
-          "key": "review-435-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["junchou"],
-          "jp": "順調",
-          "choices": [
-            {
-              "id": "lancar, mulus",
-              "en": "smooth, favorable"
-            },
-            {
-              "id": "besi dan baja",
-              "en": "iron and steel"
-            },
-            {
-              "id": "poros, sumbu",
-              "en": "axis, shaft"
-            }
-          ],
-          "answer": 0,
-          "key": "review-441-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ongakukai", "baiorin"],
-          "trains": "te-miseru",
-          "meaning": {
-            "id": "Saya pasti main biola dengan baik di konser.",
-            "en": "I will prove I can play violin at the concert."
-          },
-          "tokens": ["音楽会", "で", "バイオリン", "をひいてみせます"],
-          "distractors": ["綿"],
-          "key": "review-442-l06"
+          "key": "review-434-l04"
         },
         {
           "kind": "drill",
@@ -2853,32 +2812,67 @@
             }
           ],
           "answer": 0,
-          "key": "review-437-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["junchou"],
-          "meaning": {
-            "id": "lancar, mulus",
-            "en": "smooth, favorable"
-          },
-          "choices": ["順調", "鉄鋼", "軸"],
-          "answer": 0,
-          "key": "review-439-l04"
+          "key": "review-440-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kitto", "famous", "ongakuka"],
+          "words": ["hamamatsu", "music"],
+          "trains": "tsukusu",
+          "meaning": {
+            "id": "Saya mendengarkan semua musik Hamamatsu.",
+            "en": "I listened to all the music of Hamamatsu."
+          },
+          "tokens": ["はままつ", "の", "音楽", "をききつくしました"],
+          "distractors": ["糸"],
+          "key": "review-441-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chuusharyou"],
+          "jp": "駐車料",
+          "choices": [
+            {
+              "id": "biaya parkir",
+              "en": "parking fee"
+            },
+            {
+              "id": "besi dan baja",
+              "en": "iron and steel"
+            },
+            {
+              "id": "as roda",
+              "en": "axle"
+            }
+          ],
+          "answer": 0,
+          "key": "review-436-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["enchou"],
+          "meaning": {
+            "id": "perpanjangan",
+            "en": "extension"
+          },
+          "choices": ["延長", "鉄鋼", "二輪車"],
+          "answer": 0,
+          "key": "review-438-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ongakukai", "baiorin"],
           "trains": "te-miseru",
           "meaning": {
-            "id": "Saya pasti akan menjadi musisi terkenal.",
-            "en": "I will definitely become a famous musician."
+            "id": "Saya pasti main biola dengan baik di konser.",
+            "en": "I will prove I can play violin at the concert."
           },
-          "tokens": ["きっと", "有名", "な", "音楽家", "になってみせます"],
+          "tokens": ["音楽会", "で", "バイオリン", "をひいてみせます"],
           "distractors": ["綿"],
-          "key": "review-446-l06"
+          "key": "review-445-l06"
         },
         {
           "kind": "drill",
@@ -2900,7 +2894,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-436-l03"
+          "key": "review-435-l03"
         }
       ],
       "sessions": [
@@ -2909,18 +2903,18 @@
           "exercises": [
             "rev-write-a",
             "rev-match-1",
-            "review-435-l04",
-            "review-441-l02",
-            "review-442-l06",
+            "review-434-l04",
+            "review-440-l02",
+            "review-441-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-437-l02",
-            "review-439-l04",
+            "review-436-l02",
+            "review-438-l04",
             "rev-write-a2",
-            "review-446-l06",
+            "review-445-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-436-l03"
+            "review-435-l03"
           ]
         }
       ]
