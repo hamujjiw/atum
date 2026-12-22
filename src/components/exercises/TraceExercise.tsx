@@ -1,9 +1,18 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
-import { Jp, Skeleton } from '@/components/ui'
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from 'react'
+import { IconButton, Jp, Skeleton } from '@/components/ui'
 import { classifyStroke, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
 import { useAsync } from '@/hooks/useAsync'
 import { cx } from '@/lib/cx'
+import { reducedMotion } from '@/lib/motion'
 import { contentService } from '@/services'
 import { t } from '@/strings'
 import styles from './Exercises.module.css'
@@ -37,10 +46,13 @@ interface TracerProps {
    * meleset. Bentuk goresannya tetap diingat sendiri, jadi jawaban tanpa meleset tetap sah sebagai produksi mandiri.
    */
   startHint: boolean
+  /** Nomor putaran contoh yang sedang digambar sendiri; 0 berarti tidak ada. */
+  demo: number
+  onDemoEnd: () => void
   onDone: (hadMistake: boolean, orderSlip: boolean) => void
 }
 
-function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps) {
+function Tracer({ kana, paths, viewBox, guided, startHint, demo, onDemoEnd, onDone }: TracerProps) {
   const svg = useRef<SVGSVGElement>(null)
   const refs = useRef<(SVGPathElement | null)[]>([])
   const [done, setDone] = useState(0)
@@ -58,7 +70,7 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
   const [start, setStart] = useState<Point | null>(null)
   const finished = done >= paths.length
   const hintAfter = startHint ? 1 : HINT_AFTER_MISSES
-  const showGuide = !finished && (guided || wrongOrder || misses >= hintAfter)
+  const showGuide = !finished && !demo && (guided || wrongOrder || misses >= hintAfter)
   const showStart = !finished && (showGuide || startHint)
 
   useEffect(() => {
@@ -86,6 +98,7 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
 
   const onDown = (event: PointerEvent<SVGSVGElement>) => {
     if (finished) return
+    if (demo) onDemoEnd()
     event.currentTarget.setPointerCapture(event.pointerId)
     window.clearTimeout(failedTimer.current)
     setFailedStroke(null)
@@ -174,6 +187,20 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
         {showStart && start && (
           <circle cx={start.x} cy={start.y} r={5} className={styles.traceStart} />
         )}
+        {demo > 0 && (
+          <g key={demo} data-demo="">
+            {paths.map((d, index) => (
+              <path
+                key={index}
+                d={d}
+                pathLength={1}
+                className={styles.traceDemo}
+                style={{ '--stroke': index } as CSSProperties}
+                onAnimationEnd={index === paths.length - 1 ? onDemoEnd : undefined}
+              />
+            ))}
+          </g>
+        )}
         {failedStroke && failedStroke.length > 1 && (
           <polyline
             points={failedStroke.map((point) => `${point.x},${point.y}`).join(' ')}
@@ -190,11 +217,13 @@ function Tracer({ kana, paths, viewBox, guided, startHint, onDone }: TracerProps
       <p className={styles.traceStatus} aria-live="polite">
         {finished
           ? t.questions.traceDone
-          : wrongOrder
-            ? t.questions.traceWrongOrder
-            : misses >= hintAfter && !guided
-              ? t.questions.traceHint
-              : t.questions.traceStroke(done + 1, paths.length)}
+          : demo
+            ? t.questions.traceWatch
+            : wrongOrder
+              ? t.questions.traceWrongOrder
+              : misses >= hintAfter && !guided
+                ? t.questions.traceHint
+                : t.questions.traceStroke(done + 1, paths.length)}
       </p>
     </div>
   )
@@ -210,6 +239,8 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
   const data = useAsync(() => contentService.getStrokes(kanji ? 'kanji' : 'kana'), [kanji])
   const paths = data.data?.strokes[question.kana]
   const Header = kanji ? 'div' : Fragment
+  const [demo, setDemo] = useState(() => (question.guided && !reducedMotion() ? 1 : 0))
+  const round = useRef(1)
 
   return (
     <>
@@ -235,6 +266,13 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
             )
           )}
           {question.label && <span className={styles.traceLabel}>{question.label}</span>}
+          {question.guided && !reducedMotion() && (
+            <IconButton
+              icon="eye"
+              label={t.questions.traceShow}
+              onClick={() => setDemo((round.current += 1))}
+            />
+          )}
         </div>
         <p className={styles.traceHelp}>
           {kanji
@@ -260,6 +298,8 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
           viewBox={data.data?.viewBox ?? '0 0 109 109'}
           guided={question.guided}
           startHint={!question.guided && kanji}
+          demo={demo}
+          onDemoEnd={() => setDemo(0)}
           onDone={onDone}
         />
       ) : (

@@ -37,6 +37,8 @@ import { t } from '@/strings'
 import { KanjiBoard } from './KanjiBoard'
 import { scriptOf, type Script } from './script'
 import { HintText } from '@/components/exercises/HintText'
+import { StrokeSteps } from '@/components/exercises/StrokeSteps'
+import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
 
 const SECTIONS: KanaSection[] = ['gojuon', 'dakuten', 'yoon']
@@ -133,7 +135,13 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const { go, prompt: guestPrompt } = useGuestGate()
   const { progress, srs, user } = useLearnedView()
   const showRomaji = aidOn(user?.settings.romaji)
-  const [open, setOpen] = useState<KanaCell | null>(null)
+  const [open, setOpenCell] = useState<KanaCell | null>(null)
+  const [writing, setWriting] = useState(false)
+  const [writeGuided, setWriteGuided] = useState(true)
+  const setOpen = (cell: KanaCell | null) => {
+    setOpenCell(cell)
+    setWriting(false)
+  }
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
   const cells = kanaOrder(kanaTable, script)
@@ -158,6 +166,25 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
       kanaOrder(kanaTable, script).map((cell) => ({ text: cell.kana, speaker: 'kana' as const })),
     )
   }, [script])
+
+  // Huruf gabungan (きゃ) terdiri dari dua huruf, jadi tidak ditulis di satu kotak.
+  const writable = cells.filter((cell) => [...cell.kana].length === 1 && level(cell.id) > 0)
+  const canWrite = open !== null && [...open.kana].length === 1
+  const writeNext = open
+    ? (writable.find((cell) => cells.indexOf(cell) > cells.indexOf(open)) ??
+      writable.find((cell) => cell.id !== open.id))
+    : undefined
+  const showLetter = (cell: KanaCell) => {
+    audioService.play(cell.kana, { speaker: 'kana' })
+    setOpenCell(cell)
+  }
+  const startWriting = () => {
+    const first = writable[0]
+    if (!first) return
+    showLetter(first)
+    setWriteGuided(false)
+    setWriting(true)
+  }
 
   const tap = (cell: KanaCell) => {
     audioService.play(cell.kana, { speaker: 'kana' })
@@ -210,11 +237,16 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
             {t.kana.practiceTitle}
           </Button>
         )}
-        {((upcoming.length > 0 && learned > 0) || canConfusable || canFlash) && (
+        {(learned > 0 || canConfusable || canFlash) && (
           <div className={styles.drillRow}>
             {upcoming.length > 0 && learned > 0 && (
               <Button block variant="secondary" onClick={() => go(`/latihan-kana/${script}`)}>
                 {t.kana.practiceTitle}
+              </Button>
+            )}
+            {writable.length > 0 && (
+              <Button block variant="secondary" onClick={startWriting}>
+                {t.kana.writeDrill}
               </Button>
             )}
             {canConfusable && (
@@ -292,7 +324,18 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
         onClose={() => setOpen(null)}
         ariaLabel={open ? open.kana : t.kana.title}
       >
-        {open && (
+        {open && writing && (
+          <LetterWrite
+            key={open.id}
+            id={open.id}
+            letter={open.kana}
+            guided={writeGuided}
+            onGuided={setWriteGuided}
+            onClose={() => setWriting(false)}
+            onNext={writeNext && (() => showLetter(writeNext))}
+          />
+        )}
+        {open && !writing && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
               <button
@@ -323,6 +366,22 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                 </span>
               </span>
             </div>
+            {canWrite && (
+              <>
+                <StrokeSteps letter={open.kana} kind="kana" />
+                <Button
+                  block
+                  variant="secondary"
+                  icon={<Icon name="pencil" size={22} />}
+                  onClick={() => {
+                    setWriteGuided(true)
+                    setWriting(true)
+                  }}
+                >
+                  {t.kana.tryWrite}
+                </Button>
+              </>
+            )}
             <div className={styles.example}>
               <span className={page.micro}>{t.kana.example}</span>
               {example ? (

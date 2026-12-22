@@ -1,21 +1,33 @@
 import { useState } from 'react'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { Button } from '@/components/ui'
-import type { Item } from '@/domain/content'
 import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
-interface KanjiWriteProps {
-  kanji: Item
+interface LetterWriteProps {
+  /** Id butir huruf atau kanji yang ditulis. */
+  id: string
+  letter: string
+  /** Arti kanji; kana tidak punya. */
+  label?: string
   guided: boolean
   onGuided: (guided: boolean) => void
   onClose: () => void
-  /** Pindah ke kanji berikutnya yang sudah dipelajari, supaya bisa menulis banyak kanji berturut-turut. */
+  /** Pindah ke huruf berikutnya yang sudah dipelajari, supaya bisa menulis banyak huruf berturut-turut. */
   onNext?: () => void
 }
 
-/** Latihan menulis kanji dari lembar detailnya, di luar alur belajar dan tanpa mengubah progres. */
-export function KanjiWrite({ kanji, guided, onGuided, onClose, onNext }: KanjiWriteProps) {
+/** Latihan menulis huruf atau kanji dari lembar detailnya, di luar alur belajar dan tanpa mengubah progres. */
+export function LetterWrite({
+  id,
+  letter,
+  label,
+  guided,
+  onGuided,
+  onClose,
+  onNext,
+}: LetterWriteProps) {
+  const kana = label === undefined
   const [attempt, setAttempt] = useState(0)
   const [done, setDone] = useState(false)
   const again = (withGuide: boolean) => {
@@ -28,19 +40,19 @@ export function KanjiWrite({ kanji, guided, onGuided, onClose, onNext }: KanjiWr
       <TraceExercise
         key={attempt}
         question={{
-          id: `tulis:${kanji.id}:${attempt}`,
+          id: `tulis:${id}:${attempt}`,
           type: 'L08',
           items: [],
-          kana: kanji.jp,
+          kana: letter,
           guided,
-          label: kanji.meaning,
+          ...(label ? { label } : {}),
         }}
         onDone={() => setDone(true)}
       />
       <div className={styles.writeActions}>
         {done && onNext && (
           <Button block onClick={onNext}>
-            {t.kana.writeNext}
+            {kana ? t.kana.writeNextKana : t.kana.writeNext}
           </Button>
         )}
         <div className={onNext ? styles.writePair : styles.writeActions}>
@@ -50,7 +62,7 @@ export function KanjiWrite({ kanji, guided, onGuided, onClose, onNext }: KanjiWr
             </Button>
           )}
           <Button block variant="secondary" onClick={done ? onClose : () => again(guided)}>
-            {done ? t.kana.writeBack : t.kana.writeRestart}
+            {done ? (kana ? t.kana.writeBackKana : t.kana.writeBack) : t.kana.writeRestart}
           </Button>
           {!done && onNext && (
             <Button block variant="secondary" onClick={onNext}>

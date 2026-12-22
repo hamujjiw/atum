@@ -28,8 +28,6 @@ import type { SrsItem } from './srs'
 
 /** Paling banyak huruf baru per sesi Pelajari; satu baris tabel (あいうえお) muat. */
 const LEARN_MAX = 5
-/** Maksimal huruf yang digores per sesi Pelajari supaya sesi tetap ringkas (~12 soal). */
-const LEARN_TRACE_MAX = 3
 const PRACTICE_SIZE = 7
 /** Tempat di sesi Latihan untuk huruf paling lemah; sisanya bergiliran. */
 const PRACTICE_WEAK = 3
@@ -307,7 +305,7 @@ function collectReadableWords(
 }
 
 /**
- * Sesi Pelajari (~12 soal): 3 huruf digores singkat, huruf baru dibaca, semuanya dipasangkan sekali,
+ * Sesi Pelajari (~14 soal): setiap huruf baru digores sekali, sebagian dibaca, semuanya dipasangkan sekali,
  * dilatih bergantian (pilih huruf dari bunyinya atau dengar), lalu langsung dipakai di kata pendek nyata.
  */
 export function kanaLearnQuestions(
@@ -323,15 +321,20 @@ export function kanaLearnQuestions(
   const group = fresh.length >= 2 ? fresh : pool
   const questions: Question[] = []
 
-  const traced = fresh.filter((item) => [...item.jp].length === 1).slice(0, LEARN_TRACE_MAX)
-  for (const item of traced) questions.push(...trace(item, true))
-
+  // Semua huruf baru ditulis, diselingi soal baca supaya tidak lima kali menulis berturut-turut.
+  const traced = fresh.filter((item) => [...item.jp].length === 1)
+  const waiting = [...traced]
   const unread = fresh.filter((item) => !traced.includes(item))
   const readBatch = [...unread, ...traced.slice(0, Math.max(1, 3 - unread.length))]
   readBatch.forEach((item, index) => {
     const scope = group.slice(0, Math.max(2, index + 2))
+    for (const next of waiting.filter((entry) => scope.includes(entry))) {
+      questions.push(...trace(next, true))
+      waiting.splice(waiting.indexOf(next), 1)
+    }
     questions.push(readKana(item, scope, Math.min(3, Math.max(1, scope.length - 1))))
   })
+  for (const item of waiting) questions.push(...trace(item, true))
 
   const matchPool = pickMatchItems(
     pool,
