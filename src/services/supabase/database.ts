@@ -343,6 +343,17 @@ export type Database = {
         Args: { p_id: string; p_active: boolean }
         Returns: undefined
       }
+      access_public: { Args: never; Returns: Json }
+      admin_access: { Args: never; Returns: Json }
+      admin_access_set: {
+        Args: { p_lock_at: string | null; p_shop: boolean }
+        Returns: undefined
+      }
+      admin_access_grant: {
+        Args: { p_email: string; p_kind: string; p_months?: number | null }
+        Returns: string | null
+      }
+      admin_access_revoke: { Args: { p_email: string; p_kind: string }; Returns: number }
       sync_push: { Args: { p_profile: Json; p_progress: Json; p_srs: Json }; Returns: undefined }
       poll_pending: { Args: { p_slug: string }; Returns: boolean }
       _poll_open: { Args: { p_slug: string }; Returns: boolean }

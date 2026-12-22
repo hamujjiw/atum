@@ -1,0 +1,167 @@
+import { cityOfStage } from './city'
+import type { Course } from './content'
+import { pawEvidence } from './paw01'
+import {
+  allMapPaws,
+  isPawId,
+  isPawMapCity,
+  pawCityExamId,
+  pawCityFinalStage,
+  pawCityOfStage,
+  pawIndexOf,
+  pawReleased,
+  pawsOfCity,
+  pawStageExamsOf,
+  pawStageNumberOf,
+} from './pawMap'
+import { PLAN_KINDS, type PlanKind } from './plans'
+import type { ProgressDoc } from './progressModel'
+
+export interface Plan {
+  kind: PlanKind
+  startsAt: number
+  /** Null berarti selamanya. */
+  endsAt: number | null
+}
+
+export interface Access {
+  /** Tanggal kunci. Null berarti kunci mati dan semua materi terbuka seperti biasa. */
+  lockAt: number | null
+  /** Halaman beli tampil untuk semua orang, bukan hanya admin. */
+  shop: boolean
+  /** Tanggal akun dibuat menurut server; null untuk tamu. */
+  createdAt: number | null
+  plans: Plan[]
+}
+
+/** Gratis untuk semua orang: Fukuoka. */
+export const FREE_PAWS = 24
+/** Gratis untuk akun yang dibuat sebelum tanggal kunci: Fukuoka dan Hiroshima. */
+export const EARLY_FREE_PAWS = 48
+
+const time = (value: unknown): number | null => {
+  const parsed = typeof value === 'string' ? Date.parse(value) : value
+  return typeof parsed === 'number' && Number.isFinite(parsed) ? parsed : null
+}
+
+/** Jawaban server atau simpanan perangkat. Bentuk yang tidak dikenal menjadi null: tidak ada yang terkunci. */
+export function parseAccess(value: unknown): Access | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const raw = value as Record<string, unknown>
+  const plans = Array.isArray(raw.plans) ? (raw.plans as Record<string, unknown>[]) : []
+  return {
+    lockAt: time(raw.lockAt),
+    shop: raw.shop === true,
+    createdAt: time(raw.createdAt),
+    plans: plans.flatMap((plan) => {
+      const startsAt = time(plan?.startsAt)
+      if (startsAt === null || !PLAN_KINDS.includes(plan.kind as PlanKind)) return []
+      return [{ kind: plan.kind as PlanKind, startsAt, endsAt: time(plan.endsAt) }]
+    }),
+  }
+}
+
+/** Paket yang sedang berlaku; yang selamanya didahulukan, lalu yang berakhir paling lama. */
+export function activePlan(access: Access | null, now: number): Plan | null {
+  const active = (access?.plans ?? []).filter(
+    (plan) => plan.startsAt <= now && (plan.endsAt === null || plan.endsAt > now),
+  )
+  return active.sort((a, b) => (b.endsAt ?? Infinity) - (a.endsAt ?? Infinity))[0] ?? null
+}
+
+export interface AccessCheck {
+  access: Access | null
+  progress: ProgressDoc
+  now: number
+  admin: boolean
+}
+
+/**
+ * Satu-satunya aturan kunci paket: boleh atau tidak membuka sebuah Paw. Paw yang telapaknya sudah lulus tetap milik
+ * pengguna. Paw yang belum rilis bukan urusan paket; penjaganya sendiri (`pawReleased`) yang menutupnya.
+ */
+export function canOpenPaw(pawId: string, { access, progress, now, admin }: AccessCheck): boolean {
+  if (admin || access?.lockAt == null || now < access.lockAt) return true
+  if (!pawReleased(pawId) || pawEvidence(progress, 'palm', pawId) || activePlan(access, now))
+    return true
+  const early = access.createdAt !== null && access.createdAt < access.lockAt
+  return pawIndexOf(pawId) < (early ? EARLY_FREE_PAWS : FREE_PAWS)
+}
+
+interface Material {
+  paws: string[]
+  /** Ujian atau unit yang kalau sudah lulus tetap bisa dibuka walau Paw-nya terkunci. */
+  owned: string[]
+}
+
+const ids = (paws: readonly { id: string }[]) => paws.map((paw) => paw.id)
+
+function materialOf(course: Course, pathname: string): Material {
+  const [root = '', first = '', second = ''] = pathname.split('/').filter(Boolean)
+  const none = { paws: [], owned: [] }
+  const cityMaterial = (city: string, owned: string[]) =>
+    isPawMapCity(city) ? { paws: ids(pawsOfCity(city)), owned } : none
+
+  if (root === 'pelajaran' || root === 'ulangan-unit') {
+    if (isPawId(first)) return { paws: [first], owned: [] }
+    // Pelajaran kurikulum lama yang masih bisa dibuka lewat alamatnya.
+    for (const stage of course.stages) {
+      const unit = stage.units.find(
+        (entry) => entry.id === first || entry.lessons.some((lesson) => lesson.id === first),
+      )
+      if (unit) return cityMaterial(cityOfStage(course, stage), [unit.id])
+    }
+    return none
+  }
+  if (root === 'tiket') return { paws: ids(pawsOfCity(first).slice(0, 1)), owned: [] }
+
+  const stageId =
+    root === 'ujian-tahap' || root === 'lompat-tahap'
+      ? Number(first)
+      : root === 'ujian' && first === 'latihan'
+        ? Number(second)
+        : null
+  if (stageId === null) return none
+  const city = pawCityOfStage(stageId)
+  if (!city) {
+    const stage = course.stages.find((entry) => entry.id === stageId)
+    return stage
+      ? cityMaterial(cityOfStage(course, stage), stage.exam ? [stage.exam.id] : [])
+      : none
+  }
+  if (root !== 'lompat-tahap' && stageId === pawCityFinalStage(city))
+    return cityMaterial(city, [pawCityExamId(city)])
+  const exam = pawStageExamsOf(city)[(pawStageNumberOf(stageId) ?? 0) - 1]
+  return exam ? { paws: [...exam.paws], owned: [exam.id] } : none
+}
+
+/** Alamat ini memuat materi di luar Paw gratis untuk semua orang. */
+export const isPaidPath = (course: Course, pathname: string): boolean =>
+  materialOf(course, pathname).paws.some((id) => pawReleased(id) && pawIndexOf(id) >= FREE_PAWS)
+
+/** Boleh atau tidak membuka sebuah alamat, dari semua Paw yang materinya dipakai di sana. */
+export function canOpenPath(course: Course, pathname: string, check: AccessCheck): boolean {
+  const { paws, owned } = materialOf(course, pathname)
+  return (
+    paws.every((id) => canOpenPaw(id, check)) ||
+    owned.some((id) => check.progress.units[id]?.status === 'completed')
+  )
+}
+
+/**
+ * Hasil tes penempatan yang melompati materi terkunci: hanya Paw yang boleh dibuka yang ditandai selesai, supaya tes
+ * tidak menjadi jalan membuka materi berbayar.
+ */
+export function capPlacement<T extends { startUnit: string; skippedUnitIds: string[] }>(
+  outcome: T,
+  canOpen: (pawId: string) => boolean,
+): T {
+  const blocked = outcome.skippedUnitIds.filter((id) => isPawId(id) && !canOpen(id))
+  if (blocked.length === 0) return outcome
+  const start = allMapPaws.find((paw) => blocked.includes(paw.id))!.id
+  return {
+    ...outcome,
+    startUnit: start,
+    skippedUnitIds: outcome.skippedUnitIds.filter((id) => !blocked.includes(id)),
+  }
+}

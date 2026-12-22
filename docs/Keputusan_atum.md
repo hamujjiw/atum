@@ -474,6 +474,21 @@ Keputusan pemilik 2 Desember 2026: atum tetap gratis sampai N3 selesai dan aplik
 
 Implementasi kuartal 1 (Paw 1 sampai 9, keputusan tambahan 4 Desember 2026): spesifikasi Buku Paw disimpan di `tools/buku-paw/paw/paw01.py` sampai `paw09.py`, diperiksa ketat oleh `tools/buku-paw/build.py --check`, dan dirender ke PDF statis `public/buku/paw-01.pdf` sampai `paw-09.pdf` (maksimal 8 halaman A4 per Paw). Setiap halaman pertama memuat kode QR SVG yang dibuat saat build oleh `tools/buku-paw/qrsvg.py` (murni Python, tanpa layanan luar) menuju halaman dengar publik `/dengar/:pawId` (terbuka tanpa akun, memutar klip audio `audioService` dengan cadangan suara perangkat, data dibangkitkan deterministik ke `src/domain/bukuPawManifest.json`). Pengunduhan di app (`/buku-paw`) memuat `pdf-lib` lewat `import()` dinamis saat tombol unduh ditekan saja, menempel watermark nama tampilan (atau email bila nama memuat huruf non-Latin) dan tanggal unduh lokal di setiap halaman tanpa mengirim data ke server, serta menandai Paw yang sudah diunduh di penyimpanan lokal.
 
+### Paket berbayar (fondasi)
+
+Keputusan pemilik 22 Desember 2026, menggantikan bagian "Jalur belajar tidak pernah dikunci" dan paket per tingkat JLPT di atas. Semuanya mati sampai pemilik menyalakannya di halaman Paket Dashboard admin: tanggal kunci kosong berarti tidak ada materi yang terkunci, dan `/beli` hanya bisa dibuka admin.
+
+- Gratis untuk semua orang, selamanya dan tanpa iklan: Kana dan Fukuoka (Paw 1 sampai 24). Akun yang dibuat sebelum tanggal kunci juga gratis di Hiroshima (Paw 25 sampai 48). Akun baru dan tamu sampai Paw 24.
+- Paw yang telapaknya sudah lulus tetap bisa dibuka walau di atas batas.
+- atum Pass: Rp19.000, Rp49.000, dan Rp99.000 untuk 1, 3, dan 12 bulan, tanpa perpanjangan otomatis. Saat habis, progres tetap utuh dan hanya materi berbayar yang terkunci lagi. Pass baru menyambung Pass yang masih aktif.
+- Maneki: sekali bayar, selamanya, Rp49.000, 50 slot. Maneki Donatur: untuk donatur lama, selamanya, di luar 50 slot. Satu akun hanya punya satu paket selamanya.
+- Ketiganya membuka semua Paw yang sudah rilis. N2 tetap mengikuti `HIDDEN_CITIES` dan `UPCOMING_LEVELS`.
+- Penyedia pembayaran belum dipilih. Admin memberi dan mencabut hak akses lewat email sesudah pembayarannya masuk.
+
+Aturan kuncinya satu fungsi murni, `canOpenPaw` di `src/domain/access.ts`, dipakai peta (`buildPawMap`), penjaga rute (`PaidGate` di `guards.tsx`, lewat `canOpenPath` yang memetakan alamat ke Paw-nya), Kotoba N3, dan tes penempatan (`capPlacement`, supaya tes tidak menandai Paw terkunci sebagai selesai). Kartu di Ulangan dan tab Kata tidak disentuh. Hak akses, tanggal akun dibuat, dan pengaturan kunci ikut jawaban `sync_pull`, lalu disimpan di perangkat per akun (`accessStore`, kunci `atum:akses`) supaya yang sudah bayar tetap terbuka saat offline. Selama server belum pernah menjawab, tidak ada yang terkunci. Tamu tidak ikut sinkron, jadi pengaturannya ditanya sekali lewat `access_public`, tanpa data apa pun, hanya saat membuka materi di atas Paw 24.
+
+Di server (`20261222140000_paket_berbayar.sql`) akun hanya bisa membaca haknya sendiri; semua tulisan lewat RPC yang memeriksa admin. Batas 50 slot dihitung sesudah baris pengaturan dikunci, jadi dua permintaan bersamaan antre dan slot ke-51 ditolak. Penyedia pembayaran nanti cukup memanggil `_access_grant` dari server. Kunci ini ada di aplikasi: isi pelajaran tetap berkas publik.
+
 ### Popup pengumuman admin
 
 Halaman Pengumuman di Dashboard admin menerbitkan popup langsung ke aplikasi tanpa rilis (keputusan pemilik, 22 Desember 2026). Enam jenis dengan warna sendiri: Info, Event, Promo, Penting, Polling (2 sampai 4 pilihan, dijawab di popup), dan Terima kasih (untuk akun tertentu lewat email, yang hanya dicocokkan lalu dibuang). Judul paling banyak 50 huruf, isi 160 huruf dan 2 kalimat, Indonesia dan Inggris wajib, tombol hanya menuju halaman di dalam aplikasi. Tujuan: semua akun, masih Kana, lewat Paw 25, atau akun tertentu.

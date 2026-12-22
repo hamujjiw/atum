@@ -20,6 +20,8 @@ export interface UnitView {
   test: { status: NodeStatus; score?: number }
   /** Terkunci hanya karena gerbang kana: ujian tahap sebelumnya belum lulus. */
   gated?: boolean
+  /** Terkunci karena butuh paket berbayar. */
+  paid?: boolean
 }
 
 export interface StageView {

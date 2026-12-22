@@ -11,6 +11,7 @@ import { markAdminCheckSettled, resetAdminCheck } from '../local/adminCheck'
 import { newUser } from '../local/defaults'
 import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
+import { accessStore } from '../accessStore'
 import { announcementInbox } from '../announcementInbox'
 import type { AppState, Provider, SrsDoc, UserDoc } from '../types'
 import type { SupabaseClient } from './client'
@@ -407,8 +408,12 @@ export function createSync(supabase: SupabaseClient) {
       return null
     }
     if (error) throw error
-    const { announcement, ...snapshot } = data as unknown as Snapshot & { announcement?: unknown }
+    const { announcement, access, ...snapshot } = data as unknown as Snapshot & {
+      announcement?: unknown
+      access?: unknown
+    }
     announcementInbox.put(uid, announcement)
+    accessStore.put(uid, access)
     return snapshot
   }
 

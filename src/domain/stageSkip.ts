@@ -9,7 +9,7 @@ const PER_STAGE_MAX = 12
 
 /** Tahap bisa dituju lewat lompat tahap kalau unit pertamanya masih terkunci. */
 export function canSkipTo(stage: StageView): boolean {
-  return stage.units[0]?.status === 'locked'
+  return stage.units[0]?.status === 'locked' && !stage.units[0].paid
 }
 
 /**

@@ -489,6 +489,10 @@ const routes: RouteObject[] = [
             ],
           },
           {
+            path: 'beli',
+            lazy: async () => ({ Component: (await import('@/screens/plans/Plans')).Plans }),
+          },
+          {
             path: 'admin/saran',
             lazy: async () => {
               const { AdminFeedback } = await import('@/screens/settings/AdminFeedback')
