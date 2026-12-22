@@ -41,14 +41,14 @@ BOOK = Book(
             'nai-wake-dewa-nai',
             'Vないわけではない: bukannya tidak bisa / mau',
             'V(bentuk ない) + わけではない / わけではありません',
-            examples=['この工具がつかえないわけではありません', '量産できないわけではありません'],
+            examples=['この工具が使えないわけではありません', '量産できないわけではありません'],
             body='Pola *Vないわけではない* (sopan: *わけではありません*) adalah penyangkalan ganda yang berarti "bukannya tidak ...". Dipakai saat kamu mengakui sesuatu *sebenarnya bisa atau benar*, tetapi dengan nada halus atau ada syarat tertentu di baliknya.',
             tips=[
                 'Sering dipakai sebelum menambahkan "tetapi ..." secara tersirat, misalnya: bukannya tak bisa diperbaiki, cuma butuh waktu.',
                 'Sangat sering menempel pada bentuk potensial negatif seperti つかえない, なおせない, dan できない.',
             ],
             exercise=[
-                fill('この工具がつかえないわけではありません', 'わけではありません', hint='bukannya tidak'),
+                fill('この工具が使えないわけではありません', 'わけではありません', hint='bukannya tidak'),
                 order('量産できないわけではありません', ['量産', 'できない', 'わけではありません']),
                 write('Tulis: "Bukannya tidak bisa diproduksi massal."', '量産できないわけではありません'),
             ],
@@ -67,8 +67,8 @@ BOOK = Book(
         'lines': [
             ('Tanaka', '油をささないかぎり、うごきません'),
             ('Rina', 'この銅線をつながないかぎり、つきません'),
-            ('Tanaka', '道の幅をはからないかぎり、つくれません'),
-            ('Rina', 'この工具がつかえないわけではありません'),
+            ('Tanaka', '道の幅をはからないかぎり、作れません'),
+            ('Rina', 'この工具が使えないわけではありません'),
             ('Tanaka', '車のエンジンをなおせないわけではありません'),
         ],
         'questions': [
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('道の幅をはからないかぎり、つくれません'),
+        read('道の幅をはからないかぎり、作れません'),
         read('車のエンジンをなおせないわけではありません'),
         write('Tulis: "Selama tidak diberi oli, tak akan bergerak."', '油をささないかぎり、うごきません'),
         kanji_write(('はがね', '鋼'), ('どうせん', '銅線'), ('あぶら', '油'), ('はば', '幅'), ('じゅうりょう', '重量')),

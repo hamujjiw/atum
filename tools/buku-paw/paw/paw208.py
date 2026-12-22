@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('努力をやめることなく、暮らしをよくしました', 'ことなく', lead='Lengkapi:', hint='tanpa'),
         fill('装飾の自然さはお客様をよろこばせずにはおきません', 'ずにはおきません', lead='Lengkapi:', hint='pasti membuat'),
-        fill('彼は毎日やすむことなく、部屋の整理をつづけます', 'ことなく', lead='Lengkapi:', hint='tanpa'),
+        fill('彼は毎日休むことなく、部屋の整理をつづけます', 'ことなく', lead='Lengkapi:', hint='tanpa'),
     ],
     vocab=[
         ('Rapat dan perdebatan', ['gidai', 'gichou', 'hatsugen', 'touron', 'tairitsu', 'shinpan', 'horyuu']),
@@ -25,14 +25,14 @@ BOOK = Book(
             'zaru-wo-enai',
             'V(ない)ざるをえない: terpaksa harus ...',
             'V(akar ない) / する→せ + ざるをえない',
-            examples=['合意のために、すこし妥協せざるをえませんでした', '損失がおおきくて、計画を撤回せざるをえません'],
+            examples=['合意のために、少し妥協せざるをえませんでした', '損失がおおきくて、計画を撤回せざるをえません'],
             body='Pola *ざるをえない* menyatakan pembicara terpaksa melakukan sesuatu walaupun sebenarnya enggan, karena keadaan tidak memberi jalan keluar lain. Ini adalah ungkapan resmi yang sangat sering dipakai di rapat bisnis.',
             tips=[
                 'Perubahan khusus penting: kata kerja *suru* menjadi せざるをえません (撤回せざるをえません, bukan ✗{しざるをえません}).',
                 'Selalu mengandung rasa berat hati; jangan dipakai untuk kewajiban rutin biasa atau hal yang memang diinginkan.',
             ],
             exercise=[
-                fill('合意のために、すこし妥協せざるをえませんでした', 'せざるをえませんでした', hint='terpaksa'),
+                fill('合意のために、少し妥協せざるをえませんでした', 'せざるをえませんでした', hint='terpaksa'),
                 order('損失がおおきくて、計画を撤回せざるをえません', ['損失が', 'おおきくて、', '計画を', '撤回', 'せざるをえません']),
                 write('Tulis: "Kerugian terlalu besar, rencana terpaksa dicabut."', '損失がおおきくて、計画を撤回せざるをえません'),
             ],
@@ -68,12 +68,12 @@ BOOK = Book(
             ('Tanaka', '企業の経営では、損失はありうることです'),
             ('Rina', '討論では、おこりうる問題を皆ではなしあいます'),
             ('Tanaka', '損失がおおきくて、計画を撤回せざるをえません'),
-            ('Rina', '合意のために、すこし妥協せざるをえませんでした'),
+            ('Rina', '合意のために、少し妥協せざるをえませんでした'),
             ('Tanaka', '審判の判断を拒否することはありえません'),
         ],
         'questions': [
             ask('Mengapa rencana proyek terpaksa dicabut oleh tim Tanaka?', 'Karena kerugiannya terlalu besar (損失がおおきくて).'),
-            ask('Apa yang harus dilakukan demi mencapai kesepakatan?', 'Terpaksa sedikit berkompromi (すこし妥協せざるをえませんでした).'),
+            ask('Apa yang harus dilakukan demi mencapai kesepakatan?', 'Terpaksa sedikit berkompromi (少し妥協せざるをえませんでした).'),
         ],
     },
     culture=[
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('合意のために、すこし妥協せざるをえませんでした'),
+        read('合意のために、少し妥協せざるをえませんでした'),
         read('審判の判断を拒否することはありえません'),
         write('Tulis: "Dalam manajemen usaha, kerugian adalah hal yang mungkin terjadi."', '企業の経営では、損失はありうることです'),
         kanji_write(('とうろん', '討論'), ('だきょう', '妥協'), ('きょひ', '拒否'), ('てっかい', '撤回'), ('はいし', '廃止')),

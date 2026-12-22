@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Evaluasi pajak dan rencana penjualan',
         'intro': 'Di sebuah ruang rapat dekat Yokohama Landmark Tower, Tanaka dan Rina membahas dinamika pajak, alasan kerugian, serta penyusunan rencana baru.',
         'lines': [
-            ('Rina', '税金のニュースを聞くにつけて、経済がしんぱいになります'),
+            ('Rina', '税金のニュースを聞くにつけて、経済が心配になります'),
             ('Tanaka', '税金の問題をめぐって、議論がつづいています'),
             ('Rina', '損失の理由をめぐって、社員がはなしあっています'),
             ('Tanaka', '取引のけっかをふまえて、販売の計画を考えます'),

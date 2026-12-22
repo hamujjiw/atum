@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('契約にさいして、内容をよく考えます', 'にさいして', lead='Lengkapi:', hint='pada saat'),
         fill('貿易をけいきに、横浜は大きく変わりました', 'をけいきに', lead='Lengkapi:', hint='berawal dari'),
-        fill('横浜での宿泊にさいして、予定をきめました', 'にさいして', lead='Lengkapi:', hint='pada saat'),
+        fill('横浜での宿泊にさいして、予定を決めました', 'にさいして', lead='Lengkapi:', hint='pada saat'),
     ],
     vocab=[
         ('Dermaga dan pesisir', ['minatomirai', 'hatoba', 'toudai', 'kyakusen', 'kaikoku', 'nagameru']),
@@ -25,7 +25,7 @@ BOOK = Book(
             'ni-sakidatte',
             'Nにさきだって: menjelang / sebelum memulai',
             'N(acara/rencana) + にさきだって + langkah persiapan',
-            examples=['航海にさきだって、灯台や海の安全を調べます', '開国にさきだって、横浜で議論がはじまりました'],
+            examples=['航海にさきだって、灯台や海の安全を調べます', '開国にさきだって、横浜で議論が始まりました'],
             body='Pola *にさきだって* berarti "menjelang" atau "mendahului" sesuatu yang resmi. Pola ini menekankan langkah persiapan, pemeriksaan, atau pembukaan yang dilakukan lebih dulu sebelum peristiwa utama benar-benar dimulai.',
             tips=[
                 'Berbeda dari にさいして (saat berlangsung), にさきだって tegas menunjuk *sebelum* acara resmi dimulai.',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('航海にさきだって、灯台や海の安全を調べます', 'にさきだって', hint='menjelang'),
-                order('開国にさきだって、横浜で議論がはじまりました', ['開国', 'にさきだって、', '横浜で', '議論が', 'はじまりました']),
-                write('Tulis: "Menjelang pembukaan negara, diskusi dimulai di Yokohama."', '開国にさきだって、横浜で議論がはじまりました'),
+                order('開国にさきだって、横浜で議論が始まりました', ['開国', 'にさきだって、', '横浜で', '議論が', '始まりました']),
+                write('Tulis: "Menjelang pembukaan negara, diskusi dimulai di Yokohama."', '開国にさきだって、横浜で議論が始まりました'),
             ],
         ),
         Pattern(

@@ -25,7 +25,7 @@ BOOK = Book(
             'to-ittemo-ii',
             '〜といってもいい: boleh dibilang ...',
             'Bentuk biasa (V / いA / なA・N tanpa だ) + といってもいい',
-            examples=['牛たんは仙台の有名な食べ物といってもいいです', '炭火でやく牛たんは特別な味といってもいいです'],
+            examples=['牛たんは仙台の有名な食べ物といってもいいです', '炭火で焼く牛たんは特別な味といってもいいです'],
             body='Pola *といってもいい* memberi penilaian yang sedikit diperhalus: *"boleh dibilang ..."*. Kamu memakainya agar pendapatmu terdengar wajar dan tidak terlalu mutlak, meski tetap yakin pada kesan tersebut.',
             tips=[
                 'Setelah kata benda atau kata sifat な, bentuk yang dipakai umumnya tanpa だ (有名な食べ物といってもいいです).',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('牛たんは仙台の有名な食べ物といってもいいです', 'といってもいい', hint='boleh dibilang'),
-                order('炭火でやく牛たんは特別な味といってもいいです', ['炭火でやく', '牛たんは', '特別な味', 'といってもいいです']),
-                write('Tulis: "Gyutan panggang arang boleh dibilang bercita rasa khas."', '炭火でやく牛たんは特別な味といってもいいです'),
+                order('炭火で焼く牛たんは特別な味といってもいいです', ['炭火で焼く', '牛たんは', '特別な味', 'といってもいいです']),
+                write('Tulis: "Gyutan panggang arang boleh dibilang bercita rasa khas."', '炭火で焼く牛たんは特別な味といってもいいです'),
             ],
         ),
         Pattern(
@@ -66,7 +66,7 @@ BOOK = Book(
         'intro': 'Sore hari di kedai panggang arang dekat pusat kota Sendai, Rina dan Tanaka menikmati sepaket gyutan lengkap dengan acar kecil dan hidangan penutup zunda.',
         'lines': [
             ('Tanaka', '牛たんは仙台の有名な食べ物といってもいいです'),
-            ('Rina', '炭火でやく牛たんは特別な味といってもいいです'),
+            ('Rina', '炭火で焼く牛たんは特別な味といってもいいです'),
             ('Tanaka', '小鉢の漬物は薄いというか、爽やかです'),
             ('Rina', '炭火焼きはおいしいというか、香りがすごいです'),
             ('Tanaka', 'ずんだは甘いというか、爽やかな味です'),

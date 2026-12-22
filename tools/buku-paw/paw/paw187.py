@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('バスにのりおくれてしまいました', 'おくれて', lead='Lengkapi:', hint='terlambat'),
         fill('次の駅でおりおくれました', 'おくれました', lead='Lengkapi:', hint='terlambat'),
-        fill('車が逆走してからではおそいです', 'からではおそい', lead='Lengkapi:', hint='terlambat jika'),
+        fill('車が逆走してからでは遅いです', 'からでは遅い', lead='Lengkapi:', hint='terlambat jika'),
     ],
     vocab=[
         ('Pernis urushi dan pelapis', ['urushi', 'shikki', 'urushinuri', 'nuru', 'toryou', 'furoshiki']),

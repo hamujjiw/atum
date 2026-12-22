@@ -41,14 +41,14 @@ BOOK = Book(
             'tokoro-wo',
             '〜ところを: padahal sedang / tepat saat ...',
             'V(ている) / いA + ところを + kejadian / ucapan terima kasih',
-            examples=['現代の革新をしらべているところを、先生にたすけてもらいました', '飛躍の計画を書いているところを、社長にみられました'],
+            examples=['現代の革新を調べているところを、先生にたすけてもらいました', '飛躍の計画を書いているところを、社長にみられました'],
             body='Pola *〜ところを* punya dua suasana utama. Pertama, menyapa atau berterima kasih/minta maaf karena mengganggu ("padahal sedang sibuk"). Kedua, tepat saat melakukan sesuatu, ada orang lain yang melihat, menolong, atau memergoki.',
             tips=[
                 'Untuk kejadian tepat saat berlangsung, gunakan V(ている)ところを lalu diikuti kata kerja seperti みられました atau たすけてもらいました.',
                 'Ungkapan salam bisnis お忙しいところを sangat lazim dipakai sebelum ありがとうございました.',
             ],
             exercise=[
-                fill('現代の革新をしらべているところを、先生にたすけてもらいました', 'ところを', hint='tepat saat'),
+                fill('現代の革新を調べているところを、先生にたすけてもらいました', 'ところを', hint='tepat saat'),
                 order('飛躍の計画を書いているところを、社長にみられました', ['飛躍の計画を', '書いている', 'ところを、', '社長にみられました']),
                 write('Tulis: "Tepat saat menulis rencana lompatan besar, bos melihatnya."', '飛躍の計画を書いているところを、社長にみられました'),
             ],
@@ -67,7 +67,7 @@ BOOK = Book(
         'lines': [
             ('Rina', 'お忙しいところを、まるのうちまで来てくださりありがとうございました'),
             ('Tanaka', 'しゅちょうの根拠はかくじつであるにこしたことはありません'),
-            ('Rina', '現代の革新をしらべているところを、先生にたすけてもらいました'),
+            ('Rina', '現代の革新を調べているところを、先生にたすけてもらいました'),
             ('Tanaka', '飛躍の計画を書いているところを、社長にみられました'),
             ('Rina', '心はいつも穏やかであるにこしたことはありません'),
         ],

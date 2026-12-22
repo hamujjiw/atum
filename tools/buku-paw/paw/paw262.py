@@ -25,14 +25,14 @@ BOOK = Book(
             'to-natte-wa',
             'Nとなっては: kalau sudah begini / menjadi N',
             'N (keadaan / waktu sekarang) + となっては、 + keputusan terbatas',
-            examples=['今となっては、診療所へいくしかありません', 'このじょうたいとなっては、看護が必要です'],
+            examples=['今となっては、診療所へ行くしかありません', 'このじょうたいとなっては、看護が必要です'],
             body='Pola *となっては* menyatakan bahwa *situasi sudah terlanjur berubah menjadi N* dan sulit dikembalikan seperti semula. Karena itu, bagian belakang umumnya berisi pasrah, penyesalan ringan, atau satu-satunya langkah realistis yang tersisa.',
             tips=[
                 'Sering dipakai dengan 今 ("sekarang"), このじょうたい ("kondisi ini"), atau そのじょうきょう ("situasi itu").',
                 'Kerap berpasangan dengan しかありません ("hanya bisa ...") atau ほかありません ("tak ada jalan selain ...").',
             ],
             exercise=[
-                fill('今となっては、診療所へいくしかありません', 'となっては', hint='kalau sudah begini'),
+                fill('今となっては、診療所へ行くしかありません', 'となっては', hint='kalau sudah begini'),
                 order('このじょうたいとなっては、看護が必要です', ['このじょうたい', 'となっては、', '看護が', '必要です']),
                 write('Tulis: "Dengan kondisi ini, perawatan pasien diperlukan."', 'このじょうたいとなっては、看護が必要です'),
             ],
@@ -65,14 +65,14 @@ BOOK = Book(
         'title': 'Berobat ke klinik dan menjaga batas kerja',
         'intro': 'Karena kelelahan belum mereda, Tanaka menyarankan Rina pergi ke klinik lokal sambil mengingatkan pentingnya menyeimbangkan pekerjaan dan kesehatan.',
         'lines': [
-            ('Rina', '今となっては、診療所へいくしかありません'),
-            ('Tanaka', 'そのじょうきょうとなっては、診療をうけるほかありません'),
+            ('Rina', '今となっては、診療所へ行くしかありません'),
+            ('Tanaka', 'そのじょうきょうとなっては、診療を受けるほかありません'),
             ('Rina', 'このじょうたいとなっては、看護が必要です'),
             ('Tanaka', '体をこわしてまで、お金を稼ぐ必要はありません'),
             ('Rina', '休みをなくしてまで、会社で働くべきではありません'),
         ],
         'questions': [
-            ask('Apa satu-satunya langkah yang harus dilakukan Rina dalam kondisi tersebut?', 'Pergi ke klinik dan menjalani pemeriksaan (今となっては、診療所へいくしかありません).'),
+            ask('Apa satu-satunya langkah yang harus dilakukan Rina dalam kondisi tersebut?', 'Pergi ke klinik dan menjalani pemeriksaan (今となっては、診療所へ行くしかありません).'),
             ask('Pesan apa yang disepakati Tanaka dan Rina tentang pekerjaan?', 'Tidak perlu merusak badan demi mencari uang dan tidak seharusnya menghapus hari libur demi bekerja di kantor.'),
         ],
     },
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('そのじょうきょうとなっては、診療をうけるほかありません'),
+        read('そのじょうきょうとなっては、診療を受けるほかありません'),
         read('高い運賃をはらってまで、遠い店へいきません'),
         write('Tulis: "Tak perlu sampai rusak badan demi mencari uang."', '体をこわしてまで、お金を稼ぐ必要はありません'),
         kanji_write(('しんりょう', '診療'), ('いりょうひ', '医療費'), ('かんご', '看護'), ('やくざいし', '薬剤師'), ('かちょう', '課長')),

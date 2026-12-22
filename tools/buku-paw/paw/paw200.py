@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('改正にもとづいて、支援の内容が変わります', 'にもとづいて', lead='Lengkapi:', hint='berdasarkan'),
-        fill('営業にかけては、彼は会社でいちばん強いです', 'にかけては', lead='Lengkapi:', hint='kalau soal'),
+        fill('営業にかけては、彼は会社で一番強いです', 'にかけては', lead='Lengkapi:', hint='kalau soal'),
         fill('料理の知識にかけては、先生がすばらしいです', 'にかけては', lead='Lengkapi:', hint='kalau soal'),
     ],
     vocab=[
@@ -41,14 +41,14 @@ BOOK = Book(
             'to-iu-mono-da',
             '〜というものだ: memang begitulah ...',
             'N / V(biasa) / A(biasa) + というものだ / というものです',
-            examples=['通貨と紙幣をしるのは貿易のきほんというものです', '努力してせいこうするのが成長というものです'],
+            examples=['通貨と紙幣を知るのは貿易のきほんというものです', '努力してせいこうするのが成長というものです'],
             body='Gunakan *というものだ* di akhir kalimat untuk merangkum hakikat, definisi alami, atau kebenaran umum dari suatu hal. Nuansanya tegas dan bijak, seperti berkata "memang begitulah yang namanya ...".',
             tips=[
                 'Sering dipakai dengan subjek berpola "...のが N というものです" untuk menegaskan makna sejati dari kata benda N.',
                 'Untuk percakapan sopan, gunakan bentuk というものです agar terdengar rapi tanpa terlalu menggurui.',
             ],
             exercise=[
-                fill('通貨と紙幣をしるのは貿易のきほんというものです', 'というものです', hint='itulah'),
+                fill('通貨と紙幣を知るのは貿易のきほんというものです', 'というものです', hint='itulah'),
                 order('努力してせいこうするのが成長というものです', ['努力して', 'せいこうするのが', '成長', 'というものです']),
                 write('Tulis: "Berusaha keras lalu berhasil, begitulah bertumbuh."', '努力してせいこうするのが成長というものです'),
             ],
@@ -68,7 +68,7 @@ BOOK = Book(
             ('Rina', '横浜は貿易の町にして、芸術の町でもあります'),
             ('Tanaka', '彼は学生にして、大きな成長を遂げることができました'),
             ('Rina', '努力してせいこうするのが成長というものです'),
-            ('Tanaka', '通貨と紙幣をしるのは貿易のきほんというものです'),
+            ('Tanaka', '通貨と紙幣を知るのは貿易のきほんというものです'),
             ('Rina', 'かわせがかわればぶっかもかわるのが経済というものです'),
         ],
         'questions': [

@@ -25,14 +25,14 @@ BOOK = Book(
             'ue-de-wa',
             'Nのうえでは: menurut / di atas kertas',
             'N + のうえでは + pernyataan atau kondisi resmi',
-            examples=['資料のうえでは、この設計がいちばん良いです', 'ルールのうえでは、兼任は問題がありません'],
+            examples=['資料のうえでは、この設計が一番良いです', 'ルールのうえでは、兼任は問題がありません'],
             body='Pola *Nのうえでは* membatasi pernyataan pada sudut pandang teori, dokumen, rencana, atau aturan ("di atas kertas" / "menurut ..."). Sering tersirat bahwa praktik di lapangan bisa saja berbeda dari dokumen.',
             tips=[
                 'Hubungkan kata benda dengan partikel の lalu うえでは (計画のうえでは, 資料のうえでは, ルールのうえでは).',
                 'Jangan tertukar dengan *ue de* ("setelah melakukan sesuatu"); tambahan は menandai batasan aspek atau sudut pandang.',
             ],
             exercise=[
-                fill('資料のうえでは、この設計がいちばん良いです', 'のうえでは', hint='menurut dokumen'),
+                fill('資料のうえでは、この設計が一番良いです', 'のうえでは', hint='menurut dokumen'),
                 order('ルールのうえでは、兼任は問題がありません', ['ルールの', 'うえでは、', '兼任は', '問題がありません']),
                 write('Tulis: "Menurut aturan, rangkap jabatan tidak ada masalah."', 'ルールのうえでは、兼任は問題がありません'),
             ],
@@ -66,7 +66,7 @@ BOOK = Book(
         'intro': 'Di ruang rapat sebuah gedung perkantoran di Marunouchi, Rina dan Tanaka memeriksa jadwal kerja terbaru serta peran baru setelah promosi tim.',
         'lines': [
             ('Rina', '計画のうえでは、まるのうちの仕事は明日終わります'),
-            ('Tanaka', '資料のうえでは、この設計がいちばん良いです'),
+            ('Tanaka', '資料のうえでは、この設計が一番良いです'),
             ('Rina', 'ルールのうえでは、兼任は問題がありません'),
             ('Tanaka', '昇進したうえは、責任をもってがんばります'),
             ('Rina', '新しい方針を決めたうえは、戦略をじっこうするつもりです'),
@@ -89,7 +89,7 @@ BOOK = Book(
     final=[
         read('計画のうえでは、まるのうちの仕事は明日終わります'),
         read('新しい方針を決めたうえは、戦略をじっこうするつもりです'),
-        write('Tulis: "Menurut dokumen, rancangan ini yang paling bagus."', '資料のうえでは、この設計がいちばん良いです'),
+        write('Tulis: "Menurut dokumen, rancangan ini yang paling bagus."', '資料のうえでは、この設計が一番良いです'),
         kanji_write(('しっぴつ', '執筆'), ('せんもん', '専門'), ('けんにん', '兼任'), ('しょうしん', '昇進'), ('ほうしん', '方針')),
     ],
     can=[

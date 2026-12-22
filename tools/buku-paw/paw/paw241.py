@@ -25,14 +25,14 @@ BOOK = Book(
             'to-iu-mono-wa',
             'Nというものは: yang namanya N itu ...',
             'N + というものは + kebenaran umum / sifat hakiki',
-            examples=['伝統というものは長い時間をかけてまもるものです', '創業というものは努力と工夫からうまれます'],
+            examples=['伝統というものは長い時間をかけて守るものです', '創業というものは努力と工夫からうまれます'],
             body='Pola *というものは* mengangkat suatu *kata benda* lalu menjelaskan sifat hakiki atau kebenaran umum yang berlaku luas. Nadanya reflektif, cocok untuk membicarakan tradisi, usaha, atau nilai hidup, dan sering ditutup dengan *ものです*.',
             tips=[
                 'Berbeda dari topik biasa, というものは menonjolkan definisi atau hakikat umum ("yang namanya tradisi ...").',
                 'Pola ini dipakai untuk konsep umum seperti 伝統 atau 創業, bukan untuk menunjuk satu benda konkret tertentu.',
             ],
             exercise=[
-                fill('伝統というものは長い時間をかけてまもるものです', 'というものは', hint='yang namanya'),
+                fill('伝統というものは長い時間をかけて守るものです', 'というものは', hint='yang namanya'),
                 order('創業というものは努力と工夫からうまれます', ['創業', 'というものは', '努力と工夫', 'からうまれます']),
                 write('Tulis: "Yang namanya pendirian usaha lahir dari upaya."', '創業というものは努力と工夫からうまれます'),
             ],
@@ -65,14 +65,14 @@ BOOK = Book(
         'title': 'Langkah pertama di Kota Sendai',
         'intro': 'Baru tiba di Sendai untuk memulai perjalanan kota terakhir N2, Rina berbincang dengan Tanaka tentang tradisi, pepohonan cedar tua, dan iklim wilayah Tohoku.',
         'lines': [
-            ('Rina', '伝統というものは長い時間をかけてまもるものです'),
+            ('Rina', '伝統というものは長い時間をかけて守るものです'),
             ('Tanaka', '創業というものは努力と工夫からうまれます'),
             ('Rina', '古い杉というものは静かな力をもっています'),
             ('Tanaka', '東北といえども、夏の昼は暑いです'),
             ('Rina', '職人といえども、毎日のれんしゅうが大切です'),
         ],
         'questions': [
-            ask('Bagaimana Rina dan Tanaka menggambarkan tradisi dan pendirian usaha?', 'Tradisi dijaga dalam waktu lama, sedangkan pendirian usaha lahir dari upaya dan kreativitas (伝統というものは長い時間をかけてまもるものです).'),
+            ask('Bagaimana Rina dan Tanaka menggambarkan tradisi dan pendirian usaha?', 'Tradisi dijaga dalam waktu lama, sedangkan pendirian usaha lahir dari upaya dan kreativitas (伝統というものは長い時間をかけて守るものです).'),
             ask('Apa yang tetap penting dilakukan meskipun seseorang sudah menjadi perajin?', 'Latihan setiap hari tetap penting (職人といえども、毎日のれんしゅうが大切です).'),
         ],
     },
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('伝統というものは長い時間をかけてまもるものです'),
+        read('伝統というものは長い時間をかけて守るものです'),
         read('東北といえども、夏の昼は暑いです'),
         write('Tulis: "Sekalipun perajin, latihan tiap hari tetap penting."', '職人といえども、毎日のれんしゅうが大切です'),
         kanji_write(('せんだい', '仙台'), ('すぎ', '杉'), ('いのる', '祈る'), ('とうとい', '尊い'), ('いっしゅう', '一周')),

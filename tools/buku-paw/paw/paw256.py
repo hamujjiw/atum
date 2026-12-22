@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('はたして試験に合格できるでしょうか', 'はたして', lead='Lengkapi:', hint='apakah benar-benar'),
-        fill('辞典がいかに便利かよくわかりました', 'いかに', lead='Lengkapi:', hint='betapa'),
-        fill('毎日の努力がいかに大切かわかります', 'いかに', lead='Lengkapi:', hint='betapa'),
+        fill('辞典がいかに便利かよく分かりました', 'いかに', lead='Lengkapi:', hint='betapa'),
+        fill('毎日の努力がいかに大切か分かります', 'いかに', lead='Lengkapi:', hint='betapa'),
     ],
     vocab=[
         ('Bungkus dan kerja tangan', ['kakomu', 'kakoi', 'tsutsumigami', 'migakiageru', 'horu', 'umeru', 'umaru']),
@@ -25,7 +25,7 @@ BOOK = Book(
             'douse',
             'どうせ〜: toh / bagaimanapun juga ...',
             'どうせ + alasan (ので) / pengandaian (なら) + keputusan',
-            examples=['どうせ外は雨なので、貼り紙は中にします', 'どうせ包み紙をつかうなら、きれいな色にします'],
+            examples=['どうせ外は雨なので、貼り紙は中にします', 'どうせ包み紙を使うなら、きれいな色にします'],
             body='Kata *どうせ* bernada *pasrah atau realistis*: *"toh akhirnya sama saja ..."*. Saat dipasangkan dengan *なら* ("kalau toh ..."), polanya justru berguna untuk memilih opsi terbaik sekalian, misalnya memilih warna kertas bungkus yang indah.',
             tips=[
                 'どうせ〜ので dipakai untuk menerima kenyataan lalu menyesuaikan rencana (どうせ外は雨なので).',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('どうせ外は雨なので、貼り紙は中にします', 'どうせ', hint='toh'),
-                order('どうせ包み紙をつかうなら、きれいな色にします', ['どうせ', '包み紙を', 'つかうなら、', 'きれいな色にします']),
-                write('Tulis: "Kalau toh pakai kertas bungkus, pilih warna indah."', 'どうせ包み紙をつかうなら、きれいな色にします'),
+                order('どうせ包み紙を使うなら、きれいな色にします', ['どうせ', '包み紙を', '使うなら、', 'きれいな色にします']),
+                write('Tulis: "Kalau toh pakai kertas bungkus, pilih warna indah."', 'どうせ包み紙を使うなら、きれいな色にします'),
             ],
         ),
         Pattern(
@@ -67,7 +67,7 @@ BOOK = Book(
         'lines': [
             ('Tanaka', 'どうせ外は雨なので、貼り紙は中にします'),
             ('Rina', 'せっかく貼り紙をつくったのに、風でとびました'),
-            ('Tanaka', 'どうせ包み紙をつかうなら、きれいな色にします'),
+            ('Tanaka', 'どうせ包み紙を使うなら、きれいな色にします'),
             ('Rina', 'せっかく挿絵をかいたのに、家にわすれました'),
             ('Tanaka', 'どうせ明日も忙しいので、今日やりましょう'),
         ],

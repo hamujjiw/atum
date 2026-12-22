@@ -41,7 +41,7 @@ BOOK = Book(
             'ageku',
             'Nのあげく: ujung-ujungnya (hasil buruk)',
             'N + のあげく / V(た) + あげく + akibat buruk',
-            examples=['長いこうしょうのあげく、契約は失敗に終わりました', '議論のあげく、問題が解決せずに会議がおわりました'],
+            examples=['長いこうしょうのあげく、契約は失敗に終わりました', '議論のあげく、問題が解決せずに会議が終わりました'],
             body='Gunakan *のあげく* ketika suatu proses lama, perdebatan, atau usaha keras akhirnya berujung pada hasil buruk atau tidak diharapkan. Nuansa kekecewaan dan rasa sia-sia terasa kuat karena waktu yang dihabiskan justru membuahkan kegagalan.',
             tips=[
                 'Kalimat belakang hampir selalu berakhir negatif, seperti 失敗に終わりました atau 問題が解決せずに.',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('長いこうしょうのあげく、契約は失敗に終わりました', 'のあげく', hint='ujung-ujungnya'),
-                order('議論のあげく、問題が解決せずに会議がおわりました', ['議論のあげく、', '問題が', '解決せずに', '会議がおわりました']),
-                write('Tulis: "Usai debat lama, rapat berakhir tanpa masalah terpecahkan."', '議論のあげく、問題が解決せずに会議がおわりました'),
+                order('議論のあげく、問題が解決せずに会議が終わりました', ['議論のあげく、', '問題が', '解決せずに', '会議が終わりました']),
+                write('Tulis: "Usai debat lama, rapat berakhir tanpa masalah terpecahkan."', '議論のあげく、問題が解決せずに会議が終わりました'),
             ],
         ),
     ],
@@ -66,10 +66,10 @@ BOOK = Book(
         'intro': 'Saat mengunjungi Yokohama Archives of History, Rina dan Tanaka berbincang mengenai penemuan situs tua, pelestarian prasasti, serta liku perundingan.',
         'lines': [
             ('Rina', '長いちょうさのすえに、古い遺跡をみつけました'),
-            ('Tanaka', '議論のすえに、石碑を遺産としてまもることにきめました'),
+            ('Tanaka', '議論のすえに、石碑を遺産として守ることに決めました'),
             ('Rina', '努力のすえに、文化財の展示をひらきました'),
             ('Tanaka', '長いこうしょうのあげく、契約は失敗に終わりました'),
-            ('Rina', '議論のあげく、問題が解決せずに会議がおわりました'),
+            ('Rina', '議論のあげく、問題が解決せずに会議が終わりました'),
         ],
         'questions': [
             ask('Apa yang ditemukan setelah survei panjang?', 'Sebuah situs tua (古い遺跡).'),

@@ -25,7 +25,7 @@ BOOK = Book(
             'ka-no-you-ni',
             '〜かのように: seakan-akan / seolah-olah',
             'V / いA(biasa); N / なA + である + かのように',
-            examples=['しらいとの水は雪であるかのように白いです', '滝は光がふるかのようにみえます'],
+            examples=['しらいとの水は雪であるかのように白いです', '滝は光が降るかのように見えます'],
             body='Pola *かのように* menggambarkan sesuatu *seakan-akan* seperti hal lain, padahal kenyataannya bukan. Sebelum kata benda atau kata sifat *な*, sisipkan *である* (*雪であるかのように*, *絵であるかのように*) untuk memberi kesan hidup dan resmi.',
             tips=[
                 'Pakai かのように saat menjelaskan kata kerja atau kata sifat; untuk menerangkan kata benda di belakangnya, ubah menjadi *ka no you na*.',
@@ -33,22 +33,22 @@ BOOK = Book(
             ],
             exercise=[
                 fill('しらいとの水は雪であるかのように白いです', 'かのように', hint='seakan-akan'),
-                order('滝は光がふるかのようにみえます', ['滝は', '光がふる', 'かのように', 'みえます']),
-                write('Tulis: "Air terjun itu tampak seakan cahaya turun."', '滝は光がふるかのようにみえます'),
+                order('滝は光が降るかのように見えます', ['滝は', '光が降る', 'かのように', '見えます']),
+                write('Tulis: "Air terjun itu tampak seakan cahaya turun."', '滝は光が降るかのように見えます'),
             ],
         ),
         Pattern(
             'ka-to-omou-to',
             'Vたかとおもうと: baru saja V, langsung ...',
             'V(bentuk た) + かとおもうと + perubahan mendadak',
-            examples=['雨がふったかとおもうと、すぐにはれました', '風がふいたかとおもうと、つり橋がゆれました'],
+            examples=['雨が降ったかとおもうと、すぐにはれました', '風がふいたかとおもうと、つり橋がゆれました'],
             body='Pola *Vたかとおもうと* menyatakan perubahan mendadak yang langsung terjadi tepat sesudah kejadian pertama ("baru saja hujan turun, langsung cerah"). Pola ini dipakai untuk peristiwa cepat yang umumnya di luar kendali pembicara.',
             tips=[
                 'Kata kerja di depan harus dalam bentuk lampau た (ふった, でた, ふいた), dan klausa belakang hampir selalu berbentuk lampau pula.',
                 'Sering dipakai untuk menggambarkan cuaca pegunungan, angin, atau reaksi alam yang berubah dalam sekejap.',
             ],
             exercise=[
-                fill('雨がふったかとおもうと、すぐにはれました', 'かとおもうと', hint='baru saja ... langsung'),
+                fill('雨が降ったかとおもうと、すぐにはれました', 'かとおもうと', hint='baru saja ... langsung'),
                 order('風がふいたかとおもうと、つり橋がゆれました', ['風がふいた', 'かとおもうと、', 'つり橋が', 'ゆれました']),
                 write('Tulis: "Baru saja angin bertiup, jembatan gantung goyang."', '風がふいたかとおもうと、つり橋がゆれました'),
             ],
@@ -67,8 +67,8 @@ BOOK = Book(
         'lines': [
             ('Rina', 'おおいがわの清流は絵であるかのようにきれいです'),
             ('Tanaka', 'しらいとの水は雪であるかのように白いです'),
-            ('Rina', '雲がでたかとおもうと、沢に雨がふりました'),
-            ('Tanaka', '雨がふったかとおもうと、すぐにはれました'),
+            ('Rina', '雲が出たかとおもうと、沢に雨がふりました'),
+            ('Tanaka', '雨が降ったかとおもうと、すぐにはれました'),
             ('Rina', '風がふいたかとおもうと、つり橋がゆれました'),
         ],
         'questions': [
@@ -88,7 +88,7 @@ BOOK = Book(
     ],
     final=[
         read('おおいがわの清流は絵であるかのようにきれいです'),
-        read('雲がでたかとおもうと、沢に雨がふりました'),
+        read('雲が出たかとおもうと、沢に雨がふりました'),
         write('Tulis: "Air Shiraito berwarna putih seakan salju."', 'しらいとの水は雪であるかのように白いです'),
         kanji_write(('せいりゅう', '清流'), ('かせん', '河川'), ('たき', '滝'), ('すみきる', '澄み切る'), ('こぶね', '小舟')),
     ],

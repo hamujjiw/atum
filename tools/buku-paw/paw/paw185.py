@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('朝は風すらふいていません', 'すら', lead='Lengkapi:', hint='bahkan ... pun'),
-        fill('いそがしくて、湖すらみにいけません', 'すら', lead='Lengkapi:', hint='bahkan ... pun'),
+        fill('忙しくて、湖すらみにいけません', 'すら', lead='Lengkapi:', hint='bahkan ... pun'),
         fill('はまなこはおろか、公園にもいけません', 'はおろか', lead='Lengkapi:', hint='jangankan'),
     ],
     vocab=[

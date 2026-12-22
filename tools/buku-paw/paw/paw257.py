@@ -25,14 +25,14 @@ BOOK = Book(
             'kesshite-nai',
             'けっして〜ない: sama sekali tidak / takkan pernah',
             '決して + bentuk negatif (〜ません / 〜ではありません)',
-            examples=['このこけしの思い出は決してわすれません', '手作業の努力は決してむだではありません'],
+            examples=['このこけしの思い出は決して忘れません', '手作業の努力は決してむだではありません'],
             body='Kata *けっして* (kanji: *決して*) wajib berpasangan dengan *bentuk sangkal* untuk menegaskan penyangkalan atau janji dengan sangat kuat: *"sama sekali tidak"* atau *"takkan pernah"*. Nadanya tulus, tegas, dan sedikit resmi.',
             tips=[
                 'Selalu pastikan akhir kalimat berbentuk negatif seperti わすれません, ではありません, atau いそぎません.',
                 'Cocok dipakai untuk janji, prinsip kerja perajin, atau meyakinkan lawan bicara tentang suatu hal.',
             ],
             exercise=[
-                fill('このこけしの思い出は決してわすれません', '決して', hint='takkan pernah'),
+                fill('このこけしの思い出は決して忘れません', '決して', hint='takkan pernah'),
                 order('手作業の努力は決してむだではありません', ['手作業の努力は', '決して', 'むだではありません']),
                 write('Tulis: "Usaha pengerjaan tangan tidak pernah sia-sia."', '手作業の努力は決してむだではありません'),
             ],
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Dari lokakarya kokeshi ke ruang baca',
         'intro': 'Setelah mencoba melukis boneka kayu kokeshi, Rina mampir ke perpustakaan kota bersama Tanaka dan bercerita tentang ketelitian perajin serta kejutan di ruang baca.',
         'lines': [
-            ('Rina', 'このこけしの思い出は決してわすれません'),
+            ('Rina', 'このこけしの思い出は決して忘れません'),
             ('Tanaka', '木工の仕上げでは決していそぎません'),
             ('Rina', '手作業の努力は決してむだではありません'),
             ('Tanaka', '閲覧室は静かだとおもいきや、人が多いです'),
@@ -88,8 +88,8 @@ BOOK = Book(
     ],
     final=[
         read('木工の仕上げでは決していそぎません'),
-        read('図書館はあいているとおもいきや、今日は休みでした'),
-        write('Tulis: "Kenangan boneka kokeshi ini takkan saya lupakan."', 'このこけしの思い出は決してわすれません'),
+        read('図書館は開いているとおもいきや、今日は休みでした'),
+        write('Tulis: "Kenangan boneka kokeshi ini takkan saya lupakan."', 'このこけしの思い出は決して忘れません'),
         kanji_write(('うめる', '埋める'), ('さしえ', '挿絵'), ('そえる', '添える'), ('あてな', '宛名'), ('しょせき', '書籍')),
     ],
     can=[

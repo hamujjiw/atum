@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('安全のためとあれば、時間をかけても確認します', 'とあれば', lead='Lengkapi:', hint='kalau demi'),
         fill('問い合わせが多いとすると、対応の人がたりません', 'とすると', lead='Lengkapi:', hint='kalau benar'),
-        fill('料金の金額がちがうとすると、会社へ行くべきです', 'とすると', lead='Lengkapi:', hint='kalau benar'),
+        fill('料金が違うとすると、会社へ行くべきです', 'とすると', lead='Lengkapi:', hint='kalau benar'),
     ],
     vocab=[
         ('Loket dan etika tamu', ['madoguchi', 'raikyaku', 'ryoushuusho', 'ojigi', 'seijitsu', 'moushiageru']),
@@ -41,7 +41,7 @@ BOOK = Book(
             'to-no-koto-da',
             '〜とのことだ: menurut kabar / katanya (resmi)',
             'Kalimat bentuk biasa + とのことだ / とのことです',
-            examples=['横浜の記事が雑誌に掲載されるとのことです', '新刊は来年でるとのことです'],
+            examples=['横浜の記事が雑誌に掲載されるとのことです', '新刊は来年出るとのことです'],
             body='Gunakan *とのことだ* atau *とのことです* untuk meneruskan pesan, pengumuman, atau kabar dari pihak lain secara sopan dan resmi. Pola ini sering muncul saat melaporkan isi telepon, surel kantor, atau berita.',
             tips=[
                 'Jauh lebih sopan daripada *sou da* atau *tte*; sangat cocok dipakai saat melapor kepada atasan atau pelanggan.',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('横浜の記事が雑誌に掲載されるとのことです', 'とのことです', hint='menurut kabar'),
-                order('新刊は来年でるとのことです', ['新刊は', '来年', 'でる', 'とのことです']),
-                write('Tulis: "Menurut kabar, buku terbitan baru keluar tahun depan."', '新刊は来年でるとのことです'),
+                order('新刊は来年出るとのことです', ['新刊は', '来年', '出る', 'とのことです']),
+                write('Tulis: "Menurut kabar, buku terbitan baru keluar tahun depan."', '新刊は来年出るとのことです'),
             ],
         ),
     ],
@@ -69,7 +69,7 @@ BOOK = Book(
             ('Rina', '敬語にせよふつうの言葉にせよ、ていねいに話すべきです'),
             ('Tanaka', '横浜の記事が雑誌に掲載されるとのことです'),
             ('Rina', '報道によると、てんらんかいはせいこうしたとのことです'),
-            ('Tanaka', '新刊は来年でるとのことです'),
+            ('Tanaka', '新刊は来年出るとのことです'),
         ],
         'questions': [
             ask('Sikap apa yang penting dimiliki baik staf maupun pelanggan?', 'Rasa terima kasih (感謝の心).'),
@@ -89,7 +89,7 @@ BOOK = Book(
     final=[
         read('敬語にせよふつうの言葉にせよ、ていねいに話すべきです'),
         read('横浜の記事が雑誌に掲載されるとのことです'),
-        write('Tulis: "Menurut kabar, buku terbitan baru keluar tahun depan."', '新刊は来年でるとのことです'),
+        write('Tulis: "Menurut kabar, buku terbitan baru keluar tahun depan."', '新刊は来年出るとのことです'),
         kanji_write(('けいご', '敬語'), ('かんしゃ', '感謝'), ('りょうしゅうしょ', '領収書'), ('しんかん', '新刊')),
     ],
     can=[

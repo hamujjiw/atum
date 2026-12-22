@@ -11,8 +11,8 @@ BOOK = Book(
     ],
     warmup=[
         fill('東京で働くようになってからというもの、毎日おうふくしています', 'からというもの', lead='Lengkapi:', hint='sejak saat itu terus'),
-        fill('進路をかんがえたすえに、旅立ちをきめたしだいです', 'しだいです', lead='Lengkapi:', hint='begitulah ceritanya'),
-        fill('横浜へきてからというもの、毎日がたのしくなりました', 'からというもの', lead='Lengkapi:', hint='sejak datang'),
+        fill('進路をかんがえたすえに、旅立ちを決めたしだいです', 'しだいです', lead='Lengkapi:', hint='begitulah ceritanya'),
+        fill('横浜へきてからというもの、毎日が楽しくなりました', 'からというもの', lead='Lengkapi:', hint='sejak datang'),
     ],
     vocab=[
         ('Bentuk tanah dan jalanan', ['sakamichi', 'tani', 'oka', 'oodoori', 'shuuhen', 'chikei']),
@@ -65,7 +65,7 @@ BOOK = Book(
         'title': 'Langkah pertama menyusuri Tokyo',
         'intro': 'Baru saja pindah dari Yokohama ke Tokyo, Rina berjalan santai bersama Tanaka sambil mengamati jalanan, taman hutan pinus, dan deretan toko di sekitar permukiman barunya.',
         'lines': [
-            ('Rina', '横浜をはなれるのは惜しいですが、東京へいくことになったしだいです'),
+            ('Rina', '横浜をはなれるのは惜しいですが、東京へ行くことになったしだいです'),
             ('Tanaka', '坂道をのぞいて、この町の道は広いです'),
             ('Rina', '大通りをのぞいて、この町の道はせまいです'),
             ('Tanaka', '場所はべつとして、松林の公園はとても静かです'),

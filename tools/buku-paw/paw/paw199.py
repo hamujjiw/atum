@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('税金の問題をめぐって、議論がつづいています', 'をめぐって', lead='Lengkapi:', hint='seputar'),
         fill('失敗の経験をふまえて、新しい計画を作りました', 'をふまえて', lead='Lengkapi:', hint='mempertimbangkan'),
-        fill('損失の理由をふまえて、解決のほうほうをきめました', 'をふまえて', lead='Lengkapi:', hint='mempertimbangkan'),
+        fill('損失の理由をふまえて、解決のほうほうを決めました', 'をふまえて', lead='Lengkapi:', hint='mempertimbangkan'),
     ],
     vocab=[
         ('Kerja tim dan tugas', ['shien', 'buntan', 'renkei', 'suikou', 'chousen', 'seiseki']),
@@ -41,14 +41,14 @@ BOOK = Book(
             'ni-kakete-wa',
             'Nにかけては: kalau soal ... (paling jago)',
             'N(bidang/keahlian) + にかけては + pujian tertinggi',
-            examples=['営業にかけては、彼は会社でいちばん強いです', '料理の知識にかけては、先生がすばらしいです'],
+            examples=['営業にかけては、彼は会社で一番強いです', '料理の知識にかけては、先生がすばらしいです'],
             body='Gunakan *にかけては* untuk memuji seseorang yang paling unggul dan sulit ditandingi dalam satu bidang khusus. Polanya sering berarti "kalau soal bidang N, dia memang nomor satu atau tak kalah dari siapa pun".',
             tips=[
-                'Kalimat belakang hampir selalu bernada pujian tinggi seperti いちばん強いです, だれにもまけません, atau すばらしいです.',
+                'Kalimat belakang hampir selalu bernada pujian tinggi seperti 一番強いです, だれにもまけません, atau すばらしいです.',
                 'Hindari memakai pola ini untuk kelemahan; gunakan khusus untuk keahlian, bakat, atau semangat yang menonjol.',
             ],
             exercise=[
-                fill('営業にかけては、彼は会社でいちばん強いです', 'にかけては', hint='kalau soal'),
+                fill('営業にかけては、彼は会社で一番強いです', 'にかけては', hint='kalau soal'),
                 order('料理の知識にかけては、先生がすばらしいです', ['料理の知識', 'にかけては、', '先生が', 'すばらしいです']),
                 write('Tulis: "Soal pengetahuan masakan, guru itu luar biasa."', '料理の知識にかけては、先生がすばらしいです'),
             ],
@@ -68,7 +68,7 @@ BOOK = Book(
             ('Tanaka', '取引のけっかをふまえて、販売の計画を考えます'),
             ('Rina', 'じっせきにもとづいて、新しい計画を作りました'),
             ('Tanaka', '改正にもとづいて、支援の内容が変わります'),
-            ('Rina', '営業にかけては、彼は会社でいちばん強いです'),
+            ('Rina', '営業にかけては、彼は会社で一番強いです'),
             ('Tanaka', '彼は挑戦するきもちにかけては、だれにもまけません'),
         ],
         'questions': [
@@ -88,7 +88,7 @@ BOOK = Book(
     ],
     final=[
         read('研究のけっかにもとづいて、販売の促進を始めます'),
-        read('営業にかけては、彼は会社でいちばん強いです'),
+        read('営業にかけては、彼は会社で一番強いです'),
         write('Tulis: "Berdasarkan revisi aturan, isi dukungan berubah."', '改正にもとづいて、支援の内容が変わります'),
         kanji_write(('きょうりょく', '協力'), ('しえん', '支援'), ('そくしん', '促進'), ('かいせい', '改正'), ('かくだい', '拡大')),
     ],

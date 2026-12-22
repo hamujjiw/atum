@@ -41,14 +41,14 @@ BOOK = Book(
             'te-naranai',
             '〜てならない: amat sangat ... (tak tertahan)',
             'いA(くて) / なA(で) / V(て) + ならない / なりません',
-            examples=['暴風の警報がでて、かぞくがしんぱいでなりません', '霧がこくて、沖の船が心配でなりません'],
+            examples=['暴風の警報がでて、かぞくが心配でなりません', '霧がこくて、沖の船が心配でなりません'],
             body='Gunakan *てならない* untuk mengungkapkan emosi atau perasaan yang muncul spontan, begitu kuat, dan tidak bisa ditahan. Ragamnya lebih resmi daripada pola percakapan biasa, sering dipakai dalam berita atau surat.',
             tips=[
                 'Bentuk いA berubah menjadi くて (かなしくてなりません), sedangkan なA menjadi で (心配でなりません).',
                 'Hanya dipakai untuk perasaan atau sensasi alami yang tak bisa dikendalikan, bukan keinginan atau aksi sengaja.',
             ],
             exercise=[
-                fill('暴風の警報がでて、かぞくがしんぱいでなりません', 'でなりません', hint='sangat ...'),
+                fill('暴風の警報がでて、かぞくが心配でなりません', 'でなりません', hint='sangat ...'),
                 order('霧がこくて、沖の船が心配でなりません', ['霧がこくて、', '沖の船が', '心配で', 'なりません']),
                 write('Tulis: "Kabutnya tebal sekali, saya sangat cemas soal kapal di lepas pantai."', '霧がこくて、沖の船が心配でなりません'),
             ],
@@ -68,7 +68,7 @@ BOOK = Book(
             ('Rina', '横浜の砂浜はきれいなことはきれいだが、潮風が強いです'),
             ('Tanaka', '赤貝はおいしいことはおいしいが、値段が高いです'),
             ('Rina', '霧がこくて、沖の船が心配でなりません'),
-            ('Tanaka', '暴風の警報がでて、かぞくがしんぱいでなりません'),
+            ('Tanaka', '暴風の警報がでて、かぞくが心配でなりません'),
             ('Rina', '災害のひがいを見て、かなしくてなりません'),
         ],
         'questions': [

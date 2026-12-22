@@ -10,9 +10,9 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 宵 陰 瞬 刀 弓',
     ],
     warmup=[
-        fill('窓をあけたかあけないかのうちに、霜がみえました', 'かあけないかのうちに', lead='Lengkapi:', hint='belum sempat penuh'),
-        fill('太陽がでたかでないかのうちに、霜がとけました', 'かでないかのうちに', lead='Lengkapi:', hint='baru saja'),
-        fill('雪はふったそばから、太陽の光でとけます', 'そばから', lead='Lengkapi:', hint='baru saja ... langsung'),
+        fill('窓を開けたか開けないかのうちに、霜が見えました', 'か開けないかのうちに', lead='Lengkapi:', hint='belum sempat penuh'),
+        fill('太陽が出たか出ないかのうちに、霜がとけました', 'か出ないかのうちに', lead='Lengkapi:', hint='baru saja'),
+        fill('雪は降ったそばから、太陽の光でとけます', 'そばから', lead='Lengkapi:', hint='baru saja ... langsung'),
     ],
     vocab=[
         ('Musim dan malam', ['seireki', 'mabataki', 'haruarashi', 'kogarashi', 'yamakage', 'yoimatsuri']),
@@ -25,14 +25,14 @@ BOOK = Book(
             'nari-sugu',
             'V(kamus)なり: begitu V, seketika langsung ...',
             'V1(kamus) + なり、 + V2(lampau) — subjek sama',
-            examples=['友達は家に帰るなり、暖炉のまえにすわりました', '子供は窓を開けるなり、寒さですぐにしめました'],
+            examples=['友達は家に帰るなり、暖炉の前にすわりました', '子供は窓を開けるなり、寒さですぐにしめました'],
             body='Pola *なり* menunjukkan *pelaku yang sama* melakukan aksi kedua *seketika itu juga* tepat sesudah aksi pertama, biasanya karena dorongan spontan atau terasa sedikit mengejutkan bagi pengamat. Kalimatnya hampir selalu berbentuk lampau.',
             tips=[
                 'Hubungkan なり ke bentuk kamus (帰るなり, 開けるなり), bukan bentuk lampau.',
                 'Subjek V1 dan V2 wajib sama, dan pola ini biasanya dipakai untuk menceritakan perilaku orang lain (友達, 子供).',
             ],
             exercise=[
-                fill('友達は家に帰るなり、暖炉のまえにすわりました', 'なり', hint='begitu ... langsung'),
+                fill('友達は家に帰るなり、暖炉の前にすわりました', 'なり', hint='begitu ... langsung'),
                 order('子供は窓を開けるなり、寒さですぐにしめました', ['子供は', '窓を開けるなり、', '寒さで', 'すぐにしめました']),
                 write('Tulis: "Begitu buka jendela, anak itu langsung menutupnya."', '子供は窓を開けるなり、寒さですぐにしめました'),
             ],
@@ -41,7 +41,7 @@ BOOK = Book(
             'ni-sokushite',
             'Nにそくして: berpegang / berdasarkan N',
             'N (fakta / catatan / aturan) + にそくして + tindakan',
-            examples=['歴史のじじつにそくして、刀の展示をひらきます', '古い記録にそくして、出陣の旗をつくりました'],
+            examples=['歴史のじじつにそくして、刀の展示をひらきます', '古い記録にそくして、出陣の旗を作りました'],
             body='Pola *にそくして* berarti *"sesuai dengan"* atau *"berpegang erat pada N"* tanpa menyimpang dari fakta, catatan lama, kenyataan, atau aturan yang berlaku. Gaya bahasanya resmi, sering muncul dalam penjelasan museum, berita, dan laporan.',
             tips=[
                 'N di depannya berupa acuan objektif seperti じじつ ("fakta"), 記録 ("catatan"), atau きそく ("aturan").',
@@ -49,8 +49,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('歴史のじじつにそくして、刀の展示をひらきます', 'にそくして', hint='berdasarkan'),
-                order('古い記録にそくして、出陣の旗をつくりました', ['古い記録', 'にそくして、', '出陣の旗を', 'つくりました']),
-                write('Tulis: "Berdasarkan catatan lama, panji pasukan dibuat ulang."', '古い記録にそくして、出陣の旗をつくりました'),
+                order('古い記録にそくして、出陣の旗を作りました', ['古い記録', 'にそくして、', '出陣の旗を', '作りました']),
+                write('Tulis: "Berdasarkan catatan lama, panji pasukan dibuat ulang."', '古い記録にそくして、出陣の旗を作りました'),
             ],
         ),
     ],
@@ -65,15 +65,15 @@ BOOK = Book(
         'title': 'Malam festival dan pameran sejarah',
         'intro': 'Sambil bersiap mengunjungi pameran sejarah di Sendai dan malam menjelang festival, Rina dan Tanaka bercerita tentang teman mereka serta ketelitian tim museum.',
         'lines': [
-            ('Rina', '友達は家に帰るなり、暖炉のまえにすわりました'),
+            ('Rina', '友達は家に帰るなり、暖炉の前にすわりました'),
             ('Tanaka', 'かぞくは駅に着くなり、宵祭りの写真をとりました'),
             ('Rina', '歴史のじじつにそくして、刀の展示をひらきます'),
-            ('Tanaka', '古い記録にそくして、出陣の旗をつくりました'),
+            ('Tanaka', '古い記録にそくして、出陣の旗を作りました'),
             ('Rina', 'きそくにそくして、弓と矢のれんしゅうをします'),
         ],
         'questions': [
             ask('Apa yang langsung dilakukan keluarga begitu tiba di stasiun?', 'Mereka langsung memotret suasana malam menjelang festival (かぞくは駅に着くなり、宵祭りの写真をとりました).'),
-            ask('Dengan dasar apa panji pasukan dibuat ulang?', 'Berdasarkan catatan lama (古い記録にそくして、出陣の旗をつくりました).'),
+            ask('Dengan dasar apa panji pasukan dibuat ulang?', 'Berdasarkan catatan lama (古い記録にそくして、出陣の旗を作りました).'),
         ],
     },
     culture=[
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('友達は家に帰るなり、暖炉のまえにすわりました'),
+        read('友達は家に帰るなり、暖炉の前にすわりました'),
         read('歴史のじじつにそくして、刀の展示をひらきます'),
         write('Tulis: "Sesuai dengan aturan, kami berlatih busur dan panah."', 'きそくにそくして、弓と矢のれんしゅうをします'),
         kanji_write(('よいぞら', '宵空'), ('ひかげ', '日陰'), ('しゅんかん', '瞬間'), ('かたな', '刀'), ('ゆみ', '弓')),

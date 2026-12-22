@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 剣 矢 旗 陣 兵',
     ],
     warmup=[
-        fill('友達は家に帰るなり、暖炉のまえにすわりました', 'なり', lead='Lengkapi:', hint='begitu ... langsung'),
+        fill('友達は家に帰るなり、暖炉の前にすわりました', 'なり', lead='Lengkapi:', hint='begitu ... langsung'),
         fill('歴史のじじつにそくして、刀の展示をひらきます', 'にそくして', lead='Lengkapi:', hint='berdasarkan'),
         fill('きそくにそくして、弓と矢のれんしゅうをします', 'にそくして', lead='Lengkapi:', hint='sesuai dengan'),
     ],

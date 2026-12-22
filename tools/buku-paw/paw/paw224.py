@@ -41,14 +41,14 @@ BOOK = Book(
             'to-shite-wa',
             'Nとしては: sebagai / dari posisi N',
             'N + としては + pendapat, sikap, atau harapan',
-            examples=['私としては、この選択がいちばん良いと思います', '人事部としては、採用のルールを守るべきです'],
+            examples=['私としては、この選択が一番良いと思います', '人事部としては、採用のルールを守るべきです'],
             body='Pola *Nとしては* menyatakan penilaian, harapan, atau sikap resmi yang dilihat dari peran, jabatan, atau posisi N. Polanya bisa dipakai untuk diri sendiri (私としては) maupun lembaga (会社としては, 人事部としては).',
             tips=[
                 'Berbeda dari *toshite* ("berperan sebagai"), tambahan は menandai batas sudut pandang yang bisa berbeda dari pihak lain.',
                 'Sering diikuti ungkapan pendapat seperti と思います, べきです, atau 欲しいです di akhir kalimat.',
             ],
             exercise=[
-                fill('私としては、この選択がいちばん良いと思います', 'としては', hint='dari posisi saya'),
+                fill('私としては、この選択が一番良いと思います', 'としては', hint='dari posisi saya'),
                 order('人事部としては、採用のルールを守るべきです', ['人事部としては、', '採用のルールを', '守るべきです']),
                 write('Tulis: "Sebagai bagian SDM, kami seharusnya mematuhi aturan perekrutan."', '人事部としては、採用のルールを守るべきです'),
             ],
@@ -69,7 +69,7 @@ BOOK = Book(
             ('Rina', '昇進しただけでは、せいこうしたことにはなりません'),
             ('Tanaka', '都庁へ行っただけでは、行政を理解したことにはなりません'),
             ('Rina', '会社としては、専門の知識がある人が欲しいです'),
-            ('Tanaka', '私としては、この選択がいちばん良いと思います'),
+            ('Tanaka', '私としては、この選択が一番良いと思います'),
         ],
         'questions': [
             ask('Apa tanggapan Rina tentang kenaikan jabatan?', 'Hanya karena naik jabatan, bukan berarti sudah sukses (昇進しただけでは、せいこうしたことにはなりません).'),
@@ -89,7 +89,7 @@ BOOK = Book(
     final=[
         read('都庁へ行っただけでは、行政を理解したことにはなりません'),
         read('会社としては、専門の知識がある人が欲しいです'),
-        write('Tulis: "Dari posisi saya, pilihan ini saya rasa yang terbaik."', '私としては、この選択がいちばん良いと思います'),
+        write('Tulis: "Dari posisi saya, pilihan ini saya rasa yang terbaik."', '私としては、この選択が一番良いと思います'),
         kanji_write(('せんりゃく', '戦略'), ('さいけつ', '裁決'), ('とちょう', '都庁'), ('さいよう', '採用'), ('せんたく', '選択')),
     ],
     can=[

@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 湯 浴 沸 暖 肌',
     ],
     warmup=[
-        fill('良いにつけ悪いにつけ、かぞくにはなします', 'につけ', lead='Lengkapi:', hint='baik maupun (pertama)'),
+        fill('良いにつけ悪いにつけ、かぞくに話します', 'につけ', lead='Lengkapi:', hint='baik maupun (pertama)'),
         fill('冬ともなると、海辺は寒いです', 'ともなると', lead='Lengkapi:', hint='begitu masuk'),
         fill('冬ともなると、あらなみがつよくなります', 'ともなると', lead='Lengkapi:', hint='begitu masuk'),
     ],
@@ -25,16 +25,16 @@ BOOK = Book(
             'te-wa-te',
             'VてはV: berulang kali ... lalu ...',
             'V1(bentuk て) + は + V2 (berulang bergantian)',
-            examples=['湯船にはいっては休みます', 'ろてんぶろにはいっては海を見ます'],
+            examples=['湯船に入っては休みます', 'ろてんぶろに入っては海を見ます'],
             body='Pola *V1てはV2* menggambarkan dua tindakan yang dilakukan *berulang-ulang secara bergantian* ("berendam lalu istirahat, berendam lagi lalu istirahat lagi"). Cocok untuk ritme santai, kebiasaan, atau pekerjaan yang terus berputar.',
             tips=[
                 'Berbeda dari て biasa yang hanya menyebut satu urutan, tambahan は menegaskan pola pengulangan berkali-kali.',
-                'Saat berendam di onsen, pola ini lazim dipakai bersama kata kerja santai seperti はいっては休みます atau はいっては海を見ます.',
+                'Saat berendam di onsen, pola ini lazim dipakai bersama kata kerja santai seperti 入っては休みます atau 入っては海を見ます.',
             ],
             exercise=[
-                fill('湯船にはいっては休みます', 'ては', hint='berulang lalu'),
-                order('ろてんぶろにはいっては海を見ます', ['ろてんぶろに', 'はいっては', '海を', '見ます']),
-                write('Tulis: "Saya berendam di onsen luar lalu menatap laut."', 'ろてんぶろにはいっては海を見ます'),
+                fill('湯船に入っては休みます', 'ては', hint='berulang lalu'),
+                order('ろてんぶろに入っては海を見ます', ['ろてんぶろに', '入っては', '海を', '見ます']),
+                write('Tulis: "Saya berendam di onsen luar lalu menatap laut."', 'ろてんぶろに入っては海を見ます'),
             ],
         ),
         Pattern(
@@ -66,14 +66,14 @@ BOOK = Book(
         'intro': 'Setelah lelah berkeliling Izu, Rina dan Tanaka menginap di ryokan Atami yang terkenal dengan sumber air panasnya. Tas mereka penuh perlengkapan mandi.',
         'lines': [
             ('Rina', 'タオルやらゆかたやらでかばんがおもいです'),
-            ('Tanaka', '湯船にはいっては休みます'),
+            ('Tanaka', '湯船に入っては休みます'),
             ('Rina', '入浴しては水を飲みます'),
-            ('Tanaka', 'ろてんぶろにはいっては海を見ます'),
+            ('Tanaka', 'ろてんぶろに入っては海を見ます'),
             ('Rina', 'うれしいやら悲しいやらでねられません'),
         ],
         'questions': [
             ask('Mengapa tas Rina terasa berat?', 'Karena penuh handuk, yukata, dan lainnya (タオルやらゆかたやらでかばんがおもいです).'),
-            ask('Apa yang dilakukan Tanaka secara bergantian di onsen luar?', 'Ia berendam di onsen luar lalu menatap laut (ろてんぶろにはいっては海を見ます).'),
+            ask('Apa yang dilakukan Tanaka secara bergantian di onsen luar?', 'Ia berendam di onsen luar lalu menatap laut (ろてんぶろに入っては海を見ます).'),
         ],
     },
     culture=[
@@ -89,7 +89,7 @@ BOOK = Book(
     final=[
         read('入浴しては水を飲みます'),
         read('そうじやらじゅんびやらで忙しいです'),
-        write('Tulis: "Saya berulang kali berendam lalu istirahat."', '湯船にはいっては休みます'),
+        write('Tulis: "Saya berulang kali berendam lalu istirahat."', '湯船に入っては休みます'),
         kanji_write(('あしゆ', '足湯'), ('にゅうよく', '入浴'), ('わく', '沸く'), ('あたたまる', '暖まる'), ('はだ', '肌')),
     ],
     can=[

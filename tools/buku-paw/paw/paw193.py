@@ -25,7 +25,7 @@ BOOK = Book(
             'ni-saishite',
             'Nにさいして: pada saat / dalam rangka',
             'N(acara/kegiatan) + にさいして + tindakan penting',
-            examples=['契約にさいして、内容をよく考えます', '横浜での宿泊にさいして、予定をきめました'],
+            examples=['契約にさいして、内容をよく考えます', '横浜での宿泊にさいして、予定を決めました'],
             body='Pola *にさいして* adalah padanan resmi untuk "pada saat" atau "dalam rangka". Biasanya dipakai saat menghadapi acara khusus, kontrak, atau keberangkatan penting yang menuntut persiapan maupun perhatian cermat dari pelakunya.',
             tips=[
                 'Dipakai untuk peristiwa resmi atau jarang terjadi; hindari untuk kegiatan rutin seperti makan siang biasa.',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('契約にさいして、内容をよく考えます', 'にさいして', hint='pada saat'),
-                order('横浜での宿泊にさいして、予定をきめました', ['横浜での', '宿泊', 'にさいして、', '予定を', 'きめました']),
-                write('Tulis: "Saat menginap di Yokohama, saya menentukan jadwal."', '横浜での宿泊にさいして、予定をきめました'),
+                order('横浜での宿泊にさいして、予定を決めました', ['横浜での', '宿泊', 'にさいして、', '予定を', '決めました']),
+                write('Tulis: "Saat menginap di Yokohama, saya menentukan jadwal."', '横浜での宿泊にさいして、予定を決めました'),
             ],
         ),
         Pattern(
@@ -66,13 +66,13 @@ BOOK = Book(
         'intro': 'Baru tiba di kawasan pelabuhan Yokohama, Rina berbincang dengan Tanaka mengenai jadwal menginap, urusan kontrak, dan sejarah dagang kota ini.',
         'lines': [
             ('Tanaka', 'この駅までじゅっぷんというところです'),
-            ('Rina', '横浜での宿泊にさいして、予定をきめました'),
+            ('Rina', '横浜での宿泊にさいして、予定を決めました'),
             ('Tanaka', '契約にさいして、社員がていねいに説明します'),
             ('Rina', '貿易をけいきに、横浜は大きく変わりました'),
             ('Tanaka', '湾岸での貿易をけいきに、町がにぎやかになりました'),
         ],
         'questions': [
-            ask('Apa yang dilakukan Rina menjelang menginap di Yokohama?', 'Ia sudah menentukan jadwalnya (予定をきめました).'),
+            ask('Apa yang dilakukan Rina menjelang menginap di Yokohama?', 'Ia sudah menentukan jadwalnya (予定を決めました).'),
             ask('Apa pemicu berubahnya Yokohama menjadi kota yang ramai?', 'Perdagangan di tepi teluk (湾岸での貿易).'),
         ],
     },

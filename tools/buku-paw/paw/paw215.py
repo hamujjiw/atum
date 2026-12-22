@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('受賞を皆で祝うことができて、うれしいかぎりです', 'かぎりです', lead='Lengkapi:', hint='sungguh amat'),
         fill('聞いたかぎりでは、宴会には観光客も来ます', 'かぎりでは', lead='Lengkapi:', hint='sejauh'),
-        fill('見たかぎりでは、色彩がいちばんきれいでした', 'かぎりでは', lead='Lengkapi:', hint='sejauh'),
+        fill('見たかぎりでは、色彩が一番きれいでした', 'かぎりでは', lead='Lengkapi:', hint='sejauh'),
     ],
     vocab=[
         ('Pesta dan bingkisan', ['okurimono', 'kinenhin', 'shoukin', 'hanabi-n2', 'seidai', 'soubetsukai']),
@@ -41,14 +41,14 @@ BOOK = Book(
             'te-koso',
             'Vてこそ: justru setelah ... baru terasa',
             'V(て) + こそ + hasil/pemahaman sejati',
-            examples=['横浜にすんでこそ、潮風のよさが分かります', '努力してこそ、能力は伸びるでしょう'],
+            examples=['横浜に住んでこそ、潮風のよさが分かります', '努力してこそ、能力は伸びるでしょう'],
             body='Gunakan *てこそ* untuk menekankan bahwa justru setelah benar-benar mengalami atau melakukan V, barulah seseorang bisa memahami nilai sejati atau meraih hasil yang diinginkan. Tanpa V, hal itu tidak akan terwujud.',
             tips=[
                 'Sangat sering diakhiri ungkapan kesadaran atau pertumbuhan seperti 分かります atau 伸びるでしょう.',
                 'Partikel こそ memberi penekanan kuat ("justru dengan inilah"), berbeda dari bentuk て biasa yang sekadar urutan.',
             ],
             exercise=[
-                fill('横浜にすんでこそ、潮風のよさが分かります', 'でこそ', hint='justru setelah'),
+                fill('横浜に住んでこそ、潮風のよさが分かります', 'でこそ', hint='justru setelah'),
                 order('努力してこそ、能力は伸びるでしょう', ['努力して', 'こそ、', '能力は', '伸びるでしょう']),
                 write('Tulis: "Dengan berusaha keras, barulah kemampuan tumbuh."', '努力してこそ、能力は伸びるでしょう'),
             ],
@@ -65,11 +65,11 @@ BOOK = Book(
         'title': 'Pesta perpisahan dan kenangan Yokohama',
         'intro': 'Pada malam jamuan penutup kerja di Yokohama, Rina dan Tanaka menoleh ke belakang, berbagi rasa syukur, dan mengenang hangatnya angin laut teluk.',
         'lines': [
-            ('Rina', '横浜のあたたかい歓迎は、心からありがたいかぎりです'),
+            ('Rina', '横浜の温かい歓迎は、心からありがたいかぎりです'),
             ('Tanaka', '今日の宴会をかぎりに、横浜の仕事が終わります'),
             ('Rina', '今月をかぎりに、古い倉庫の展示が終わります'),
             ('Tanaka', '故郷をはなれてこそ、かぞくの大切さが分かります'),
-            ('Rina', '横浜にすんでこそ、潮風のよさが分かります'),
+            ('Rina', '横浜に住んでこそ、潮風のよさが分かります'),
         ],
         'questions': [
             ask('Apa yang berakhir setelah jamuan hari ini?', 'Pekerjaan di Yokohama berakhir (横浜の仕事が終わります).'),
@@ -88,7 +88,7 @@ BOOK = Book(
     ],
     final=[
         read('今日の宴会をかぎりに、横浜の仕事が終わります'),
-        read('横浜にすんでこそ、潮風のよさが分かります'),
+        read('横浜に住んでこそ、潮風のよさが分かります'),
         write('Tulis: "Dengan berusaha keras, barulah kemampuan tumbuh."', '努力してこそ、能力は伸びるでしょう'),
         kanji_write(('かんげい', '歓迎'), ('じゅしょう', '受賞'), ('おくりもの', '贈り物'), ('こきょう', '故郷'), ('なつかしい', '懐かしい')),
     ],

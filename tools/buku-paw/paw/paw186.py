@@ -25,14 +25,14 @@ BOOK = Book(
             'okureru',
             'V(ます)おくれる: terlambat / ketinggalan melakukan V',
             'V(akar ます) + おくれる / おくれました',
-            examples=['踏切でまって、電車にのりおくれました', '次の駅でおりおくれました'],
+            examples=['踏切で待って、電車にのりおくれました', '次の駅でおりおくれました'],
             body='Pola *Vおくれる* menempel pada akar *ます* kata kerja untuk menyatakan kamu *terlambat bertindak* sehingga melewatkan waktunya (*のりおくれました* = ketinggalan naik; *おりおくれました* = terlambat turun di stasiun).',
             tips=[
                 'Perhatikan partikelnya: tetap gunakan に saat ketinggalan kendaraan (電車にのりおくれました, 次の駅でおりおくれました).',
                 'Untuk menekankan rasa sesal, tambahkan てしまいました (バスにのりおくれてしまいました).',
             ],
             exercise=[
-                fill('踏切でまって、電車にのりおくれました', 'おくれました', hint='terlambat / ketinggalan'),
+                fill('踏切で待って、電車にのりおくれました', 'おくれました', hint='terlambat / ketinggalan'),
                 order('次の駅でおりおくれました', ['次の', '駅で', 'おりおくれました']),
                 write('Tulis: "Saya terlambat turun di stasiun berikutnya."', '次の駅でおりおくれました'),
             ],
@@ -65,14 +65,14 @@ BOOK = Book(
         'title': 'Bergegas mengejar kereta Oigawa',
         'intro': 'Di dekat perlintasan kereta api, Rina dan Tanaka saling mengingatkan jadwal keberangkatan rangkaian kereta dan keselamatan di jalan.',
         'lines': [
-            ('Rina', '踏切でまって、電車にのりおくれました'),
+            ('Rina', '踏切で待って、電車にのりおくれました'),
             ('Tanaka', 'この列車がでてからではおそいです'),
             ('Rina', '次の駅でおりおくれました'),
             ('Tanaka', '大きい事故がおきてからではおそいです'),
-            ('Rina', '車が逆走してからではおそいです'),
+            ('Rina', '車が逆走してからでは遅いです'),
         ],
         'questions': [
-            ask('Mengapa Rina ketinggalan kereta?', 'Karena menunggu di perlintasan kereta (踏切でまって、電車にのりおくれました).'),
+            ask('Mengapa Rina ketinggalan kereta?', 'Karena menunggu di perlintasan kereta (踏切で待って、電車にのりおくれました).'),
             ask('Peringatan apa yang diucapkan Tanaka terkait kecelakaan?', 'Sudah terlambat kalau kecelakaan besar terlanjur terjadi (大きい事故がおきてからではおそいです).'),
         ],
     },
@@ -88,7 +88,7 @@ BOOK = Book(
     ],
     final=[
         read('バスにのりおくれてしまいました'),
-        read('車が逆走してからではおそいです'),
+        read('車が逆走してからでは遅いです'),
         write('Tulis: "Sudah terlambat kalau kecelakaan besar terjadi."', '大きい事故がおきてからではおそいです'),
         kanji_write(('ふみきり', '踏切'), ('ちゅうしゃりょう', '駐車料'), ('えんちょう', '延長'), ('じゅんちょう', '順調'), ('ぎゃく', '逆')),
     ],

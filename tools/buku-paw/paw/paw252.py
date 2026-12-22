@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 角 爪 巣 鹿 熊',
     ],
     warmup=[
-        fill('去年にひきつづき、今年も和室でお茶をのみます', 'にひきつづき', lead='Lengkapi:', hint='melanjutkan'),
+        fill('去年にひきつづき、今年も和室でお茶を飲みます', 'にひきつづき', lead='Lengkapi:', hint='melanjutkan'),
         fill('蔵王の山はきれいな景色にことかきません', 'にことかきません', lead='Lengkapi:', hint='tak pernah kurang'),
         fill('仙台の旅行はおいしい食べ物とお土産にことかきません', 'にことかきません', lead='Lengkapi:', hint='tak pernah kurang'),
     ],
@@ -25,14 +25,14 @@ BOOK = Book(
             'ni-shite-hajimete',
             'Nにしてはじめて: hanya pada / oleh N barulah ...',
             'N (orang ahli / tempat istimewa) + にしてはじめて、 + hasil unik',
-            examples=['職人にしてはじめて、この絹織物がつくれます', '蔵王にしてはじめて、このすばらしい景色にであえます'],
+            examples=['職人にしてはじめて、この絹織物が作れます', '蔵王にしてはじめて、このすばらしい景色にであえます'],
             body='Pola *にしてはじめて* menegaskan bahwa *hanya N saja*, bukan yang lain, yang mampu mencapai atau menghasilkan hal istimewa. Nadanya kagum dan sering memakai bentuk potensial.',
             tips=[
                 'N berupa sosok ahli atau tempat bernilai tinggi (職人, 蔵王, 豊かな森).',
                 'Sering diikuti bentuk potensial seperti つくれます atau であえます.',
             ],
             exercise=[
-                fill('職人にしてはじめて、この絹織物がつくれます', 'にしてはじめて', hint='hanya ... yang bisa'),
+                fill('職人にしてはじめて、この絹織物が作れます', 'にしてはじめて', hint='hanya ... yang bisa'),
                 order('蔵王にしてはじめて、このすばらしい景色にであえます', ['蔵王', 'にしてはじめて、', 'このすばらしい景色', 'にであえます']),
                 write('Tulis: "Hanya di Gunung Zao kita jumpai pemandangan ini."', '蔵王にしてはじめて、このすばらしい景色にであえます'),
             ],
@@ -68,8 +68,8 @@ BOOK = Book(
             ('Tanaka', '蔵王にしてはじめて、このすばらしい景色にであえます'),
             ('Rina', '豊かな森にしてはじめて、子鹿や子熊がそだちます'),
             ('Tanaka', '山の道で熊にあってはかないません'),
-            ('Rina', 'じゅひょうのまえで霧がでてはかないません'),
-            ('Tanaka', '蔵王の森は鳥の巣をみる場所にことかきません'),
+            ('Rina', 'じゅひょうの前で霧がでてはかないません'),
+            ('Tanaka', '蔵王の森は鳥の巣を見る場所にことかきません'),
         ],
         'questions': [
             ask('Di mana anak rusa dan anak beruang bisa tumbuh menurut Rina?', 'Hanya di hutan yang subur (豊かな森にしてはじめて、子鹿や子熊がそだちます).'),
@@ -87,8 +87,8 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('職人にしてはじめて、この絹織物がつくれます'),
-        read('じゅひょうのまえで霧がでてはかないません'),
+        read('職人にしてはじめて、この絹織物が作れます'),
+        read('じゅひょうの前で霧がでてはかないません'),
         write('Tulis: "Hanya di hutan subur anak rusa dan beruang tumbuh."', '豊かな森にしてはじめて、子鹿や子熊がそだちます'),
         kanji_write(('しかのつの', '鹿の角'), ('つめ', '爪'), ('とりのす', '鳥の巣'), ('しか', '鹿'), ('くま', '熊')),
     ],

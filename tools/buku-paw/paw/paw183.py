@@ -10,7 +10,7 @@ BOOK = Book(
         'membaca dan menulis 5 kanji N2: 鐘 響 譜 鼓 聴',
     ],
     warmup=[
-        fill('この旅館はすこし古いところがあります', 'ところがあります', lead='Lengkapi:', hint='punya bagian'),
+        fill('この旅館は少し古いところがあります', 'ところがあります', lead='Lengkapi:', hint='punya bagian'),
         fill('はままつで笛をつくりあげました', 'あげました', lead='Lengkapi:', hint='selesaikan'),
         fill('彼は長い歌をうたいあげました', 'あげました', lead='Lengkapi:', hint='sampai tuntas'),
     ],

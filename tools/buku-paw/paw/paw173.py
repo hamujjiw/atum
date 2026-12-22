@@ -11,7 +11,7 @@ BOOK = Book(
     ],
     warmup=[
         fill('おおいがわの清流は絵であるかのようにきれいです', 'かのように', lead='Lengkapi:', hint='seakan-akan'),
-        fill('雲がでたかとおもうと、沢に雨がふりました', 'かとおもうと', lead='Lengkapi:', hint='baru saja ... langsung'),
+        fill('雲が出たかとおもうと、沢に雨がふりました', 'かとおもうと', lead='Lengkapi:', hint='baru saja ... langsung'),
         fill('風がふいたかとおもうと、つり橋がゆれました', 'かとおもうと', lead='Lengkapi:', hint='baru saja ... langsung'),
     ],
     vocab=[
@@ -25,7 +25,7 @@ BOOK = Book(
             'ya-ina-ya',
             'V(kamus)やいなや: begitu V, seketika ...',
             'V(kamus) + やいなや + peristiwa segera',
-            examples=['けいこくに着くやいなや、しぶきがみえました', '春が来るやいなや、雪解けがはじまりました'],
+            examples=['けいこくに着くやいなや、しぶきがみえました', '春が来るやいなや、雪解けが始まりました'],
             body='Pola *Vやいなや* menggambarkan dua peristiwa yang berlangsung *hampir tanpa jeda* ("begitu tiba, percikan air langsung terlihat"). Gaya bahasanya agak tertulis dan dipakai untuk fakta nyata yang terjadi seketika, bukan ajakan atau perintah.',
             tips=[
                 'Berbeda dari Vたかとおもうと yang memakai bentuk た, やいなや menempel langsung pada bentuk kamus kata kerja (着くやいなや, 来るやいなや).',
@@ -33,8 +33,8 @@ BOOK = Book(
             ],
             exercise=[
                 fill('けいこくに着くやいなや、しぶきがみえました', 'やいなや', hint='begitu / seketika'),
-                order('春が来るやいなや、雪解けがはじまりました', ['春が来る', 'やいなや、', '雪解けが', 'はじまりました']),
-                write('Tulis: "Begitu musim semi tiba, salju mulai mencair."', '春が来るやいなや、雪解けがはじまりました'),
+                order('春が来るやいなや、雪解けが始まりました', ['春が来る', 'やいなや、', '雪解けが', '始まりました']),
+                write('Tulis: "Begitu musim semi tiba, salju mulai mencair."', '春が来るやいなや、雪解けが始まりました'),
             ],
         ),
         Pattern(
@@ -66,13 +66,13 @@ BOOK = Book(
         'intro': 'Rina dan Tanaka singgah di Air Terjun Shiraito di Fujinomiya sebelum melanjutkan perjalanan menuju pusat kota Shizuoka yang menjaga kawasan kastilnya.',
         'lines': [
             ('Rina', 'けいこくに着くやいなや、しぶきがみえました'),
-            ('Tanaka', '滝に着くやいなや、雨がふりだしました'),
-            ('Rina', '春が来るやいなや、雪解けがはじまりました'),
+            ('Tanaka', '滝に着くやいなや、雨が降りだしました'),
+            ('Rina', '春が来るやいなや、雪解けが始まりました'),
             ('Tanaka', '静岡は町をあげて城をまもります'),
             ('Rina', 'ちいきをあげて堀といしがきをまもります'),
         ],
         'questions': [
-            ask('Apa yang langsung terjadi begitu tiba di air terjun menurut Tanaka?', 'Hujan langsung mulai turun (滝に着くやいなや、雨がふりだしました).'),
+            ask('Apa yang langsung terjadi begitu tiba di air terjun menurut Tanaka?', 'Hujan langsung mulai turun (滝に着くやいなや、雨が降りだしました).'),
             ask('Apa yang dijaga bersama oleh seluruh wilayah menurut Rina?', 'Parit dan dinding batu kastil (ちいきをあげて堀といしがきをまもります).'),
         ],
     },
@@ -87,7 +87,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('滝に着くやいなや、雨がふりだしました'),
+        read('滝に着くやいなや、雨が降りだしました'),
         read('ちいきをあげて堀といしがきをまもります'),
         write('Tulis: "Seluruh kota bersama-sama menggelar festival."', '町をあげて祭りをひらきます'),
         kanji_write(('さわ', '沢'), ('しずく', '滴'), ('しずむ', '沈む'), ('ごてん', '御殿'), ('はんしゅ', '藩主')),
