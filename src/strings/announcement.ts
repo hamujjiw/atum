@@ -51,7 +51,7 @@ const id = {
       slots: '50 slot pertama',
       perks: [
         'Akses N4 & N3 langsung aktif',
-        'Prioritas akses N2 saat rilis',
+        'Akses N2 begitu rilis',
         'Kostum, lencana, & tag Maneki',
       ],
     },
@@ -107,11 +107,7 @@ const en: AnnouncementStrings = {
       title: 'Maneki: pay once, unlock forever',
       price: 'Rp49,000',
       slots: 'First 50 slots',
-      perks: [
-        'Instant access to N4 & N3',
-        'Early access to N2 on release',
-        'Maneki costume, badge, & tag',
-      ],
+      perks: ['Instant access to N4 & N3', 'N2 access on release', 'Maneki costume, badge, & tag'],
     },
   },
 }
