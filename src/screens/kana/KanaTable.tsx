@@ -1,6 +1,8 @@
 import { Mastery } from '@/components/ui/Mastery'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
+import { addTour } from '@/domain/tabTour'
+import { useDevicePref } from '@/hooks/useDevicePref'
 import { AppTour } from '@/components/app/AppTour'
 import { EventBanner } from '@/components/app/EventBanner'
 import page from '@/components/app/Page.module.css'
@@ -28,7 +30,7 @@ import { aidOn } from '@/hooks/useReadingAid'
 import { useKanaLock } from '@/hooks/useKanaLock'
 import { useSplashDone } from '@/hooks/useSplashDone'
 import { cx } from '@/lib/cx'
-import { audioService, progressService } from '@/services'
+import { audioService, prefService, progressService } from '@/services'
 import { itemList, kanaTable } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -67,6 +69,7 @@ export function KanaTable() {
   const showKanaLock = useKanaLock()
   const back = location.state as { script?: unknown; startTour?: boolean } | null
   const [manualTour, setManualTour] = useState(() => back?.startTour === true)
+  const [, setToursSeen] = useDevicePref('toursSeen')
   const [tourDismissed, setTourDismissed] = useState(false)
   const [script, setScript] = useState<Script>(() => {
     if (back?.startTour) return 'hira'
@@ -91,7 +94,9 @@ export function KanaTable() {
     setTourDismissed(true)
     setManualTour(false)
     void progressService.markTourSeen()
-  }, [])
+    // Diputar ulang dari Pengaturan: petunjuk tab lain ikut muncul lagi.
+    setToursSeen(manualTour ? 'kana' : addTour(prefService.get('toursSeen'), 'kana'))
+  }, [manualTour, setToursSeen])
   const known = Object.entries(srs.items).filter(
     ([id, item]) => id.startsWith('kana:') && item.lvl > 0,
   ).length
@@ -119,7 +124,7 @@ export function KanaTable() {
       ) : (
         <KanaBoard key={script} script={script} host={host} />
       )}
-      {tourOpen && <AppTour mode="kana" onClose={closeTour} />}
+      {tourOpen && <AppTour mode="kana" withInstall={manualTour} onClose={closeTour} />}
     </main>
   )
 }

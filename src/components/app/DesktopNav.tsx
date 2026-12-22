@@ -62,7 +62,7 @@ export function DesktopNav() {
       <Link to="/belajar" className={styles.brand}>
         <Logo size="md" />
       </Link>
-      <div className={styles.items}>
+      <div className={styles.items} data-tour="tab-bar">
         <NavItems
           itemClass={styles.item}
           activeClass={styles.itemActive}

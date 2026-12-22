@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import { DesktopNav, DesktopRail } from '@/components/app/DesktopNav'
 import { EventSheetProvider } from '@/components/app/EventSheetProvider'
 import { StatsBar } from '@/components/app/StatsBar'
+import { TabTour } from '@/components/app/TabTour'
 import { TabBar } from '@/components/app/TabBar'
 import { KanaLockProvider } from '@/components/app/KanaLock'
 import { StreakSheet } from '@/screens/home/StreakSheet'
@@ -29,6 +30,7 @@ export function TabLayout() {
           </div>
           <TabBar />
         </div>
+        <TabTour pathname={pathname} />
         {tabStats && <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />}
       </EventSheetProvider>
     </KanaLockProvider>

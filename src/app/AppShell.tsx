@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import { Splash } from '@/components/app/Splash'
 import { FeedbackAsk } from '@/components/app/FeedbackAsk'
 import { FeedPrompt } from '@/components/app/FeedPrompt'
+import { InstallIntroPrompt } from '@/components/app/InstallIntroPrompt'
 import { ShareIntroPrompt } from '@/components/app/ShareIntroPrompt'
 import { useAppState } from '@/hooks/useAppState'
 import { useTheme } from '@/hooks/useTheme'
@@ -53,6 +54,7 @@ export function AppShell() {
           <AnnouncementSlot />
           <FeedPrompt />
           <FeedbackAsk />
+          <InstallIntroPrompt />
           <ShareIntroPrompt />
         </>
       )}

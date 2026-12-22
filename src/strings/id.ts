@@ -2866,6 +2866,7 @@ export const t = {
     back: 'Kembali',
     next: 'Lanjut',
     finish: 'Mulai belajar',
+    done: 'Oke, paham',
     installStep: {
       title: 'Pasang di layar utama',
       body: 'Buka atum langsung dari layar utama seperti aplikasi.',
@@ -2874,66 +2875,42 @@ export const t = {
       action: 'Pasang sekarang',
       guideAction: 'Lihat cara pasang',
     },
-    steps: [
-      {
-        title: 'Jejak Paw',
-        body: 'Mulai belajar dari Paw menyala atau mampir ke Kafe.',
-      },
-      {
-        title: 'Papan Kota',
-        body: 'Ketuk untuk lihat rute belajar atau pindah kota.',
-      },
-      {
-        title: 'Buku Paw',
-        body: 'Unduh PDF rangkuman tiap bab lengkap dengan audio belajar.',
-      },
-      {
-        title: 'Toko Koban',
-        body: 'Kumpulkan koban dari belajar, lalu tukar jadi kostum kucingmu di sini.',
-      },
-      {
-        title: 'Ulangan & JLPT',
-        body: 'Latih hafalan, pola kalimat, dan simulasi JLPT.',
-      },
-      {
-        title: 'Huruf & Kanji',
-        body: 'Belajar Hiragana, Katakana, Kanji, dan papan jalan.',
-      },
-      {
-        title: 'Koleksi Kata',
-        body: 'Semua kosakatamu tersimpan rapi per kota dengan audio.',
-      },
-      {
-        title: 'Profil & Lemari',
-        body: 'Cek progres JLPT, baca surat, dan ganti kostum kucingmu.',
-      },
-    ],
-    kanaSteps: [
-      {
-        title: 'Gerbang Kana',
-        body: 'Kuasai Hiragana dan Katakana untuk membuka peta kota. Sudah hafal? Langsung ikut tes lewati kana.',
-      },
-      {
-        title: 'Toko Koban',
-        body: 'Kumpulkan koban dari belajar, lalu tukar jadi kostum kucingmu di sini.',
-      },
-      {
-        title: 'Peta Kota',
-        body: 'Rute kota Jepang dan Buku Paw PDF terbuka di sini setelah Kana selesai.',
-      },
-      {
-        title: 'Ulangan & JLPT',
-        body: 'Latih hafalan, pola kalimat, dan simulasi JLPT.',
-      },
-      {
-        title: 'Koleksi Kata',
-        body: 'Semua kosakatamu tersimpan rapi per kota dengan audio.',
-      },
-      {
-        title: 'Profil & Lemari',
-        body: 'Cek progres JLPT, baca surat, dan ganti kostum kucingmu.',
-      },
-    ],
+    tabs: {
+      home: [
+        { title: 'Mulai dari sini', body: 'Ketuk Paw yang menyala untuk belajar.' },
+        { title: 'Papan kota', body: 'Lihat rute atau pindah kota di sini.' },
+        { title: 'Buku Paw', body: 'Unduh rangkuman tiap bab dalam PDF.' },
+      ],
+      kana: [
+        {
+          title: 'Mulai dari kana',
+          body: 'Hafalkan Hiragana dan Katakana untuk membuka peta kota.',
+        },
+        { title: 'Menu atum', body: 'Coba buka satu-satu, nanti aku jelasin di sana.' },
+      ],
+      letters: [
+        {
+          title: 'Tiga jenis huruf',
+          body: 'Pilih Hiragana, Katakana, atau Kanji, lalu ketuk hurufnya.',
+        },
+      ],
+      review: [
+        {
+          title: 'Ulangan, pola, dan ujian',
+          body: 'Ulang yang mulai lupa, baca pola, atau coba soal JLPT.',
+        },
+      ],
+      words: [
+        {
+          title: 'Kata yang kamu pelajari',
+          body: 'Ketuk satu kata untuk dengar suaranya dan lihat contohnya.',
+        },
+      ],
+      profile: [
+        { title: 'Ini kucingmu', body: 'Ketuk untuk mengelusnya.' },
+        { title: 'Lemari dan Toko', body: 'Tukar koban jadi kostum di sini.' },
+      ],
+    },
   },
   share: {
     button: 'Bagikan',

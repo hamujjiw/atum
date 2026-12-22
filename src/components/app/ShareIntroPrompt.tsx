@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { Button, Cat, Icon, Modal } from '@/components/ui'
 import { kanaProgress } from '@/domain/kanaGate'
+import { localDate } from '@/domain/dates'
 import { useAppState } from '@/hooks/useAppState'
 import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
@@ -47,7 +48,11 @@ function ShareIntroInvitation() {
 
   useQuietPrompt(
     !open && !sheetOpen,
-    () => !prefService.get('shareIntroSeen') && !feedService.recentFeedPrompt(),
+    // Jangan menyusul ajakan pasang di hari yang sama.
+    () =>
+      !prefService.get('shareIntroSeen') &&
+      !feedService.recentFeedPrompt() &&
+      prefService.get('installIntroDay') !== localDate(),
     () => setOpen(true),
     [],
   )
