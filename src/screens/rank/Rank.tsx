@@ -1,0 +1,289 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
+import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
+import { KobanIcon } from '@/components/app/KobanIcon'
+import page from '@/components/app/Page.module.css'
+import { KOBAN } from '@/domain/closet'
+import { localDate } from '@/domain/dates'
+import { kanaPassed } from '@/domain/kanaGate'
+import {
+  GOAL_DAYS,
+  goalDays,
+  rankRows,
+  suggestRankName,
+  type RankBoard,
+  type RankLevel,
+} from '@/domain/rank'
+import { useAppState } from '@/hooks/useAppState'
+import { useAsync } from '@/hooks/useAsync'
+import { useCity } from '@/hooks/useCity'
+import { useCourseView } from '@/hooks/useCourseView'
+import { useNow } from '@/hooks/useNow'
+import { cx } from '@/lib/cx'
+import { rankService } from '@/services/rankService'
+import { t } from '@/strings'
+import { RankName } from './RankName'
+import styles from './Rank.module.css'
+
+type Row = ReturnType<typeof rankRows>[number]
+
+const nameOf = (row: Row) => (row.me ? t.rank.you : row.name)
+const catOf = (row: Row) => row.cat ?? t.mascots[row.mascot].name
+
+/** Nama pengguna dan kucingnya; nama kucing pindah baris utuh kalau tidak muat. */
+const Names = ({ row }: { row: Row }) => (
+  <span>
+    {nameOf(row)}{' '}
+    <span className={styles.catName}>
+      &amp;{'\u00a0'}
+      {catOf(row)}
+    </span>
+  </span>
+)
+
+const Face = ({ row, size }: { row: Row; size: number }) => (
+  <span className={styles.face} style={{ width: size, height: size }} aria-hidden="true">
+    <Cat
+      face
+      mascot={row.mascot}
+      look={row.look}
+      wear={row.wear}
+      size={size}
+      animated={false}
+      label=""
+    />
+    {row.champion && <Icon name="crown" size={Math.round(size * 0.45)} className={styles.crown} />}
+  </span>
+)
+
+const Tag = ({ plan }: { plan: 'maneki' | 'pass' }) => (
+  <span className={styles.tag} data-plan={plan} data-tahap={plan === 'pass' ? 6 : undefined}>
+    {plan === 'maneki' ? <KobanIcon size={13} /> : <Icon name="sakura" size={12} />}
+    {t.rank.tags[plan]}
+  </span>
+)
+
+const Prize = ({ koban, size = 20 }: { koban: number; size?: number }) => (
+  <span className={styles.prize}>
+    <KobanIcon size={size} />
+    {koban}
+  </span>
+)
+
+function Board({ board }: { board: RankBoard }) {
+  const rows = rankRows(board, useAppState().user?.history ?? {})
+  const top = rows.filter((row) => row.xp > 0).slice(0, 3)
+  const rest = rows.slice(top.length)
+  return (
+    <>
+      {top.length > 0 && (
+        <ol className={styles.podium} data-tour="rank-podium">
+          {top.map((row, index) => (
+            <li key={index} data-place={index + 1}>
+              <span className={styles.medal}>
+                <Face row={row} size={index === 0 ? 76 : 60} />
+                <b aria-label={t.rank.place(row.place)}>{row.place}</b>
+              </span>
+              <span className={styles.podiumName}>
+                <Names row={row} />
+              </span>
+              <span className={styles.xp}>{t.rank.xp(row.xp)}</span>
+              {row.champion && <span className="sr-only">{t.rank.champion}</span>}
+              {row.plan && <Tag plan={row.plan} />}
+            </li>
+          ))}
+        </ol>
+      )}
+      {rest.length > 0 && (
+        <ol className={styles.list} aria-label={t.rank.list}>
+          {rest.map((row, index) => (
+            <li key={index} data-me={row.me || undefined}>
+              <b className={styles.place} aria-label={t.rank.place(row.place)}>
+                {row.place}
+              </b>
+              <Face row={row} size={44} />
+              <span className={styles.who}>
+                <span className={styles.name}>
+                  <Names row={row} />
+                </span>
+                <span className={styles.level}>
+                  {row.level === 'Kana' ? t.rank.kana : row.level}
+                  {row.champion && <span className={styles.champion}>{t.rank.champion}</span>}
+                </span>
+              </span>
+              <span className={styles.score}>
+                <span className={styles.xp}>{t.rank.xp(row.xp)}</span>
+                {row.plan && <Tag plan={row.plan} />}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  )
+}
+
+function PrizeSheet() {
+  const [prizes, setPrizes] = useState(rankService.won)
+  const close = () => {
+    rankService.seenPrizes()
+    setPrizes([])
+  }
+  return (
+    <BottomSheet
+      open={prizes.length > 0}
+      onClose={close}
+      title={t.rank.wonTitle}
+      footer={
+        <Button block onClick={close}>
+          {t.rank.wonDone}
+        </Button>
+      }
+    >
+      <ul className={styles.rewards}>
+        {prizes.map((prize) => (
+          <li key={prize.week}>
+            {t.rank.place(prize.place)}
+            <Prize koban={prize.koban} />
+          </li>
+        ))}
+      </ul>
+    </BottomSheet>
+  )
+}
+
+export function Rank() {
+  const { auth, user, progress } = useAppState()
+  const navigate = useNavigate()
+  const now = useNow()
+  const { city } = useCity(useCourseView())
+  const level = (kanaPassed(progress.kana) ? city.meta.jlptLevel : 'Kana') as RankLevel
+  const guest = rankService.cloud && !auth.uid
+  const loaded = useAsync(
+    () => (guest ? Promise.resolve(null) : rankService.load(level)),
+    [auth.uid, guest],
+  )
+  const [saved, setSaved] = useState<{ uid: string | undefined; board: RankBoard } | null>(null)
+  const [sheet, setSheet] = useState<'rewards' | 'name' | null>(null)
+  const [leaveFailed, setLeaveFailed] = useState(false)
+  const board = saved && saved.uid === auth.uid ? saved.board : loaded.data
+  const put = (next: RankBoard) => {
+    setSaved({ uid: auth.uid, board: next })
+    setSheet(null)
+  }
+  const done = Math.min(
+    GOAL_DAYS,
+    goalDays(user?.history ?? {}, localDate(now), user?.onboarding?.dailyGoal ?? 2),
+  )
+
+  const leave = async () => {
+    if (!board) return
+    const ok = await rankService.leave()
+    setLeaveFailed(!ok)
+    if (ok) put({ ...board, name: null, rows: [] })
+  }
+
+  return (
+    <section className={cx(page.page, styles.page)}>
+      <header className={styles.head}>
+        <h1>{t.rank.title}</h1>
+        {board?.name && (
+          <span className={styles.left}>
+            <Icon name="clock" size={16} />
+            {t.rank.left(Math.max(1, Math.ceil((board.endsAt - now) / 86_400_000)))}
+            <IconButton
+              icon="pencil"
+              label={t.rank.editName}
+              onClick={() => {
+                setLeaveFailed(false)
+                setSheet('name')
+              }}
+            />
+          </span>
+        )}
+      </header>
+      <button
+        type="button"
+        className={styles.goal}
+        data-tour="rank-goal"
+        onClick={() => setSheet('rewards')}
+      >
+        <span className={styles.goalText}>
+          <strong>{t.rank.goal}</strong>
+          <span className={styles.dots} role="img" aria-label={t.rank.days(done, GOAL_DAYS)}>
+            {Array.from({ length: GOAL_DAYS }, (_, index) => (
+              <i key={index} data-on={index < done || undefined} />
+            ))}
+          </span>
+        </span>
+        <Prize koban={KOBAN.minggu} size={22} />
+      </button>
+
+      {guest || (board && !board.name) ? (
+        <div className={styles.join}>
+          <Cat mood="happy" size={96} label="" />
+          <p>{t.rank.joinBody}</p>
+          {guest ? (
+            <Button block onClick={() => navigate('/masuk?mode=daftar&dari=%2Fperingkat')}>
+              {t.rank.signIn}
+            </Button>
+          ) : (
+            <RankName
+              name={suggestRankName(user?.displayName)}
+              level={level}
+              action={t.rank.join}
+              onSaved={put}
+            />
+          )}
+        </div>
+      ) : board?.hidden ? (
+        <p className={styles.message}>{t.rank.hidden}</p>
+      ) : board ? (
+        <Board board={board} />
+      ) : loaded.status === 'failed' ? (
+        <div className={styles.join} role="alert">
+          <p>{t.rank.failed}</p>
+          <Button variant="secondary" onClick={loaded.retry}>
+            {t.rank.retry}
+          </Button>
+        </div>
+      ) : (
+        <p className={styles.message} role="status">
+          {t.rank.loading}
+        </p>
+      )}
+
+      <BottomSheet
+        open={sheet === 'rewards'}
+        onClose={() => setSheet(null)}
+        title={t.rank.sheetTitle}
+      >
+        <ul className={styles.rewards}>
+          {t.rank.rewardRows.map(([label, koban]) => (
+            <li key={label}>
+              {label}
+              <Prize koban={Number(koban)} />
+            </li>
+          ))}
+        </ul>
+        <p className={styles.note}>{t.rank.sheetNote}</p>
+      </BottomSheet>
+      <BottomSheet open={sheet === 'name'} onClose={() => setSheet(null)} title={t.rank.editName}>
+        {sheet === 'name' && board?.name && (
+          <>
+            <RankName name={board.name} level={level} action={t.rank.save} onSaved={put} />
+            <Button block variant="ghost" onClick={() => void leave()}>
+              {t.rank.leave}
+            </Button>
+            {leaveFailed && (
+              <p className={styles.note} data-error role="alert">
+                {t.rank.saveFailed}
+              </p>
+            )}
+          </>
+        )}
+      </BottomSheet>
+      {board && <PrizeSheet key={board.week} />}
+    </section>
+  )
+}

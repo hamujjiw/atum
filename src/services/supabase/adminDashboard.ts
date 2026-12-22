@@ -4,6 +4,7 @@ import { PLAN_NOTE_PREFIX } from '@/domain/announcement'
 import type { PlanKind } from '@/domain/plans'
 import type {
   AccessOverview,
+  RankOverview,
   AdminAuthResult,
   AdminDashboardService,
   AdminSessionState,
@@ -251,6 +252,17 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
         p_id: id,
         p_active: active,
       })
+      if (error) throw error
+    },
+
+    async getRank(): Promise<RankOverview> {
+      const { data, error } = await supabase.rpc('admin_rank')
+      if (error || !data) throw error ?? new Error('Data peringkat tidak tersedia')
+      return data as unknown as RankOverview
+    },
+
+    async hideRankPlayer(ref: string, hidden: boolean) {
+      const { error } = await supabase.rpc('admin_rank_hide', { p_ref: ref, p_hidden: hidden })
       if (error) throw error
     },
 

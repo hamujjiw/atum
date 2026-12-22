@@ -155,7 +155,48 @@ export const t: Strings = {
     review: 'Review',
     kana: 'Characters',
     words: 'Words',
+    rank: 'Ranking',
     profile: 'Profile',
+  },
+
+  rank: {
+    title: 'Ranking',
+    left: (days: number) => `${days} ${plural(days, 'day', 'days')} left`,
+    you: 'You',
+    xp: (xp: number) => `${formatNumber(xp)} XP`,
+    place: (place: number) => `Rank ${place}`,
+    goal: 'Hit your goal 5 days this week',
+    days: (done: number, total: number) => `${done} of ${total} days`,
+    rewards: 'Rewards',
+    sheetTitle: 'This week’s rewards',
+    rewardRows: [
+      ['Hit your goal 5 days', 20],
+      ['Rank 4 to 10', 10],
+      ['Rank 2 and 3', 25],
+      ['Rank 1', 40],
+    ] as readonly (readonly [string, number])[],
+    sheetNote:
+      'Rewards add up. Rank rewards arrive on Monday if at least 5 people in your group studied.',
+    champion: '#1 last week',
+    tags: { maneki: 'Maneki', pass: 'Sakura' },
+    list: 'Ranking list',
+    kana: 'Kana',
+    loading: 'Loading the ranking...',
+    failed: "The ranking couldn't load.",
+    retry: 'Try again',
+    joinBody: 'Earn XP with 30 people. It restarts every Monday.',
+    join: 'Join the ranking',
+    signIn: 'Sign in to join',
+    nameLabel: 'Your ranking name',
+    nameNote: "Other users can see it, so don't use your full name.",
+    nameBad: "That name can't be used. Try another one.",
+    saveFailed: "That didn't save. Try again.",
+    editName: 'Change name',
+    save: 'Save',
+    leave: 'Stop taking part',
+    hidden: "You're not shown in the ranking right now.",
+    wonTitle: 'Last week’s rewards',
+    wonDone: 'Nice!',
   },
 
   desktop: {
@@ -2324,6 +2365,10 @@ export const t: Strings = {
         body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. One-time poll answers are stored in Supabase with the account ID, level, last Paw, streak, language, and app version; the account ID is cleared when the account is deleted. Closed announcements and the poll answers in them are recorded per account so they don’t show twice, and are deleted with the account. For admin statistics, Supabase also records account sign-in times, Paw Book downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version). The Feed Atum page reads a public aggregate of progress percentage and support count with no supporter names, messages, or rupiah amounts, and sends no visitor data.',
       },
       {
+        title: 'Ranking',
+        body: 'Only accounts that choose a display name take part in Ranking. That name, your cat’s name and look, your study level, this week’s XP, and a plan tag are visible to up to 30 other users in the same group. Your account name, email, and account ID are never shown. You can stop taking part at any time from the Ranking page, and the data is deleted with your account.',
+      },
+      {
         title: 'Device storage',
         body: 'Your browser saves your language choice and copies of app assets so previously loaded pages can reopen offline. Clearing site data removes local storage, but does not delete your account or server progress.',
       },
@@ -2868,6 +2913,16 @@ export const t: Strings = {
         },
       ],
       words: [{ title: 'Words you learn', body: 'Tap a word to hear it and see an example.' }],
+      rank: [
+        {
+          title: "This week's ranking",
+          body: 'XP counts from Monday to Sunday, then starts over.',
+        },
+        {
+          title: 'Koban rewards',
+          body: 'Hit your goal 5 days to earn koban. Tap to see them all.',
+        },
+      ],
       profile: [
         { title: 'This is your cat', body: 'Tap to pet it.' },
         { title: 'Wardrobe and Shop', body: 'Trade koban for costumes here.' },

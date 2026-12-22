@@ -22,6 +22,7 @@ import { OverviewSection } from './sections/OverviewSection'
 import { PlanSection } from './sections/PlanSection'
 import { PollSection } from './sections/PollSection'
 import { ProgressSection } from './sections/ProgressSection'
+import { RankSection } from './sections/RankSection'
 import { SaweriaSection } from './sections/SaweriaSection'
 
 function DashboardShellRoute() {
@@ -91,6 +92,7 @@ export default function AdminDashboardApp() {
               { path: 'pengumuman', element: <AnnouncementSection /> },
               { path: 'live', element: <LiveSection /> },
               { path: 'paket', element: <PlanSection /> },
+              { path: 'peringkat', element: <RankSection /> },
               { path: 'kesehatan', element: <HealthSection /> },
               { path: '*', element: <Navigate to="/" replace /> },
             ],

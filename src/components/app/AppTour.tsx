@@ -50,6 +50,10 @@ const TOUR_STEPS: Record<TourMode, readonly TourStepConfig[]> = {
     },
   ],
   words: [{ target: 'word', expression: 'smug', radius: 'card' }],
+  rank: [
+    { target: 'rank-podium', expression: 'fired', radius: 'card' },
+    { target: 'rank-goal', expression: 'starry', radius: 'card' },
+  ],
   profile: [
     { target: 'profile-cat', label: () => t.profile.pet(''), expression: 'love', radius: 'card' },
     { target: 'profile-closet', label: () => t.wardrobe.title, expression: 'smug', radius: 'pill' },
