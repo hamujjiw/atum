@@ -6,6 +6,7 @@ import {
   ANNOUNCEMENT_KINDS,
   ANNOUNCEMENT_OPTIONS_MAX,
   ANNOUNCEMENT_TITLE_MAX,
+  PLAN_INTRO_PATH,
   sentenceCount,
   type Announcement,
   type AnnouncementAudience,
@@ -53,7 +54,21 @@ const PAGES: { path: string; label: string }[] = [
   { path: '/lemari?tab=toko', label: 'Toko' },
   { path: '/feed-atum', label: 'Feed Atum' },
   { path: '/profil', label: 'Profil' },
+  { path: PLAN_INTRO_PATH, label: 'Pengenalan paket (4 halaman)' },
 ]
+/** Judul dan isi untuk Riwayat dan versi aplikasi lama; versi baru menampilkan empat halamannya sendiri. */
+const planIntroFields = () => {
+  const { id, en } = announcementTexts
+  return {
+    kind: 'info' as const,
+    titleId: id.plan.why.title,
+    titleEn: en.plan.why.title,
+    bodyId: `${id.plan.why.body} ${id.plan.why.free}`,
+    bodyEn: `${en.plan.why.body} ${en.plan.why.free}`,
+    ctaId: id.plan.interested,
+    ctaEn: en.plan.interested,
+  }
+}
 
 interface Fields {
   kind: AnnouncementKind
@@ -279,7 +294,13 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
         <div className={form.pair}>
           <label className={form.field}>
             <span>Tombol menuju</span>
-            <select value={f.ctaPath} onChange={(event) => set({ ctaPath: event.target.value })}>
+            <select
+              value={f.ctaPath}
+              onChange={(event) => {
+                const ctaPath = event.target.value
+                set({ ctaPath, ...(ctaPath === PLAN_INTRO_PATH ? planIntroFields() : {}) })
+              }}
+            >
               <option value="">Tanpa tombol</option>
               {PAGES.map((page) => (
                 <option key={page.path} value={page.path}>

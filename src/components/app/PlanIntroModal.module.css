@@ -1,0 +1,121 @@
+/* Tinggi tetap supaya tombol Lanjut tidak berpindah antar halaman. */
+.modal {
+  min-height: min(520px, calc(100dvh - 2 * var(--space-4)));
+  overflow-wrap: anywhere;
+}
+
+.modal > :last-child {
+  margin-top: auto;
+}
+
+.page p {
+  text-wrap: balance;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.back {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.list svg {
+  flex: none;
+  color: var(--color-success-strong);
+}
+
+.free {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-success-soft);
+  color: var(--color-text);
+}
+
+.prices {
+  margin: 0;
+}
+
+.prices > div {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-1);
+  color: var(--color-text);
+}
+
+.prices > div + div {
+  border-top: 1px solid var(--color-border);
+}
+
+.prices dd {
+  margin: 0;
+  font-weight: var(--font-weight-strong);
+}
+
+.note {
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.maneki {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+}
+
+.slots {
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
+}
+
+.price {
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+.dots span[data-on] {
+  background: var(--color-primary);
+}

@@ -25,6 +25,32 @@ const notice = (kind: string, extra: Record<string, unknown> = {}) => ({
   options: null,
   ...extra,
 })
+const PLAN = {
+  id: {
+    titles: [
+      'Makasih udah belajar bareng atum',
+      'Nanti ada paket berbayar',
+      'atum Pass',
+      'Maneki, sekali bayar selamanya',
+    ],
+    next: 'Lanjut',
+    back: 'Kembali',
+    interested: 'Aku tertarik',
+    noted: 'Siap, kamu dikabarin pas Maneki dibuka.',
+  },
+  en: {
+    titles: [
+      'Thanks for learning with atum',
+      'Paid plans are coming',
+      'atum Pass',
+      'Maneki, pay once, keep forever',
+    ],
+    next: 'Next',
+    back: 'Back',
+    interested: 'I’m interested',
+    noted: 'Got it, we’ll tell you when Maneki opens.',
+  },
+}
 const NOTICES = [
   notice('info'),
   notice('event', { cta: { label: both('Lihat event', 'See the event'), path: '/event' } }),
@@ -165,6 +191,49 @@ test.describe('popup pengumuman', () => {
     await expect.poll(() => server.announcementsDone.length).toBe(1)
     await expect(popup(page)).toHaveCount(0)
   })
+
+  for (const lang of ['id', 'en'] as const)
+    test(`pengenalan paket: empat halaman muat dan tombol tertarik tercatat (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      const server = await signedIn(page, lang)
+      const p = PLAN[lang]
+      server.announce(
+        notice('info', { cta: { label: both('Aku tertarik', 'I’m interested'), path: '/paket' } }),
+      )
+      await page.goto('/belajar')
+      for (const size of [
+        { width: 360, height: 640 },
+        { width: 375, height: 660 },
+      ]) {
+        await page.setViewportSize(size)
+        for (const [index, title] of p.titles.entries()) {
+          await expect(popup(page).getByRole('heading', { name: title })).toBeVisible()
+          const fits = await popup(page).evaluate(
+            (node) =>
+              node.scrollHeight <= node.clientHeight + 1 &&
+              node.getBoundingClientRect().height <= innerHeight,
+          )
+          expect(fits, `${title} ${size.width}`).toBe(true)
+          await expectNoHorizontalScroll(page)
+          await page.waitForTimeout(300)
+          await page.screenshot({
+            path: testInfo.outputPath(`paket-${size.width}-${index + 1}-${lang}.png`),
+          })
+          if (index < 3) await popup(page).getByRole('button', { name: p.next }).click()
+        }
+        if (size.width === 360)
+          for (let step = 0; step < 3; step++)
+            await popup(page).getByRole('button', { name: p.back }).click()
+      }
+      await popup(page).getByRole('button', { name: p.interested }).click()
+      await expect(popup(page)).toHaveCount(0)
+      await expect(page.getByText(p.noted)).toBeVisible()
+      await expect(page).toHaveURL(/\/belajar$/)
+      await expect
+        .poll(() => server.announcementsDone)
+        .toEqual([{ p_id: 'umum-info', p_cta: true, p_answer: null }])
+    })
 })
 
 test('dashboard: membuat pengumuman dengan pratinjau dua bahasa lalu mematikannya', async ({

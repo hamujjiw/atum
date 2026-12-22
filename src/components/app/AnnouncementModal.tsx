@@ -1,8 +1,9 @@
 import { Button, Cat, Icon, Modal } from '@/components/ui'
 import type { IconName } from '@/components/ui/Icon'
-import type { Announcement, AnnouncementKind } from '@/domain/announcement'
+import { PLAN_INTRO_PATH, type Announcement, type AnnouncementKind } from '@/domain/announcement'
 import { announcementTexts } from '@/strings/announcement'
 import styles from './AnnouncementModal.module.css'
+import { PlanIntroModal } from './PlanIntroModal'
 
 /** Warna dari palet tahap (`data-tahap`), supaya tiap jenis langsung beda tanpa token baru. */
 const LOOK: Record<AnnouncementKind, { tone: number; icon: IconName; mood: 'idle' | 'cheer' }> = {
@@ -34,6 +35,8 @@ export function AnnouncementModal({
   const p = announcementTexts[locale]
   const look = LOOK[kind]
   const important = kind === 'penting'
+  if (cta?.path === PLAN_INTRO_PATH)
+    return <PlanIntroModal locale={locale} open={open} onClose={onClose} onInterested={onCta} />
   return (
     <Modal
       open={open}
