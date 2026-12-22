@@ -67,10 +67,15 @@ for (const locale of ['id', 'en'] as const)
         )
       for (const id of PAWS) {
         await page.setViewportSize({ width: 375, height: 660 })
+        // Yang ditekan sebelum petunjuk dan goresannya selesai dimuat langsung lanjut ke soal.
+        const loaded = ['kanji-hints', 'strokes-kanji'].map((file) =>
+          page
+            .waitForResponse((response) => response.url().includes(`${file}.json`))
+            .then((response) => response.finished()),
+        )
         await page.goto(`/pelajaran/${id}`)
         await expect(page.getByText(locale === 'id' ? 'Kanji baru' : 'New kanji')).toBeVisible()
-        // Petunjuk dimuat terpisah; yang ditekan sebelum selesai dimuat langsung lanjut ke soal.
-        await page.waitForLoadState('networkidle')
+        await Promise.all(loaded)
         await settled(page)
         if (!forced)
           await page.screenshot({ animations: 'disabled', path: info.outputPath(`${id}-1.png`) })
@@ -87,3 +92,22 @@ for (const locale of ['id', 'en'] as const)
       }
     }
   })
+
+test('cara ingat kanji sudah dimuat sejak langkah sebelum kartu kanji', async ({ page }) => {
+  const id = PAWS[1]!
+  const state = accountState('new', Date.now())
+  state.auth = { status: 'linked', provider: 'email' }
+  const { prev } = pawCourseFull.find((paw) => paw.id === id)!
+  for (const key of ['one', 'two', 'three', 'four', 'palm'])
+    state.progress.lessons[`${prev}:${key}`] = {
+      completedAt: Date.now(),
+      sessionsDone: 1,
+      timesCompleted: 1,
+      bestAccuracy: 1,
+    }
+  await seedAccount(page, state)
+  const loaded = page.waitForResponse((response) => response.url().includes('strokes-kanji.json'))
+  await page.goto(`/pelajaran/${id}?langkah=one`)
+  await loaded
+  await expect(page.getByText('Kanji baru')).toHaveCount(0)
+})
