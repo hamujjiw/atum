@@ -6,6 +6,7 @@ import type {
   KanaScript,
   KanaTable,
   KanaHint,
+  KanjiHint,
   StrokeData,
   UnitContent,
 } from '@/domain/content'
@@ -570,6 +571,7 @@ export interface ContentService {
   getStrokes(kind?: 'kana' | 'kanji'): Promise<StrokeData>
   /** Gambar cara ingat huruf kana dasar, dimuat terpisah. */
   getKanaHints(): Promise<Record<string, KanaHint>>
+  getKanjiHints(): Promise<Record<string, KanjiHint>>
   /** Naskah obrolan kucing, satu per unit. */
   getChats(): Promise<ChatScript[]>
   /** Surat Tegami, satu per tahap pemicu. */

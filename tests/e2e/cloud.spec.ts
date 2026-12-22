@@ -8,7 +8,7 @@ import paw05 from '../../content/paw-05.json' with { type: 'json' }
 import paw26 from '../../content/paw-26.json' with { type: 'json' }
 import paw52 from '../../content/paw-52.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
-import { expectNoHorizontalScroll, toMap } from './helpers.ts'
+import { expectNoHorizontalScroll, toMap, passMemoryHint } from './helpers.ts'
 import { accountState, passedKana, seedAccount, type Account } from './accounts.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
@@ -905,6 +905,7 @@ test('akun: melaporkan soal tidak mengganggu soal yang sedang dikerjakan', async
   // Sesi dibuka dengan kartu huruf baru; lanjut ke soal dulu sebelum melapor.
   await expect(page.getByText(/^Huruf baru/)).toBeVisible()
   await button(page, 'Oke, sudah kenal').click()
+  await passMemoryHint(page)
   const flag = button(page, 'Laporkan soal')
   await expect(flag).toBeVisible()
   const progress = page.getByRole('progressbar')

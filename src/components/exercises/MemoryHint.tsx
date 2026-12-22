@@ -1,69 +1,104 @@
-import { Fragment } from 'react'
-import { Jp } from '@/components/ui'
-import type { KanaHint } from '@/domain/content'
-import { useAsync } from '@/hooks/useAsync'
-import { contentService } from '@/services'
+import { Fragment, type ReactNode } from 'react'
+import { useMemory, type Memory } from '@/hooks/useMemory'
+import { cx } from '@/lib/cx'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import styles from './MemoryHint.module.css'
 
-const KANA = /([\u3040-\u30ff]+)/
+const JAPANESE = /([\u3040-\u30ff\u4e00-\u9fff]+)/
 
-/** Teks petunjuk: *KA* ditebalkan, huruf kana memakai font Jepang. */
+/** Tanpa furigana: hanya bentuk hurufnya yang dibahas. */
+function Glyph({ text }: { text: string }) {
+  return (
+    <span lang="ja" translate="no">
+      {text}
+    </span>
+  )
+}
+
+/** Teks petunjuk: *KA* ditebalkan, huruf Jepang memakai font Jepang. */
 function Line({ text }: { text: string }) {
   return text.split('*').map((part, index) => {
     const content = part
-      .split(KANA)
-      .map((piece, at) => (KANA.test(piece) ? <Jp key={at}>{piece}</Jp> : piece))
+      .split(JAPANESE)
+      .map((piece, at) => (JAPANESE.test(piece) ? <Glyph key={at} text={piece} /> : piece))
     return index % 2 ? <b key={index}>{content}</b> : <Fragment key={index}>{content}</Fragment>
   })
 }
 
-function Picture({ hint, paths, ghost }: { hint: KanaHint; paths: string[]; ghost?: string[] }) {
+const PART = { a: styles.partA, b: styles.partB, c: styles.partC } as Record<string, string>
+
+function Picture({ memory: { hint, paths, ghost } }: { memory: Memory }) {
+  const art = 'art' in hint ? hint.art : undefined
+  const map = 'map' in hint ? hint.map : undefined
   return (
     <svg viewBox="0 0 109 109" className={styles.picture} aria-hidden="true">
-      {hint.art && <g dangerouslySetInnerHTML={{ __html: hint.art }} />}
+      {art && <g dangerouslySetInnerHTML={{ __html: art }} />}
       {ghost?.map((d) => (
         <path key={d} d={d} className={styles.ghost} />
       ))}
-      {paths.map((d) => (
-        <path key={d} d={d} className={styles.stroke} />
+      {paths.map((d, index) => (
+        <path
+          key={d}
+          d={d}
+          className={cx(
+            styles.stroke,
+            map && (PART[map.charAt(index)] ?? styles.neutral),
+            paths.length > 9 && styles.fine,
+          )}
+        />
       ))}
     </svg>
   )
 }
 
-const load = async () => {
-  const [hints, strokes] = await Promise.all([
-    contentService.getKanaHints(),
-    contentService.getStrokes('kana'),
-  ])
-  return { hints, strokes: strokes.strokes }
+/** Judul dan kalimat dalam bahasa pengguna; nama bagian kanji berwarna sama dengan goresannya. */
+function wording({ hint }: Memory): { title: ReactNode; note: string } {
+  const locale = localeService.locale
+  if (!('parts' in hint)) {
+    const [title, note] = hint[locale]
+    return { title: <Line text={title} />, note }
+  }
+  const title = hint.parts.map(([glyph, id, en], index) => (
+    <Fragment key={index}>
+      {index > 0 && ' + '}
+      <span className={cx(styles.part, PART['abc'.charAt(index)])}>
+        {glyph && <Glyph text={glyph} />} {locale === 'id' ? id : en}
+      </span>
+    </Fragment>
+  ))
+  return { title, note: hint[locale] }
 }
 
-/** Gambar yang mirip bentuk huruf kana dasar. Hanya petunjuk: tidak dibacakan dan tidak diuji. */
-export function MemoryHint({ letter }: { letter: string }) {
-  const { data } = useAsync(load, [])
-  const hint = data?.hints[letter]
-  const paths = data?.strokes[letter]
-  if (!data || !hint || !paths) return null
-  const [title, note] = hint[localeService.locale]
+/** Kotak kecil di lembar huruf. */
+export function MemoryHint({ letter, type }: { letter: string; type: 'kana' | 'kanji' }) {
+  const memory = useMemory(letter, type)
+  if (!memory) return null
+  const { title, note } = wording(memory)
   return (
     <div className={styles.hint}>
-      <Picture
-        hint={hint}
-        paths={paths}
-        ghost={hint.ghost ? data.strokes[hint.ghost] : undefined}
-      />
+      <Picture memory={memory} />
       <div className={styles.text}>
         <span className={styles.label}>{t.teach.remember}</span>
-        <span className={styles.title}>
-          <Line text={title} />
-        </span>
+        <span className={styles.title}>{title}</span>
         <span className={styles.note}>
           <Line text={note} />
         </span>
       </div>
+    </div>
+  )
+}
+
+/** Satu halaman penuh sesudah kartu huruf baru: gambarnya besar, lalu ceritanya. */
+export function MemoryPicture({ memory }: { memory: Memory }) {
+  const { title, note } = wording(memory)
+  return (
+    <div className={styles.page}>
+      <Picture memory={memory} />
+      <span className={styles.title}>{title}</span>
+      <span className={styles.note}>
+        <Line text={note} />
+      </span>
     </div>
   )
 }

@@ -157,7 +157,12 @@ Huruf tunggal dan huruf gabungan di kotak berukuran tetap (petak dan lembar deta
 
 ### Cara ingat huruf
 
-Kartu huruf baru dan lembar huruf di tab Huruf menampilkan gambar cara ingat (`MemoryHint`, permintaan pemilik 22 Desember 2026) untuk 46 hiragana dan 46 katakana dasar: goresan aslinya digambar di atas benda yang mirip bentuknya, judulnya menebalkan bunyi hurufnya (**KA**rate), ditambah satu kalimat keterangan. Katakana yang mirip hiraganya memakai bayangan huruf hiragana itu. Petunjuk ini tidak dibacakan, tidak diuji, dan tidak menyentuh progres. Isinya `content/kana-hints.json`, dibuat `tools/memory-art/build.mjs` dari `letters.mjs`, dan dimuat terpisah saat dibutuhkan. Huruf bertitik dan gabungan tetap memakai penjelasan bentuknya. Kartu katakana dirapatkan di layar pendek supaya muat tanpa gulir di 360 x 640.
+Huruf baru punya cara ingat (permintaan pemilik 22 Desember 2026). Letaknya **satu halaman sendiri sesudah kartu hurufnya** (`RememberCard` di `TeachCard.tsx`): gambar besar, judul, lalu satu kalimat, supaya kartu huruf tetap bersih (keputusan pemilik 23 Desember 2026: jangan dipaksa satu halaman). Lembar huruf di tab Huruf memakai kotak kecil `MemoryHint`. Huruf tanpa cara ingat, atau yang petunjuknya belum selesai dimuat, langsung lanjut seperti biasa.
+
+- **Kana**: 46 hiragana dan 46 katakana dasar. Goresan aslinya digambar di atas benda yang mirip bentuknya dan judulnya menebalkan bunyinya (**KA**rate). Katakana yang mirip hiraganya memakai bayangan huruf hiragana itu. Huruf bertitik dan gabungan memakai penjelasan bentuknya sendiri.
+- **Kanji**: 93 dari 100 kanji Paw 1 sampai 48. Kanji yang bentuknya memang gambar (山, 川) memakai gambar. Kanji gabungan mewarnai goresannya per bagian, dan nama bagiannya memakai warna yang sama (人 + 木 di 休), lalu satu kalimat menebalkan artinya. Kanji yang ceritanya dipaksakan dibiarkan tanpa petunjuk (年, 午, 前, 今, 西, 南, 万). Ceritanya cara mengingat, bukan asal-usul huruf.
+
+Petunjuk tidak dibacakan, tidak diuji, dan tidak menyentuh progres. Isinya `content/kana-hints.json` dan `content/kanji-hints.json`, dibuat `tools/memory-art/build.mjs` dari `letters.mjs` dan `kanji.mjs`, dan dimuat terpisah saat dibutuhkan. Semua halaman huruf muat tanpa gulir di 360 x 640 dan 375 x 660 (`kana-hint.spec.ts`, `kanji-hint.spec.ts`).
 
 ### Menulis huruf
 

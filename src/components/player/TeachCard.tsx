@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, Card, Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
-import { MemoryHint } from '@/components/exercises/MemoryHint'
+import { MemoryPicture } from '@/components/exercises/MemoryHint'
+import { useMemory, type Memory } from '@/hooks/useMemory'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
@@ -143,40 +144,8 @@ function KanjiFacts({ item, compact }: { item: Item; compact: boolean }) {
   )
 }
 
-/** Huruf diputar dari klip hurufnya sendiri; kanji dan kata dari bacaannya. */
-const play = (item: Item) =>
-  item.type === 'kana'
-    ? audioService.play(item.jp, { speaker: 'kana' })
-    : audioService.play(item.audioText)
-
-export function TeachCard({
-  item,
-  autoAudio,
-  compact = false,
-  onContinue,
-  showRomaji = false,
-  soundHint = false,
-}: TeachCardProps) {
-  const isKanjiLearned = useKanjiLearned()
-  const carrier = item.id.startsWith('kanjicarrier:')
-  const kanjiCard = carrier || item.type === 'kanji'
-  const raisedCard = kanjiCard || (item.type === 'kana' && !compact)
-  // Katakana dasar memuat pasangan hiragana dan gambar cara ingat sekaligus, jadi dirapatkan di layar pendek.
-  const hintBelowRelation =
-    !compact && item.id.startsWith('kana:kata:') && item.jp.normalize('NFD').length === 1
-  const button = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    if (
-      document.activeElement instanceof HTMLElement &&
-      document.activeElement.matches(':focus-visible')
-    ) {
-      button.current?.focus({ preventScroll: true })
-    }
-    if (autoAudio) play(item)
-    return () => audioService.stop()
-  }, [item, autoAudio])
-
+/** Enter melanjutkan kartu, kecuali fokusnya di kontrol lain. */
+function useEnterKey(onContinue: () => void) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (
@@ -201,6 +170,40 @@ export function TeachCard({
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [onContinue])
+}
+
+/** Huruf diputar dari klip hurufnya sendiri; kanji dan kata dari bacaannya. */
+const play = (item: Item) =>
+  item.type === 'kana'
+    ? audioService.play(item.jp, { speaker: 'kana' })
+    : audioService.play(item.audioText)
+
+function FactCard({
+  item,
+  autoAudio,
+  compact = false,
+  onContinue,
+  showRomaji = false,
+  soundHint = false,
+}: TeachCardProps) {
+  const isKanjiLearned = useKanjiLearned()
+  const carrier = item.id.startsWith('kanjicarrier:')
+  const kanjiCard = carrier || item.type === 'kanji'
+  const raisedCard = kanjiCard || (item.type === 'kana' && !compact)
+  const button = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement.matches(':focus-visible')
+    ) {
+      button.current?.focus({ preventScroll: true })
+    }
+    if (autoAudio) play(item)
+    return () => audioService.stop()
+  }, [item, autoAudio])
+
+  useEnterKey(onContinue)
 
   const kind = {
     kana: t.teach.newKana,
@@ -219,12 +222,7 @@ export function TeachCard({
         className={
           carrier || item.type === 'kanji'
             ? cx(player.body, player.patternBody, styles.kanjiBody)
-            : cx(
-                styles.body,
-                compact && styles.compact,
-                hintBelowRelation && styles.tight,
-                soundHint && styles.withSound,
-              )
+            : cx(styles.body, compact && styles.compact, soundHint && styles.withSound)
         }
       >
         <Chip className={styles.chip}>
@@ -330,7 +328,6 @@ export function TeachCard({
           </div>
         </Surface>
         {soundHint && <p className={styles.soundHint}>{t.teach.soundHint}</p>}
-        {item.type === 'kana' && !compact && <MemoryHint letter={item.jp} />}
         {item.mnemonic && (
           <p className={styles.mnemonic}>
             <Icon name="bulb" size={22} className={styles.bulb} />
@@ -344,6 +341,47 @@ export function TeachCard({
       <div className={cx(styles.foot, compact && styles.compactFoot)}>
         <Button ref={button} block onClick={onContinue}>
           {compact ? t.common.continue : t.teach.gotIt}
+        </Button>
+      </div>
+    </>
+  )
+}
+
+/** Kartu huruf atau kata baru, lalu halaman cara ingat untuk huruf yang punya. */
+export function TeachCard(props: TeachCardProps) {
+  const { item, compact = false, onContinue } = props
+  const [remembering, setRemembering] = useState(false)
+  const kana = item.type === 'kana' && !compact
+  const memory = useMemory(item.jp, kana ? 'kana' : item.type === 'kanji' ? 'kanji' : null)
+  return remembering && memory ? (
+    <RememberCard memory={memory} compact={compact} onContinue={onContinue} />
+  ) : (
+    <FactCard {...props} onContinue={memory ? () => setRemembering(true) : onContinue} />
+  )
+}
+
+interface RememberCardProps {
+  memory: Memory
+  compact: boolean
+  onContinue: () => void
+}
+
+function RememberCard({ memory, compact, onContinue }: RememberCardProps) {
+  useEnterKey(onContinue)
+  return (
+    <>
+      <div className={cx(player.body, player.patternBody, styles.kanjiBody)}>
+        <h1 className={styles.chip}>
+          <Icon name="bulb" size={14} strokeWidth={2.6} />
+          {t.teach.remember}
+        </h1>
+        <section className={cx(styles.card, styles.raisedCard)}>
+          <MemoryPicture memory={memory} />
+        </section>
+      </div>
+      <div className={cx(styles.foot, compact && styles.compactFoot)}>
+        <Button block onClick={onContinue}>
+          {t.common.continue}
         </Button>
       </div>
     </>

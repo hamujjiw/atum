@@ -1,6 +1,6 @@
 import { expect, test, type Page, type TestInfo } from './base.ts'
 import items from '../../content/items.json' with { type: 'json' }
-import { applyPreset, settled, playUntil, summaryNext } from './helpers.ts'
+import { applyPreset, passMemoryHint, settled, playUntil, summaryNext } from './helpers.ts'
 import { accountState, seedAccount, realProgressView } from './accounts.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
@@ -189,6 +189,7 @@ test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ p
   await expect(page.getByRole('button', { name: 'Oke, sudah kenal', exact: true })).toBeVisible()
   await shot('intro')
   await page.getByRole('button', { name: 'Oke, sudah kenal', exact: true }).click()
+  await passMemoryHint(page)
   await expect(page.getByRole('heading', { name: 'Tulis huruf ini', exact: true })).toBeVisible()
   await shot('L08-guided')
   await page.getByRole('button', { name: 'Lewati', exact: true }).click()

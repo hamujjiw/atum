@@ -367,7 +367,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                 </span>
               </span>
             </div>
-            <MemoryHint letter={open.kana} />
+            <MemoryHint type="kana" letter={open.kana} />
             {canWrite && (
               <>
                 <StrokeSteps letter={open.kana} kind="kana" />

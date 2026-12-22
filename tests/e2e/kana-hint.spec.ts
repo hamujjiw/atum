@@ -49,12 +49,17 @@ for (const locale of ['id', 'en'] as const) {
         state.srs.items[id] = { lvl: 2, due: 9e12, ok: 1, ng: 0, last: 1 }
       await seedAccount(page, state)
       await page.goto(`/pelajari-kana/${script}`)
-      await expect(page.getByText(label)).toBeVisible()
       await settled(page)
-      await page.screenshot({ path: info.outputPath(`kartu-${script}.png`) })
-      const next = page.getByRole('button', {
-        name: locale === 'id' ? 'Oke, sudah kenal' : 'Got it',
+      await page
+        .getByRole('button', { name: locale === 'id' ? 'Oke, sudah kenal' : 'Got it' })
+        .click()
+      await expect(page.getByRole('heading', { name: label })).toBeVisible()
+      await settled(page)
+      await page.screenshot({
+        animations: 'disabled',
+        path: info.outputPath(`kartu-${script}.png`),
       })
+      const next = page.getByRole('button', { name: locale === 'id' ? 'Lanjut' : 'Continue' })
       await expect(next).toBeInViewport({ ratio: 1 })
       for (const size of [
         { width: 375, height: 660 },
@@ -73,7 +78,7 @@ for (const locale of ['id', 'en'] as const) {
     const dialog = page.getByRole('dialog')
     await expect(dialog.getByText(label)).toBeVisible()
     await settled(page)
-    await page.screenshot({ path: info.outputPath('lembar.png') })
+    await page.screenshot({ animations: 'disabled', path: info.outputPath('lembar.png') })
     await page.keyboard.press('Escape')
     // Huruf bertitik dan gabungan memakai penjelasan bentuknya sendiri, tanpa gambar.
     await page.getByRole('button', { name: /^が/ }).click()
@@ -100,18 +105,19 @@ for (const [width, height, script] of [
     const kind = async () => {
       for (const [name, selector] of [
         ['menulis', 'svg[aria-label] path'],
-        ['kartu', '[class*="_hint_"]'],
+        ['cara ingat', 'h1:text("Cara ingat")'],
+        ['kartu', ':text("Huruf baru")'],
         ['soal', '[role="group"] button'],
       ] as const)
-        if (await page.locator(`main ${selector}, #root ${selector}`).first().isVisible())
-          return name
+        if (await page.locator(`#root ${selector}`).first().isVisible()) return name
       return ''
     }
     const button = (name: string) => page.getByRole('button', { name, exact: true })
-    for (let step = 0; step < 60 && seen.size < 3; step += 1) {
+    for (let step = 0; step < 60 && seen.size < 4; step += 1) {
       await settled(page)
       const name = await kind()
-      if (name && !seen.has(name)) await page.screenshot({ path: info.outputPath(`${name}.png`) })
+      if (name && !seen.has(name))
+        await page.screenshot({ animations: 'disabled', path: info.outputPath(`${name}.png`) })
       if (name) seen.add(name)
       const overflow = await page.evaluate(
         () => document.documentElement.scrollHeight - window.innerHeight,
@@ -131,6 +137,6 @@ for (const [width, height, script] of [
           .catch(() => {})
       await page.waitForTimeout(300)
     }
-    expect([...seen].sort()).toEqual(['kartu', 'menulis', 'soal'])
+    expect([...seen].sort()).toEqual(['cara ingat', 'kartu', 'menulis', 'soal'])
   })
 }

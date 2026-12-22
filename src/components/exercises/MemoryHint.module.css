@@ -3,7 +3,7 @@
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  padding: var(--hint-padding, var(--space-3));
+  padding: var(--space-3);
   border-radius: var(--radius-card);
   background: var(--color-done-soft);
   animation: hint-in var(--duration-slow) var(--ease-out);
@@ -28,6 +28,41 @@
 .stroke {
   stroke: var(--hint-stroke);
   stroke-width: 8;
+}
+
+.fine {
+  stroke-width: 6;
+}
+
+.neutral {
+  stroke: var(--hint-neutral);
+}
+
+.partA {
+  --part-ink: var(--color-primary-ink);
+
+  stroke: var(--hint-stroke);
+}
+
+.partB {
+  --part-ink: var(--color-streak-text);
+
+  stroke: var(--hint-second);
+}
+
+.partC {
+  --part-ink: var(--color-success-strong);
+
+  stroke: var(--hint-third);
+}
+
+.part {
+  color: var(--part-ink);
+  white-space: nowrap;
+}
+
+.part [lang='ja'] {
+  font-size: var(--jp-sm);
 }
 
 .ghost {
@@ -57,7 +92,8 @@
   line-height: var(--type-heading-leading);
 }
 
-.title b {
+.title b,
+.note b {
   color: var(--color-streak-text);
   font-weight: var(--font-weight-heavy);
 }
@@ -70,6 +106,39 @@
 
 .note [lang='ja'] {
   font-size: var(--jp-xs);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  text-align: center;
+  text-wrap: balance;
+
+  --hint-picture: 200px;
+}
+
+.page .picture {
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-card);
+}
+
+.page .title {
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.page .part [lang='ja'] {
+  font-size: var(--jp-md);
+}
+
+.page .note {
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
 }
 
 @keyframes hint-in {

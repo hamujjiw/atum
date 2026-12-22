@@ -16,6 +16,7 @@ import { sessionQuestions, stepSessions } from '../../src/domain/pawDrill'
 import { buildInterleavedCards } from '../../src/domain/pawInterleave'
 import { pawReleased } from '../../src/domain/pawMap'
 import { coursePawQuestions } from '../../src/screens/lesson/pawQuestions'
+import { settled } from './helpers'
 import { answerDrill, leaveSummary } from './pawDrill'
 
 const N3_FIRST_PAW = 97
@@ -217,6 +218,12 @@ for (const paw of only) {
               await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
               await capture('03-kanji')
               await next()
+              // Halaman cara ingat hanya ada untuk kanji yang punya petunjuk dan petunjuknya sudah termuat.
+              await settled(page)
+              if (await page.getByRole('heading', { name: 'Cara ingat' }).isVisible()) {
+                await capture('03-kanji-hint')
+                await next()
+              }
             }
           }
         }
