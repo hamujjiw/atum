@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Button, Cat, Icon } from '@/components/ui'
 import type { CatExpression } from '@/domain/mascot'
 import { useInstallPrompt, type InstallGuide } from '@/hooks/useInstallPrompt'
+import type { TourMode } from '@/domain/tabTour'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { useNativeBack } from '@/lib/nativeBack'
@@ -13,6 +14,8 @@ import styles from './AppTour.module.css'
 
 interface TourStepConfig {
   target: string | null
+  /** Akhir aria-label sasaran, untuk elemen tanpa `data-tour`. */
+  label?: () => string
   expression: CatExpression
   radius: 'pill' | 'card' | 'tab'
   kind?: 'install'
@@ -25,25 +28,33 @@ const INSTALL_TOUR_STEP: TourStepConfig = {
   kind: 'install',
 }
 
-const HOME_TOUR_STEPS: readonly TourStepConfig[] = [
-  { target: 'map', expression: 'happy', radius: 'pill' },
-  { target: 'city', expression: 'starry', radius: 'card' },
-  { target: 'buku-paw', expression: 'wink', radius: 'card' },
-  { target: 'shop', expression: 'fired', radius: 'pill' },
-  { target: 'tab-review', expression: 'starry', radius: 'tab' },
-  { target: 'tab-kana', expression: 'happy', radius: 'tab' },
-  { target: 'tab-words', expression: 'smug', radius: 'tab' },
-  { target: 'tab-profile', expression: 'love', radius: 'tab' },
-]
-
-const KANA_TOUR_STEPS: readonly TourStepConfig[] = [
-  { target: 'kana-start', expression: 'happy', radius: 'card' },
-  { target: 'shop', expression: 'wink', radius: 'pill' },
-  { target: 'tab-learn', expression: 'starry', radius: 'tab' },
-  { target: 'tab-review', expression: 'fired', radius: 'tab' },
-  { target: 'tab-words', expression: 'smug', radius: 'tab' },
-  { target: 'tab-profile', expression: 'love', radius: 'tab' },
-]
+const TOUR_STEPS: Record<TourMode, readonly TourStepConfig[]> = {
+  home: [
+    { target: 'map', expression: 'happy', radius: 'pill' },
+    { target: 'city', expression: 'starry', radius: 'card' },
+    { target: 'buku-paw', expression: 'wink', radius: 'card' },
+  ],
+  kana: [
+    { target: 'kana-start', expression: 'happy', radius: 'card' },
+    { target: 'tab-bar', expression: 'wink', radius: 'tab' },
+  ],
+  letters: [
+    { target: 'letters-tabs', label: () => t.kana.title, expression: 'happy', radius: 'tab' },
+  ],
+  review: [
+    {
+      target: 'review-tabs',
+      label: () => t.exam.segmentLabel,
+      expression: 'starry',
+      radius: 'tab',
+    },
+  ],
+  words: [{ target: 'word', expression: 'smug', radius: 'card' }],
+  profile: [
+    { target: 'profile-cat', label: () => t.profile.pet(''), expression: 'love', radius: 'card' },
+    { target: 'profile-closet', label: () => t.wardrobe.title, expression: 'smug', radius: 'pill' },
+  ],
+}
 
 interface Box {
   top: number
@@ -73,8 +84,10 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), Math.max(min, max))
 }
 
-function findVisibleTarget(target: string): HTMLElement | null {
-  const candidates = document.querySelectorAll<HTMLElement>(`[data-tour="${target}"]`)
+function findVisibleTarget({ target, label }: TourStepConfig): HTMLElement | null {
+  const candidates = document.querySelectorAll<HTMLElement>(
+    label ? `main [aria-label$="${CSS.escape(label())}"]` : `[data-tour="${target}"]`,
+  )
   for (const el of candidates) {
     const rect = el.getBoundingClientRect()
     if (rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden') {
@@ -101,7 +114,7 @@ function measureLayout(
   const cardW = cardEl?.offsetWidth || Math.min(340, vw - SAFE * 2)
   const cardH = cardEl?.offsetHeight || 210
 
-  const targetEl = step.target ? findVisibleTarget(step.target) : null
+  const targetEl = step.target ? findVisibleTarget(step) : null
   if (!targetEl || !step.target) {
     return {
       targetEl: null,
@@ -179,11 +192,13 @@ function measureLayout(
 }
 
 export interface AppTourProps {
-  mode?: 'home' | 'kana'
+  mode?: TourMode
+  /** Langkah pasang ke layar utama hanya ikut saat tur diputar ulang dari Pengaturan. */
+  withInstall?: boolean
   onClose: () => void
 }
 
-export function AppTour({ mode = 'home', onClose }: AppTourProps) {
+export function AppTour({ mode = 'home', withInstall = false, onClose }: AppTourProps) {
   const [stepIndex, setStepIndex] = useState(0)
   const [layout, setLayout] = useState<Layout | null>(null)
   const [installSheetOpen, setInstallSheetOpen] = useState(false)
@@ -199,10 +214,11 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
   const titleId = useId()
   const bodyId = useId()
 
-  const baseSteps = mode === 'kana' ? KANA_TOUR_STEPS : HOME_TOUR_STEPS
-  const baseCopy = mode === 'kana' ? t.tour.kanaSteps : t.tour.steps
-  // Tampilkan langkah pasang di akhir tur bagi semua browser yang belum terpasang; pertahankan saat prompt berjalan.
-  const showInstallStep = !appInstalled || installing
+  const baseSteps = TOUR_STEPS[mode]
+  const baseCopy = t.tour.tabs[mode]
+  const startsLearning = mode === 'home' || mode === 'kana'
+  // Pertahankan langkah pasang saat prompt berjalan, walau aplikasi sudah tercatat terpasang.
+  const showInstallStep = withInstall && (!appInstalled || installing)
   const steps = useMemo(
     () => (showInstallStep ? [...baseSteps, INSTALL_TOUR_STEP] : baseSteps),
     [baseSteps, showInstallStep],
@@ -314,7 +330,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
 
     const scrollIntoSpot = () => {
       const behavior: ScrollBehavior = reducedMotion() ? 'auto' : 'smooth'
-      const target = stepConfig.target ? findVisibleTarget(stepConfig.target) : null
+      const target = stepConfig.target ? findVisibleTarget(stepConfig) : null
       if (
         stepConfig.target === 'city' ||
         stepConfig.target === 'buku-paw' ||
@@ -322,6 +338,8 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
         stepConfig.target === 'shop'
       ) {
         if (window.scrollY > 8) window.scrollTo({ top: 0, behavior })
+      } else if (stepConfig.target === 'word') {
+        target?.scrollIntoView({ block: 'center', behavior })
       } else if (stepConfig.target === 'map' && target) {
         const zoom = pageZoom()
         const vw = viewportWidth(zoom)
@@ -345,7 +363,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
     const settleA = window.setTimeout(schedule, 220)
     const settleB = window.setTimeout(schedule, 500)
 
-    const target = stepConfig.target ? findVisibleTarget(stepConfig.target) : null
+    const target = stepConfig.target ? findVisibleTarget(stepConfig) : null
     const observer = new ResizeObserver(schedule)
     if (cardRef.current) observer.observe(cardRef.current)
     if (target) observer.observe(target)
@@ -432,14 +450,16 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
           />
         )}
 
-        <div className={styles.top}>
-          <span className={styles.counter} aria-label={t.tour.stepAria(safeIndex + 1, total)}>
-            {t.tour.stepCounter(safeIndex + 1, total)}
-          </span>
-          <button type="button" className={styles.skip} onClick={onClose}>
-            {t.tour.skip}
-          </button>
-        </div>
+        {total > 1 && (
+          <div className={styles.top}>
+            <span className={styles.counter} aria-label={t.tour.stepAria(safeIndex + 1, total)}>
+              {t.tour.stepCounter(safeIndex + 1, total)}
+            </span>
+            <button type="button" className={styles.skip} onClick={onClose}>
+              {t.tour.skip}
+            </button>
+          </div>
+        )}
 
         <div className={styles.content}>
           <div className={styles.head}>
@@ -505,7 +525,7 @@ export function AppTour({ mode = 'home', onClose }: AppTourProps) {
               </Button>
             )}
             <Button variant="primary" className={styles.actionBtn} onClick={next}>
-              {isLast ? t.tour.finish : t.tour.next}
+              {isLast ? (startsLearning ? t.tour.finish : t.tour.done) : t.tour.next}
             </Button>
           </div>
         )}

@@ -2837,6 +2837,7 @@ export const t: Strings = {
     back: 'Back',
     next: 'Next',
     finish: 'Start learning',
+    done: 'Got it',
     installStep: {
       title: 'Add to home screen',
       body: 'Open atum straight from your home screen like an app.',
@@ -2844,66 +2845,34 @@ export const t: Strings = {
       action: 'Install now',
       guideAction: 'See how to install',
     },
-    steps: [
-      {
-        title: 'Paw Trail',
-        body: 'Tap a glowing Paw to start, or visit the Cafe.',
-      },
-      {
-        title: 'City Board',
-        body: 'Tap to see your route or switch cities.',
-      },
-      {
-        title: 'Paw Books',
-        body: 'Download chapter summary PDFs with study audio.',
-      },
-      {
-        title: 'Koban Shop',
-        body: 'Earn koban as you study, then trade them for cat costumes here.',
-      },
-      {
-        title: 'Review & JLPT',
-        body: 'Practice reviews, grammar patterns, and JLPT mock exams.',
-      },
-      {
-        title: 'Characters & Kanji',
-        body: 'Learn Hiragana, Katakana, Kanji, and street signs.',
-      },
-      {
-        title: 'Word Collection',
-        body: 'All your learned words saved by city with audio.',
-      },
-      {
-        title: 'Profile & Wardrobe',
-        body: "Track JLPT progress, read letters, and change your cat's costume.",
-      },
-    ],
-    kanaSteps: [
-      {
-        title: 'Kana Gate',
-        body: 'Learn Hiragana and Katakana to unlock the city map. Already know them? Take a quick test to skip ahead.',
-      },
-      {
-        title: 'Koban Shop',
-        body: 'Earn koban as you study, then trade them for cat costumes here.',
-      },
-      {
-        title: 'City Map',
-        body: 'Your Japan city route and Paw Book PDFs unlock here after Kana.',
-      },
-      {
-        title: 'Review & JLPT',
-        body: 'Practice reviews, grammar patterns, and JLPT mock exams.',
-      },
-      {
-        title: 'Word Collection',
-        body: 'All your learned words saved by city with audio.',
-      },
-      {
-        title: 'Profile & Wardrobe',
-        body: "Track JLPT progress, read letters, and change your cat's costume.",
-      },
-    ],
+    tabs: {
+      home: [
+        { title: 'Start here', body: 'Tap the glowing Paw to learn.' },
+        { title: 'City board', body: 'See your route or switch cities here.' },
+        { title: 'Paw Books', body: 'Download a PDF summary of each chapter.' },
+      ],
+      kana: [
+        { title: 'Start with kana', body: 'Learn Hiragana and Katakana to open the city map.' },
+        { title: 'Your atum menu', body: "Open each one and I'll show you around." },
+      ],
+      letters: [
+        {
+          title: 'Three kinds of characters',
+          body: 'Pick Hiragana, Katakana, or Kanji, then tap a character.',
+        },
+      ],
+      review: [
+        {
+          title: 'Reviews, patterns, and exams',
+          body: 'Review what you forget, read patterns, or try JLPT questions.',
+        },
+      ],
+      words: [{ title: 'Words you learn', body: 'Tap a word to hear it and see an example.' }],
+      profile: [
+        { title: 'This is your cat', body: 'Tap to pet it.' },
+        { title: 'Wardrobe and Shop', body: 'Trade koban for costumes here.' },
+      ],
+    },
   },
   share: {
     button: 'Share',

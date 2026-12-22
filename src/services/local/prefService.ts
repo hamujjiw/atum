@@ -5,6 +5,10 @@ export interface DevicePrefs {
   adminAllLearned: boolean
   /** Pengumuman sekali tentang fitur kartu Bagikan sudah pernah tampil di perangkat ini. */
   shareIntroSeen: boolean
+  /** Tur tab yang sudah dilihat di perangkat ini, dipisah koma (lihat domain/tabTour). */
+  toursSeen: string
+  /** Tanggal ajakan pasang ke layar utama tampil di perangkat ini; kosong berarti belum pernah. */
+  installIntroDay: string
 }
 
 const KEY = 'atum:prefs'
@@ -13,12 +17,15 @@ const DEFAULTS: DevicePrefs = {
   reviewSegment: 'ulangan',
   adminAllLearned: true,
   shareIntroSeen: false,
+  toursSeen: '',
+  installIntroDay: '',
 }
 
 const REVIEW_SEGMENTS = new Set<DevicePrefs['reviewSegment']>(['ulangan', 'pola', 'ujian'])
 
 function validPref<K extends keyof DevicePrefs>(key: K, value: unknown): value is DevicePrefs[K] {
   if (key === 'adminAllLearned' || key === 'shareIntroSeen') return typeof value === 'boolean'
+  if (key === 'toursSeen' || key === 'installIntroDay') return typeof value === 'string'
   if (key === 'reviewSegment')
     return typeof value === 'string' && REVIEW_SEGMENTS.has(value as DevicePrefs['reviewSegment'])
   return false

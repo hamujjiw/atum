@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { BootSplash } from '@/app/BootSplash'
+import { addTour, hasTour } from '@/domain/tabTour'
+import { useDevicePref } from '@/hooks/useDevicePref'
 import { AppTour } from '@/components/app/AppTour'
 import { EventBanner } from '@/components/app/EventBanner'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
@@ -34,7 +36,7 @@ import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
 import { localeService } from '@/services/local/localeService'
-import { progressService } from '@/services'
+import { prefService, progressService } from '@/services'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -103,6 +105,7 @@ function HomeMap() {
     const list = navState?.rewards
     return list?.length && !reducedMotion() ? list : null
   })
+  const [toursSeen, setToursSeen] = useDevicePref('toursSeen')
   const [manualTour, setManualTour] = useState(() => navState?.startTour === true)
   const [justArrived] = useState(() => navState?.justArrived === true)
   const [tourDismissed, setTourDismissed] = useState(false)
@@ -146,18 +149,22 @@ function HomeMap() {
     !state.demo.admin &&
     state.demo.homeStatus === 'normal' &&
     (isBrandNewProgress || (justArrived && Object.keys(state.progress.units).length === 0))
+  // Yang mulai dari kana baru dikenalkan ke Belajar saat petanya terbuka.
+  const afterKanaTour = hasTour(toursSeen, 'kana') && !hasTour(toursSeen, 'home')
   const tourOpen =
     status === 'ready' &&
     splashDone &&
     rewards === null &&
     !tourDismissed &&
-    (manualTour || canAutoTour)
+    (manualTour || canAutoTour || afterKanaTour)
 
   const closeTour = useCallback(() => {
     setTourDismissed(true)
     setManualTour(false)
     void progressService.markTourSeen()
-  }, [])
+    // Diputar ulang dari Pengaturan: petunjuk tab lain ikut muncul lagi.
+    setToursSeen(manualTour ? 'home' : addTour(prefService.get('toursSeen'), 'home'))
+  }, [manualTour, setToursSeen])
 
   useEffect(() => {
     const current = location.state as HomeLocationState
@@ -591,7 +598,7 @@ function HomeMap() {
         onClose={() => setLoginFor(null)}
       />
       <LetterOffer ready={popupsReady} />
-      {tourOpen && <AppTour onClose={closeTour} />}
+      {tourOpen && <AppTour withInstall={manualTour} onClose={closeTour} />}
       {toast}
       {rewards && (
         <RewardFly rewards={rewards} streak={stats.streak} onDone={() => setRewards(null)} />

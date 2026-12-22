@@ -189,13 +189,13 @@ export function WordBoard() {
         <>
           <TabHost tab="kata" lines={[t.hosts.words(collected)]} />
 
-          {shown.map((section) => {
+          {shown.map((section, sectionIndex) => {
             const title = section.title ? section.title[localeService.locale] : t.paw01.title
             return (
               <section key={section.pawId} className={styles.section}>
                 <h2 className={page.sectionLabel}>{t.words.section(section.number, title)}</h2>
                 <div className={styles.grid}>
-                  {section.words.map((word) => {
+                  {section.words.map((word, wordIndex) => {
                     const item = record(word.id)
                     const level = item?.lvl ?? 0
                     const emoji = wordItem(word).emoji
@@ -204,6 +204,7 @@ export function WordBoard() {
                       <button
                         key={word.id}
                         type="button"
+                        data-tour={sectionIndex + wordIndex === 0 ? 'word' : undefined}
                         className={cx(
                           styles.cell,
                           !item && styles.cellNew,

@@ -133,7 +133,7 @@ export function NavItems({
 
 export function TabBar() {
   return (
-    <nav className={styles.tabbar} aria-label={t.nav.label}>
+    <nav className={styles.tabbar} aria-label={t.nav.label} data-tour="tab-bar">
       <NavItems itemClass={styles.tab} activeClass={styles.tabActive} showLabels={false} />
     </nav>
   )
