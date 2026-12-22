@@ -20,7 +20,11 @@ import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
-import { completedFeedLesson } from '@/domain/feedAtum'
+import {
+  completedFeedLesson,
+  learnedKanaRowCount,
+  scheduleRecurringFeedPrompt,
+} from '@/domain/feedAtum'
 import { awardEventTasks, recordDailyTasks, type EventTaskId } from '@/domain/seasonalEvent'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { MATCH_PAIRS } from '@/domain/matchPairs'
@@ -169,6 +173,8 @@ interface Activity {
   lessons: number
   /** Sesi pelajaran yang benar-benar dimainkan, bukan kredit target harian dari tes. */
   lessonSession?: boolean
+  /** Sesi belajar Kana (setelah minimal 3 baris dipelajari) yang ikut jadwal ulang Feed Atum 12 jam. */
+  recurringFeed?: boolean
   reviews: number
   newItemIds: string[]
   extraBadges?: BadgeId[]
@@ -245,7 +251,14 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
               ),
             },
           }
-        : {}),
+        : activity.recurringFeed && state.auth.status !== 'signedOut'
+          ? {
+              settings: {
+                ...user.settings,
+                feedPrompt: scheduleRecurringFeedPrompt(user.settings.feedPrompt, now),
+              },
+            }
+          : {}),
       ...(nextCloset === closetNow && user.closet ? {} : { closet: nextCloset }),
     },
     srs: { ...state.srs, items: srsItems },
@@ -406,16 +419,32 @@ export const progressService: ProgressService = {
     }
     const prepared = kanaPassed(result.progress) ? completeKanaPreparation(next, now) : next
     let finalState = prepared
+    const kanaFeedEligible =
+      wasPawOpen || kanaPassed(result.progress) || learnedKanaRowCount(prepared) >= 3
     if (newlyPassed && prepared.user) {
       finalState = applyActivity(
         prepared,
-        { xp: 0, lessons: 1, reviews: 0, newItemIds: [], eventTasks: ['sesi'] },
+        {
+          xp: 0,
+          lessons: 1,
+          reviews: 0,
+          newItemIds: [],
+          eventTasks: ['sesi'],
+          recurringFeed: kanaFeedEligible,
+        },
         now,
       ).nextState
     } else if (kanaPracticeReview && prepared.user) {
       finalState = applyActivity(
         prepared,
-        { xp: 0, lessons: 0, reviews: answers.length, newItemIds: [], eventTasks: ['ulangan'] },
+        {
+          xp: 0,
+          lessons: 0,
+          reviews: answers.length,
+          newItemIds: [],
+          eventTasks: ['ulangan'],
+          recurringFeed: kanaFeedEligible,
+        },
         now,
       ).nextState
     }
@@ -439,7 +468,14 @@ export const progressService: ProgressService = {
       if (!nextBase.user) return nextBase
       return applyActivity(
         nextBase,
-        { xp: 0, lessons: 1, reviews: 0, newItemIds: [], eventTasks: ['sesi'] },
+        {
+          xp: 0,
+          lessons: 1,
+          reviews: 0,
+          newItemIds: [],
+          eventTasks: ['sesi'],
+          recurringFeed: kanaPassed(nextBase.progress.kana) || learnedKanaRowCount(nextBase) >= 3,
+        },
         now,
       ).nextState
     })
@@ -816,8 +852,17 @@ export const progressService: ProgressService = {
       result.newItemIds.length === 0 &&
       result.perfect &&
       result.answers.length >= REVIEW_DUE_FOR_KOBAN
+    const nextWithSrs = { ...state, srs: { ...state.srs, items, kanji } }
+    const isKanjiScript =
+      result.script === 'kanji' ||
+      (result.script === undefined &&
+        (result.newItemIds.some((id) => id.startsWith('kanji:') || isKanjiWordId(id)) ||
+          result.answers.some((answer) =>
+            answer.itemIds.some((id) => id.startsWith('kanji:') || isKanjiWordId(id)),
+          )))
+    const kanaFeedEligible = !isKanjiScript && (wasPawOpen || learnedKanaRowCount(nextWithSrs) >= 3)
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, items, kanji } },
+      nextWithSrs,
       {
         xp: lessonXp(result.perfect),
         lessons: 1,
@@ -829,6 +874,7 @@ export const progressService: ProgressService = {
           ? [{ key: `huruf:${[...result.newItemIds].sort()[0]}`, amount: KOBAN.huruf, daily: true }]
           : [],
         eventTasks: result.newItemIds.length ? ['sesi'] : kanaPracticeReview ? ['ulangan'] : [],
+        recurringFeed: kanaFeedEligible,
       },
       now,
     )

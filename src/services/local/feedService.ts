@@ -76,4 +76,10 @@ export const feedService = {
     }))
     return true
   },
+
+  /** True bila ajakan Feed Atum baru saja tampil dalam jeda 12 jam terakhir, supaya popup lain tidak menumpuk. */
+  recentFeedPrompt(now = Date.now()): boolean {
+    const feedShown = store.getState().user?.settings.feedPrompt?.lastShownAt
+    return Boolean(feedShown && now - feedShown < FEED_GAP)
+  },
 }

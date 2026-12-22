@@ -6,7 +6,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
 import { useSplashDone } from '@/hooks/useSplashDone'
-import { prefService } from '@/services'
+import { feedService, prefService } from '@/services'
 import { t } from '@/strings'
 
 const ShareProgressSheet = lazy(() =>
@@ -47,7 +47,7 @@ function ShareIntroInvitation() {
 
   useQuietPrompt(
     !open && !sheetOpen,
-    () => !prefService.get('shareIntroSeen'),
+    () => !prefService.get('shareIntroSeen') && !feedService.recentFeedPrompt(),
     () => setOpen(true),
     [],
   )

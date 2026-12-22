@@ -872,3 +872,124 @@ test('Feed artwork: matte medallion, classic 2D Atum, and tap-to-pet respect red
   await expect(art).not.toHaveAttribute('data-pat')
   await expect(art.locator('[data-feed-pat-hearts]')).toHaveCount(0)
 })
+
+test('Kana recurring: rows 1-2 stay quiet, row 3+ follows 12h recurring cadence on Kana sessions', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const row2Ids = kanaJson.hira.gojuon[1]!.flatMap((cell) => (cell ? [cell.id] : []))
+  const row7Ids = kanaJson.hira.gojuon[6]!.flatMap((cell) => (cell ? [cell.id] : []))
+
+  // Baris ke-2: masih di bawah 3 baris, tidak memicu jadwal berulang.
+  await seedAccount(page, kanaGuest(1))
+  await page.goto('/pelajari-kana/hira')
+  await page.evaluate(async (ids) => {
+    const path = '/src/services/index.ts'
+    const { progressService } = await import(/* @vite-ignore */ path)
+    await progressService.completeKanaSession({ newItemIds: ids, answers: [], perfect: true })
+  }, row2Ids)
+  await page.goto('/kana')
+  await page.waitForTimeout(1200)
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt,
+    ),
+  ).toBeUndefined()
+
+  // Baris ke-7 dalam jeda 12 jam: dilewati.
+  const withinCooldown = kanaGuest(6)
+  withinCooldown.user!.settings.feedPrompt = {
+    handled: ['kana-three', 'kana-six'],
+    lastShownAt: Date.now() - 2 * 60 * 60 * 1000,
+  }
+  await page.evaluate((state) => {
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  }, withinCooldown)
+  await page.goto('/pelajari-kana/hira')
+  await page.evaluate(async (ids) => {
+    const path = '/src/services/index.ts'
+    const { progressService } = await import(/* @vite-ignore */ path)
+    await progressService.completeKanaSession({ newItemIds: ids, answers: [], perfect: true })
+  }, row7Ids)
+  await page.goto('/kana')
+  await page.waitForTimeout(1200)
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
+
+  // Baris ke-7 sesudah 12 jam penuh: dijadwalkan lagi dan tampil saat kembali ke /kana.
+  const pastCooldown = kanaGuest(6)
+  pastCooldown.user!.settings.feedPrompt = {
+    handled: ['kana-three', 'kana-six'],
+    lastShownAt: Date.now() - 13 * 60 * 60 * 1000,
+  }
+  await page.evaluate((state) => {
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  }, pastCooldown)
+  await page.goto('/pelajari-kana/hira')
+  await page.evaluate(async (ids) => {
+    const path = '/src/services/index.ts'
+    const { progressService } = await import(/* @vite-ignore */ path)
+    await progressService.completeKanaSession({ newItemIds: ids, answers: [], perfect: true })
+  }, row7Ids)
+  const savedAfter = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt,
+  )
+  expect(savedAfter.pendingAt).toBeGreaterThan(0)
+  expect(savedAfter.firstLessonDone).toBeUndefined()
+  await page.goto('/kana')
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
+
+  // Latihan Kanji sesudah lulus Kana tidak memicu jadwal berulang khusus Kana.
+  const kanjiUser = accountState('new')
+  kanjiUser.auth = { status: 'linked', provider: 'email' }
+  kanjiUser.user!.settings.feedPrompt = {
+    handled: ['kana-passed'],
+    lastShownAt: Date.now() - 13 * 60 * 60 * 1000,
+  }
+  await page.evaluate((state) => {
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  }, kanjiUser)
+  await page.goto('/pelajari-kana/kanji')
+  await page.evaluate(async () => {
+    const path = '/src/services/index.ts'
+    const { progressService } = await import(/* @vite-ignore */ path)
+    await progressService.completeKanaSession({
+      script: 'kanji',
+      newItemIds: [],
+      answers: [{ itemIds: ['kanji:日'], correct: true }],
+      perfect: true,
+    })
+  })
+  const afterKanji = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt,
+  )
+  expect(afterKanji.pendingAt).toBeUndefined()
+  await page.goto('/kana')
+  await page.waitForTimeout(1200)
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
+})
+
+test.describe('FeedPrompt dan ShareIntroPrompt tidak bertumpuk beruntun', () => {
+  test.use({ shareIntroSeen: false })
+
+  test('menutup FeedPrompt tidak langsung memunculkan pengumuman Bagikan 1 detik kemudian', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const now = Date.now()
+    const state = accountState('new', now)
+    state.auth = { status: 'linked', provider: 'email' }
+    state.user!.settings.feedPrompt = { handled: ['first-lesson'], pendingAt: now - 5000 }
+    await seedAccount(page, state)
+
+    await page.goto('/profil')
+    const feedDialog = page.getByRole('dialog', { name: promptTitle })
+    await expect(feedDialog).toBeVisible()
+    await feedDialog.getByRole('button', { name: 'Nanti aja', exact: true }).click()
+    await expect(feedDialog).toBeHidden()
+
+    await page.waitForTimeout(1500)
+    await expect(page.getByRole('dialog', { name: 'Sekarang bisa bagikan!' })).toHaveCount(0)
+    expect(await page.evaluate(() => localStorage.getItem('atum:prefs'))).toBeNull()
+  })
+})
