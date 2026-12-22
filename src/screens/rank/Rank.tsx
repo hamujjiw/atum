@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { BottomSheet, Button, Cat, Icon, IconButton } from '@/components/ui'
+import { BottomSheet, Button, Cat, Icon } from '@/components/ui'
 import { KobanIcon } from '@/components/app/KobanIcon'
+import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import page from '@/components/app/Page.module.css'
 import { KOBAN } from '@/domain/closet'
 import { localDate } from '@/domain/dates'
@@ -70,14 +71,24 @@ const Prize = ({ koban, size = 20 }: { koban: number; size?: number }) => (
   </span>
 )
 
-function Board({ board }: { board: RankBoard }) {
+function Board({
+  board,
+  done,
+  onRewards,
+  onName,
+}: {
+  board: RankBoard
+  done: number
+  onRewards: () => void
+  onName: () => void
+}) {
   const rows = rankRows(board, useAppState().user?.history ?? {})
   const top = rows.filter((row) => row.xp > 0).slice(0, 3)
   const rest = rows.slice(top.length)
   return (
     <>
       {top.length > 0 && (
-        <ol className={styles.podium} data-tour="rank-podium">
+        <ol className={cx(styles.gold, styles.podium)} data-tour="rank-podium">
           {top.map((row, index) => (
             <li key={index} data-place={index + 1}>
               <span className={styles.medal}>
@@ -94,8 +105,28 @@ function Board({ board }: { board: RankBoard }) {
           ))}
         </ol>
       )}
+      <button
+        type="button"
+        className={cx(page.card, styles.goal)}
+        data-tour="rank-goal"
+        onClick={onRewards}
+      >
+        <span className={styles.goalText}>
+          <strong>{t.rank.goal}</strong>
+          <span className={styles.dots} role="img" aria-label={t.rank.days(done, GOAL_DAYS)}>
+            {Array.from({ length: GOAL_DAYS }, (_, index) => (
+              <i key={index} data-on={index < done || undefined} />
+            ))}
+          </span>
+        </span>
+        <Prize koban={KOBAN.minggu} />
+      </button>
+      <DrillGrid>
+        <DrillTile icon="trophy" title={t.rank.rewards} onClick={onRewards} />
+        <DrillTile icon="pencil" title={t.rank.editName} onClick={onName} />
+      </DrillGrid>
       {rest.length > 0 && (
-        <ol className={styles.list} aria-label={t.rank.list}>
+        <ol className={cx(page.list, styles.list)} aria-label={t.rank.list}>
           {rest.map((row, index) => (
             <li key={index} data-me={row.me || undefined}>
               <b className={styles.place} aria-label={t.rank.place(row.place)}>
@@ -120,6 +151,37 @@ function Board({ board }: { board: RankBoard }) {
         </ol>
       )}
     </>
+  )
+}
+
+const HOW_ICONS = ['bolt', 'user', 'clock'] as const
+
+function HowTo() {
+  return (
+    <ul className={styles.how}>
+      {t.rank.how.map((line, index) => (
+        <li key={line}>
+          <Icon name={HOW_ICONS[index] ?? 'info'} size={18} />
+          {line}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function PrizeCard() {
+  return (
+    <div className={styles.gold}>
+      <h2>{t.rank.prizeTitle}</h2>
+      <ul className={styles.tiles}>
+        {t.rank.prizePlaces.map((place, index) => (
+          <li key={place}>
+            <Prize koban={Number(t.rank.rewardRows[index]?.[1])} />
+            <span>{place}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -184,45 +246,20 @@ export function Rank() {
   }
 
   return (
-    <section className={cx(page.page, styles.page)}>
+    <section className={page.page}>
       <header className={styles.head}>
-        <h1>{t.rank.title}</h1>
+        <h1 className={page.title}>{t.rank.title}</h1>
         {board?.name && (
-          <span className={styles.left}>
-            <Icon name="clock" size={16} />
+          <p className={page.small}>
             {t.rank.left(Math.max(1, Math.ceil((board.endsAt - now) / 86_400_000)))}
-            <IconButton
-              icon="pencil"
-              label={t.rank.editName}
-              onClick={() => {
-                setLeaveFailed(false)
-                setSheet('name')
-              }}
-            />
-          </span>
+          </p>
         )}
       </header>
-      <button
-        type="button"
-        className={styles.goal}
-        data-tour="rank-goal"
-        onClick={() => setSheet('rewards')}
-      >
-        <span className={styles.goalText}>
-          <strong>{t.rank.goal}</strong>
-          <span className={styles.dots} role="img" aria-label={t.rank.days(done, GOAL_DAYS)}>
-            {Array.from({ length: GOAL_DAYS }, (_, index) => (
-              <i key={index} data-on={index < done || undefined} />
-            ))}
-          </span>
-        </span>
-        <Prize koban={KOBAN.minggu} size={22} />
-      </button>
 
       {guest || (board && !board.name) ? (
         <div className={styles.join}>
-          <Cat mood="happy" size={96} label="" />
-          <p>{t.rank.joinBody}</p>
+          <PrizeCard />
+          <HowTo />
           {guest ? (
             <Button block onClick={() => navigate('/masuk?mode=daftar&dari=%2Fperingkat')}>
               {t.rank.signIn}
@@ -239,7 +276,15 @@ export function Rank() {
       ) : board?.hidden ? (
         <p className={styles.message}>{t.rank.hidden}</p>
       ) : board ? (
-        <Board board={board} />
+        <Board
+          board={board}
+          done={done}
+          onRewards={() => setSheet('rewards')}
+          onName={() => {
+            setLeaveFailed(false)
+            setSheet('name')
+          }}
+        />
       ) : loaded.status === 'failed' ? (
         <div className={styles.join} role="alert">
           <p>{t.rank.failed}</p>
@@ -258,6 +303,7 @@ export function Rank() {
         onClose={() => setSheet(null)}
         title={t.rank.sheetTitle}
       >
+        {board?.name && <HowTo />}
         <ul className={styles.rewards}>
           {t.rank.rewardRows.map(([label, koban]) => (
             <li key={label}>

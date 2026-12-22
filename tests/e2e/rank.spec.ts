@@ -137,13 +137,17 @@ test.describe('dengan akun', () => {
       const copy =
         lang === 'id'
           ? {
-              label: 'Nama di Peringkat',
-              join: 'Ikut Peringkat',
+              label: 'Nama pembalap',
+              join: 'Ikut balapan',
+              how: 'Mulai lagi dari nol tiap Senin.',
+              first: 'Juara 1',
               bad: /nggak bisa dipakai/,
             }
           : {
-              label: 'Your ranking name',
-              join: 'Join the ranking',
+              label: 'Your racer name',
+              join: 'Join the race',
+              how: 'It starts from zero every Monday.',
+              first: '1st',
               bad: /can't be used/,
             }
       const { calls } = await open(
@@ -164,6 +168,14 @@ test.describe('dengan akun', () => {
         page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1)
       await page.screenshot({ path: testInfo.outputPath(`nama-${lang}.png`) })
       expect(await fits()).toBe(true)
+      // Cara main dan hadiah juara terbaca sebelum ikut, juga di HP terkecil.
+      await expect(page.getByText(copy.how)).toBeVisible()
+      await expect(page.getByText(copy.first, { exact: true })).toBeVisible()
+      await page.setViewportSize({ width: 360, height: 640 })
+      expect(await fits()).toBe(true)
+      await expectNoHorizontalScroll(page)
+      await page.screenshot({ path: testInfo.outputPath(`nama-kecil-${lang}.png`) })
+      await page.setViewportSize({ width: 375, height: 660 })
       await input.fill('kasar')
       await page.getByRole('button', { name: copy.join }).click()
       await expect(page.getByText(copy.bad)).toBeVisible()
@@ -177,8 +189,18 @@ test.describe('dengan akun', () => {
       // XP hari ini di perangkat (120) tampil walau server masih 0.
       await expect(page.locator('li[data-place="3"]')).toContainText('120 XP')
       await expectNoHorizontalScroll(page)
+      // Judul dan bar statistik di posisi yang sama dengan tab lain.
+      const titleTop = () =>
+        page
+          .locator('h1')
+          .last()
+          .evaluate((node) => Math.round(node.getBoundingClientRect().top))
+      const top = await titleTop()
       await page.waitForTimeout(400)
       await page.screenshot({ path: testInfo.outputPath(`papan-${lang}.png`) })
+      await page.locator('nav [data-tab="review"]:visible').click()
+      await expect(page).toHaveURL(/ulangan/)
+      expect(await titleTop()).toBe(top)
     })
 
   test('hadiah minggu lalu masuk sekali, dan berhenti ikut mengosongkan papan', async ({
@@ -187,7 +209,7 @@ test.describe('dengan akun', () => {
     const prizes = [{ week: '2026-01-05', place: 2, koban: 25 }]
     const { calls } = await open(page, () => ({ body: board({ prizes }) }))
     const popup = page.locator('dialog[open]')
-    await expect(popup).toContainText('Peringkat 2')
+    await expect(popup).toContainText('Juara 2')
     await popup.getByRole('button', { name: 'Asyik!' }).click()
     await expect(popup).toHaveCount(0)
     const before = await closet(page)
@@ -199,7 +221,7 @@ test.describe('dengan akun', () => {
 
     await page.getByRole('button', { name: 'Ubah nama' }).click()
     await popup.getByRole('button', { name: 'Berhenti ikut' }).click()
-    await expect(page.getByRole('button', { name: 'Ikut Peringkat' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Ikut balapan' })).toBeVisible()
     await expect(page.getByText('Dimas')).toHaveCount(0)
     expect(calls.at(-1)?.rpc).toBe('rank_leave')
   })
@@ -247,7 +269,7 @@ test.describe('dengan akun', () => {
     await open(page, () =>
       down ? { status: 404, body: { code: 'PGRST202', message: 'x' } } : { body: board() },
     )
-    await expect(page.getByText('Peringkat belum bisa dimuat.')).toBeVisible()
+    await expect(page.getByText('Balapan belum bisa dimuat.')).toBeVisible()
     down = false
     await page.getByRole('button', { name: 'Coba lagi' }).click()
     await expect(page.getByText('Dimas')).toBeVisible()

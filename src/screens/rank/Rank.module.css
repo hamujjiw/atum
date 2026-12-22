@@ -1,21 +1,58 @@
-.page {
-  gap: var(--space-4);
+.head {
+  display: grid;
+  gap: 2px;
+  text-align: center;
 }
 
-.head {
-  display: flex;
+.goal {
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  color: var(--color-text);
+  text-align: left;
 }
 
-.head h1 {
-  font-size: var(--type-title);
-  font-weight: var(--type-title-weight);
-  line-height: var(--type-title-leading);
+/* Kartu emas dan sel di dalamnya mengikuti kartu tingkat di Profil. */
+.gold {
+  width: 100%;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border: 2px solid var(--color-done-border);
+  border-radius: var(--radius-card);
+  background: var(--color-done-soft);
+  box-shadow: 0 3px 0 var(--color-done-border);
 }
 
-.left,
+.gold h2 {
+  margin-bottom: var(--space-2);
+  color: var(--color-done-strong);
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.tiles li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-cell);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  color: var(--color-text-2);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
 .tag,
 .prize {
   display: inline-flex;
@@ -23,27 +60,6 @@
   align-items: center;
   gap: 4px;
   font-weight: var(--font-weight-strong);
-}
-
-.left {
-  color: var(--color-text-muted);
-  font-size: var(--type-caption);
-  line-height: var(--type-caption-leading);
-}
-
-.goal {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 60px;
-  padding: var(--space-3) var(--space-4);
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: 0 2px 0 var(--color-border);
-  color: var(--color-text);
-  text-align: left;
 }
 
 .goalText {
@@ -77,10 +93,8 @@
 }
 
 .podium,
-.list,
 .rewards {
   margin: 0;
-  padding: 0;
   list-style: none;
 }
 
@@ -182,29 +196,6 @@
   display: grid;
   flex: none;
   place-items: center;
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-1) 0;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  box-shadow: 0 2px 0 var(--color-border);
-  overflow: hidden;
-}
-
-.list li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 60px;
-  padding: 6px var(--space-4) 6px var(--space-3);
-}
-
-.list li + li {
-  border-top: 1px solid var(--color-border);
 }
 
 .list li[data-me] {
@@ -346,4 +337,33 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
+}
+
+.how {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  text-align: left;
+}
+
+.how li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.how svg {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.gold .tag[data-plan='maneki'] {
+  background: var(--color-surface);
+}
+
+.how + .rewards {
+  margin-top: var(--space-2);
 }

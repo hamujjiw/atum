@@ -21,7 +21,7 @@ export function RankSection() {
   if (error && !data)
     return (
       <AdminErrorBanner
-        title="Gagal memuat peringkat."
+        title="Gagal memuat balapan."
         errorCode={errorCode}
         errorMessage={errorMessage}
         retrying={loading}
@@ -31,7 +31,7 @@ export function RankSection() {
   if (!data)
     return (
       <div className={styles.state} role="status">
-        Memuat peringkat...
+        Memuat balapan...
       </div>
     )
 
@@ -103,7 +103,7 @@ export function RankSection() {
     <>
       <KpiGrid
         items={[
-          { label: 'Ikut Peringkat', value: fmtNum(data.players), featured: true },
+          { label: 'Ikut balapan', value: fmtNum(data.players), featured: true },
           { label: 'Grup minggu ini', value: fmtNum(data.groups), icon: 'crown', tone: 'accent' },
           { label: 'Disembunyikan', value: fmtNum(data.hidden), icon: 'lock', tone: 'danger' },
         ]}
