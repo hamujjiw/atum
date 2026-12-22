@@ -22,7 +22,7 @@ import {
 } from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
-import { useKeyboardInset } from '@/hooks/useKeyboardInset'
+import { typeTitleRole, useKeyboardInset } from '@/hooks/useKeyboardInset'
 import { itemsById, kanaTexts } from '@/services/local/contentService'
 import { collect } from './sweepData'
 import { t } from '@/strings'
@@ -32,6 +32,7 @@ import { t } from '@/strings'
  * lembar umpan balik), dipakai untuk tangkapan layar tata letak. Parameter: `q` (teks yang dimuat soal), `type`,
  * `n` (urutan kecocokan), `state` (idle, half, picked, right, wrong), `romaji=0`, `theme=dark`. Soal isian buatan
  * sendiri: `type=L09&before=…&fill=jawaban&after=…&wrong=pengecoh` (wrong boleh berulang) dan `prompt` (arti); soal
+ * ketik Paw: `type=L07&say=jawaban&instruction=soalnya` (dan `speaker`); soal
  * susun buatan sendiri: `type=L06&tokens=a|b|c&wrong=pengecoh`.
  */
 const noop = () => undefined
@@ -60,6 +61,8 @@ export function QuestionShot() {
                 id: 'say',
                 type: 'L07',
                 prompt: { id: params.get('prompt') ?? 'Saya adalah guru.' },
+                instruction: params.get('instruction') ?? undefined,
+                speakerLine: params.get('speaker') ?? undefined,
                 accept: [say],
                 items: params.getAll('item'),
               } as TypeQuestion)
@@ -180,7 +183,7 @@ export function QuestionShot() {
               playerStyles.reviewing,
           )}
           data-shot={entry.key}
-          data-keyboard={keyboardInset > 0 ? '' : undefined}
+          data-keyboard={keyboardInset > 0 ? typeTitleRole(question) : undefined}
           style={
             keyboardInset > 0
               ? ({ '--keyboard-inset': `${keyboardInset}px` } as CSSProperties)

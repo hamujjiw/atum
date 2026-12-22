@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react'
+import type { Question } from '@/domain/content'
 
 /** Keyboard layar dianggap terbuka kalau menutup lebih dari ini (bar alamat browser saja lebih pendek). */
 const MIN_KEYBOARD = 120
+
+/**
+ * Isi `data-keyboard`: judul soal ketik Paw adalah soalnya sendiri (`task`, tetap tampil di atas keyboard), sedangkan
+ * judul soal lain hanya perintah umum yang boleh disembunyikan.
+ */
+export const typeTitleRole = (question: Question | undefined): 'task' | 'label' =>
+  question?.type === 'L07' && question.instruction ? 'task' : 'label'
 
 /**
  * Tinggi keyboard layar yang menutupi halaman (px), 0 kalau tertutup atau `active` mati. iOS tidak mengecilkan

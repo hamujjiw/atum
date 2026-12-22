@@ -924,13 +924,34 @@
 
 /*
  * Judul dan petunjuk cara mengetik sudah terbaca sebelum keyboard dibuka; ruang sempit di atas keyboard dipakai
- * untuk soal, kolom ketik, pratinjau kana, dan tombol. Judul tetap dibacakan pembaca layar.
+ * untuk soal, kolom ketik, pratinjau kana, dan tombol. Judul tetap dibacakan pembaca layar. Di soal ketik Paw judulnya
+ * adalah soalnya sendiri (`task`), jadi tetap tampil dan hanya dikecilkan.
  */
 .screen[data-keyboard] [class*='typeHint'] {
   display: none;
 }
 
-.screen[data-keyboard] > .body h1 {
+.screen[data-keyboard='task'] > .body h1 {
+  font-size: var(--type-body);
+  line-height: var(--type-body-leading);
+}
+
+.screen[data-keyboard='task'] > .top {
+  height: 44px;
+}
+
+.screen[data-keyboard='task'] > .body {
+  --exercise-prompt-gap: var(--space-1);
+
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+}
+
+.screen[data-keyboard='task'] [class*='typeInput'] {
+  height: 48px;
+}
+
+.screen[data-keyboard='label'] > .body h1 {
   position: absolute;
   width: 1px;
   height: 1px;
