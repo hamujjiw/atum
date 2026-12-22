@@ -36,6 +36,7 @@ export function SheetMessage({ lead, note }: { lead: ReactNode; note?: ReactNode
   )
 }
 
+/** Popup di tengah layar dengan isi yang bisa digulir dan tombol di kakinya. Namanya dari bentuk lama yang naik dari bawah. */
 export function BottomSheet({
   open,
   onClose,
@@ -55,7 +56,6 @@ export function BottomSheet({
       aria-labelledby={title ? titleId : undefined}
       aria-label={!title ? (ariaLabel ?? t.app.name) : undefined}
     >
-      <div className={styles.handle} aria-hidden="true" />
       {(title || onClose) && (
         <header className={cx(styles.header, !title && styles.headerBare)}>
           {title && (
