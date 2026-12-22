@@ -82,7 +82,6 @@ _RUN_MEANINGS = {
     '午前十時': {'id': 'jam sepuluh pagi', 'en': 'ten in the morning'},
     '午後五時': {'id': 'jam lima sore', 'en': 'five in the afternoon'},
     '午後八時': {'id': 'jam delapan malam', 'en': 'eight in the evening'},
-    '毎日二輪車': {'id': 'sepeda motor setiap hari', 'en': 'two-wheeled vehicle every day'},
 }
 
 
@@ -154,6 +153,10 @@ def display(entry, number, extra=()):
     return chosen
 
 
+# Rangkaian yang tetap dibaca per kata: 毎日 dan 二輪車 dua kata terpisah, walau 二 di tengahnya angka.
+_RUN_SPLIT = {'毎日二輪車'}
+
+
 def register_run(run):
     """Slot berurutan tanpa teks di antaranya (三 + 月) dibaca sebagai satu kata: 三月 さんがつ, bukan 月 つき."""
     shown = ''.join(display for display, _, _ in run)
@@ -161,7 +164,7 @@ def register_run(run):
     # Hanya rangkaian tanpa kana (三月, 二十日): bacaannya bisa berubah saat digabung. Rangkaian berkana (青いシャツ)
     # sudah terbaca benar per kata dan tidak perlu entri glosarium (atau klip) sendiri.
     ambiguous = any(display in DEFAULT_READING for display, _, _ in run)
-    if len(run) < 2 or shown == kana or re.search(r'[ぁ-ゟ゠-ヿ]', shown) or not (
+    if len(run) < 2 or shown == kana or shown in _RUN_SPLIT or re.search(r'[ぁ-ゟ゠-ヿ]', shown) or not (
             ambiguous or re.search(r'[0-9一二三四五六七八九十百千万何]', shown)):
         return
     meaning = _RUN_MEANINGS.get(shown) or {

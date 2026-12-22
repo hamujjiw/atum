@@ -17,7 +17,9 @@ if GENERATOR_DIR not in sys.path:
 
 import paw36  # noqa: E402, F401  daftarkan kata Paw 01–36 ke pawkit.KNOWN (read-only)
 import pawkit  # noqa: E402
-from ejaan import KANA_OF, carrier_spellings, display, register_carriers, register_context, register_run  # noqa: E402
+from ejaan import (  # noqa: E402
+    KANA_OF, KANJI_RE, carrier_spellings, display, level_kanji, register_carriers, register_context, register_run,
+)
 from pawkit import hira, match, step, text, understand, word  # noqa: E402
 
 # Kunci kata dasar Paw 01–18 yang sudah dikenal (salinan baca-saja).
@@ -88,7 +90,13 @@ class N4Paw:
     def _parts(self, template):
         for m in _TOKEN.finditer(template):
             token = m.group(0)
-            if m.group(1):
+            if m.group(1) and ':' in m.group(1):
+                # {始まりました:はじまりました}: bentuk tanpa butir sendiri, ditulis kanji dan dibaca kana ini. Kanjinya harus
+                # kanji kurikulum (G45), supaya kanji yang sudah diajarkan tidak kembali ditulis kana.
+                shown, kana = m.group(1).split(':')
+                assert set(KANJI_RE.findall(shown)) <= level_kanji(), (self.id, m.group(1))
+                yield 'ruby', (shown, kana)
+            elif m.group(1):
                 yield 'slot', m.group(1).split('|')
             elif token in '[]':
                 yield token, None
@@ -118,6 +126,8 @@ class N4Paw:
                 run.append((shown, entry['jp'], entry))
                 out += shown
             elif depth == 0:
+                if kind == 'ruby':
+                    value = value[1] if kana else value[0]
                 if run:
                     register_context(run[-1][0], run[-1][1], run[-1][2], value)
                 register_run(run)
@@ -134,6 +144,8 @@ class N4Paw:
                 out += '(?:'
             elif kind == ']':
                 out += ')?'
+            elif kind == 'ruby':
+                out += '(?:' + '|'.join(_js_escape(hira(v)) for v in value) + ')'
             elif kind == 'text':
                 out += _js_escape(re.sub(r'[、,。.!！？?\s]', '', hira(value)))
             else:
