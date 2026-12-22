@@ -180,6 +180,12 @@ const routes: RouteObject[] = [
                 ],
                 bucketsForLevel('N3', 'kotoba-n3'),
               ),
+              {
+                path: 'peringkat',
+                lazy: async () => ({
+                  Component: (await import('@/screens/rank/Rank')).Rank,
+                }),
+              },
               { path: 'profil', element: <Profile /> },
               { path: 'pengaturan', element: <Settings /> },
               {

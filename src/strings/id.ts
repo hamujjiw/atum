@@ -170,7 +170,48 @@ export const t = {
     review: 'Ulangan',
     kana: 'Huruf',
     words: 'Kata',
+    rank: 'Peringkat',
     profile: 'Profil',
+  },
+
+  rank: {
+    title: 'Peringkat',
+    left: (days: number) => `${days} hari lagi`,
+    you: 'Kamu',
+    xp: (xp: number) => `${formatNumber(xp)} XP`,
+    place: (place: number) => `Peringkat ${place}`,
+    goal: 'Capai target 5 hari minggu ini',
+    days: (done: number, total: number) => `${done} dari ${total} hari`,
+    rewards: 'Hadiah',
+    sheetTitle: 'Hadiah minggu ini',
+    rewardRows: [
+      ['Capai target 5 hari', 20],
+      ['Peringkat 4 sampai 10', 10],
+      ['Peringkat 2 dan 3', 25],
+      ['Peringkat 1', 40],
+    ] as readonly (readonly [string, number])[],
+    sheetNote:
+      'Hadiahnya dijumlahkan. Hadiah peringkat cair hari Senin kalau ada minimal 5 orang yang belajar.',
+    champion: 'Juara minggu lalu',
+    tags: { maneki: 'Maneki', pass: 'Sakura' },
+    list: 'Daftar peringkat',
+    kana: 'Kana',
+    loading: 'Memuat peringkat...',
+    failed: 'Peringkat belum bisa dimuat.',
+    retry: 'Coba lagi',
+    joinBody: 'Kumpulkan XP bareng 30 orang, mulai lagi tiap Senin.',
+    join: 'Ikut Peringkat',
+    signIn: 'Masuk untuk ikut',
+    nameLabel: 'Nama di Peringkat',
+    nameNote: 'Dilihat pengguna lain, jadi jangan pakai nama lengkap.',
+    nameBad: 'Nama ini nggak bisa dipakai. Coba yang lain.',
+    saveFailed: 'Belum tersimpan. Coba lagi.',
+    editName: 'Ubah nama',
+    save: 'Simpan',
+    leave: 'Berhenti ikut',
+    hidden: 'Kamu lagi nggak tampil di Peringkat.',
+    wonTitle: 'Hadiah minggu lalu',
+    wonDone: 'Asyik!',
   },
 
   desktop: {
@@ -2350,6 +2391,10 @@ export const t = {
         body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Jawaban polling sekali isi disimpan di Supabase bersama ID akun, level, Paw terakhir, streak, bahasa, dan versi aplikasi; ID akun dikosongkan saat akun dihapus. Pengumuman yang sudah ditutup dan jawaban polling di dalamnya dicatat per akun supaya tidak tampil dua kali, dan ikut terhapus bersama akun. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi). Halaman Feed Atum membaca ringkasan publik berupa persentase progres dan jumlah dukungan tanpa nama pendukung, pesan, maupun nominal rupiah, dan tidak mengirim data pengunjung.',
       },
       {
+        title: 'Peringkat',
+        body: 'Peringkat hanya diikuti akun yang memilih nama tampilan. Nama itu, nama dan penampilan kucing, tingkat belajar, XP minggu ini, dan tanda paket terlihat oleh paling banyak 30 pengguna lain di grup yang sama. Nama akun, email, dan ID akun tidak ditampilkan. Ikut serta bisa dihentikan kapan saja dari halaman Peringkat, dan datanya terhapus bersama akun.',
+      },
+      {
         title: 'Penyimpanan perangkat',
         body: 'Browser menyimpan pilihan bahasa dan salinan aset aplikasi agar halaman yang sudah dimuat bisa dibuka kembali saat offline. Membersihkan data situs menghapus simpanan lokal, tetapi tidak menghapus akun atau progres di server.',
       },
@@ -2904,6 +2949,16 @@ export const t = {
         {
           title: 'Kata yang kamu pelajari',
           body: 'Ketuk satu kata untuk dengar suaranya dan lihat contohnya.',
+        },
+      ],
+      rank: [
+        {
+          title: 'Peringkat minggu ini',
+          body: 'XP dihitung dari Senin sampai Minggu, lalu mulai lagi.',
+        },
+        {
+          title: 'Hadiah koban',
+          body: 'Capai target 5 hari untuk dapat koban. Ketuk untuk lihat semuanya.',
         },
       ],
       profile: [

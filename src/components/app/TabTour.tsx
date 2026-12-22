@@ -11,6 +11,7 @@ const TAB_TOURS: Record<string, TourMode> = {
   '/ulangan': 'review',
   '/kana': 'letters',
   '/kata': 'words',
+  '/peringkat': 'rank',
   '/profil': 'profile',
 }
 
@@ -24,9 +25,9 @@ export function TabTour({ pathname }: { pathname: string }) {
   const mode = TAB_TOURS[pathname]
   if (!mode || !splashDone || closedAt === key || !state.user?.onboarding) return null
   if (hasTour(seen, mode)) return null
-  // Pengguna lama tidak diajari ulang: tab lain menunggu tur pertama versi baru di perangkat ini.
+  // Pengguna lama hanya dikenalkan ke Peringkat; tab lain menunggu tur pertama versi baru di perangkat ini.
   const started = hasTour(seen, 'home') || hasTour(seen, 'kana')
-  if (!started) return null
+  if (mode !== 'rank' && !started) return null
   if (mode === 'letters' && !kanaPassed(state.progress.kana)) return null
   return (
     <AppTour

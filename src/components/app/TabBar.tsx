@@ -10,9 +10,9 @@ import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { t } from '@/strings'
 import styles from './App.module.css'
-import { KanaIcon, LearnIcon, ProfileIcon, ReviewIcon, WordsIcon } from './TabIcons'
+import { KanaIcon, LearnIcon, ProfileIcon, RankIcon, ReviewIcon, WordsIcon } from './TabIcons'
 
-/** Lima tujuan utama, dipakai bar tab HP dan menu desktop. */
+/** Enam tujuan utama, dipakai bar tab HP dan menu desktop. */
 export function NavItems({
   itemClass,
   activeClass,
@@ -110,6 +110,12 @@ export function NavItems({
           <WordsIcon />
         </span>
         <span className={labelClass}>{t.nav.words}</span>
+      </NavLink>
+      <NavLink to="/peringkat" data-tab="rank" className={link} {...jellyProps}>
+        <span className={styles.iconWrap}>
+          <RankIcon />
+        </span>
+        <span className={labelClass}>{t.nav.rank}</span>
       </NavLink>
       {beforeProfile}
       <Link

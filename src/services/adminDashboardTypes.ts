@@ -250,6 +250,28 @@ export interface PlanNote {
 }
 
 /** Pengaturan kunci dan jumlah paket aktif; tanpa ID atau email akun. */
+export interface RankPlayer {
+  /** Pegangan acak, bukan ID akun. */
+  ref: string
+  name: string
+  cat: string | null
+  level: string
+  hidden: boolean
+  group: number | null
+  xp: number
+  /** XP mentah tertinggi dalam sehari. */
+  peak: number
+}
+
+export interface RankOverview {
+  week: string
+  players: number
+  hidden: number
+  groups: number
+  /** Paling banyak 200, yang disembunyikan dulu lalu XP tertinggi. */
+  rows: RankPlayer[]
+}
+
 export interface AccessOverview {
   lockAt: string | null
   shop: boolean
@@ -340,4 +362,6 @@ export interface AdminDashboardService {
   grantAccess(email: string, kind: PlanKind, months: number | null): Promise<string | null>
   /** Mengembalikan jumlah hak akses yang dicabut. */
   revokeAccess(email: string, kind: PlanKind): Promise<number>
+  getRank(): Promise<RankOverview>
+  hideRankPlayer(ref: string, hidden: boolean): Promise<void>
 }

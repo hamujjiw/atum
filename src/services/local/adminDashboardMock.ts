@@ -16,6 +16,7 @@ import type {
   OverviewData,
   PollData,
   ProgressData,
+  RankOverview,
   SaweriaData,
   SaweriaRow,
   TableQuery,
@@ -152,6 +153,28 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     maneki: 12,
     donatur: 7,
     pass: 31,
+  }
+  const player = (name: string, cat: string, level: string, xp: number, peak: number) => ({
+    ref: `contoh-${name}`,
+    name,
+    cat,
+    level,
+    hidden: false,
+    group: 1,
+    xp,
+    peak,
+  })
+  let rank: RankOverview = {
+    week: '2026-12-07',
+    players: 4,
+    hidden: 0,
+    groups: 1,
+    rows: [
+      player('Dimas', 'Cimol', 'N4', 1240, 9999),
+      player('nasgor', 'Garong', 'Kana', 1115, 320),
+      player('Yuki', 'Miko', 'N5', 980, 240),
+      player('Senja', 'Oyen', 'N5', 815, 190),
+    ],
   }
   let announcements: AnnouncementRow[] = [
     {
@@ -716,6 +739,15 @@ export function createLocalAdminDashboard(): AdminDashboardService {
         ...announcements,
       ]
       return emails.length
+    },
+
+    async getRank() {
+      return rank
+    },
+
+    async hideRankPlayer(ref: string, hidden: boolean) {
+      const rows = rank.rows.map((row) => (row.ref === ref ? { ...row, hidden } : row))
+      rank = { ...rank, rows, hidden: rows.filter((row) => row.hidden).length }
     },
 
     async getAccess() {
