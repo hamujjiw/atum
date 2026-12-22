@@ -182,13 +182,15 @@ export function AdminLayout({
             </span>
             <h1 className={styles.pageTitle}>{activeItem.label}</h1>
           </div>
-          <AdminSegmented<DaysRange>
-            label="Rentang waktu"
-            value={days}
-            options={DAYS_OPTIONS.map((value) => ({ value, label: `${value} hari` }))}
-            onChange={onDaysChange}
-            className={styles.rangeSeg}
-          />
+          {!activeItem.noRange && (
+            <AdminSegmented<DaysRange>
+              label="Rentang waktu"
+              value={days}
+              options={DAYS_OPTIONS.map((value) => ({ value, label: `${value} hari` }))}
+              onChange={onDaysChange}
+              className={styles.rangeSeg}
+            />
+          )}
         </div>
 
         <main className={styles.main}>{children}</main>

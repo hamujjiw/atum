@@ -16,6 +16,7 @@ import { AnnouncementSection } from './sections/AnnouncementSection'
 import { BukuPawSection } from './sections/BukuPawSection'
 import { HealthSection } from './sections/HealthSection'
 import { LatsolSection } from './sections/LatsolSection'
+import { LiveSection } from './sections/LiveSection'
 import { LoginSection } from './sections/LoginSection'
 import { OverviewSection } from './sections/OverviewSection'
 import { PlanSection } from './sections/PlanSection'
@@ -88,6 +89,7 @@ export default function AdminDashboardApp() {
               { path: 'buku-paw', element: <BukuPawSection /> },
               { path: 'polling', element: <PollSection /> },
               { path: 'pengumuman', element: <AnnouncementSection /> },
+              { path: 'live', element: <LiveSection /> },
               { path: 'paket', element: <PlanSection /> },
               { path: 'kesehatan', element: <HealthSection /> },
               { path: '*', element: <Navigate to="/" replace /> },
