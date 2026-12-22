@@ -277,6 +277,53 @@ test.describe('kunci paket', () => {
     await expect(page).toHaveURL(/\/tentang\/syarat$/)
   })
 
+  test('Garis slot Maneki mengikuti jumlah yang terpakai', async ({ page }, testInfo) => {
+    await signedIn(page, rights({ lockAt: null, shop: true, manekiTaken: 23 }))
+    await page.goto('/beli')
+    await expect(page.getByText('Sisa 27 dari 50 slot')).toBeVisible()
+    await expect(page.getByRole('radio', { name: /Pass 1 bulan.*snack kucing/ })).toBeVisible()
+    await expect(page.getByRole('radio', { name: /Maneki/ })).toBeChecked()
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: testInfo.outputPath('slot-23.png'), fullPage: true })
+  })
+
+  test('Slot Maneki habis: pilihannya mati dan Pass 12 bulan terpilih', async ({
+    page,
+  }, testInfo) => {
+    await signedIn(page, rights({ lockAt: null, shop: true, manekiTaken: 50 }))
+    await page.goto('/beli')
+    await expect(page.getByText('Slot habis')).toBeVisible()
+    await expect(page.getByRole('radio', { name: /Maneki/ })).toBeDisabled()
+    await expect(page.getByRole('radio', { name: /Pass 12 bulan/ })).toBeChecked()
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: testInfo.outputPath('slot-50.png'), fullPage: true })
+  })
+
+  test('Profil: baris Paket kamu menampilkan paket aktif dan membuka halaman beli', async ({
+    page,
+  }, testInfo) => {
+    await signedIn(page, rights({ lockAt: null }))
+    await page.goto('/profil')
+    const row = page.getByRole('button', { name: /^Paket kamu/ })
+    await expect(row).toContainText('Gratis')
+    await row.scrollIntoViewIfNeeded()
+    await page.screenshot({ path: testInfo.outputPath('profil.png') })
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.screenshot({ path: testInfo.outputPath('profil-desktop.png'), fullPage: true })
+    await row.click()
+    await expect(page).toHaveURL(/\/beli$/)
+    await expect(page.getByText('Paket belum dijual')).toBeVisible()
+    await expect(page.getByRole('radio', { name: /Maneki/ })).toBeChecked()
+    await page.waitForTimeout(400)
+    await page.screenshot({ path: testInfo.outputPath('beli-desktop.png') })
+    await page.setViewportSize({ width: 375, height: 660 })
+    await expectNoHorizontalScroll(page)
+    await page.screenshot({ path: testInfo.outputPath('beli-hp.png'), fullPage: true })
+    await page.getByRole('radio', { name: /Pass 12 bulan/ }).check()
+    await expect(page.getByText('Tanpa perpanjang otomatis')).toBeVisible()
+    await page.screenshot({ path: testInfo.outputPath('beli-hp-pass.png'), fullPage: true })
+  })
+
   for (const lang of ['id', 'en'] as const)
     test(`layar terkunci muat di 375 x 660 dan halaman beli tanpa gulir samping (${lang})`, async ({
       page,

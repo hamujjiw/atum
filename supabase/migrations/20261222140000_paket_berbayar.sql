@@ -23,6 +23,10 @@ create index entitlements_user_idx on public.entitlements (user_id);
 create unique index entitlements_lifetime_idx on public.entitlements (user_id)
   where kind <> 'pass' and revoked_at is null;
 
+-- Slot Maneki dihitung di setiap `sync_pull`.
+create index entitlements_maneki_idx on public.entitlements (kind)
+  where kind = 'maneki' and revoked_at is null;
+
 -- Satu baris pengaturan. Baris ini juga yang dikunci saat slot Maneki dihitung.
 create table public.access_settings (
   id boolean primary key default true check (id),
@@ -40,7 +44,7 @@ grant select on table public.entitlements to authenticated;
 create policy "Akun membaca hak aksesnya sendiri" on public.entitlements
   for select to authenticated using (user_id = (select auth.uid()));
 
--- Pengaturan kunci untuk tamu. Tanpa data akun.
+-- Pengaturan kunci untuk tamu dan jumlah slot Maneki yang terpakai. Tanpa data akun.
 create function public.access_public()
 returns jsonb
 language sql
@@ -48,7 +52,11 @@ stable
 security definer
 set search_path = ''
 as $$
-  select pg_catalog.jsonb_build_object('lockAt', s.lock_at, 'shop', s.shop) from public.access_settings s;
+  select pg_catalog.jsonb_build_object(
+    'lockAt', s.lock_at,
+    'shop', s.shop,
+    'manekiTaken', (select count(*) from public.entitlements e where e.kind = 'maneki' and e.revoked_at is null)
+  ) from public.access_settings s;
 $$;
 
 -- Pengaturan, tanggal akun dibuat, dan paket yang masih berlaku untuk akun yang memanggil.
