@@ -253,7 +253,7 @@ const NOT_ADVERB = {
   いま: /^(す|せ|し|は|が|を|に|で|の|も|から|まで|です|でした|だ|、|，|。|？|！)/,
 }
 const CLAUSE =
-  /(?<=[るたいなすくつむぐぶぬうだ])(ので|けど|けれど|けれども)|(?<=[いたな])のに|(?<=です|ます)(から|が)/g
+  /(?<=[るたいなすくつむぐぶぬうだ])(ので(?!はあるまいか)|けど|けれど|けれども)|(?<=[いたな])のに|(?<=です|ます)(から|が)/g
 const MIN_REST = 4
 
 /** Bacaan kana dengan 、 tambahan untuk jeda dengar; dipakai hanya untuk suara normal (versi pelan sudah dipenggal). */
