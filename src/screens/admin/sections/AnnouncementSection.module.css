@@ -21,6 +21,40 @@
   gap: var(--space-4);
 }
 
+.split {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Selebar layar HP, dengan latar gelap yang sama seperti di belakang popup. */
+.phone {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 375px;
+  min-height: 600px;
+  padding-block: var(--space-4);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sheet);
+  background:
+    linear-gradient(var(--color-backdrop), var(--color-backdrop)), var(--color-background);
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) 375px;
+    align-items: start;
+  }
+}
+
 .pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));

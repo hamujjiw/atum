@@ -25,6 +25,34 @@ const notice = (kind: string, extra: Record<string, unknown> = {}) => ({
   options: null,
   ...extra,
 })
+const PLAN = {
+  id: {
+    titles: [
+      'Terima kasih ya, udah nemenin Atum sejauh ini',
+      'Yuk, melangkah lebih jauh!',
+      'Lanjut terus bareng Atum Pass',
+      'Maneki: sekali bayar, buka selamanya',
+    ],
+    next: 'Lanjut',
+    back: 'Kembali',
+    interested: 'Aku tertarik',
+    note: 'Ada masukan? (opsional)',
+    noted: 'Siap, kamu dikabarin pas Maneki dibuka.',
+  },
+  en: {
+    titles: [
+      'Thank you for coming this far with Atum',
+      'Let’s take it a step further!',
+      'Keep going with Atum Pass',
+      'Maneki: pay once, unlock forever',
+    ],
+    next: 'Next',
+    back: 'Back',
+    interested: 'I’m interested',
+    note: 'Any thoughts? (optional)',
+    noted: 'Got it, we’ll tell you when Maneki opens.',
+  },
+}
 const NOTICES = [
   notice('info'),
   notice('event', { cta: { label: both('Lihat event', 'See the event'), path: '/event' } }),
@@ -165,9 +193,62 @@ test.describe('popup pengumuman', () => {
     await expect.poll(() => server.announcementsDone.length).toBe(1)
     await expect(popup(page)).toHaveCount(0)
   })
+
+  for (const lang of ['id', 'en'] as const)
+    test(`pengenalan paket: empat halaman muat dan tombol tertarik tercatat (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      const server = await signedIn(page, lang)
+      const p = PLAN[lang]
+      server.announce(
+        notice('info', { cta: { label: both('Aku tertarik', 'I’m interested'), path: '/paket' } }),
+      )
+      await page.goto('/belajar')
+      await expect(popup(page).getByRole('heading', { name: p.titles[0] })).toBeVisible()
+      await expect(popup(page).getByRole('button')).toHaveCount(1)
+      await page.keyboard.press('Escape')
+      await page.keyboard.press('Escape')
+      await page.mouse.click(5, 5)
+      for (const size of [
+        { width: 360, height: 640 },
+        { width: 375, height: 660 },
+      ]) {
+        await page.setViewportSize(size)
+        for (const [index, title] of p.titles.entries()) {
+          await expect(popup(page).getByRole('heading', { name: title })).toBeVisible()
+          const fits = await popup(page).evaluate(
+            (node) =>
+              node.scrollHeight <= node.clientHeight + 1 &&
+              node.getBoundingClientRect().height <= innerHeight,
+          )
+          expect(fits, `${title} ${size.width}`).toBe(true)
+          await expectNoHorizontalScroll(page)
+          await page.waitForTimeout(300)
+          await page.screenshot({
+            path: testInfo.outputPath(`paket-${size.width}-${index + 1}-${lang}.png`),
+          })
+          if (index < p.titles.length - 1)
+            await popup(page).getByRole('button', { name: p.next }).click()
+        }
+        if (size.width === 360)
+          for (let step = 0; step < p.titles.length - 1; step++)
+            await popup(page).getByRole('button', { name: p.back }).click()
+      }
+      await popup(page).getByRole('textbox', { name: p.note }).fill('Semoga ada diskon pelajar')
+      await popup(page).getByRole('button', { name: p.interested }).click()
+      await expect(popup(page)).toHaveCount(0)
+      await expect(page.getByText(p.noted)).toBeVisible()
+      await expect(page).toHaveURL(/\/belajar$/)
+      await expect
+        .poll(() => server.announcementsDone)
+        .toEqual([{ p_id: 'umum-info', p_cta: true, p_answer: null }])
+      await expect
+        .poll(() => server.feedbacks.map((row) => row.note))
+        .toEqual(['[Paket] Semoga ada diskon pelajar'])
+    })
 })
 
-test('dashboard: membuat pengumuman dengan pratinjau dua bahasa lalu mematikannya', async ({
+test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu mematikannya', async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 900 })
@@ -186,11 +267,31 @@ test('dashboard: membuat pengumuman dengan pratinjau dua bahasa lalu mematikanny
   await page.getByLabel('Tombol Indonesia').fill('Lihat event')
   await page.getByLabel('Tombol Inggris').fill('See the event')
 
-  await page.getByRole('button', { name: 'Pratinjau Inggris' }).click()
-  await expect(popup(page)).toContainText('Oshogatsu is here')
-  await popup(page).getByRole('button', { name: 'Maybe later' }).click()
+  const preview = page.getByRole('complementary', { name: 'Pratinjau' })
+  await expect(preview).toContainText('Event Oshogatsu mulai')
+  await preview.getByRole('button', { name: 'Inggris' }).click()
+  await expect(preview).toContainText('Oshogatsu is here')
+  await expect(preview.getByRole('button', { name: 'See the event' })).toBeVisible()
   await expect(popup(page)).toHaveCount(0)
   await page.screenshot({ path: testInfo.outputPath('dashboard.png'), fullPage: true })
+
+  // Popup paket: teksnya sudah jadi, jadi hanya tujuan dan tanggal yang diisi.
+  await page.getByRole('combobox', { name: 'Popup' }).selectOption('paket')
+  await expect(page.getByLabel('Judul Indonesia')).toHaveCount(0)
+  await expect(publish).toBeEnabled()
+  await preview.getByRole('button', { name: 'Indonesia' }).click()
+  await page.screenshot({ path: testInfo.outputPath('dashboard-paket.png'), fullPage: true })
+  for (let step = 0; step < 3; step++) await preview.getByRole('button', { name: 'Lanjut' }).click()
+  await expect(preview.getByRole('button', { name: 'Aku tertarik' })).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('dashboard-paket-4.png'), fullPage: true })
+  await preview.getByRole('button', { name: 'Nanti dulu' }).click()
+  await expect(preview).toContainText('Terima kasih ya')
+
+  await page.getByRole('combobox', { name: 'Popup' }).selectOption('sendiri')
+  await page.getByLabel('Judul Indonesia').fill('Event Oshogatsu mulai')
+  await page.getByLabel('Judul Inggris').fill('Oshogatsu is here')
+  await page.getByLabel('Isi Indonesia').fill('Kumpulin 10 cap sampai 15 Januari.')
+  await page.getByLabel('Isi Inggris').fill('Collect 10 stamps by January 15.')
 
   await publish.click()
   await page.getByRole('button', { name: 'Ya, terbitkan' }).click()

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import type { Announcement } from '@/domain/announcement'
+import { PLAN_INTRO_PATH, type Announcement } from '@/domain/announcement'
 import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
 import { useSplashDone } from '@/hooks/useSplashDone'
+import { reportService } from '@/services'
 import { announcementService } from '@/services/announcementService'
 import { announcementLocale, announcementTexts } from '@/strings/announcement'
 import { AnnouncementModal } from './AnnouncementModal'
@@ -50,7 +51,15 @@ export default function AnnouncementPrompt({
         onClose={() => finish(false, null)}
         onCta={() => {
           finish(true, null)
-          if (announcement.cta) navigate(announcement.cta.path)
+          if (announcement.cta?.path === PLAN_INTRO_PATH)
+            showToast(announcementTexts[announcementLocale].plan.noted)
+          else if (announcement.cta) navigate(announcement.cta.path)
+        }}
+        onNote={(note) => {
+          // Awalan memisahkannya dari saran lain di Dashboard admin.
+          void reportService.feedback(`[Paket] ${note}`).then((result) => {
+            if (result !== 'ok') showToast(announcementTexts[announcementLocale].plan.noteFailed)
+          })
         }}
         onAnswer={(index) => {
           finish(true, index)

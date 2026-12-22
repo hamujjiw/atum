@@ -1,8 +1,9 @@
 import { Button, Cat, Icon, Modal } from '@/components/ui'
 import type { IconName } from '@/components/ui/Icon'
-import type { Announcement, AnnouncementKind } from '@/domain/announcement'
+import { PLAN_INTRO_PATH, type Announcement, type AnnouncementKind } from '@/domain/announcement'
 import { announcementTexts } from '@/strings/announcement'
 import styles from './AnnouncementModal.module.css'
+import { PlanIntroModal } from './PlanIntroModal'
 
 /** Warna dari palet tahap (`data-tahap`), supaya tiap jenis langsung beda tanpa token baru. */
 const LOOK: Record<AnnouncementKind, { tone: number; icon: IconName; mood: 'idle' | 'cheer' }> = {
@@ -22,6 +23,8 @@ export function AnnouncementModal({
   onClose,
   onCta,
   onAnswer,
+  onNote,
+  inline,
 }: {
   announcement: Announcement
   locale: 'id' | 'en'
@@ -29,14 +32,30 @@ export function AnnouncementModal({
   onClose: () => void
   onCta: () => void
   onAnswer: (index: number) => void
+  /** Masukan bebas dari pengenalan paket; tanpa ini (pratinjau admin) tidak dikirim ke mana pun. */
+  onNote?: (note: string) => void
+  /** Kartunya saja di tempat, untuk pratinjau langsung di Dashboard admin. */
+  inline?: boolean
 }) {
   const { kind, title, body, cta, options } = announcement
   const p = announcementTexts[locale]
   const look = LOOK[kind]
   const important = kind === 'penting'
+  if (cta?.path === PLAN_INTRO_PATH)
+    return (
+      <PlanIntroModal
+        locale={locale}
+        open={open}
+        onClose={onClose}
+        onInterested={onCta}
+        onNote={onNote}
+        inline={inline}
+      />
+    )
   return (
     <Modal
       open={open}
+      inline={inline}
       // Pengumuman penting hanya ditutup lewat tombolnya, bukan Esc atau ketukan di luar.
       onClose={important ? undefined : onClose}
       showClose={false}

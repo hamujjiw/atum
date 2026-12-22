@@ -6,6 +6,7 @@ import {
   ANNOUNCEMENT_KINDS,
   ANNOUNCEMENT_OPTIONS_MAX,
   ANNOUNCEMENT_TITLE_MAX,
+  PLAN_INTRO_PATH,
   sentenceCount,
   type Announcement,
   type AnnouncementAudience,
@@ -54,6 +55,19 @@ const PAGES: { path: string; label: string }[] = [
   { path: '/feed-atum', label: 'Feed Atum' },
   { path: '/profil', label: 'Profil' },
 ]
+/** Judul dan isi untuk Riwayat dan versi aplikasi lama; versi baru menampilkan empat halamannya sendiri. */
+const planIntroFields = () => {
+  const { id, en } = announcementTexts
+  return {
+    kind: 'info' as const,
+    titleId: 'Nanti ada paket berbayar',
+    titleEn: 'Paid plans are coming',
+    bodyId: id.plan.further.free,
+    bodyEn: en.plan.further.free,
+    ctaId: id.plan.interested,
+    ctaEn: en.plan.interested,
+  }
+}
 
 interface Fields {
   kind: AnnouncementKind
@@ -133,22 +147,67 @@ function draftOf(f: Fields): AnnouncementDraft {
   }
 }
 
+/** Kolom yang masih kosong diisi contoh, supaya pratinjaunya sudah berbentuk sejak awal. */
 function previewOf(draft: AnnouncementDraft): Announcement {
   return {
     id: 'pratinjau',
     kind: draft.kind,
-    title: { id: draft.titleId, en: draft.titleEn },
-    body: { id: draft.bodyId, en: draft.bodyEn },
+    title: { id: draft.titleId || 'Judul pengumuman', en: draft.titleEn || 'Announcement title' },
+    body: {
+      id: draft.bodyId || 'Isi pengumuman tampil di sini.',
+      en: draft.bodyEn || 'The message shows up here.',
+    },
     cta: draft.ctaPath
-      ? { label: { id: draft.ctaId ?? '', en: draft.ctaEn ?? '' }, path: draft.ctaPath }
+      ? { label: { id: draft.ctaId || 'Tombol', en: draft.ctaEn || 'Button' }, path: draft.ctaPath }
       : null,
-    options: draft.options,
+    options:
+      draft.options?.map((option, index) => ({
+        id: option.id || `Pilihan ${index + 1}`,
+        en: option.en || `Option ${index + 1}`,
+      })) ?? null,
   }
+}
+
+function LivePreview({ draft }: { draft: AnnouncementDraft }) {
+  const [locale, setLocale] = useState<'id' | 'en'>('id')
+  const [round, setRound] = useState(0)
+  // Tombol penutup hanya mengulang pratinjau dari halaman pertama.
+  const restart = () => setRound((current) => current + 1)
+  return (
+    <aside className={form.preview} aria-label="Pratinjau">
+      <div className={form.actions} role="group" aria-label="Bahasa pratinjau">
+        {(['id', 'en'] as const).map((lang) => (
+          <button
+            key={lang}
+            type="button"
+            className={locale === lang ? form.primary : form.secondary}
+            aria-pressed={locale === lang}
+            onClick={() => setLocale(lang)}
+          >
+            {lang === 'id' ? 'Indonesia' : 'Inggris'}
+          </button>
+        ))}
+      </div>
+      <div className={form.phone}>
+        <Suspense fallback={null}>
+          <AnnouncementModal
+            key={`${draft.ctaPath}:${round}`}
+            announcement={previewOf(draft)}
+            locale={locale}
+            open
+            inline
+            onClose={restart}
+            onCta={restart}
+            onAnswer={restart}
+          />
+        </Suspense>
+      </div>
+    </aside>
+  )
 }
 
 function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
   const [f, setFields] = useState(blank)
-  const [preview, setPreview] = useState<'id' | 'en' | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [status, setStatus] = useState<'idle' | 'saving' | 'failed' | 'done'>('idle')
   const [matched, setMatched] = useState(0)
@@ -159,6 +218,7 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
   }
   const missing = problem(f)
   const draft = draftOf(f)
+  const plan = f.ctaPath === PLAN_INTRO_PATH
 
   const publish = async () => {
     setStatus('saving')
@@ -201,182 +261,189 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
   )
 
   return (
-    <form
-      className={form.form}
-      onSubmit={(event) => {
-        event.preventDefault()
-        if (missing) return
-        if (confirming) void publish()
-        else setConfirming(true)
-      }}
-    >
-      <label className={form.field}>
-        <span>Jenis</span>
-        <select
-          value={f.kind}
-          onChange={(event) => {
-            const kind = event.target.value as AnnouncementKind
-            set({ kind, ...(kind === 'terima-kasih' ? { audience: 'akun' } : {}) })
-          }}
-        >
-          {ANNOUNCEMENT_KINDS.map((kind) => (
-            <option key={kind} value={kind}>
-              {KINDS[kind]}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div className={form.pair}>
-        {input('Judul Indonesia', 'titleId', ANNOUNCEMENT_TITLE_MAX)}
-        {input('Judul Inggris', 'titleEn', ANNOUNCEMENT_TITLE_MAX)}
-        {input('Isi Indonesia', 'bodyId', ANNOUNCEMENT_BODY_MAX)}
-        {input('Isi Inggris', 'bodyEn', ANNOUNCEMENT_BODY_MAX)}
-      </div>
-      {f.kind === 'polling' ? (
-        <>
-          <div className={form.pair}>
-            {f.options.flatMap((option, index) =>
-              (['id', 'en'] as const).map((lang) => (
-                <label key={`${index}:${lang}`} className={form.field}>
-                  <span>
-                    Pilihan {index + 1} {lang === 'id' ? 'Indonesia' : 'Inggris'}
-                  </span>
-                  <input
-                    maxLength={ANNOUNCEMENT_CTA_MAX}
-                    value={option[lang]}
-                    onChange={(event) =>
-                      set({
-                        options: f.options.map((o, i) =>
-                          i === index ? { ...o, [lang]: event.target.value } : o,
-                        ),
-                      })
-                    }
-                  />
+    <div className={form.split}>
+      <form
+        className={form.form}
+        onSubmit={(event) => {
+          event.preventDefault()
+          if (missing) return
+          if (confirming) void publish()
+          else setConfirming(true)
+        }}
+      >
+        <label className={form.field}>
+          <span>Popup</span>
+          <select
+            value={plan ? 'paket' : 'sendiri'}
+            onChange={(event) =>
+              set({
+                ...blank(),
+                audience: f.audience,
+                emails: f.emails,
+                start: f.start,
+                end: f.end,
+                ...(event.target.value === 'paket'
+                  ? { ctaPath: PLAN_INTRO_PATH, ...planIntroFields() }
+                  : {}),
+              })
+            }
+          >
+            <option value="sendiri">Tulis sendiri</option>
+            <option value="paket">Pengenalan paket (4 halaman, teksnya sudah jadi)</option>
+          </select>
+        </label>
+        {!plan && (
+          <>
+            <label className={form.field}>
+              <span>Jenis</span>
+              <select
+                value={f.kind}
+                onChange={(event) => {
+                  const kind = event.target.value as AnnouncementKind
+                  set({ kind, ...(kind === 'terima-kasih' ? { audience: 'akun' } : {}) })
+                }}
+              >
+                {ANNOUNCEMENT_KINDS.map((kind) => (
+                  <option key={kind} value={kind}>
+                    {KINDS[kind]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className={form.pair}>
+              {input('Judul Indonesia', 'titleId', ANNOUNCEMENT_TITLE_MAX)}
+              {input('Judul Inggris', 'titleEn', ANNOUNCEMENT_TITLE_MAX)}
+              {input('Isi Indonesia', 'bodyId', ANNOUNCEMENT_BODY_MAX)}
+              {input('Isi Inggris', 'bodyEn', ANNOUNCEMENT_BODY_MAX)}
+            </div>
+            {f.kind === 'polling' ? (
+              <>
+                <div className={form.pair}>
+                  {f.options.flatMap((option, index) =>
+                    (['id', 'en'] as const).map((lang) => (
+                      <label key={`${index}:${lang}`} className={form.field}>
+                        <span>
+                          Pilihan {index + 1} {lang === 'id' ? 'Indonesia' : 'Inggris'}
+                        </span>
+                        <input
+                          maxLength={ANNOUNCEMENT_CTA_MAX}
+                          value={option[lang]}
+                          onChange={(event) =>
+                            set({
+                              options: f.options.map((o, i) =>
+                                i === index ? { ...o, [lang]: event.target.value } : o,
+                              ),
+                            })
+                          }
+                        />
+                      </label>
+                    )),
+                  )}
+                </div>
+                <div className={form.actions}>
+                  <button
+                    type="button"
+                    className={form.secondary}
+                    disabled={f.options.length >= ANNOUNCEMENT_OPTIONS_MAX}
+                    onClick={() => set({ options: [...f.options, { id: '', en: '' }] })}
+                  >
+                    Tambah pilihan
+                  </button>
+                  <button
+                    type="button"
+                    className={form.secondary}
+                    disabled={f.options.length <= 2}
+                    onClick={() => set({ options: f.options.slice(0, -1) })}
+                  >
+                    Hapus pilihan terakhir
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className={form.pair}>
+                <label className={form.field}>
+                  <span>Tombol menuju</span>
+                  <select
+                    value={f.ctaPath}
+                    onChange={(event) => set({ ctaPath: event.target.value })}
+                  >
+                    <option value="">Tanpa tombol</option>
+                    {PAGES.map((page) => (
+                      <option key={page.path} value={page.path}>
+                        {page.label}
+                      </option>
+                    ))}
+                  </select>
                 </label>
-              )),
+                {f.ctaPath && input('Tombol Indonesia', 'ctaId', ANNOUNCEMENT_CTA_MAX)}
+                {f.ctaPath && input('Tombol Inggris', 'ctaEn', ANNOUNCEMENT_CTA_MAX)}
+              </div>
             )}
-          </div>
-          <div className={form.actions}>
-            <button
-              type="button"
-              className={form.secondary}
-              disabled={f.options.length >= ANNOUNCEMENT_OPTIONS_MAX}
-              onClick={() => set({ options: [...f.options, { id: '', en: '' }] })}
-            >
-              Tambah pilihan
-            </button>
-            <button
-              type="button"
-              className={form.secondary}
-              disabled={f.options.length <= 2}
-              onClick={() => set({ options: f.options.slice(0, -1) })}
-            >
-              Hapus pilihan terakhir
-            </button>
-          </div>
-        </>
-      ) : (
+          </>
+        )}
         <div className={form.pair}>
           <label className={form.field}>
-            <span>Tombol menuju</span>
-            <select value={f.ctaPath} onChange={(event) => set({ ctaPath: event.target.value })}>
-              <option value="">Tanpa tombol</option>
-              {PAGES.map((page) => (
-                <option key={page.path} value={page.path}>
-                  {page.label}
+            <span>Untuk siapa</span>
+            <select
+              value={f.audience}
+              onChange={(event) => set({ audience: event.target.value as AnnouncementAudience })}
+            >
+              {ANNOUNCEMENT_AUDIENCES.map((audience) => (
+                <option key={audience} value={audience}>
+                  {AUDIENCES[audience]}
                 </option>
               ))}
             </select>
           </label>
-          {f.ctaPath && input('Tombol Indonesia', 'ctaId', ANNOUNCEMENT_CTA_MAX)}
-          {f.ctaPath && input('Tombol Inggris', 'ctaEn', ANNOUNCEMENT_CTA_MAX)}
-        </div>
-      )}
-      <div className={form.pair}>
-        <label className={form.field}>
-          <span>Untuk siapa</span>
-          <select
-            value={f.audience}
-            onChange={(event) => set({ audience: event.target.value as AnnouncementAudience })}
-          >
-            {ANNOUNCEMENT_AUDIENCES.map((audience) => (
-              <option key={audience} value={audience}>
-                {AUDIENCES[audience]}
-              </option>
-            ))}
-          </select>
-        </label>
-        {f.audience === 'akun' && (
+          {f.audience === 'akun' && (
+            <label className={form.field}>
+              <span>Email akun (pisahkan dengan koma, tidak disimpan)</span>
+              <textarea
+                rows={2}
+                value={f.emails}
+                onChange={(event) => set({ emails: event.target.value })}
+              />
+            </label>
+          )}
           <label className={form.field}>
-            <span>Email akun (pisahkan dengan koma, tidak disimpan)</span>
-            <textarea
-              rows={2}
-              value={f.emails}
-              onChange={(event) => set({ emails: event.target.value })}
+            <span>Mulai (WIB)</span>
+            <input
+              type="date"
+              value={f.start}
+              onChange={(event) => set({ start: event.target.value })}
             />
           </label>
-        )}
-        <label className={form.field}>
-          <span>Mulai (WIB)</span>
-          <input
-            type="date"
-            value={f.start}
-            onChange={(event) => set({ start: event.target.value })}
-          />
-        </label>
-        <label className={form.field}>
-          <span>Selesai (WIB, ikut dihitung)</span>
-          <input type="date" value={f.end} onChange={(event) => set({ end: event.target.value })} />
-        </label>
-      </div>
-      <p className={form.note} role="status">
-        {status === 'failed'
-          ? 'Gagal menerbitkan. Cek lagi isinya, atau email akunnya belum terdaftar.'
-          : status === 'done'
-            ? `Pengumuman tersimpan${matched > 0 ? ` untuk ${fmtNum(matched)} akun` : ''}.`
-            : (missing ??
-              (confirming
-                ? `Terbitkan ke ${AUDIENCES[f.audience].toLowerCase()} mulai ${f.start}?`
-                : 'Siap diterbitkan.'))}
-      </p>
-      <div className={form.actions}>
-        <button
-          type="button"
-          className={form.secondary}
-          disabled={missing !== null}
-          onClick={() => setPreview('id')}
-        >
-          Pratinjau Indonesia
-        </button>
-        <button
-          type="button"
-          className={form.secondary}
-          disabled={missing !== null}
-          onClick={() => setPreview('en')}
-        >
-          Pratinjau Inggris
-        </button>
-        <button
-          type="submit"
-          className={form.primary}
-          disabled={missing !== null || status === 'saving'}
-        >
-          {confirming ? 'Ya, terbitkan' : 'Terbitkan'}
-        </button>
-      </div>
-      {preview && (
-        <Suspense fallback={null}>
-          <AnnouncementModal
-            announcement={previewOf(draft)}
-            locale={preview}
-            open
-            onClose={() => setPreview(null)}
-            onCta={() => setPreview(null)}
-            onAnswer={() => setPreview(null)}
-          />
-        </Suspense>
-      )}
-    </form>
+          <label className={form.field}>
+            <span>Selesai (WIB, ikut dihitung)</span>
+            <input
+              type="date"
+              value={f.end}
+              onChange={(event) => set({ end: event.target.value })}
+            />
+          </label>
+        </div>
+        <p className={form.note} role="status">
+          {status === 'failed'
+            ? 'Gagal menerbitkan. Cek lagi isinya, atau email akunnya belum terdaftar.'
+            : status === 'done'
+              ? `Pengumuman tersimpan${matched > 0 ? ` untuk ${fmtNum(matched)} akun` : ''}.`
+              : (missing ??
+                (confirming
+                  ? `Terbitkan ke ${AUDIENCES[f.audience].toLowerCase()} mulai ${f.start}?`
+                  : 'Siap diterbitkan.'))}
+        </p>
+        <div className={form.actions}>
+          <button
+            type="submit"
+            className={form.primary}
+            disabled={missing !== null || status === 'saving'}
+          >
+            {confirming ? 'Ya, terbitkan' : 'Terbitkan'}
+          </button>
+        </div>
+      </form>
+      <LivePreview draft={draft} />
+    </div>
   )
 }
 

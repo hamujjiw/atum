@@ -1,0 +1,93 @@
+/* Tinggi tetap supaya tombol Lanjut tidak berpindah antar halaman. */
+.modal {
+  /* Medalion ditarik naik oleh `illustration` di Modal; sisanya jarak dari tepi atas. */
+  padding: calc(var(--space-8) + var(--space-4)) var(--space-4) var(--space-4);
+  min-height: min(520px, calc(100dvh - 2 * var(--space-4)));
+  overflow-wrap: anywhere;
+}
+
+.modal > :last-child {
+  margin-top: auto;
+}
+
+.modal h2,
+.page p {
+  text-wrap: balance;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.back {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+}
+
+.page .free {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.35;
+  text-align: left;
+}
+
+.free svg {
+  flex: none;
+}
+
+.note {
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+.dots span[data-on] {
+  width: 24px;
+  background: var(--color-primary);
+}
+
+.field {
+  width: 100%;
+  min-height: 44px;
+  max-height: 96px;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+  resize: none;
+  field-sizing: content;
+}
+
+.field:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary-soft);
+  outline-offset: 2px;
+}

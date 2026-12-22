@@ -17,6 +17,8 @@ interface ModalProps {
   actions?: ReactNode
   role?: 'dialog' | 'alertdialog'
   className?: string
+  /** Kartunya saja di tempat, tanpa dialog dan latar gelap; untuk pratinjau di Dashboard admin. */
+  inline?: boolean
 }
 
 export function Modal({
@@ -30,19 +32,14 @@ export function Modal({
   actions,
   role = 'dialog',
   className,
+  inline = false,
 }: ModalProps) {
   const titleId = useId()
   const bodyId = useId()
-  const dialogProps = useModalDialog(open, onClose)
+  const dialogProps = useModalDialog(open && !inline, onClose)
 
-  return (
-    <dialog
-      {...dialogProps}
-      className={cx(styles.modal, className)}
-      role={role === 'alertdialog' ? 'alertdialog' : undefined}
-      aria-labelledby={titleId}
-      aria-describedby={children ? bodyId : undefined}
-    >
+  const content = (
+    <>
       {showClose && onClose && (
         <IconButton
           icon="close"
@@ -62,6 +59,28 @@ export function Modal({
         </div>
       )}
       {actions && <div className={styles.actions}>{actions}</div>}
+    </>
+  )
+
+  if (inline)
+    return (
+      <div
+        role="group"
+        className={cx(styles.modal, styles.inline, className)}
+        aria-labelledby={titleId}
+      >
+        {content}
+      </div>
+    )
+  return (
+    <dialog
+      {...dialogProps}
+      className={cx(styles.modal, className)}
+      role={role === 'alertdialog' ? 'alertdialog' : undefined}
+      aria-labelledby={titleId}
+      aria-describedby={children ? bodyId : undefined}
+    >
+      {content}
     </dialog>
   )
 }
