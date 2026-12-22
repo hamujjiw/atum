@@ -69,6 +69,8 @@ for (const locale of ['id', 'en'] as const)
         await page.setViewportSize({ width: 375, height: 660 })
         await page.goto(`/pelajaran/${id}`)
         await expect(page.getByText(locale === 'id' ? 'Kanji baru' : 'New kanji')).toBeVisible()
+        // Petunjuk dimuat terpisah; yang ditekan sebelum selesai dimuat langsung lanjut ke soal.
+        await page.waitForLoadState('networkidle')
         await settled(page)
         if (!forced)
           await page.screenshot({ animations: 'disabled', path: info.outputPath(`${id}-1.png`) })
