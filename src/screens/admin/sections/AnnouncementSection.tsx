@@ -16,13 +16,14 @@ import {
   adminDashboardService,
   type AnnouncementDraft,
   type AnnouncementRow,
+  type PlanNote,
 } from '@/services/adminDashboard'
 import { announcementTexts } from '@/strings/announcement'
 import styles from '../AdminSection.module.css'
 import form from './AnnouncementSection.module.css'
 import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
-import { fmtNum, fmtWib } from '../format'
+import { fmtNum, fmtShortDay, fmtWib } from '../format'
 import { useAdminQuery } from '../useAdminQuery'
 
 const AnnouncementModal = lazy(() =>
@@ -85,11 +86,15 @@ interface Fields {
   end: string
 }
 
-/** Tanggal WIB (YYYY-MM-DD), digeser beberapa hari dari sekarang. */
-const wibToday = (shiftDays = 0) =>
-  new Date(Date.now() + 7 * 3600_000 + shiftDays * 86_400_000).toISOString().slice(0, 10)
+/** Tanggal WIB (YYYY-MM-DD). */
+const wibDate = (time: string | number) =>
+  new Date(new Date(time).getTime() + 7 * 3600_000).toISOString().slice(0, 10)
+const wibToday = (shiftDays = 0) => wibDate(Date.now() + shiftDays * 86_400_000)
 const wibStart = (date: string, shiftDays = 0) =>
   new Date(new Date(`${date}T00:00:00+07:00`).getTime() + shiftDays * 86_400_000).toISOString()
+
+/** `endsAt` tersimpan sebagai awal hari sesudahnya; yang ditampilkan menit terakhir tayangnya (23.59). */
+const lastMoment = (endsAt: string) => new Date(new Date(endsAt).getTime() - 1).toISOString()
 
 const blank = (): Fields => ({
   kind: 'info',
@@ -447,11 +452,29 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
   )
 }
 
+const NOTE_COLUMNS: DataColumn<PlanNote>[] = [
+  {
+    key: 'note',
+    label: 'Isian',
+    searchText: (row) => row.note,
+    render: (row) => <span className={form.freeText}>{row.note}</span>,
+  },
+  { key: 'locale', label: 'Bahasa', render: (row) => row.locale.toUpperCase() },
+  {
+    key: 'createdAt',
+    label: 'Waktu',
+    sortable: true,
+    sortValue: (row) => row.createdAt,
+    render: (row) => fmtWib(row.createdAt),
+  },
+]
+
 export function AnnouncementSection() {
   const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(
     'announcements',
     () => adminDashboardService.getAnnouncements(),
   )
+  const notes = useAdminQuery('plan-notes', () => adminDashboardService.getPlanNotes())
   const [failed, setFailed] = useState(false)
 
   const toggle = async (row: AnnouncementRow) => {
@@ -471,7 +494,14 @@ export function AnnouncementSection() {
       searchText: (row) => row.titleId,
       render: (row) => row.titleId,
     },
-    { key: 'status', label: 'Status', render: (row) => STATUS[row.status] },
+    {
+      key: 'status',
+      label: 'Status',
+      render: (row) =>
+        row.status === 'tayang'
+          ? `Tayang sampai ${fmtShortDay(wibDate(lastMoment(row.endsAt)))}`
+          : STATUS[row.status],
+    },
     { key: 'kind', label: 'Jenis', render: (row) => KINDS[row.kind] },
     {
       key: 'audience',
@@ -486,7 +516,7 @@ export function AnnouncementSection() {
       sortValue: (row) => row.startsAt,
       render: (row) => fmtWib(row.startsAt),
     },
-    { key: 'endsAt', label: 'Selesai', render: (row) => fmtWib(row.endsAt) },
+    { key: 'endsAt', label: 'Selesai', render: (row) => fmtWib(lastMoment(row.endsAt)) },
     { key: 'seen', label: 'Dilihat', align: 'right', render: (row) => fmtNum(row.seen) },
     {
       key: 'taps',
@@ -496,7 +526,9 @@ export function AnnouncementSection() {
           ? row.options
               .map((option, index) => `${option.id}: ${fmtNum(row.answers[String(index)] ?? 0)}`)
               .join(', ')
-          : `${fmtNum(row.taps)} ketuk tombol`,
+          : `${fmtNum(row.taps)} ketuk tombol${
+              row.seen > 0 ? ` (${Math.round((row.taps / row.seen) * 100)}%)` : ''
+            }`,
     },
     {
       key: 'active',
@@ -514,10 +546,6 @@ export function AnnouncementSection() {
 
   return (
     <>
-      <section className={form.panel} aria-label="Buat pengumuman">
-        <h2 className={form.heading}>Buat pengumuman</h2>
-        <AnnouncementForm onCreated={reload} />
-      </section>
       {failed && (
         <p role="alert" className={form.note}>
           Gagal mengubah status.
@@ -538,6 +566,19 @@ export function AnnouncementSection() {
       ) : (
         <DataTable
           title="Riwayat"
+          headerExtra={
+            <button
+              type="button"
+              className={form.secondary}
+              disabled={loading || notes.loading}
+              onClick={() => {
+                reload()
+                notes.reload()
+              }}
+            >
+              Muat ulang
+            </button>
+          }
           columns={columns}
           rows={data}
           rowKey={(row) => row.id}
@@ -546,6 +587,31 @@ export function AnnouncementSection() {
           emptyText="Belum ada pengumuman."
         />
       )}
+      {notes.error && !notes.data ? (
+        <AdminErrorBanner
+          title="Gagal memuat isian bebas."
+          errorCode={notes.errorCode}
+          errorMessage={notes.errorMessage}
+          retrying={notes.loading}
+          onRetry={notes.reload}
+        />
+      ) : (
+        notes.data && (
+          <DataTable
+            title="Isian bebas popup paket"
+            columns={NOTE_COLUMNS}
+            rows={notes.data}
+            rowKey={(row) => row.id}
+            defaultSortKey="createdAt"
+            searchPlaceholder="Cari isian..."
+            emptyText="Belum ada yang mengisi."
+          />
+        )
+      )}
+      <section className={form.panel} aria-label="Buat pengumuman">
+        <h2 className={form.heading}>Buat pengumuman</h2>
+        <AnnouncementForm onCreated={reload} />
+      </section>
     </>
   )
 }

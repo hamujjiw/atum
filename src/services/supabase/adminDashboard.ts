@@ -1,5 +1,6 @@
 import type { Session } from '@supabase/supabase-js'
 import { dashboardBasename } from '@/domain/adminDashboardHost'
+import { PLAN_NOTE_PREFIX } from '@/domain/announcement'
 import type { PlanKind } from '@/domain/plans'
 import type {
   AccessOverview,
@@ -218,6 +219,22 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
       const { data, error } = await supabase.rpc('admin_announcements')
       if (error || !data) throw error ?? new Error('Data pengumuman tidak tersedia')
       return data as unknown as AnnouncementRow[]
+    },
+
+    async getPlanNotes() {
+      const { data, error } = await supabase
+        .from('feedback')
+        .select('id, created_at, locale, note')
+        .like('note', `${PLAN_NOTE_PREFIX}%`)
+        .order('created_at', { ascending: false })
+        .limit(500)
+      if (error || !data) throw error ?? new Error('Isian bebas tidak tersedia')
+      return data.map((row) => ({
+        id: row.id,
+        createdAt: row.created_at,
+        locale: row.locale,
+        note: row.note.slice(PLAN_NOTE_PREFIX.length),
+      }))
     },
 
     async createAnnouncement(draft: AnnouncementDraft, emails: string[]) {

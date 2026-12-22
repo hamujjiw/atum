@@ -20,6 +20,9 @@ export const ANNOUNCEMENT_OPTIONS_MAX = 4
 /** Tombol dengan tujuan ini menampilkan pengenalan paket lima halaman, bukan membuka rute. */
 export const PLAN_INTRO_PATH = '/paket'
 
+/** Awalan isian bebas dari popup paket di tabel saran, supaya bisa dipisahkan di Dashboard admin. */
+export const PLAN_NOTE_PREFIX = '[Paket] '
+
 export interface Bilingual {
   id: string
   en: string

@@ -662,6 +662,23 @@ export function createLocalAdminDashboard(): AdminDashboardService {
 
     async setPollWindow() {},
 
+    async getPlanNotes() {
+      return [
+        {
+          id: 'isian-2',
+          createdAt: new Date(Date.now() - 3600_000).toISOString(),
+          locale: 'id',
+          note: 'Semoga ada paket pelajar. Aku masih sekolah, jadi uang jajannya harus dibagi, tapi pengen banget lanjut sampai N3 di sini.',
+        },
+        {
+          id: 'isian-1',
+          createdAt: new Date(Date.now() - 7200_000).toISOString(),
+          locale: 'en',
+          note: 'Happy to support atum!',
+        },
+      ]
+    },
+
     async getAnnouncements() {
       return announcements
     },
