@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
@@ -6,6 +6,7 @@ import { pawEvidence, pawReviewReady, pawSessionsDone } from '@/domain/paw01'
 import { missedPawCards } from '@/domain/pawMissed'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
+import { preloadKanjiMemory } from '@/hooks/useMemory'
 import { finishPawStep } from '@/services/local/progressService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
@@ -67,6 +68,12 @@ export function PawFlow({
       ),
     [steps, sessions],
   )
+  const teachesKanji = sessions.some((list) =>
+    list.some((session) => session.taught.some((taught) => items[taught]?.type === 'kanji')),
+  )
+  useEffect(() => {
+    if (teachesKanji) preloadKanjiMemory()
+  }, [teachesKanji])
   const admin = useAdmin()
   // Jari yang sudah lulus (atau sesi yang sudah selesai lewat ?sesi=N) diputar ulang tanpa mengubah progres.
   const [replay] = useState(() => {

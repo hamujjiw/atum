@@ -16,6 +16,11 @@ async function load(type: 'kana' | 'kanji') {
   return { hints: hints as Record<string, KanaHint | KanjiHint>, strokes }
 }
 
+/** Memuat cara ingat kanji lebih awal, supaya halamannya sudah siap saat kartu kanji pertama ditutup. */
+export function preloadKanjiMemory() {
+  load('kanji').catch(() => undefined)
+}
+
 /**
  * Cara ingat satu huruf: gambar yang mirip bentuknya atau bagian-bagian kanjinya. Hanya petunjuk: tidak dibacakan
  * dan tidak diuji. `null` selama dimuat dan untuk huruf tanpa petunjuk.
