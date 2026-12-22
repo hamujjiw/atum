@@ -241,6 +241,14 @@ export interface AnnouncementRow {
   answers: Record<string, number>
 }
 
+/** Isian bebas dari popup paket, tanpa ID atau email akun. */
+export interface PlanNote {
+  id: string
+  createdAt: string
+  locale: string
+  note: string
+}
+
 /** Pengaturan kunci dan jumlah paket aktif; tanpa ID atau email akun. */
 export interface AccessOverview {
   lockAt: string | null
@@ -321,6 +329,8 @@ export interface AdminDashboardService {
   /** Mengatur jendela buka polling (null menutupnya). */
   setPollWindow(slug: string, startsAt: string | null, endsAt: string | null): Promise<void>
   getAnnouncements(): Promise<AnnouncementRow[]>
+  /** 500 isian terbaru. */
+  getPlanNotes(): Promise<PlanNote[]>
   /** Mengembalikan jumlah akun yang cocok dengan `emails` (0 untuk tujuan selain `akun`). */
   createAnnouncement(draft: AnnouncementDraft, emails: string[]): Promise<number>
   setAnnouncementActive(id: string, active: boolean): Promise<void>
