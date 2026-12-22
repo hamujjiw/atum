@@ -22,6 +22,8 @@ interface TeachCardProps {
   compact?: boolean
   onContinue: () => void
   showRomaji?: boolean
+  /** Petunjuk cek volume, hanya di huruf pertama pengguna baru. */
+  soundHint?: boolean
 }
 
 const SMALL_Y: Record<string, string> = {
@@ -152,6 +154,7 @@ export function TeachCard({
   compact = false,
   onContinue,
   showRomaji = false,
+  soundHint = false,
 }: TeachCardProps) {
   const isKanjiLearned = useKanjiLearned()
   const carrier = item.id.startsWith('kanjicarrier:')
@@ -317,6 +320,7 @@ export function TeachCard({
             )}
           </div>
         </Surface>
+        {soundHint && <p className={styles.soundHint}>{t.teach.soundHint}</p>}
         {item.mnemonic && (
           <p className={styles.mnemonic}>
             <Icon name="bulb" size={22} className={styles.bulb} />

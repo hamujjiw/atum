@@ -422,6 +422,8 @@ Umpan balik lewat `audioService.cue(kind)`: bunyi pendek (Web Audio, pengaturan 
 
 Efek suara: lonceng kecil yang sederhana, sinus dengan sedikit nada atas, serangan cepat lalu meluruh pelan, nada saling menyambung lewat kompresor lembut. Benar dua nada naik, salah dua nada turun yang pelan, selesai arpeggio naik. Nada di bawah sekitar 300 Hz dihindari karena hilang di speaker HP. Getar selesai belajar 3 sampai 5 denyut pendek. Audio Web Audio dinyalakan ulang setiap ketukan dan saat halaman terlihat lagi, karena iPhone memutus audio (`interrupted`) setelah pindah aplikasi. Pembukanya dipasang di `pointerup`, `touchend`, `click`, dan `keydown` selain `pointerdown`, karena untuk sentuhan `pointerdown` bukan gesture yang sah, dan ketukan pertama memutar buffer hening supaya iPhone benar-benar menyalakan Web Audio. Getar memakai durasi lebih panjang karena Vibration API tidak bisa mengatur kekuatan.
 
+Suara huruf pertama (22 Desember 2026): iPhone sebelum iOS 16.4 belum punya `navigator.audioSession`, jadi di sana klip hening tetap dipegang selama atum terlihat supaya suara tetap terdengar saat tombol senyap aktif, lalu dilepas begitu atum ditinggal supaya kartu pemutar tidak menetap di layar kunci. iPhone yang lebih baru tetap mengosongkan elemennya begitu klip hening selesai. Kartu huruf pertama pengguna yang belum punya huruf sama sekali menampilkan satu baris petunjuk cek volume dan mode senyap (`soundHint` di `TeachCard`); setelah huruf pertama itu petunjuknya tidak muncul lagi.
+
 ## 9. Infrastruktur dan akun
 
 ### Rute
