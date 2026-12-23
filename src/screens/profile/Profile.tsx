@@ -257,7 +257,6 @@ export function Profile() {
         name={guest ? null : (user?.displayName ?? null)}
         now={stats.now}
         goalDone={stats.goalDone >= stats.goal}
-        srs={learnedSrs}
       />
 
       <div className={styles.identity}>

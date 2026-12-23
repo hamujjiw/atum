@@ -1,20 +1,16 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { Cat, Icon, IconButton, Jp } from '@/components/ui'
+import { Cat, Icon, IconButton } from '@/components/ui'
 import type { CatExpression, CatMood } from '@/domain/mascot'
 import { dayPart } from '@/domain/dates'
 import type { SetId } from '@/domain/costume'
-import type { SrsItem } from '@/domain/srs'
 import { useMascot, useWear } from '@/hooks/useMascot'
 import { useJapanSeason } from '@/hooks/useJapanSeason'
 import { cx } from '@/lib/cx'
-import { itemsById } from '@/services/local/contentService'
 import { t, type BubbleLine } from '@/strings'
 import styles from './Profile.module.css'
 import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
 
-const FLOATERS = 6
-const DEFAULT_FLOATERS = ['ね', 'こ', 'に', 'ゃ', 'あ', 'ん']
 const LOVE_TAPS = 5
 const COMBO_MS = 1500
 const REACTION_MS = 1600
@@ -30,23 +26,11 @@ interface Heart {
   x: number
 }
 
-/** Kata dan huruf yang sudah dipelajari, melayang pelan di latar. */
-function floatersOf(srs: Record<string, SrsItem>): string[] {
-  const learned = Object.keys(srs)
-    .map((id) => itemsById[id])
-    .filter((item) => item && (item.type === 'kana' || item.type === 'vocab'))
-    .map((item) => item?.jp ?? '')
-    .filter((jp) => jp.length > 0 && jp.length <= 3)
-  const picked = learned.slice(-FLOATERS)
-  return [...picked, ...DEFAULT_FLOATERS].slice(0, FLOATERS)
-}
-
 interface ProfileHeroProps {
   catLabel: string
   name: string | null
   now: number
   goalDone: boolean
-  srs: Record<string, SrsItem>
 }
 
 const CAT_SIZE = 236
@@ -62,7 +46,7 @@ const TALL_SETS: ReadonlySet<SetId> = new Set([
   'kitsune',
 ])
 
-export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
+export function ProfileHero({ catLabel, name, now, goalDone }: ProfileHeroProps) {
   const season = useJapanSeason()
   const reactions = t.profile.reactions[useMascot()]
   const wear = useWear()
@@ -99,7 +83,6 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
   const mood: CatMood = reaction?.mood ?? (asleep ? 'sleep' : 'idle')
   const expression: CatExpression | undefined =
     reaction?.expression ?? (asleep ? 'sleep' : undefined)
-  const floaters = floatersOf(srs)
 
   const pet = () => {
     const time = Date.now()
@@ -157,13 +140,6 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
       <div className={styles.backdrop} aria-hidden="true">
         <SeasonalBackdrop variant="profile" />
       </div>
-      <span className={styles.floaters} aria-hidden="true">
-        {floaters.map((jp, index) => (
-          <Jp key={index} style={{ '--i': index } as CSSProperties}>
-            {jp}
-          </Jp>
-        ))}
-      </span>
       <IconButton
         icon="settings"
         label={t.profile.settings}
