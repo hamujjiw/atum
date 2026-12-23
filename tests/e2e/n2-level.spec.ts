@@ -98,7 +98,7 @@ test('pengguna biasa tidak dapat mengakses rute langsung Simulasi N2, Latsol N2,
   await expect(page).toHaveURL(/\/ujian\/jlpt$/)
 
   await page.goto('/ujian/latsol/n2/kosakata')
-  await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+  await expect(page).toHaveURL(/\/ulangan\?bagian=ujian$/)
 
   await page.goto('/tiket/shizuoka')
   await expect(page.getByText('Tes tiket ke Shizuoka', { exact: true })).toHaveCount(0)

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll, settled } from './helpers.ts'
+import { canOpenPaw } from '../../src/domain/access.ts'
 import { N2_RELEASED } from '../../src/domain/city.ts'
 import { allMapPaws } from '../../src/domain/pawMap.ts'
 import { pawStepId } from '../../src/domain/paw01.ts'
@@ -24,6 +25,17 @@ function finished(paws: number) {
     }
   return state
 }
+
+test('N2 rilis: kunci paket ikut menutup N2, Pass membukanya', () => {
+  const now = Date.now()
+  const lock = { shop: true, manekiTaken: 0, createdAt: now - 9, lockAt: now - 5, plans: [] }
+  const check = { progress: finished(168).progress, now, admin: false }
+  const pass = { kind: 'pass' as const, startsAt: now - 1, endsAt: now + 1000 }
+  for (const id of ['paw-169', 'paw-264']) {
+    expect(canOpenPaw(id, { ...check, access: lock })).toBe(false)
+    expect(canOpenPaw(id, { ...check, access: { ...lock, plans: [pass] } })).toBe(true)
+  }
+})
 
 /** Layar, alamat, tulisan yang harus ada di isinya (Indonesia dan Inggris), dan ketukan pembukanya. */
 const SCREENS: [string, string, RegExp, ((page: Page) => Promise<void>)?][] = [

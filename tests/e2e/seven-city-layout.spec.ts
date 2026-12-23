@@ -113,6 +113,7 @@ test('7 kota (admin): 6 layar dikelompokkan per level JLPT tanpa menumpuk di HP 
     await expect(practiceCard.getByRole('radio', { name: 'N2', exact: true })).toHaveCount(
       N2_RELEASED ? 1 : 0,
     )
+    if (N2_RELEASED) await practiceCard.getByRole('radio', { name: 'N3', exact: true }).click()
     await expect(practiceCard.getByText(/^Osaka,/)).toBeVisible()
     await expect(practiceCard.getByText(/^Fukuoka,/)).toHaveCount(0)
     await expectNoHorizontalScroll(page)

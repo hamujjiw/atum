@@ -9,6 +9,7 @@ import {
   readDownloadedBukuPaws,
   watermarkText,
 } from '@/domain/bukuPaw'
+import { UPCOMING_LEVELS } from '@/domain/city'
 import { pawCityOf } from '@/domain/pawMap'
 import { usePaidLock } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
@@ -142,7 +143,7 @@ export function BukuPawScreen() {
           </ul>
         </section>
       ))}
-      <FeedSoon variant="banner" text={t.bukuPaw.moreSoon} />
+      {UPCOMING_LEVELS.length > 0 && <FeedSoon variant="banner" text={t.bukuPaw.moreSoon} />}
     </>
   )
 }

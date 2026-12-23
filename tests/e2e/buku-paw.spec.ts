@@ -54,7 +54,7 @@ test('domain buku paw: manifest malas Paw 1-264, 168 PDF rilis, grup tahap, dan 
   expect(kobeGroups.length).toBeGreaterThan(0)
   expect(kobeGroups.flatMap((g) => g.paws).every((p) => p.ready)).toBe(true)
   const flatPaws = groups.flatMap((g) => g.paws)
-  expect(flatPaws.filter((p) => p.ready)).toHaveLength(168)
+  expect(flatPaws.filter((p) => p.ready)).toHaveLength(N2_RELEASED ? 264 : 168)
   expect(flatPaws.find((p) => p.pawId === 'paw-168')?.ready).toBe(true)
 
   // Stempel watermark client-side mempertahankan seluruh halaman PDF dasar dan menambahkan aliran konten di setiap halaman.
@@ -99,7 +99,7 @@ test('halaman unduh Buku Paw: tamu diminta masuk saat mengetuk PDF, pengguna mas
   await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('radio', { name: 'Hiroshima', exact: true })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Feed Atum' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Feed Atum' })).toHaveCount(N2_RELEASED ? 0 : 1)
   await page.screenshot({ path: process.env.SHOT ?? 'test-results/buku-kota.png' })
   await page.getByRole('button', { name: 'Unduh PDF, Kenalkan diri' }).click()
   await expect(page).toHaveURL(/\/masuk/)
@@ -162,6 +162,7 @@ test('halaman unduh Buku Paw: tamu diminta masuk saat mengetuk PDF, pengguna mas
 test('halaman Buku Paw publik: pengunjung tanpa akun dan tanpa onboarding bisa membuka Feed Atum lalu kembali', async ({
   page,
 }) => {
+  test.skip(N2_RELEASED, 'Banner Feed Atum hanya tampil selama masih ada buku yang ditunggu.')
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/buku-paw')
   await page.evaluate(() => localStorage.clear())

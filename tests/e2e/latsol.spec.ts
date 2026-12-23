@@ -1,6 +1,7 @@
 import { accountState, passedKana, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
+import { N2_RELEASED } from '../../src/domain/city.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
 import { latsolSeed, latsolSet, type LatsolContent } from '../../src/domain/latsol.ts'
@@ -81,7 +82,7 @@ for (const viewport of [
     await page.getByRole('button', { name: 'Tutup' }).first().click()
     await expect(page).toHaveURL(/\/ulangan$/)
     // Level yang tidak ada tetap dialihkan ke tab Ujian.
-    await page.goto('/ujian/latsol/n2/kosakata')
+    await page.goto(`/ujian/latsol/${N2_RELEASED ? 'n1' : 'n2'}/kosakata`)
     await expect(page).toHaveURL(/\/ulangan\?bagian=ujian$/)
   })
 }
