@@ -112,12 +112,27 @@
   }
 }
 
-/* Pilihan buku, tombol cek, level, dan kota selebar satu sama lain. */
-.track,
-.check {
-  width: 100%;
-  max-width: 320px;
-  margin: 0 auto;
+/* Pilihan selebar rak di bawahnya: bertumpuk di HP, sebaris di desktop. */
+.controls {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cities button {
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .controls {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 232px;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .controls .intro {
+    grid-column: 2 / -1;
+    text-align: left;
+  }
 }
 
 /* Buku Paw: satu judul per tahap, dan dua tahap berdampingan di desktop. */

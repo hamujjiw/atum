@@ -1624,7 +1624,7 @@ export const t: Strings = {
     title: 'Paw Books',
     back: 'Back',
     stageGroup: (stage: number) => `Stage ${stage}`,
-    trackLabel: 'Choose a book type',
+    trackLabel: 'Choose a level or JFT',
     cityLabel: 'Choose a city',
     download: 'Download PDF',
     downloading: 'Preparing...',

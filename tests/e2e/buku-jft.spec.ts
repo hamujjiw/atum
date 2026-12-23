@@ -62,14 +62,14 @@ test('kartu JFT di tab Ujian membuka daftar buku', async ({ page }) => {
   await expect(page).toHaveURL(/\/ulangan/)
 })
 
-test('satu halaman, dua rak: pindah JLPT dan JFT, lalu Kembali ke layar asal', async ({ page }) => {
+test('satu halaman, dua rak: pindah N5 dan JFT, lalu Kembali ke layar asal', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await seedAccount(page, accountState('new'))
   await page.goto('/ulangan')
   await page.getByRole('radio', { name: 'Ujian', exact: true }).click()
   await page.getByRole('button', { name: 'Buku JFT' }).click()
   await expect(page.getByRole('heading', { name: 'Buku Paw', exact: true })).toBeVisible()
-  await page.getByRole('radio', { name: 'JLPT', exact: true }).click()
+  await page.getByRole('radio', { name: 'N5', exact: true }).click()
   await expect(page).toHaveURL(/\/buku-paw$/)
   await expect(page.getByRole('heading', { name: 'Tahap 12', exact: true })).toBeAttached()
   await expect(page.getByRole('button', { name: /^Dengar, / })).toHaveCount(24)

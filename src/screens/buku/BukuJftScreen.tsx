@@ -40,7 +40,7 @@ const CATS: readonly CoverCat[] = [
 export function BukuJftScreen() {
   const navigate = useNavigate()
   const { auth, user } = useAppState()
-  const { preview, canOpenPath } = usePaidLock()
+  const { canOpenPath } = usePaidLock()
   const locale = localeService.locale
   const [downloaded, setDownloaded] = useState(readDownloadedBukuPaws)
   const [busyId, setBusyId] = useState<string | null>(null)
@@ -66,9 +66,6 @@ export function BukuJftScreen() {
 
   return (
     <>
-      <p className={shelf.intro}>
-        {preview ? `${t.bukuJft.lead}\n${t.bukuJft.preview}` : t.bukuJft.lead}
-      </p>
       {error && (
         <p className={styles.error} role="alert">
           {t.bukuPaw.downloadError}

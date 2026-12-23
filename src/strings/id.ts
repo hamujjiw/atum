@@ -1656,7 +1656,7 @@ export const t = {
     title: 'Buku Paw',
     back: 'Kembali',
     stageGroup: (stage: number) => `Tahap ${stage}`,
-    trackLabel: 'Pilih jenis buku',
+    trackLabel: 'Pilih level atau JFT',
     cityLabel: 'Pilih kota',
     download: 'Unduh PDF',
     downloading: 'Menyiapkan...',
