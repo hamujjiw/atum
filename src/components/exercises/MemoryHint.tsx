@@ -70,6 +70,12 @@ function wording({ hint }: Memory): { title: ReactNode; note: string } {
   return { title, note: hint[locale] }
 }
 
+/** Gambarnya saja; ubinnya sudah berukuran tetap selama dimuat. */
+export function MemoryTile({ letter, type }: { letter: string; type: 'kana' | 'kanji' }) {
+  const memory = useMemory(letter, type)
+  return memory ? <Picture memory={memory} /> : <span className={styles.picture} />
+}
+
 /** Kotak kecil di lembar huruf. */
 export function MemoryHint({ letter, type }: { letter: string; type: 'kana' | 'kanji' }) {
   const memory = useMemory(letter, type)
