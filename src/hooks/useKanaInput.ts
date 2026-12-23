@@ -1,12 +1,14 @@
 import {
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
   type ChangeEvent,
   type CompositionEvent,
   type FocusEvent,
+  type RefObject,
 } from 'react'
-import { toKana } from '@/domain/romaji'
+import { halfWidthLatin, toKana } from '@/domain/romaji'
 
 export type KanaScriptMode = 'hira' | 'kata'
 
@@ -22,10 +24,35 @@ export function pendingKanaPreview(
   katakana = false,
   options: { preserveKana?: boolean } = {},
 ): string | null {
-  if (!HAS_LATIN.test(value)) return null
+  const latin = halfWidthLatin(value)
+  if (!HAS_LATIN.test(latin)) return null
   const converted = toKana(value, { ...options, final: true, katakana })
-  if (converted === value || !HAS_KANA.test(converted)) return null
+  if (converted === latin || !HAS_KANA.test(converted)) return null
   return converted
+}
+
+const TYPED_KEY = /^[\p{L}'-]$/u
+
+/**
+ * Di laptop, mengklik tombol suara atau area kosong melepas kursor dari kolom jawaban sehingga ketikan hilang.
+ * Tombol huruf pertama mengembalikan kursor, dan hurufnya tetap masuk ke kolom.
+ */
+export function useTypeToFocus(input: RefObject<HTMLInputElement | null>, active = true) {
+  useEffect(() => {
+    if (!active) return
+    const onKey = (event: KeyboardEvent) => {
+      const field = input.current
+      if (!field || field.readOnly || field.disabled || event.defaultPrevented) return
+      if (event.ctrlKey || event.metaKey || event.altKey) return
+      if (!TYPED_KEY.test(event.key) && event.key !== 'Backspace' && event.keyCode !== 229) return
+      const target = event.target as HTMLElement | null
+      if (target?.isContentEditable || target?.closest('input, textarea, select')) return
+      if (document.querySelector('dialog[open]')) return
+      field.focus({ preventScroll: true })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [input, active])
 }
 
 export function useKanaInput(

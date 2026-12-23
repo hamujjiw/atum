@@ -544,9 +544,8 @@ export const t = {
     answerArea: 'Area jawaban',
     wordBank: 'Potongan kata',
     typePlaceholder: 'Ketik romaji di sini',
-    typeHint: "Ketik romaji, jadi hiragana. n akhir jadi ん saat diperiksa (atau n'); - untuk ー.",
-    typeHintKata:
-      "Ketik romaji, jadi katakana. n akhir jadi ン saat diperiksa (atau n'); - bunyi panjang.",
+    typeHint: 'Ketik huruf biasa, otomatis jadi hiragana.',
+    typeHintKata: 'Ketik huruf biasa, otomatis jadi katakana. Bunyi panjang pakai -',
     kanaScriptLabel: 'Mode huruf ketik',
     kanaHira: 'Hiragana',
     kanaKata: 'Katakana',

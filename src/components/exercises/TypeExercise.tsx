@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { useMixedKanaInput, type KanaScriptMode } from '@/hooks/useKanaInput'
+import { useMixedKanaInput, useTypeToFocus, type KanaScriptMode } from '@/hooks/useKanaInput'
 import { useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
@@ -123,6 +123,7 @@ export function TypeExercise({
     fixedScript: question.script,
     resetKey: question.id,
   })
+  useTypeToFocus(input, !checked)
   const katakana = kana.katakana
   const preview = checked ? null : kana.preview
   const [audioFailedFor, setAudioFailedFor] = useState<string | null>(null)

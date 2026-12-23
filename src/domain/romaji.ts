@@ -147,6 +147,13 @@ const CONSONANTS = new Set('bcdfghjklmpqrstvwxyz'.split(''))
 const PENDING_FOLLOW = /^[ぁ-ゖァ-ヶ\p{Script=Han}]/u
 const PENDING_NN = /^nn(?:$|[ぁ-ゖァ-ヶ\p{Script=Han}])/u
 
+/** Huruf Latin lebar dari keyboard Jepang (ｋａ) disamakan dengan huruf biasa; panjang teksnya tetap. */
+export function halfWidthLatin(text: string): string {
+  return text.replace(/[Ａ-Ｚａ-ｚ＇－]/g, (char) =>
+    String.fromCharCode(char.charCodeAt(0) - 0xfee0),
+  )
+}
+
 export function hiraganaToKatakana(text: string): string {
   return text.replace(/[ぁ-ゖ]/g, (char) => String.fromCharCode(char.charCodeAt(0) + 0x60))
 }
@@ -185,7 +192,7 @@ export function toKana(
   input: string,
   options: { final?: boolean; katakana?: boolean; preserveKana?: boolean } = {},
 ): string {
-  const text = input.toLowerCase()
+  const text = halfWidthLatin(input).toLowerCase()
   const generated = (kana: string) =>
     options.katakana && options.preserveKana ? hiraganaToKatakana(kana) : kana
   let out = ''
