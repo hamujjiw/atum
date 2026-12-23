@@ -492,7 +492,7 @@ export const t = {
     L02Word: 'Dengarkan, lalu pilih katanya',
     L03: 'Apa artinya?',
     L04: 'Pilih terjemahan yang benar',
-    kanaPick: 'Pilih huruf yang benar',
+    kanaPick: 'Mana huruf untuk bunyi ini?',
     L04Picture: (meaning: string) => `Mana yang artinya “${meaning}”?`,
     kanjiMeaning: 'Apa arti kanji ini?',
     kanjiPick: 'Pilih kanjinya',
