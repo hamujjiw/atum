@@ -45,16 +45,14 @@ async function open(page: Page, lang: string, size: { width: number; height: num
   if (set > 0)
     state.progress.units['jft-simulasi'] = {
       status: 'inProgress',
-      attempts: simulation.sets
-        .slice(0, set)
-        .map(({ id }, at) => ({
-          at,
-          set: id,
-          official: false,
-          ratio: 0.5,
-          passed: false,
-          sections: {},
-        })),
+      attempts: simulation.sets.slice(0, set).map(({ id }, at) => ({
+        at,
+        set: id,
+        official: false,
+        ratio: 0.5,
+        passed: false,
+        sections: {},
+      })),
     }
   await seedAccount(page, state)
   await page.goto('/ujian/simulasi-jft')
