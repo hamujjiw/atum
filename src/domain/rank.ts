@@ -1,7 +1,7 @@
 import { normalizeLook, type CatLook } from './catLook'
 import { weekDates } from './closet'
 import { isSet, type SetId } from './costume'
-import { RANK_DAY_CAP, RANK_NAME_MAX } from './rankLimits'
+import { RANK_DAY_CAP, RANK_NAME_MAX, RANK_REPEAT_CAP, RANK_REPEAT_FROM } from './rankLimits'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from './mascot'
 
 /** Peringkat mingguan. Aturan dan angkanya ada di server (`20261222150000_peringkat.sql`). */
@@ -80,14 +80,20 @@ export function parseBoard(value: unknown): RankBoard | null {
   }
 }
 
-type History = Readonly<Record<string, { xp: number; lessons: number } | undefined>>
+type Day = { xp: number; lessons: number; repeat?: number }
+type History = Readonly<Record<string, Day | undefined>>
+
+/** XP satu hari yang dihitung di balapan minggu `week`, sama dengan `_rank_xp`. */
+export function rankDayXp(day: Day | undefined, week: string): number {
+  const xp = Math.max(0, day?.xp ?? 0)
+  const over =
+    week >= RANK_REPEAT_FROM ? Math.max(0, Math.min(xp, day?.repeat ?? 0) - RANK_REPEAT_CAP) : 0
+  return Math.min(RANK_DAY_CAP, xp - over)
+}
 
 /** XP pengguna di minggu yang dimulai `week`, dihitung seperti di server. */
 export const weekXp = (history: History, week: string) =>
-  weekDates(week).reduce(
-    (sum, date) => sum + Math.min(RANK_DAY_CAP, Math.max(0, history[date]?.xp ?? 0)),
-    0,
-  )
+  weekDates(week).reduce((sum, date) => sum + rankDayXp(history[date], week), 0)
 
 /** Hari target harian tercapai di minggu yang memuat `today`. */
 export const goalDays = (history: History, today: string, target: number) =>

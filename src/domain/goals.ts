@@ -49,6 +49,8 @@ export interface DayHistory {
   xp: number
   lessons: number
   reviews: number
+  /** Bagian dari `xp` hasil mengulang materi yang sudah lulus; dibatasi di Balap Kucing. */
+  repeat?: number
 }
 
 export function lessonXp(perfect: boolean): number {

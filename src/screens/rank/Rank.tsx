@@ -4,18 +4,19 @@ import { BottomSheet, Button, Cat, Icon } from '@/components/ui'
 import { KobanIcon } from '@/components/app/KobanIcon'
 import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import page from '@/components/app/Page.module.css'
-import { KOBAN } from '@/domain/closet'
+import { KOBAN, weekDates } from '@/domain/closet'
 import { localDate } from '@/domain/dates'
 import { kanaPassed } from '@/domain/kanaGate'
 import {
   GOAL_DAYS,
   goalDays,
+  rankDayXp,
   rankRows,
   suggestRankName,
   type RankBoard,
   type RankLevel,
 } from '@/domain/rank'
-import { RANK_DAY_CAP } from '@/domain/rankLimits'
+import { RANK_DAY_CAP, RANK_REPEAT_CAP, RANK_REPEAT_FROM } from '@/domain/rankLimits'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useCity } from '@/hooks/useCity'
@@ -155,12 +156,13 @@ function Board({
   )
 }
 
-const HOW_ICONS = ['bolt', 'user', 'clock'] as const
+const HOW_ICONS = ['bolt', 'review', 'user', 'clock'] as const
 
-function HowTo() {
+function HowTo({ week }: { week: string }) {
+  const [study = '', ...others] = t.rank.how
   return (
     <ul className={styles.how}>
-      {t.rank.how.map((line, index) => (
+      {[study, t.rank.repeat(week < RANK_REPEAT_FROM), ...others].map((line, index) => (
         <li key={line}>
           <Icon name={HOW_ICONS[index] ?? 'info'} size={18} />
           {line}
@@ -239,7 +241,14 @@ export function Rank() {
     goalDays(user?.history ?? {}, localDate(now), user?.onboarding?.dailyGoal ?? 2),
   )
 
-  const full = (user?.history[localDate(now)]?.xp ?? 0) >= RANK_DAY_CAP
+  const today = user?.history[localDate(now)]
+  const week = board?.week ?? weekDates(localDate(now))[0] ?? ''
+  const limit =
+    rankDayXp(today, week) >= RANK_DAY_CAP
+      ? t.rank.full
+      : week >= RANK_REPEAT_FROM && (today?.repeat ?? 0) >= RANK_REPEAT_CAP
+        ? t.rank.repeatFull
+        : null
 
   const leave = async () => {
     if (!board) return
@@ -257,13 +266,13 @@ export function Rank() {
             {t.rank.left(Math.max(1, Math.ceil((board.endsAt - now) / 86_400_000)))}
           </p>
         )}
-        {board?.name && !board.hidden && full && <p className={styles.full}>{t.rank.full}</p>}
+        {board?.name && !board.hidden && limit && <p className={styles.full}>{limit}</p>}
       </header>
 
       {guest || (board && !board.name) ? (
         <div className={styles.join}>
           <PrizeCard />
-          <HowTo />
+          <HowTo week={week} />
           {guest ? (
             <Button block onClick={() => navigate('/masuk?mode=daftar&dari=%2Fperingkat')}>
               {t.rank.signIn}
@@ -307,7 +316,7 @@ export function Rank() {
         onClose={() => setSheet(null)}
         title={t.rank.sheetTitle}
       >
-        {board?.name && <HowTo />}
+        {board?.name && <HowTo week={week} />}
         <ul className={styles.rewards}>
           {t.rank.rewardRows.map(([label, koban]) => (
             <li key={label}>
