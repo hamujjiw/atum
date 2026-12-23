@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { Segmented } from '@/components/app/Segmented'
@@ -14,13 +14,12 @@ import { ExamHub } from '@/screens/exam/ExamHub'
 import { useStats } from '@/hooks/useStats'
 import { useSrsDictionary } from '@/hooks/useSrsDictionary'
 import { t } from '@/strings'
+import { loadedPatternBoard, loadPatternBoard } from './patternBoardLoader'
 import { PracticeModes } from './PracticeModes'
 import styles from './Review.module.css'
 import { WordList } from './WordList'
 
-// Kegunaan semua pola cukup besar, jadi papan ini tidak ikut muatan pertama aplikasi.
-const loadPatternBoard = () => import('./PatternBoard')
-const PatternBoard = lazy(() => loadPatternBoard().then((m) => ({ default: m.PatternBoard })))
+const LazyPatternBoard = lazy(loadPatternBoard)
 
 function whenText(at: number, now: number) {
   const hours = Math.max(1, Math.ceil((at - now) / HOUR))
@@ -41,9 +40,6 @@ export function Review() {
       setSearchParams(nextParams, { replace: true })
     }
   }
-  useEffect(() => {
-    loadPatternBoard().catch(() => {})
-  }, [])
   return (
     <main className={page.page}>
       <h1 className={page.title}>{t.review.title}</h1>
@@ -58,16 +54,17 @@ export function Review() {
         onChange={setSegment}
         className={styles.segment}
       />
-      {segment === 'ujian' ? (
-        <ExamHub />
-      ) : segment === 'pola' ? (
-        <Suspense fallback={null}>
-          <PatternBoard />
-        </Suspense>
-      ) : (
-        <ReviewPanel />
-      )}
+      {segment === 'ujian' ? <ExamHub /> : segment === 'pola' ? <PatternPanel /> : <ReviewPanel />}
     </main>
+  )
+}
+
+function PatternPanel() {
+  const [Board] = useState(() => loadedPatternBoard() ?? LazyPatternBoard)
+  return (
+    <Suspense fallback={null}>
+      <Board />
+    </Suspense>
   )
 }
 
