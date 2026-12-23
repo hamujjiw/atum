@@ -38,6 +38,7 @@ import { KanjiBoard } from './KanjiBoard'
 import { scriptOf, type Script } from './script'
 import { HintText } from '@/components/exercises/HintText'
 import { MemoryHint } from '@/components/exercises/MemoryHint'
+import { preloadLetters, whenLettersReady } from '@/hooks/useMemory'
 import { StrokeSteps } from '@/components/exercises/StrokeSteps'
 import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
@@ -68,6 +69,7 @@ export function KanaTable() {
   const { srs, progress } = useLearnedView()
   const admin = useAdmin()
   const splashDone = useSplashDone()
+  useEffect(() => preloadLetters('kana'), [])
   const locked = !admin && !kanaPassed(progress.kana)
   const showKanaLock = useKanaLock()
   const back = location.state as { script?: unknown; startTour?: boolean } | null
@@ -189,7 +191,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
 
   const tap = (cell: KanaCell) => {
     audioService.play(cell.kana, { speaker: 'kana' })
-    setOpen(cell)
+    whenLettersReady('kana', () => setOpen(cell))
   }
 
   return (

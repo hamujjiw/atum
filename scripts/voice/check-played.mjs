@@ -22,6 +22,7 @@ const { isOneMora, isSilent, moraLetter, voiceKey } =
 const { listenSteps } = await server.ssrLoadModule('/src/domain/examMode.ts')
 const { bucketsForCity, bucketsForLevel, bucketsForStage, bucketsForUnitOrPaw } =
   await server.ssrLoadModule('/src/domain/voiceBuckets.ts')
+const { itemSound } = await server.ssrLoadModule('/src/domain/itemSound.ts')
 await server.close()
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
@@ -72,7 +73,11 @@ for (const chat of read('content/chats.json').chats)
       add('obrolan pilihan', typeof choice === 'string' ? choice : choice.jp, chat.unit, 'me')
   }
 for (const item of read('content/items.json'))
-  if (item.type === 'kanji') add('papan kanji', item.words?.[0]?.kana ?? item.audioText, item.id)
+  if (item.type === 'kanji') {
+    const sound = itemSound(item)
+    add('papan kanji', sound.text, item.id, sound.speaker)
+    for (const word of item.words ?? []) add('kata kanji', word.kana, item.id)
+  }
 if (existsSync('content/kotoba-n3.json')) {
   for (const theme of read('content/kotoba-n3.json').themes ?? []) {
     for (const word of theme.words ?? []) {
