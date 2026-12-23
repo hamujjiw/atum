@@ -120,6 +120,7 @@ for (const viewport of [
 
 test('Repeated Saweria visits do not award Koban or other rewards', async ({ page }) => {
   const state = accountState('new')
+  state.progress.kana = { version: 1, passed: {} }
   const user = state.user!
   const rewards = () =>
     page.evaluate(() => {
