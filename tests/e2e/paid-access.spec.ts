@@ -644,6 +644,14 @@ test.describe('kunci paket', () => {
       await page.goto('/dengar/paw-26')
       await expect(page.getByRole('button', { name: /map|peta/ })).toBeVisible()
       await shot('dengar')
+      const needsPlan = page.getByRole('button', { name: /butuh Atum Pass$|needs Atum Pass$/ })
+      await page.goto('/ulangan?bagian=ujian')
+      await page.getByRole('radio', { name: 'N4', exact: true }).first().click()
+      await expect(needsPlan).toHaveCount(5)
+      await shot('ujian')
+      await page.goto('/buku-paw')
+      await expect(needsPlan.first()).toBeVisible()
+      await shot('buku')
     })
 
   test('tamu: pengaturan kunci ditanya sekali saat membuka Paw berbayar', async ({ page }) => {
