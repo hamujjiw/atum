@@ -6,7 +6,6 @@ import { Button, Icon, IconButton } from '@/components/ui'
 import type { PawMapCity } from '@/domain/pawMap'
 import { usePaidLock } from '@/hooks/useAccess'
 import { useHomeLearningOpen } from '@/hooks/useAdmin'
-import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import shelf from './BookShelf.module.css'
 import styles from './BukuPaw.module.css'
@@ -40,7 +39,7 @@ export function BooksLayout() {
         <h1 className={page.topTitle}>{t.bukuPaw.title}</h1>
         <span aria-hidden="true" />
       </header>
-      <main className={cx(styles.main, shelf.wide)}>
+      <main className={styles.main}>
         <div className={shelf.controls}>
           <Segmented
             label={t.bukuPaw.trackLabel}
@@ -74,6 +73,7 @@ export function BooksLayout() {
               {/* Belajar dari buku, lalu cek hasilnya: Paw yang lolos tercatat di peta (Belajar di rumah). */}
               {homeOpen && (
                 <Button
+                  className={shelf.check}
                   variant="secondary"
                   icon={<Icon name="check" size={18} />}
                   onClick={() => navigate('/ujian/rumah')}

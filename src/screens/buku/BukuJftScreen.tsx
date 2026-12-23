@@ -33,6 +33,13 @@ const CATS: readonly CoverCat[] = [
   'atum-talk',
 ]
 
+// Kelompok situasi, sama dengan pembagian di docs/Rancangan_JFT_atum.md bagian 5.
+const GROUPS = [
+  { key: 'work', from: 0, to: 5, tahap: 1 },
+  { key: 'errands', from: 5, to: 12, tahap: 2 },
+  { key: 'daily', from: 12, to: 16, tahap: 3 },
+] as const
+
 /**
  * Rak Buku JFT (16 bab, PDF di public/buku-jft/): bahan belajar menurut situasi untuk JFT-Basic. Audionya terbuka
  * tanpa akun, mengunduh perlu akun seperti Buku Paw. Bab 1 gratis, bab lain mengikuti kunci paket.
@@ -71,30 +78,41 @@ export function BukuJftScreen() {
           {t.bukuPaw.downloadError}
         </p>
       )}
-      <ul className={shelf.shelf}>
-        {chapters.map(({ id, number, title }, index) => (
-          <BookCover
-            key={id}
-            tahap={index % 9}
-            number={t.bukuJft.chapter(number)}
-            title={title[locale]}
-            cat={CATS[index]!}
-            lock={
-              canOpenPath(`/dengar/${id}`)
-                ? undefined
-                : {
-                    label: `${t.bukuJft.open}, ${title[locale]}`,
-                    onOpen: () => navigate(`/dengar/${id}`),
-                  }
-            }
-            busy={busyId === id}
-            disabled={busyId !== null}
-            downloaded={downloaded.has(id)}
-            onListen={() => navigate(`/dengar/${id}`)}
-            onDownload={() => void download(id)}
-          />
-        ))}
-      </ul>
+      {GROUPS.map(({ key, from, to, tahap }) => (
+        <section
+          key={key}
+          className={shelf.group}
+          data-tahap={tahap}
+          aria-label={t.bukuJft.groups[key]}
+        >
+          <h2 className={shelf.groupTitle}>{t.bukuJft.groups[key]}</h2>
+          <ul className={shelf.shelf}>
+            {chapters.slice(from, to).map(({ id, number, title }, index, { length }) => (
+              <BookCover
+                key={id}
+                tahap={(number - 1) % 9}
+                number={t.bukuJft.chapter(number)}
+                title={title[locale]}
+                wide={index === length - 1 && index % 2 === 0}
+                cat={CATS[number - 1]!}
+                lock={
+                  canOpenPath(`/dengar/${id}`)
+                    ? undefined
+                    : {
+                        label: `${t.bukuJft.open}, ${title[locale]}`,
+                        onOpen: () => navigate(`/dengar/${id}`),
+                      }
+                }
+                busy={busyId === id}
+                disabled={busyId !== null}
+                downloaded={downloaded.has(id)}
+                onListen={() => navigate(`/dengar/${id}`)}
+                onDownload={() => void download(id)}
+              />
+            ))}
+          </ul>
+        </section>
+      ))}
     </>
   )
 }

@@ -1603,6 +1603,7 @@ export const t: Strings = {
   bukuJft: {
     title: 'JFT Books',
     lead: '16 situations, from work to emergencies. Written in Indonesian.',
+    groups: { work: 'At work', errands: 'Out and about', daily: 'Everyday life' },
     chapter: (n: number) => `Chapter ${n}`,
     preview: 'Free for now, try it out! Chapters 2 to 16 join Atum Pass later.',
     open: 'Open',

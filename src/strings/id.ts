@@ -1635,6 +1635,7 @@ export const t = {
   bukuJft: {
     title: 'Buku JFT',
     lead: '16 situasi, dari kerja sampai darurat.',
+    groups: { work: 'Tempat kerja', errands: 'Urusan di luar', daily: 'Sehari-hari' },
     chapter: (n: number) => `Bab ${n}`,
     preview: 'Lagi gratis, yuk cobain! Nanti bab 2 sampai 16 masuk Atum Pass.',
     open: 'Buka',

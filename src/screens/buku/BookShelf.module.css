@@ -11,7 +11,7 @@
 .shelf {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -22,9 +22,8 @@
   flex-direction: column;
   overflow: hidden;
   border: 2px solid var(--color-border);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-small);
   background: var(--color-surface);
-  box-shadow: 0 3px 0 var(--color-border);
 }
 
 .cover {
@@ -49,12 +48,21 @@
   line-height: 1.3;
 }
 
-.cat {
+.cats {
   position: absolute;
   right: var(--space-1);
   bottom: 0;
+  display: flex;
+}
+
+.cats img {
   width: auto;
   height: 62px;
+}
+
+/* Buku ganjil di ujung kelompok mengisi baris, supaya kartunya tidak menyisakan lubang. */
+.wide {
+  grid-column: 1 / -1;
 }
 
 .actions {
@@ -91,14 +99,78 @@
   outline-offset: -3px;
 }
 
-@media (min-width: 1024px) {
-  main.wide {
-    max-width: 1072px;
+/* Kolom sempit di HP: ikon mengecil supaya tulisannya tidak menempel ke tepi. */
+@media (max-width: 639px) {
+  .group .action svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Kerangka lama Buku Paw: satu kolom, semua baris dan kartu selebar sama, juga di desktop. */
+.controls {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.check {
+  justify-self: center;
+}
+
+.cities button {
+  max-width: none;
+}
+
+/* Satu kartu per tahap (JLPT) atau kelompok situasi (JFT). */
+.group {
+  padding: var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
+}
+
+/* Safari 15.4–16.1 belum mendukung color-mix; bungkus @supports agar var() tidak memicu IACVT. */
+@supports (border-color: color-mix(in srgb, currentColor 50%, transparent)) {
+  .group {
+    border-color: color-mix(in srgb, var(--tahap) 40%, var(--color-border));
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--tahap) 32%, var(--color-border));
+  }
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--tahap-soft);
+  color: var(--tahap-ink);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
+}
+
+.groupTitle::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tahap);
+}
+
+@media (min-width: 640px) {
+  .group {
+    padding: var(--space-3);
+  }
+
+  .groupTitle {
+    margin-bottom: var(--space-3);
   }
 
   .shelf {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .cover {
@@ -106,68 +178,15 @@
     padding: var(--space-3) 92px var(--space-3) var(--space-4);
   }
 
-  .cat {
+  .wide .cover {
+    padding-right: 356px;
+  }
+
+  .cats {
     right: var(--space-2);
+  }
+
+  .cats img {
     height: 84px;
-  }
-}
-
-/* Pilihan selebar rak di bawahnya: bertumpuk di HP, sebaris di desktop. */
-.controls {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.cities button {
-  max-width: none;
-}
-
-@media (min-width: 1024px) {
-  .controls {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 232px;
-    align-items: center;
-    gap: var(--space-4);
-  }
-
-  .controls .intro {
-    grid-column: 2 / -1;
-    text-align: left;
-  }
-}
-
-/* Buku Paw: satu judul per tahap, dan dua tahap berdampingan di desktop. */
-.stages {
-  display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-2);
-}
-
-.stageTitle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0 0 var(--space-3);
-  color: var(--tahap-ink);
-  font-size: var(--type-heading);
-  font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-leading);
-}
-
-.stageTitle::after {
-  content: '';
-  flex: 1;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--color-border);
-}
-
-@media (min-width: 1024px) {
-  .stages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-8);
-  }
-
-  .stages .pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
