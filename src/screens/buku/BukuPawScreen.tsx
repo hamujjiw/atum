@@ -16,6 +16,7 @@ import {
 } from '@/domain/bukuPaw'
 import { citiesOf, isUpcomingLevel } from '@/domain/city'
 import { nextIncompletePawId, pawCityOf, type PawMapCity } from '@/domain/pawMap'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAdmin, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useOpenCities } from '@/hooks/useOpenCities'
@@ -30,8 +31,8 @@ import styles from './BukuPaw.module.css'
 /**
  * Daftar Buku Paw PDF per tahap dengan warna tahap (Keputusan bagian 9 "Premium dan Buku Paw"):
  * hanya untuk pengguna yang masuk akun (tamu melihat ajakan masuk) dan dikunci per level JLPT yang
- * sudah terbuka (level berikutnya tetap tampil sebagai etalase). PDF dasar disimpan statis di
- * public/buku/ dan watermark ditempel di browser lewat dynamic import('pdf-lib') saat diunduh.
+ * sudah terbuka (level berikutnya tetap tampil sebagai etalase), lalu per Paw menurut kunci paket.
+ * PDF dasar disimpan statis di public/buku/ dan watermark ditempel di browser lewat dynamic import('pdf-lib') saat diunduh.
  */
 export function BukuPawScreen() {
   const navigate = useNavigate()
@@ -41,6 +42,7 @@ export function BukuPawScreen() {
   const admin = useAdmin()
   const homeOpen = useHomeLearningOpen()
   const { open: openCities } = useOpenCities()
+  const { canOpen } = usePaidLock()
   const signedIn = auth.status === 'linked'
   const courseCities = useMemo(() => citiesOf(course), [])
   const levelOf = useMemo(() => {
@@ -126,7 +128,7 @@ export function BukuPawScreen() {
 
   const handleDownload = async (pawId: string) => {
     const pawLevel = levelOf(pawCityOf(pawId) ?? '')
-    if (!signedIn || busyId || isLevelLocked(pawLevel)) return
+    if (!signedIn || busyId || isLevelLocked(pawLevel) || !canOpen(pawId)) return
     setBusyId(pawId)
     setError(null)
     try {
@@ -255,6 +257,7 @@ export function BukuPawScreen() {
               {group.paws.map((paw) => {
                 const isDone = downloaded.has(paw.pawId)
                 const isBusy = busyId === paw.pawId
+                const needsPlan = !activeLevelLocked && !canOpen(paw.pawId)
                 return (
                   <li
                     key={paw.pawId}
@@ -264,7 +267,7 @@ export function BukuPawScreen() {
                       <span className={styles.pawName}>
                         {t.bukuPaw.pawLabel(paw.number, paw.title[locale])}
                       </span>
-                      {paw.ready && (isDone || !activeLevelLocked) && (
+                      {paw.ready && (isDone || !(activeLevelLocked || needsPlan)) && (
                         <div className={styles.rowMeta}>
                           {isDone && (
                             <span className={styles.doneBadge}>
@@ -272,7 +275,7 @@ export function BukuPawScreen() {
                               {t.bukuPaw.downloaded}
                             </span>
                           )}
-                          {!activeLevelLocked && (
+                          {!activeLevelLocked && !needsPlan && (
                             <Link to={`/dengar/${paw.pawId}`} className={styles.listenLink}>
                               <Icon name="headphones" size={14} />
                               {t.bukuPaw.listenLink}
@@ -291,6 +294,16 @@ export function BukuPawScreen() {
                               className={styles.pdfBtn}
                               icon={<Icon name="lock" size={16} />}
                               aria-label={t.bukuPaw.levelLockedAction(paw.number, activeLevel)}
+                            >
+                              PDF
+                            </Button>
+                          ) : needsPlan ? (
+                            <Button
+                              variant="ghost"
+                              className={styles.pdfBtn}
+                              icon={<Icon name="lock" size={16} />}
+                              aria-label={t.bukuPaw.paidAction(paw.number)}
+                              onClick={() => navigate(`/pelajaran/${paw.pawId}`)}
                             >
                               PDF
                             </Button>

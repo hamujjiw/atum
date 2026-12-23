@@ -8,6 +8,7 @@ export function DrillTile({
   icon,
   title,
   locked,
+  label,
   note,
   wide,
   tourTarget,
@@ -16,6 +17,8 @@ export function DrillTile({
   icon: IconName
   title: string
   locked?: string
+  /** Nama lengkap untuk pembaca layar kalau judulnya saja belum cukup. */
+  label?: string
   note?: string
   /** Selebar dua kolom, untuk pilihan ganjil terakhir. */
   wide?: boolean
@@ -30,7 +33,7 @@ export function DrillTile({
       disabled={locked !== undefined}
       className={cx(styles.tile, wide && styles.wide)}
       data-tour={tourTarget}
-      aria-label={hint ? `${title}, ${hint}` : undefined}
+      aria-label={hint ? `${title}, ${hint}` : label}
       onClick={onClick}
     >
       <span className={styles.title}>

@@ -1298,6 +1298,8 @@ export const t: Strings = {
   },
 
   latsol: {
+    paidLevel: 'Needs Atum Pass',
+    paidAction: (type: string) => `${type} is locked, needs Atum Pass`,
     soon: (level: string) => `${level} practice sets are coming soon.`,
     types: {
       kosakata: 'Vocabulary',
@@ -1638,6 +1640,7 @@ export const t: Strings = {
       `Unlock ${level} on the learning map to download Paw Books for this level.`,
     levelLockedAction: (paw: number, level: string) =>
       `Paw Book ${paw}, unlock ${level} to download`,
+    paidAction: (paw: number) => `Paw Book ${paw} is locked, needs Atum Pass`,
     listenLink: 'Listen',
     downloadError: 'Could not prepare the PDF. Please try again.',
     downloadFeed: 'Did this Paw Book help? Treat atum via Feed Atum.',

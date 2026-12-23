@@ -11,6 +11,7 @@ import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { usePaidLock } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
+import { useAskLock } from '@/hooks/useAskLock'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { course } from '@/services/local/contentService'
@@ -35,7 +36,10 @@ export function ExamHub() {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
-  const { preview } = usePaidLock()
+  const { preview, canOpenPath } = usePaidLock()
+  useAskLock(true)
+  const latsolPaid = (level: string) => !canOpenPath(`/ujian/latsol/${level.toLowerCase()}`)
+  const jftPaid = !canOpenPath('/ujian/simulasi-jft')
   const availableLevels = SIM_LEVELS.filter(
     (level) => !isUpcomingLevel(level) && (admin || simulationReleased(level)),
   )
@@ -99,7 +103,9 @@ export function ExamHub() {
               options={latsolLevels.map((level) => ({
                 value: level,
                 label: level,
-                ...(isUpcomingLevel(level) && { previewDescription: t.city.soon }),
+                ...(isUpcomingLevel(level)
+                  ? { previewDescription: t.city.soon }
+                  : latsolPaid(level) && { previewDescription: t.latsol.paidLevel }),
               }))}
               onChange={setLatsolLevel}
             />
@@ -111,8 +117,13 @@ export function ExamHub() {
               {LATSOL_TYPES.map((type) => (
                 <DrillTile
                   key={type}
-                  icon={LATSOL_ICONS[type]}
+                  icon={latsolPaid(activeLatsolLevel) ? 'lock' : LATSOL_ICONS[type]}
                   title={t.latsol.types[type]}
+                  label={
+                    latsolPaid(activeLatsolLevel)
+                      ? t.latsol.paidAction(t.latsol.types[type])
+                      : undefined
+                  }
                   onClick={() =>
                     go(`/ujian/latsol/${activeLatsolLevel.toLowerCase()}/${type}`, {
                       state: { from: '/ulangan' },
@@ -145,7 +156,12 @@ export function ExamHub() {
           </div>
         </div>
         <div className={styles.pair}>
-          <Button block aria-label={t.exam.jftSim.title} onClick={() => go('/ujian/simulasi-jft')}>
+          <Button
+            block
+            aria-label={jftPaid ? t.latsol.paidAction(t.exam.jftSim.title) : t.exam.jftSim.title}
+            icon={jftPaid ? <Icon name="lock" size={18} /> : undefined}
+            onClick={() => go('/ujian/simulasi-jft')}
+          >
             {t.exam.jftSim.short}
           </Button>
           <Button variant="secondary" block onClick={() => navigate('/ujian/contoh-jft')}>

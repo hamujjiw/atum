@@ -1329,6 +1329,8 @@ export const t = {
   },
 
   latsol: {
+    paidLevel: 'Butuh Atum Pass',
+    paidAction: (type: string) => `${type} terkunci, butuh Atum Pass`,
     soon: (level: string) => `Latihan soal ${level} segera hadir.`,
     types: {
       kosakata: 'Kosakata',
@@ -1670,6 +1672,7 @@ export const t = {
       `Buka ${level} di peta belajar untuk mengunduh Buku Paw level ini.`,
     levelLockedAction: (paw: number, level: string) =>
       `Buku Paw ${paw}, buka ${level} untuk mengunduh`,
+    paidAction: (paw: number) => `Buku Paw ${paw} terkunci, butuh Atum Pass`,
     listenLink: 'Dengar audio',
     downloadError: 'Gagal menyiapkan PDF. Coba lagi sebentar.',
     downloadFeed: 'Buku Paw ini membantu? Traktir atum lewat Feed Atum.',

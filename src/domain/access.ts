@@ -1,4 +1,4 @@
-import { cityOfStage } from './city'
+import { citiesOf, cityOfStage } from './city'
 import { DAILY_CAP, PLAN_DAILY_CAP } from './closet'
 import type { Course } from './content'
 import { pawEvidence } from './paw01'
@@ -161,6 +161,14 @@ function materialOf(course: Course, pathname: string): Material {
     return { paws: N3_CITIES.flatMap((city) => ids(pawsOfCity(city))), owned: [] }
   if (root === 'ujian' && first.toLowerCase() === 'simulasi-jft') return jftMaterial()
   if (root === 'tiket') return { paws: ids(pawsOfCity(first).slice(0, 1)), owned: [] }
+
+  // Latihan soal mencampur seluruh materi satu level, jadi butuh semua Paw level itu. N5 tetap gratis.
+  if (root === 'ujian' && first.toLowerCase() === 'latsol') {
+    const level = second.toUpperCase()
+    if (level === 'N5') return none
+    const cities = citiesOf(course).filter((city) => city.jlptLevel === level)
+    return { paws: cities.flatMap(({ id }) => cityMaterial(id, []).paws), owned: [] }
+  }
 
   const stageId =
     root === 'ujian-tahap' || root === 'lompat-tahap'
