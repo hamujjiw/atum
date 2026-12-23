@@ -125,7 +125,7 @@ async function open(
   await page.evaluate((locale) => {
     localStorage.setItem(
       'atum:prefs',
-      JSON.stringify({ shareIntroSeen: true, toursSeen: 'home,rank' }),
+      JSON.stringify({ shareIntroSeen: true, toursSeen: 'home,rank,words' }),
     )
     localStorage.setItem('atum:lang', locale)
   }, lang)
@@ -334,6 +334,29 @@ test.describe('dengan akun', () => {
         ),
       ])
     expect(sizes).toEqual(['14px'])
+  })
+
+  test('dibuka lagi: papan terakhir tampil dulu selagi yang terbaru dimuat', async ({ page }) => {
+    let rows = [row('Dimas', 500)]
+    let slow = false
+    let release = () => {}
+    const held = new Promise<void>((resolve) => (release = resolve))
+    await open(page, () => ({ body: board({ rows }) }))
+    await expect(page.getByText('Dimas')).toBeVisible()
+    await page.route(`${FAKE_SUPABASE}/rest/v1/rpc/rank_*`, async (route) => {
+      if (slow) await held
+      await route.fallback()
+    })
+    await page.getByRole('link', { name: 'Kata', exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
+    rows = [row('Sari', 900)]
+    slow = true
+    await page.getByRole('link', { name: 'Balap Kucing', exact: true }).click()
+    await expect(page.getByText('Dimas')).toBeVisible()
+    await expect(page.getByText('Memuat balapan')).toHaveCount(0)
+    release()
+    await expect(page.getByText('Sari')).toBeVisible()
+    await expect(page.getByText('Dimas')).toHaveCount(0)
   })
 
   test('server gagal: bisa dicoba lagi', async ({ page }) => {

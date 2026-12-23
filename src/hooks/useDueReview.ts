@@ -10,6 +10,7 @@ import {
 import { audioService, contentService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { ensureVoiceBuckets, isVoiceBucketsReady } from '@/services/local/voicePack'
+import { useMemo } from 'react'
 import { useAsync } from './useAsync'
 
 const EMPTY: string[] = []
@@ -134,16 +135,30 @@ function sharedDue(items: Record<string, SrsItem>, taught: readonly string[], no
   return shared.due
 }
 
+// Hasil terakhir yang selesai dihitung, dipakai selama hitungan berikutnya berjalan (tiap menit, dan tiap layar
+// dibuka) supaya jumlahnya tidak sempat kembali ke nol.
+let known: { items: Record<string, SrsItem>; due: string[] } | null = null
+
+/** `ready` false: ada butir jatuh tempo, tapi ulangannya belum selesai disusun, jadi jangan bilang sudah beres. */
 export function useDueReview(
   items: Record<string, SrsItem>,
   taught: readonly string[],
   now: number,
-) {
-  const result = useAsync(
-    async () => ({ items, taught, now, due: await sharedDue(items, taught, now) }),
-    [items, taught, now],
-  )
-  return result.data?.items === items && result.data.taught === taught && result.data.now === now
-    ? result.data.due
-    : EMPTY
+): { due: string[]; ready: boolean } {
+  const result = useAsync(async () => {
+    const due = await sharedDue(items, taught, now)
+    known = { items, due }
+    return { items, taught, now, due }
+  }, [items, taught, now])
+  const { data, status } = result
+  const fresh =
+    data?.items === items && data.taught === taught && data.now === now ? data.due : null
+  return useMemo(() => {
+    if (fresh) return { due: fresh, ready: true }
+    if (status === 'failed') return { due: EMPTY, ready: true }
+    const open = new Set(dueItemIds(items, now))
+    if (open.size === 0) return { due: EMPTY, ready: true }
+    const due = known?.due.filter((id) => open.has(id)) ?? EMPTY
+    return { due, ready: due.length > 0 || known?.items === items }
+  }, [fresh, status, items, now])
 }

@@ -1,5 +1,5 @@
 import type { PointerEvent } from 'react'
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CatLook } from '@/domain/catLook'
 import type { SetId } from '@/domain/costume'
 import type { CatExpression, CatFacing, CatMood, CatReaction, MascotId } from '@/domain/mascot'
@@ -674,7 +674,8 @@ export function CatRig2D({
     }
   }, [])
 
-  useEffect(() => {
+  // Sebelum layar dilukis, supaya kucing tidak menyusul sesudah bayangannya.
+  useLayoutEffect(() => {
     const svg = svgRef.current
     if (!svg) return
 
