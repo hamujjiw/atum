@@ -64,6 +64,7 @@ async function open(
   page: Page,
   answer: (rpc: string, body: Record<string, unknown>) => { status?: number; body: unknown },
   lang: 'id' | 'en' = 'id',
+  todayXp = 0,
 ) {
   await page.setViewportSize({ width: 375, height: 660 })
   const server = await fakeSupabase(page, [{ ...RINA }])
@@ -77,7 +78,10 @@ async function open(
     onboarding: { reason: 'budaya', dailyGoal: 2, kana: 'none', startUnit: 'u1', completedAt: 1 },
     settings: { autoAudio: true, sfx: true, haptics: true, arrivals: ['fukuoka'] },
     stats: { xpTotal: 250, lessonsCompleted: 3, streakCurrent: 0, streakLongest: 2 },
-    history: { [week]: { xp: 120, lessons: 2, reviews: 0 } },
+    history: {
+      [week]: { xp: 120, lessons: 2, reviews: 0 },
+      ...(todayXp > 0 && { [localDate()]: { xp: todayXp, lessons: 80, reviews: 0 } }),
+    },
     badges: {},
     created_at: '2026-12-01T00:00:00Z',
   })
@@ -196,11 +200,32 @@ test.describe('dengan akun', () => {
           .last()
           .evaluate((node) => Math.round(node.getBoundingClientRect().top))
       const top = await titleTop()
+      await expect(page.getByText(/udah penuh|is full for today/)).toHaveCount(0)
       await page.waitForTimeout(400)
       await page.screenshot({ path: testInfo.outputPath(`papan-${lang}.png`) })
       await page.locator('nav [data-tab="review"]:visible').click()
       await expect(page).toHaveURL(/ulangan/)
       expect(await titleTop()).toBe(top)
+    })
+
+  for (const [lang, full] of [
+    ['id', 'XP balapan hari ini udah penuh, lanjut besok!'],
+    ['en', 'Your race XP is full for today!'],
+  ] as const)
+    test(`batas XP harian dijelaskan, dan penandanya hanya saat penuh (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      const rows = [...board().rows, row('Rina', 0, { me: true, mascot: 'miko' })]
+      await open(page, () => ({ body: board({ rows }) }), lang, 1200)
+      await expect(page.getByText(full)).toBeVisible()
+      await expect(page.locator('li[data-place="1"]')).toContainText(/1[.,]\d{3} XP/)
+      await expectNoHorizontalScroll(page)
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: testInfo.outputPath(`penuh-${lang}.png`) })
+      await page.getByRole('button', { name: lang === 'id' ? 'Hadiah' : 'Rewards' }).click()
+      await expect(page.locator('dialog[open]')).toContainText(/1[.,]000 XP/)
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: testInfo.outputPath(`aturan-${lang}.png`) })
     })
 
   test('hadiah minggu lalu masuk sekali, dan berhenti ikut mengosongkan papan', async ({

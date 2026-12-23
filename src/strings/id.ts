@@ -177,6 +177,8 @@ export const t = {
   rank: {
     title: 'Balap Kucing',
     left: (days: number) => `${days} hari lagi`,
+    /** Tampil begitu XP hari ini mencapai batas harian balapan. */
+    full: 'XP balapan hari ini udah penuh, lanjut besok!',
     you: 'Kamu',
     xp: (xp: number) => `${formatNumber(xp)} XP`,
     place: (place: number) => `${place <= 3 ? 'Juara' : 'Urutan'} ${place}`,
@@ -202,7 +204,7 @@ export const t = {
     failed: 'Balapan belum bisa dimuat.',
     retry: 'Coba lagi',
     how: [
-      'Belajar kayak biasa, XP-mu dihitung.',
+      'Belajar kayak biasa, maksimal 1.000 XP dihitung sehari.',
       'Lawanmu paling banyak 30 orang acak.',
       'Mulai lagi dari nol tiap Senin.',
     ] as readonly string[],
