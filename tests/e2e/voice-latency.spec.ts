@@ -40,19 +40,19 @@ function playedTexts(): string[] {
   return [...texts]
 }
 
-test('soal dan kartu kata memakai rekaman, bukan suara perangkat', async ({ page }) => {
+test('soal dan kartu kata punya rekaman', async ({ page }) => {
   await page.goto('/')
   const texts = playedTexts()
-  const device = await page.evaluate(async (texts) => {
+  const missing = await page.evaluate(async (texts) => {
     const voicePath = '/src/services/local/voicePack.ts'
     const { voiceReady } = await import(/* @vite-ignore */ voicePath)
     await voiceReady
     const path = '/src/services/local/audioService.ts'
     const { voiceSource } = await import(/* @vite-ignore */ path)
-    return texts.filter((text) => voiceSource(text) === 'device')
+    return texts.filter((text) => voiceSource(text) === 'missing')
   }, texts)
-  console.log(`${texts.length} teks diputar, ${device.length} jatuh ke suara perangkat`, device)
-  expect(device).toEqual([])
+  console.log(`${texts.length} teks diputar, ${missing.length} tanpa rekaman`, missing)
+  expect(missing).toEqual([])
 })
 
 test('klip yang sudah didekode dimulai < 30 ms setelah play, dengan offset melewati hening', async ({
@@ -97,4 +97,35 @@ test('klip yang sudah didekode dimulai < 30 ms setelah play, dengan offset melew
   expect(result.delay).not.toBeNull()
   expect(result.delay!).toBeLessThan(30)
   expect(result.offset!).toBeGreaterThan(0.05)
+})
+
+test('rekaman gagal dimuat: atum diam dan memberi tahu, tidak memakai suara bawaan browser', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const log = { browser: 0, failed: 0 }
+    ;(window as unknown as { log: typeof log }).log = log
+    Object.defineProperty(window, 'speechSynthesis', {
+      value: {
+        speaking: false,
+        pending: false,
+        getVoices: () => [{ name: 'Kyoko', lang: 'ja-JP', localService: true }],
+        addEventListener: () => {},
+        cancel: () => {},
+        speak: () => (log.browser += 1),
+      },
+    })
+    window.addEventListener('atum:audio-failed', () => (log.failed += 1))
+  })
+  await page.route(/voice-\d+[^/]*\.bin/, (route) => route.abort())
+  await page.goto('/')
+  await page.evaluate(async () => {
+    const path = '/src/services/local/audioService.ts'
+    const { audioService } = await import(/* @vite-ignore */ path)
+    audioService.play('はじめまして。リナです。')
+  })
+  const log = () =>
+    page.evaluate(() => (window as unknown as { log: { browser: number; failed: number } }).log)
+  await expect.poll(async () => (await log()).failed, { timeout: 20_000 }).toBeGreaterThan(0)
+  expect((await log()).browser).toBe(0)
 })

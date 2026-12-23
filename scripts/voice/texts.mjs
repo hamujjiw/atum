@@ -159,7 +159,7 @@ const add = (text, slow, pack, fallback, city) => {
   if (isSilent(kanaOf(clean))) return
   // Kanji dibacakan dari bacaan kananya supaya mesin suara tidak salah baca (日 bisa ひ atau にち).
   // Versi pelan selalu dibuat, juga untuk kata utuh yang tidak perlu dipenggal: tombol kura-kura
-  // tidak boleh jatuh ke suara bawaan browser.
+  // tidak boleh diam.
   const paced = slow ? slowSpeechText(clean, slowGlossary) : clean
   const reading = slow ? kanaOf(paced) : withPauses(kanaOf(paced))
   const entry = { key, text: reading, slow, pack }
@@ -383,7 +383,7 @@ walk(read('content/tiket-sendai.json'), undefined, SENDAI_PACK, false, 'sendai')
   }
 }
 // Semua teks Paw yang benar-benar diputar pemutar (soal sesi buatan generator, dialog beberapa kalimat, versi pelan
-// kartu kata, dan pilihan yang bersuara saat diketuk), supaya tidak jatuh ke suara perangkat.
+// kartu kata, dan pilihan yang bersuara saat diketuk), supaya tidak diam.
 for (const { paw, text, slow, fallback } of pawPlayedTexts()) {
   const { city, pack } = pawCityAndPack(paw)
   add(text, slow, pack, fallback ?? false, city)

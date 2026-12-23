@@ -578,7 +578,7 @@ class Book:
         elif audio and not self.m.sentences[key]:
             self._err(f'{where}: 「{jp}」 hanya contoh jawaban, tidak punya arti di materi')
         elif audio and not self.m.has_clip(key):
-            self.warnings.append(f'{where}: 「{jp}」 belum punya rekaman (halaman dengar memakai suara perangkat)')
+            self.warnings.append(f'{where}: 「{jp}」 belum punya rekaman (halaman dengar tidak berbunyi)')
         if not self.m.allowed_text_kanji(jp):
             self._err(f'{where}: 「{jp}」 memakai kanji yang belum dikenalkan di materi')
 

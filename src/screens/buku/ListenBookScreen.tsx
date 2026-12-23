@@ -29,7 +29,7 @@ const wordAudio = (word: BukuPawVocabItem) =>
  * Halaman dengar publik `/dengar/:pawId` (terbuka tanpa akun; Paw di luar yang gratis mengikuti kunci paket):
  * diakses lewat pindai kode QR di Buku Paw berbahasa Indonesia. Tampil dalam bahasa Indonesia
  * kecuali pengunjung sudah memilih bahasa Inggris di aplikasi, dan memutar klip audio yang tersedia
- * lewat `audioService` (otomatis memakai suara perangkat bila kalimat belum memiliki klip rekaman).
+ * lewat `audioService`.
  */
 export function ListenBookScreen() {
   const { pawId } = useParams()

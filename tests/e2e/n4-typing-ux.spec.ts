@@ -762,12 +762,6 @@ test('mobile composition preview, blur recovery, cafe submit, and audio fallback
     localStorage.setItem('atum:v1', JSON.stringify(saved))
   })
   await page.goto('/persiapan-kana/tes')
-  await page.evaluate(() => {
-    if (window.speechSynthesis) {
-      window.speechSynthesis.getVoices = () => []
-      window.speechSynthesis.dispatchEvent(new Event('voiceschanged'))
-    }
-  })
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   const optionA = page.getByRole('button', { name: 'Putar pilihan A', exact: true })
   await expect(optionA).toBeVisible()

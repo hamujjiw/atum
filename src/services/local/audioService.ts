@@ -1,8 +1,7 @@
 import { hasKanji } from '@/domain/hints'
-import { slowSpeechText } from '@/domain/slowSpeech'
 import { isOneMora, isSilent, moraLetter, type VoiceSpeaker } from '@/domain/voice'
 import type { AudioService, CueKind } from '../types'
-import { kanaOf, plainOf, speechGlossary } from './contentService'
+import { kanaOf, plainOf } from './contentService'
 import { createMusic, type Music } from './music'
 import { store } from './store'
 import {
@@ -23,14 +22,7 @@ import {
   type ClipRef,
 } from './voicePack'
 
-const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined
 let context: AudioContext | null = null
-
-const NATURAL = /natural|neural|online|network|enhanced|premium|siri|google/i
-const PREFERRED = /nanami|keita|kyoko|o-ren|otoya|hattori/i
-const LOW_QUALITY = /compact|espeak/i
-
-let cachedVoice: SpeechSynthesisVoice | null = null
 
 // Getar hanya saat selesai belajar, seperti Duolingo; menjawab soal cukup dengan bunyi. Vibration API
 // tidak bisa mengatur kekuatan, jadi rasanya diatur lewat panjang dan jumlah denyut.
@@ -56,11 +48,7 @@ const loudness = (frequency: number) => Math.min(1.2, Math.max(0.7, (700 / frequ
 
 const hapticsSupported = typeof navigator !== 'undefined' && 'vibrate' in navigator
 
-const NORMAL_RATE = 0.95
-const SLOW_RATE = 0.5
-
-let current: SpeechSynthesisUtterance | null = null
-let pendingSpeak: ReturnType<typeof setTimeout> | undefined
+let pendingPart: ReturnType<typeof setTimeout> | undefined
 let currentSource: AudioBufferSourceNode | null = null
 let playToken = 0
 let speaking = false
@@ -75,41 +63,6 @@ function setSpeaking(value: boolean) {
   music?.duck(value)
   for (const listener of speakingListeners) listener()
 }
-
-function score(voice: SpeechSynthesisVoice) {
-  return (
-    (NATURAL.test(voice.name) ? 2 : 0) +
-    (PREFERRED.test(voice.name) ? 1 : 0) +
-    (voice.localService ? 0 : 1) -
-    (LOW_QUALITY.test(voice.name) ? 3 : 0)
-  )
-}
-
-function japaneseVoice() {
-  if (cachedVoice) return cachedVoice
-  const voices = (synth?.getVoices() ?? []).filter((voice) =>
-    voice.lang.replace('_', '-').toLowerCase().startsWith('ja'),
-  )
-  cachedVoice = voices.sort((a, b) => score(b) - score(a))[0] ?? null
-  return cachedVoice
-}
-
-const voicesListeners = new Set<() => void>()
-
-synth?.addEventListener?.('voiceschanged', () => {
-  cachedVoice = null
-  for (const listener of voicesListeners) listener()
-})
-
-/** Suara Jepang perangkat yang cukup baik untuk jadi suara utama. */
-function deviceVoice() {
-  const voice = synth ? japaneseVoice() : null
-  return voice && !LOW_QUALITY.test(voice.name) ? voice : null
-}
-
-/** Rekaman jadi suara utama; suara perangkat hanya kalau pengguna memilihnya dan perangkat punya suara Jepang. */
-const preferDevice = () =>
-  store.getState().user?.settings.voice === 'device' && deviceVoice() !== null
 
 let sfxOut: GainNode | null = null
 let voiceOut: AudioNode | null = null
@@ -126,7 +79,7 @@ const RESUME_TIMEOUT_MS = 180
 
 /** Dipicu tepat sebelum pemutaran dihentikan karena perpindahan aplikasi / reset AudioContext. */
 export const AUDIO_INTERRUPTED_EVENT = 'atum:audio-interrupted'
-/** Dipicu saat pemutaran audio gagal di semua jalur (Web Audio, elemen media, dan suara perangkat). */
+/** Dipicu saat pemutaran audio gagal di semua jalur (Web Audio dan elemen media) atau teksnya tidak punya rekaman. */
 export const AUDIO_FAILED_EVENT = 'atum:audio-failed'
 
 function notifyInterrupted() {
@@ -485,38 +438,14 @@ function tone({ notes, step, ring }: { notes: number[]; step: number; ring: numb
   }
 }
 
-/** Cadangan saat klip belum ada: mesin suara bawaan perangkat. */
-function speak(text: string, slow: boolean, busy: boolean) {
-  if (!synth) {
-    setSpeaking(false)
-    notifyPlaybackFailed()
-    return
-  }
-  const utterance = new SpeechSynthesisUtterance(slow ? slowSpeechText(text, speechGlossary) : text)
-  utterance.lang = 'ja-JP'
-  utterance.rate = slow ? SLOW_RATE : NORMAL_RATE
-  utterance.volume = 1
-  const voice = japaneseVoice()
-  if (voice) utterance.voice = voice
-  utterance.onstart = () => current === utterance && setSpeaking(true)
-  utterance.onend = () => current === utterance && setSpeaking(false)
-  utterance.onerror = (event) => {
-    if (current !== utterance) return
-    setSpeaking(false)
-    if (event.error !== 'canceled' && event.error !== 'interrupted') notifyPlaybackFailed()
-  }
-  // Disimpan supaya tidak dibersihkan browser sebelum selesai diucapkan.
-  current = utterance
-  // Di Chrome, bicara tepat setelah cancel bisa memotong awal suara. Beri jeda sebentar.
-  if (busy) pendingSpeak = setTimeout(() => current && synth.speak(current), 90)
-  else synth.speak(utterance)
+function playbackFailed() {
+  setSpeaking(false)
+  notifyPlaybackFailed()
 }
 
 function silence() {
   playToken += 1
-  clearTimeout(pendingSpeak)
-  current = null
-  synth?.cancel()
+  clearTimeout(pendingPart)
   stopMediaElement()
   try {
     currentSource?.stop()
@@ -629,27 +558,20 @@ if (webAudio) {
   })
 }
 
-function fallbackToMediaOrSpeech(
+function fallbackToMedia(
   text: string,
   slow: boolean,
   speaker: VoiceSpeaker | undefined,
   token: number,
   onDone?: () => void,
-  onSpeechFallback?: () => void,
 ) {
-  const speech = () => {
-    if (token !== playToken) return
-    if (onSpeechFallback) onSpeechFallback()
-    else if (speaker !== 'kana' && synth && japaneseVoice()) speak(kanaOf(text), slow, false)
-    else {
-      setSpeaking(false)
-      notifyPlaybackFailed()
-    }
+  const failed = () => {
+    if (token === playToken) playbackFailed()
   }
   void clipRawBytes(text, slow, speaker).then((raw) => {
     if (token !== playToken) return
-    if (raw) playViaMediaElement(raw, token, onDone, speech)
-    else speech()
+    if (raw) playViaMediaElement(raw, token, onDone, failed)
+    else failed()
   })
 }
 
@@ -659,7 +581,7 @@ function fallbackToMediaOrSpeech(
 function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
   claimPlaybackSession()
   const token = playToken
-  const onFallback = () => fallbackToMediaOrSpeech(text, slow, speaker, token)
+  const onFallback = () => fallbackToMedia(text, slow, speaker, token)
   const ctx = audioContext()
   if (!ctx) {
     onFallback()
@@ -782,7 +704,7 @@ export function splitSentences(text: string): string[] {
 
 /**
  * Jika dialog gabungan tidak punya satu klip tunggal, tetapi tiap baris penyusunnya punya rekaman sendiri,
- * kembalikan urutan klip tiap baris agar bisa diputar berurutan tanpa jatuh ke suara perangkat.
+ * kembalikan urutan klip tiap baris agar bisa diputar berurutan.
  */
 function clipPartsFor(original: string, slow: boolean, own?: VoiceSpeaker): ClipRef[] | null {
   const parts = splitSentences(original)
@@ -798,13 +720,9 @@ function clipPartsFor(original: string, slow: boolean, own?: VoiceSpeaker): Clip
 
 const PART_GAP_MS = 220
 
-function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) {
+function playClipSequence(refs: ClipRef[]) {
   claimPlaybackSession()
   const ctx = audioContext()
-  if (!ctx) {
-    if (fallbackText && refs[0]?.speaker !== 'kana') speak(fallbackText, slow, false)
-    return
-  }
   const token = playToken
   const step = (at: number) => {
     if (token !== playToken) return
@@ -819,23 +737,9 @@ function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) 
         setSpeaking(false)
         return
       }
-      pendingSpeak = setTimeout(() => step(at + 1), PART_GAP_MS)
+      pendingPart = setTimeout(() => step(at + 1), PART_GAP_MS)
     }
-    const speechFallback = () => {
-      const remaining = refs
-        .slice(at)
-        .filter((item) => item.speaker !== 'kana')
-        .map((item) => kanaOf(item.text))
-        .join('。')
-      const spoken = remaining || (at === 0 ? fallbackText : '')
-      if (spoken && ref.speaker !== 'kana' && synth && japaneseVoice()) speak(spoken, slow, false)
-      else {
-        setSpeaking(false)
-        notifyPlaybackFailed()
-      }
-    }
-    const onFallback = () =>
-      fallbackToMediaOrSpeech(ref.text, ref.slow ?? false, ref.speaker, token, next, speechFallback)
+    const onFallback = () => fallbackToMedia(ref.text, ref.slow ?? false, ref.speaker, token, next)
     const stepCtx = context ?? ctx
     if (!isUsableContext(stepCtx)) {
       onFallback()
@@ -860,24 +764,25 @@ function playClipSequence(refs: ClipRef[], fallbackText: string, slow: boolean) 
 }
 
 /**
- * Rekaman yang diputar untuk teks ini: `silent` kalau sengaja tanpa suara, `device` kalau tidak ada rekamannya
- * (dibacakan suara perangkat). Dipakai `play` dan `preload`, jadi preload mengambil klip yang memang akan diputar.
+ * Rekaman yang diputar untuk teks ini: `silent` kalau sengaja tanpa suara, `missing` kalau tidak ada rekamannya
+ * (tidak berbunyi; suara bawaan perangkat tidak pernah dipakai). Dipakai `play` dan `preload`, jadi preload
+ * mengambil klip yang memang akan diputar.
  */
 function clipFor(
   original: string,
   slow: boolean,
   own?: VoiceSpeaker,
-): ClipRef | 'silent' | 'device' {
+): ClipRef | 'silent' | 'missing' {
   const letter = own === 'kana'
   const reading = kanaOf(original)
   if (!letter && isOneMora(reading)) {
     // Kata satu suku kata berkanji (misalnya 歯 → は) dibaca sebagai kata, bukan partikel (は → わ).
-    // Kata satu suku kata memakai klip huruf versi biasa dan tidak pernah jatuh ke suara perangkat.
+    // Kata satu suku kata memakai klip huruf versi biasa saja.
     const sound = moraLetter(reading, !hasKanji(original))
     return hasClip(sound, false, 'kana') ? { text: sound, speaker: 'kana' } : 'silent'
   }
   // Huruf tunggal hanya diputar dari klip hurufnya (versi pelan untuk tombol kura-kura di soal dengar huruf);
-  // tanpa klip tetap diam, tidak jatuh ke suara perangkat.
+  // tanpa klip tetap diam.
   if (letter) {
     if (slow && hasClip(original, true, 'kana')) return { text: original, slow, speaker: 'kana' }
     return hasClip(original, false, 'kana') ? { text: original, speaker: 'kana' } : 'silent'
@@ -890,18 +795,18 @@ function clipFor(
   const ownText = own && candidates.find((candidate) => hasClip(candidate, slow, own))
   if (ownText) return { text: ownText, slow, speaker: own }
   const text = candidates.find((candidate) => hasClip(candidate, slow))
-  return text ? { text, slow } : 'device'
+  return text ? { text, slow } : 'missing'
 }
 
 export function hasRecordedVoice(text: string): boolean {
   return typeof clipFor(text, false) === 'object' || clipPartsFor(text, false) !== null
 }
 
-/** Sumber suara untuk teks ini: rekaman, sengaja diam, atau suara perangkat. Untuk pemeriksaan cakupan rekaman. */
-export function voiceSource(text: string, speaker?: VoiceSpeaker): 'clip' | 'silent' | 'device' {
+/** Sumber suara untuk teks ini: rekaman, sengaja diam, atau tidak ada rekamannya. Untuk pemeriksaan cakupan rekaman. */
+export function voiceSource(text: string, speaker?: VoiceSpeaker): 'clip' | 'silent' | 'missing' {
   const clip = clipFor(text, false, speaker)
   if (typeof clip === 'object') return 'clip'
-  if (clip === 'device' && clipPartsFor(text, false, speaker) !== null) return 'clip'
+  if (clip === 'missing' && clipPartsFor(text, false, speaker) !== null) return 'clip'
   return clip
 }
 
@@ -910,41 +815,29 @@ export function resolveVoiceClip(
   text: string,
   slow = false,
   speaker?: VoiceSpeaker,
-): ClipRef | 'silent' | 'device' {
+): ClipRef | 'silent' | 'missing' {
   return clipFor(text, slow, speaker)
 }
 
-function playResolved(
-  original: string,
-  options: { slow?: boolean; speaker?: VoiceSpeaker } | undefined,
-  busy: boolean,
-) {
+function playResolved(original: string, options?: { slow?: boolean; speaker?: VoiceSpeaker }) {
   const slow = options?.slow ?? false
   const clip = clipFor(original, slow, options?.speaker)
   if (clip === 'silent') {
     if (options?.speaker === 'kana' && !isVoiceBucketsReady(['core'])) notifyPlaybackFailed()
     return
   }
-  const letter = clip !== 'device' && clip.speaker === 'kana'
-  // Teks tanpa rekaman, atau pengguna memilih suara perangkat, dibacakan mesin suara perangkat. Klip huruf tidak.
-  if (webAudio && clip !== 'device' && (letter || !preferDevice())) {
+  if (clip !== 'missing') {
     playClip(clip.text, clip.slow ?? false, clip.speaker)
     return
   }
-  if (webAudio && clip === 'device' && !preferDevice()) {
-    const parts = clipPartsFor(original, slow, options?.speaker)
-    if (parts) {
-      playClipSequence(parts, kanaOf(original), slow)
-      return
-    }
-  }
-  if (!letter) speak(kanaOf(original), slow, busy)
+  const parts = clipPartsFor(original, slow, options?.speaker)
+  if (parts) playClipSequence(parts)
+  // Kecepatan biasa lebih baik daripada diam kalau hanya versi pelannya yang tidak ada.
+  else if (slow) playResolved(original, { ...options, slow: false })
+  else playbackFailed()
 }
 
 export const audioService: AudioService = {
-  get supported() {
-    return Boolean(synth) || (webAudio && voiceSpeaker !== null)
-  },
   hapticsSupported,
   get voiceCredit() {
     return voiceSpeaker
@@ -958,15 +851,7 @@ export const audioService: AudioService = {
     (hasClip(text) ||
       hasClip(plainOf(text)) ||
       hasClip(kanaOf(text)) ||
-      clipPartsFor(text, false) !== null ||
-      deviceVoice() !== null),
-
-  deviceVoiceName: () => deviceVoice()?.name ?? null,
-
-  onVoicesChange(listener) {
-    voicesListeners.add(listener)
-    return () => voicesListeners.delete(listener)
-  },
+      clipPartsFor(text, false) !== null),
 
   preload(entries, options) {
     if (!webAudio) return
@@ -983,14 +868,13 @@ export const audioService: AudioService = {
       }
       return
     }
-    const device = preferDevice()
     const clips: ClipRef[] = []
     for (const entry of list) {
       const { text, slow = false, speaker } = typeof entry === 'string' ? { text: entry } : entry
       const clip = clipFor(text, slow, speaker)
-      if (typeof clip === 'object' && (clip.speaker === 'kana' || !device)) {
+      if (typeof clip === 'object') {
         clips.push(clip)
-      } else if (clip === 'device' && !device) {
+      } else if (clip === 'missing') {
         const parts = clipPartsFor(text, slow, speaker)
         if (parts) clips.push(...parts)
       }
@@ -1003,36 +887,33 @@ export const audioService: AudioService = {
   },
 
   play(original, options) {
-    const busy = Boolean(synth && (synth.speaking || synth.pending))
     silence()
     if (!original.trim()) return
     const slow = options?.slow ?? false
     const kanaOnly = options?.speaker === 'kana' || isOneMora(kanaOf(original))
-    if (webAudio && (kanaOnly || !preferDevice())) {
-      const clip = clipFor(original, slow, options?.speaker)
-      const parts = clip === 'device' ? clipPartsFor(original, slow, options?.speaker) : null
-      const own = options?.speaker && options.speaker !== 'kana' ? options.speaker : undefined
-      const missingOwn =
-        Boolean(own) &&
-        ((typeof clip === 'object' && clip.speaker !== own) ||
-          (parts !== null && parts.some((part) => part.speaker !== own && part.speaker !== 'kana')))
-      const found = (typeof clip === 'object' || parts !== null) && !missingOwn
-      const needsLoad = kanaOnly
-        ? !found && !isVoiceBucketsReady(['core'])
-        : !found && clip !== 'silent' && !isVoiceIndexReady()
-      if (needsLoad) {
-        claimPlaybackSession()
-        audioContext()
-        const token = playToken
-        const load = kanaOnly ? ensureVoiceBuckets(['core']) : ensureVoiceIndex()
-        void load.then(() => {
-          if (token !== playToken) return
-          playResolved(original, options, false)
-        })
-        return
-      }
+    const clip = clipFor(original, slow, options?.speaker)
+    const parts = clip === 'missing' ? clipPartsFor(original, slow, options?.speaker) : null
+    const own = options?.speaker && options.speaker !== 'kana' ? options.speaker : undefined
+    const missingOwn =
+      Boolean(own) &&
+      ((typeof clip === 'object' && clip.speaker !== own) ||
+        (parts !== null && parts.some((part) => part.speaker !== own && part.speaker !== 'kana')))
+    const found = (typeof clip === 'object' || parts !== null) && !missingOwn
+    const needsLoad = kanaOnly
+      ? !found && !isVoiceBucketsReady(['core'])
+      : !found && clip !== 'silent' && !isVoiceIndexReady()
+    if (needsLoad) {
+      claimPlaybackSession()
+      audioContext()
+      const token = playToken
+      const load = kanaOnly ? ensureVoiceBuckets(['core']) : ensureVoiceIndex()
+      void load.then(() => {
+        if (token !== playToken) return
+        playResolved(original, options)
+      })
+      return
     }
-    playResolved(original, options, busy)
+    playResolved(original, options)
   },
 
   stop() {
