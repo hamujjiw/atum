@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import { FeedSoonCard } from '@/components/app/FeedSoon'
+import { PreviewNote } from '@/components/app/PreviewNote'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, type IconName } from '@/components/ui'
 import { citiesOf, isUpcomingLevel, UPCOMING_LEVELS, type UpcomingLevel } from '@/domain/city'
@@ -26,16 +27,6 @@ const LATSOL_ICONS: Record<LatsolType, IconName> = {
   tatabahasa: 'puzzle',
   membaca: 'book',
   mendengar: 'headphones',
-}
-
-/** Catatan halus di materi yang masih gratis dan nanti ikut paket (keputusan pemilik, 23 Desember 2026). */
-function PreviewNote({ text }: { text: string }) {
-  return (
-    <p className={styles.preview}>
-      <Icon name="sakura" size={18} />
-      <span>{text}</span>
-    </p>
-  )
 }
 
 /** Isi segmen Ujian di tab Ulangan: satu kartu JLPT (latihan soal dan simulasi per level), JFT, lalu ujian tahap. */
@@ -161,6 +152,14 @@ export function ExamHub() {
             {t.exam.sampleTitle}
           </Button>
         </div>
+        <Button
+          variant="secondary"
+          block
+          icon={<Icon name="book" size={18} />}
+          onClick={() => navigate('/buku-jft')}
+        >
+          {t.bukuJft.title}
+        </Button>
         {preview && <PreviewNote text={t.exam.previewNote.jft} />}
       </section>
       <section className={styles.card} aria-labelledby="practice-title">

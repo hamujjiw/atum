@@ -214,3 +214,79 @@
 .linkReset {
   text-decoration: none;
 }
+
+/* Buku JFT: kata bertumpuk dengan kalimat contohnya; di desktop isinya dua kolom. */
+.stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.example {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.jpSmall {
+  font-size: var(--jp-sm);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.phrase {
+  display: inline-block;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  line-height: var(--type-caption-leading);
+}
+
+.ask {
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+}
+
+.speaking {
+  border-color: var(--tahap);
+  background: var(--tahap-soft);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-5) var(--space-4);
+}
+
+.cards.columns {
+  gap: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .wide {
+    max-width: 1040px;
+  }
+
+  .banner:has(+ .wide) .bannerInner {
+    max-width: 1008px;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .cards.columns {
+    gap: var(--space-3) var(--space-4);
+    align-items: stretch;
+  }
+}

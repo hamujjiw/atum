@@ -203,7 +203,7 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
     '/ujian/latihan/%202001',
   ]
   const n3 = ['/kata/n3', '/Kata/N3/tema', '/latihan-kata/n3', '/latihan-kata/n3/tema']
-  const jft = ['/ujian/simulasi-jft', '/Ujian/Simulasi-JFT/']
+  const jft = ['/ujian/simulasi-jft', '/Ujian/Simulasi-JFT/', '/dengar/jft-02', '/Dengar/JFT-16/']
   for (const path of [...hiroshima, ...n3, ...jft]) {
     expect(isPaidPath(course, path), path).toBe(true)
     expect(open(path, null), path).toBe(true)
@@ -217,6 +217,8 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
   for (const path of [
     '/dengar/paw-24',
     '/dengar/lain',
+    '/dengar/jft-01',
+    '/buku-jft',
     '/kata',
     '/latihan-kata',
     '/ulangan/sesi',
@@ -416,7 +418,7 @@ test.describe('kunci paket', () => {
 
       await page.goto('/ulangan?bagian=pola')
       await city(page, 'Hiroshima').click()
-      await page.getByRole('radio', { name: 'Semua', exact: true }).click()
+      await page.getByRole('radio', { name: /^Semua \d+$/ }).click()
       await patternRow(page, 25).click()
       await expect(page.getByRole('dialog').getByText('Contoh kalimat')).toBeVisible()
 
@@ -442,7 +444,7 @@ test.describe('kunci paket', () => {
 
     await page.goto('/ulangan?bagian=pola')
     await city(page, 'Hiroshima').click()
-    await page.getByRole('radio', { name: 'Semua', exact: true }).click()
+    await page.getByRole('radio', { name: /^Semua \d+$/ }).click()
     await patternRow(page, 25).click()
     await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
     await expect(locked(page)).toBeVisible()
@@ -568,7 +570,7 @@ test.describe('kunci paket', () => {
       await shot('kata-tombol')
       await page.goto('/ulangan?bagian=pola')
       await city(page, 'Hiroshima').click()
-      await page.getByRole('radio', { name: lang === 'id' ? 'Semua' : 'All', exact: true }).click()
+      await page.getByRole('radio', { name: lang === 'id' ? /^Semua \d+$/ : /^All \d+$/ }).click()
       await center(patternRow(page, 25))
       await shot('pola')
       await kanjiBoard(page, 'Hiroshima')

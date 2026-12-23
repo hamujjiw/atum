@@ -97,6 +97,19 @@ for (const entry of read('src/domain/bukuPawManifest.json')) {
     for (const example of pattern.examples ?? []) add('buku paw contoh', example.jp, entry.pawId)
   for (const line of entry.dialog?.lines ?? []) add('buku paw dialog', line.jp, entry.pawId)
 }
+for (const book of read('src/domain/bukuJftManifest.json')) {
+  const words = book.groups.flatMap((group) => group.words)
+  for (const line of [...words, ...words.map((word) => word.example), ...book.phrases])
+    add('buku jft', line.kana, book.id)
+  for (const line of [...book.dialog, ...book.listening.flatMap((question) => question.lines)])
+    add('buku jft', line.kana, book.id, line.who === 'guide' ? undefined : line.who)
+}
+for (const file of ['contoh-jft', 'simulasi-jft']) {
+  const exam = read(`content/${file}.json`)
+  for (const section of exam.sections ?? exam.sets.flatMap((set) => set.sections))
+    for (const q of section.questions)
+      for (const step of listenSteps(q)) add(file, step.text, q.id, step.speaker)
+}
 
 const clips = read('src/assets/voice/index.json').clips
 // Pastikan setiap klip yang diputar sebuah rute berada di ember indeks yang benar-benar dimuat rute tersebut
