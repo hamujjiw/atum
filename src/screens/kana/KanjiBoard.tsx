@@ -1,5 +1,5 @@
 import { Mastery } from '@/components/ui/Mastery'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
@@ -16,6 +16,7 @@ import {
   nextKanjiToLearn,
 } from '@/domain/kanjiSession'
 import { kanjiLibrary } from '@/domain/kanjiShelves'
+import { itemSound } from '@/domain/itemSound'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
 import {
   availableKanji,
@@ -37,6 +38,7 @@ import { audioService } from '@/services'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { MemoryHint } from '@/components/exercises/MemoryHint'
+import { preloadLetters, whenLettersReady } from '@/hooks/useMemory'
 import { StrokeSteps } from '@/components/exercises/StrokeSteps'
 import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
@@ -44,6 +46,12 @@ import styles from './KanaTable.module.css'
 const kanji = kanjiOrder(itemsById)
 const shelves = kanjiLibrary(kanji)
 const previewKobe = shelves.some((shelf) => shelf.id === 'kobe')
+
+/** Bunyi kanji sama dengan bacaan yang tampil di atas hurufnya. */
+function playKanji(item: Item) {
+  const { text, speaker } = itemSound(item)
+  audioService.play(text, speaker && { speaker })
+}
 
 function levelText(level: number) {
   return level === 0 ? t.kana.notLearned : t.kana.level(level)
@@ -67,6 +75,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const [open, setOpenKanji] = useState<Item | null>(null)
   const [writing, setWriting] = useState(false)
   const [writeGuided, setWriteGuided] = useState(true)
+  useEffect(() => preloadLetters('kanji'), [])
   const setOpen = (item: Item | null) => {
     setOpenKanji(item)
     setWriting(false)
@@ -129,7 +138,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
     }
     const first = shelf?.kanji.find((item) => level(item.id) > 0) ?? learnedKanji[0]
     if (!first) return
-    if (autoAudio) audioService.play(first.words?.[0]?.kana ?? first.audioText)
+    if (autoAudio) playKanji(first)
     setOpenKanji(first)
     setWriteGuided(false)
     setWriting(true)
@@ -140,8 +149,8 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
       go(`/pelajaran/${kanjiPawId(item)}`)
       return
     }
-    audioService.play(item.words?.[0]?.kana ?? item.audioText)
-    setOpen(item)
+    playKanji(item)
+    whenLettersReady('kanji', () => setOpen(item))
   }
 
   const stateOf = (item: Item) =>
@@ -263,7 +272,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
             onNext={
               writeNext &&
               (() => {
-                if (autoAudio) audioService.play(writeNext.words?.[0]?.kana ?? writeNext.audioText)
+                if (autoAudio) playKanji(writeNext)
                 setOpenKanji(writeNext)
               })
             }
@@ -281,7 +290,11 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                   )}
                 </Jp>
               </div>
-              <ListenButton text={open.audioText} label={`${t.common.listen} ${open.jp}`} />
+              <ListenButton
+                text={itemSound(open).text}
+                options={itemSound(open)}
+                label={`${t.common.listen} ${open.jp}`}
+              />
               <span className={styles.sheetText}>
                 <span className={styles.sheetMeaning}>{open.meaning}</span>
                 <span className={styles.sheetLevel}>

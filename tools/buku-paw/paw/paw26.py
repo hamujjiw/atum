@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'itai',
-            '〜が いたい です・どうしましたか: mengeluhkan rasa sakit',
+            '〜が いたい です、どうしましたか: mengeluhkan rasa sakit',
             'どうしましたか; bagian tubuh + が + いたい + です',
             examples=[
                 'あたまが痛いです',

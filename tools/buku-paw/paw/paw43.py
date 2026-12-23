@@ -5,7 +5,7 @@ BOOK = Book(
     series='Hiroshima, Tahap 10: Bentuk biasa dan penjelas',
     goals=[
         'menggunakan bentuk biasa kata kerja (kamus, ない, た) saat mengobrol santai',
-        'menggunakan bentuk biasa kata sifat い, sifat な, dan kata benda (だ・だった・じゃない)',
+        'menggunakan bentuk biasa kata sifat い, sifat な, dan kata benda (だ、だった、じゃない)',
         'bertanya jawab secara santai tanpa か dengan うん dan ううん',
         'membaca dan menulis kanji 手',
     ],
@@ -41,7 +41,7 @@ BOOK = Book(
         ),
         Pattern(
             'futsuu-adj',
-            'Bentuk biasa sifat dan benda: lepas です, pakai だ・だった・じゃない',
+            'Bentuk biasa sifat dan benda: lepas です, pakai だ、だった、じゃない',
             'sifat い: lepas です; sifat な / kata benda: だ / じゃない / だった',
             examples=[
                 'きのうのラーメンは美味しかった',

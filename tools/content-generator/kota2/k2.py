@@ -127,7 +127,7 @@ HIMA_KARA = S('きょうはひまだから、カフェに行きませんか。',
               "I'm free today. Want to go to a cafe?", [KARA_F, MASENKA])
 MOMO_OISHII = S('岡山のももは大きくておいしいです。', 'Persik Okayama besar dan enak.', 'Okayama peaches are big and tasty.')
 
-CARD_SHI = card('〜し、〜し・それに',
+CARD_SHI = card('〜し、〜し、それに',
                 'し menyebut beberapa alasan sekaligus (kata benda/sifat -na pakai だし). それに menambah alasan di kalimat berikut.',
                 'し lists several reasons at once: 安いし、近いし. After nouns and na-adjectives use だし. それに adds one more reason in the next sentence.',
                 [RYOKAN_SHI, SORENI_MOMO])

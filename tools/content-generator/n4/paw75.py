@@ -1,7 +1,7 @@
 """Paw 75 (Kota 4 Kobe · Pemetaan tahap 8 · Masak nabe bergantian): うちに / かわりに / Vた後で.
 
 Spesifikasi sumber Pemetaan Kobe Paw 67 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
-Keputusan pemilik 3 Desember 2026 (pilihan B): slot おきに dan から作る・でできている diganti うちに dan かわりに dari
+Keputusan pemilik 3 Desember 2026 (pilihan B): slot おきに dan から作る、でできている diganti うちに dan かわりに dari
 Tabel 4 Penyelarasan.
 - 3 pola: `uchi-ni`, `kawari-ni`, `ta-ato-de`.
 - 7 kanji: 野 菜 (野菜), 切 (切る), 飯 (ご飯), 持 (持つ), 品 (品物), 昼 (昼).
@@ -35,14 +35,14 @@ def _build():
         [],
         {
             'uchi-ni': {
-                'title': 'Aうちに・Vないうちに',
+                'title': 'Aうちに、Vないうちに',
                 'reason': text(
                     'Pakai 〜うちに untuk melakukan sesuatu selagi keadaan belum berubah.',
                     'Use 〜うちに to do something while things have not changed yet.',
                 ),
             },
             'kawari-ni': {
-                'title': 'Nのかわりに・Vかわりに',
+                'title': 'Nのかわりに、Vかわりに',
                 'reason': text(
                     'Pakai 〜かわりに untuk mengganti sesuatu atau seseorang dengan yang lain.',
                     'Use 〜かわりに to swap one thing or person for another.',

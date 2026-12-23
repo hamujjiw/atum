@@ -58,21 +58,21 @@ def _build():
         [],
         {
             'kenjougo-tokushu': {
-                'title': 'まいります・おります・いたします・申します・いただきます',
+                'title': 'まいります、おります、いたします、申します、いただきます',
                 'reason': text(
                     'Kenjougo merendahkan tindakan sendiri untuk hormati lawan bicara: 申します, 参ります, おります, いたします, いただきます.',
                     'Kenjougo lowers your own action to show respect: 申します, 参ります, おります, いたします, いただきます.',
                 ),
             },
             'o-shimasu': {
-                'title': 'おV(pangkal ます)します・ごNします',
+                'title': 'おV(pangkal ます)します、ごNします',
                 'reason': text(
                     'Untuk menawarkan bantuan dengan rendah hati, pakai お + pangkal ます + します atau ご + N + します.',
                     'To humbly offer help, use お + ます-stem + します or ご + noun + します.',
                 ),
             },
             'te-itadakemasenka': {
-                'title': 'Vていただけませんか・ご遠慮なく',
+                'title': 'Vていただけませんか、ご遠慮なく',
                 'reason': text(
                     'Pakai 〜ていただけませんか untuk minta tolong sangat sopan, dan ご遠慮なく agar tamu tidak sungkan.',
                     'Use 〜ていただけませんか for a very polite favor, and ご遠慮なく to tell guests not to hesitate.',

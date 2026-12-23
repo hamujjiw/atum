@@ -38,7 +38,7 @@ WORDS = [
 P = Paw(12, text('Atur jadwal', 'Plan your schedule'), WORDS, [], {
     'kara': {'title': '～から～まで',
              'reason': text('Mulai pakai から, akhir pakai まで.', 'Start takes から, end takes まで.')},
-    'goro': {'title': '～ごろ・～くらい',
+    'goro': {'title': '～ごろ、～くらい',
              'reason': text('Jam pakai ごろ; lama pakai くらい.', 'A clock time takes ごろ; a length takes くらい.')},
     'itsu': {'title': 'いつですか',
              'reason': text('Tanya waktu dengan いつ.', 'Ask about time with いつ.')},

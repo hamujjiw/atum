@@ -25,7 +25,7 @@ WORDS = [
 ]
 
 P = Paw(33, text('Ceritakan waktu kejadian dan sebab-akibat mesin/jalan', 'Talk about when things happen and natural results'), WORDS, [], {
-    'toki-clause': {'title': 'V(kamus/た)・いA・なAな・Nの + とき',
+    'toki-clause': {'title': 'V(kamus/た)、いA、なAな、Nの + とき',
                     'reason': text('Untuk menyatakan "ketika / saat ...": Vkamus/Vた + とき, いA + とき, なAな + とき, atau Nの + とき.',
                                    'To say "when ...": V-dict/Vた + とき, い-adj + とき, な-adjな + とき, or Nの + とき.')},
     'to-cond': {'title': 'V(kamus)と、〜',

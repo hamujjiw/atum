@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'kenjougo-tokushu',
-            'まいります・おります・いたします・申します・いただきます: kenjougo khusus',
+            'まいります、おります、いたします、申します、いただきます: kenjougo khusus',
             '申します (bernama); 参ります (pergi/datang); おります (ada); いたします (melakukan); うかがいます (berkunjung)',
             examples=[
                 '私は岡山から参りました。じこしょうかいをいたします',
@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'o-shimasu',
-            'おV(pangkal ます)します・ごNします: menawarkan bantuan dengan sopan',
+            'おV(pangkal ます)します、ごNします: menawarkan bantuan dengan sopan',
             'お + V(pangkal ます) + します; ご + kata benda する + します',
             examples=[
                 'お客様の荷物をお持ちします',

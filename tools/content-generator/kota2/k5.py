@@ -32,7 +32,7 @@ unit('k2-u9', 13, 'Kelihatannya Enak', 'Looks Tasty',
 
 SOU_LOOK = pattern('sou-mitame', '(sifat/pangkal V)そうです', 'kelihatannya ~', 'looks ~', 'おいしそうです')
 SUGI = pattern('sugimasu', '(sifat/pangkal V)すぎます', 'terlalu ~', 'too ~', 'たかすぎます')
-YASUI_NIKUI = pattern('yasui-nikui', '(pangkal V)やすい・にくい', 'mudah di-V, susah di-V', 'easy to V, hard to V',
+YASUI_NIKUI = pattern('yasui-nikui', '(pangkal V)やすい、にくい', 'mudah di-V, susah di-V', 'easy to V, hard to V',
                       'よみやすいです')
 
 amai = adj_i('amai', 'あまい', meaning='manis', english='sweet', emoji='🍯')
@@ -138,7 +138,7 @@ TABENIKUI = S('このおにぎりは大きくて、食べにくいです。', 'O
 MOCHIYASUI = S('このかばんはかるくて、持ちやすいです。', 'Tas ini ringan, jadi mudah dibawa.',
                "This bag is light, so it's easy to carry.", [YASUI_NIKUI])
 
-CARD_YASUI = card('(pangkal V)やすい・にくい',
+CARD_YASUI = card('(pangkal V)やすい、にくい',
                   'Pangkal ます + やすい artinya mudah di-V: 読みます → 読みやすい. + にくい artinya susah di-V: あるきます → あるきにくい. Keduanya berubah seperti kata sifat -i.',
                   'ます-stem + やすい means easy to V: 読みます → 読みやすい. + にくい means hard to V: あるきます → あるきにくい. Both work like i-adjectives.',
                   [YOMIYASUI, ARUKINIKUI])
@@ -215,7 +215,7 @@ unit('k2-u10', 13, 'Katanya', 'I Heard',
      ])
 
 SOU_DENBUN = pattern('sou-denbun', '(biasa)そうです', 'katanya ~', 'I hear that ~', 'あしたはあめだそうです')
-YOUDESU = pattern('youdesu', '(biasa)ようです・みたいです', 'sepertinya ~', 'it seems ~', 'だれもいないようです')
+YOUDESU = pattern('youdesu', '(biasa)ようです、みたいです', 'sepertinya ~', 'it seems ~', 'だれもいないようです')
 RASHII = pattern('rashii', '(biasa)らしいです', 'kabarnya ~', 'apparently ~', 'おいしいらしいです')
 
 ooi = adj_i('ooi', '多い', 'おおい', 'banyak', 'many, a lot', '👥')
@@ -274,7 +274,7 @@ NETSU_MITAI = S('ねつがあるみたいです。', 'Kayaknya saya demam.', 'I 
 NEMUI_MITAI = S('ねこはねむいみたいです。', 'Kucingnya kayaknya ngantuk.', 'The cat seems sleepy.', [YOUDESU])
 AME_FUTTEIRU_YOU = S('外は雨がふっているようです。', 'Sepertinya di luar sedang hujan.', 'It seems to be raining outside.',
                      [YOUDESU])
-CARD_YOUDESU = card('(biasa)ようです・みたいです',
+CARD_YOUDESU = card('(biasa)ようです、みたいです',
                     'ようです = sepertinya (dugaan dari yang kamu lihat/rasakan). みたいです artinya sama, lebih santai.',
                     'ようです is a guess based on what you see or feel: だれもいないようです (it seems nobody is here). みたいです means the same but is more casual, used with friends.',
                     [DAREMO_INAI, MISE_SHIMATTE_YOU])

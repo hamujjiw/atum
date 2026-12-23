@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Icon } from '@/components/ui'
 import type { ChoiceQuestionL10, Item } from '@/domain/content'
+import { itemSound } from '@/domain/itemSound'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import { HintText } from './HintText'
@@ -48,7 +49,7 @@ export function WordCard({ item, face, fresh, revealed }: WordCardProps) {
           {face !== 'emoji' && word}
           {face !== 'emoji' && (
             <span className={styles.wordSay}>
-              <ListenButton text={item.audioText} />
+              <ListenButton text={itemSound(item).text} options={itemSound(item)} />
             </span>
           )}
         </div>

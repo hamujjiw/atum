@@ -5,7 +5,7 @@ BOOK = Book(
     series='Kobe, Tahap 6: Cuaca berubah',
     goals=[
         'mengubah kata sifat い menjadi kata benda ukuran atau tingkat memakai akhiran さ (たかさ, ひろさ, さむさ)',
-        'menyatakan awal, kelanjutan, dan akhir suatu kejadian dengan V(pangkal ます) + はじめます・つづけています・おわりました',
+        'menyatakan awal, kelanjutan, dan akhir suatu kejadian dengan V(pangkal ます) + はじめます、つづけています、おわりました',
         'mengenal kosakata cuaca di Jepang seperti こさめ, おおあめ, あらし, dan musim hujan つゆ',
         'membaca dan menulis 4 kanji: 動 止 変 暗',
     ],
@@ -106,7 +106,7 @@ BOOK = Book(
     ],
     can=[
         'mengubah kata sifat い menjadi kata benda ukuran dengan akhiran さ',
-        'menyatakan awal, kelanjutan, dan akhir kejadian dengan V(pangkal ます) + はじめました・つづけています・おわりました',
+        'menyatakan awal, kelanjutan, dan akhir kejadian dengan V(pangkal ます) + はじめました、つづけています、おわりました',
         'membaca dan menulis kanji 動 止 変 暗',
     ],
 )

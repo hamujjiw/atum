@@ -251,7 +251,7 @@ unit('f-u8', 17, 'Belanja', 'Shopping',
      ])
 
 IKURA = pattern('ikura', 'Nはいくらですか', 'N berapa harganya?', 'How much is N?', 'これはいくらですか')
-KONO = pattern('kono', 'この・その・あの + N', 'N ini, N itu', 'this N, that N', 'このケーキ')
+KONO = pattern('kono', 'この、その、あの + N', 'N ini, N itu', 'this N, that N', 'このケーキ')
 KAKA = pattern('ka-ka', 'N1ですか、N2ですか', 'N1 atau N2?', 'N1 or N2?', 'これですか、それですか')
 
 # ---------- Paw 1: menanyakan harga ----------
@@ -371,7 +371,7 @@ for _x in (KONO_KEEKI_IKURA, SONO_KOOHII_KU, KONO_RAAMEN_OISHII, SONO_KEEKI_YASU
     _x.why = WHY_KONO
 KORE_SORE_Q.why = KORE_DESU.why = WHY_KORE
 
-CARD_KONO = card('この・その + N',
+CARD_KONO = card('この、その + N',
                  'この dan その selalu diikuti benda: このケーキ (kue ini), そのコーヒー (kopi itu). これ dan それ '
                  'berdiri sendiri.',
                  'この and その always come before a noun: このケーキ (this cake), そのコーヒー (that coffee). これ and '

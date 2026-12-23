@@ -71,7 +71,7 @@ NAKUSHITA = S('ケータイをなくしたんです。', 'HP saya hilang.', 'I l
 MAYOTTA = S('道にまよったんです。', 'Saya tersesat.', 'I got lost.', [NDESU])
 WASURETA = S('さいふをわすれたんです。', 'Dompet saya ketinggalan.', 'I left my wallet behind.', [NDESU])
 
-CARD_NDESU = card('〜んです・どうしたんですか',
+CARD_NDESU = card('〜んです、どうしたんですか',
                   'んです memberi nuansa menjelaskan keadaan dengan lembut ("soalnya…"). どうしたんですか = ada apa?',
                   'んです makes a sentence sound like you are explaining the situation, softer and friendlier: おなかがすいたんです means "I\'m hungry, you see". どうしたんですか is what you say when someone looks like something is wrong.',
                   [DOUSHITA_Q, ONAKA])
@@ -124,7 +124,7 @@ DOUSHITE_NIHONGO = S('どうしてにほんごをべんきょうしているん�
                      'Why are you studying Japanese?', [NDESUKA])
 ANIME_SUKI = S('アニメがすきなんです。', 'Soalnya saya suka anime.', 'Because I love anime.', [NANDESU])
 
-CARD_NDESUKA = card('〜んですか・Nなんです',
+CARD_NDESUKA = card('〜んですか、Nなんです',
                     'んですか dipakai untuk bertanya keadaan/alasan dengan akrab. Kata benda & sifat -na pakai なんです.',
                     'To ask about a situation or a reason in a friendly way, use んですか: どこへ行くんですか means "where are you off to?". After nouns and na-adjectives it becomes なんです.',
                     [DOKO_IKUN, HAJIMETE])

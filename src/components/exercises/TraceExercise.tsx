@@ -10,10 +10,9 @@ import {
 import { IconButton, Jp, Skeleton } from '@/components/ui'
 import { classifyStroke, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
-import { useAsync } from '@/hooks/useAsync'
+import { useLetterData } from '@/hooks/useMemory'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
-import { contentService } from '@/services'
 import { t } from '@/strings'
 import styles from './Exercises.module.css'
 
@@ -236,8 +235,8 @@ interface TraceExerciseProps {
 
 export function TraceExercise({ question, onDone }: TraceExerciseProps) {
   const kanji = KANJI.test(question.kana)
-  const data = useAsync(() => contentService.getStrokes(kanji ? 'kanji' : 'kana'), [kanji])
-  const paths = data.data?.strokes[question.kana]
+  const data = useLetterData(kanji ? 'kanji' : 'kana')
+  const paths = data?.strokes[question.kana]
   const Header = kanji ? 'div' : Fragment
   const [demo, setDemo] = useState(() => (question.guided && !reducedMotion() ? 1 : 0))
   const round = useRef(1)
@@ -251,7 +250,7 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
             // Bentuk huruf digambar dari goresan yang sama dengan area menulis, karena huruf cetak seperti さ dan き
             // menyambung goresan yang di tulisan tangan terpisah.
             <span lang="ja" className={styles.traceKanaStrokes}>
-              <svg viewBox={data.data?.viewBox ?? '0 0 109 109'} aria-hidden="true">
+              <svg viewBox={data?.viewBox ?? '0 0 109 109'} aria-hidden="true">
                 {paths.map((d, index) => (
                   <path key={index} d={d} />
                 ))}
@@ -295,7 +294,7 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
           key={question.id}
           kana={!question.guided && kanji ? (question.label ?? '') : question.kana}
           paths={paths}
-          viewBox={data.data?.viewBox ?? '0 0 109 109'}
+          viewBox={data?.viewBox ?? '0 0 109 109'}
           guided={question.guided}
           startHint={!question.guided && kanji}
           demo={demo}

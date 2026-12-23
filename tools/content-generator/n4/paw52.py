@@ -55,7 +55,7 @@ def _build():
         [],
         {
             'tokoro': {
-                'title': 'V(kamus)ところ・Vているところ・Vたところです',
+                'title': 'V(kamus)ところ、Vているところ、Vたところです',
                 'reason': text(
                     'Tandai titik kegiatan: Vkamusところ (baru akan), Vているところ (sedang), Vたところ (baru selesai).',
                     'Mark the exact stage: Vdictところ (about to), Vているところ (in the middle), Vたところ (just finished).',
@@ -69,7 +69,7 @@ def _build():
                 ),
             },
             'aida-ni': {
-                'title': 'Vているあいだに・Nのあいだに',
+                'title': 'Vているあいだに、Nのあいだに',
                 'reason': text(
                     'Pakai 〜あいだに saat kejadian singkat terjadi di tengah rentang kegiatan lain.',
                     'Use 〜あいだに when a brief event happens during another span of time.',

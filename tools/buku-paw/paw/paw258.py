@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'ka-to-ieba',
             '〜かといえば: kalau ditanya apakah ..., tidak juga',
-            'Bentuk biasa (V / いA / なA・N tanpa だ) + かといえば、 + jawaban halus',
+            'Bentuk biasa (V / いA / なA、N tanpa だ) + かといえば、 + jawaban halus',
             examples=['古い書籍の補修が早いかといえば、そうではありません', 'この補足がじゅうぶんかといえば、まだたりません'],
             body='Pola *かといえば* mengajukan ulang suatu anggapan atau pertanyaan, lalu *membantahnya secara halus dan tidak mutlak* ("kalau ditanya cepat, tidak juga"). Pola ini membuat pendapat kritis terdengar objektif, tenang, dan sopan.',
             tips=[
@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'to-ka',
             '〜とか: katanya / kabarnya ...',
-            'Bentuk biasa (V / いA / なA・Nだ) + とか',
+            'Bentuk biasa (V / いA / なA、Nだ) + とか',
             examples=['明日は資料室が休みだとか', 'アーカイブの目録がもうすぐ完成するとか'],
             body='Pola *とか* di akhir kalimat dipakai untuk menyampaikan *kabar atau rumor yang didengar secara tidak langsung* ("katanya ...", "kabarnya ..."). Berbeda dari そうです, akhiran ini memberi kesan pembicara belum memastikan kebenarannya secara langsung.',
             tips=[

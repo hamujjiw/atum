@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'tokoro',
-            'V(kamus)ところ・Vているところ・Vたところです: tepat di momen mana',
+            'V(kamus)ところ、Vているところ、Vたところです: tepat di momen mana',
             'V(kamus)ところ (baru akan); Vているところ (sedang); Vたところ (baru saja selesai)',
             examples=[
                 '今、しんかんせんに乗るところです',

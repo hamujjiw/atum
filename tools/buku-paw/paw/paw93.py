@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'ni-mieru',
-            'Nに見えます・いAく見えます: "kelihatan seperti ..."',
+            'Nに見えます、いAく見えます: "kelihatan seperti ..."',
             'N + に見えます; いA(く) + 見えます',
             examples=[
                 'あの人は先生に見えます',
@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'garu-tagaru',
-            'Aがる・Vたがる: perasaan atau keinginan orang lain',
+            'Aがる、Vたがる: perasaan atau keinginan orang lain',
             'A(buang い) + がっています; V(pangkal ます) + たがっています',
             examples=[
                 '妹は北野へ行きたがっています',

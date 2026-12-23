@@ -42,7 +42,7 @@ P = Paw(25, text('Ceritakan yang sedang berlangsung dan keadaan', 'Describe ongo
     'te-state': {'title': 'Vています (keadaan menetap)',
                  'reason': text('Untuk すんでいます, もっています, しっています, きている, bentuk ています menyatakan keadaan yang menetap.',
                                 'For すんでいます, もっています, しっています, and きている, ています describes a lasting state.')},
-    'shitte': {'title': 'しっています・しりません',
+    'shitte': {'title': 'しっています、しりません',
                'reason': text('Bentuk negatif dari しっています adalah しりません (bukan しっていません).',
                               'The negative of しっています is しりません (not しっていません).')},
 }, prev='paw-24')

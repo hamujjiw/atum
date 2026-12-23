@@ -24,7 +24,7 @@ SITE = 'https://atum.pet'
 ROW = 12  # kotak tulis maksimal per baris (13 mm)
 MAX_PAGES = 8
 
-JP_RUN = re.compile(r'[぀-ヿ㐀-鿿々〆ー・、。＋〜！？]+')
+JP_RUN = re.compile(r'[぀-ヿ㐀-鿿々〆ー、、。＋〜！？]+')
 KANJI = re.compile(r'[㐀-鿿々]')
 KANJI_RUN = re.compile(r'[㐀-鿿々]+|[^㐀-鿿々]+')
 PUNCT = re.compile(r'[。、？！?!.,\s]')
@@ -585,7 +585,7 @@ class Book:
     def _free_text(self, text, where):
         stripped = re.sub(r'✗\{[^}]*\}', '', text)
         for run in JP_RUN.findall(stripped):
-            for piece in re.split(r'[・、。＋〜！？/／]+', run):
+            for piece in re.split(r'[、、。＋〜！？/／]+', run):
                 if not piece or piece in 'はもののをがかですじゃないです':
                     continue
                 if not any(piece in known for known in self.m.corpus):
@@ -779,7 +779,7 @@ def _get_kanji_readings():
             continue
         found = []
         for field in (item.get('on', ''), item.get('kun', '')):
-            for raw in re.split(r'[、,・]', field):
+            for raw in re.split(r'[、,、]', field):
                 cleaned = re.sub(r'[（(].*?[）)]|[.．].*$', '', raw).strip()
                 cleaned = _kata_to_hira(cleaned)
                 if cleaned and cleaned not in found:

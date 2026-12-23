@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'nai-koto-mo-nai',
             'Vないこともない: bukan tidak mungkin / bisa saja',
-            'Vない / いAくない / なA・Nではない + こともない (sopan: こともありません)',
+            'Vない / いAくない / なA、Nではない + こともない (sopan: こともありません)',
             examples=['胃腸がよわくても、少しなら食べないこともありません', '毎日運動すれば、肺活量もふえないこともありません'],
             body='Pola negasi ganda *ないこともない* secara harfiah berarti "tidak berarti tidak V", yakni *menyetujui atau mengakui kemungkinan secara tidak langsung dan bersyarat* ("bisa saja ...", "masih mungkin ..."). Nadanya berhati-hati dan tidak antusias berlebihan.',
             tips=[

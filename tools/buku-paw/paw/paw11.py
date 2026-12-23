@@ -4,9 +4,9 @@ BOOK = Book(
     'paw-11',
     series='Fukuoka, Tahap 6: Jam dan tanggal',
     goals=[
-        'menyebut jam dan menit dengan pola 〜時・〜分 serta setengah dengan 〜時半',
+        'menyebut jam dan menit dengan pola 〜時、〜分 serta setengah dengan 〜時半',
         'menanyakan jam dengan 何時ですか dan menyebut waktu kegiatan dengan 〜時に',
-        'membedakan waktu jam yang memakai に dan kata waktu seperti 今日・明日 tanpa に',
+        'membedakan waktu jam yang memakai に dan kata waktu seperti 今日、明日 tanpa に',
         'membaca dan menulis 3 kanji waktu: 時 分 半',
     ],
     warmup=[
@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'ji',
-            '〜時・〜分: menyebut jam dan menit',
+            '〜時、〜分: menyebut jam dan menit',
             'angka + 時 (じ) + angka + 分 (ふん / ぷん) + です; 何時ですか',
             examples=['何時ですか', '一時です', '六時半です', '十時五分です'],
             body='Tambahkan *時* (じ) di belakang angka untuk menyebut jam dan *分* (ふん atau ぷん) untuk menit. '
@@ -102,9 +102,9 @@ BOOK = Book(
         kanji_write(('いちじ', '一時'), ('ごふん', '五分'), ('いちじはん', '一時半')),
     ],
     can=[
-        'menyebut jam, menit, dan setengah jam dengan 〜時・〜分・〜時半',
+        'menyebut jam, menit, dan setengah jam dengan 〜時、〜分、〜時半',
         'menanyakan jam dengan 何時ですか dan menyebut waktu kegiatan dengan 〜時に',
-        'membedakan waktu jam (pakai に) dan kata waktu relatif seperti 今日・明日 (tanpa に)',
+        'membedakan waktu jam (pakai に) dan kata waktu relatif seperti 今日、明日 (tanpa に)',
         'membaca dan menulis kanji 時 分 半',
     ],
     minutes=40,

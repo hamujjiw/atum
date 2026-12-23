@@ -40,7 +40,7 @@ BOOK = Book(
         ),
         Pattern(
             'tai',
-            'Vたいです・Vたくないです: ingin melakukan kegiatan',
+            'Vたいです、Vたくないです: ingin melakukan kegiatan',
             'akar ます + たいです / たくないです',
             examples=[
                 'らいしゅうみやじまへ行きたいです',

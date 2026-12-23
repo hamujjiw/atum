@@ -64,7 +64,7 @@ def _build():
                 ),
             },
             'ukemi-meiwaku': {
-                'title': 'NにNをV(pasif)られました・雨に降られました',
+                'title': 'NにNをV(pasif)られました、雨に降られました',
                 'reason': text(
                     'Pasif merugikan (meiwaku) menyatakan kejadian tak enak yang menimpamu, seperti kehujanan.',
                     'Suffering passive expresses an unwelcome event that happened to you, like getting rained on.',

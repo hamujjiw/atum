@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'te-mimasu',
-            'Vてみます・せっかく: mencoba melakukan sesuatu',
+            'Vてみます、せっかく: mencoba melakukan sesuatu',
             'Vて + みます; せっかくだから、〜てみます',
             examples=[
                 'きびだんごを作ってみます',

@@ -29,7 +29,7 @@ unit('h-u11', 7, 'Liburan Kemarin', 'My Last Holiday',
 collect('パスポート', '🛂', 'paspor', 'passport', key='pasupooto')
 
 KATTA = pattern('katta', '(い)かったです', '~ (kata sifat -i, lampau)', 'was ~ (i-adjective)', 'さむかったです')
-KUTE = pattern('kute-de', '(い)くて・(な)で', 'sambungan kata sifat (dan)', 'linking adjectives (and)',
+KUTE = pattern('kute-de', '(い)くて、(な)で', 'sambungan kata sifat (dan)', 'linking adjectives (and)',
                'ひろくて、あかるいです')
 TOKI = pattern('toki', '〜とき、〜', 'ketika ~', 'when ~', 'ひまなとき')
 YORI = pattern('yori', 'N1はN2より〜です', 'N1 lebih ~ daripada N2', 'N1 is more ~ than N2', 'でんしゃはバスよりはやいです')
@@ -109,7 +109,7 @@ PAATII_DOU = S('パーティーはどうでしたか。', 'Bagaimana pestanya?',
 NIGIYAKA_DE = S('パーティーはにぎやかで、たのしかったです。', 'Pestanya ramai dan menyenangkan.', 'The party was lively and fun.',
                 [KUTE])
 
-CARD_KUTE = card('(い)くて・(な)で',
+CARD_KUTE = card('(い)くて、(な)で',
                  'Untuk menyambung dua sifat: kata sifat -i jadi くて (やすくて), kata sifat -na pakai で (きれいで).',
                  'To link two descriptions: an i-adjective becomes くて (やすくて), a na-adjective takes で (きれいで).',
                  [YASUKUTE_OISHII, KIREI_DE_SHIZUKA])
@@ -277,7 +277,7 @@ HOSHII = pattern('hoshii', 'Nがほしいです', 'ingin punya N', 'want N', '�
 TAI = pattern('tai', 'Vたいです', 'ingin V', 'want to V', 'ラーメンがたべたいです')
 NI_IKU = pattern('ni-ikimasu', 'N(tempat)へVにいきます', 'pergi ke tempat untuk V', 'go somewhere to V',
                  'デパートへかいものにいきます')
-NANIKA = pattern('nanika', '何か・どこか', 'sesuatu, suatu tempat', 'something, somewhere', 'どこかいきますか')
+NANIKA = pattern('nanika', '何か、どこか', 'sesuatu, suatu tempat', 'something, somewhere', 'どこかいきますか')
 MOU = pattern('mou-mashita', 'もうVました', 'sudah V', 'have already V-ed', 'もうたべました')
 form_pattern('verb', 'tai', TAI)
 
@@ -448,7 +448,7 @@ T_BOUGHT_NOTHING = R('Teman sekamarmu bertanya sepulang kamu dari department sto
 lesson(
     lambda: sesi(new=[kaimono, sanpo], card=CARD_NI_IKU,
                  sents=[KAIMONO_IKU, SANPO_IKU, GOHAN_TABE_NI, NANI_SHI_NI, HANABI_MI_NI, KAIMONO_SUKI, TOMO_AI_NI]),
-    lambda: sesi(new=[nanika, dokoka], card=card('何か・どこか',
+    lambda: sesi(new=[nanika, dokoka], card=card('何か、どこか',
                                                   '何か artinya "sesuatu", どこか "ke suatu tempat". Dalam kalimat '
                                                   'tanya, partikel を dan へ biasanya tidak dipakai: 何か食べませんか.',
                                                   '何か means "something", どこか "somewhere". In questions, を and へ are '

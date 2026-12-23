@@ -69,7 +69,7 @@ def _build():
                 ),
             },
             'sasete-kudasai': {
-                'title': 'V(kausatif)てください・ていただけませんか',
+                'title': 'V(kausatif)てください、ていただけませんか',
                 'reason': text(
                     'Pakai 〜させてください atau 〜させていただけませんか (sangat sopan) untuk meminta izin.',
                     'Use 〜させてください or 〜させていただけませんか (very polite) to ask permission.',

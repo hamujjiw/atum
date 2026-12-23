@@ -17,6 +17,7 @@ const server = await createServer({
 })
 const { slowSpeechText } = await server.ssrLoadModule('/src/domain/slowSpeech.ts')
 const { voiceKey, isSilent } = await server.ssrLoadModule('/src/domain/voice.ts')
+const { itemSound } = await server.ssrLoadModule('/src/domain/itemSound.ts')
 const { MASCOTS } = await server.ssrLoadModule('/src/domain/mascot.ts')
 const { spokenSentence } = await server.ssrLoadModule('/src/domain/letters.ts')
 const { speechGlossary, kanaOf } = await server.ssrLoadModule(
@@ -143,7 +144,7 @@ const earlierPack = (a, b) => {
 }
 // Tombol pelan hanya ada untuk teks audio (audioText), jadi versi pelan dibuat untuk teks itu saja.
 const add = (text, slow, pack, fallback, city) => {
-  const clean = spokenText(text.trim(), slow)
+  const clean = spokenText(text.trim().replace(/・/g, '、'), slow)
   // Lewati penjelasan campuran bahasa Indonesia dan label pola seperti 〜は〜です.
   if (!JP.test(clean) || /^[っッー]+$/.test(clean) || /[A-Za-z〜~]/.test(clean)) return
   const key = voiceKey(clean, slow)
@@ -237,7 +238,12 @@ for (const file of files('content/exams')) {
 for (const chat of read('content/chats.json').chats)
   if (unitPack.has(chat.unit))
     walk(chat.turns, undefined, unitPack.get(chat.unit), false, cityByUnit.get(chat.unit))
-for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
+for (const item of read('content/items.json')) {
+  const pack = itemPack.get(item.id) ?? 1
+  walk(item, undefined, pack)
+  // Bacaan yang tampil di atas kanji (学 = がく) diputar sendiri, terpisah dari kata contohnya.
+  if (item.type === 'kanji') for (const slow of [false, true]) add(itemSound(item).text, slow, pack)
+}
 // Fukuoka Paw 01–24 memakai paket asal terpisah (311–334) supaya kalimat uniknya tidak menumpuk di paket 1.
 const FUKUOKA_PAW_PACK = 310
 for (const { jp } of read('content/paw-02.json').words)

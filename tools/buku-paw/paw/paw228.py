@@ -5,7 +5,7 @@ BOOK = Book(
     series='Tokyo, Tahap 6: Alam dan sains',
     goals=[
         'menyatakan sebab resmi atau puitis ("oleh karena ...") memakai Nゆえに',
-        'menyatakan pilihan terbaik yang tegas ("paling mantap ...") memakai N・Vにかぎる',
+        'menyatakan pilihan terbaik yang tegas ("paling mantap ...") memakai N、Vにかぎる',
         'mengenal kosakata daur ulang, pengurangan limbah, dan tumbuhan kota',
         'membaca dan menulis 5 kanji N2: 循 再 棄 削 排',
     ],
@@ -39,7 +39,7 @@ BOOK = Book(
         ),
         Pattern(
             'ni-kagiru',
-            'N・Vにかぎる: paling mantap memang ...',
+            'N、Vにかぎる: paling mantap memang ...',
             'N / V(kamus / ない) + にかぎる (pendapat tegas)',
             examples=['ごみの排出をへらすには、再生にかぎります', '寒い日は、温泉に入るにかぎります'],
             body='Pola *Nにかぎる* atau *Vにかぎる* mengungkapkan keyakinan pribadi pembicara bahwa pilihan tersebut adalah yang paling cocok atau paling efektif dalam situasi tertentu ("tidak ada yang lebih mantap daripada ...").',
@@ -94,7 +94,7 @@ BOOK = Book(
     ],
     can=[
         'menyatakan sebab dalam ragam resmi memakai Nゆえに',
-        'mengungkapkan pilihan terbaik secara tegas memakai N・Vにかぎる',
+        'mengungkapkan pilihan terbaik secara tegas memakai N、Vにかぎる',
         'membaca dan menulis kanji 循 再 棄 削 排',
     ],
 )

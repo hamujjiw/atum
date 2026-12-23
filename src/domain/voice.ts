@@ -16,7 +16,11 @@ export type VoiceSpeaker = MascotId | 'me' | 'kana'
  * pembicara tertentu diberi awalan namanya, jadi kunci soal pelajaran tidak berubah.
  */
 export function voiceKey(text: string, slow = false, speaker?: VoiceSpeaker): string {
-  const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
+  // Titik tengah (なな・しち) ikut diucapkan mesin suara, jadi dua bacaan dipisah koma.
+  const key = text
+    .replace(/\s+/g, '')
+    .replace(/[。．.！!]+$/, '')
+    .replace(/・/g, '、')
   const base = slow ? `slow:${key}` : key
   return speaker ? `${speaker}|${base}` : base
 }

@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
-import { useMemory, type Memory } from '@/hooks/useMemory'
+import { memoryOf, useOpenedLetterData, type Memory } from '@/hooks/useMemory'
 import { cx } from '@/lib/cx'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
@@ -78,7 +78,7 @@ export function MemoryTile({ letter, type }: { letter: string; type: 'kana' | 'k
 
 /** Kotak kecil di lembar huruf. */
 export function MemoryHint({ letter, type }: { letter: string; type: 'kana' | 'kanji' }) {
-  const memory = useMemory(letter, type)
+  const memory = memoryOf(useOpenedLetterData(type), letter)
   if (!memory) return null
   const { title, note } = wording(memory)
   return (

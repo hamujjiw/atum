@@ -5,7 +5,7 @@ BOOK = Book(
     series='Yokohama, Tahap 8: Harapan dan sejarah',
     goals=[
         'menyatakan keterpaksaan karena tak ada pilihan lain memakai V(ない)ざるをえない',
-        'menyatakan sesuatu mungkin terjadi atau mustahil terjadi dengan V(ます)うる・えない',
+        'menyatakan sesuatu mungkin terjadi atau mustahil terjadi dengan V(ます)うる、えない',
         'mengenal kosakata rapat, debat, kompromi, dan keputusan negosiasi',
         'membaca dan menulis 5 kanji N2: 討 妥 拒 撤 廃',
     ],
@@ -39,7 +39,7 @@ BOOK = Book(
         ),
         Pattern(
             'uru-enai',
-            'V(ます)うる・えない: mungkin / mustahil terjadi',
+            'V(ます)うる、えない: mungkin / mustahil terjadi',
             'V(akar ます) + うる (mungkin) / えない (mustahil)',
             examples=['審判の判断を拒否することはありえません', '企業の経営では、損失はありうることです'],
             body='Akhiran *うる* (baca juga *eru*) menyatakan kemungkinan logis sesuatu dapat terjadi, sedangkan bentuk sangkalnya *えない* berarti mustahil terjadi. Kedua bentuk ini bergaya resmi, umum di berita dan laporan.',
@@ -94,7 +94,7 @@ BOOK = Book(
     ],
     can=[
         'menyatakan keterpaksaan karena tak ada pilihan lain memakai V(ない)ざるをえない',
-        'menyatakan kemungkinan atau kemustahilan resmi memakai V(ます)うる・えない',
+        'menyatakan kemungkinan atau kemustahilan resmi memakai V(ます)うる、えない',
         'membaca dan menulis kanji 討 妥 拒 撤 廃',
     ],
 )

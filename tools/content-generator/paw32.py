@@ -38,7 +38,7 @@ P = Paw(32, text('Jelaskan benda dan orang dengan anak kalimat', 'Describe nouns
     'mod-state': {'title': 'V(ている) + N',
                   'reason': text('Untuk menunjuk orang/benda lewat pakaian atau keadaannya: Vている + ひと / いえ (orang yang memakai ...).',
                                  'To identify people/things by attire or state: Vている + ひと / いえ (the person wearing ...).')},
-    'mod-plain': {'title': 'V(kamus/ない) + N・じかん・やくそく',
+    'mod-plain': {'title': 'V(kamus/ない) + N、じかん、やくそく',
                   'reason': text('Bentuk kamus/ない + じかん / ところ / やくそく untuk menerangkan tujuan atau ketersediaan.',
                                  'Dictionary/ない form + じかん / ところ / やくそく describes purpose or availability.')},
 }, prev='paw-31')

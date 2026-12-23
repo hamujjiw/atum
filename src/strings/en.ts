@@ -162,6 +162,7 @@ export const t: Strings = {
   rank: {
     title: 'Cat Race',
     left: (days: number) => `${days} ${plural(days, 'day', 'days')} left`,
+    full: 'Your race XP is full for today!',
     you: 'You',
     xp: (xp: number) => `${formatNumber(xp)} XP`,
     place: (place: number) => `Place ${place}`,
@@ -187,7 +188,7 @@ export const t: Strings = {
     prizeTitle: 'Prizes every Monday',
     prizePlaces: ['1st', '2nd–3rd', '4th–10th'] as readonly string[],
     how: [
-      'Study as usual and your XP counts.',
+      'Study as usual, max 1,000 XP a day.',
       'You race up to 30 random people.',
       'It starts from zero every Monday.',
     ] as readonly string[],
@@ -388,7 +389,7 @@ export const t: Strings = {
       'kata-small': 'sha → シャ',
       'hira-double': 'kitte → きって',
       'kata-double': 'kappu → カップ',
-      'hira-long': 'えい・おう・おお',
+      'hira-long': 'えい、おう、おお',
       'kata-long': 'ko-hi- → コーヒー',
       'kata-loan': 'fe → フェ, thi → ティ, we → ウェ',
     },

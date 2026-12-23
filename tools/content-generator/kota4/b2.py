@@ -1,5 +1,5 @@
 # Kota 4 (Kobe), Tahap 2 Tetangga (stage 23): Unit 3 (〜てほしいです, 〜ないでほしいです, 〜てもらいたいです,
-# 〜ように言われました・たのまれました) dan Unit 4 (〜はずです, 〜はずがありません, 〜わけです, 〜わけではありません).
+# 〜ように言われました、たのまれました) dan Unit 4 (〜はずです, 〜はずがありません, 〜わけです, 〜わけではありません).
 from core import *
 from t1 import KA
 from t5 import TAI, TE_KUDASAI
@@ -25,7 +25,7 @@ NAIDE_HOSHII = pattern('naide-hoshii', 'Vないでほしいです', 'ingin orang
                        'よるはベランダではなさないでほしいです')
 MORAITAI = pattern('te-moraitai', 'Vてもらいたいです', 'ingin minta tolong orang V', 'would like someone to V for me',
                    'にもつをあずかってもらいたいです')
-YOUNI_IWARE = pattern('youni-iwaremashita', 'V(kamus/nai)ように言われました・たのまれました',
+YOUNI_IWARE = pattern('youni-iwaremashita', 'V(kamus/nai)ように言われました、たのまれました',
                       'diminta (orang lain) supaya V', 'was told / asked to V', 'よるはしずかにするようにいわれました')
 
 # ---------- Pelajaran 1: aku harap kamu ----------
@@ -57,7 +57,7 @@ CHUUSHA_OITE = S('じてんしゃはちゅうしゃじょうにおいてくだ�
 CHUUSHA_HOSHII = S('ここにじてんしゃをおかないでほしいです。', 'Saya ingin sepeda tidak ditaruh di sini.',
                    "I wish people wouldn't leave bicycles here.", [NAIDE_HOSHII])
 
-CARD_HOSHII = card('Vてほしいです・Vないでほしいです',
+CARD_HOSHII = card('Vてほしいです、Vないでほしいです',
                    'てほしいです = ingin orang lain melakukan V (bukan diri sendiri). Untuk melarang dengan halus pakai ないでほしいです.',
                    "てほしいです means you want someone else to do something: しずかにしてほしいです. Compare たいです, which is what you yourself want to do: しずかなへやにすみたいです. If you want someone not to do it, use ないでほしいです.",
                    [SHIZUKA_HOSHII, SHIZUKA_SUMITAI, BERANDA_YORU])
@@ -116,7 +116,7 @@ TODOKETE = S('このにもつをとなりにとどけてもらいたいです。
 TODOKEMASHITA = S('となりのおばあさんににもつをとどけました。', 'Saya mengantarkan paket ke nenek sebelah.',
                   'I took the package to the old lady next door.')
 
-CARD_MORAITAI = card('Vてもらいたいです・Vように言われました',
+CARD_MORAITAI = card('Vてもらいたいです、Vように言われました',
                      'てもらいたいです = ingin dibantu (lebih halus dari てほしい). ように言われました = diminta orang lain melakukan V.',
                      "てもらいたいです is like てほしいです, but softer, since you're receiving a favor: にもつをあずかってもらいたいです. When someone asks you to do something, use ように言われました or ようにたのまれました: 夜はしずかにするように言われました.",
                      [TAKUHAI_AZUKATTE, SHIZUKA_HOSHII, IWARE_SHIZUKA])
@@ -279,7 +279,7 @@ POSUTO_HAZU = S('てがみはきのうポストに入れたから、もうとど
                 'Surat sudah diposkan kemarin, harusnya sampai.',
                 'I mailed the letter yesterday, so it should have arrived by now.', [HAZU])
 
-CARD_HAZU = card('(biasa)はずです・はずがありません',
+CARD_HAZU = card('(biasa)はずです、はずがありません',
                  'はずです = yakin karena ada alasan (Nのはずです). はずがありません = tidak mungkin.',
                  "はずです is for when you're sure because you have a reason: きのうおくったから、きょうとどくはずです. でしょう is less sure, just a guess. はずがありません means there's no way: まちがえるはずがありません. Nouns take の: 六時のはずです.",
                  [HAZU_KYOU, TODOKU_DESHOU, HAITATSU_HAZU])

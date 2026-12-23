@@ -1,4 +1,4 @@
-"""Paw 42 (Kota 3 Okayama · Tahap 3 · Rencana dan Saran): Saran dan Kemungkinan (〜たほうがいい / 〜ないほうがいい / 〜でしょう・〜かもしれない).
+"""Paw 42 (Kota 3 Okayama · Tahap 3 · Rencana dan Saran): Saran dan Kemungkinan (〜たほうがいい / 〜ないほうがいい / 〜でしょう、〜かもしれない).
 
 Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-42 ← k2-u6):
 - 3 pola tata bahasa: `ta-hou-ga-ii`, `nai-hou-ga-ii`, `deshou-kamo`.
@@ -59,7 +59,7 @@ def _build():
                 ),
             },
             'deshou-kamo': {
-                'title': '〜でしょう・〜かもしれません・たしかに',
+                'title': '〜でしょう、〜かもしれません、たしかに',
                 'reason': text(
                     '〜でしょう untuk dugaan cukup kuat (sering bersama たぶん/きっと); 〜かもしれません untuk kemungkinan (もしかしたら).',
                     '〜でしょう expresses a strong guess (often with たぶん/きっと); 〜かもしれません expresses a possibility (もしかしたら).',
@@ -215,8 +215,8 @@ def _build():
                 {'words': ['chuushi', 'enki', *groups['guess']]},
                 p.pattern(
                     'deshou-kamo',
-                    '〜でしょう untuk dugaan cukup yakin (たぶん・きっと); 〜かもしれません untuk kemungkinan (もしかしたら).',
-                    '〜でしょう for a confident guess (たぶん・きっと); 〜かもしれません for a possibility (もしかしたら).',
+                    '〜でしょう untuk dugaan cukup yakin (たぶん、きっと); 〜かもしれません untuk kemungkinan (もしかしたら).',
+                    '〜でしょう for a confident guess (たぶん、きっと); 〜かもしれません for a possibility (もしかしたら).',
                     ASHITA_HARERU,
                     AME_KAMO,
                 ),

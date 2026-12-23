@@ -15,7 +15,7 @@ BOOK = Book(
         order('スーツケースは重すぎます', ['スーツケース', 'は', '重すぎます']),
     ],
     vocab=[
-        ('Mudah dan sulit (〜やすい・にくい)', ['mochiyasui', 'wareyasui', 'hakiyasui', 'mochinikui', 'erabiyasui', 'tsukaiyasui']),
+        ('Mudah dan sulit (〜やすい、にくい)', ['mochiyasui', 'wareyasui', 'hakiyasui', 'mochinikui', 'erabiyasui', 'tsukaiyasui']),
         ('Rasa dan selera', ['suppai-a', 'nigai-a', 'shoppai-a', 'kiniirimashita']),
         ('Festival dan kabar', ['matsuri', 'ibento', 'pareedo', 'odori', 'yohou', 'uwasa', 'posutaa', 'taifuu', 'kion', 'sagaru-v', 'agaru-v', 'netto']),
     ],
@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'yasui-nikui',
-            'V(pangkal ます)やすい・にくい: mudah atau sulit dilakukan',
+            'V(pangkal ます)やすい、にくい: mudah atau sulit dilakukan',
             'V(pangkal ます) + やすい (mudah / nyaman); V(pangkal ます) + にくい (sulit)',
             examples=[
                 'このはこは軽いし、持ちやすいです',

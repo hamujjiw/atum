@@ -32,10 +32,10 @@ WORDS = [
 ]
 
 P = Paw(34, text('Ceritakan memberi, menerima, dan saling membantu', 'Talk about giving, receiving, and helping each other'), WORDS, [], {
-    'give-receive': {'title': 'あげる・もらう・くれる',
+    'give-receive': {'title': 'あげる、もらう、くれる',
                      'reason': text('あげる: saya/orang memberi ke orang lain. もらう: menerima dari (に). くれる: orang lain memberi kepada saya/keluarga.',
                                     'あげる: give to others. もらう: receive from (に). くれる: someone gives to me/my family.')},
-    'te-ageru-morau': {'title': 'Vてあげる・Vてもらう',
+    'te-ageru-morau': {'title': 'Vてあげる、Vてもらう',
                        'reason': text('Vてあげます: melakukan sesuatu untuk orang lain. Vてもらいます: meminta/menerima bantuan seseorang.',
                                       'Vてあげます: do something for someone. Vてもらいます: have someone do something for you.')},
     'te-kureru': {'title': 'NがVてくれます',
@@ -122,7 +122,7 @@ GROUPS = {
 }
 
 PAW34 = P.build([
-    step('one', 'Memberi dan menerima (あげる・もらう・くれる)', 'Giving and receiving (あげる・もらう・くれる)', [
+    step('one', 'Memberi dan menerima (あげる、もらう、くれる)', 'Giving and receiving (あげる、もらう、くれる)', [
         {'words': [*GROUPS['gr-gifts'], *GROUPS['gr-masu1'], 'give-me-masu', 'give-me-mashita', 'glad-mashita']},
         P.pattern('give-receive', 'あげる = memberi ke orang lain; もらう = menerima dari (に); くれる = orang lain memberi ke saya.',
                   'あげる = give to others; もらう = receive from (に); くれる = someone gives to me.',
@@ -144,7 +144,7 @@ PAW34 = P.build([
         match('gr-gifts-words', GROUPS['gr-gifts']),
         match('gr-masu1-words', GROUPS['gr-masu1']),
     ]),
-    step('two', 'Melakukan untuk orang lain & dibantu (Vてあげる・Vてもらう)', 'Doing favors & receiving favors (Vてあげる・Vてもらう)', [
+    step('two', 'Melakukan untuk orang lain & dibantu (Vてあげる、Vてもらう)', 'Doing favors & receiving favors (Vてあげる、Vてもらう)', [
         {'words': [*GROUPS['gr-base'], *GROUPS['gr-te']]},
         P.pattern('te-ageru-morau', 'Vてあげます untuk membantu orang lain; Vてもらいます saat kita menerima bantuan seseorang.',
                   'Use Vてあげます when doing a favor; use Vてもらいます when receiving a favor.',

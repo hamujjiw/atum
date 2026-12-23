@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'baai-wa',
-            'Nの場合は・V(kamus)場合は: "kalau terjadi ..."',
+            'Nの場合は、V(kamus)場合は: "kalau terjadi ..."',
             'Nの / V(kamus) + 場合は、 + aturan / langkah penanganan',
             examples=[
                 'じしんの場合はつくえの下に入ってください',

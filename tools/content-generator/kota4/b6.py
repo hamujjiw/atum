@@ -1,5 +1,5 @@
-# Kota 4 (Kobe), Tahap 6 Siaga (stage 27): Unit 11 (N・Vばあいは, 〜としたら, 〜べきです, 〜べきではありません) dan
-# Unit 12 (kausatif-pasif 〜させられます dan 〜(a)されます, Nに〜させられました, V(ajakan)とします・としたとき).
+# Kota 4 (Kobe), Tahap 6 Siaga (stage 27): Unit 11 (N、Vばあいは, 〜としたら, 〜べきです, 〜べきではありません) dan
+# Unit 12 (kausatif-pasif 〜させられます dan 〜(a)されます, Nに〜させられました, V(ajakan)とします、としたとき).
 from core import *
 from t2 import NE, MASHOU
 from t5 import TAI, TE_KUDASAI, TE_IMASU
@@ -25,7 +25,7 @@ gloss('場合', 'ばあい', 'kalau terjadi, dalam hal', 'in case of')
 gloss('としたら', 'としたら', 'seandainya (membayangkan)', 'supposing')
 gloss('べき', 'べき', 'seharusnya', 'should')
 
-BAAI = pattern('baai', 'Nの場合は・V場合は', 'kalau terjadi N, dalam hal V', 'in case of N, if V',
+BAAI = pattern('baai', 'Nの場合は、V場合は', 'kalau terjadi N, dalam hal V', 'in case of N, if V',
                'じしんのばあいは、つくえのしたにかくれてください')
 TOSHITARA = pattern('toshitara', '(biasa)としたら、〜', 'seandainya ~ (membayangkan)', 'supposing ~',
                     'いま、じしんがあったとしたら、どこへにげますか')
@@ -46,7 +46,7 @@ JISHIN_ATTA = S('きのう、小さい地震がありました。', 'Kemarin ada
 KAKUREMASHOU = S('つくえの下にかくれましょう。', 'Ayo berlindung di bawah meja.', "Let's take cover under the desk.",
                  [MASHOU])
 
-CARD_BAAI = card('Nの場合は・V場合は',
+CARD_BAAI = card('Nの場合は、V場合は',
                  '場合は artinya kalau terjadi / dalam hal, umum di aturan & petunjuk. Kata benda + の場合は; kata kerja bentuk biasa + 場合は.',
                  'たら is the everyday if: 雨がふったら、うちにいます. 場合は means in case of, and shows up a lot in rules, instructions, and notices: 地震の場合は、つくえの下にかくれてください. Nouns take の場合は, and plain-form verbs take 場合は directly: わからない場合は、先生に聞いてください.',
                  [AME_TARA, JISHIN_BAAI, WAKARANAI_BAAI])
@@ -289,7 +289,7 @@ CPASS = pattern('shieki-ukemi', 'N(orang)にV(kausatif-pasif)', 'terpaksa V (dis
                 'ははにへやをそうじさせられました')
 CPASS_SHORT = pattern('shieki-ukemi-tanpen', '(V -u)〜(a)されます', 'terpaksa V (bentuk pendek)',
                       'be made to V (short form)', 'ともだちにいちじかんもまたされました')
-YOUTO = pattern('you-to-suru', 'V(ajakan)とします・としたとき', 'mencoba V, tepat saat mau V',
+YOUTO = pattern('you-to-suru', 'V(ajakan)とします、としたとき', 'mencoba V, tepat saat mau V',
                 'try to V, just as I was about to V', 'でかけようとしたとき、じしんがありました')
 
 for _v in ('vocab:soujishimasu', 'vocab:shimasu', 'vocab:tabemasu', 'vocab:machimasu', 'vocab:utaimasu',
@@ -443,7 +443,7 @@ ASHITA_DEKAKERU = S('あしたは、朝から出かけます。', 'Besok saya pe
 MADO_AKEYOU = S('まどをあけようとしましたが、開きませんでした。', 'Saya mencoba membuka jendela, tapi tidak bisa terbuka.',
                 "I tried to open the window, but it wouldn't open.", [YOUTO])
 
-CARD_YOUTO = card('V(ajakan)とします・としたとき',
+CARD_YOUTO = card('V(ajakan)とします、としたとき',
                   'V(ajakan)とします = mencoba / baru mau V. としたとき = tepat saat mau V; としましたが = mencoba tapi gagal.',
                   "V(volitional)と思っています means you're planning to: しゅうまつ、こうべへ行こうと思っています. V(volitional)とします means try to or be about to V, often as としたとき, just as you were about to V: 出かけようとしたとき、地震がありました. When the try fails: まどをあけようとしましたが、開きませんでした.",
                   [KOUBE_IKOU, DEKAKEYOU_TOKI, MADO_AKEYOU])
