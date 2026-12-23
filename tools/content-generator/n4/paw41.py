@@ -49,7 +49,7 @@ def _build():
         [],
         {
             'ikou': {
-                'title': '〜よう・〜ようと思っています',
+                'title': '〜よう、〜ようと思っています',
                 'reason': text(
                     'Bentuk volisional (〜よう/〜おう) untuk mengajak santai; tambah と思っています untuk niat.',
                     'Volitional (〜よう/〜おう) invites casually; add と思っています for an intention.',
@@ -63,7 +63,7 @@ def _build():
                 ),
             },
             'te-mimasu': {
-                'title': 'Vてみます・せっかく',
+                'title': 'Vてみます、せっかく',
                 'reason': text(
                     'Pakai Vてみます untuk menyatakan mencoba melakukan sesuatu; せっかく menekankan "mumpung sudah di sini".',
                     'Use Vてみます to say you will try doing something; せっかく emphasizes "since we came all this way".',
@@ -149,8 +149,8 @@ def _build():
                 {'words': [*groups['plan'], *groups['places'], *groups['vol-1'], 'torou-v', 'norou-v', 'omotteimasu', 'renkyuu']},
                 p.pattern(
                     'ikou',
-                    'Bentuk volisional (行こう・食べよう・しよう) untuk ajakan santai; tambah と思っています untuk niat yang sedang dipikirkan.',
-                    'Use the volitional (行こう・食べよう・しよう) for casual invites; add と思っています for plans you are considering.',
+                    'Bentuk volisional (行こう、食べよう、しよう) untuk ajakan santai; tambah と思っています untuk niat yang sedang dipikirkan.',
+                    'Use the volitional (行こう、食べよう、しよう) for casual invites; add と思っています for plans you are considering.',
                     KURASHIKI_IKOU,
                     NAOSHIMA_OMOU,
                 ),

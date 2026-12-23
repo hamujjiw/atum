@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'to-iu-wake-da',
             '〜というわけだ: jadi artinya ...',
-            'V・いA(biasa) / なA・N(だ→な/だった) + というわけだ',
+            'V、いA(biasa) / なA、N(だ→な/だった) + というわけだ',
             examples=['大学の講義が終わったので、明日は休みというわけです', '仮説を検証したので、原因がわかったというわけです'],
             body='Pola *〜というわけだ* dipakai untuk menarik kesimpulan wajar dari alasan atau fakta yang sudah jelas sebelumnya ("jadi intinya ..." / "berarti ..."). Sangat sering didahului penghubung sebab seperti ので atau から.',
             tips=[
@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'to-iu-wake-dewa-nai',
             '〜というわけではない: bukan berarti ...',
-            'V・いA(biasa) / なA・N + というわけではない',
+            'V、いA(biasa) / なA、N + というわけではない',
             examples=['分析が終わったからといって、検証がいらないというわけではありません', '講義が難しいからといって、分からないというわけではありません'],
             body='Pola *〜というわけではない* melembutkan penyangkalan atau meluruskan anggapan keliru ("meski begitu, bukan berarti selalu ..."). Cocok dipakai dalam diskusi ilmiah, ulasan, dan percakapan sopan.',
             tips=[

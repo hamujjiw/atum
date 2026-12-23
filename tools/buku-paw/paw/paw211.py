@@ -4,7 +4,7 @@ BOOK = Book(
     'paw-211',
     series='Yokohama, Tahap 10: Kereta dan layanan',
     goals=[
-        'menyatakan kesiapan melakukan apa pun demi sesuatu ("kalau demi ...") memakai N・V(biasa)とあれば',
+        'menyatakan kesiapan melakukan apa pun demi sesuatu ("kalau demi ...") memakai N、V(biasa)とあれば',
         'menarik kesimpulan logis dari satu asumsi ("kalau benar begitu ...") dengan 〜とすると',
         'mengenal kosakata pelayanan tamu, bahasa hormat, dan respons pelanggan',
         'membaca dan menulis 5 kanji N2: 接 遇 応 伺 承',
@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'to-areba',
-            'N・V(biasa)とあれば: kalau demi / kalau memang',
+            'N、V(biasa)とあれば: kalau demi / kalau memang',
             'N / V(biasa) + とあれば + tekad/tindakan penuh',
             examples=['お客様のためとあれば、接客のれんしゅうを毎日します', '必要なこととあれば、いつでも手伝います'],
             body='Pola *とあれば* menegaskan tekad kuat pembicara: jika demi seseorang atau jika memang suatu hal penting, ia rela mengerahkan usaha ekstra. Sering dipakai dalam konteks pelayanan, keselamatan, maupun keluarga.',
@@ -93,7 +93,7 @@ BOOK = Book(
         kanji_write(('せっきゃく', '接客'), ('たいぐう', '待遇'), ('たいおう', '対応'), ('うかがう', '伺う'), ('しょうち', '承知')),
     ],
     can=[
-        'menyatakan kesiapan melakukan sesuatu demi hal penting memakai N・V(biasa)とあれば',
+        'menyatakan kesiapan melakukan sesuatu demi hal penting memakai N、V(biasa)とあれば',
         'menarik kesimpulan logis dari satu asumsi memakai 〜とすると',
         'membaca dan menulis kanji 接 遇 応 伺 承',
     ],

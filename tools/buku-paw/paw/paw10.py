@@ -6,7 +6,7 @@ BOOK = Book(
     goals=[
         'menjelaskan letak benda dengan pola TempatにNがあります / います',
         'menyebut posisi suatu benda atau orang dengan NはTempatにあります / います',
-        'menanyakan lokasi dengan どこですか dan menjawab ここ・そこ・あそこ',
+        'menanyakan lokasi dengan どこですか dan menjawab ここ、そこ、あそこ',
         'membaca dan menulis 5 kanji arah dan posisi: 上 下 中 右 左',
     ],
     warmup=[
@@ -63,10 +63,10 @@ BOOK = Book(
             'Nはどこですか: bertanya "di mana?"',
             'N + は + どこですか; ここ / そこ / あそこ + です',
             examples=['トイレはどこですか', 'あそこです', '出口はどこですか', 'ここです', 'エレベーターはどこですか'],
-            body='Tanya lokasi dengan *どこですか*. Jawaban singkatnya memakai seri dekat-jauh yang sama dengan これ・それ・あれ: '
+            body='Tanya lokasi dengan *どこですか*. Jawaban singkatnya memakai seri dekat-jauh yang sama dengan これ、それ、あれ: '
                  '*ここ* (di sini), *そこ* (di situ, dekat lawan bicara), dan *あそこ* (di sana, jauh dari berdua).',
             tips=[
-                'Untuk tempat pakai ここ・そこ・あそこ, bukan ✗{これです} saat menjawab どこですか.',
+                'Untuk tempat pakai ここ、そこ、あそこ, bukan ✗{これです} saat menjawab どこですか.',
             ],
             exercise=[
                 fill('トイレはどこですか', 'どこ', hint='di mana'),
@@ -120,7 +120,7 @@ BOOK = Book(
     can=[
         'menjelaskan letak dengan TempatにNがあります / います',
         'menyebut posisi dengan NはTempatにあります / います',
-        'bertanya lokasi dengan どこですか dan menjawab ここ・そこ・あそこ',
+        'bertanya lokasi dengan どこですか dan menjawab ここ、そこ、あそこ',
         'membaca dan menulis kanji 上 下 中 右 左',
     ],
 )

@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'dewa-aru-mai-ka',
             '〜ではあるまいか: bukankah ...? (dugaan halus)',
-            'N / なA (atau V・いA + の) + ではあるまいか',
+            'N / なA (atau V、いA + の) + ではあるまいか',
             examples=['この傾向は重要ではあるまいか', '従来の方法には問題があるのではあるまいか'],
             body='Pola *ではあるまいか* adalah cara *bergaya tulis dan halus* untuk mengajukan dugaan atau pendapat: *"bukankah ...?"* atau *"jangan-jangan ..."*. Dengan membungkus pendapat sebagai pertanyaan lembut, penulis mengajak pembaca ikut berpikir.',
             tips=[

@@ -1,4 +1,4 @@
-"""Paw 45 (Kota 3 Okayama · Tahap 5 · Kelihatannya dan Katanya): Kelihatannya Enak (〜そう / 〜すぎる / 〜やすい・にくい).
+"""Paw 45 (Kota 3 Okayama · Tahap 5 · Kelihatannya dan Katanya): Kelihatannya Enak (〜そう / 〜すぎる / 〜やすい、にくい).
 
 Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-45 ← k2-u9):
 - 3 pola tata bahasa: `sou-mitame`, `sugimasu`, `yasui-nikui`.
@@ -30,7 +30,7 @@ def _build():
         n4_word('wareyasui', 'われやすい', 'mudah pecah', 'fragile, easy to break', '割れやすい'),
         n4_word('hakiyasui', 'はきやすい', 'nyaman / mudah dipakai (celana/sepatu)', 'comfortable to wear (pants/shoes)', '履きやすい'),
         n4_word('pittari', 'ぴったり', 'pas sekali', 'perfect fit, exact'),
-        # --- Pangkal & bentukan untuk pola そう / すぎる / やすい・にくい ---
+        # --- Pangkal & bentukan untuk pola そう / すぎる / やすい、にくい ---
         form('amasou', 'あまそう', 'kelihatannya manis', 'looks sweet', '甘そう'),
         form('oishisou', 'おいしそう', 'kelihatannya enak', 'looks delicious', '美味しそう'),
         form('yosasou', 'よさそう', 'kelihatannya bagus', 'looks good', '良さそう'),
@@ -68,7 +68,7 @@ def _build():
                 ),
             },
             'yasui-nikui': {
-                'title': 'V(pangkal ます)やすい・にくい',
+                'title': 'V(pangkal ます)やすい、にくい',
                 'reason': text(
                     'Tambah やすい (mudah) atau にくい (sulit) pada pangkal ます untuk menilai kemudahan.',
                     'Attach やすい (easy to) or にくい (hard to) to a verb ます-stem to rate ease.',

@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'dake-mashi-da',
             '〜だけましだ: setidaknya masih mending',
-            'V・いA(biasa) / なA(な) / N(である) + だけましだ',
+            'V、いA(biasa) / なA(な) / N(である) + だけましだ',
             examples=['驚くほど忙しいけど、仕事があるだけましです', '流行の店は高いけど、駅に近いだけましです'],
             body='Pola *〜だけましだ* menggambarkan rasa lega yang terbatas: situasinya tidak ideal, tetapi masih lebih baik dibandingkan keadaan yang lebih buruk. Biasanya didahului klausa keluhan dengan *けど* atau *が* lalu diikuti satu sisi positif.',
             tips=[

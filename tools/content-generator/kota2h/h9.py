@@ -41,7 +41,7 @@ unit('h-u17', 21, 'Ngobrol Santai', 'Casual Chat',
 
 TAKOTO = pattern('ta-koto-ga-arimasu', 'Vたことがあります', 'pernah V', 'have V-ed before', 'すもうをみたことがあります')
 FUTSUU = pattern('futsuu', 'bentuk biasa', 'bentuk biasa untuk bicara santai', 'plain form for casual talk', 'あした、ひま？')
-NARU = pattern('ni-narimasu', '〜くなります・〜になります', 'menjadi ~', 'become ~', 'さむくなりました')
+NARU = pattern('ni-narimasu', '〜くなります、〜になります', 'menjadi ~', 'become ~', 'さむくなりました')
 TE_STATE = pattern('te-imasu-keadaan', 'Vています (keadaan)', 'keadaan yang berlangsung', 'an ongoing state',
                    'とうきょうにすんでいます')
 MOD = pattern('meishi-shuushoku', 'V(biasa) + N', 'N yang V', 'N that V', 'わたしがとったしゃしん')
@@ -176,7 +176,7 @@ YASUMI_NAGAKU = S('なつやすみが長くなりました。', 'Liburan musim p
                   [NARU])
 EIGA_NAGAI = S('このえいがは長いです。', 'Film ini panjang.', 'This movie is long.', [KONO])
 
-CARD_NARU = card('〜くなります・〜になります',
+CARD_NARU = card('〜くなります、〜になります',
                  'Menjadi: kata sifat -i く + なります (さむくなりました), kata sifat -na dan benda に + なります '
                  '(上手になりました).',
                  'To become: i-adjective く + なります (さむくなりました), na-adjective or noun に + なります '
@@ -286,7 +286,7 @@ TO_OMOU = pattern('to-omoimasu', '(biasa)と思います', 'menurut saya ~', 'I 
 DESHOU = pattern('deshou', '(biasa)でしょう？', '~, kan?', '~, right?', 'あしたもさむいでしょう？')
 TO_IU = pattern('to-iimasu', '(biasa)と言いました', '(orang) bilang ~', '(someone) said ~', 'あしたはやすみだといいました')
 TARA = pattern('tara', 'Vたら、〜', 'kalau (sudah) V, ~', 'if / once V, ~', 'くうこうについたら、でんわしてください')
-TEMO = pattern('temo', 'Vても・(い)くても、〜', 'walaupun ~', 'even if ~', 'あめがふっても、いきます')
+TEMO = pattern('temo', 'Vても、(い)くても、〜', 'walaupun ~', 'even if ~', 'あめがふっても、いきます')
 TE_KURERU = pattern('te-kuremasu', 'N(orang)がVてくれます', '(orang) V-kan untuk saya', '(someone) V-s for me',
                     'せんせいがおしえてくれました')
 DAIJOUBU_YO = S('だいじょうぶですよ。', 'Tidak apa-apa kok.', "It's okay, really.", [YO])

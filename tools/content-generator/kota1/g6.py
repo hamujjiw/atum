@@ -296,7 +296,7 @@ BYOUIN_NOT_KOKO = S('びょういんはここじゃないです。', 'Rumah saki
 why(WHY_KOKO, TOIRE_ASOKO, HOTERU_ASOKO, KOKO_HOTERU, EKI_ASOKO_Q, IIE_EKI_SOKO, EREBEETAA_ASOKO, IRIGUCHI_ASOKO,
     MISE_ASOKO, BYOUIN_NOT_KOKO)
 
-CARD_KOKO = card('ここ・そこ・あそこ',
+CARD_KOKO = card('ここ、そこ、あそこ',
                  'Seperti これ, それ, あれ, tapi untuk tempat: ここ di sini, そこ di situ, あそこ di sana. '
                  'トイレはここです: toiletnya di sini.',
                  'Like これ, それ, and あれ, but for places: ここ here, そこ there, あそこ over there. '
@@ -416,7 +416,7 @@ TOIRE_MASSUGU = S('トイレはまっすぐ、あそこです。', 'Toiletnya lu
 MISE_MASSUGU = S('みせはまっすぐです。', 'Tokonya lurus saja.', 'The shop is straight ahead.', [WD])
 why(WHY_KOCHIRA, MASSUGU_ACHIRA)
 
-CARD_ACHIRA = card('こちら・あちら',
+CARD_ACHIRA = card('こちら、あちら',
                    'Untuk menunjukkan arah dengan sopan: こちらです (sebelah sini), あちらです (sebelah sana). '
                    'Petugas toko dan stasiun sering memakainya.',
                    'To point the way politely: こちらです (this way), あちらです (that way). Shop and station staff '

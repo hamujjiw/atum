@@ -28,7 +28,7 @@ WORDS = [
 ]
 
 P = Paw(5, text('Pesan makan dan bayar', 'Order food and pay'), WORDS, [], {
-    'price': {'title': '～えん・いくら',
+    'price': {'title': '～えん、いくら',
               'reason': text('Tanya dengan いくらですか, jawab dengan angka＋えん.', 'Ask with いくらですか, answer with number＋えん.')},
     'order': {'title': 'Nをください',
               'reason': text('Minta barang dengan Nをください.', 'Ask for something with Nをください.')},

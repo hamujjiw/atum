@@ -1,5 +1,5 @@
 # Kota 4 (Kobe), Tahap 4 Makin Tinggi (stage 25): Unit 7 (〜ば〜ほど, 〜ほど〜ない, 〜ぐらい, 〜ほどです) dan
-# Unit 8 (pangkal V + はじめます・おわります・つづけます, pangkal V + だします, 〜てきます・〜ていきます).
+# Unit 8 (pangkal V + はじめます、おわります、つづけます, pangkal V + だします, 〜てきます、〜ていきます).
 from core import *
 from t2 import NE, MASHOU, MASENKA
 from t4 import YORI
@@ -29,7 +29,7 @@ BA_HODO = pattern('ba-hodo', 'V(ば) V(kamus)ほど、〜', 'makin V, makin ~', 
                   'のぼればのぼるほど、さむくなります')
 HODO_NAI = pattern('hodo-nai', 'N1はN2ほど〜ない', 'N1 tidak se~ N2', 'N1 is not as ~ as N2',
                    'バスはでんしゃほどはやくありません')
-GURAI = pattern('gurai-teido', '〜くらい・ぐらい (derajat)', 'sampai (begitu) ~', 'so ~ that',
+GURAI = pattern('gurai-teido', '〜くらい、ぐらい (derajat)', 'sampai (begitu) ~', 'so ~ that',
                 'いきができないぐらい、さかがきついです')
 HODO_DESU = pattern('hodo-desu', '〜ほどです', 'sampai-sampai ~', 'so much that ~', 'あしがいたいほどです')
 
@@ -173,7 +173,7 @@ WASURERU_HODO = S('しゃしんをとるのをわすれるほど、きれいな�
 ASHI_HODO = S('たくさんのぼって、足がいたいほどです。', 'Saya banyak mendaki, sampai-sampai kaki saya sakit.',
               "I've climbed so much that my legs hurt.", [HODO_DESU])
 
-CARD_GURAI = card('〜くらい・ぐらい・ほど (derajat)',
+CARD_GURAI = card('〜くらい、ぐらい、ほど (derajat)',
                   'Setelah kata kerja/sifat, ぐらい dan ほど berarti "sampai-sampai …" (menyebut tingkat). ほど terasa sedikit lebih kuat.',
                   "After a number, ぐらい means about: ハイキングは三時間ぐらいかかります. After a verb or adjective, ぐらい and ほど show how much: so ... that. いきができないぐらい、さかがきついです. ほど sounds a bit stronger: たくさんのぼって、足がいたいほどです.",
                   [HAIKINGU_JIKAN, ASHI_HODO, WASURERU_HODO])
@@ -261,11 +261,11 @@ unit('k4-u8', 25, 'Mulai dan Terus', 'Starting and Keeping On',
          ('Topan datang', 'A typhoon is coming', 'cerita'),
      ])
 
-STEM_HAJIME = pattern('stem-hajimemasu', '(pangkal V)はじめます・おわります・つづけます', 'mulai, selesai, terus V',
+STEM_HAJIME = pattern('stem-hajimemasu', '(pangkal V)はじめます、おわります、つづけます', 'mulai, selesai, terus V',
                       'start, finish, keep V-ing', 'あめがふりはじめました')
 STEM_DASU = pattern('stem-dashimasu', '(pangkal V)だします', 'tiba-tiba mulai V', 'suddenly start V-ing',
                     'きゅうにあめがふりだしました')
-TE_KURU = pattern('te-kimasu-henka', 'Vてきます・Vていきます', 'makin ~ (sampai sekarang, ke depan)',
+TE_KURU = pattern('te-kimasu-henka', 'Vてきます、Vていきます', 'makin ~ (sampai sekarang, ke depan)',
                   'getting more ~ (until now, from now on)', 'だんだんさむくなってきました')
 
 # ---------- Pelajaran 1: mulai dan selesai ----------
@@ -292,7 +292,7 @@ TABE_OWATTE = S('ごはんを食べおわってから、テレビを見ます。
 NIHONGO_TSUZUKE = S('このしごとを、ずっと続けています。', 'Saya sudah lama terus menekuni pekerjaan ini.',
                     "I've been doing this job for a long time.", [TE_IMASU])
 
-CARD_STEM_HAJIME = card('(pangkal V)はじめます・おわります・つづけます',
+CARD_STEM_HAJIME = card('(pangkal V)はじめます、おわります、つづけます',
                         'Tempel はじめます / おわります / つづけます ke pangkal ます untuk bilang mulai V, selesai V, atau terus V.',
                         'You already know はじめます and おわります as words on their own: あしたから新しいしごとをはじめます. Attached to a verb stem (the ます form without ます), they mean start V-ing, finish V-ing, and keep V-ing: 読みはじめました, 読みおわりました, あるきつづけました.',
                         [SHIGOTO_HAJIME, YOMI_HAJIME, ARUKI_TSUZUKE])
@@ -419,7 +419,7 @@ DONDON_JOUZU = S('にほんごがどんどん上手になってきました。',
 SORA_DANDAN = S('空がだんだん暗くなってきました。', 'Langitnya makin lama makin gelap.', "The sky's been getting darker.",
                 [TE_KURU])
 
-CARD_TE_KURU = card('Vてきます・Vていきます',
+CARD_TE_KURU = card('Vてきます、Vていきます',
                     'てきました = perubahan bertahap sampai sekarang. ていきます = perubahan yang berlanjut ke depan.',
                     "なりました just says something has changed: さむくなりましたね. With てきました, the change feels like it's been happening little by little up to now: だんだんさむくなってきました. With ていきます, the change will keep going from now on: これからさむくなっていきます.",
                     [SAMUKU_NATTA, DANDAN_SAMUKU, KOREKARA_SAMUKU])

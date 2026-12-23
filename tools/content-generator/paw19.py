@@ -44,13 +44,13 @@ WORDS = [
 ]
 
 P = Paw(19, text('Ceritakan kesukaan dan kesan kota', 'Share likes and city impressions'), WORDS, [], {
-    'suki': {'title': 'Nがすきです・きらいです',
+    'suki': {'title': 'Nがすきです、きらいです',
              'reason': text('Yang disukai atau tidak disukai pakai が, bukan を.',
                             'What you like or dislike takes が, not を.')},
-    'adj-neg': {'title': 'いAくないです・なAじゃないです',
+    'adj-neg': {'title': 'いAくないです、なAじゃないです',
                 'reason': text('Sifat い ganti い jadi くないです (いい→よくないです); sifat な tambah じゃないです.',
                                'For い-adjectives change い to くないです (いい→よくないです); for な-adjectives add じゃないです.')},
-    'kara-why': {'title': '〜から・どうして',
+    'kara-why': {'title': '〜から、どうして',
                  'reason': text('Tanya alasan dengan どうして; akhiri alasan dengan から.',
                                 'Ask why with どうして; end a reason with から.')},
 }, prev='paw-18')

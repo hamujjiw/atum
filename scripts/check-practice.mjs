@@ -2,7 +2,7 @@
 // pemeriksa ini menjalankan penyusun sesinya untuk banyak keadaan belajar (urutan acak tetap, hasilnya sama tiap kali)
 // dan menolak soal cacat (Pedoman G44): pilihan kembar, pengecoh yang ikut benar karena artinya berbagi makna dengan
 // jawaban (観 "melihat; pandangan" untuk "melihat"), bacaan pengecoh yang juga bacaan sah kanjinya (子: し dan こ),
-// tanda ・ yang membocorkan jawaban bacaan, huruf pengecoh yang bunyinya sama, dan soal tanpa bantuan (tanpa
+// tanda pemisah yang membocorkan jawaban bacaan, huruf pengecoh yang bunyinya sama, dan soal tanpa bantuan (tanpa
 // furigana) yang memuat kanji belum dipelajari.
 import { createServer } from 'vite'
 
@@ -114,8 +114,8 @@ export function checkPractice(modules) {
           const where = `kanji ${mode} ${q.type}${q.sign ? ' papan' : ''} ${q.prompt?.jp ?? q.prompt?.id ?? ''}`
           if (!basic(where, q)) continue
           if (q.type === 'L03') meaningAnswer(where, q)
-          if (q.type === 'L04' && q.reading && q.answer.includes('・'))
-            problems.add(`${where}: jawaban bacaan bertanda ・ (${q.answer})`)
+          if (q.type === 'L04' && q.reading && /[・、]/.test(q.answer))
+            problems.add(`${where}: jawaban bacaan bertanda pemisah (${q.answer})`)
           if (q.type === 'L04' && !q.reading)
             for (const choice of q.choices)
               if (choice !== q.answer && sharesSense(meaningOfKanji.get(choice) ?? '', q.prompt.id))

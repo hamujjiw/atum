@@ -40,7 +40,7 @@ BOOK = Book(
         ),
         Pattern(
             'dochira',
-            'AとBとどちらが〜ですか・Aのほうが〜です: memilih dari dua hal',
+            'AとBとどちらが〜ですか、Aのほうが〜です: memilih dari dua hal',
             'AとBと + どちらが + sifat + ですか; Aのほうが + sifat + です',
             examples=[
                 '夏と冬とどちらがすきですか',

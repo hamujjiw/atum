@@ -98,7 +98,7 @@ OISHII_KADOUKA = S('おいしいかどうか、食べてみます。', 'Saya cob
                    "I'll try it to see if it's good.", [KADOUKA])
 SHIRABETE_MIRU = S('じゃ、しらべてみます。', 'Kalau begitu, saya cari tahu dulu.', "Okay, I'll look it up.")
 
-CARD_KA = card('(tanya biasa)か、〜・かどうか',
+CARD_KA = card('(tanya biasa)か、〜、かどうか',
                'Sisipkan pertanyaan ke kalimat dengan bentuk biasa + か. Tanpa kata tanya, pakai かどうか (apakah… atau tidak).',
                'A question can sit inside another sentence with the plain form + か: 何時に出るか、しっていますか. Without a question word, use かどうか (whether or not): 来るかどうか.',
                [FUNE_NANJI, KURU_KADOUKA])
@@ -132,7 +132,7 @@ NANI_SURU_NOGA = S('何をするのが好きですか。', 'Kamu suka melakukan 
 ARUKU_NOWA = S('あさ、こうえんをあるくのはきもちがいいです。', 'Jalan pagi di taman itu menyegarkan.',
                'Walking in the park in the morning feels great.', [NOWA])
 
-CARD_NOWA = card('V(kamus)のは〜・V(kamus)のが好きです',
+CARD_NOWA = card('V(kamus)のは〜、V(kamus)のが好きです',
                  'の mengubah kegiatan jadi benda, jadi bisa dibicarakan: 話すのはたのしいです (bicara itu menyenangkan). Dengan 好き, 上手, にがて pakai のが: 見るのが好きです.',
                  'の turns an activity into a thing you can talk about: 話すのはたのしいです (speaking is fun). With 好き, 上手, にがて use のが: 見るのが好きです.',
                  [HANASU_NOWA, EIGA_NOGA])
@@ -237,7 +237,7 @@ unit('k2-u14', 15, 'Bahasa Hormat', 'Respectful Speech',
          ('Di penginapan', 'At the inn', 'cerita'),
      ])
 
-SONKEI = pattern('sonkeigo', 'いらっしゃいます・めしあがります・おっしゃいます', 'kata kerja hormat', 'respectful verbs',
+SONKEI = pattern('sonkeigo', 'いらっしゃいます、めしあがります、おっしゃいます', 'kata kerja hormat', 'respectful verbs',
                  'せんせいはいらっしゃいますか')
 O_KUDASAI = pattern('o-kudasai', 'お(pangkal V)ください', 'silakan V (hormat)', 'please V (respectful)',
                     'こちらでおまちください')
@@ -293,9 +293,9 @@ NANTO_OSSHARU = S('先生は何とおっしゃいましたか。', 'Bapak Guru b
 DOUZO_MESHIAGATTE = S('どうぞめしあがってください。', 'Silakan dinikmati.', 'Please enjoy.', [SONKEI, TE_KUDASAI])
 ITADAKIMASU2 = S('ありがとうございます。いただきます。', 'Terima kasih. Selamat makan.', 'Thank you. Let me dig in.')
 
-CARD_SONKEI = card('いらっしゃいます・めしあがります・おっしゃいます',
+CARD_SONKEI = card('いらっしゃいます、めしあがります、おっしゃいます',
                    'Bentuk hormat khusus untuk orang lain: います/来ます/行きます → いらっしゃいます, 食べます/飲みます → めしあがります, 言います → おっしゃいます.',
-                   'For people you respect, some verbs switch to special words: います・来ます・行きます → いらっしゃいます, 食べます・飲みます → めしあがります, 言います → おっしゃいます. For yourself, keep the normal verbs.',
+                   'For people you respect, some verbs switch to special words: います、来ます、行きます → いらっしゃいます, 食べます、飲みます → めしあがります, 言います → おっしゃいます. For yourself, keep the normal verbs.',
                    [SENSEI_IRASSHARU, NANI_MESHIAGARU])
 
 lesson(

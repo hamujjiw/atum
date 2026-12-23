@@ -1,4 +1,4 @@
-"""Paw 49 (Kota 3 Okayama · Tahap 7 · Bertanya dan Hormat): Apakah, Bahwa & Karena (〜か / 〜かどうか / 〜のは・のが / 〜ので).
+"""Paw 49 (Kota 3 Okayama · Tahap 7 · Bertanya dan Hormat): Apakah, Bahwa & Karena (〜か / 〜かどうか / 〜のは、のが / 〜ので).
 
 Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-49 ← k2-u13):
 - 3 pola tata bahasa: `ka-dou-ka`, `no-wa-ga`, `node`.
@@ -51,14 +51,14 @@ def _build():
         [],
         {
             'ka-dou-ka': {
-                'title': '〜か・〜かどうか',
+                'title': '〜か、〜かどうか',
                 'reason': text(
                     'Sisipkan tanya dengan bentuk biasa + か (ada kata tanya) atau かどうか (ya/tidak).',
                     'Embed a question with plain form + か (question word) or かどうか (yes/no).',
                 ),
             },
             'no-wa-ga': {
-                'title': '〜のは〜です・〜のが好き',
+                'title': '〜のは〜です、〜のが好き',
                 'reason': text(
                     'Tambah の setelah Vkamus untuk mengubah kegiatan jadi frasa benda ("melihat itu seru").',
                     'Add の after a dictionary verb to turn an action into a noun phrase ("viewing is fun").',

@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'to-mo-kagiranai',
             '〜ともかぎらない: belum tentu selalu ...',
-            'V・いA(biasa) / なA・N(だ) + ともかぎらない',
+            'V、いA(biasa) / なA、N(だ) + ともかぎらない',
             examples=['じっさいのけっかが論理どおりだともかぎりません', '高いものがいつも本物だともかぎりません'],
             body='Pola *〜ともかぎらない* menyangkal anggapan umum yang dianggap selalu benar ("tidak selalu begitu"). Kamu memakainya untuk mengajak pendengar berpikir kritis dan melihat kemungkinan adanya pengecualian.',
             tips=[
@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'nai-tomo-kagiranai',
             '〜ないともかぎらない: bukan tidak mungkin ...',
-            'V(ない) / いA(くない) / なA・N(ではない) + ともかぎらない',
+            'V(ない) / いA(くない) / なA、N(ではない) + ともかぎらない',
             examples=['値段が明日からあがらないともかぎりません', '仮説に矛盾がでないともかぎりません'],
             body='Jika bentuk negatif *ない* digabung dengan *ともかぎらない*, jadilah negasi ganda yang berarti "ada kemungkinan kecil itu tetap terjadi". Polanya hampir selalu dipakai untuk mewaspadai hal yang kurang diharapkan.',
             tips=[

@@ -46,7 +46,7 @@ def _build():
                 ),
             },
             'noni-padahal': {
-                'title': 'Vた・Aのに (padahal)',
+                'title': 'Vた、Aのに (padahal)',
                 'reason': text(
                     'Pakai 〜のに untuk hasil yang tidak sesuai harapan, sering dengan rasa kecewa.',
                     'Use 〜のに for an outcome that went against what you expected, often with disappointment.',

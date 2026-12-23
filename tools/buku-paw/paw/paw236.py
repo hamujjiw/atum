@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'ni-kosu-koto-wa-nai',
             '〜にこしたことはない: paling baik memang ...',
-            'V(kamus) / いA / なA・N(である) + にこしたことはない',
+            'V(kamus) / いA / なA、N(である) + にこしたことはない',
             examples=['心はいつも穏やかであるにこしたことはありません', '上昇のじゅんびは早いにこしたことはありません'],
             body='Pola *〜にこしたことはない* secara harfiah berarti "tidak ada yang melampaui hal itu". Kamu memakainya untuk memberi saran bijak berdasarkan akal sehat bahwa pilihan tersebut memang paling aman atau paling ideal.',
             tips=[

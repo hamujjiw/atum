@@ -47,7 +47,7 @@ def _build():
         [],
         {
             'ba': {
-                'title': 'V(ば)、〜・Vなければ、〜',
+                'title': 'V(ば)、〜 / Vなければ、〜',
                 'reason': text(
                     'Bentuk ば menyatakan syarat ("kalau ~"); negatifnya memakai 〜なければ ("kalau tidak ~").',
                     'The ば-form states a condition ("if ~"); its negative uses 〜なければ ("if not ~").',
@@ -56,7 +56,7 @@ def _build():
             'ba-ii': {
                 'title': '(kata tanya) Vばいいですか',
                 'reason': text(
-                    'Gabungkan kata tanya (どう・どこ・いつ) dengan bentuk ば + いいですか untuk menanyakan cara atau pilihan terbaik.',
+                    'Gabungkan kata tanya (どう、どこ、いつ) dengan bentuk ば + いいですか untuk menanyakan cara atau pilihan terbaik.',
                     'Pair a question word (どう, どこ, いつ) with the ば-form + いいですか to ask for advice or the best way.',
                 ),
             },

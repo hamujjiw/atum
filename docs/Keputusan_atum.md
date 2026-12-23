@@ -450,6 +450,12 @@ Efek suara: lonceng kecil yang sederhana, sinus dengan sedikit nada atas, serang
 
 Suara huruf pertama (22 Desember 2026): iPhone sebelum iOS 16.4 belum punya `navigator.audioSession`, jadi di sana klip hening tetap dipegang selama atum terlihat supaya suara tetap terdengar saat tombol senyap aktif, lalu dilepas begitu atum ditinggal supaya kartu pemutar tidak menetap di layar kunci. iPhone yang lebih baru tetap mengosongkan elemennya begitu klip hening selesai. Kartu huruf pertama pengguna yang belum punya huruf sama sekali menampilkan satu baris petunjuk cek volume dan mode senyap (`soundHint` di `TeachCard`); setelah huruf pertama itu petunjuknya tidak muncul lagi.
 
+### Bunyi kanji sama dengan bacaan yang tampil (23 Desember 2026)
+
+Mengetuk kanji memutar bacaan yang tertulis di atas hurufnya (学 = がく), bukan kata contoh pertamanya (がくせい). Aturannya satu, `itemSound` di `src/domain/itemSound.ts`, dan dipakai tab Huruf, kartu pelajaran, dan petunjuk. Bacaan satu suku kata memakai klip huruf. Titik tengah tidak dipakai lagi di konten maupun teks antarmuka: dua bacaan atau dua pola dipisah koma (なな、しち), karena titiknya kabur dan ikut diucapkan mesin suara. `check:content` gagal kalau titik itu muncul lagi (N2 yang terkunci menyusul saat dibuka). `check:content` gagal kalau ada bacaan kanji tanpa rekaman.
+
+Lembar huruf dan kanji dibuka setelah cara ingat dan goresannya siap (paling lama 1,2 detik), dan isinya tidak berubah lagi selama terbuka.
+
 ## 9. Infrastruktur dan akun
 
 ### Rute

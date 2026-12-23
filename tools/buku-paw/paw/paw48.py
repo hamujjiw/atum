@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'tara-cond',
-            'Vたら・いAかったら・なA/Nだったら: syarat ("kalau / sesudah ...")',
+            'Vたら、いAかったら、なA/Nだったら: syarat ("kalau / sesudah ...")',
             '(もし) + Vた + ら、〜; なA / N + だったら、〜',
             examples=[
                 '岡山に着いたら、れんらくしますね',
@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'temo-conc',
-            'Vても・いAくても・なA/Nでも: pertentangan ("walaupun ...")',
+            'Vても、いAくても、なA/Nでも: pertentangan ("walaupun ...")',
             'Vて + も、〜; sifat い: ganti い → くても、〜',
             examples=[
                 '雨が降っても、岡山へ行きます',

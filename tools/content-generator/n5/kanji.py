@@ -2,7 +2,7 @@
 
 Kana kata pembawa memakai kana_atau_contoh, bukan bacaan_karakter yang hanya
 memuat bagian karakter (misalnya 名: な, tetapi 名前: なまえ).
-Bacaan alternatif dipisahkan ・.
+Bacaan alternatif dipisahkan 、.
 """
 import re
 
@@ -14,17 +14,17 @@ _DATA = """
 2|国|国|くに|negara|negara
 3|学|学生|がくせい|belajar|pelajar
 3|生|学生|がくせい|hidup; lahir|pelajar
-3|何|何|なん・なに|apa|apa
+3|何|何|なん、なに|apa|apa
 3|本|本|ほん|buku; asal|buku
 4|一|一|いち|satu|satu
 4|二|二|に|dua|dua
 4|三|三|さん|tiga|tiga
-4|四|四|よん・し|empat|empat
+4|四|四|よん、し|empat|empat
 4|五|五|ご|lima|lima
 4|六|六|ろく|enam|enam
-4|七|七|なな・しち|tujuh|tujuh
+4|七|七|なな、しち|tujuh|tujuh
 4|八|八|はち|delapan|delapan
-5|九|九|きゅう・く|sembilan|sembilan
+5|九|九|きゅう、く|sembilan|sembilan
 5|十|十|じゅう|sepuluh|sepuluh
 5|百|百|ひゃく|seratus|seratus
 5|千|千|せん|seribu|seribu
@@ -140,17 +140,17 @@ def spell(jp, kana, paw):
 NEW_ITEMS = {
     '百': ('ヒャク', '', 'one hundred'),
     '千': ('セン', 'ち', 'one thousand'),
-    '万': ('マン・バン', '', 'ten thousand'),
-    '白': ('ハク・ビャク', 'しろ・しろ.い', 'white'),
-    '赤': ('セキ・シャク', 'あか・あか.い', 'red'),
-    '青': ('セイ・ショウ', 'あお・あお.い', 'blue'),
-    '目': ('モク・ボク', 'め', 'eye'),
+    '万': ('マン、バン', '', 'ten thousand'),
+    '白': ('ハク、ビャク', 'しろ、しろ.い', 'white'),
+    '赤': ('セキ、シャク', 'あか、あか.い', 'red'),
+    '青': ('セイ、ショウ', 'あお、あお.い', 'blue'),
+    '目': ('モク、ボク', 'め', 'eye'),
     '東': ('トウ', 'ひがし', 'east'),
-    '西': ('セイ・サイ', 'にし', 'west'),
+    '西': ('セイ、サイ', 'にし', 'west'),
     '北': ('ホク', 'きた', 'north'),
-    '南': ('ナン・ナ', 'みなみ', 'south'),
+    '南': ('ナン、ナ', 'みなみ', 'south'),
     '川': ('セン', 'かわ', 'river'),
-    '魚': ('ギョ', 'うお・さかな', 'fish'),
+    '魚': ('ギョ', 'うお、さかな', 'fish'),
 }
 
 
@@ -174,4 +174,4 @@ def apply(items, en):
         item.update(jlpt='N5', paw=entry['paw'], carrier=dict(carrier), coverageOrder=index)
         item['words'] = ([dict(carrier)] + [w for w in item.get('words', []) if w['jp'] != carrier['jp']])[:6]
         item['example'] = carrier['jp']
-        item['audioText'] = carrier['kana'].split('・')[0]
+        item['audioText'] = carrier['kana'].split('、')[0]

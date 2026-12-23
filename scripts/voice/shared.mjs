@@ -87,6 +87,29 @@ function standaloneHaHeVocab() {
   return set
 }
 
+// Bacaan kanji yang berdiri sendiri (半 = はん, 白 = はく) selalu dibaca ha/he, bukan partikel. Terpisah dari kosakata
+// di atas supaya tidak mengubah kalimat.
+let kanjiHaHe = null
+function kanjiHaHeReadings() {
+  if (kanjiHaHe) return kanjiHaHe
+  kanjiHaHe = new Set()
+  try {
+    for (const item of JSON.parse(readFileSync('content/items.json', 'utf8')))
+      if (item.type === 'kanji')
+        for (const reading of `${item.on ?? ''}、${item.kun ?? ''}`.split(/[、,・]/)) {
+          const kana = [...reading.replace(/[（(].*?[）)]|[.．].*$/g, '').trim()]
+            .map((char) =>
+              /[ァ-ヶ]/.test(char) ? String.fromCharCode(char.charCodeAt(0) - 0x60) : char,
+            )
+            .join('')
+          if (kana.length >= 2 && /^[はへ]/.test(kana)) kanjiHaHe.add(kana)
+        }
+  } catch {
+    // Dipanggil dari luar root repo.
+  }
+  return kanjiHaHe
+}
+
 const toKatakana = (text) =>
   [...text]
     .map((char) => {
@@ -104,7 +127,7 @@ export function needsKatakanaHaHe(entry) {
   const plain = entry.slow ? entry.text.replace(/、/g, '') : entry.text
   if (!/^[ぁ-ゖー]+$/.test(plain) || !/[はへ]/.test(plain) || WA_PARTICLE_WORDS.has(plain))
     return false
-  return standaloneHaHeVocab().has(plain)
+  return standaloneHaHeVocab().has(plain) || kanjiHaHeReadings().has(plain)
 }
 
 // Kata berhuruf は/へ di dalam kalimat yang langsung diikuti partikel は/へ (はこはいくつですか, はははせんせいです,

@@ -1216,3 +1216,37 @@ for (const [source, copy] of [
     process.exitCode = 1
   }
 }
+
+// Titik tengah tidak dipakai di konten dan teks antarmuka: maksudnya kabur dan ikut diucapkan mesin suara. Dua pilihan
+// dipisah koma (なな、しち). N2 yang masih terkunci dikecualikan sampai dibuka.
+{
+  const LOCKED = /^(paw-(169|1[7-9]\d|2\d\d)|simulasi-n2)\.json$/
+  const lockedTitles = new Set()
+  const dotted = []
+  const scan = (value, where, sink) => {
+    if (typeof value === 'string') {
+      if (/[・·]/.test(value)) sink(value, where)
+    } else if (value && typeof value === 'object')
+      for (const [key, inner] of Object.entries(value)) {
+        if (/[・·]/.test(key)) sink(key, where)
+        scan(inner, where, sink)
+      }
+  }
+  const all = readdirSync('content', { recursive: true }).filter((name) => name.endsWith('.json'))
+  const load = (name) => JSON.parse(readFileSync(`content/${name}`, 'utf8'))
+  for (const name of all.filter((name) => LOCKED.test(name)))
+    scan(load(name), name, (text) => lockedTitles.add(text))
+  for (const name of all.filter((name) => !LOCKED.test(name)))
+    scan(load(name), `content/${name}`, (text, where) => {
+      if (!lockedTitles.has(text)) dotted.push(`${where}: ${text}`)
+    })
+  for (const name of ['src/strings/id.ts', 'src/strings/en.ts'])
+    scan(readFileSync(name, 'utf8').split('\n'), name, (text, where) =>
+      dotted.push(`${where}: ${text.trim()}`),
+    )
+  if (dotted.length) {
+    console.error(`Galat: ${dotted.length} teks memakai titik tengah, ganti dengan koma:`)
+    for (const line of dotted.slice(0, 20)) console.error(`  ${line}`)
+    process.exitCode = 1
+  }
+}

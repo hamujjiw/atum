@@ -41,7 +41,7 @@ BOOK = Book(
         ),
         Pattern(
             'goro',
-            '〜ごろ・〜くらい: "sekitar" untuk jam vs lama waktu',
+            '〜ごろ、〜くらい: "sekitar" untuk jam vs lama waktu',
             'titik jam + ごろ; lama waktu (時間) + くらい',
             examples=['六時ごろ起きます', '店は午後八時ごろ閉まります', '一時間くらい勉強します'],
             body='Keduanya berarti "sekitar", tetapi pemakaiannya berbeda jelas: *ごろ* untuk *titik waktu* (sekitar jam 6), '

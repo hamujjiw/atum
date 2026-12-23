@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'koto-dekiru',
-            'V(kamus)ことができます・Nができます: menyatakan kemampuan',
+            'V(kamus)ことができます、Nができます: menyatakan kemampuan',
             'V bentuk kamus + ことができます; N + が + できます',
             examples=[
                 '私は海でおよぐことができます',
@@ -61,7 +61,7 @@ BOOK = Book(
         ),
         Pattern(
             'mae-ni',
-            'V(kamus)まえに・Nのまえに: menyatakan "sebelum ..."',
+            'V(kamus)まえに、Nのまえに: menyatakan "sebelum ..."',
             'V bentuk kamus + まえに; N + の + まえに',
             examples=[
                 '寝る前に本を読みます',

@@ -4,8 +4,8 @@ BOOK = Book(
     'paw-25',
     series='Hiroshima, Tahap 1: Kesukaan dan badan',
     goals=[
-        'menyatakan suka dan tidak suka dengan pola Nがすきです・きらいです',
-        'mengubah kata sifat い dan な ke bentuk negatif (〜くないです・〜じゃないです)',
+        'menyatakan suka dan tidak suka dengan pola Nがすきです、きらいです',
+        'mengubah kata sifat い dan な ke bentuk negatif (〜くないです、〜じゃないです)',
         'bertanya alasan dengan どうして dan menjawab memakai 〜から',
         'membaca dan menulis kanji 木',
     ],
@@ -25,7 +25,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'suki',
-            'Nがすきです・きらいです: menyatakan suka dan tidak suka',
+            'Nがすきです、きらいです: menyatakan suka dan tidak suka',
             'topik + は + N + が + すきです / きらいです',
             examples=[
                 '私はおこのみやきがすきです',
@@ -35,7 +35,7 @@ BOOK = Book(
             body='Kata *すき* (suka) dan *きらい* (tidak suka) adalah kata sifat な, sehingga hal yang disukai ditandai '
                  'partikel *が*, bukan を. Tambahkan *とても* ("sangat") atau *いちばん* ("paling").',
             tips=[
-                'Pakai partikel が sebelum すき・きらい: おこのみやきがすきです, bukan ✗{おこのみやきをすきです}.',
+                'Pakai partikel が sebelum すき、きらい: おこのみやきがすきです, bukan ✗{おこのみやきをすきです}.',
             ],
             exercise=[
                 fill('私はおこのみやきがすきです', 'が', hint='partikel kesukaan'),
@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'adj-neg',
-            'いAくないです・なAじゃないです: negatif kata sifat',
+            'いAくないです、なAじゃないです: negatif kata sifat',
             'sifat い: ganti い → くないです; sifat な: + じゃないです',
             examples=[
                 'このカレーはからくないです',
@@ -62,7 +62,7 @@ BOOK = Book(
         ),
         Pattern(
             'kara-why',
-            'どうして・〜から: menanyakan dan memberi alasan',
+            'どうして、〜から: menanyakan dan memberi alasan',
             'どうして〜ですか; [alasan] + から (、[hasil])',
             examples=[
                 'どうしておこのみやきがすきですか',
@@ -117,7 +117,7 @@ BOOK = Book(
         kanji_write(('き', '木')),
     ],
     can=[
-        'menyatakan suka dan tidak suka memakai Nがすきです・きらいです',
+        'menyatakan suka dan tidak suka memakai Nがすきです、きらいです',
         'membuat bentuk negatif kata sifat い dan な',
         'menanyakan alasan dengan どうして dan menjawab memakai 〜から',
         'membaca dan menulis kanji 木',

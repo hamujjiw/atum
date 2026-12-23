@@ -14,6 +14,7 @@ import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { HintBox } from '@/components/exercises/HintBox'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
+import { itemSound } from '@/domain/itemSound'
 import { dialogLines, isDialog } from '@/domain/dialog'
 import { capitalFirst } from '@/domain/layoutScale'
 import { kanaListeningQuestion, readingWordMeaning } from '@/domain/exerciseDisplay'
@@ -232,7 +233,7 @@ export function LessonPlayer({
     const cardTexts = cards.flatMap((card) => {
       if (card.kind !== 'word' && card.kind !== 'kana') return []
       const item = items[card.itemId]
-      return item ? [item.type === 'kana' ? item.jp : item.audioText] : []
+      return item ? [itemSound(item)] : []
     })
     const l10Texts = questions.flatMap((q) => {
       if (q.type !== 'L10' || q.face === 'emoji') return []
@@ -246,14 +247,14 @@ export function LessonPlayer({
   useEffect(() => {
     const upcoming = run.entries.slice(run.position, run.position + 3)
     if (upcoming.length === 0) return
-    const windowTexts: string[] = []
+    const windowTexts: (string | ReturnType<typeof itemSound>)[] = []
     for (const slot of upcoming) {
       const scheduled = cardSchedule.get(slot.index)
       if (scheduled) {
         for (const card of scheduled) {
           if (card.kind === 'word' || card.kind === 'kana') {
             const item = items[card.itemId]
-            if (item) windowTexts.push(item.type === 'kana' ? item.jp : item.audioText)
+            if (item) windowTexts.push(itemSound(item))
           } else {
             windowTexts.push(...textsOf(card))
           }

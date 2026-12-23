@@ -99,7 +99,7 @@ BOOK = Book(
     can=[
         'mengubah kata kerja ます menjadi bentuk negatif ません',
         'memasangkan あまり dengan bentuk ません untuk arti "jarang"',
-        'membedakan いつも・よく・ときどき (+ ます) dan あまり (+ ません)',
+        'membedakan いつも、よく、ときどき (+ ます) dan あまり (+ ません)',
         'menceritakan kebiasaan harian yang dilakukan maupun tidak dilakukan',
     ],
     minutes=35,

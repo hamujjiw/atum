@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'meireikei',
-            'Bentuk perintah (逃げろ・止まれ): seruan darurat dan rambu',
+            'Bentuk perintah (逃げろ、止まれ): seruan darurat dan rambu',
             'golongan I: bunyi u → e (止まる → 止まれ, 行く → 行け); golongan II: る → ろ (逃げる → 逃げろ)',
             examples=[
                 '早く逃げろ',

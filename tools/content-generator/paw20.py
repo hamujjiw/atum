@@ -40,13 +40,13 @@ WORDS = [
 ]
 
 P = Paw(20, text('Ceritakan keadaan badan dan perasaan', 'Describe how your body and mind feel'), WORDS, [], {
-    'itai': {'title': '〜がいたいです・どうしましたか',
+    'itai': {'title': '〜がいたいです、どうしましたか',
              'reason': text('Sebut bagian tubuh + がいたいです; tanya kondisi dengan どうしましたか.',
                             'Name the body part + がいたいです; ask what is wrong with どうしましたか.')},
-    'i-past': {'title': 'いAかったです・いAくなかったです',
+    'i-past': {'title': 'いAかったです、いAくなかったです',
                'reason': text('Lampau sifat い: ganti い jadi かったです / くなかったです (いい→よかったです).',
                               'Past い-adj: replace い with かったです / くなかったです (いい→よかったです).')},
-    'adj-link': {'title': 'いAくて〜・なAで〜',
+    'adj-link': {'title': 'いAくて〜、なAで〜',
                  'reason': text('Sambung sifat い pakai くて (やすくて); sifat な pakai で (しずかで).',
                                 'Link い-adj with くて (やすくて); link な-adj with で (しずかで).')},
 }, prev='paw-19')

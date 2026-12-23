@@ -43,7 +43,7 @@ BOOK = Book(
         ),
         Pattern(
             'shitte',
-            'しっています・しりません: menyatakan tahu dan tidak tahu',
+            'しっています、しりません: menyatakan tahu dan tidak tahu',
             'N + を + しっていますか; はい、しっています / いいえ、しりません',
             examples=[
                 'その本屋を知っていますか',

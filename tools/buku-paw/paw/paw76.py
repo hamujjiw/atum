@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'te-hoshii',
-            'Vてほしい・Vないでほしい: ingin orang lain melakukan / tidak melakukan',
+            'Vてほしい、Vないでほしい: ingin orang lain melakukan / tidak melakukan',
             'Vて + ほしいです (ingin dia melakukan); Vない + でほしいです (ingin dia tidak melakukan)',
             examples=[
                 'かさを貸してほしいです',
@@ -45,7 +45,7 @@ BOOK = Book(
         ),
         Pattern(
             'te-kurenai',
-            'Vてくれない・Vてもらえない: minta tolong santai ke teman akrab',
+            'Vてくれない、Vてもらえない: minta tolong santai ke teman akrab',
             'Vて + くれない ("mau ... nggak?"); Vて + もらえない ("bisa ... nggak?")',
             examples=[
                 'はしごを貸してくれない？',

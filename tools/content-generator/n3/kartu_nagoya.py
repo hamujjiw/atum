@@ -100,6 +100,6 @@ KARTU_NAGOYA = {
     (156, 'mai'): _k('Buat tekad "tidak akan …"', 'For "will never …"',
                      ('Grup 1 (kamus)', 'Group 1 (dict.)', '言う → 言う[まい]'),
                      ('Grup 2 (batang ない)', 'Group 2 (ない stem)', '忘れる → 忘れ[まい]'),
-                     ('Melakukan', 'Do (irregular)', 'する → す[まい]・し[まい]'),
+                     ('Melakukan', 'Do (irregular)', 'する → す[まい]、し[まい]'),
                      ('Datang', 'Come (irregular)', '来る → こ[まい]')),
 }

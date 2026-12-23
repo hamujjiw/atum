@@ -3,7 +3,7 @@
 Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-53, kini paw-61):
 - 3 pola tata bahasa sesuai `docs/Penyelarasan_Pola_N4_atum.md` (PR #90): `koto-ni-suru`, `koto-ni-naru`, `yotei-da`
   (ことにしている ditunda ke N3).
-- 4 kanji N4 baru (Paw transisi paling ringan): 住 (住む), 家 (家), 部・屋 (部屋).
+- 4 kanji N4 baru (Paw transisi paling ringan): 住 (住む), 家 (家), 部、屋 (部屋).
 - Kata pembawa kanji semuanya sudah dikenal sejak N5; kata baru sedikit agar transisi dari Okayama ringan.
 - Perabot, alat elektronik, dan sinar matahari dikenalkan di jari jadwal (Paw 62 di Kobe 24), supaya Paw pertama kota
   tidak lebih berat dari median (keputusan pemilik 5 Desember 2026).
@@ -56,7 +56,7 @@ def _build():
                 ),
             },
             'yotei-da': {
-                'title': 'V(kamus)予定です・Nの予定です',
+                'title': 'V(kamus)予定です、Nの予定です',
                 'reason': text(
                     'Pakai 〜予定です untuk jadwal yang sudah direncanakan, misalnya hari pindahan.',
                     'Use 〜予定です for something already scheduled, like moving day.',

@@ -6,7 +6,7 @@ import { pawEvidence, pawReviewReady, pawSessionsDone } from '@/domain/paw01'
 import { missedPawCards } from '@/domain/pawMissed'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
-import { preloadKanjiMemory } from '@/hooks/useMemory'
+import { preloadLetters } from '@/hooks/useMemory'
 import { finishPawStep } from '@/services/local/progressService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
@@ -72,7 +72,7 @@ export function PawFlow({
     list.some((session) => session.taught.some((taught) => items[taught]?.type === 'kanji')),
   )
   useEffect(() => {
-    if (teachesKanji) preloadKanjiMemory()
+    if (teachesKanji) preloadLetters('kanji')
   }, [teachesKanji])
   const admin = useAdmin()
   // Jari yang sudah lulus (atau sesi yang sudah selesai lewat ?sesi=N) diputar ulang tanpa mengubah progres.

@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'uchi-ni',
-            'Aうちに・Vないうちに: "selagi masih ... / sebelum ..."',
+            'Aうちに、Vないうちに: "selagi masih ... / sebelum ..."',
             'いA / なAな / Vない + うちに + tindakan sebelum kondisi berubah',
             examples=[
                 '熱いうちに食べましょう',
@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'kawari-ni',
-            'Nのかわりに・V(kamus)かわりに: "sebagai ganti ..."',
+            'Nのかわりに、V(kamus)かわりに: "sebagai ganti ..."',
             'N + のかわりに; V(kamus) + かわりに',
             examples=[
                 '肉のかわりにとうふを入れます',

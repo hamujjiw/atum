@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'freq',
-            '毎朝・まいばん＋Vます: menceritakan kebiasaan rutin',
+            '毎朝、まいばん＋Vます: menceritakan kebiasaan rutin',
             '毎朝 / まいばん / 昼 (tanpa に) + (jam + に) + Vます',
             examples=['毎朝六時に起きます', '毎朝コーヒーを飲みます', 'まいばん十時に寝ます', '昼コーヒーを飲みます'],
             body='Kata kebiasaan seperti *毎朝* (setiap pagi), *まいばん* (setiap malam), dan *毎日* (setiap hari) ditaruh '

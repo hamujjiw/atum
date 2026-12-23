@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'to-ittemo-ii',
             '〜といってもいい: boleh dibilang ...',
-            'Bentuk biasa (V / いA / なA・N tanpa だ) + といってもいい',
+            'Bentuk biasa (V / いA / なA、N tanpa だ) + といってもいい',
             examples=['牛たんは仙台の有名な食べ物といってもいいです', '炭火で焼く牛たんは特別な味といってもいいです'],
             body='Pola *といってもいい* memberi penilaian yang sedikit diperhalus: *"boleh dibilang ..."*. Kamu memakainya agar pendapatmu terdengar wajar dan tidak terlalu mutlak, meski tetap yakin pada kesan tersebut.',
             tips=[

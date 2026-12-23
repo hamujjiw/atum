@@ -30,8 +30,8 @@ KARTU = {
     (4, 'tsu'): (
         'Buat menghitung benda',
         'To count things',
-        'Satu, dua, tiga: [ひとつ]・[ふたつ]・[みっつ]\nBerapa: [いくつ]ですか',
-        'One, two, three: [ひとつ]・[ふたつ]・[みっつ]\nHow many: [いくつ]ですか',
+        'Satu, dua, tiga: [ひとつ]、[ふたつ]、[みっつ]\nBerapa: [いくつ]ですか',
+        'One, two, three: [ひとつ]、[ふたつ]、[みっつ]\nHow many: [いくつ]ですか',
     ),
     (4, 'counter'): (
         'Hitung benda tipis & panjang',
@@ -42,8 +42,8 @@ KARTU = {
     (4, 'people'): (
         'Buat menghitung orang',
         'To count people',
-        'Satu dan dua orang: [一人]・[二人]\nTiga orang ke atas: 三[人]',
-        'One and two people: [一人]・[二人]\nThree or more: 三[人]',
+        'Satu dan dua orang: [一人]、[二人]\nTiga orang ke atas: 三[人]',
+        'One and two people: [一人]、[二人]\nThree or more: 三[人]',
     ),
     (5, 'price'): (
         'Buat tanya dan bilang harga',

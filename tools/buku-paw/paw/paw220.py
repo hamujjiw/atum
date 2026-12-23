@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'to-wa-ie',
             '〜とはいえ: meskipun memang ...',
-            'N / V・いA・なA(biasa, だ bisa hilang) + とはいえ',
+            'N / V、いA、なA(biasa, だ bisa hilang) + とはいえ',
             examples=['技術が良いとはいえ、毎日の鍛錬が必要です', '趣味とはいえ、体を鍛えるのは大変です'],
             body='Pola *〜とはいえ* mengakui kebenaran satu fakta di bagian depan, lalu menyampaikan kenyataan lain yang berbeda dari dugaan umum. Nuansanya agak resmi dan sering dipakai dalam tulisan maupun ulasan.',
             tips=[
