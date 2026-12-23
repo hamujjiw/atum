@@ -1,6 +1,6 @@
 # Rancangan JFT-Basic di atum
 
-Ditulis 23 Desember 2026. Bagian 1 berisi fakta dari sumber resmi, bagian 2 pemetaan ke materi atum, bagian 3 contoh soal gratis yang sudah dibuat, dan bagian 4 rancangan simulasi lengkap yang set pertamanya sudah dibuat.
+Ditulis 23 Desember 2026. Bagian 1 berisi fakta dari sumber resmi, bagian 2 pemetaan ke materi atum, bagian 3 contoh soal gratis yang sudah dibuat, dan bagian 4 rancangan simulasi lengkap yang ketiga setnya sudah dibuat.
 
 JFT-Basic (Japan Foundation Test for Basic Japanese, 国際交流基金日本語基礎テスト) bukan JLPT. Tesnya mengukur apakah seseorang bisa berkomunikasi sehari-hari dan bekerja di Jepang, jadi di atum tempatnya kartu sendiri di segmen Ujian, bukan tab level JLPT.
 
