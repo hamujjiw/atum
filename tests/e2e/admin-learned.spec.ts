@@ -30,6 +30,7 @@ test('admin: semua huruf, kanji, dan kata tampil dipelajari tanpa mengubah progr
   await page.goto('/kata')
   await expect(page.getByRole('button', { name: /Belum dikenalkan/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Dikuasai/ }).first()).toBeVisible()
+  await page.getByRole('button', { name: /^(Lainnya|Latihan)$/ }).click()
   await expect(page.getByRole('button', { name: /^Kilat 1 menit/ })).not.toContainText('Pelajari')
 
   expect(await saved(page)).toEqual(before)

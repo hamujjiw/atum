@@ -34,19 +34,14 @@ for (const account of ['new', 'migrated'] as Account[]) {
           .evaluate((button) => getComputedStyle(button).boxShadow),
       ).not.toBe('none')
       await expect(main.getByText('20 item', { exact: true })).toBeVisible()
-      const ace = main.getByRole('button', { name: 'Ace, ketuk untuk sapaan lain', exact: true })
-      await expect(ace).toBeVisible()
-      const greeting = main.getByRole('status')
-      await expect(greeting).toContainText('Ace')
-      await expect(greeting).not.toContainText('Teman latihan')
-      await expect(greeting).toContainText('Ulang sebentar, aku temani.')
-      await ace.click()
-      await expect(greeting).toContainText('Ayo latihan! Aku siap heboh kalau kamu benar.')
-      await expect(greeting).not.toContainText(/\d/)
-      // Standar Produk bagian 5 (docs/Standar_Kualitas_Produk_atum.md):
-      // Mode latihan tampil langsung sebagai grid 2 kolom (tidak disembunyikan di <details>),
-      // grafik Hafalanmu dipromosikan di atas daftar Kosakatamu, dan Kosakatamu punya kolom cari.
-      await expect(main.getByRole('heading', { name: 'Latihan pilihan' })).toBeVisible()
+      // Aksi utama di samping tombol Latihan; semua jenis latihan terbuka di tempat, bukan popup. Tanpa gelembung kucing.
+      await expect(main.getByRole('button', { name: /ketuk untuk sapaan lain/ })).toHaveCount(0)
+      await expect(main.getByRole('button', { name: /Kata lemah/ })).toHaveCount(0)
+      const drills = main.getByRole('button', { name: 'Latihan', exact: true })
+      await expect(drills).toHaveAttribute('aria-expanded', 'false')
+      await drills.click()
+      await expect(drills).toHaveAttribute('aria-expanded', 'true')
+      await expect(page.getByRole('dialog')).toHaveCount(0)
       for (const name of [
         'Kata lemah',
         'Latihan dengar',

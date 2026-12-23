@@ -1,10 +1,9 @@
 import { FeedSoonCard } from '@/components/app/FeedSoon'
 import page from '@/components/app/Page.module.css'
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Cat, Icon, IconButton, type IconName } from '@/components/ui'
-import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
+import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import {
   SIMULATIONS,
   simulationPawProgress,
@@ -13,7 +12,6 @@ import {
   type SimulationLevel,
 } from '@/domain/examMode'
 import { isUpcomingLevel, UPCOMING_LEVELS } from '@/domain/city'
-import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -28,14 +26,17 @@ const LEVELS = ['N5', 'N4', 'N3', ...UPCOMING_LEVELS] as const
 type JlptLevel = (typeof LEVELS)[number]
 
 /**
- * JLPT: pilih level, lalu Latihan soal dan simulasi: penjelasan singkat, mulai, dan contoh soal. Level yang kotanya belum rilis
+ * Simulasi JLPT: pilih level (`?level=` dari tab Ujian), penjelasan singkat, mulai, dan contoh soal. Latihan soal ada di tab Ujian. Level yang kotanya belum rilis
  * (`simulationReleased`) hanya untuk admin. Level yang kotanya belum dibuat (N2, `UPCOMING_LEVELS`) terkunci untuk semua
  * orang dan berisi ajakan Feed Atum.
  */
 export function JlptRoute() {
   const navigate = useNavigate()
   const admin = useAdmin()
-  const [level, setLevel] = useState<JlptLevel>('N5')
+  const [searchParams] = useSearchParams()
+  const [level, setLevel] = useState<JlptLevel>(
+    () => LEVELS.find((entry) => entry === searchParams.get('level')) ?? 'N5',
+  )
   const simLevel = isUpcomingLevel(level) ? null : level
   const ready = simLevel !== null && (admin || simulationReleased(simLevel))
 
@@ -59,11 +60,8 @@ export function JlptRoute() {
           onChange={setLevel}
         />
         {simLevel && ready ? (
-          <div className={hub.jlptGrid}>
-            <LatsolBlock level={simLevel} />
-            <div className={hub.simCard}>
-              <SimulationPanel key={simLevel} level={simLevel} />
-            </div>
+          <div className={hub.simCard}>
+            <SimulationPanel key={simLevel} level={simLevel} />
           </div>
         ) : (
           <div className={hub.soon}>
@@ -72,39 +70,6 @@ export function JlptRoute() {
         )}
       </main>
     </div>
-  )
-}
-
-const LATSOL_ICONS: Record<LatsolType, IconName> = {
-  kosakata: 'cards',
-  tatabahasa: 'puzzle',
-  membaca: 'book',
-  mendengar: 'headphones',
-}
-
-/** Latihan soal: set 10 soal per jenis, terbuka untuk semua orang tanpa syarat Paw. */
-function LatsolBlock({ level }: { level: LatsolLevel }) {
-  const { go, prompt: guestPrompt } = useGuestGate()
-  return (
-    <section className={hub.latsol} aria-labelledby="latsol-title">
-      <div className={hub.latsolHead}>
-        <h2 id="latsol-title" className={hub.cardTitle}>
-          {t.latsol.title}
-        </h2>
-        <p className={hub.meta}>{t.latsol.subtitle}</p>
-      </div>
-      <DrillGrid>
-        {LATSOL_TYPES.map((type) => (
-          <DrillTile
-            key={type}
-            icon={LATSOL_ICONS[type]}
-            title={t.latsol.types[type]}
-            onClick={() => go(`/ujian/latsol/${level.toLowerCase()}/${type}`)}
-          />
-        ))}
-      </DrillGrid>
-      {guestPrompt}
-    </section>
   )
 }
 

@@ -40,7 +40,7 @@ import { scriptOf, type Script } from './script'
 import { HintText } from '@/components/exercises/HintText'
 import { MemoryHint } from '@/components/exercises/MemoryHint'
 import { preloadLetters, whenLettersReady } from '@/hooks/useMemory'
-import { LetterActions } from './LetterActions'
+import { DrillActions } from '@/components/app/DrillActions'
 import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
 
@@ -200,7 +200,7 @@ function KanaBoard({ script }: { script: KanaScript }) {
               : t.kana.pawProgress(gate.done, gate.total)
           }
         />
-        <LetterActions
+        <DrillActions
           main={
             upcoming.length > 0 ? (
               <Button block onClick={() => go(`/pelajari-kana/${script}`)}>
@@ -220,23 +220,16 @@ function KanaBoard({ script }: { script: KanaScript }) {
               <>
                 {learned > 0 && (
                   <DrillTile
-                    raised
                     icon="cards"
                     title={t.kana.drillLetters}
                     onClick={() => go(`/latihan-kana/${script}`)}
                   />
                 )}
                 {writable.length > 0 && (
-                  <DrillTile
-                    raised
-                    icon="pencil"
-                    title={t.kana.writeDrill}
-                    onClick={startWriting}
-                  />
+                  <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
                 )}
                 {canConfusable && (
                   <DrillTile
-                    raised
                     icon="shuffle"
                     title={t.kana.confusableTitle}
                     onClick={() => go(`/latihan-kana/${script}/mirip`)}
@@ -244,7 +237,6 @@ function KanaBoard({ script }: { script: KanaScript }) {
                 )}
                 {canFlash && (
                   <DrillTile
-                    raised
                     icon="bolt"
                     title={t.kana.flashTitle}
                     onClick={() => go(`/kana/kilat/${script}`)}

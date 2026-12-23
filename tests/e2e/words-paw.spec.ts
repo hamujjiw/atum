@@ -17,7 +17,6 @@ const cityWords = (city: string) =>
     .filter((section) => section.city === city)
     .reduce((sum, section) => sum + section.words.length, 0)
 const okayamaWords = cityWords('okayama')
-const n5Words = cityWords('fukuoka') + cityWords('hiroshima')
 const level = (page: Page, name: string) =>
   page.getByRole('radiogroup', { name: 'Tingkat JLPT' }).getByRole('radio', { name, exact: true })
 
@@ -115,10 +114,8 @@ test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota'
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentStart)
 
   const bar = page.getByRole('progressbar')
-  const mochi = page.getByRole('status').filter({ hasText: 'Mochi' })
   await expect(bar).toHaveAccessibleName(`Okayama: 0 dari ${okayamaWords} kata dikenalkan`)
   await expect(city(page, 'Kobe')).toBeDisabled()
-  await expect(mochi).toContainText(`${n5Words} kata sudah kamu kumpulkan.`)
   await level(page, 'N5').click()
   await expect(bar).toHaveAccessibleName(
     `Hiroshima: ${cityWords('hiroshima')} dari ${cityWords('hiroshima')} kata dikenalkan`,
@@ -127,7 +124,6 @@ test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota'
   await expect(bar).toHaveAccessibleName(
     `Fukuoka: ${cityWords('fukuoka')} dari ${cityWords('fukuoka')} kata dikenalkan`,
   )
-  await expect(mochi).toContainText(`${n5Words} kata sudah kamu kumpulkan.`)
 })
 
 test('Okayama belum tampil di tab Kata sebelum Paw 48 selesai', async ({ page }) => {
@@ -201,9 +197,6 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   )
   const progress = page.getByRole('progressbar').locator('..')
   await expect(progress.getByText('Hiroshima', { exact: true })).toBeVisible()
-  await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
-    '3 kata sudah kamu kumpulkan.',
-  )
   await page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ }).click()
   await expect(page.getByText(/^Paw 48: /)).toBeAttached()
   await expect(page.getByText(/^Paw 1: /)).toHaveCount(0)
@@ -213,9 +206,6 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(page.getByText(/^Paw 3: |^Paw 25: /)).toHaveCount(0)
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
     `Fukuoka: 2 dari ${fWords.length} kata dikenalkan`,
-  )
-  await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
-    '3 kata sudah kamu kumpulkan.',
   )
   await expect(progress.getByText('Fukuoka', { exact: true })).toBeVisible()
   await expect(progress.getByText('N5', { exact: true })).toBeVisible()
@@ -229,9 +219,6 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(progress.getByText('N4', { exact: true })).toBeVisible()
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
     `Okayama: 0 dari ${okayamaWords} kata dikenalkan`,
-  )
-  await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
-    '3 kata sudah kamu kumpulkan.',
   )
   await level(page, 'N5').click()
   await expect(city(page, 'Hiroshima')).toBeChecked()

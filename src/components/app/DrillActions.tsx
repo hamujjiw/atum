@@ -1,12 +1,20 @@
 import { useId, useState, type ReactNode } from 'react'
-import { DrillGrid } from '@/components/app/DrillTile'
+import { DrillGrid } from './DrillTile'
 import { Button, Icon } from '@/components/ui'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
-import styles from './LetterActions.module.css'
+import styles from './DrillActions.module.css'
 
-/** Aksi utama tab Huruf dan tombol Latihan yang membuka semua jenis latihan di bawahnya. */
-export function LetterActions({ main, drills }: { main?: ReactNode; drills?: ReactNode }) {
+/** Aksi utama satu tab dan tombol di sampingnya yang membuka semua jenis latihan di tempat, dipakai Huruf, Kata, dan Ulangan. */
+export function DrillActions({
+  main,
+  drills,
+  label = t.kana.practiceTitle,
+}: {
+  main?: ReactNode
+  drills?: ReactNode
+  label?: string
+}) {
   const [open, setOpen] = useState(false)
   const id = useId()
   if (!main && !drills) return null
@@ -23,7 +31,7 @@ export function LetterActions({ main, drills }: { main?: ReactNode; drills?: Rea
             onClick={() => setOpen(!open)}
           >
             <span className={styles.label}>
-              {t.kana.practiceTitle}
+              {label}
               <Icon
                 name="chevronRight"
                 size={18}

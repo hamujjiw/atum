@@ -7,17 +7,9 @@ import styles from './TabHost.module.css'
 
 /**
  * Kucing tuan rumah di bawah isi utama tab, dengan papan nama dan sapaan. Diketuk untuk sapaan
- * berikutnya; kalimat pertama biasanya kabar dari tab itu (streak, ulangan, kata).
+ * berikutnya; kalimat pertama biasanya kabar dari tab itu (streak).
  */
-export function TabHost({
-  tab,
-  lines,
-  compact = false,
-}: {
-  tab: HostTab
-  lines: string[]
-  compact?: boolean
-}) {
+export function TabHost({ tab, lines }: { tab: HostTab; lines: string[] }) {
   const host = TAB_HOST[tab]
   const all = [...lines, ...t.hosts.lines[host]]
   const [index, setIndex] = useState(0)
@@ -26,7 +18,7 @@ export function TabHost({
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const name = t.mascots[host].name
   return (
-    <div className={cx(styles.host, compact && styles.compact)}>
+    <div className={styles.host}>
       <button
         type="button"
         className={styles.cat}

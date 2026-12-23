@@ -115,7 +115,7 @@ test('contoh JFT: kartu di segmen Ujian, rekaman dua kali, dan hasil yang banyak
   await page.getByRole('radio', { name: 'Ujian' }).click()
   await page
     .getByRole('region', { name: 'JFT-Basic' })
-    .getByRole('button', { name: 'Coba contoh soal' })
+    .getByRole('button', { name: 'Contoh soal' })
     .click()
   await expect(page).toHaveURL(/\/ujian\/contoh-jft$/)
   await button(page, TEXT.id.start).click()

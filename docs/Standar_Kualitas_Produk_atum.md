@@ -77,7 +77,7 @@ Berlaku seragam untuk **Paw, Ulangan SRS, Latihan Huruf (Kana dan Kanji), Latiha
 
 ### Tab Review / Ulangan (Segmen `Ulangan`)
 
-1. **Hero Ulangan informatif dan ramah:** Menampilkan jumlah jatuh tempo, rincian singkat (kata lemah atau perkiraan durasi 1 sesi), integrasi `Ace` yang menyatu (tidak mengambang dan tidak bertabrakan dengan kartu `Atum` di desktop), dan CTA utama yang jelas.
+1. **Hero Ulangan informatif dan ramah:** Menampilkan jumlah jatuh tempo, rincian singkat (kata lemah atau perkiraan durasi 1 sesi), dan CTA utama yang jelas tepat di bawahnya, bersebelahan dengan tombol Latihan (tanpa gelembung kucing sejak 23 Desember 2026).
 2. **Mode Latihan langsung terlihat:** Tampil sebagai **grid kartu 2 kolom** yang langsung bisa diklik (Lemah, Dengar, Tanpa Bantuan, Pasangkan, Tantangan Kilat), bukan tersembunyi di accordion `<details>` tertutup.
 3. **Grafik Tingkat Hafalan (`BarChart`) di posisi utama:** Ditampilkan di atas daftar kosakata agar kesehatan hafalan langsung terbaca saat membuka tab.
 4. **Daftar Kosakata ringkas dan bisa dicari:** Dilengkapi kolom cari cepat agar pengguna mudah mencari butir tertentu tanpa menggulir ribuan baris.
