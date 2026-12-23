@@ -211,6 +211,9 @@ def check(bab, earlier):
             problems.append(f'{where}: tanda titik tengah atau elipsis di {text}')
         if any(KANJI.search(reading) for _, reading in RUBY.findall(text)):
             problems.append(f'{where}: bacaan berisi kanji di {text}')
+    for text in bab.teks:
+        if text.jenis not in ('papan', 'formulir') and any(isinstance(row, tuple) for row in text.isi):
+            problems.append(f'{where}: baris tabel hanya untuk papan dan formulir, bukan {text.jenis}')
     day_words = []
     for number, day in enumerate(bab.hari, 1):
         day_words += [plain(word.word) for word in day.kata]
@@ -302,7 +305,7 @@ def day_block(bab, index, keys):
 
 
 def realia(text):
-    if text.isi and isinstance(text.isi[0], tuple):
+    if any(isinstance(row, tuple) for row in text.isi):
         rows = ''.join('<tr>' + ''.join(f'<td>{jp(cell)}</td>' for cell in row) + '</tr>' if isinstance(row, tuple)
                        else f'<tr><td colspan="9" class="full">{jp(row)}</td></tr>' for row in text.isi)
         body = f'<table>{rows}</table>'
