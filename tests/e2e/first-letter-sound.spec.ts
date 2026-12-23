@@ -104,7 +104,7 @@ test('iPhone lama menahan klip hening selama terlihat dan melepasnya saat diting
   page,
 }) => {
   await fakeIphone(page, false)
-  await page.getByRole('button', { name: /^Pelajari huruf/ }).click()
+  await page.getByRole('button', { name: /^Pelajari/ }).click()
   await expect.poll(() => playedCount(page)).toBeGreaterThan(0)
   await page.waitForTimeout(600)
   expect(await held(page)).toBe(true)
@@ -116,7 +116,7 @@ test('iPhone baru tetap mengosongkan elemen audio setelah klip hening selesai', 
   page,
 }) => {
   await fakeIphone(page, true)
-  await page.getByRole('button', { name: /^Pelajari huruf/ }).click()
+  await page.getByRole('button', { name: /^Pelajari/ }).click()
   await expect.poll(() => playedCount(page)).toBeGreaterThan(0)
   await expect.poll(() => held(page)).toBe(false)
 })
@@ -124,7 +124,7 @@ test('iPhone baru tetap mengosongkan elemen audio setelah klip hening selesai', 
 test('iPhone lama memasang klip hening lagi setelah klip cadangan selesai', async ({ page }) => {
   await fakeIphone(page, false)
   await page.evaluate(() => (window as unknown as Probe).failDecode())
-  await page.getByRole('button', { name: /^Pelajari huruf/ }).click()
+  await page.getByRole('button', { name: /^Pelajari/ }).click()
   // Klip hening, lalu rekaman hurufnya lewat elemen audio.
   await expect.poll(async () => new Set(await sources(page)).size).toBe(2)
   await expect.poll(() => held(page)).toBe(false)

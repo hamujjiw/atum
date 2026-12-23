@@ -1,10 +1,10 @@
 import { Mastery } from '@/components/ui/Mastery'
-import { useEffect, useState, type ReactNode } from 'react'
-import { CollectionProgress } from '@/components/app/CollectionProgress'
+import { useEffect, useState } from 'react'
 import page from '@/components/app/Page.module.css'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
+import { CollectionProgress } from '@/components/app/CollectionProgress'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
-import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
+import { DrillTile } from '@/components/app/DrillTile'
 import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
@@ -39,7 +39,7 @@ import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { MemoryHint } from '@/components/exercises/MemoryHint'
 import { preloadLetters, whenLettersReady } from '@/hooks/useMemory'
-import { StrokeSteps } from '@/components/exercises/StrokeSteps'
+import { LetterActions } from './LetterActions'
 import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
 
@@ -66,7 +66,7 @@ function WithReading({ word }: { word: KanjiWord }) {
 }
 
 /** Tab Huruf bagian Kanji: kanji dari Tahap 2 dan seterusnya, dilatih di dalam kata, belajar 2 per sesi. */
-export function KanjiBoard({ host }: { host: ReactNode }) {
+export function KanjiBoard() {
   const isKanjiLearned = useKanjiLearned()
   const { blocked: guestBlocked, go, prompt: guestPrompt } = useGuestGate()
   const { srs, progress } = useLearnedView()
@@ -75,10 +75,12 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const [open, setOpenKanji] = useState<Item | null>(null)
   const [writing, setWriting] = useState(false)
   const [writeGuided, setWriteGuided] = useState(true)
+  const [allWords, setAllWords] = useState(false)
   useEffect(() => preloadLetters('kanji'), [])
   const setOpen = (item: Item | null) => {
     setOpenKanji(item)
     setWriting(false)
+    setAllWords(false)
   }
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
@@ -153,6 +155,24 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
     whenLettersReady('kanji', () => setOpen(item))
   }
 
+  const wordRow = (word: KanjiWord) => (
+    <div key={word.jp} className={styles.exampleRow}>
+      <WithReading word={word} />
+      <span className={page.grow}>
+        <span>{word.meaning}</span>
+      </span>
+      {wordLevel(word.jp) > 0 && (
+        <Mastery
+          level={wordLevel(word.jp)}
+          size={18}
+          className={styles.cellPaw}
+          label={levelText(wordLevel(word.jp))}
+        />
+      )}
+      <ListenButton text={word.kana} label={`${t.common.listen} ${word.kana}`} />
+    </div>
+  )
+
   const stateOf = (item: Item) =>
     level(item.id) > 0
       ? 'stamped'
@@ -176,40 +196,52 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
               total={total}
               label={t.kana.stamped(stamped, total)}
             />
-            {upcoming.length > 0 && (
-              <Button block onClick={() => go('/pelajari-kana/kanji')}>
-                {t.kana.learnNextKanji(upcoming.length)}
-              </Button>
-            )}
-            <DrillGrid>
-              {learned > 0 && (
-                <DrillTile
-                  icon="cards"
-                  title={t.kana.practiceTitle}
-                  onClick={() => go('/latihan-kana/kanji')}
-                />
-              )}
-              {learned > 0 && (
-                <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
-              )}
-              <DrillTile
-                icon="shuffle"
-                title={t.kana.kanjiConfusableTitle}
-                locked={canConfusable ? undefined : t.kana.kanjiConfusableLocked}
-                onClick={() => go('/latihan-kana/kanji/mirip')}
-              />
-              <DrillTile
-                icon="bolt"
-                title={t.kana.flashTitle}
-                locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
-                onClick={() => go('/kana/kilat/kanji')}
-              />
-            </DrillGrid>
+            <LetterActions
+              main={
+                upcoming.length > 0 && (
+                  <Button block onClick={() => go('/pelajari-kana/kanji')}>
+                    {t.kana.learnNextKanji(upcoming.length)}
+                  </Button>
+                )
+              }
+              drills={
+                <>
+                  {learned > 0 && (
+                    <DrillTile
+                      raised
+                      icon="cards"
+                      title={t.kana.drillKanji}
+                      onClick={() => go('/latihan-kana/kanji')}
+                    />
+                  )}
+                  {learned > 0 && (
+                    <DrillTile
+                      raised
+                      icon="pencil"
+                      title={t.kana.writeDrill}
+                      onClick={startWriting}
+                    />
+                  )}
+                  <DrillTile
+                    raised
+                    icon="shuffle"
+                    title={t.kana.kanjiConfusableTitle}
+                    locked={canConfusable ? undefined : t.kana.kanjiConfusableLocked}
+                    onClick={() => go('/latihan-kana/kanji/mirip')}
+                  />
+                  <DrillTile
+                    raised
+                    icon="bolt"
+                    title={t.kana.flashTitle}
+                    locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
+                    onClick={() => go('/kana/kilat/kanji')}
+                  />
+                </>
+              }
+            />
           </>
         )}
       </section>
-
-      {!upcomingLevel && host}
 
       {!upcomingLevel && shelf && (
         <div className={styles.section}>
@@ -259,6 +291,13 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
         open={open !== null}
         ariaLabel={open ? open.jp : t.kana.kanjiTitle}
         onClose={() => setOpen(null)}
+        footer={
+          open && !writing && allWords ? (
+            <Button block variant="secondary" onClick={() => setAllWords(false)}>
+              {t.kana.writeBack}
+            </Button>
+          ) : undefined
+        }
       >
         {open && writing && (
           <LetterWrite
@@ -278,8 +317,8 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
             }
           />
         )}
-        {open && !writing && (
-          <div className={styles.sheet}>
+        {open && !writing && !allWords && (
+          <div className={cx(styles.sheet, styles.sheetKanji)}>
             <div className={styles.sheetHero}>
               <div className={styles.sheetPlay}>
                 <Jp glyph className={styles.sheetKana}>
@@ -320,55 +359,51 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
               )}
             </dl>
             <MemoryHint type="kanji" letter={open.jp} />
-            <StrokeSteps letter={open.jp} kind="kanji" />
-            <Button
-              block
-              variant="secondary"
-              icon={<Icon name="pencil" size={22} />}
-              onClick={() => {
-                if (guestBlocked) {
-                  setOpen(null)
-                  go('/kana', { state: { script: 'kanji' } })
-                  return
-                }
-                setWriteGuided(true)
-                setWriting(true)
-              }}
-            >
-              {t.kana.tryWrite}
-            </Button>
-            {words.length > 0 && (
+            {words[0] && (
               <div className={styles.example}>
                 <span className={page.micro}>{t.teach.usedIn}</span>
-                {words.map((word) => (
-                  <div key={word.jp} className={styles.exampleRow}>
-                    <WithReading word={word} />
-                    <span className={page.grow}>
-                      <span>{word.meaning}</span>
-                    </span>
-                    {wordLevel(word.jp) > 0 && (
-                      <Mastery
-                        level={wordLevel(word.jp)}
-                        size={18}
-                        className={styles.cellPaw}
-                        label={levelText(wordLevel(word.jp))}
-                      />
-                    )}
-                    <ListenButton text={word.kana} label={`${t.common.listen} ${word.kana}`} />
-                  </div>
-                ))}
+                {wordRow(words[0])}
               </div>
             )}
+            <div className={styles.sheetActions}>
+              <Button
+                block
+                variant="secondary"
+                icon={<Icon name="pencil" size={22} />}
+                onClick={() => {
+                  if (guestBlocked) {
+                    setOpen(null)
+                    go('/kana', { state: { script: 'kanji' } })
+                    return
+                  }
+                  setWriteGuided(true)
+                  setWriting(true)
+                }}
+              >
+                {t.kana.tryWrite}
+              </Button>
+              {(words.length > 1 || signs.length > 0) && (
+                <Button block variant="secondary" onClick={() => setAllWords(true)}>
+                  {t.kana.moreWords}
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+        {open && !writing && allWords && (
+          <div className={styles.sheet}>
+            <div className={styles.example}>
+              <span className={page.micro}>{t.teach.usedIn}</span>
+              <div className={styles.wordList}>{words.map(wordRow)}</div>
+            </div>
             {signs.length > 0 && (
               <div className={styles.example}>
                 <span className={page.micro}>{t.kana.inTown}</span>
-                <ul className={styles.signList}>
+                <ul className={styles.wordList}>
                   {signs.map((sign) => (
-                    <li key={sign.jp} className={styles.signChip}>
+                    <li key={sign.jp} className={styles.exampleRow}>
                       <WithReading word={sign} />
-                      <span className={page.micro}>
-                        {sign.place}: {sign.meaning}
-                      </span>
+                      <span className={page.grow}>{sign.meaning}</span>
                     </li>
                   ))}
                 </ul>

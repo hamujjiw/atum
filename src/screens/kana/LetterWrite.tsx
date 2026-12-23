@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { StrokeSteps } from '@/components/exercises/StrokeSteps'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { Button } from '@/components/ui'
 import { t } from '@/strings'
@@ -48,6 +49,7 @@ export function LetterWrite({
           ...(label ? { label } : {}),
         }}
         onDone={() => setDone(true)}
+        example={<StrokeSteps letter={letter} kind={kana ? 'kana' : 'kanji'} />}
       />
       <div className={styles.writeActions}>
         {done && onNext && (

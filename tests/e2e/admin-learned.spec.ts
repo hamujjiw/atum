@@ -22,7 +22,7 @@ test('admin: semua huruf, kanji, dan kata tampil dipelajari tanpa mengubah progr
   await page.goto('/kana')
   const before = await saved(page)
   await expect(
-    page.getByRole('progressbar', { name: /^(\d+) dari \1 huruf dipelajari$/ }),
+    page.getByRole('progressbar', { name: /: (\d+) dari \1 huruf dipelajari$/ }),
   ).toBeVisible()
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
   await expect(page.getByRole('progressbar', { name: /: (\d+) \/ \1 tercap$/ })).toBeVisible()

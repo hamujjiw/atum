@@ -8,20 +8,23 @@ export function DrillTile({
   title,
   locked,
   tourTarget,
+  raised,
   onClick,
 }: {
   icon: IconName
   title: string
   locked?: string
   tourTarget?: string
+  /** Bentuk mochi seperti tombol lain di tab Huruf. */
+  raised?: boolean
   onClick: () => void
 }) {
   return (
     <Button
       block
-      variant="ghost"
+      variant={raised ? 'secondary' : 'ghost'}
       disabled={locked !== undefined}
-      className={styles.tile}
+      className={raised ? styles.raised : styles.tile}
       data-tour={tourTarget}
       aria-label={locked ? `${title}, ${locked}` : undefined}
       onClick={onClick}

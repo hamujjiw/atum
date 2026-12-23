@@ -1,29 +1,28 @@
-.wrap {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.label {
-  color: var(--color-text-2);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-}
-
 .steps {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  justify-content: center;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Kanji bergoresan banyak tetap paling banyak dua baris. */
+.steps[data-many] {
+  --step: 28px;
+}
+
+.steps[data-many='extra'] {
+  --step: 25px;
+
+  gap: 3px;
+}
+
 .steps svg {
   display: block;
-  width: 48px;
-  height: 48px;
+  width: var(--step, 32px);
+  height: var(--step, 32px);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-small);
   background: var(--color-surface);
