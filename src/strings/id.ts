@@ -1387,6 +1387,14 @@ export const t = {
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',
     jftTitle: 'JFT-Basic',
+    jftSim: {
+      title: 'Simulasi JFT-Basic',
+      result: 'Hasil simulasi JFT-Basic',
+      oneClock: 'Satu waktu buat semua bagian, jalan terus sampai selesai.',
+      noReturn: 'Bagian yang sudah selesai nggak bisa dibuka lagi.',
+      twice: 'Rekaman bisa diputar 2 kali.',
+      breakMeta: (count: number) => `${count} soal, waktu tetap jalan`,
+    },
     jftMeta: 'Tes bahasa Jepang untuk kerja',
     jftRules: [
       'Soal latihan buatan atum, bukan soal resmi.',

@@ -437,6 +437,12 @@ const routes: RouteObject[] = [
                       Component: (await import('@/screens/exam/ExamRoutes')).JftSampleRoute,
                     }),
                   },
+                  {
+                    path: 'ujian/simulasi-jft',
+                    lazy: async () => ({
+                      Component: (await import('@/screens/exam/ExamRoutes')).JftSimulationRoute,
+                    }),
+                  },
                 ],
                 bucketsForLevel('N4', 'simulasi'),
               ),

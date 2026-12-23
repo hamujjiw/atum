@@ -16,7 +16,12 @@ import type { ChatScript } from '@/domain/chat'
 import type { LetterScript } from '@/domain/letters'
 import type { KanaGroupId, KanaQuestion } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
-import type { JftSample, SimulationContent, SimulationLevel } from '@/domain/examMode'
+import type {
+  JftSample,
+  JftSimulation,
+  SimulationContent,
+  SimulationLevel,
+} from '@/domain/examMode'
 import type { LatsolContent, LatsolLevel, LatsolType } from '@/domain/latsol'
 import type { ExamAttempt } from '@/domain/progressModel'
 import type { MascotId } from '@/domain/mascot'
@@ -481,6 +486,8 @@ export interface ProgressService {
    * koban, lencana, streak, atau SRS.
    */
   completeLatsol(attempt: ExamAttempt, level: LatsolLevel, type: LatsolType): Promise<void>
+  /** Simulasi JFT-Basic selesai: hanya masuk riwayat `progress.units['jft-simulasi']`, untuk menggilir set soal. */
+  completeJft(attempt: ExamAttempt): Promise<void>
   /**
    * Tes Belajar di rumah: Paw yang lolos ditandai selesai di peta (`units['rumah:<paw>']` selesai) dan butirnya masuk
    * SRS; Paw yang belum lolos mencatat percobaannya supaya baru bisa dites lagi besok.
@@ -567,6 +574,7 @@ export interface ContentService {
   getSimulation(level?: SimulationLevel): Promise<SimulationContent>
   /** Contoh soal JFT-Basic, dengan pertanyaan dan penjelasan dalam bahasa antarmuka. */
   getJftSample(): Promise<JftSample>
+  getJftSimulation(): Promise<JftSimulation>
   /** Bank Latihan soal JLPT satu level, per jenis soal. */
   getLatsol(level?: LatsolLevel): Promise<LatsolContent>
   /** Urutan goresan: kana (bawaan) atau kanji, dimuat terpisah. */

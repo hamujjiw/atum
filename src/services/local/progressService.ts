@@ -1,5 +1,6 @@
 import { adminOpen } from '@/domain/adminAccess'
-import { SIMULATIONS } from '@/domain/examMode'
+import { JFT_UNIT, SIMULATIONS } from '@/domain/examMode'
+import type { ExamAttempt } from '@/domain/progressModel'
 import { latsolUnit } from '@/domain/latsol'
 import { homeUnit } from '@/domain/homeCheck'
 import { mergeAttempts } from '@/domain/syncMerge'
@@ -396,6 +397,27 @@ export function finishPawStep(
     },
   })
   return outcome
+}
+
+/** Percobaan yang hanya masuk riwayat unitnya: tanpa XP, koban, lencana, streak, atau SRS. */
+function recordAttempt(unitId: string, attempt: ExamAttempt) {
+  const state = store.getState()
+  const before = state.progress.units[unitId]
+  store.replace({
+    ...state,
+    progress: {
+      ...state.progress,
+      guestLessonUsed: state.progress.guestLessonUsed || state.auth.status === 'guest',
+      units: {
+        ...state.progress.units,
+        [unitId]: {
+          ...before,
+          status: before?.status ?? 'inProgress',
+          attempts: mergeAttempts(before?.attempts, [attempt]),
+        },
+      },
+    },
+  })
 }
 
 export const progressService: ProgressService = {
@@ -1187,24 +1209,11 @@ export const progressService: ProgressService = {
   },
 
   async completeLatsol(attempt, level, type) {
-    const unitId = latsolUnit(level, type)
-    const state = store.getState()
-    const before = state.progress.units[unitId]
-    store.replace({
-      ...state,
-      progress: {
-        ...state.progress,
-        guestLessonUsed: state.progress.guestLessonUsed || state.auth.status === 'guest',
-        units: {
-          ...state.progress.units,
-          [unitId]: {
-            ...before,
-            status: before?.status ?? 'inProgress',
-            attempts: mergeAttempts(before?.attempts, [attempt]),
-          },
-        },
-      },
-    })
+    recordAttempt(latsolUnit(level, type), attempt)
+  },
+
+  async completeJft(attempt) {
+    recordAttempt(JFT_UNIT, attempt)
   },
 
   async completeSimulation(attempt, level = 'N5') {

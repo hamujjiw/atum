@@ -1,6 +1,6 @@
 # Rancangan JFT-Basic di atum
 
-Ditulis 23 Desember 2026. Bagian 1 berisi fakta dari sumber resmi, bagian 2 pemetaan ke materi atum, bagian 3 contoh soal gratis yang sudah dibuat, dan bagian 4 rancangan simulasi lengkap yang belum dibuat.
+Ditulis 23 Desember 2026. Bagian 1 berisi fakta dari sumber resmi, bagian 2 pemetaan ke materi atum, bagian 3 contoh soal gratis yang sudah dibuat, dan bagian 4 rancangan simulasi lengkap yang set pertamanya sudah dibuat.
 
 JFT-Basic (Japan Foundation Test for Basic Japanese, 国際交流基金日本語基礎テスト) bukan JLPT. Tesnya mengukur apakah seseorang bisa berkomunikasi sehari-hari dan bekerja di Jepang, jadi di atum tempatnya kartu sendiri di segmen Ujian, bukan tab level JLPT.
 
@@ -86,15 +86,22 @@ Yang masih kurang adalah kata tempat kerja: 工場, 倉庫, 返事, メッセー
 - Rutenya `/ujian/contoh-jft`, dari kartu JFT-Basic di segmen Ujian.
 - Semua layarnya muat tanpa gulir di 360 x 640 dan 375 x 660 dalam dua bahasa (`tests/e2e/contoh-jft.spec.ts`).
 
-## 4. Simulasi lengkap (Pass, belum dibuat)
+## 4. Simulasi lengkap (Pass, set pertama sudah dibuat)
 
-Belum tampil dan belum disebut di aplikasi sampai siap dijual. Target sebelum April 2027.
+Hanya terbuka untuk admin (`/ujian/simulasi-jft`, tombol kedua di kartu JFT-Basic) dan belum disebut ke pengguna sampai siap dijual. Target sebelum April 2027.
 
-- 48 soal, 12 per bagian, satu penghitung waktu 60 menit untuk seluruh tes. Mode ujian sekarang berwaktu per bagian, jadi perlu waktu bersama.
-- Pembagian sementara, pilihan atum: huruf dan kosakata 3+3+3+3, percakapan 7+5, mendengar 4+4+4, membaca 6+6.
-- Tiga set bergiliran, 144 soal, supaya percobaan kedua tidak mengulang soal yang sama.
-- Hasil per bagian dalam persen dan saran Paw yang perlu diulang. Tidak menampilkan angka 10 sampai 250 atau tingkat A1 dan A2, karena cara hitung resminya tidak dibuka dan angka atum bisa disangka hasil resmi.
-- Syarat dijual: soal set pertama diperiksa penutur asli.
+- 48 soal, 12 per bagian, satu penghitung waktu 60 menit untuk seluruh tes (`totalMinutes` di `ExamMode`). Jamnya tetap jalan di layar jeda, dan saat habis seluruh ujian ditutup. Bagian yang sudah selesai tidak bisa dibuka lagi, dan soal mendengar hanya maju.
+- Pembagian per jenis, pilihan atum: huruf dan kosakata 3+3+3+3, percakapan 7+5, mendengar 4+4+4, membaca 6+6.
+- Dibuat `tools/content-generator/jftsim.py` ke `content/simulasi-jft.json`. Pemeriksaannya sama dengan contoh gratis, ditambah jumlah soal per jenis, soal kembar, dan jawaban yang menumpuk di satu urutan.
+- Hasil per bagian dalam persen dan saran Paw yang perlu diulang. Tidak menampilkan lulus, gagal, angka 10 sampai 250, atau tingkat A1 dan A2, karena cara hitung resminya tidak dibuka dan angka atum bisa disangka hasil resmi.
+- Percobaan dicatat di `progress.units['jft-simulasi']` untuk menggilir set, tanpa XP, koban, atau lencana.
+- Semua layarnya muat tanpa gulir di 360 x 640 dan 375 x 660 dalam dua bahasa (`tests/e2e/simulasi-jft.spec.ts`).
+
+Yang masih kurang sebelum dijual:
+
+- Dua set lagi (total 144 soal), supaya percobaan kedua tidak mengulang soal yang sama.
+- Set pertama diperiksa penutur asli.
+- Dibuka untuk pemilik Pass dan Maneki lewat aturan kunci di `src/domain/access.ts`.
 
 ## Sumber
 

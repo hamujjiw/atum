@@ -1137,7 +1137,7 @@ if (existsSync(voiceIndex)) {
       !file.endsWith('paw-01.json') &&
       !file.endsWith('kana-loanwords.json') &&
       !file.endsWith('kotoba-n3.json') &&
-      !/\/(?:simulasi-n\d|latsol-n\d|contoh-jft)\.json$/.test(file)
+      !/\/(?:simulasi-n\d|latsol-n\d|contoh-jft|simulasi-jft)\.json$/.test(file)
     )
       walk(JSON.parse(readFileSync(file, 'utf8')))
   // Bagian mendengar simulasi N5, N4, dan N3 diputar sekali tanpa teks, jadi setiap baris rekaman dan pilihan yang diucapkan wajib
@@ -1159,7 +1159,10 @@ if (existsSync(voiceIndex)) {
       ]
       for (const key of lines) if (!(key in clips)) letterMissing.push(`${question.id}: ${key}`)
     }
-  for (const section of read('contoh-jft.json').sections)
+  for (const section of [
+    ...read('contoh-jft.json').sections,
+    ...read('simulasi-jft.json').sets.flatMap((set) => set.sections),
+  ])
     for (const question of section.questions)
       for (const { who, jp } of question.audio ?? [])
         if (!(clipKey(jp, who) in clips)) letterMissing.push(`${question.id}: ${clipKey(jp, who)}`)

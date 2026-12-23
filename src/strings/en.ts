@@ -1360,6 +1360,14 @@ export const t: Strings = {
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',
     jftTitle: 'JFT-Basic',
+    jftSim: {
+      title: 'JFT-Basic mock test',
+      result: 'JFT-Basic mock test result',
+      oneClock: 'One clock for every part. It keeps running until you finish.',
+      noReturn: "You can't reopen a part once it's done.",
+      twice: 'You can play each recording twice.',
+      breakMeta: (count: number) => `${count} questions, the clock keeps running`,
+    },
     jftMeta: 'Japanese test for working in Japan',
     jftRules: [
       'Practice questions made by atum, not official ones.',
