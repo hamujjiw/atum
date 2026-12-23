@@ -107,7 +107,7 @@ Enam belas bab, satu situasi tiap bab, supaya bahan JFT tidak menumpang di kurik
 
 - Tiap bab delapan halaman: 12 kata baru dalam empat hari, ungkapan, percakapan, latihan, dua belas soal di empat bagian JFT, kunci, dan daftar Paw yang perlu diulang. Kata baru tidak pernah sama dengan kata Paw 1 sampai 96 atau bab sebelumnya. Kata lainnya hanya dari Paw 1 sampai 96, dan semua soalnya buatan atum.
 - Naskahnya di `tools/buku-jft/bab/`, diperiksa dan dirakit `tools/buku-jft/build.py`, dicetak `tools/buku-jft/render.mjs` ke `public/buku-jft/jft-NN.pdf`. Isi yang dibunyikan ditulis ke `src/domain/bukuJftManifest.json` (`--manifest`).
-- Raknya di `/buku-jft`, dibuka dari kartu JFT-Basic: 16 sampul berwarna dengan maskot 2.5D, 4 x 4 di desktop dan dua kolom di HP (`BookCover`, pilihan pemilik 24 Desember 2026). Tamu diminta masuk saat mengetuk PDF. Mengunduh perlu akun dan PDF ditandai namanya di browser, sama dengan Buku Paw.
+- Raknya di `/buku-jft`, dibuka dari kartu JFT-Basic atau pilihan JFT di halaman Buku Paw: 16 sampul berwarna dengan maskot 2.5D, 4 x 4 di desktop dan dua kolom di HP (`BookCover`, pilihan pemilik 24 Desember 2026). Tamu diminta masuk saat mengetuk PDF. Mengunduh perlu akun dan PDF ditandai namanya di browser, sama dengan Buku Paw.
 - Kode QR di buku membuka `/dengar/jft-NN`. Halaman itu berisi kata, ungkapan, percakapan yang bisa diputar berurutan, dan soal mendengar tanpa naskah (`#soal`).
 - Bab 1 gratis. Bab 2 sampai 16 mengikuti kunci paket (`jftMaterial` di `src/domain/access.ts`), dan sampai tanggal kunci terbuka untuk semua dengan catatan halus.
 - Suaranya di ember `jft` (paket 67 sampai 82).

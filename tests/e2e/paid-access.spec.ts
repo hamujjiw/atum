@@ -504,6 +504,9 @@ test.describe('kunci paket', () => {
       await expect(locked(page)).toHaveCount(0)
     })
 
+  const book = (page: Page, paw: number) =>
+    page.getByRole('listitem').filter({ has: page.getByText(`Paw ${paw}`, { exact: true }) })
+
   test('akun baru: PDF Buku Paw di luar Fukuoka terkunci, yang Pawnya sudah lulus tetap terbuka', async ({
     page,
   }) => {
@@ -512,8 +515,8 @@ test.describe('kunci paket', () => {
     await expect(
       page.getByRole('button', { name: 'Buku Paw 26 terkunci, butuh Atum Pass' }),
     ).toBeVisible()
-    await expect(page.locator('a[href="/dengar/paw-25"]')).toBeVisible()
-    await expect(page.locator('a[href="/dengar/paw-26"]')).toHaveCount(0)
+    await expect(book(page, 25).getByRole('button', { name: /^Unduh PDF, / })).toBeVisible()
+    await expect(book(page, 26).getByRole('button')).toHaveCount(1)
     await expect(
       page.getByRole('button', { name: 'Buku Paw 25 terkunci, butuh Atum Pass' }),
     ).toHaveCount(0)
@@ -524,7 +527,7 @@ test.describe('kunci paket', () => {
   test('kunci mati: semua PDF Buku Paw Hiroshima bisa diunduh', async ({ page }) => {
     await signedIn(page, rights({ lockAt: null }))
     await page.goto('/buku-paw')
-    await expect(page.locator('a[href="/dengar/paw-48"]')).toBeVisible()
+    await expect(book(page, 48).getByRole('button', { name: /^Unduh PDF, / })).toBeVisible()
     await expect(page.getByRole('button', { name: /butuh Atum Pass/ })).toHaveCount(0)
   })
 

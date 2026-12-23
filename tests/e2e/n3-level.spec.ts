@@ -213,7 +213,7 @@ test('pengguna biasa melihat Simulasi N3, contoh soal N3, dan kesiapan N3 di Pro
   await expect(page.getByRole('radio', { name: 'Kyoto', exact: true })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Nagoya', exact: true })).toBeVisible()
   await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+  await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(24)
 })
 
 test('admin dapat membuka Simulasi N3, contoh soal N3, kesiapan N3 di Profil, dan Buku Paw N3', async ({
@@ -268,7 +268,7 @@ test('admin dapat membuka Simulasi N3, contoh soal N3, kesiapan N3 di Profil, da
     await expect(page.getByRole('heading', { name: 'Tahap 1', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Tahap 12', exact: true })).toBeVisible()
     await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
-    await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+    await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(24)
     await expectNoHorizontalScroll(page)
   }
 })
