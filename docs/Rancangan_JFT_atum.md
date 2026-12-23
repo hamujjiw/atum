@@ -86,9 +86,9 @@ Yang masih kurang adalah kata tempat kerja: 工場, 倉庫, 返事, メッセー
 - Rutenya `/ujian/contoh-jft`, dari kartu JFT-Basic di segmen Ujian.
 - Semua layarnya muat tanpa gulir di 360 x 640 dan 375 x 660 dalam dua bahasa (`tests/e2e/contoh-jft.spec.ts`).
 
-## 4. Simulasi lengkap (Pass, set pertama sudah dibuat)
+## 4. Simulasi lengkap (nanti Pass, set pertama sudah dibuat)
 
-Hanya terbuka untuk admin (`/ujian/simulasi-jft`, tombol kedua di kartu JFT-Basic) dan belum disebut ke pengguna sampai siap dijual. Target sebelum April 2027.
+Tombol kedua di kartu JFT-Basic (`/ujian/simulasi-jft`). Selama kunci paket belum berlaku, simulasinya gratis untuk semua akun dengan catatan halus bahwa nanti masuk Atum Pass (keputusan pemilik, 23 Desember 2026). Sesudah tanggal kunci, syaratnya sama dengan materi N4 (`materialOf` di `src/domain/access.ts`).
 
 - 48 soal, 12 per bagian, satu penghitung waktu 60 menit untuk seluruh tes (`totalMinutes` di `ExamMode`). Jamnya tetap jalan di layar jeda, dan saat habis seluruh ujian ditutup. Bagian yang sudah selesai tidak bisa dibuka lagi, dan soal mendengar hanya maju.
 - Pembagian per jenis, pilihan atum: huruf dan kosakata 3+3+3+3, percakapan 7+5, mendengar 4+4+4, membaca 6+6.
@@ -101,7 +101,6 @@ Yang masih kurang sebelum dijual:
 
 - Dua set lagi (total 144 soal), supaya percobaan kedua tidak mengulang soal yang sama.
 - Set pertama diperiksa penutur asli.
-- Dibuka untuk pemilik Pass dan Maneki lewat aturan kunci di `src/domain/access.ts`.
 
 ## Sumber
 

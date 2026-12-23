@@ -476,7 +476,7 @@ export const t: Strings = {
     L02Word: 'Listen, then pick the word',
     L03: 'What does it mean?',
     L04: 'Pick the right translation',
-    kanaPick: 'Pick the right character',
+    kanaPick: 'Which character makes this sound?',
     L04Picture: (meaning: string) => `Which one means “${meaning}”?`,
     kanjiMeaning: 'What does this kanji mean?',
     kanjiPick: 'Pick the kanji',
@@ -1360,6 +1360,10 @@ export const t: Strings = {
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',
     jftTitle: 'JFT-Basic',
+    previewNote: {
+      jft: 'Free for now, try it out!\nThe mock test joins Atum Pass later.',
+      latsol: (level: string) => `${level} is free for now, try it out!\nLater it joins Atum Pass.`,
+    },
     jftSim: {
       title: 'JFT-Basic mock test',
       result: 'JFT-Basic mock test result',

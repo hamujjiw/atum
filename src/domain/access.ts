@@ -122,6 +122,8 @@ const decoded = (part: string) => {
   }
 }
 
+const N4_CITIES = ['okayama', 'kobe'] as const
+
 /** Kota N3 yang sudah rilis: semua Paw-nya menjadi syarat paket Kotoba N3. */
 const N3_CITIES = ['osaka', 'kyoto', 'nagoya'] as const
 
@@ -147,6 +149,9 @@ function materialOf(course: Course, pathname: string): Material {
   if (root === 'dengar') return { paws: isPawId(first) ? [first] : [], owned: [] }
   if ((root === 'kata' || root === 'latihan-kata') && first.toLowerCase() === 'n3')
     return { paws: N3_CITIES.flatMap((city) => ids(pawsOfCity(city))), owned: [] }
+  // Simulasi JFT-Basic bagian dari paket: syaratnya sama dengan N4, level bahannya.
+  if (root === 'ujian' && first.toLowerCase() === 'simulasi-jft')
+    return { paws: N4_CITIES.flatMap((city) => ids(pawsOfCity(city))), owned: [] }
   if (root === 'tiket') return { paws: ids(pawsOfCity(first).slice(0, 1)), owned: [] }
 
   const stageId =

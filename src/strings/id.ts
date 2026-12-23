@@ -492,7 +492,7 @@ export const t = {
     L02Word: 'Dengarkan, lalu pilih katanya',
     L03: 'Apa artinya?',
     L04: 'Pilih terjemahan yang benar',
-    kanaPick: 'Pilih huruf yang benar',
+    kanaPick: 'Mana huruf untuk bunyi ini?',
     L04Picture: (meaning: string) => `Mana yang artinya “${meaning}”?`,
     kanjiMeaning: 'Apa arti kanji ini?',
     kanjiPick: 'Pilih kanjinya',
@@ -1387,6 +1387,10 @@ export const t = {
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',
     jftTitle: 'JFT-Basic',
+    previewNote: {
+      jft: 'Lagi gratis, yuk cobain!\nNanti simulasinya masuk Atum Pass.',
+      latsol: (level: string) => `${level} lagi gratis, yuk cobain!\nNanti masuk Atum Pass.`,
+    },
     jftSim: {
       title: 'Simulasi JFT-Basic',
       result: 'Hasil simulasi JFT-Basic',

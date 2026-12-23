@@ -78,7 +78,7 @@ SAY_HANDY = L('{convenient}です', 'Praktis.', "It's handy.", 'na-adj')
 SHOP_RAMEN = L('{this-n}{shop}は{ramen}が{delicious}です', 'Ramen di toko ini enak.', "This shop's ramen is tasty.", 'part')
 SUPER_FRUIT = L('{supermarket}は{fruit}が{cheap}です', 'Buah di supermarket murah.',
                 'Fruit is cheap at the supermarket.', 'part')
-DEPT_BREAD = L('{department}は{bread}が{expensive}です', 'Roti di department store mahal.',
+DEPT_BREAD = L('{department}は{bread}が{expensive}です', 'Roti di toserba mahal.',
                'Bread is pricey at the department store.', 'part')
 CURRY_MEAT = L('{this-n}{curry}は{meat}が{big}です', 'Daging di kari ini besar.', 'This curry has big meat.', 'part')
 
@@ -159,7 +159,7 @@ PAW07 = P.build([
         P.write('review-donna', 'donna', DONNA % ('this-n}{dictionary', 'dictionary'),
                 'Tanya kamus ini kamus seperti apa.', 'Ask what kind of dictionary this is.'),
         P.write('review-part', 'part', '{department}は{bread}が{expensive}です',
-                'Bilang: “Roti di department store mahal.”', 'Say: “Bread is pricey at the department store.”'),
+                'Bilang: “Roti di toserba mahal.”', 'Say: “Bread is pricey at the department store.”'),
         understand('review-listen', 'listen', [ASK_SHOP, SAY_QUIET], [ASK_SHOP, SAY_LIVELY], [ASK_FOOD, SAY_QUIET]),
         *(match(f'review-words-{name}', words) for name, words in REVIEW_GROUPS.items()),
     ]),
