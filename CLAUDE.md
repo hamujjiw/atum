@@ -29,6 +29,8 @@ node scripts/city-metrics.mjs   # tabel metrik kota berdampingan (Cetak Biru Kot
 npm run test:e2e        # tes Playwright di tests/e2e (menjalankan server pengembangan sendiri)
 npm run build:artifact  # satu berkas pratinjau di dist-artifact/atum.html untuk artifact claude.ai (https://claude.ai/artifact/Fsibo8Jz6EfMsHNhWRAuJL, "Mockup atum")
 npm run voice           # klip suara Azure Speech (AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION) ke src/assets/voice
+python3 tools/voice/ha_he.py    # dengarkan klip ber-は/へ sesudah npm run voice, ulangi sampai "0 salah" (Keputusan bagian 8, Audit bunyi)
+python3 tools/voice/bacaan.py   # cocokkan furigana dan kana semua teks berkanji dengan kamus Jepang
 python3 tools/content-generator/audit.py   # audit konten tanpa menulis: kanji tanpa kartu, kata kana yang kanjinya sudah berkartu, kata, kosakata, dan kanji per kota dan unit
 python3 tools/content-generator/build.py   # bangun ulang content/ dari spesifikasi kurikulum, lalu npm run format
 python3 tools/content-generator/jembatan.py   # pemeriksa jembatan: beban per sesi dan unit naik paling banyak 30% (akhir kota ke awal kota berikutnya, dan antar-unit)

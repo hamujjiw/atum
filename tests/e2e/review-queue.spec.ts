@@ -214,6 +214,27 @@ for (const account of ['new', 'migrated'] as Account[]) {
   }
 }
 
+test('soal ketik kata sopan meminta bentuk sopan, karena artinya sama dengan bentuk santai', () => {
+  const words: [string, string, boolean][] = [
+    ['いきませんでした', 'tidak pergi (lampau)', true],
+    ['あつかったです', 'panas (lampau)', true],
+    ['かわりました', 'berubah (lampau)', true],
+    ['よろこびました', 'sangat senang (lampau sopan)', false],
+    ['いかない', 'tidak pergi (bentuk ない)', false],
+    ['ます', 'ikan forel', false],
+  ]
+  for (const [jp, meaning, polite] of words) {
+    const item: Item = { id: 'vocab:uji:kata', type: 'vocab', jp, audioText: jp, meaning }
+    const [q] = buildReviewQuestions(
+      [item.id],
+      { [item.id]: { lvl: 1, due: 1, ok: 0, ng: 0, last: 1, savedFrom: 'latsol' } },
+      { [item.id]: item },
+    )
+    if (q?.type !== 'L07') throw new Error('Expected L07')
+    expect(Boolean(q.prompt.polite), jp).toBe(polite)
+  }
+})
+
 test('kata tersimpan berarti sama (頼み dan 要望) diberi awal bacaan pembeda di soal ketik', () => {
   const due = { lvl: 1, due: 1, ok: 0, ng: 0, last: 1 }
   const word = (paw: string, key: string): Item => {

@@ -2002,6 +2002,9 @@ class Builder:
             if not is_word:
                 base = {**base, **choice_trains(others[:2])}
             if kind in ('L03', 'L02'):
+                # 十 sendirian dibaca じゅう (angka 10), jadi kata とお (sepuluh buah) ditanyakan dalam kana.
+                if is_word and (item['jp'], jp) == ('とお', '十'):
+                    jp = item['jp']
                 return {**base, 'jp': jp, 'choices': [meaning, *[o['meaning'] for o in others[:2]]], 'answer': 0}
             if kind == 'L02j':
                 return {**base, 'type': 'L02', 'jp': jp, 'choices': [jp, *[shown(o, pool) if is_word else o['jp']

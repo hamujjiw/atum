@@ -954,6 +954,8 @@ def kana_of(text):
     for t, kind in segment(text):
         if kind == 'p':
             out += t if t in '、。？！' else ''
+        elif t == '人' and out.endswith('インドネシア'):
+            out += 'じん'
         else:
             out += DICT[t]['kana'] if t in DICT else t
     # Tanda baca di tengah tetap ada supaya suara memberi jeda (koma dan titik berbeda); yang di ujung dibuang.
