@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import { CatPile } from '@/components/app/CatPile'
 import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
+import { useSceneNight } from '@/hooks/useSceneNight'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Cat, Icon, IconButton, Logo } from '@/components/ui'
 import { afterSignInPath } from '@/domain/returnPath'
@@ -58,6 +59,7 @@ export function Login() {
   const [params] = useSearchParams()
   const [mode, setMode] = useState<Mode>(params.get('mode') === 'masuk' ? 'masuk' : 'daftar')
   const returnTo = params.get('dari') ?? '/belajar'
+  const night = useSceneNight()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -207,7 +209,7 @@ export function Login() {
     <main className={styles.screen}>
       <aside className={styles.side}>
         <SeasonalBackdrop />
-        <Logo size="lg" className={styles.sideLogo} />
+        <Logo size="lg" tone={night ? 'white' : 'brand'} className={styles.sideLogo} />
         <CatPile label={t.welcome.catAlt} />
       </aside>
       <div className={styles.column}>

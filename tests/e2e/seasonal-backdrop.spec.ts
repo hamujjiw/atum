@@ -224,3 +224,56 @@ test('Seasonal motion pauses offscreen and reduced motion also skips the opening
   await page.evaluate(() => window.scrollTo(0, 0))
   await expect(backdrop).toHaveAttribute('data-paused', 'false')
 })
+
+test('Night scenery follows the evening clock and the dark theme', async ({ page }) => {
+  const state = accountState('new')
+  state.user!.settings.theme = 'light'
+  await seedAccount(page, state)
+  const backdrop = page.locator('[data-season="summer"][aria-hidden="true"]').first()
+  await page.clock.setFixedTime(new Date(2026, 6, 10, 10, 0))
+  await page.goto('/profil?season=summer')
+  await expect(backdrop).toBeVisible()
+  await expect(backdrop).not.toHaveAttribute('data-night')
+  await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'))
+  await expect(backdrop).toHaveAttribute('data-night', 'true')
+  await page.clock.setFixedTime(new Date(2026, 6, 10, 19, 0))
+  await page.goto('/profil?season=summer')
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
+  await expect(backdrop).toHaveAttribute('data-night', 'true')
+})
+
+test('Every season draws its scenery on Welcome and Profile without side scroll', async ({
+  page,
+}) => {
+  await seedAccount(page, accountState('new'))
+  for (const [season, extra] of [
+    ['winter', 0],
+    ['hanami', 0],
+    ['summer', 0],
+    ['autumn', 2],
+  ] as const) {
+    await page.clock.setFixedTime(new Date(2026, 6, 10, 10, 0))
+    await page.goto('/profil?season=' + season)
+    const land = page.locator('[data-variant="profile"] [class*="land"]')
+    await expect(land).toHaveCount(1 + extra)
+    for (const layer of await land.all())
+      expect(await layer.locator('svg path').count()).toBeGreaterThan(1)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true)
+  }
+})
+
+test('Desktop Welcome keeps the scenery on the right side only', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.goto('/mulai?season=autumn')
+  const button = (await page
+    .getByRole('button', { name: 'Start learning', exact: true })
+    .boundingBox())!
+  for (const part of ['hill', 'tree', 'treat', 'bough']) {
+    const box = (await page.locator(`[class*="_${part}_"]`).first().boundingBox())!
+    expect(box.x + (part === 'hill' ? box.width * 0.06 : 0), part).toBeGreaterThan(
+      button.x + button.width,
+    )
+  }
+})

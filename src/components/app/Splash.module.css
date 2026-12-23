@@ -45,6 +45,18 @@
   animation: letter 380ms var(--ease-spring) var(--delay) both;
 }
 
+.splash[data-night] :is(.paw, .word) {
+  color: var(--color-on-color);
+}
+
+.splash[data-night] .paw {
+  filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--ai-900) 60%, transparent));
+}
+
+.splash[data-night] .word {
+  text-shadow: 0 5px 0 color-mix(in srgb, var(--ai-900) 60%, transparent);
+}
+
 @keyframes paw-stamp {
   0% {
     opacity: 0;
