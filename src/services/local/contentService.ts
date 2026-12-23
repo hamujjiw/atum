@@ -11,7 +11,7 @@ import type {
 } from '@/domain/content'
 import type { ChatScript } from '@/domain/chat'
 import type { Story } from '@/domain/story'
-import type { JftSample, SimulationContent } from '@/domain/examMode'
+import type { ExamQuestion, ExamSectionId, JftSample, SimulationContent } from '@/domain/examMode'
 import type { LatsolContent } from '@/domain/latsol'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
@@ -405,6 +405,38 @@ export function pictureOf(jp: string): string | undefined {
   return pictureByJp.get(jp)
 }
 
+type Dua = { id: string; en: string }
+type JftFile = {
+  id: string
+  sections: {
+    id: ExamSectionId
+    questions: (Omit<ExamQuestion, 'ask' | 'why' | 'labels' | 'pictureLabel'> & {
+      ask?: Dua
+      why: Dua
+      labels?: Dua[]
+      pictureLabel?: Dua
+    })[]
+  }[]
+}
+
+/** Soal JFT-Basic menyimpan kedua bahasa di berkasnya, tanpa kamus terjemahan. */
+function localJft(file: JftFile): JftSample {
+  const { locale } = localeService
+  return {
+    id: file.id,
+    sections: file.sections.map((section) => ({
+      ...section,
+      questions: section.questions.map((question) => ({
+        ...question,
+        ask: question.ask?.[locale],
+        why: question.why[locale],
+        labels: question.labels?.map((label) => label[locale]),
+        pictureLabel: question.pictureLabel?.[locale],
+      })),
+    })),
+  }
+}
+
 export const contentService: ContentService = {
   async getCourse() {
     return course
@@ -455,19 +487,11 @@ export const contentService: ContentService = {
   },
   async getJftSample() {
     const { default: sample } = await import('../../../content/contoh-jft.json')
-    const local = (text: { id: string; en: string } | undefined) => text?.[localeService.locale]
-    return {
-      ...sample,
-      sections: sample.sections.map((section) => ({
-        ...section,
-        questions: section.questions.map((question) => ({
-          ...question,
-          ask: local('ask' in question ? question.ask : undefined),
-          why: local(question.why),
-          labels: 'labels' in question ? question.labels?.map((label) => local(label)!) : undefined,
-        })),
-      })),
-    } as JftSample
+    return localJft(sample as JftFile)
+  },
+  async getJftSimulation() {
+    const { default: simulation } = await import('../../../content/simulasi-jft.json')
+    return { ...simulation, sets: (simulation.sets as JftFile[]).map(localJft) }
   },
   async getLatsol(level = 'N5') {
     const loader =

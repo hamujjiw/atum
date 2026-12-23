@@ -69,6 +69,11 @@ interface ExamModeProps {
   sample?: boolean
   /** Aturan di layar pembuka contoh soal (bawaan: format JLPT). */
   sampleRules?: readonly string[]
+  /**
+   * Satu waktu (menit) untuk semua bagian, seperti JFT-Basic: jamnya tetap jalan saat pindah bagian, dan saat habis
+   * seluruh ujian ditutup.
+   */
+  totalMinutes?: number
   /** Lencana pembeda jenis ujian di layar pembuka: papan stasiun kota atau tingkat JLPT. */
   badge?: ExamHeaderBadge
   /** Batas lulus (bawaan: simulasi N5). */
@@ -120,7 +125,18 @@ function Sentence({ question }: { question: ExamQuestion }) {
 }
 
 /** Gambar soal arti kata: maskot yang sedang melakukan kata itu. */
-function Picture({ picture }: { picture: ExamPicture }) {
+function Picture({ question }: { question: ExamQuestion }) {
+  if (question.pictureLabel)
+    return (
+      <div
+        className={cx(styles.picture, styles.pictureLarge)}
+        role="img"
+        aria-label={question.pictureLabel}
+      >
+        {question.picture}
+      </div>
+    )
+  const picture = question.picture as ExamPicture
   const mood = PICTURE_MOODS[picture]
   return (
     <div className={styles.picture}>
@@ -300,6 +316,7 @@ export function ExamMode({
   sections,
   sample,
   sampleRules = [t.exam.sampleRules.format],
+  totalMinutes,
   badge,
   practice,
   reward = null,
@@ -344,7 +361,11 @@ export function ExamMode({
   const choiceStyle = choiceSize.latin
     ? undefined
     : { fontSize: `var(${JP_TOKEN[choiceSize.size]})` }
-  const timed = !sample && section.minutes !== null
+  const minutes = totalMinutes ?? section.minutes
+  const timed = !sample && minutes !== null
+  /** Layar pembuka hanya sekali: bagian berikutnya langsung mulai dari layar jeda. */
+  const single = sample || totalMinutes !== undefined
+  const questionCount = sections.reduce((sum, entry) => sum + entry.questions.length, 0)
   const seconds = deadline === null ? null : secondsLeft(deadline, now)
   // Bagian mendengar: maju saja, tanpa tandai dan tanpa daftar soal. Rekaman diputar otomatis sekali, atau lewat tombol
   // sampai `plays` kali.
@@ -374,13 +395,15 @@ export function ExamMode({
     if (finishedRef.current || closedPartRef.current >= part) return
     closedPartRef.current = part
     setListOpen(false)
-    setDeadline(null)
+    const over = totalMinutes !== undefined && fromTimer
+    if (totalMinutes === undefined || over) setDeadline(null)
     if (fromTimer) setTimedOut(true)
-    if (part + 1 < sections.length) {
+    if (part + 1 < sections.length && !over) {
       setPhase({ kind: 'break', part: part + 1 })
       return
     }
     finishedRef.current = true
+    setDeadline(null)
     const finalizeAnswers = (entry: ExamSection, raw: readonly (number | string | null)[]) =>
       raw.map((ans, at) => {
         const q = entry.questions[at]
@@ -444,9 +467,9 @@ export function ExamMode({
   const begin = () => {
     setCounting(false)
     setTimedOut(false)
-    if (timed) {
+    if (timed && deadline === null) {
       setNow(Date.now())
-      setDeadline(Date.now() + section.minutes! * 60_000)
+      setDeadline(Date.now() + minutes * 60_000)
     }
     setPhase({ kind: 'run', part })
   }
@@ -546,17 +569,19 @@ export function ExamMode({
                 JLPT {badge.level}
               </span>
             )}
-            {!sample && <span className={styles.chip}>{t.exam.partOf(part + 1, ids.length)}</span>}
+            {!single && <span className={styles.chip}>{t.exam.partOf(part + 1, ids.length)}</span>}
           </div>
           <h1 id="exam-part-title" className={styles.title}>
-            {sample ? t.exam.sampleTitle : t.exam.sections[section.id]}
+            {sample
+              ? t.exam.sampleTitle
+              : totalMinutes !== undefined
+                ? title
+                : t.exam.sections[section.id]}
           </h1>
           <p className={styles.meta}>
             {timed
-              ? t.exam.sectionMeta(section.questions.length, section.minutes!)
-              : t.exam.sampleMetaShort(
-                  sections.reduce((sum, entry) => sum + entry.questions.length, 0),
-                )}
+              ? t.exam.sectionMeta(single ? questionCount : section.questions.length, minutes)
+              : t.exam.sampleMetaShort(questionCount)}
           </p>
         </div>
         {sample ? (
@@ -567,6 +592,13 @@ export function ExamMode({
                 {rule}
               </Rule>
             ))}
+          </ul>
+        ) : totalMinutes !== undefined ? (
+          <ul className={styles.card}>
+            <Rule icon="clock">{t.exam.jftSim.oneClock}</Rule>
+            <Rule icon="chevronRight">{t.exam.jftSim.noReturn}</Rule>
+            <Rule icon="volume">{t.exam.jftSim.twice}</Rule>
+            <Rule icon="check">{t.exam.jftRules[0]}</Rule>
           </ul>
         ) : (
           <ul className={styles.card}>
@@ -601,7 +633,7 @@ export function ExamMode({
         )}
         {timedOut && <p className={styles.note}>{t.exam.timeUp}</p>}
         <Button block onClick={start}>
-          {sample ? t.exam.startSample : t.exam.startSection(part + 1)}
+          {single ? t.exam.startSample : t.exam.startSection(part + 1)}
         </Button>
       </section>
     )
@@ -612,12 +644,14 @@ export function ExamMode({
         done={phase.part}
         next={t.exam.sections[next.id]}
         meta={
-          next.minutes === null
-            ? t.exam.sampleMetaShort(next.questions.length)
-            : t.exam.sectionMeta(next.questions.length, next.minutes)
+          totalMinutes !== undefined
+            ? t.exam.jftSim.breakMeta(next.questions.length)
+            : next.minutes === null
+              ? t.exam.sampleMetaShort(next.questions.length)
+              : t.exam.sectionMeta(next.questions.length, next.minutes)
         }
         timedOut={timedOut}
-        onNext={() => (sample ? begin() : setPhase({ kind: 'intro', part: phase.part }))}
+        onNext={() => (single ? begin() : setPhase({ kind: 'intro', part: phase.part }))}
       />
     )
   } else if (phase.kind === 'run' && listening) {
@@ -761,7 +795,7 @@ export function ExamMode({
         <h1 id="exam-prompt" className={styles.prompt}>
           {question.ask ?? t.exam.prompts[question.kind]}
         </h1>
-        {question.picture && <Picture picture={question.picture} />}
+        {question.picture && <Picture question={question} />}
         {(question.passage || question.text) && <Sentence question={question} />}
         {question.check ? (
           <TypedAnswer
@@ -932,7 +966,7 @@ export function ExamMode({
             <ResultHero
               ratio={verdict.ratio}
               passed={verdict.passed}
-              sample={sample}
+              sample={single}
               note={
                 practice
                   ? t.exam.practiceNote
@@ -1001,7 +1035,7 @@ export function ExamMode({
                       {index + 1}. {right ? t.exam.right : t.exam.wrong}
                     </span>
                     {item.ask && <p className={styles.reviewAsk}>{item.ask}</p>}
-                    {item.picture && <Picture picture={item.picture} />}
+                    {item.picture && <Picture question={item} />}
                     {(item.passage || item.text) && <Sentence question={item} />}
                     {item.audio && <Transcript audio={item.audio} />}
                     {item.spoken && (
@@ -1044,7 +1078,7 @@ export function ExamMode({
               <Button variant="secondary" onClick={() => setReview((open) => !open)}>
                 {review ? t.exam.hideAnswers : t.exam.showAnswers}
               </Button>
-            ) : !shareable ? null : (
+            ) : !shareable || single ? null : (
               <Button
                 variant="secondary"
                 icon={<Icon name="download" size={20} />}
@@ -1065,7 +1099,7 @@ export function ExamMode({
             )}
             <Button onClick={onExit}>{t.exam.done}</Button>
           </div>
-          {!sample && verdict.passed && shareable && (
+          {!single && verdict.passed && shareable && (
             <FeedNote source="exam" text={t.feed.examSupport} />
           )}
         </div>

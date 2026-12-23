@@ -181,6 +181,11 @@ export function ExamHub() {
         <Button block onClick={() => navigate('/ujian/contoh-jft')}>
           {t.exam.sampleStart}
         </Button>
+        {admin && (
+          <Button variant="secondary" block onClick={() => navigate('/ujian/simulasi-jft')}>
+            {t.exam.jftSim.title}
+          </Button>
+        )}
       </section>
       <section className={styles.card} aria-labelledby="practice-title">
         <div className={styles.row}>

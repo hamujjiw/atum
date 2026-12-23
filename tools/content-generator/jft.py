@@ -28,12 +28,14 @@ PICTURES = ('tidur',)
 LISTENING = ('obrolan', 'layanan', 'pengumuman')
 
 
-def soal(kind, choices, paws, keys, why, text='', mark=None, passage=None, ask=None, audio=None, picture=None):
-    """`choices`: teks Jepang, atau (emoji, keterangan) untuk soal mendengar, yang di tes aslinya dijawab lewat gambar."""
+def soal(kind, choices, paws, keys, why, text='', mark=None, passage=None, ask=None, audio=None, picture=None,
+         look=None):
+    """`choices`: teks Jepang, atau (emoji, keterangan) untuk soal mendengar, yang di tes aslinya dijawab lewat gambar.
+    `picture`: nama di PICTURES, atau emoji dengan keterangan `look` untuk pembaca layar."""
     labels = [label for _, label in choices] if isinstance(choices[0], tuple) else None
     return {'kind': kind, 'choices': [choice[0] for choice in choices] if labels else choices, 'labels': labels,
             'paws': paws, 'keys': keys, 'why': why, 'text': text, 'mark': mark, 'passage': passage, 'ask': ask,
-            'audio': audio, 'picture': picture}
+            'audio': audio, 'picture': picture, 'pictureLabel': look}
 
 
 def dua(id_, en):
@@ -153,33 +155,29 @@ def check(question, where, taught, words):
         problems.append(f'{where}: soal mendengar butuh rekaman dan pertanyaan')
     if question['kind'] in ('pesan', 'info') and not (question['passage'] and question['ask']):
         problems.append(f'{where}: soal membaca butuh teks dan pertanyaan')
-    if question['kind'] == 'artiKata' and question['picture'] not in PICTURES:
+    if question['kind'] == 'artiKata' and question['picture'] not in PICTURES and not question['pictureLabel']:
         problems.append(f'{where}: gambar tidak dikenal')
     if any(not 1 <= paw <= LAST_PAW for paw in question['paws']):
         problems.append(f'{where}: Paw di luar 1 sampai {LAST_PAW}')
     for key in question['keys']:
         if not any(key in words[paw] for paw in range(1, LAST_PAW + 1)):
             problems.append(f'{where}: kata {key} belum diajarkan')
-    for field in ('why', 'ask'):
+    for field in ('why', 'ask', 'pictureLabel'):
         if question[field] and not all(question[field].get(lang, '').strip() for lang in ('id', 'en')):
             problems.append(f'{where}: {field} harus ada dalam dua bahasa')
     return problems
 
 
-def build():
-    taught, words = load_paws(LAST_PAW)
-    problems = []
-    kinds = [question['kind'] for question in QUESTIONS]
-    if kinds != [kind for _, group in SECTIONS for kind in group]:
-        problems.append(f'urutan jenis soal {kinds} tidak sama dengan SECTIONS')
-    rng = random.Random('contoh-jft')
-    rendered = {}
-    for number, question in enumerate(QUESTIONS, 1):
-        problems += check(question, f'soal {number} ({question["kind"]})', taught, words)
+def render(questions, prefix, seed, taught, words):
+    """Memeriksa dan menulis soal; urutan pilihan diacak tetap per `seed`. Hasil: (soal siap tulis, masalah)."""
+    problems, rendered = [], []
+    rng = random.Random(seed)
+    for number, question in enumerate(questions, 1):
+        problems += check(question, f'{prefix} {number} ({question["kind"]})', taught, words)
         order = list(range(len(question['choices'])))
         rng.shuffle(order)
-        entry = {'id': f'jft-contoh-{number:02d}', 'kind': question['kind'], 'text': question['text']}
-        for field in ('mark', 'passage', 'ask', 'picture'):
+        entry = {'id': f'{prefix}-{number:02d}', 'kind': question['kind'], 'text': question['text']}
+        for field in ('mark', 'passage', 'ask', 'picture', 'pictureLabel'):
             if question[field]:
                 entry[field] = question[field]
         if question['audio']:
@@ -190,11 +188,21 @@ def build():
         entry['answer'] = order.index(0)
         entry['paws'] = question['paws']
         entry['why'] = question['why']
-        rendered[question['kind']] = entry
+        rendered.append(entry)
+    return rendered, problems
+
+
+def build():
+    taught, words = load_paws(LAST_PAW)
+    rendered, problems = render(QUESTIONS, 'jft-contoh', 'contoh-jft', taught, words)
+    kinds = [question['kind'] for question in QUESTIONS]
+    if kinds != [kind for _, group in SECTIONS for kind in group]:
+        problems.append(f'urutan jenis soal {kinds} tidak sama dengan SECTIONS')
     if problems:
         raise SystemExit('Contoh JFT:\n  ' + '\n  '.join(problems))
     return {'id': 'contoh-jft',
-            'sections': [{'id': id_, 'questions': [rendered[kind] for kind in group]} for id_, group in SECTIONS]}
+            'sections': [{'id': id_, 'questions': [entry for entry in rendered if entry['kind'] in group]}
+                         for id_, group in SECTIONS]}
 
 
 def write(root=ROOT):

@@ -72,7 +72,9 @@ export interface ExamQuestion {
   check?: (value: string) => boolean
   model?: string
   /** Gambar di atas pilihan (soal arti kata). */
-  picture?: ExamPicture
+  picture?: ExamPicture | (string & {})
+  /** Keterangan gambar emoji untuk pembaca layar (bahasa antarmuka). */
+  pictureLabel?: string
   /** Penjelasan singkat di Lihat soal (bahasa antarmuka). */
   why?: string
   /** Butir SRS yang diuji soal ini. */
@@ -105,6 +107,16 @@ export interface JftSample {
   id: string
   sections: { id: ExamSectionId; questions: ExamQuestion[] }[]
 }
+
+/** Simulasi JFT-Basic: satu waktu untuk semua bagian. */
+export interface JftSimulation {
+  id: string
+  minutes: number
+  sets: JftSample[]
+}
+
+/** Riwayat simulasi JFT-Basic di `progress.units`. Tanpa lulus atau gagal: atum tidak meniru nilai resminya. */
+export const JFT_UNIT = 'jft-simulasi'
 
 /** Di JFT-Basic tiap rekaman bisa didengar paling banyak dua kali. */
 export const JFT_PLAYS = 2

@@ -507,7 +507,10 @@ for (const [file, pack] of [
       if (question.spoken) for (const choice of question.choices) addSpoken(choice, 'me', pack)
     }
 // Contoh soal JFT-Basic (paket 158): diputar lewat tombol paling banyak dua kali, tanpa versi pelan.
-for (const section of read('content/contoh-jft.json').sections)
+for (const section of [
+  ...read('content/contoh-jft.json').sections,
+  ...read('content/simulasi-jft.json').sets.flatMap((set) => set.sections),
+])
   for (const question of section.questions)
     for (const { who, jp } of question.audio ?? [])
       if (who === 'guide') add(jp, false, 158)

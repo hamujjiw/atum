@@ -112,16 +112,13 @@ const checkBucket = (route, allowed, text, speaker, allowSlow = true) => {
   }
 }
 
-for (const section of read('content/contoh-jft.json').sections)
+for (const section of [
+  ...read('content/contoh-jft.json').sections,
+  ...read('content/simulasi-jft.json').sets.flatMap((set) => set.sections),
+])
   for (const q of section.questions)
     for (const step of listenSteps(q))
-      checkBucket(
-        `contoh-jft:${q.id}`,
-        bucketsForLevel('N4', 'simulasi'),
-        step.text,
-        step.speaker,
-        false,
-      )
+      checkBucket(`jft:${q.id}`, bucketsForLevel('N4', 'simulasi'), step.text, step.speaker, false)
 
 for (const level of ['N5', 'N4', 'N3', 'N2']) {
   const simBuckets = bucketsForLevel(level, 'simulasi')
