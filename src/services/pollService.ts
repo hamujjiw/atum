@@ -10,6 +10,8 @@ import type { PollService } from './types'
 
 const doneKey = (account: string) => `atum:poll:${POLL_SLUG}:${account}`
 const queueKey = (account: string) => `atum:poll:${POLL_SLUG}:${account}:tunda`
+/** Tanggal terakhir server menjawab polling tidak buka untuk akun ini; ditanya lagi besok, bukan tiap aplikasi dibuka. */
+const closedKey = (account: string) => `atum:poll:${POLL_SLUG}:${account}:tutup`
 /** Tanpa Supabase (dev dan pratinjau), polling hanya buka kalau kunci ini berisi "1", untuk tes dan screenshot. */
 const SIM_KEY = 'atum:poll-sim'
 
@@ -83,8 +85,12 @@ export const pollService: PollService = {
   async pending(account) {
     if (this.answered(account) || read(queueKey(account)) !== null) return false
     if (!supabase) return read(SIM_KEY) === '1'
+    const today = localDate(Date.now())
+    if (read(closedKey(account)) === today) return false
     const { data, error } = await supabase.rpc('poll_pending', { p_slug: POLL_SLUG })
-    return !error && data === true
+    if (error) return false
+    if (data !== true) write(closedKey(account), today)
+    return data === true
   },
 
   async submit(account, answer) {
