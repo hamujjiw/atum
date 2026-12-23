@@ -96,7 +96,14 @@ export function BukuJftScreen() {
               number={t.bukuJft.chapter(number)}
               title={title[locale]}
               cat={CATS[index]!}
-              locked={!canOpenPath(`/dengar/${id}`)}
+              lock={
+                canOpenPath(`/dengar/${id}`)
+                  ? undefined
+                  : {
+                      label: `${t.bukuJft.open}, ${title[locale]}`,
+                      onOpen: () => navigate(`/dengar/${id}`),
+                    }
+              }
               busy={busyId === id}
               disabled={busyId !== null}
               downloaded={downloaded.has(id)}

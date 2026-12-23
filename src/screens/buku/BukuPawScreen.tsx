@@ -4,7 +4,7 @@ import { FeedNote } from '@/components/app/FeedNote'
 import { FeedSoon } from '@/components/app/FeedSoon'
 import page from '@/components/app/Page.module.css'
 import { useMemo, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, IconButton } from '@/components/ui'
 import {
@@ -26,7 +26,24 @@ import { reportService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
+import { BookCover, type CoverCat } from './BookShelf'
+import shelf from './BookShelf.module.css'
 import styles from './BukuPaw.module.css'
+
+// Sebelas kucing bergiliran, jadi dua Paw setahap tidak pernah kembar.
+const PAW_CATS: readonly CoverCat[] = [
+  'atum-happy',
+  'miko-wave',
+  'ace-cheer',
+  'mochi-talk',
+  'miko-idle',
+  'ace-happy',
+  'atum-cheer',
+  'mochi-wave',
+  'ace-talk',
+  'atum-wave',
+  'mochi-happy',
+]
 
 /**
  * Daftar Buku Paw PDF per tahap dengan warna tahap (Keputusan bagian 9 "Premium dan Buku Paw"):
@@ -128,7 +145,11 @@ export function BukuPawScreen() {
 
   const handleDownload = async (pawId: string) => {
     const pawLevel = levelOf(pawCityOf(pawId) ?? '')
-    if (!signedIn || busyId || isLevelLocked(pawLevel) || !canOpen(pawId)) return
+    if (!signedIn) {
+      navigate(user?.onboarding ? `/masuk?dari=${encodeURIComponent('/buku-paw')}` : '/masuk')
+      return
+    }
+    if (busyId || isLevelLocked(pawLevel) || !canOpen(pawId)) return
     setBusyId(pawId)
     setError(null)
     try {
@@ -156,37 +177,19 @@ export function BukuPawScreen() {
         <span aria-hidden="true" />
       </header>
 
-      <main className={styles.main}>
+      <main className={cx(styles.main, shelf.wide)}>
         {/* Belajar dari buku, lalu cek hasilnya: Paw yang lolos tercatat di peta (Belajar di rumah). */}
         {homeOpen && (
-          <Button
-            variant="ghost"
-            block
-            icon={<Icon name="check" size={18} />}
-            onClick={() => navigate('/ujian/rumah')}
-          >
-            {t.homeCheck.cardStart}
-          </Button>
-        )}
-
-        {!signedIn && (
-          <section className={styles.guestCard} aria-label={t.bukuPaw.guestTitle}>
-            <div className={styles.guestHead}>
-              <Icon name="lock" size={18} />
-              <h2 className={styles.guestTitle}>{t.bukuPaw.guestTitle}</h2>
-            </div>
-            <p className={styles.guestBody}>{t.bukuPaw.guestBody}</p>
+          <div className={shelf.check}>
             <Button
+              variant="secondary"
               block
-              onClick={() =>
-                navigate(
-                  user?.onboarding ? `/masuk?dari=${encodeURIComponent('/buku-paw')}` : '/masuk',
-                )
-              }
+              icon={<Icon name="check" size={18} />}
+              onClick={() => navigate('/ujian/rumah')}
             >
-              {t.bukuPaw.guestCta}
+              {t.homeCheck.cardStart}
             </Button>
-          </section>
+          </div>
         )}
 
         {cities.length > 1 && (
@@ -243,100 +246,42 @@ export function BukuPawScreen() {
           />
         )}
 
-        {groups.map((group) => (
-          <section
-            key={group.key}
-            className={cx(styles.stage, activeLevelLocked && styles.stageLocked)}
-            data-tahap={group.tahapColor}
-          >
-            <div className={styles.stageHead}>
-              <span className={styles.stageDot} aria-hidden="true" />
-              <h2 className={styles.stageTitle}>{t.bukuPaw.stageGroup(group.stage)}</h2>
-            </div>
-            <ul className={styles.list}>
-              {group.paws.map((paw) => {
-                const isDone = downloaded.has(paw.pawId)
-                const isBusy = busyId === paw.pawId
-                const needsPlan = !activeLevelLocked && !canOpen(paw.pawId)
-                return (
-                  <li
+        <div className={shelf.stages}>
+          {groups.map((group) => (
+            <section key={group.key} aria-label={t.bukuPaw.stageGroup(group.stage)}>
+              <h2 className={shelf.stageTitle} data-tahap={group.tahapColor}>
+                {t.bukuPaw.stageGroup(group.stage)}
+              </h2>
+              <ul className={cx(shelf.shelf, shelf.pair)}>
+                {group.paws.map((paw) => (
+                  <BookCover
                     key={paw.pawId}
-                    className={cx(styles.row, (!paw.ready || activeLevelLocked) && styles.rowSoon)}
-                  >
-                    <div className={styles.rowInfo}>
-                      <span className={styles.pawName}>
-                        {t.bukuPaw.pawLabel(paw.number, paw.title[locale])}
-                      </span>
-                      {paw.ready && (isDone || !(activeLevelLocked || needsPlan)) && (
-                        <div className={styles.rowMeta}>
-                          {isDone && (
-                            <span className={styles.doneBadge}>
-                              <Icon name="check" size={14} strokeWidth={2.8} />
-                              {t.bukuPaw.downloaded}
-                            </span>
-                          )}
-                          {!activeLevelLocked && !needsPlan && (
-                            <Link to={`/dengar/${paw.pawId}`} className={styles.listenLink}>
-                              <Icon name="headphones" size={14} />
-                              {t.bukuPaw.listenLink}
-                            </Link>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                    <div className={styles.rowAction}>
-                      {paw.ready ? (
-                        signedIn ? (
-                          activeLevelLocked ? (
-                            <Button
-                              variant="ghost"
-                              disabled
-                              className={styles.pdfBtn}
-                              icon={<Icon name="lock" size={16} />}
-                              aria-label={t.bukuPaw.levelLockedAction(paw.number, activeLevel)}
-                            >
-                              PDF
-                            </Button>
-                          ) : needsPlan ? (
-                            <Button
-                              variant="ghost"
-                              className={styles.pdfBtn}
-                              icon={<Icon name="lock" size={16} />}
-                              aria-label={t.bukuPaw.paidAction(paw.number)}
-                              onClick={() => navigate(`/pelajaran/${paw.pawId}`)}
-                            >
-                              PDF
-                            </Button>
-                          ) : (
-                            <Button
-                              variant="ghost"
-                              className={styles.pdfBtn}
-                              loading={isBusy}
-                              disabled={busyId !== null && !isBusy}
-                              icon={<Icon name="download" size={16} />}
-                              aria-label={
-                                isBusy
-                                  ? t.bukuPaw.downloading
-                                  : isDone
-                                    ? `${t.bukuPaw.download}, ${t.bukuPaw.redownload}`
-                                    : t.bukuPaw.download
-                              }
-                              onClick={() => void handleDownload(paw.pawId)}
-                            >
-                              {isBusy ? '…' : 'PDF'}
-                            </Button>
-                          )
-                        ) : null
-                      ) : (
-                        <span className={styles.soonTag}>{t.bukuPaw.soon}</span>
-                      )}
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        ))}
+                    tahap={group.tahapColor}
+                    number={`Paw ${paw.number}`}
+                    title={paw.title[locale]}
+                    cat={PAW_CATS[paw.number % PAW_CATS.length]!}
+                    lock={
+                      activeLevelLocked
+                        ? { label: t.bukuPaw.levelLockedAction(paw.number, activeLevel) }
+                        : canOpen(paw.pawId)
+                          ? undefined
+                          : {
+                              label: t.bukuPaw.paidAction(paw.number),
+                              onOpen: () => navigate(`/pelajaran/${paw.pawId}`),
+                            }
+                    }
+                    soon={!paw.ready}
+                    busy={busyId === paw.pawId}
+                    disabled={busyId !== null}
+                    downloaded={downloaded.has(paw.pawId)}
+                    onListen={() => navigate(`/dengar/${paw.pawId}`)}
+                    onDownload={() => void handleDownload(paw.pawId)}
+                  />
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
         <FeedSoon variant="banner" text={t.bukuPaw.moreSoon} />
       </main>
     </div>

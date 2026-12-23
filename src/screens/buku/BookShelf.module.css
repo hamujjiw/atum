@@ -111,3 +111,46 @@
     height: 84px;
   }
 }
+
+.check {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* Buku Paw: satu judul per tahap, dan dua tahap berdampingan di desktop. */
+.stages {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-2);
+}
+
+.stageTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  color: var(--tahap-ink);
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+}
+
+.stageTitle::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-border);
+}
+
+@media (min-width: 1024px) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .stages .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

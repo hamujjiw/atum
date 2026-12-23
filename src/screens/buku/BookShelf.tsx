@@ -20,7 +20,10 @@ interface BookCoverProps {
   number: string
   title: string
   cat: CoverCat
-  locked: boolean
+  /** Terkunci: satu tombol gembok. Tanpa `onOpen` tombolnya mati (levelnya belum terbuka). */
+  lock?: { label: string; onOpen?: () => void }
+  /** PDF belum terbit; hanya terlihat admin. */
+  soon?: boolean
   busy: boolean
   disabled: boolean
   downloaded: boolean
@@ -33,7 +36,8 @@ export function BookCover({
   number,
   title,
   cat,
-  locked,
+  lock,
+  soon = false,
   busy,
   disabled,
   downloaded,
@@ -53,15 +57,18 @@ export function BookCover({
         <img className={styles.cat} src={catUrl(cat)} alt="" width={200} height={192} />
       </div>
       <div className={styles.actions}>
-        {locked ? (
+        {soon ? (
+          <span className={styles.action}>{t.bukuPaw.soon}</span>
+        ) : lock ? (
           <button
             type="button"
             className={styles.action}
-            aria-label={`${t.bukuJft.open}, ${title}`}
-            onClick={onListen}
+            aria-label={lock.label}
+            disabled={!lock.onOpen}
+            onClick={lock.onOpen}
           >
             <Icon name="lock" size={18} />
-            {t.bukuJft.open}
+            {lock.onOpen ? t.bukuJft.open : 'PDF'}
           </button>
         ) : (
           <>
