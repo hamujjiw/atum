@@ -432,6 +432,17 @@ const routes: RouteObject[] = [
               voiceGate(
                 [
                   {
+                    path: 'ujian/contoh-jft',
+                    lazy: async () => ({
+                      Component: (await import('@/screens/exam/ExamRoutes')).JftSampleRoute,
+                    }),
+                  },
+                ],
+                bucketsForLevel('N4', 'simulasi'),
+              ),
+              voiceGate(
+                [
+                  {
                     path: 'ujian/latsol/:level/:type',
                     lazy: async () => ({
                       Component: (await import('@/screens/exam/LatsolRoute')).LatsolRoute,

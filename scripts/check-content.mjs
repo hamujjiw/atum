@@ -1137,7 +1137,7 @@ if (existsSync(voiceIndex)) {
       !file.endsWith('paw-01.json') &&
       !file.endsWith('kana-loanwords.json') &&
       !file.endsWith('kotoba-n3.json') &&
-      !/\/(?:simulasi|latsol)-n\d\.json$/.test(file)
+      !/\/(?:simulasi-n\d|latsol-n\d|contoh-jft)\.json$/.test(file)
     )
       walk(JSON.parse(readFileSync(file, 'utf8')))
   // Bagian mendengar simulasi N5, N4, dan N3 diputar sekali tanpa teks, jadi setiap baris rekaman dan pilihan yang diucapkan wajib
@@ -1159,6 +1159,10 @@ if (existsSync(voiceIndex)) {
       ]
       for (const key of lines) if (!(key in clips)) letterMissing.push(`${question.id}: ${key}`)
     }
+  for (const section of read('contoh-jft.json').sections)
+    for (const question of section.questions)
+      for (const { who, jp } of question.audio ?? [])
+        if (!(clipKey(jp, who) in clips)) letterMissing.push(`${question.id}: ${clipKey(jp, who)}`)
   // Latihan soal mendengar bisa diulang dan diperlambat: tiap kalimat wajib punya klip biasa dan pelan.
   for (const file of ['latsol-n5.json', 'latsol-n4.json', 'latsol-n3.json', 'latsol-n2.json'])
     for (const question of read(file).pools.mendengar)

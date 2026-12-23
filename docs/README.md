@@ -59,6 +59,7 @@ Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, acuan y
 | [`Ekonomi_Koban_atum.md`](Ekonomi_Koban_atum.md) | Aturan perolehan dan harga koban (`CLOSET_VERSION`). |
 | [`Riset_Penampilan_Kucing_atum.md`](Riset_Penampilan_Kucing_atum.md) | Riset corak, warna bulu, dan warna mata kucing. |
 | [`Rancangan_Ujian_atum.md`](Rancangan_Ujian_atum.md) | Rancangan simulasi dan mode ujian N5/N4. |
+| [`Rancangan_JFT_atum.md`](Rancangan_JFT_atum.md) | Fakta dan sumber JFT-Basic, contoh soal gratis, dan rancangan simulasi lengkapnya. |
 | [`Rancangan_Belajar_di_Rumah_atum.md`](Rancangan_Belajar_di_Rumah_atum.md) | Rancangan fitur Belajar di rumah (uji mandiri per Paw). |
 | [`Rancangan_Buku_Paw_PDF_atum.md`](Rancangan_Buku_Paw_PDF_atum.md) | Rancangan Buku Paw PDF. |
 | [`Usulan_Pengganti_Streak_atum.md`](Usulan_Pengganti_Streak_atum.md) | Keputusan Konsep B: Hari Belajar & Hari Istirahat Kucing. |

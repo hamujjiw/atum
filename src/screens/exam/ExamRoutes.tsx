@@ -5,6 +5,7 @@ import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
 import {
   attemptOf,
+  JFT_PLAYS,
   nextSimulationRun,
   SIMULATIONS,
   simulationPawProgress,
@@ -123,6 +124,35 @@ function SampleLoader({ level }: { level: SimulationLevel }) {
       sections={sections}
       sample
       onExit={() => navigate(back)}
+    />
+  )
+}
+
+/** Contoh soal JFT-Basic: gratis dan terbuka untuk semua, satu soal per jenis soal resmi, tanpa waktu dan tanpa nilai. */
+export function JftSampleRoute() {
+  const navigate = useNavigate()
+  const content = useAsync(() => contentService.getJftSample(), [])
+  const sections = useMemo(
+    () =>
+      (content.data?.sections ?? []).map((section) => ({
+        ...section,
+        minutes: null,
+        plays: section.id === 'mendengar' ? JFT_PLAYS : undefined,
+      })),
+    [content.data],
+  )
+  if (content.status === 'loading') return <Loading />
+  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back="/ulangan" />
+  if (!sections.length) return null
+  return (
+    <ExamMode
+      title={t.exam.sampleTitle}
+      badge={{ kind: 'jft' }}
+      sections={sections}
+      sample
+      sampleRules={t.exam.jftRules}
+      rule={{ total: 0, section: 0 }}
+      onExit={() => navigate('/ulangan')}
     />
   )
 }

@@ -16,6 +16,7 @@ import {
   scoreSection,
   secondsLeft,
   toggleFlag,
+  type ExamPicture,
   type ExamQuestion,
   type ExamSection,
   type PassRule,
@@ -23,6 +24,7 @@ import {
   type SectionScore,
 } from '@/domain/examMode'
 import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
+import type { CatExpression, CatMood } from '@/domain/mascot'
 import { allMapPaws } from '@/domain/pawMap'
 import { toKana } from '@/domain/romaji'
 import { useMixedKanaInput, type KanaScriptMode } from '@/hooks/useKanaInput'
@@ -58,13 +60,15 @@ export interface ExamItemAnswer {
 }
 
 export type ExamHeaderBadge =
-  { kind: 'city'; kanji: string; name: string } | { kind: 'jlpt'; level: string }
+  { kind: 'city'; kanji: string; name: string } | { kind: 'jlpt'; level: string } | { kind: 'jft' }
 
 interface ExamModeProps {
   title: string
   sections: ExamSection[]
   /** Contoh soal: tanpa waktu, tanpa nilai lulus, dan tidak mengubah progres. */
   sample?: boolean
+  /** Aturan di layar pembuka contoh soal (bawaan: format JLPT). */
+  sampleRules?: readonly string[]
   /** Lencana pembeda jenis ujian di layar pembuka: papan stasiun kota atau tingkat JLPT. */
   badge?: ExamHeaderBadge
   /** Batas lulus (bawaan: simulasi N5). */
@@ -102,16 +106,35 @@ function Sentence({ question }: { question: ExamQuestion }) {
           <JpPhrases text={question.passage} />
         </p>
       )}
-      <p
-        className={cx(styles.sentence, question.passage && styles.ask)}
-        style={question.passage ? undefined : { fontSize: `var(${size})` }}
-        lang="ja"
-      >
-        <JpPhrases text={question.text} mark={question.mark} />
-      </p>
+      {question.text && (
+        <p
+          className={cx(styles.sentence, question.passage && styles.ask)}
+          style={question.passage ? undefined : { fontSize: `var(${size})` }}
+          lang="ja"
+        >
+          <JpPhrases text={question.text} mark={question.mark} />
+        </p>
+      )}
     </>
   )
 }
+
+/** Gambar soal arti kata: maskot yang sedang melakukan kata itu. */
+function Picture({ picture }: { picture: ExamPicture }) {
+  const mood = PICTURE_MOODS[picture]
+  return (
+    <div className={styles.picture}>
+      <Cat mascot="atum" {...mood} size={112} label={t.exam.pictures[picture]} />
+    </div>
+  )
+}
+
+const PICTURE_MOODS = {
+  tidur: { mood: 'sleep', expression: 'sleep' },
+} as const satisfies Record<ExamPicture, { mood: CatMood; expression: CatExpression }>
+
+const choiceText = (question: ExamQuestion, index: number) =>
+  question.labels ? `${question.choices[index]} ${question.labels[index]}` : question.choices[index]
 
 /** Isi rekaman di Lihat soal: tiap giliran bicara satu blok dengan nama pembicaranya. */
 function Transcript({ audio }: { audio: NonNullable<ExamQuestion['audio']> }) {
@@ -276,6 +299,7 @@ export function ExamMode({
   title,
   sections,
   sample,
+  sampleRules = [t.exam.sampleRules.format],
   badge,
   practice,
   reward = null,
@@ -322,14 +346,19 @@ export function ExamMode({
     : { fontSize: `var(${JP_TOKEN[choiceSize.size]})` }
   const timed = !sample && section.minutes !== null
   const seconds = deadline === null ? null : secondsLeft(deadline, now)
-  // Bagian mendengar: rekaman diputar sekali, maju saja, tanpa tandai dan tanpa daftar soal.
+  // Bagian mendengar: maju saja, tanpa tandai dan tanpa daftar soal. Rekaman diputar otomatis sekali, atau lewat tombol
+  // sampai `plays` kali.
   const listening = section.id === 'mendengar' || section.id === 'dengar'
   const ids = sections.map((entry) => entry.id)
   const steps = useMemo(() => listenSteps(question), [question])
-  const listen = useListenOnce(phase.kind === 'run' && listening ? question.id : null, steps)
+  const maxPlays = section.plays ?? 0
+  const [playCounts, setPlayCounts] = useState<Record<string, number>>({})
+  const played = playCounts[question.id] ?? 0
+  const listenKey = maxPlays === 0 ? question.id : played > 0 ? `${question.id}#${played}` : null
+  const listen = useListenOnce(phase.kind === 'run' && listening ? listenKey : null, steps)
 
   useEffect(() => {
-    if (phase.kind !== 'intro' || !listening) return
+    if ((phase.kind !== 'intro' && phase.kind !== 'break') || !listening) return
     audioService.preload(
       section.questions.flatMap(listenSteps).map(({ text, speaker }) => ({ text, speaker })),
     )
@@ -505,6 +534,12 @@ export function ExamMode({
                 <span>{badge.name}</span>
               </span>
             )}
+            {badge?.kind === 'jft' && (
+              <span className={styles.jlptBadge}>
+                <Icon name="briefcase" size={13} />
+                {t.exam.jftTitle}
+              </span>
+            )}
             {badge?.kind === 'jlpt' && (
               <span className={styles.jlptBadge}>
                 <Icon name="trophy" size={13} />
@@ -519,13 +554,19 @@ export function ExamMode({
           <p className={styles.meta}>
             {timed
               ? t.exam.sectionMeta(section.questions.length, section.minutes!)
-              : t.exam.sampleMetaShort(section.questions.length)}
+              : t.exam.sampleMetaShort(
+                  sections.reduce((sum, entry) => sum + entry.questions.length, 0),
+                )}
           </p>
         </div>
         {sample ? (
           <ul className={styles.card}>
             <Rule icon="clock">{t.exam.sampleRules.untimed}</Rule>
-            <Rule icon="check">{t.exam.sampleRules.format}</Rule>
+            {sampleRules.map((rule) => (
+              <Rule key={rule} icon="check">
+                {rule}
+              </Rule>
+            ))}
           </ul>
         ) : (
           <ul className={styles.card}>
@@ -570,9 +611,13 @@ export function ExamMode({
       <SectionBreak
         done={phase.part}
         next={t.exam.sections[next.id]}
-        meta={t.exam.sectionMeta(next.questions.length, next.minutes ?? 0)}
+        meta={
+          next.minutes === null
+            ? t.exam.sampleMetaShort(next.questions.length)
+            : t.exam.sectionMeta(next.questions.length, next.minutes)
+        }
         timedOut={timedOut}
-        onNext={() => setPhase({ kind: 'intro', part: phase.part })}
+        onNext={() => (sample ? begin() : setPhase({ kind: 'intro', part: phase.part }))}
       />
     )
   } else if (phase.kind === 'run' && listening) {
@@ -594,25 +639,42 @@ export function ExamMode({
         aria-labelledby="exam-prompt"
       >
         <span className={styles.chip}>{t.exam.sections[section.id]}</span>
-        <p
-          className={cx(
-            styles.listen,
-            listen.blocked ? styles.listenBlocked : playing && styles.listenOn,
-          )}
-          role="status"
-          data-listen={
-            listen.done ? 'done' : listen.blocked ? 'blocked' : playing ? 'playing' : 'wait'
-          }
-        >
-          <Icon name="volume" size={18} />
-          {listen.done
-            ? t.exam.listenDone
-            : listen.blocked
-              ? t.exam.listenBlocked
-              : playing
-                ? t.exam.listenPlaying
-                : t.exam.listenWait}
-        </p>
+        {maxPlays > 0 ? (
+          <Button
+            variant="secondary"
+            className={styles.listenRetry}
+            icon={<Icon name="volume" size={18} />}
+            disabled={played >= maxPlays || (played > 0 && !listen.done)}
+            data-listen={played === 0 ? 'wait' : listen.done ? 'done' : 'playing'}
+            onClick={() => setPlayCounts((all) => ({ ...all, [question.id]: played + 1 }))}
+          >
+            {played > 0 && !listen.done
+              ? t.exam.listenPlaying
+              : played >= maxPlays
+                ? t.exam.listenDone
+                : t.exam.listenPlays(maxPlays - played)}
+          </Button>
+        ) : (
+          <p
+            className={cx(
+              styles.listen,
+              listen.blocked ? styles.listenBlocked : playing && styles.listenOn,
+            )}
+            role="status"
+            data-listen={
+              listen.done ? 'done' : listen.blocked ? 'blocked' : playing ? 'playing' : 'wait'
+            }
+          >
+            <Icon name="volume" size={18} />
+            {listen.done
+              ? t.exam.listenDone
+              : listen.blocked
+                ? t.exam.listenBlocked
+                : playing
+                  ? t.exam.listenPlaying
+                  : t.exam.listenWait}
+          </p>
+        )}
         {listen.blocked && !listen.done && listen.retry && (
           <Button
             variant="secondary"
@@ -624,15 +686,17 @@ export function ExamMode({
           </Button>
         )}
         <h1 id="exam-prompt" className={styles.prompt}>
-          {t.exam.prompts[question.kind]}
+          {question.ask ?? t.exam.prompts[question.kind]}
         </h1>
         {question.text && <Sentence question={question} />}
         <div
           className={cx(
             styles.choices,
-            question.spoken
-              ? styles.spoken
-              : question.choices.every((choice) => [...choice].length <= SHORT_CHOICE) &&
+            question.labels
+              ? cx(styles.spoken, styles.pictured)
+              : question.spoken
+                ? styles.spoken
+                : question.choices.every((choice) => [...choice].length <= SHORT_CHOICE) &&
                   styles.grid,
           )}
           role="group"
@@ -642,18 +706,29 @@ export function ExamMode({
             <ChoiceButton
               key={`${question.id}-${index}`}
               align="center"
-              lang={question.spoken || question.native ? undefined : 'ja'}
+              lang={question.spoken || question.native || question.labels ? undefined : 'ja'}
               className={cx(
                 styles.choice,
-                !question.spoken && choiceClass(choice),
+                !question.spoken && !question.labels && choiceClass(choice),
                 playing?.choice === index && styles.playing,
               )}
-              style={question.spoken ? undefined : choiceStyle}
+              style={question.spoken || question.labels ? undefined : choiceStyle}
               aria-label={question.spoken ? t.exam.spokenChoice(index + 1) : undefined}
               state={chosen === index ? 'selected' : 'idle'}
               onClick={() => answer(index)}
             >
-              {question.spoken ? index + 1 : choice}
+              {question.labels ? (
+                <>
+                  <span className={styles.pictureEmoji} aria-hidden="true">
+                    {choice}
+                  </span>
+                  <span className={styles.pictureLabel}>{question.labels[index]}</span>
+                </>
+              ) : question.spoken ? (
+                index + 1
+              ) : (
+                choice
+              )}
               {playing?.choice === index && (
                 <Icon name="volume" size={18} className={styles.playingIcon} />
               )}
@@ -686,7 +761,8 @@ export function ExamMode({
         <h1 id="exam-prompt" className={styles.prompt}>
           {question.ask ?? t.exam.prompts[question.kind]}
         </h1>
-        {question.text && <Sentence question={question} />}
+        {question.picture && <Picture picture={question.picture} />}
+        {(question.passage || question.text) && <Sentence question={question} />}
         {question.check ? (
           <TypedAnswer
             key={question.id}
@@ -925,6 +1001,7 @@ export function ExamMode({
                       {index + 1}. {right ? t.exam.right : t.exam.wrong}
                     </span>
                     {item.ask && <p className={styles.reviewAsk}>{item.ask}</p>}
+                    {item.picture && <Picture picture={item.picture} />}
                     {(item.passage || item.text) && <Sentence question={item} />}
                     {item.audio && <Transcript audio={item.audio} />}
                     {item.spoken && (
@@ -941,19 +1018,20 @@ export function ExamMode({
                       {chosen === null ? (
                         t.exam.skippedAnswer
                       ) : (
-                        <span lang={item.native ? undefined : 'ja'}>
-                          {typeof chosen === 'string' ? chosen : item.choices[chosen]}
+                        <span lang={item.native || item.labels ? undefined : 'ja'}>
+                          {typeof chosen === 'string' ? chosen : choiceText(item, chosen)}
                         </span>
                       )}
                     </p>
                     {!right && (
                       <p className={styles.meta}>
                         {t.exam.correctAnswer}:{' '}
-                        <span lang={item.native ? undefined : 'ja'}>
-                          {item.check ? (item.model ?? '…') : item.choices[item.answer]}
+                        <span lang={item.native || item.labels ? undefined : 'ja'}>
+                          {item.check ? (item.model ?? '…') : choiceText(item, item.answer)}
                         </span>
                       </p>
                     )}
+                    {item.why && <p className={styles.meta}>{item.why}</p>}
                   </li>
                 )
               }),

@@ -11,7 +11,7 @@ import type {
 } from '@/domain/content'
 import type { ChatScript } from '@/domain/chat'
 import type { Story } from '@/domain/story'
-import type { SimulationContent } from '@/domain/examMode'
+import type { JftSample, SimulationContent } from '@/domain/examMode'
 import type { LatsolContent } from '@/domain/latsol'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
@@ -452,6 +452,22 @@ export const contentService: ContentService = {
             ? await import('../../../content/simulasi-n4.json')
             : await import('../../../content/simulasi-n5.json')
     return content.default as SimulationContent
+  },
+  async getJftSample() {
+    const { default: sample } = await import('../../../content/contoh-jft.json')
+    const local = (text: { id: string; en: string } | undefined) => text?.[localeService.locale]
+    return {
+      ...sample,
+      sections: sample.sections.map((section) => ({
+        ...section,
+        questions: section.questions.map((question) => ({
+          ...question,
+          ask: local('ask' in question ? question.ask : undefined),
+          why: local(question.why),
+          labels: 'labels' in question ? question.labels?.map((label) => local(label)!) : undefined,
+        })),
+      })),
+    } as JftSample
   },
   async getLatsol(level = 'N5') {
     const loader =

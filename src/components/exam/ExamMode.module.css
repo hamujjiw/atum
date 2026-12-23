@@ -277,6 +277,7 @@
   font-weight: var(--type-question-weight);
   line-height: var(--type-question-leading);
   text-align: center;
+  text-wrap: balance;
 }
 
 .sentence {
@@ -332,6 +333,11 @@
   grid-template-columns: 1fr 1fr;
 }
 
+/* Tiga pilihan ditumpuk supaya yang ketiga tidak sendirian di barisnya. */
+.grid:has(> :nth-child(3):last-child) {
+  grid-template-columns: 1fr;
+}
+
 .choice {
   font-size: var(--jp-base);
   text-wrap: balance;
@@ -383,6 +389,30 @@
   border-color: var(--color-done-border);
   background: var(--color-done-soft);
   color: var(--color-done-strong);
+}
+
+.pictured .choice {
+  align-items: flex-start;
+  height: 100%;
+  padding: var(--space-3) var(--space-1);
+}
+
+.pictureEmoji {
+  display: block;
+  font-size: var(--jp-xl);
+  line-height: 1.2;
+}
+
+.pictureLabel {
+  display: block;
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.picture {
+  display: flex;
+  justify-content: center;
 }
 
 .listenRetry {
@@ -831,12 +861,9 @@
   line-height: var(--type-label-leading);
 }
 
-/* Judul Paw satu baris supaya hasil tetap muat tanpa gulir di HP kecil. */
 .pawRow > span:first-child {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .pawLink {
