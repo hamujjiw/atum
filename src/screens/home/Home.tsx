@@ -53,7 +53,7 @@ import { StreakSheet } from './StreakSheet'
 import { TicketSheet } from './TicketSheet'
 import { UnitSheet } from './UnitSheet'
 import { ActivitiesSheet } from './ActivitiesSheet'
-import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
+import { Shortcut } from './Shortcut'
 import styles from './Home.module.css'
 import { pageZoom } from '@/lib/zoom'
 
@@ -467,33 +467,34 @@ function HomeMap() {
             city={header}
             index={cityIndex}
             total={view.cities.length}
-            onChange={() => navigate('/kota')}
           />
-          {pawCity && (
-            <DrillGrid>
-              <DrillTile
-                icon="cards"
-                title={t.activities.title}
-                onClick={() => setActivitiesOpen(true)}
+          <nav className={styles.shortcuts} aria-label={t.home.shortcuts}>
+            <Shortcut icon="map" label={t.city.change} onClick={() => navigate('/kota')} />
+            {pawCity && (
+              <>
+                <Shortcut
+                  icon="cards"
+                  label={t.activities.short}
+                  fullLabel={t.activities.title}
+                  onClick={() => setActivitiesOpen(true)}
+                />
+                <Shortcut
+                  icon="book"
+                  label={t.bukuPaw.title}
+                  tourTarget="buku-paw"
+                  onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
+                />
+              </>
+            )}
+            {chatOffer && (
+              <Shortcut
+                icon="chat"
+                label={t.chat.homeShort}
+                fullLabel={t.chat.homeEntry(t.mascots[chatOffer.partner].name)}
+                onClick={() => navigate('/ngobrol')}
               />
-              <DrillTile
-                icon="book"
-                title={t.bukuPaw.title}
-                tourTarget="buku-paw"
-                onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
-              />
-            </DrillGrid>
-          )}
-          {chatOffer && (
-            <Button
-              variant="secondary"
-              className={styles.chatEntry}
-              icon={<Icon name="chat" size={18} />}
-              onClick={() => navigate('/ngobrol')}
-            >
-              {t.chat.homeEntry(t.mascots[chatOffer.partner].name)}
-            </Button>
-          )}
+            )}
+          </nav>
         </div>
         <ActivitiesSheet
           open={activitiesOpen}

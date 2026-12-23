@@ -313,6 +313,7 @@ Audit teks 21 November 2026: alasan onboarding cukup nama pilihan; target tetap 
 - Tombol 3D (gaya mochi dengan tepi bawah) hanya untuk aksi utama layar. Pilihan latihan, kotak menu, dan aksi sekunder memakai kotak datar (ikon dan nama) atau tombol `ghost`.
 - Tombol suara memakai tombol bawaan atum (`ListenButton`), tidak dibuat ulang per layar.
 - Tidak ada teks bertumpuk: satu tombol atau kotak memuat paling banyak nama ditambah satu baris keterangan (hanya saat terkunci), tidak ada label yang patah lebih dari dua baris, dan instruksi tidak mengulang judul.
+- **Pintu di peta Belajar satu baris** (keputusan pemilik 23 Desember 2026): Ganti kota, Cerita (lembar Kafe & cerita), Buku Paw, dan Ngobrol jadi satu baris tombol kecil di bawah papan kota (`Shortcut`), ikon di atas nama pendek, supaya petanya naik. Ngobrol hanya muncul saat ada obrolan.
 - Daftar "Label: penjelasan" atau paragraf bertumpuk diganti kartu kecil berikon.
 - Jarak antarbaris dan antarkotak memakai token `--space-*`; kalau satu baris terasa sesak di 360 px, ubah susunannya (misalnya grid 2 kolom), jangan mengecilkan huruf.
 - **Tab Huruf dirapikan** (keputusan pemilik 23 Desember 2026): kana dan kanji memakai susunan yang sama, yaitu progres, lalu Pelajari dan Latihan bersebelahan (`LetterActions`). Kenali, Menulis, mirip, dan Kilat terbuka di tempat di bawah tombol Latihan, bukan popup. Tombolnya memakai bentuk mochi seperti kana (`DrillTile` dengan `raised`), menggantikan kotak datar di tab ini. Pilihan level dan kota di kanji tetap terlihat. Gelembung Miko tidak lagi tampil di tab ini. Lembar detail muat tanpa gulir: urutan goresan pindah ke layar Coba tulis, kanji menampilkan satu contoh kata, dan sisanya beserta papan kota ada di Kata lain.
@@ -389,7 +390,7 @@ Di halaman `/feed-atum` saja (bukan di Profil), tampil kartu ringkas pelacak tar
 
 ### Kepala profil hidup
 
-Kepala profil hidup (`ProfileHero`): latar musim setinggi 160 px memudar ke halaman tanpa garis batas, kucingmu 128 px berdiri di tepi bawahnya, dan ikon Lemari serta Pengaturan di kanan atas; kata dan huruf yang sudah dipelajari melayang, sapaan sesuai waktu (pagi, siang, malam, tidur) bergantian dengan ajakan mengelus, dan kucing bisa diketuk untuk dielus (senang, hati melayang, 5 ketukan cepat = bersorak). Malam hari kucing tidur.
+Kepala profil hidup (`ProfileHero`): latar musim setinggi 316 px memudar ke halaman tanpa garis batas, kucingmu 236 px (dibesarkan dari 128 px, keputusan pemilik 23 Desember 2026; urutan kartu di bawahnya tetap) berdiri di tepi bawahnya, dan ikon Lemari serta Pengaturan di kanan atas; kata dan huruf yang sudah dipelajari melayang, sapaan sesuai waktu (pagi, siang, malam, tidur) bergantian dengan ajakan mengelus, dan kucing bisa diketuk untuk dielus (senang, hati melayang, 5 ketukan cepat = bersorak). Malam hari kucing tidur.
 
 ### Grafik
 
