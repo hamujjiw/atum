@@ -373,6 +373,22 @@ test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu me
   await expect(preview).toContainText('Belajar huruf jadi lebih gampang')
   await expect(publish).toBeEnabled()
   await page.screenshot({ path: testInfo.outputPath('dashboard-kabar.png'), fullPage: true })
+  // Pratinjau di HP lebih sempit dari layarnya: gambar hurufnya tetap di dalam kartu.
+  for (const width of [390, 360, 320]) {
+    await page.setViewportSize({ width, height: 844 })
+    const art = preview.locator('svg[viewBox="0 0 109 109"]')
+    await expect(art).toHaveCount(3)
+    const inside = await art.evaluateAll((nodes) => {
+      const card = nodes[0]!.parentElement!.parentElement!.getBoundingClientRect()
+      return nodes.every((node) => {
+        const box = node.getBoundingClientRect()
+        return box.width > 40 && box.left >= card.left - 1 && box.right <= card.right + 1
+      })
+    })
+    expect(inside, `gambar huruf ${width}`).toBe(true)
+  }
+  await preview.screenshot({ path: testInfo.outputPath('dashboard-kabar-hp.png') })
+  await page.setViewportSize({ width: 1280, height: 900 })
 
   await page.getByRole('combobox', { name: 'Popup' }).selectOption('sendiri')
   await page.getByLabel('Untuk siapa').selectOption('semua')
