@@ -4,7 +4,7 @@ BOOK = Book(
     'paw-27',
     series='Hiroshima, Tahap 2: Kesan dan belajar',
     goals=[
-        'menceritakan kesan masa lampau memakai kata sifat い (〜かったです・〜くなかったです)',
+        'menceritakan kesan masa lampau memakai kata sifat い (〜かったです、〜くなかったです)',
         'menggabungkan dua kata sifat dalam satu kalimat dengan 〜くて dan 〜で',
         'memakai ungkapan perhatian seperti だいじょうぶ dan おだいじに',
     ],
@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'i-past',
-            'いAかったです・いAくなかったです: lampau kata sifat い',
+            'いAかったです、いAくなかったです: lampau kata sifat い',
             'positif: ganti い → かったです; negatif: ganti い → くなかったです',
             examples=[
                 'きのうは暑かったです',
@@ -45,7 +45,7 @@ BOOK = Book(
         ),
         Pattern(
             'adj-link',
-            'いAくて〜・なAで〜: menggabungkan dua kata sifat',
+            'いAくて〜、なAで〜: menggabungkan dua kata sifat',
             'sifat い: ganti い → くて + sifat 2; sifat な: + で + sifat 2',
             examples=[
                 'このおこのみやきは安くておいしいです',

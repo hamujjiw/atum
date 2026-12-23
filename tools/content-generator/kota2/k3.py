@@ -113,7 +113,7 @@ ARUKU_TSUMORI = S('駅まであるくつもりです。', 'Saya berniat jalan ka
 DOU_SURU = S('なつやすみはどうするんですか。', 'Libur musim panas nanti kamu mau ngapain?',
              'What are you doing over the summer holidays?')
 
-CARD_YOU_OMOU = card('V(ajakan)と思っています・V(kamus)つもりです',
+CARD_YOU_OMOU = card('V(ajakan)と思っています、V(kamus)つもりです',
                      'V(ajakan)と思っています = baru berencana. つもりです = niat yang sudah mantap (negatif: Vない + つもりです).',
                      'Volitional + と思っています means you are thinking of doing it: 行こうと思っています. つもりです is firmer, a decided plan: 行くつもりです. For a plan not to do something, use the ない form + つもりです.',
                      [SHIMA_IKOU_OMOU, SANPO_TSUMORI])
@@ -280,7 +280,7 @@ BYOUIN_HOU = S('びょういんへ行ったほうがいいですよ。', 'Sebaik
 DOU_SHITARA = S('どうしたらいいですか。', 'Sebaiknya saya bagaimana?', 'What should I do?')
 NODO_ITAI = S('のどがいたいんです。', 'Tenggorokan saya sakit.', 'My throat hurts.')
 
-CARD_TAHOU = card('Vたほうがいいです・Vないほうがいいです',
+CARD_TAHOU = card('Vたほうがいいです、Vないほうがいいです',
                   'Vた + ほうがいいです = saran sebaiknya melakukan. Vない + ほうがいいです = saran sebaiknya tidak melakukan.',
                   'To give advice, use the ta-form + ほうがいいです: 休んだほうがいいです (you should rest). To advise against something, use the nai-form: 行かないほうがいいです.',
                   [YASUNDA_HOU, MURI_NAI_HOU])
@@ -332,7 +332,7 @@ KAZE_KAMO = S('かぜかもしれません。', 'Mungkin masuk angin.', 'It migh
 ASHITA_TENKI_Q = S('あしたの天気はどうでしょう。', 'Besok cuacanya bagaimana, ya?', 'What will the weather be like tomorrow?',
                    [DESHOU_GUESS])
 
-CARD_KAMO = card('〜でしょう・〜かもしれません',
+CARD_KAMO = card('〜でしょう、〜かもしれません',
                  'でしょう = dugaan cukup yakin. かもしれません = bisa jadi (lebih ragu). Dipasang di bentuk biasa atau kata benda.',
                  'でしょう is a fairly confident guess, like on a weather forecast: あしたははれるでしょう. かもしれません is less sure, it might happen: 雨がふるかもしれません. Both attach to the plain form or a noun.',
                  [ASHITA_HARE, YUKI_KAMO])

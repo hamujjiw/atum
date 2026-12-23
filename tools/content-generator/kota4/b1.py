@@ -53,7 +53,7 @@ RAKU_Q = S('ひとりぐらしはらくですか。', 'Apakah hidup sendiri itu 
 RAKU_EKI = S('えきが近いので、毎日らくです。', 'Stasiunnya dekat, jadi tiap hari terasa ringan.',
              'The station is close, so every day is easy.')
 
-CARD_SHITA = card('V(kamus)ことにしました・ことにしています',
+CARD_SHITA = card('V(kamus)ことにしました、ことにしています',
                   'ことにしました = keputusan yang kamu ambil sendiri. ことにしています = aturan rutin yang kamu pegang sendiri.',
                   'ことにしました means you made the decision yourself: 引っ越すことにしました. Compare つもりです, which is only a plan and not settled yet. ことにしています means a rule you keep for yourself: 六時におきることにしています.',
                   [HIKKOSU, TSUMORI_HIKKOSU, MAIASA])
@@ -248,7 +248,7 @@ MEIWAKU = S('きんじょのめいわくにならないようにしています�
 ZETTAI = S('ぜったいにわすれないでください。', 'Jangan sampai lupa, ya.', "Whatever you do, don't forget.")
 ZETTAI_JIKAN = S('時間はぜったいにまもります。', 'Saya pasti tepat waktu.', "I'll definitely be on time.")
 
-CARD_YS = card('V(kamus/nai)ようにしています・ようにしてください',
+CARD_YS = card('V(kamus/nai)ようにしています、ようにしてください',
                'ようにしています = berusaha membiasakan diri. ようにしてください = minta orang lain berusaha melakukannya.',
                'ようにしています means you make an effort so something becomes a habit: 早くねるようにしています. Unlike ことにしています, which is a fixed rule. ようにしてください asks someone else to make that effort. Remember ように、〜 (so that): わすれないように、メモします.',
                [HAYAKU_NERU, YORU_OTO, WASURENAI])

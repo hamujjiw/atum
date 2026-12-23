@@ -485,7 +485,7 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   await expect(n3.locator('[data-ruby-base]')).toHaveText(['大阪', '京都', '名古屋'])
   await expect(n4.locator('rt').last()).toHaveText('こうべ')
   for (const choice of [n5, n4, n3]) {
-    const separator = choice.getByText('・', { exact: true }).first()
+    const separator = choice.getByText('、', { exact: true }).first()
     await expect(separator).toBeVisible()
     await expect(separator).toHaveAttribute('lang', 'ja')
     await expect(separator.locator('rt')).toHaveCount(0)

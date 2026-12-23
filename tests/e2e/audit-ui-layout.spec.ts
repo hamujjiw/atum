@@ -167,7 +167,7 @@ test('pattern board: renders highlights without raw square brackets for live pat
     .getByRole('radio', { name: 'Pola', exact: true })
     .click()
 
-  for (const title of ['これ・それ・あれ', 'この・その・あの＋N']) {
+  for (const title of ['これ、それ、あれ', 'この、その、あの＋N']) {
     await page.getByRole('button', { name: new RegExp(title.replace('＋', '\\＋')) }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()

@@ -28,7 +28,7 @@ P = Paw(27, text('Bandingkan dua pilihan dan sebut yang paling', 'Compare two op
     'yori': {'title': 'AはBより〜です',
              'reason': text('Untuk membandingkan dua hal: AはBより + kata sifat + です (A lebih ... daripada B).',
                             'To compare two things: AはBより + adjective + です (A is more ... than B).')},
-    'dochira': {'title': 'AとBとどちらが〜ですか・Aのほうが〜です',
+    'dochira': {'title': 'AとBとどちらが〜ですか、Aのほうが〜です',
                 'reason': text('Tanya pilihan terbaik dari dua hal dengan どちらが; jawab dengan Aのほうが〜です.',
                                'Ask which of two is more ... with どちらが; answer with Aのほうが〜です.')},
     'ichiban': {'title': 'Grupのなかで〜がいちばん〜です',
@@ -133,7 +133,7 @@ PAW27 = P.build([
         match('amount-words', GROUPS['amount']),
         match('weight-words', GROUPS['weight']),
     ]),
-    step('two', 'Memilih satu dari dua (どちら・ほう)', 'Choosing one of two (どちら・ほう)', [
+    step('two', 'Memilih satu dari dua (どちら、ほう)', 'Choosing one of two (どちら、ほう)', [
         {'words': [*GROUPS['sense'], 'hou', 'price-n']},
         P.pattern('dochira', 'Tanya dua pilihan: AとBとどちらが〜ですか. Jawab: Aのほうが〜です.',
                   'Ask between two: AとBとどちらが〜ですか. Answer: Aのほうが〜です.', ASK_SEASON, ANS_WINTER),

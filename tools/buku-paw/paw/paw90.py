@@ -45,7 +45,7 @@ BOOK = Book(
         ),
         Pattern(
             'nitsuite-niyoruto',
-            'Nについて・Nによると: "tentang ..." & "menurut ..."',
+            'Nについて、Nによると: "tentang ..." & "menurut ..."',
             'topik + について + 説明します / 質問; sumber + によると、 + ...だそうです',
             examples=[
                 'ごみの分け方について説明します',

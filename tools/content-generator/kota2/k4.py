@@ -232,7 +232,7 @@ unit('k2-u8', 12, 'Supaya', 'So That',
 YOUNI = pattern('youni', 'V(kamus/nai)ように、〜', 'supaya V, ~', 'so that V, ~', 'わすれないように、メモします')
 YOUNI_NARU = pattern('youni-narimashita', 'V(bisa)ようになりました', 'sekarang sudah bisa V', 'have come to be able to V',
                      'かんじがよめるようになりました')
-TAMENI = pattern('tameni', 'V(kamus)ために・Nのために', 'untuk V, demi N', 'in order to V, for N',
+TAMENI = pattern('tameni', 'V(kamus)ために、Nのために', 'untuk V, demi N', 'in order to V, for N',
                  'りょこうのために、おかねをためています')
 spare('ように', YOUNI)
 spare('ために', TAMENI)
@@ -331,7 +331,7 @@ NANNO_TAME = S('何のために、日本語をべんきょうしているんで�
                'What are you studying Japanese for?', [TAMENI])
 HATARAKU_TAME = S('日本ではたらくためです。', 'Untuk bekerja di Jepang.', 'So I can work in Japan.', [TAMENI])
 
-CARD_TAMENI = card('V(kamus)ために・Nのために',
+CARD_TAMENI = card('V(kamus)ために、Nのために',
                    'ために = demi / untuk tujuan yang sengaja diusahakan (dipakai dengan kata kerja yang dikendalikan sendiri).',
                    'ために states a goal you are working towards: 買うために (in order to buy), りょこうのために (for a trip). Unlike ように, ために follows verbs you control yourself.',
                    [RYOKOU_TAMENI, KAU_TAMENI])

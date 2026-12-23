@@ -2489,7 +2489,7 @@ def _rebalance_g10(groups, bootstrap=False):
             if s + 1 >= len(groups):
                 groups.append([])
             groups[s + 1].append(extra_p)
-        # Paw 01 jari 1 sesi 1 mulai dari 0 kata dikenal: butuh 3 kata awal (わたし・がくせい・せんせい) untuk membentuk
+        # Paw 01 jari 1 sesi 1 mulai dari 0 kata dikenal: butuh 3 kata awal (わたし、がくせい、せんせい) untuk membentuk
         # 2 kalimat pembanding dan pilihan ganda 3 opsi bersama kartu pola pertama 〜は〜です.
         cap = 3 if (bootstrap and s == 0) else _group_cap(group)
         # Sebar 4 kanji di S1 jadi 2 + 2 ke S2 kalau S2 masih kosong (N4/N3 jari 3).

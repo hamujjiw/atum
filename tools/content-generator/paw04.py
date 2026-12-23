@@ -65,11 +65,11 @@ AMOUNTS = [
 
 P = Paw(4, text('Hitung barang', 'Count things'),
         [*NUMBERS, *THINGS, *AMOUNTS, *TSU, *COUNTERS, *EXTRA_COUNTERS], [], {
-    'tsu': {'title': 'いくつ・～つ',
+    'tsu': {'title': 'いくつ、～つ',
             'reason': text('Hitung benda dengan bentuk ～つ.', 'Count things with the ～つ forms.')},
-    'counter': {'title': '～まい・～ほん',
+    'counter': {'title': '～まい、～ほん',
                 'reason': text('Pakai まい untuk benda tipis, ほん untuk benda panjang.', 'Use まい for flat things, ほん for long things.')},
-    'people': {'title': 'ひとり・ふたり・～にん',
+    'people': {'title': 'ひとり、ふたり、～にん',
                'reason': text('Hitung orang dengan ひとり, ふたり, atau ～にん.', 'Count people with ひとり, ふたり or ～にん.')},
 }, prev='paw-03')
 L = P.line

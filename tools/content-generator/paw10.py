@@ -42,7 +42,7 @@ WORDS = [
 ]
 
 P = Paw(10, text('Baca hari dan jam', 'Read days and times'), WORDS, [], {
-    'ji': {'title': '～時・～分',
+    'ji': {'title': '～時、～分',
            'reason': text('Angka + じ untuk jam, + ふん untuk menit.', 'Number + じ for the hour, + ふん for minutes.')},
     'when': {'title': '～時にVます',
              'reason': text('Jam pakai に; あした dan こんばん tanpa に.', 'Clock times take に; あした and こんばん take none.')},

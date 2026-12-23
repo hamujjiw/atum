@@ -32,8 +32,8 @@ BOOK = Book(
                 'ここに名前を書いてください',
                 'ちょっと手伝ってください',
             ],
-            body='Kata kerja Grup 1 berubah ke *bentuk て* tergantung suku kata tepat sebelum ます. Akhiran *い・ち・り* '
-                 'menjadi *って* (*まって*, *すわって*, *たって*, *てつだって*); akhiran *み・び・に* menjadi *んで* '
+            body='Kata kerja Grup 1 berubah ke *bentuk て* tergantung suku kata tepat sebelum ます. Akhiran *い、ち、り* '
+                 'menjadi *って* (*まって*, *すわって*, *たって*, *てつだって*); akhiran *み、び、に* menjadi *んで* '
                  '(*よんで*); *き* menjadi *いて* (*かいて*), *ぎ* menjadi *いで* (*いそいで*), dan *し* menjadi *して* '
                  '(*けして*).',
             tips=[

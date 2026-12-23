@@ -121,7 +121,7 @@ export function KanaLevelChoice() {
                       <Fragment key={city.id}>
                         {index > 0 && (
                           <span className={styles.levelCitySeparator} lang="ja" aria-hidden="true">
-                            ・
+                            、
                           </span>
                         )}
                         <CityName city={city} />

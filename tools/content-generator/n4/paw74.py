@@ -1,4 +1,4 @@
-"""Paw 74 (Kota 4 Kobe · Pemetaan tahap 7 · Jalan-jalan Kitano, sifat orang): みたいなN・らしい / に見える / がる・たがる.
+"""Paw 74 (Kota 4 Kobe · Pemetaan tahap 7 · Jalan-jalan Kitano, sifat orang): みたいなN、らしい / に見える / がる、たがる.
 
 Spesifikasi sumber Pemetaan Kobe Paw 66 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
 - 3 pola: `mitaina-rashii` (seperti / khas), `ni-mieru` (kesan yang terlihat, bukan fakta), `garu-tagaru` (perasaan
@@ -32,21 +32,21 @@ def _build():
         [],
         {
             'mitaina-rashii': {
-                'title': 'NみたいなN・Nらしい',
+                'title': 'NみたいなN、Nらしい',
                 'reason': text(
                     'Pakai NみたいなN untuk "seperti N" dan Nらしい untuk "khas N" atau "benar-benar N".',
                     'Use NみたいなN for "like N" and Nらしい for "typical of N".',
                 ),
             },
             'ni-mieru': {
-                'title': 'Nに見える・Aく見える',
+                'title': 'Nに見える、Aく見える',
                 'reason': text(
                     'Pakai 〜に見えます untuk kesan dari yang kamu lihat, bukan fakta tentang orang itu.',
                     'Use 〜に見えます for an impression from what you see, not a fact about the person.',
                 ),
             },
             'garu-tagaru': {
-                'title': 'Aがる・Vたがる',
+                'title': 'Aがる、Vたがる',
                 'reason': text(
                     'Pakai 〜がっています atau 〜たがっています untuk perasaan atau keinginan orang lain yang terlihat.',
                     'Use 〜がっています or 〜たがっています for what someone else visibly feels or wants.',

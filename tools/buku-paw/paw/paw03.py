@@ -4,9 +4,9 @@ BOOK = Book(
     'paw-03',
     series='Fukuoka, Tahap 2: Benda dan angka',
     goals=[
-        'menunjuk benda dengan これ・それ・あれ sesuai letaknya',
+        'menunjuk benda dengan これ、それ、あれ sesuai letaknya',
         'bertanya "ini apa?" dengan 何ですか dan "yang mana?" dengan どれですか',
-        'menyebut "buku ini", "pena itu" dengan この・その・あの',
+        'menyebut "buku ini", "pena itu" dengan この、その、あの',
         'menulis kata benda di kelas dalam kana',
         'membaca dan menulis 4 kanji: 学 生 何 本',
     ],
@@ -26,7 +26,7 @@ BOOK = Book(
     spell=['paper', 'chair', 'dictionary', 'eraser'],
     patterns=[
         Pattern(
-            'kosoa', 'これ・それ・あれ: "ini", "itu", "yang di sana"', 'これ / それ / あれ + は + benda + です',
+            'kosoa', 'これ、それ、あれ: "ini", "itu", "yang di sana"', 'これ / それ / あれ + は + benda + です',
             scene='kosoa',
             examples=['これは本です', 'それはえんぴつです', 'あれはノートです'],
             body='Bahasa Indonesia cuma punya "ini" dan "itu". Bahasa Jepang memecah "itu" jadi dua: *それ* untuk benda '
@@ -42,7 +42,7 @@ BOOK = Book(
             ],
         ),
         Pattern(
-            'ask', '何ですか・どれですか: "apa?" dan "yang mana?"', 'それは何ですか; じしょはどれですか',
+            'ask', '何ですか、どれですか: "apa?" dan "yang mana?"', 'それは何ですか; じしょはどれですか',
             examples=['それは何ですか', 'これはじしょです', '消しゴムはどれですか', 'じしょはどれですか'],
             body='*何* (なん) menanyakan benda yang belum kamu tahu namanya. *どれ* dipakai kalau ada beberapa benda dan kamu '
                  'mau tahu yang mana. Perhatikan jawabannya: yang ditanya pakai それ, yang menjawab pakai これ, karena '
@@ -55,9 +55,9 @@ BOOK = Book(
             ],
         ),
         Pattern(
-            'kono', 'この・その・あの + benda: "buku ini", "pena itu"', 'この / その / あの / どの + benda',
+            'kono', 'この、その、あの + benda: "buku ini", "pena itu"', 'この / その / あの / どの + benda',
             examples=['この本はじしょです', 'そのペンはボールペンです', 'あの人は先生です', 'どの本ですか'],
-            body='Aturan dekat dan jauhnya sama dengan pola A. Bedanya, *この・その・あの・どの tidak bisa berdiri sendiri*: '
+            body='Aturan dekat dan jauhnya sama dengan pola A. Bedanya, *この、その、あの、どの tidak bisa berdiri sendiri*: '
                  'selalu langsung diikuti kata benda. Urutannya kebalikan bahasa Indonesia: "buku *ini*" jadi この本.',
             tips=['✗{このは本です} → これは本です atau この本は…'],
             exercise=[
@@ -107,9 +107,9 @@ BOOK = Book(
         kanji_write(('ほん', '本'), ('がくせい', '学生')),
     ],
     can=[
-        'menunjuk benda dengan これ・それ・あれ dengan tepat',
+        'menunjuk benda dengan これ、それ、あれ dengan tepat',
         'bertanya 何ですか dan どれですか',
-        'memakai この・その・あの sebelum kata benda',
+        'memakai この、その、あの sebelum kata benda',
         'menulis kata benda di kelas dalam kana',
         'membaca dan menulis 学 生 何 本',
     ],

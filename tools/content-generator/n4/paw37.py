@@ -40,14 +40,14 @@ def _build():
         [],
         {
             'ndesu': {
-                'title': '〜んです・Nなんです',
+                'title': '〜んです、Nなんです',
                 'reason': text(
                     'Pakai 〜んです setelah bentuk biasa (なんです setelah benda) untuk jelaskan alasan secara lembut.',
                     'Use 〜んです after plain forms (なんです after nouns) to softly explain a reason.',
                 ),
             },
             'ndesuka': {
-                'title': '〜んですか・どうしたんですか',
+                'title': '〜んですか、どうしたんですか',
                 'reason': text(
                     'Pakai 〜んですか saat melihat sesuatu yang mencolok dan ingin menanyakan keadaan atau alasannya.',
                     'Use 〜んですか when you notice something and want to ask for the situation or reason.',

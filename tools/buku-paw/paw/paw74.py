@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'yotei-da',
-            'V(kamus)よていです・Nの + よていです: jadwal yang sudah direncanakan',
+            'V(kamus)よていです、Nの + よていです: jadwal yang sudah direncanakan',
             'V(kamus) + よていです; kata benda + の + よていです',
             examples=[
                 'しんきょでは毎日じすいする予定です',

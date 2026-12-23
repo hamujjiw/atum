@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'ikou',
-            '〜よう・〜ようと思っています: ajakan santai & menyatakan niat',
+            '〜よう、〜ようと思っています: ajakan santai & menyatakan niat',
             'V(volisional); V(volisional) + と思っています',
             examples=[
                 '明日くらしきへ行こう',

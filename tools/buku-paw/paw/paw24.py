@@ -86,7 +86,7 @@ BOOK = Book(
     },
     culture=[
         (
-            'Empat musim di Jepang (はる・なつ・あき・ふゆ)',
+            'Empat musim di Jepang (はる、なつ、あき、ふゆ)',
             'Obrolan tentang cuaca (*天気*) dan musim (*きせつ*) adalah pembuka percakapan paling umum di Jepang: '
             'はる (semi, hangat), なつ (panas), あき (gugur, sejuk), dan ふゆ (dingin, kadang bersalju).',
         ),

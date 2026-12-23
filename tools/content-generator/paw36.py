@@ -31,10 +31,10 @@ WORDS = [
 ]
 
 P = Paw(36, text('Buat rencana bersyarat dan pamit menuju Okayama', 'Make conditional plans and say farewell before Okayama'), WORDS, [], {
-    'tara-cond': {'title': 'Vたら・いAかったら・なA/Nだったら',
+    'tara-cond': {'title': 'Vたら、いAかったら、なA/Nだったら',
                   'reason': text('Untuk syarat "kalau ..." atau urutan "sesudah ...": bentuk Vた + ら (ついたら), benda/なA + だったら (ひまだったら).',
                                  'For "if ..." or "once ...": Vた-form + ら (ついたら), noun/な-adj + だったら (ひまだったら).')},
-    'temo-conc': {'title': 'Vても・いAくても・なA/Nでも',
+    'temo-conc': {'title': 'Vても、いAくても、なA/Nでも',
                   'reason': text('Untuk "walaupun ...": Vて + も (ふっても), sifat い ganti い jadi くても (たかくても, むずかしくても).',
                                  'For "even if ...": Vて + も (ふっても), い-adj changes い to くても (たかくても, むずかしくても).')},
     'hiroshima-bye': {'title': 'Pamit & janji kota berikut',

@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'dake-no-koto-wa-aru',
             '〜だけのことはある: memang sepadan',
-            'N / V・いA(biasa) / なA(な) + だけのことはある',
+            'N / V、いA(biasa) / なA(な) + だけのことはある',
             examples=['東京は日本の首都だけのことはあります', '渋谷は最先端の町だけのことはあります'],
             body='Pola *〜だけのことはある* mengungkapkan kekaguman bahwa mutu atau hasil sesuatu memang pantas dengan status, ketenaran, atau usaha besarnya. Kamu bisa menerjemahkannya sebagai "memang bukan main" atau "sepadan dengan namanya sebagai ...".',
             tips=[

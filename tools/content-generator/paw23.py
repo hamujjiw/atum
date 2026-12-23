@@ -158,7 +158,7 @@ PAW23 = P.build([
         match('g2-te-words', ['open-te', 'close-te', 'turn-on-te', 'show-te']),
         match('g3-te-words', ['watch-te', 'come-te', 'do-te', 'chotto']),
     ]),
-    step('two', 'Bentuk て Grup 1 (って・んで・いて)', 'Group 1 て-form (って・んで・いて)', [
+    step('two', 'Bentuk て Grup 1 (って、んで、いて)', 'Group 1 て-form (って、んで、いて)', [
         {'words': [*GROUPS['g1-verbs'], 'turn-off-masu', 'sit-masu', 'stand-masu', 'help-masu',
                    'call-masu', 'hurry-masu', *GROUPS['g1-te'], 'read-te']},
         {'carrier': '入'},

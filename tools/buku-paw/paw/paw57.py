@@ -45,7 +45,7 @@ BOOK = Book(
         ),
         Pattern(
             'deshou-kamo',
-            '〜でしょう・〜かもしれません・たしかに: dugaan dan kemungkinan',
+            '〜でしょう、〜かもしれません、たしかに: dugaan dan kemungkinan',
             'bentuk biasa + でしょう (dugaan kuat); bentuk biasa + かもしれません (mungkin)',
             examples=[
                 'もしかしたら雨が降るかもしれません',

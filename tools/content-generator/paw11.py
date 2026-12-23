@@ -44,7 +44,7 @@ WORDS = [
 ]
 
 P = Paw(11, text('Ceritakan rutinitas', 'Tell your routine'), WORDS, [], {
-    'freq': {'title': 'まいにち・よく＋Vます',
+    'freq': {'title': 'まいにち、よく＋Vます',
              'reason': text('まいにち, よく, ときどき, いつも pakai ます.', 'まいにち, よく, ときどき, いつも take ます.')},
     'masen': {'title': 'Vません',
               'reason': text('Tidak melakukan: ます jadi ません.', "Don't do it: ます becomes ません.")},

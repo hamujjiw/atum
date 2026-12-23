@@ -4,7 +4,7 @@ BOOK = Book(
     'paw-28',
     series='Hiroshima, Tahap 2: Kesan dan belajar',
     goals=[
-        'menyatakan pemahaman bahasa atau kata memakai N + が + わかります・わかりません',
+        'menyatakan pemahaman bahasa atau kata memakai N + が + わかります、わかりません',
         'menjelaskan belajar dari dan mengajar seseorang memakai partikel に',
         'menyebut bahasa atau aksara yang dipakai dengan partikel で',
         'membaca dan menulis 4 kanji: 話 語 聞 先',
@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'wakaru',
-            'N + が + わかります・わかりません: mengerti sesuatu',
+            'N + が + わかります、わかりません: mengerti sesuatu',
             'topik + は + N + が + わかります / わかりません',
             examples=[
                 '私は日本語が少し分かります',
@@ -42,7 +42,7 @@ BOOK = Book(
         ),
         Pattern(
             'ni-learn',
-            'N1にN2を + ならいます・おしえます: belajar dari dan mengajar',
+            'N1にN2を + ならいます、おしえます: belajar dari dan mengajar',
             'orang + に + pelajaran + を + ならいます / おしえます',
             examples=[
                 '先生に日本語を習います',
@@ -60,7 +60,7 @@ BOOK = Book(
         ),
         Pattern(
             'de-lang',
-            'Nで + はなします・かきます: bahasa atau aksara yang dipakai',
+            'Nで + はなします、かきます: bahasa atau aksara yang dipakai',
             'bahasa / aksara + で + はなします / かきます',
             examples=[
                 '友だちとえいごで話します',
@@ -118,7 +118,7 @@ BOOK = Book(
         kanji_write(('はなす', '話す'), ('にほんご', '日本語'), ('きく', '聞く'), ('せんせい', '先生')),
     ],
     can=[
-        'menyatakan tingkat pemahaman dengan N + が + わかります・わかりません',
+        'menyatakan tingkat pemahaman dengan N + が + わかります、わかりません',
         'memakai partikel に untuk ならいます dan おしえます',
         'menyebut bahasa atau aksara yang dipakai dengan で',
         'membaca dan menulis kanji 話 語 聞 先',

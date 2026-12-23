@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'te-wa-kanawanai',
             'Vてはかなわない: tak sanggup kalau sampai V',
-            'Vて / いAくて / なA・Nで + はかなわない (sopan: はかないません)',
+            'Vて / いAくて / なA、Nで + はかなわない (sopan: はかないません)',
             examples=['蔵王で毎日雪がふってはかないません', '山の道で熊にあってはかないません'],
             body='Pola *てはかなわない* mengungkapkan rasa *amat repot dan tak tertahankan* bila keadaan V terjadi ("tak sanggup kalau ..."). Sering dipakai untuk cuaca ekstrem atau bahaya.',
             tips=[

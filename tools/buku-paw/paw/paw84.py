@@ -16,7 +16,7 @@ BOOK = Book(
     ],
     vocab=[
         ('Mulai tiba-tiba (〜出す)', ['kyuuni', 'furidashimashita', 'fukidashimashita', 'nakidashimashita', 'yuudachi']),
-        ('Perubahan bertahap (〜てくる・いく)', ['dandan', 'korekara', 'harete-kimashita', 'natte-kimashita', 'natte-ikimasu', 'kuraku', 'atsuku']),
+        ('Perubahan bertahap (〜てくる、いく)', ['dandan', 'korekara', 'harete-kimashita', 'natte-kimashita', 'natte-ikimasu', 'kuraku', 'atsuku']),
     ],
     trace=['kyuuni', 'dandan'],
     spell=['yuudachi', 'korekara', 'kuraku'],

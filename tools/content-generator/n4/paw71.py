@@ -38,7 +38,7 @@ def _build():
         [],
         {
             'baai-wa': {
-                'title': 'Nの場合は・Vる場合は',
+                'title': 'Nの場合は、Vる場合は',
                 'reason': text(
                     'Pakai 〜場合は untuk aturan yang berlaku kalau suatu keadaan terjadi.',
                     'Use 〜場合は for what to do if a situation happens.',
@@ -52,7 +52,7 @@ def _build():
                 ),
             },
             'meireikei': {
-                'title': 'Bentuk perintah (逃げろ・止まれ)',
+                'title': 'Bentuk perintah (逃げろ、止まれ)',
                 'reason': text(
                     'Bentuk perintah muncul di seruan darurat dan rambu. Kenali saja; jangan dipakai untuk minta tolong.',
                     'The command form shows up in emergency shouts and road signs. Learn to recognize it; do not use it to ask for help.',

@@ -673,14 +673,14 @@ def write(root):
     for entry in N5_KANJI:
         carrier = entry['carrier']
         if carrier['jp'] not in known_words:
-            kana = carrier['kana'].split('・')[0]
+            kana = carrier['kana'].split('、')[0]
             glossary.append({**carrier, 'kana': kana, 'romaji': core.romaji_of(kana)})
             known_words.add(carrier['jp'])
     for entry in [*N4_OKAYAMA_KANJI, *N4_KOBE_KANJI, *N3_OSAKA_KANJI, *N3_KYOTO_KANJI, *N3_NAGOYA_KANJI,
                   *N2_SHIZUOKA_KANJI, *N2_YOKOHAMA_KANJI, *N2_TOKYO_KANJI, *N2_SENDAI_KANJI]:
         carrier = entry['carrier']
         if carrier['jp'] not in known_words:
-            kana = carrier['kana'].split('・')[0]
+            kana = carrier['kana'].split('、')[0]
             glossary.append({
                 'jp': carrier['jp'],
                 'kana': kana,

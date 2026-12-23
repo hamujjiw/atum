@@ -53,7 +53,7 @@ def _build():
                 ),
             },
             'soreni-kara': {
-                'title': 'それに・(biasa)から・そうなんだ',
+                'title': 'それに、(biasa)から、そうなんだ',
                 'reason': text(
                     'それに menambah alasan baru; (biasa)から menjelaskan sebab secara santai; そうなんだ adalah tanggapan akrab.',
                     'それに adds another reason; plain-form から states a casual cause; そうなんだ is a friendly reply.',

@@ -35,7 +35,7 @@ unit('k2-u15', 16, 'Bahasa Rendah Hati', 'Humble Speech',
          ('Perkenalan di acara', 'Introductions at an event', 'cerita'),
      ])
 
-KENJOU = pattern('kenjougo', 'まいります・おります・いたします', 'kata kerja rendah hati', 'humble verbs',
+KENJOU = pattern('kenjougo', 'まいります、おります、いたします', 'kata kerja rendah hati', 'humble verbs',
                  'インドネシアからまいりました')
 O_SURU = pattern('o-shimasu', 'お(pangkal V)します', 'saya V-kan (rendah hati)', 'let me V (humble)',
                  'おもちしましょうか')
@@ -65,9 +65,9 @@ ASHITA_MAIRI = S('あしたもういちどまいります。', 'Besok saya datan
 SHITSUREI_ITASHI = S('しつれいいたします。', 'Mohon izin, permisi.', 'Excuse me.')
 DOCHIRA_KARA = S('どちらからいらっしゃいましたか。', 'Anda datang dari mana?', 'Where are you from?')
 
-CARD_KENJOU = card('まいります・おります・いたします',
+CARD_KENJOU = card('まいります、おります、いたします',
                    'Bentuk rendah hati khusus untuk dirimu sendiri: 来ます/行きます → まいります, います → おります, します → いたします, 言います → もうします.',
-                   'To be humble in front of people you respect, use special words for your own actions: 来ます・行きます → まいります, います → おります, します → いたします, 言います (your name) → もうします.',
+                   'To be humble in front of people you respect, use special words for your own actions: 来ます、行きます → まいります, います → おります, します → いたします, 言います (your name) → もうします.',
                    [INDONESHIA_MAIRI, KIMU_MOUSHIMASU])
 
 lesson(
@@ -211,10 +211,10 @@ unit('k2-u16', 16, 'Baru Saja', 'Just Now',
          ('Sampai jumpa', 'Goodbye', 'cerita'),
      ])
 
-TOKORO = pattern('tokoro', 'V(kamus)ところです・Vているところです・Vたところです', 'mau V, sedang V, baru selesai V',
+TOKORO = pattern('tokoro', 'V(kamus)ところです、Vているところです、Vたところです', 'mau V, sedang V, baru selesai V',
                  'about to V, in the middle of V-ing, just V-ed', 'いまでるところです')
 BAKARI = pattern('ta-bakari', 'Vたばかりです', 'baru saja V', 'have just V-ed', 'にほんへきたばかりです')
-AIDANI = pattern('aida-ni', 'V(ている)あいだに・Nのあいだに', 'selama V, sementara V', 'while V-ing, during N',
+AIDANI = pattern('aida-ni', 'V(ている)あいだに、Nのあいだに', 'selama V, sementara V', 'while V-ing, during N',
                  'にほんにいるあいだに')
 spare('ところです', TOKORO)
 spare('ばかりです', BAKARI)
@@ -291,7 +291,7 @@ NETEIRU_AIDA = S('ねているあいだに、雨がふりました。', 'Sementa
 OKAYAMA_IRU_AIDA = S('岡山にいるあいだに、いろいろな人に会いました。', 'Selama di Okayama, saya bertemu banyak orang.',
                      'While I was in Okayama, I met all kinds of people.', [AIDANI])
 
-CARD_AIDANI = card('V(ている)あいだに・Nのあいだに',
+CARD_AIDANI = card('V(ている)あいだに、Nのあいだに',
                    'あいだに = selama/sementara (kejadian berlangsung di dalam rentang waktu itu). Kata benda pakai の.',
                    'あいだに means while or during: 日本にいるあいだに (while I am in Japan). The next action happens inside that span. Nouns take の: なつやすみのあいだに.',
                    [NIHON_IRU_AIDA, NATSUYASUMI_AIDA])

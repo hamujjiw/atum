@@ -48,7 +48,7 @@ BOOK = Book(
         ),
         Pattern(
             'ukemi-meiwaku',
-            'NにNをV(pasif)られました・雨に降られました: pasif merugikan',
+            'NにNをV(pasif)られました、雨に降られました: pasif merugikan',
             'penyebab + に + (bagian / benda + を) + V(pasif)られました',
             examples=[
                 '道で雨に降られました',

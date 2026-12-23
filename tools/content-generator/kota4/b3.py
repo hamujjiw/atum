@@ -54,7 +54,7 @@ NERU_MAE = S('ねるまえに、おふろに入ります。', 'Sebelum tidur, sa
 AME_UCHI = S('雨がふらないうちに、帰りましょう。', 'Ayo pulang sebelum hujan turun.',
              "Let's go home before it starts raining.", [NAI_UCHINI])
 
-CARD_UCHINI = card('(sifat/kamus)うちに・V(nai)うちに',
+CARD_UCHINI = card('(sifat/kamus)うちに、V(nai)うちに',
                    'うちに = selagi keadaannya masih begitu (sebelum berubah). ないうちに = sebelum sesuatu keburu terjadi.',
                    "うちに means while things are still that way, before they change: あたたかいうちに食べてください. The ないうちに form means before something happens: 雨がふらないうちに帰りましょう. Compare まえに, which only gives the order of events: ねるまえに、おふろに入ります.",
                    [ATATAKAI_UCHI, AME_UCHI, NERU_MAE])
@@ -116,7 +116,7 @@ TSUKEPPANASHI = S('エアコンがつけっぱなしです。', 'AC-nya dibiarka
 DENKI_PPANASHI = S('電気をつけっぱなしにしないでください。', 'Tolong jangan biarkan lampu menyala terus.',
                    "Please don't leave the lights on.", [PPANASHI, NAIDE])
 
-CARD_MAMA = card('Vたまま・(pangkal V)っぱなし',
+CARD_MAMA = card('Vたまま、(pangkal V)っぱなし',
                  'たまま = keadaan dibiarkan tetap saat lakukan hal lain. っぱなし = dibiarkan begitu saja (biasanya kurang baik).',
                  "たまま means things stay as they are while you do something else: エアコンをつけたままねてしまいました. Compare てから, where you change things first: エアコンをけしてからねました. っぱなし also means left that way, usually with a sense that it shouldn't be: 電気をつけっぱなしにしないでください.",
                  [EAKON_MAMA, EAKON_KESHITE, DENKI_PPANASHI])
@@ -424,7 +424,7 @@ ISHA_IWARE = S('いしゃに、寝るまえにくすりを飲むように言わ�
                 'The doctor told me to take my medicine before bed.', [YOUNI_IWARE])
 SHINSATSU_NANJI = S('しんさつは何時からですか。', 'Pemeriksaannya mulai jam berapa?', 'What time do examinations start?', [KA])
 
-CARD_ZUNI = card('V(nai)ずに・Vないで',
+CARD_ZUNI = card('V(nai)ずに、Vないで',
                  'ずに (lebih rapi) dan ないで (obrolan) artinya tanpa melakukan V. Beda dengan ないでください (jangan).',
                  "ずに and ないで both mean without: 朝ごはんを食べずに来ました, くすりを飲まないで寝てしまいました. ずに sounds a bit neater, ないで is more common in conversation. Don't confuse them with ないでください, which means don't: ごはんのまえに飲まないでください.",
                  [ASA_ZUNI, KUSURI_NAIDE, NOMANAIDE_KUDASAI])

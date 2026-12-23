@@ -192,7 +192,7 @@ test('a kanji vocabulary prompt without a whole glossary entry keeps its part hi
     for (const item of itemList) {
       if (item.type !== 'kanji') continue
       for (const word of item.words ?? []) {
-        if (word.kana.includes('・')) continue
+        if (word.kana.includes('、')) continue
         const found = pick(word.jp, word.kana, item.jp)
         if (found) return found
       }

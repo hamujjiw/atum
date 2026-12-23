@@ -388,7 +388,7 @@ export const t: Strings = {
       'kata-small': 'sha → シャ',
       'hira-double': 'kitte → きって',
       'kata-double': 'kappu → カップ',
-      'hira-long': 'えい・おう・おお',
+      'hira-long': 'えい、おう、おお',
       'kata-long': 'ko-hi- → コーヒー',
       'kata-loan': 'fe → フェ, thi → ティ, we → ウェ',
     },

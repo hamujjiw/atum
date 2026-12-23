@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'mitaina-rashii',
-            'NみたいなN・Nらしい: "mirip ..." dan "khas ..."',
+            'NみたいなN、Nらしい: "mirip ..." dan "khas ..."',
             'N1 + みたいな + N2 ("N2 yang mirip N1"); N + らしい + N2 ("khas / sangat N")',
             examples=[
                 '北野にはヨーロッパみたいな建物が多いです',

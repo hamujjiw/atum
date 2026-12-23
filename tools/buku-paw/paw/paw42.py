@@ -43,7 +43,7 @@ BOOK = Book(
         ),
         Pattern(
             'ni-naru',
-            'いAくなります・なA/Nになります: perubahan keadaan ("menjadi ...")',
+            'いAくなります、なA/Nになります: perubahan keadaan ("menjadi ...")',
             'sifat い: ganti い → くなります; sifat な / kata benda: + になります',
             examples=[
                 '春はあたたかくなります',

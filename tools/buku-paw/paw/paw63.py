@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'rashii',
-            '(bentuk biasa)らしいです・らしいよ: dugaan dari kabar yang didengar',
+            '(bentuk biasa)らしいです、らしいよ: dugaan dari kabar yang didengar',
             'bentuk biasa (tanpa だ untuk N/なA) + らしいです / らしいよ',
             examples=[
                 'うわさでは、そのラーメン屋は閉店らしいです',
@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'you-mitai',
-            '〜ようです・〜みたいです: "sepertinya" dari tanda langsung',
+            '〜ようです、〜みたいです: "sepertinya" dari tanda langsung',
             'bentuk biasa + ようです (Nの / なAな); bentuk biasa + みたいです (N / なA langsung)',
             examples=[
                 '雲が多いし、風が強いみたいです',

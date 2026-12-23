@@ -4,7 +4,7 @@ BOOK = Book(
     'paw-29',
     series='Hiroshima, Tahap 3: Keahlian dan minta tolong',
     goals=[
-        'menyebut keahlian atau kekurangan memakai N + が + じょうず・へた + です',
+        'menyebut keahlian atau kekurangan memakai N + が + じょうず、へた + です',
         'menyambung dua pernyataan yang kontras dengan 〜ですが、〜',
         'mengenal kosakata pekerjaan, hobi, dan orang di lingkungan sekitar',
         'membaca dan menulis 4 kanji: 校 店 男 女',
@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'jouzu',
-            'N + が + じょうず・へた + です: mahir dan kurang mahir',
+            'N + が + じょうず、へた + です: mahir dan kurang mahir',
             'orang + は + bidang + が + じょうず / へた + です',
             examples=[
                 '友だちは料理が上手です',

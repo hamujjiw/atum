@@ -27,7 +27,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'tsu',
-            'いくつ・〜つ: menghitung benda umum (1–10)',
+            'いくつ、〜つ: menghitung benda umum (1–10)',
             'benda + は + いくつですか; ひとつ〜とお + です',
             examples=['はこはいくつですか', 'はこは三つです', 'コップは二つです', 'はこは四つです'],
             body='Saat menghitung benda umum dari 1 sampai 10 seperti kotak (*はこ*), gelas (*コップ*), atau piring (*さら*), '
