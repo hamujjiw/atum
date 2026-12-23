@@ -36,6 +36,7 @@ type JlptLevel = (typeof LEVELS)[number]
 export function JlptRoute() {
   const navigate = useNavigate()
   const admin = useAdmin()
+  const paid = useLatsolPaid()
   const [level, setLevel] = useState<JlptLevel>('N5')
   const simLevel = isUpcomingLevel(level) ? null : level
   const ready = simLevel !== null && (admin || simulationReleased(simLevel))
@@ -55,7 +56,9 @@ export function JlptRoute() {
           options={LEVELS.map((value) => ({
             value,
             label: value,
-            ...(isUpcomingLevel(value) && { previewDescription: t.city.soon }),
+            ...(isUpcomingLevel(value)
+              ? { previewDescription: t.city.soon }
+              : paid(value) && { previewDescription: t.latsol.paidLevel }),
           }))}
           onChange={setLevel}
         />
@@ -86,7 +89,7 @@ const LATSOL_ICONS: Record<LatsolType, IconName> = {
 /** Latihan soal: set 10 soal per jenis tanpa syarat Paw; levelnya mengikuti kunci paket. */
 function LatsolBlock({ level }: { level: LatsolLevel }) {
   const { go, prompt: guestPrompt } = useGuestGate()
-  const paid = useLatsolPaid(level)
+  const paid = useLatsolPaid()(level)
   return (
     <section className={hub.latsol} aria-labelledby="latsol-title">
       <div className={hub.latsolHead}>

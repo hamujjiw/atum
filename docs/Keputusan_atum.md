@@ -519,7 +519,7 @@ Selain Paw di peta, kunci yang sama berlaku di tempat lain yang memuat isinya. Y
 - Pola: baris yang belum dipelajari tetap tampil bergembok, rinciannya tidak dibuka.
 - Kotoba N3: butuh semua Paw N3 terbuka, jadi satu Paw N3 yang lulus tidak membuka seluruh paketnya. Kata yang sudah dipelajari tetap muncul di Ulangan.
 - Halaman dengar `/dengar/:pawId`: Paw di atas 24 ikut terkunci. Pengunjung tanpa akun diperlakukan seperti tamu.
-- Latihan soal (keputusan pemilik, 23 Desember 2026: semua selain Fukuoka terkunci): tiap level butuh semua Paw level itu terbuka. N5 mencampur Fukuoka dan Hiroshima, jadi terbuka untuk akun lama dan terkunci untuk akun baru. Ubinnya bergembok dan membuka layar terkunci.
+- Latihan soal (keputusan pemilik, 23 Desember 2026: semua selain Fukuoka terkunci): tiap level butuh semua Paw level itu terbuka. N5 mencampur Fukuoka dan Hiroshima, jadi terbuka untuk akun lama dan terkunci untuk akun baru. Pilihan level dan ubinnya bergembok, lalu membuka layar terkunci.
 - PDF Buku Paw (keputusan yang sama): per Paw, sama dengan kunci Paw-nya. Berkas PDF-nya tetap berkas publik di `public/buku/`.
 
 Simulasi JLPT tidak butuh kunci sendiri karena baru terbuka sesudah semua Paw levelnya lulus. Contoh soal simulasi (4 sampai 5 soal) tetap terbuka untuk semua. Ulangan, latihan, dan tantangan kilat hanya memakai materi yang sudah dipelajari, jadi tidak pernah dikunci.

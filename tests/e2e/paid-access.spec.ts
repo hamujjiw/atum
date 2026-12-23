@@ -483,8 +483,10 @@ test.describe('kunci paket', () => {
       for (const path of ['/ulangan?bagian=ujian', '/ujian/jlpt']) {
         await page.goto(path)
         for (const level of ['N5', 'N4', 'N3'] as const) {
-          await page.getByRole('radio', { name: level, exact: true }).first().click()
+          const tab = page.getByRole('radio', { name: level, exact: true }).first()
+          await tab.click()
           const isOpen = (open as readonly string[]).includes(level)
+          await expect(tab.locator('svg'), `${path} ${level}`).toHaveCount(isOpen ? 0 : 1)
           await expect(
             page.getByRole('button', {
               name: isOpen ? 'Kosakata' : 'Kosakata terkunci, butuh Atum Pass',

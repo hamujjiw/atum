@@ -1327,6 +1327,7 @@ export const t = {
     title: 'Latihan soal',
     hubTitle: 'Latihan soal JLPT',
     openTag: 'Terbuka untuk semua',
+    paidLevel: 'Butuh Atum Pass',
     paidAction: (type: string) => `${type} terkunci, butuh Atum Pass`,
     subtitle: '10 soal, tanpa batas waktu',
     soon: (level: string) => `Latihan soal ${level} segera hadir.`,

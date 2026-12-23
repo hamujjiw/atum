@@ -1300,6 +1300,7 @@ export const t: Strings = {
     title: 'Practice sets',
     hubTitle: 'JLPT practice sets',
     openTag: 'Open to everyone',
+    paidLevel: 'Needs Atum Pass',
     paidAction: (type: string) => `${type} is locked, needs Atum Pass`,
     subtitle: '10 questions, untimed',
     soon: (level: string) => `${level} practice sets are coming soon.`,

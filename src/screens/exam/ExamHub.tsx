@@ -50,7 +50,8 @@ export function ExamHub() {
     ? latsolLevel
     : (availableLevels[0] ?? 'N5')
   const latsolUpcoming = isUpcomingLevel(activeLatsolLevel)
-  const latsolPaid = useLatsolPaid(activeLatsolLevel)
+  const paid = useLatsolPaid()
+  const latsolPaid = paid(activeLatsolLevel)
   const levelPills = availableLevels.map((level) => {
     const paws = simulationPawProgress(progress, level)
     const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
@@ -111,7 +112,9 @@ export function ExamHub() {
               options={latsolLevels.map((level) => ({
                 value: level,
                 label: level,
-                ...(isUpcomingLevel(level) && { previewDescription: t.city.soon }),
+                ...(isUpcomingLevel(level)
+                  ? { previewDescription: t.city.soon }
+                  : paid(level) && { previewDescription: t.latsol.paidLevel }),
               }))}
               onChange={setLatsolLevel}
             />
