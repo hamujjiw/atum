@@ -14,6 +14,7 @@ import {
 } from '@/domain/examMode'
 import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
 import { useGuestGate } from '@/hooks/useGuestGate'
+import { usePaidLock } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -33,12 +34,23 @@ const LATSOL_ICONS: Record<LatsolType, IconName> = {
   mendengar: 'headphones',
 }
 
+/** Catatan halus di materi yang masih gratis dan nanti ikut paket (keputusan pemilik, 23 Desember 2026). */
+function PreviewNote({ text }: { text: string }) {
+  return (
+    <p className={styles.preview}>
+      <Icon name="sakura" size={18} />
+      <span>{text}</span>
+    </p>
+  )
+}
+
 /** Isi segmen Ujian di tab Ulangan: Latihan soal JLPT di sorotan utama, diikuti Simulasi JLPT dan latihan ujian tahap. */
 export function ExamHub() {
   const { go, prompt: guestPrompt } = useGuestGate()
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
+  const { preview } = usePaidLock()
   const [now] = useState(() => Date.now())
   const availableLevels = SIM_LEVELS.filter(
     (level) => !isUpcomingLevel(level) && (admin || simulationReleased(level)),
@@ -132,6 +144,9 @@ export function ExamHub() {
               ))}
             </DrillGrid>
           )}
+          {preview && !latsolUpcoming && activeLatsolLevel !== 'N5' && (
+            <PreviewNote text={t.exam.previewNote.latsol(activeLatsolLevel)} />
+          )}
         </section>
       )}
       <section className={styles.card} aria-labelledby="jlpt-title">
@@ -181,11 +196,10 @@ export function ExamHub() {
         <Button block onClick={() => navigate('/ujian/contoh-jft')}>
           {t.exam.sampleStart}
         </Button>
-        {admin && (
-          <Button variant="secondary" block onClick={() => navigate('/ujian/simulasi-jft')}>
-            {t.exam.jftSim.title}
-          </Button>
-        )}
+        <Button variant="secondary" block onClick={() => go('/ujian/simulasi-jft')}>
+          {t.exam.jftSim.title}
+        </Button>
+        {preview && <PreviewNote text={t.exam.previewNote.jft} />}
       </section>
       <section className={styles.card} aria-labelledby="practice-title">
         <div className={styles.row}>

@@ -3,8 +3,8 @@ import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 import simulation from '../../content/simulasi-jft.json' with { type: 'json' }
 
-// Simulasi JFT-Basic (docs/Rancangan_JFT_atum.md bagian 4): 48 soal, satu waktu untuk empat bagian, hanya untuk admin,
-// dan semua layarnya muat tanpa gulir.
+// Simulasi JFT-Basic (docs/Rancangan_JFT_atum.md bagian 4): 48 soal, satu waktu untuk empat bagian, dan
+// semua layarnya muat tanpa gulir.
 const TEXT = {
   id: {
     start: 'Mulai',
@@ -41,9 +41,7 @@ async function fits(page: Page, where: string) {
 async function open(page: Page, lang: string, size: { width: number; height: number }) {
   await page.setViewportSize(size)
   await page.addInitScript((value) => localStorage.setItem('atum:lang', value), lang)
-  const state = accountState('new')
-  state.auth.admin = true
-  await seedAccount(page, state)
+  await seedAccount(page, accountState('new'))
   await page.goto('/ujian/simulasi-jft')
 }
 
@@ -121,11 +119,40 @@ test('simulasi JFT: satu waktu terus jalan antarbagian, dan saat habis ujiannya 
   await expect(page.getByRole('heading', { name: TEXT.id.result })).toBeVisible()
 })
 
-test('simulasi JFT tidak kelihatan dan tidak terbuka untuk akun biasa', async ({ page }) => {
-  await seedAccount(page, accountState('new'))
-  await page.goto('/ujian/simulasi-jft')
-  await expect(page).toHaveURL(/\/ulangan$/)
-  await page.getByRole('radio', { name: 'Ujian' }).click()
-  await expect(page.getByRole('region', { name: 'JFT-Basic' })).toBeVisible()
-  await expect(button(page, 'Simulasi JFT-Basic')).toHaveCount(0)
-})
+for (const lang of ['id', 'en'] as const)
+  test(`simulasi JFT terbuka untuk semua akun, dengan catatan halus soal paket — ${lang}`, async ({
+    page,
+  }) => {
+    const copy = {
+      id: { exam: 'Ujian', sim: 'Simulasi JFT-Basic', note: /lagi gratis, yuk cobain/i },
+      en: { exam: 'Exam', sim: 'JFT-Basic mock test', note: /free for now, try it out/i },
+    }[lang]
+    await page.setViewportSize({ width: 360, height: 640 })
+    await page.addInitScript((value) => localStorage.setItem('atum:lang', value), lang)
+    await seedAccount(page, accountState('new'))
+    await page.goto('/ulangan')
+    await page.getByRole('radio', { name: copy.exam }).click()
+    const jft = page.getByRole('region', { name: 'JFT-Basic' })
+    await expect(jft.getByText(copy.note)).toBeVisible()
+    // Dua kalimat, dua baris: tidak ada kalimat yang terpotong di tengah.
+    const lines = await jft
+      .getByText(copy.note)
+      .evaluate(
+        (node) =>
+          node.getBoundingClientRect().height / parseFloat(getComputedStyle(node).lineHeight),
+      )
+    expect(Math.round(lines)).toBe(2)
+
+    // Latihan soal: N5 tetap gratis jadi tanpa catatan, N4 dan N3 memakai catatan yang sama.
+    const drills = page.locator('section[aria-labelledby="hub-latsol-title"]')
+    await expect(drills.getByText(copy.note)).toHaveCount(0)
+    for (const level of ['N4', 'N3']) {
+      await drills.getByRole('radio', { name: level }).click()
+      await expect(drills.getByText(copy.note)).toContainText(level)
+    }
+    await expectNoHorizontalScroll(page)
+
+    await jft.getByRole('button', { name: copy.sim }).click()
+    await expect(page).toHaveURL(/\/ujian\/simulasi-jft$/)
+    await expect(button(page, TEXT[lang].start)).toBeVisible()
+  })
