@@ -50,15 +50,15 @@ for (const locale of ['id', 'en'] as const) {
     const before = await learned()
     await page.getByRole('button', { name: /^あ/ }).click()
     const dialog = page.getByRole('dialog')
-    await expect(dialog.getByRole('listitem')).toHaveCount(3)
     await expect(
-      dialog.getByRole('button', { name: locale === 'id' ? 'Coba tulis' : 'Try writing it' }),
+      dialog.getByRole('button', { name: locale === 'id' ? 'Coba tulis' : 'Try writing' }),
     ).toBeInViewport()
     await settled(page)
     await page.screenshot({ path: info.outputPath('lembar.png') })
     await dialog
-      .getByRole('button', { name: locale === 'id' ? 'Coba tulis' : 'Try writing it' })
+      .getByRole('button', { name: locale === 'id' ? 'Coba tulis' : 'Try writing' })
       .click()
+    await expect(dialog.getByRole('listitem')).toHaveCount(3)
     await expect(dialog.locator('[data-demo]')).toHaveCount(1)
     await page.waitForTimeout(1100)
     await page.screenshot({ path: info.outputPath('contoh.png') })
@@ -88,6 +88,7 @@ for (const locale of ['id', 'en'] as const) {
 
 test('kana: tombol Menulis mulai dari ingatan tanpa contoh', async ({ page }) => {
   await openKana(page)
+  await page.getByRole('button', { name: 'Latihan', exact: true }).click()
   await page.getByRole('button', { name: 'Menulis', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()

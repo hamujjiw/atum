@@ -8,19 +8,20 @@ export function StrokeSteps({ letter, kind }: { letter: string; kind: 'kana' | '
   const paths = data?.strokes[letter]
   if (!paths) return null
   return (
-    <div className={styles.wrap}>
-      <span className={styles.label}>{t.questions.strokeSteps}</span>
-      <ol className={styles.steps}>
-        {paths.map((_, step) => (
-          <li key={step} aria-label={t.questions.traceStroke(step + 1, paths.length)}>
-            <svg viewBox={data?.viewBox} aria-hidden="true">
-              {paths.slice(0, step + 1).map((d, index) => (
-                <path key={index} d={d} className={index === step ? styles.now : styles.before} />
-              ))}
-            </svg>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol
+      className={styles.steps}
+      data-many={paths.length > 18 ? 'extra' : paths.length > 8 || undefined}
+      aria-label={t.questions.strokeSteps}
+    >
+      {paths.map((_, step) => (
+        <li key={step} aria-label={t.questions.traceStroke(step + 1, paths.length)}>
+          <svg viewBox={data?.viewBox} aria-hidden="true">
+            {paths.slice(0, step + 1).map((d, index) => (
+              <path key={index} d={d} className={index === step ? styles.now : styles.before} />
+            ))}
+          </svg>
+        </li>
+      ))}
+    </ol>
   )
 }

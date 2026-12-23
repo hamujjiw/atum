@@ -467,7 +467,7 @@ test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await linkAccount(page)
   await tab(page, 'Huruf').click()
   await expect(page.getByRole('heading', { name: 'Ayo belajar hiragana!' })).toBeVisible()
-  await button(page, /^Pelajari huruf/).click()
+  await button(page, /^Pelajari/).click()
   await expect(page.getByText('Huruf baru').first()).toBeVisible()
   await playUntil(page, /Huruf baru dipelajari|Nilai sempurna/)
   await summaryNext(page)
@@ -1188,7 +1188,7 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
   await applyPreset(page, /^Tamu setelah sesi pertama/)
   await linkAccount(page)
   await tab(page, 'Huruf').click()
-  await button(page, /^Pelajari huruf/).click()
+  await button(page, /^Pelajari/).click()
   for (let step = 0; step < 40; step += 1) {
     await settled(page)
     if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break
@@ -1219,7 +1219,7 @@ test('kana: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async 
   await applyPreset(page, /^Tamu setelah sesi pertama/)
   await linkAccount(page)
   await tab(page, 'Huruf').click()
-  await button(page, /^Pelajari huruf/).click()
+  await button(page, /^Pelajari/).click()
   for (let step = 0; step < 40; step += 1) {
     await settled(page)
     if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break

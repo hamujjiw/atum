@@ -83,9 +83,15 @@ for (const locale of ['id', 'en'] as const) {
     // Huruf bertitik dan gabungan memakai penjelasan bentuknya sendiri, tanpa gambar.
     await page.getByRole('button', { name: /^が/ }).click()
     await expect(
-      dialog.getByText(locale === 'id' ? 'Urutan goresan' : 'Stroke order'),
+      dialog.getByRole('button', { name: locale === 'id' ? 'Coba tulis' : 'Try writing' }),
     ).toBeVisible()
     await expect(dialog.getByText(label)).toHaveCount(0)
+    await dialog
+      .getByRole('button', { name: locale === 'id' ? 'Coba tulis' : 'Try writing' })
+      .click()
+    await expect(
+      dialog.getByRole('list', { name: locale === 'id' ? 'Urutan goresan' : 'Stroke order' }),
+    ).toBeVisible()
   })
 }
 

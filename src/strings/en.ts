@@ -1979,7 +1979,8 @@ export const t: Strings = {
 
   kana: {
     inTown: 'Seen around town',
-    tryWrite: 'Try writing it',
+    tryWrite: 'Try writing',
+    moreWords: 'More words',
     writeFree: 'Write it without the guide',
     writeGuided: 'Write it with the guide',
     writeRestart: 'Start over',
@@ -2006,8 +2007,10 @@ export const t: Strings = {
     learnedCount: (count: number, total: number) => `${count} of ${total} characters learned`,
     pawProgress: (count: number, total: number) =>
       `${count} of ${total} basic characters to unlock Paw`,
-    pawProgressShort: (count: number, total: number) => `To unlock Paw (${count}/${total})`,
-    learn: 'Learn characters',
+    pawProgressShort: 'Paw progress',
+    learn: 'Learn',
+    drillLetters: 'Recognize',
+    drillKanji: 'Recognize',
     practiceTitle: 'Practice',
     confusableTitle: 'Look-alikes',
     kanjiConfusableTitle: 'Similar kanji',
@@ -2525,7 +2528,6 @@ export const t: Strings = {
       ],
     },
     streak: (days: number) => `${days} days in a row. Keep going!`,
-    kana: (count: number) => `You know ${count} hiragana and katakana. Stay sharp.`,
     reviewGreeting: 'A quick review? I’m here with you.',
     words: (count: number) => `You’ve collected ${formatNumber(count)} words.`,
   },

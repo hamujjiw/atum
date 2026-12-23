@@ -36,6 +36,7 @@ test('terkunci saat belum ada pasangan mirip atau kurang dari 4 butir dipelajari
 
     await page.goto('/kana')
     await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+    await page.getByRole('button', { name: 'Latihan', exact: true }).click()
     await settled(page)
     await expectNoHorizontalScroll(page)
     const kilatKanji = page.getByRole('button', { name: /Kilat 1 menit/ })
@@ -65,6 +66,7 @@ test('kanji mirip dan kilat kanji: soal dari kelompok yang sama, tanpa furigana 
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('button', { name: 'Latihan', exact: true }).click()
 
   const kanjiMirip = page.getByRole('button', { name: 'Kanji mirip', exact: true })
   const kilatKanji = page.getByRole('button', { name: 'Kilat 1 menit', exact: true })
@@ -100,6 +102,7 @@ test('kanji mirip dan kilat kanji: soal dari kelompok yang sama, tanpa furigana 
   // 2. Kilat kanji: layar mulai dan layar soal berjalan serta muat tanpa gulir.
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('button', { name: 'Latihan', exact: true }).click()
   await page.getByRole('button', { name: 'Kilat 1 menit', exact: true }).click()
   await expect(page).toHaveURL(/\/kana\/kilat\/kanji$/)
   await expect(page.getByText('60 detik', { exact: true })).toBeVisible()

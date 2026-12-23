@@ -109,7 +109,7 @@ test.describe('Perbaikan Paw 1 pola, progres bar, banner kuning L05, dan kunci 1
     await seedAccount(page, state)
 
     await page.goto('/kana')
-    await page.getByRole('button', { name: /Pelajari huruf/ }).click()
+    await page.getByRole('button', { name: /^Pelajari/ }).click()
     await expect(
       page.getByText('Buat akun dulu untuk lanjut ke pelajaran berikutnya.'),
     ).toBeVisible()
