@@ -25,13 +25,6 @@ export interface BukuJftChapter {
   listening: { number: number; ask: string; lines: { who: BukuJftSpeaker; kana: string }[] }[]
 }
 
-/** Kelompok bab di daftar: tempat kerja, urusan di luar, dan keseharian. */
-export const BUKU_JFT_PARTS = [
-  { key: 'work', tahap: 1, from: 1, to: 5 },
-  { key: 'out', tahap: 2, from: 6, to: 12 },
-  { key: 'daily', tahap: 5, from: 13, to: 16 },
-] as const
-
 export const isBukuJftId = (id: string | undefined): boolean => /^jft-\d\d$/.test(id ?? '')
 
 /** Dimuat malas (sekitar 180 KB): hanya layar Buku JFT dan halaman dengarnya yang memakainya. */

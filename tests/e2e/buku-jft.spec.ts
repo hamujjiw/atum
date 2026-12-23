@@ -12,10 +12,11 @@ test('daftar 16 bab: tamu bisa mendengar, unduhan perlu akun', async ({ page }) 
   await page.goto('/buku-jft')
   await expect(page.getByRole('heading', { name: 'Buku JFT', exact: true })).toBeVisible()
   await expect(page.getByRole('listitem')).toHaveCount(16)
-  await expect(page.getByRole('button', { name: 'Masuk atau buat akun' })).toBeVisible()
-  await expect(page.getByRole('button', { name: /^Unduh PDF/ })).toHaveCount(0)
   await expectNoHorizontalScroll(page)
-  await page.getByRole('button', { name: 'Dengar audio, Hari pertama kerja' }).click()
+  await page.getByRole('button', { name: 'Unduh PDF, Belanja' }).click()
+  await expect(page).toHaveURL(/\/masuk/)
+  await page.goto('/buku-jft')
+  await page.getByRole('button', { name: 'Dengar, Hari pertama kerja' }).click()
   await expect(page).toHaveURL(/\/dengar\/jft-01$/)
   await expect(page.getByRole('heading', { name: 'Audio Buku JFT bab 1' })).toBeVisible()
   await expectNoHorizontalScroll(page)
@@ -30,7 +31,7 @@ test('pengguna dengan akun mengunduh PDF bertanda namanya', async ({ page }) => 
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Unduh PDF, Belanja' }).click()
   expect((await download).suggestedFilename()).toBe('atum-jft-08.pdf')
-  await expect(page.getByText('Sudah diunduh')).toHaveCount(1)
+  await expect(page.getByRole('button', { name: 'Unduh lagi, Belanja' })).toBeVisible()
 })
 
 test('halaman dengar: semua kata, percakapan berurutan, dan soal tanpa naskah', async ({
@@ -52,7 +53,7 @@ test('halaman dengar: semua kata, percakapan berurutan, dan soal tanpa naskah', 
 })
 
 test('kartu JFT di tab Ujian membuka daftar buku', async ({ page }) => {
-  await seedAccount(page, accountState())
+  await seedAccount(page, accountState('new'))
   await page.goto('/ulangan')
   await page.getByRole('radio', { name: 'Ujian', exact: true }).click()
   await page.getByRole('button', { name: 'Buku JFT' }).click()

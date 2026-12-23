@@ -3,12 +3,7 @@ import { Link, useLocation, useParams } from 'react-router'
 import { useListenOnce } from '@/components/exam/useListenOnce'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { isPaidPath } from '@/domain/access'
-import {
-  BUKU_JFT_PARTS,
-  loadBukuJft,
-  type BukuJftLine,
-  type BukuJftSpeaker,
-} from '@/domain/bukuJft'
+import { loadBukuJft, type BukuJftLine, type BukuJftSpeaker } from '@/domain/bukuJft'
 import type { ListenStep } from '@/domain/examMode'
 import { usePaidLock } from '@/hooks/useAccess'
 import { useAskLock } from '@/hooks/useAskLock'
@@ -118,7 +113,6 @@ export function ListenJftScreen() {
     )
   }
 
-  const part = BUKU_JFT_PARTS.find(({ to }) => chapter.number <= to) ?? BUKU_JFT_PARTS[0]
   const sounds = (line: BukuJftLine, speaker?: BukuJftSpeaker) => (
     <div className={styles.audioButtons}>
       <IconButton
@@ -135,7 +129,7 @@ export function ListenJftScreen() {
   )
 
   return (
-    <div className={styles.screen} data-tahap={part.tahap}>
+    <div className={styles.screen} data-tahap={(chapter.number - 1) % 9}>
       <header className={styles.banner}>
         <div className={styles.bannerInner}>
           <h1 className={styles.title}>{copy.listenTitle(chapter.number)}</h1>
