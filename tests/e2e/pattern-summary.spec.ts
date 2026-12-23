@@ -37,7 +37,9 @@ for (const viewport of [
       .getByRole('radiogroup', { name: 'Ulangan atau ujian' })
       .getByRole('radio', { name: 'Pola', exact: true })
       .click()
-    await expect(page.getByText(/^3 \/ \d+$/)).toBeVisible()
+    await expect(page.getByRole('radio', { name: 'Dipelajari 3', exact: true })).toBeChecked()
+    await expect(page.getByRole('radio', { name: /^Semua \d+$/ })).toBeVisible()
+    await expect(page.getByText('Buat bilang siapa atau apa itu')).toBeVisible()
     await expect(page.getByRole('button', { name: /N1 は N2 です/ })).toBeVisible()
     await expect(page.getByRole('button', { name: /〜ですか/ })).toBeVisible()
 
@@ -46,6 +48,11 @@ for (const viewport of [
     await search.fill('ですか')
     await expect(page.getByRole('button', { name: /〜ですか/ })).toBeVisible()
     await expect(page.getByRole('button', { name: /N1 は N2 です/ })).toHaveCount(0)
+
+    // Cari lewat arti, bukan hanya rumus.
+    await search.fill('bilang siapa')
+    await expect(page.getByRole('button', { name: /N1 は N2 です/ })).toBeVisible()
+    await search.fill('ですか')
 
     // Buka lembar detail pola dan periksa contoh kalimat + tautan ke Paw.
     await page.getByRole('button', { name: /〜ですか/ }).click()

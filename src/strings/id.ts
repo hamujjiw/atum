@@ -1352,7 +1352,9 @@ export const t = {
   patterns: {
     count: (learned: number, total: number) => `${learned} dari ${total} pola dipelajari`,
     searchLabel: 'Cari pola tata bahasa',
-    searchPlaceholder: 'Cari rumus...',
+    searchPlaceholder: 'Cari pola atau arti',
+    searchPlaceholderShort: 'Cari pola',
+    legend: 'N benda, V kerja, A sifat',
     clearSearch: 'Hapus pencarian pola',
     emptyLearned: 'Belum ada pola yang dipelajari di kota ini.',
     emptySearch: 'Tidak ada pola yang cocok.',
@@ -1360,7 +1362,6 @@ export const t = {
     filterLabel: 'Filter pola',
     filterLearned: 'Dipelajari',
     filterAll: 'Semua',
-    pawCount: (count: number) => `${count} pola`,
     examplesTitle: 'Contoh kalimat',
     loadingExamples: 'Memuat contoh...',
     openPaw: (paw: number) => `Buka Paw ${paw}`,

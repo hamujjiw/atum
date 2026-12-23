@@ -199,7 +199,7 @@ Keputusan pemilik 20 Desember 2026 (`docs/Rencana_Kotoba_N3_atum.md`): kekuranga
 
 ### Tab Ulangan
 
-Tab Ulangan: ringkasan jatuh tempo (SRS) dengan satu hitungan dan tombol Mulai ulangan bergaya jelly bawaan. Tanpa hafalan, kartu Ace mengajak menyelesaikan satu pelajaran lewat Mulai belajar. Saat semua hafalan belum jatuh tempo, kartu Semua beres mempertahankan jumlah dan waktu ulangan berikutnya serta tombol Lanjut belajar ke peta. Tombol utama tidak lagi di dalam kartu, tapi bersebelahan dengan tombol Latihan yang membuka Kata lemah, Latihan dengar, Tanpa bantuan, Pasangkan cepat (`/ulangan/sesi?jenis=weak|listen|bare|pairs`), dan Tantangan kilat (`/ulangan/kilat`). Grafik tingkat hafalan menyusul, lalu daftar "Kosakatamu" (dengar, saring, tanda sesuai level). Soal latihan dibuat di `src/domain/practice.ts`.
+Tab Ulangan: ringkasan jatuh tempo (SRS) dengan satu hitungan dan tombol Mulai ulangan bergaya jelly bawaan. Tanpa hafalan, kartu Ace mengajak menyelesaikan satu pelajaran lewat Mulai belajar. Saat semua hafalan belum jatuh tempo, kartu Semua beres mempertahankan jumlah dan waktu ulangan berikutnya serta tombol Lanjut belajar ke peta. Tombol utama tidak lagi di dalam kartu, tapi bersebelahan dengan tombol Latihan yang membuka Kata lemah, Latihan dengar, Tanpa bantuan, Pasangkan cepat (`/ulangan/sesi?jenis=weak|listen|bare|pairs`), dan Tantangan kilat (`/ulangan/kilat`). Grafik tingkat hafalan menyusul, lalu daftar "Kosakatamu" (dengar, saring, tanda sesuai level). Soal latihan dibuat di `src/domain/practice.ts`. Bagian Pola menampilkan kegunaan dulu baru rumus, tanpa bar progres (keputusan pemilik 23 Desember 2026; rincian di Standar Kualitas bagian 5).
 
 ### Tantangan kilat
 

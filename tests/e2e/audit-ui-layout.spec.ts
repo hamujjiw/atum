@@ -443,7 +443,10 @@ test('pattern board: 来ればよかった keeps く reading above 来 across hi
   state.progress.lessons['paw-95:palm'] = done()
   state.demo.admin = true
   await page.addInitScript(() => {
-    localStorage.setItem('atum:prefs', JSON.stringify({ adminAllLearned: false }))
+    localStorage.setItem(
+      'atum:prefs',
+      JSON.stringify({ adminAllLearned: false, shareIntroSeen: true }),
+    )
   })
   await seedAccount(page, state)
   await page.goto('/ulangan')

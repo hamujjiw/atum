@@ -212,15 +212,13 @@ for (const viewport of [
     await expectNoHorizontalScroll(page)
     await expect(page.getByRole('radio', { name: 'N5', exact: true })).toBeChecked()
     await expect(page.getByRole('radio', { name: /Fukuoka/i })).toBeChecked()
-    await expect(page.getByRole('progressbar')).toHaveAccessibleName(
-      `Fukuoka: ${fukPats} dari ${fukPats} pola dipelajari`,
-    )
+    await expect(page.getByText(`${fukPats} dari ${fukPats} pola dipelajari`)).toBeAttached()
     await expect(page.getByText('N1 は N2 です')).toBeVisible()
 
     // Pilih Hiroshima manual di Pola -> tetap Hiroshima (0 pola), lalu kembali ke Fukuoka.
     await page.getByRole('radio', { name: /Hiroshima/i }).click()
     await expect(page.getByRole('radio', { name: /Hiroshima/i })).toBeChecked()
-    await expect(page.getByRole('progressbar')).toHaveAccessibleName(/Hiroshima: 0 dari \d+ pola/)
+    await expect(page.getByRole('radio', { name: 'Dipelajari 0', exact: true })).toBeVisible()
     await page.getByRole('radio', { name: /Fukuoka/i }).click()
     await expect(page.getByText('N1 は N2 です')).toBeVisible()
 
@@ -289,7 +287,7 @@ test('level baru kosong (N4 Okayama baru terbuka): Kata & Pola tetap di N4 dan t
   await settled(page)
   await expect(page.getByRole('radio', { name: 'N4', exact: true })).toBeChecked()
   await expect(page.getByRole('radio', { name: /Okayama/i })).toBeChecked()
-  await expect(page.getByRole('progressbar')).toHaveAccessibleName(/Okayama: 0 dari \d+ pola/)
+  await expect(page.getByRole('radio', { name: 'Dipelajari 0', exact: true })).toBeVisible()
 })
 
 test('tiket Hiroshima tanpa menyelesaikan Fukuoka: tidak memalsukan progres Fukuoka sebelum maupun sesudah muat ulang', async ({
