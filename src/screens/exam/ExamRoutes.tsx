@@ -160,7 +160,7 @@ export function JftSampleRoute() {
 
 /**
  * Simulasi JFT-Basic: 48 soal, satu waktu 60 menit untuk empat bagian, seperti tes aslinya. Hasilnya persen per bagian,
- * tanpa lulus atau gagal dan tanpa tiruan nilai resmi. Belum dijual, jadi hanya untuk admin.
+ * tanpa lulus atau gagal dan tanpa tiruan nilai resmi. Gratis sampai paket dijual.
  */
 export function JftSimulationRoute() {
   const navigate = useNavigate()

@@ -1,11 +1,10 @@
-import { useState, type ReactNode } from 'react'
-import { Button, Icon, IconButton, Modal } from '@/components/ui'
+import { useState } from 'react'
+import { Button, Icon } from '@/components/ui'
 import { announcementTexts } from '@/strings/announcement'
-import { MedallionCat } from './MedallionCat'
 import { ManekiPrice, PassPrices, PlanPerks } from './PlanCards'
+import { SlideModal, type Slide } from './SlideModal'
 import styles from './PlanIntroModal.module.css'
 
-const PAGES = 5
 const NOTE_MAX = 500
 
 /** Pengenalan paket berbayar: terima kasih, yang tetap gratis dan alasannya, Pass, Maneki, lalu penutup dengan masukan dan tombol tertarik. */
@@ -24,16 +23,8 @@ export function PlanIntroModal({
   onNote?: (note: string) => void
   inline?: boolean
 }) {
-  const [page, setPage] = useState(0)
   const [note, setNote] = useState('')
   const p = announcementTexts[locale].plan
-  const last = page === PAGES - 1
-
-  const go = (next: number, from: HTMLElement) => {
-    setPage(next)
-    // Pembaca layar membaca judul halaman yang baru.
-    from.closest('dialog')?.querySelector('h2')?.focus()
-  }
 
   const finish = (then: () => void) => {
     if (note.trim()) onNote?.(note.trim())
@@ -47,7 +38,7 @@ export function PlanIntroModal({
     </p>
   )
 
-  const pages: { title: string; content: ReactNode }[] = [
+  const slides: Slide[] = [
     { title: p.hello.title, content: <p>{p.hello.body}</p> },
     {
       title: p.further.title,
@@ -74,6 +65,7 @@ export function PlanIntroModal({
     },
     {
       title: p.maneki.title,
+      mascot: 'mochi',
       content: (
         <>
           {stillFree}
@@ -84,6 +76,7 @@ export function PlanIntroModal({
     },
     {
       title: p.closing.title,
+      mascot: 'mochi',
       content: (
         <>
           <p>{p.closing.body}</p>
@@ -100,56 +93,23 @@ export function PlanIntroModal({
       ),
     },
   ]
-  const current = pages[page]!
 
   return (
-    <Modal
+    <SlideModal
+      locale={locale}
       open={open}
       inline={inline}
-      // Tanpa onClose: tidak ada tombol X, Esc, atau ketukan di luar; keluarnya hanya di halaman terakhir.
-      className={styles.modal}
-      title={<span lang={locale}>{current.title}</span>}
-      illustration={
-        <MedallionCat
-          size={page === 0 || last ? 'large' : 'medium'}
-          mascot={page >= 3 ? 'mochi' : undefined}
-        />
-      }
+      slides={slides}
       actions={
         <>
-          <span className={styles.dots} role="img" aria-label={p.step(page + 1, PAGES)}>
-            {pages.map((_, index) => (
-              <span key={index} data-on={index === page || undefined} />
-            ))}
-          </span>
-          {last ? (
-            <>
-              <Button block onClick={() => finish(onInterested)}>
-                {p.interested}
-              </Button>
-              <Button block variant="ghost" onClick={() => finish(onClose)}>
-                {p.later}
-              </Button>
-            </>
-          ) : (
-            <Button block onClick={(event) => go(page + 1, event.currentTarget)}>
-              {p.next}
-            </Button>
-          )}
+          <Button block onClick={() => finish(onInterested)}>
+            {p.interested}
+          </Button>
+          <Button block variant="ghost" onClick={() => finish(onClose)}>
+            {p.later}
+          </Button>
         </>
       }
-    >
-      <div className={styles.page} lang={locale}>
-        {page > 0 && (
-          <IconButton
-            icon="chevronLeft"
-            label={p.back}
-            className={styles.back}
-            onClick={(event) => go(page - 1, event.currentTarget)}
-          />
-        )}
-        {current.content}
-      </div>
-    </Modal>
+    />
   )
 }

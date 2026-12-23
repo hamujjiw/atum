@@ -1,0 +1,55 @@
+/* Tinggi tetap supaya tombol Lanjut tidak berpindah antar halaman. */
+.modal {
+  /* Medalion ditarik naik oleh `illustration` di Modal; sisanya jarak dari tepi atas. */
+  padding: calc(var(--space-8) + var(--space-4)) var(--space-4) var(--space-4);
+  min-height: min(520px, calc(100dvh - 2 * var(--space-4)));
+  overflow-wrap: anywhere;
+}
+
+.modal > :last-child {
+  margin-top: auto;
+}
+
+.modal h2,
+.page p {
+  text-wrap: balance;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.back {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-block: var(--space-2) var(--space-1);
+}
+
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+.dots span[data-on] {
+  width: 24px;
+  background: var(--color-primary);
+}
+
+/* 360 x 640: halaman terpanjang tetap muat tanpa gulir. */
+@media (max-height: 650px) {
+  .modal [data-size='medium'] {
+    width: 72px;
+    height: 72px;
+  }
+}

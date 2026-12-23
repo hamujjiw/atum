@@ -57,6 +57,24 @@ const PLAN = {
     noted: 'Got it, we’ll tell you when Maneki opens.',
   },
 }
+const NEWS = {
+  id: {
+    titles: [
+      'Belajar huruf jadi lebih gampang',
+      'Simulasi JFT lagi gratis',
+      'Ada Balap Kucing tiap minggu',
+    ],
+    open: 'Lihat balapan',
+  },
+  en: {
+    titles: [
+      'Learning characters just got easier',
+      'The JFT simulation is free for now',
+      'There’s a Cat Race every week',
+    ],
+    open: 'See the race',
+  },
+}
 const NOTICES = [
   notice('info'),
   notice('event', { cta: { label: both('Lihat event', 'See the event'), path: '/event' } }),
@@ -264,6 +282,51 @@ test.describe('popup pengumuman', () => {
         .poll(() => server.feedbacks.map((row) => row.note))
         .toEqual(['[Paket] Semoga ada diskon pelajar'])
     })
+
+  for (const lang of ['id', 'en'] as const)
+    test(`kabar fitur baru: tiga halaman muat dan tombolnya membuka balapan (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      const server = await signedIn(page, lang)
+      const { titles, open } = NEWS[lang]
+      const { next, back } = PLAN[lang]
+      server.announce(
+        notice('info', { cta: { label: both(open, open), path: '/peringkat?kabar=desember' } }),
+      )
+      await page.goto('/belajar')
+      for (const size of [
+        { width: 360, height: 640 },
+        { width: 375, height: 660 },
+      ]) {
+        await page.setViewportSize(size)
+        for (const [index, title] of titles.entries()) {
+          await expect(popup(page).getByRole('heading', { name: title })).toBeVisible()
+          if (index === 0)
+            await expect(popup(page).locator('svg[viewBox="0 0 109 109"]')).toHaveCount(3)
+          const fits = await popup(page).evaluate(
+            (node) =>
+              node.scrollHeight <= node.clientHeight + 1 &&
+              node.getBoundingClientRect().height <= innerHeight,
+          )
+          expect(fits, `${title} ${size.width}`).toBe(true)
+          await expectNoHorizontalScroll(page)
+          await page.waitForTimeout(300)
+          await page.screenshot({
+            path: testInfo.outputPath(`kabar-${size.width}-${index + 1}-${lang}.png`),
+          })
+          if (index < titles.length - 1)
+            await popup(page).getByRole('button', { name: next }).click()
+        }
+        if (size.width === 360)
+          for (let step = 0; step < titles.length - 1; step++)
+            await popup(page).getByRole('button', { name: back }).click()
+      }
+      await popup(page).getByRole('button', { name: open }).click()
+      await expect(page).toHaveURL(/\/peringkat/)
+      await expect
+        .poll(() => server.announcementsDone)
+        .toEqual([{ p_id: 'umum-info', p_cta: true, p_answer: null }])
+    })
 })
 
 test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu mematikannya', async ({
@@ -305,7 +368,14 @@ test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu me
   await preview.getByRole('button', { name: 'Nanti dulu' }).click()
   await expect(preview).toContainText('Terima kasih ya')
 
+  await page.getByRole('combobox', { name: 'Popup' }).selectOption('kabar')
+  await expect(page.getByLabel('Untuk siapa')).toHaveValue('baca-paket')
+  await expect(preview).toContainText('Belajar huruf jadi lebih gampang')
+  await expect(publish).toBeEnabled()
+  await page.screenshot({ path: testInfo.outputPath('dashboard-kabar.png'), fullPage: true })
+
   await page.getByRole('combobox', { name: 'Popup' }).selectOption('sendiri')
+  await page.getByLabel('Untuk siapa').selectOption('semua')
   await page.getByLabel('Judul Indonesia').fill('Event Oshogatsu mulai')
   await page.getByLabel('Judul Inggris').fill('Oshogatsu is here')
   await page.getByLabel('Isi Indonesia').fill('Kumpulin 10 cap sampai 15 Januari.')

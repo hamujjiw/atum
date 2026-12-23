@@ -6,6 +6,8 @@ import {
   ANNOUNCEMENT_KINDS,
   ANNOUNCEMENT_OPTIONS_MAX,
   ANNOUNCEMENT_TITLE_MAX,
+  NEWS_INTRO_PATH,
+  NEWS_INTRO_TITLE,
   PLAN_INTRO_PATH,
   PLAN_INTRO_TITLE,
   sentenceCount,
@@ -37,6 +39,7 @@ const AUDIENCES: Record<AnnouncementAudience, string> = {
   semua: 'Semua akun',
   kana: 'Masih Kana',
   'lewat-paw-25': 'Lewat Paw 25',
+  'baca-paket': 'Udah baca popup paket',
   akun: 'Akun tertentu',
 }
 const STATUS: Record<AnnouncementRow['status'], string> = {
@@ -56,7 +59,7 @@ const PAGES: { path: string; label: string }[] = [
   { path: '/feed-atum', label: 'Feed Atum' },
   { path: '/profil', label: 'Profil' },
 ]
-/** Judul dan isi untuk Riwayat dan versi aplikasi lama; versi baru menampilkan empat halamannya sendiri. */
+/** Judul dan isi untuk Riwayat dan versi aplikasi lama; versi baru menampilkan halamannya sendiri. */
 const planIntroFields = () => {
   const { id, en } = announcementTexts
   return {
@@ -67,6 +70,20 @@ const planIntroFields = () => {
     bodyEn: en.plan.further.free,
     ctaId: id.plan.interested,
     ctaEn: en.plan.interested,
+  }
+}
+
+const newsIntroFields = () => {
+  const { id, en } = announcementTexts
+  return {
+    kind: 'info' as const,
+    audience: 'baca-paket' as const,
+    titleId: NEWS_INTRO_TITLE.id,
+    titleEn: NEWS_INTRO_TITLE.en,
+    bodyId: id.news.summary,
+    bodyEn: en.news.summary,
+    ctaId: id.news.open,
+    ctaEn: en.news.open,
   }
 }
 
@@ -217,7 +234,8 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
   }
   const missing = problem(f)
   const draft = draftOf(f)
-  const plan = f.ctaPath === PLAN_INTRO_PATH
+  const ready =
+    f.ctaPath === PLAN_INTRO_PATH ? 'paket' : f.ctaPath === NEWS_INTRO_PATH ? 'kabar' : null
 
   const publish = async () => {
     setStatus('saving')
@@ -273,7 +291,7 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
         <label className={form.field}>
           <span>Popup</span>
           <select
-            value={plan ? 'paket' : 'sendiri'}
+            value={ready ?? 'sendiri'}
             onChange={(event) =>
               set({
                 ...blank(),
@@ -283,15 +301,18 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
                 end: f.end,
                 ...(event.target.value === 'paket'
                   ? { ctaPath: PLAN_INTRO_PATH, ...planIntroFields() }
-                  : {}),
+                  : event.target.value === 'kabar'
+                    ? { ctaPath: NEWS_INTRO_PATH, ...newsIntroFields() }
+                    : {}),
               })
             }
           >
             <option value="sendiri">Tulis sendiri</option>
             <option value="paket">Pengenalan paket (5 halaman, teksnya sudah jadi)</option>
+            <option value="kabar">Kabar fitur baru (3 halaman, teksnya sudah jadi)</option>
           </select>
         </label>
-        {!plan && (
+        {!ready && (
           <>
             <label className={form.field}>
               <span>Jenis</span>

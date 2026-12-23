@@ -9,7 +9,13 @@ export const ANNOUNCEMENT_KINDS = [
 ] as const
 export type AnnouncementKind = (typeof ANNOUNCEMENT_KINDS)[number]
 
-export const ANNOUNCEMENT_AUDIENCES = ['semua', 'kana', 'lewat-paw-25', 'akun'] as const
+export const ANNOUNCEMENT_AUDIENCES = [
+  'semua',
+  'kana',
+  'lewat-paw-25',
+  'baca-paket',
+  'akun',
+] as const
 export type AnnouncementAudience = (typeof ANNOUNCEMENT_AUDIENCES)[number]
 
 export const ANNOUNCEMENT_TITLE_MAX = 50
@@ -22,6 +28,15 @@ export const PLAN_INTRO_PATH = '/paket'
 
 /** Judul di Riwayat; juga penanda popup paket di halaman Pengumuman live. */
 export const PLAN_INTRO_TITLE = { id: 'Nanti ada paket berbayar', en: 'Paid plans are coming' }
+
+/**
+ * Tombol dengan tujuan ini menampilkan kabar fitur baru tiga halaman lalu membuka Balap Kucing. Alamatnya tetap rute
+ * yang ada, jadi versi aplikasi lama menampilkannya sebagai pengumuman biasa.
+ */
+export const NEWS_INTRO_PATH = '/peringkat?kabar=desember'
+
+/** Judul di Riwayat dan di versi aplikasi lama. */
+export const NEWS_INTRO_TITLE = { id: 'Ada yang baru di Atum', en: 'What’s new in Atum' }
 
 /** Awalan isian bebas dari popup paket di tabel saran, supaya bisa dipisahkan di Dashboard admin. */
 export const PLAN_NOTE_PREFIX = '[Paket] '

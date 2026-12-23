@@ -1,8 +1,14 @@
 import { Button, Cat, Icon, Modal } from '@/components/ui'
 import type { IconName } from '@/components/ui/Icon'
-import { PLAN_INTRO_PATH, type Announcement, type AnnouncementKind } from '@/domain/announcement'
+import {
+  NEWS_INTRO_PATH,
+  PLAN_INTRO_PATH,
+  type Announcement,
+  type AnnouncementKind,
+} from '@/domain/announcement'
 import { announcementTexts } from '@/strings/announcement'
 import styles from './AnnouncementModal.module.css'
+import { NewsIntroModal } from './NewsIntroModal'
 import { PlanIntroModal } from './PlanIntroModal'
 
 /** Warna dari palet tahap (`data-tahap`), supaya tiap jenis langsung beda tanpa token baru. */
@@ -49,6 +55,16 @@ export function AnnouncementModal({
         onClose={onClose}
         onInterested={onCta}
         onNote={onNote}
+        inline={inline}
+      />
+    )
+  if (cta?.path === NEWS_INTRO_PATH)
+    return (
+      <NewsIntroModal
+        locale={locale}
+        open={open}
+        onClose={onClose}
+        onOpen={onCta}
         inline={inline}
       />
     )
