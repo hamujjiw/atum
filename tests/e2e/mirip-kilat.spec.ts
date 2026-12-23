@@ -3,7 +3,13 @@ import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll, settled } from './helpers.ts'
 import { KANJI_GROUPS } from '../../src/domain/confusable.ts'
 import { pawWordSections } from '../../src/domain/pawWords.ts'
+import items from '../../content/items.json' with { type: 'json' }
 
+const PICTURED = new Set(
+  (Array.isArray(items) ? items : Object.values(items))
+    .filter((item) => 'emoji' in item)
+    .map((item) => item.jp),
+)
 const done = { lvl: 1, due: 0, ok: 1, ng: 0, last: 1 }
 const evidence = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1, sessionsDone: 1 }
 
@@ -466,13 +472,19 @@ test('WordCard: L10 menampilkan emoji Paw, teks panjang tidak menimpa tombol aud
       emojiSeen += 1
       const emojiText = (await front.locator('[class*="wordEmoji"]').textContent())?.trim() ?? ''
       expect(emojiText.length, `soal ${i} L10Emoji tidak boleh kosong`).toBeGreaterThan(0)
+      await expect(front.locator('[class*="wordMeaning"]')).toHaveText(/\S/)
     } else if (heading === 'Apa artinya?') {
       wordSeen += 1
       const jpText = (await front.locator('[class*="wordJp"]').textContent())?.trim() ?? ''
       expect(jpText.length, `soal ${i} L10 word tidak boleh kosong`).toBeGreaterThan(0)
       if (jpText.includes('てつだって')) longSeen = true
-      const jpBox = await front.locator('[class*="wordJp"]').boundingBox()
-      const sayBox = await front.locator('[class*="wordSay"]').boundingBox()
+      // Dibaca dalam satu bingkai: kartu masih bergeser masuk saat soal berganti.
+      const [jpBox, sayBox] = await front.evaluate((card) =>
+        ['wordJp', 'wordSay'].map((name) => {
+          const box = card.querySelector(`[class*="${name}"]`)?.getBoundingClientRect()
+          return box ? { x: box.x, y: box.y, width: box.width, height: box.height } : null
+        }),
+      )
       expect(jpBox && sayBox).toBeTruthy()
       const overlaps =
         jpBox!.x < sayBox!.x + sayBox!.width &&
@@ -516,6 +528,11 @@ test('WordCard: L10 menampilkan emoji Paw, teks panjang tidak menimpa tombol aud
         'bridge-n',
         'seki-seat',
         'shika-only',
+        'desk',
+        'stomach',
+        'ticket-gate',
+        'zabuton',
+        'moufu',
       ].map((k) => [k, emojiOf(k) ?? null]),
       keepEmoji: [
         ['three', emojiOf('three') ?? null],
@@ -530,9 +547,73 @@ test('WordCard: L10 menampilkan emoji Paw, teks panjang tidak menimpa tombol aud
     }
   })
   for (const [key, emoji] of homographCheck.noEmoji) {
-    expect(emoji, `homograf ${key} tidak boleh meminjam emoji`).toBeNull()
+    expect(emoji, `${key} tidak boleh memakai emoji lama yang salah`).toBeNull()
   }
   for (const [key, emoji] of homographCheck.keepEmoji) {
     expect(emoji, `kata asli ${key} harus tetap punya emoji`).toBeTruthy()
   }
 })
+
+for (const lang of ['id', 'en'] as const)
+  test(`soal bergambar menampilkan arti di bawah gambar dan muat tanpa gulir (${lang})`, async ({
+    page,
+  }, testInfo) => {
+    // Kata bergambar dengan arti terpanjang.
+    const words = pawWordSections.flatMap((section) => section.words)
+    const longest = words
+      .filter((word) => PICTURED.has(word.jp))
+      .sort((a, b) => b.meaning[lang].length - a.meaning[lang].length)
+      .slice(0, 4)
+    const state = accountState('new')
+    state.progress.units['f-u1'] = { status: 'completed' }
+    state.srs.words ??= {}
+    for (const word of longest) {
+      state.srs.items[word.id] = { ...done }
+      state.srs.words[word.id] = { ...done }
+    }
+    await seedAccount(page, state)
+    if (lang === 'en') await page.addInitScript(() => localStorage.setItem('atum:lang', 'en'))
+    for (const viewport of [
+      { width: 360, height: 640 },
+      { width: 375, height: 660 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto('/latihan-kata')
+      let seen = 0
+      for (let i = 0; i < 4; i += 1) {
+        const check = page.getByRole('button', {
+          name: lang === 'id' ? 'Periksa' : 'Check',
+          exact: true,
+        })
+        await expect(check).toBeVisible()
+        const front = page
+          .locator('[class*="wordFront"]:not([class*="wordBack"])[aria-hidden="false"]')
+          .first()
+        if (await front.locator('[class*="wordEmoji"]').count()) {
+          seen += 1
+          await settled(page)
+          const meaning = (await front.locator('[class*="wordMeaning"]').textContent())?.trim()
+          expect(longest.map((word) => word.meaning[lang])).toContain(meaning)
+          await expectNoHorizontalScroll(page)
+          expect(
+            await page.evaluate(
+              () => document.documentElement.scrollHeight - document.documentElement.clientHeight,
+            ),
+          ).toBeLessThanOrEqual(1)
+          await expect(check).toBeInViewport({ ratio: 1 })
+          await page.screenshot({
+            path: testInfo.outputPath(`gambar-${lang}-${viewport.width}-${seen}.png`),
+          })
+        }
+        const choices = page
+          .getByRole('group', { name: lang === 'id' ? 'Jawabanmu' : 'Your answer', exact: true })
+          .getByRole('button')
+        await choices.first().click()
+        await check.click()
+        await page
+          .getByRole('button', { name: lang === 'id' ? 'Lanjut' : 'Continue', exact: true })
+          .click()
+      }
+      expect(seen).toBeGreaterThanOrEqual(1)
+    }
+  })
