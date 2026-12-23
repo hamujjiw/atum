@@ -452,7 +452,7 @@ Rekaman: klip dibuat `npm run voice`. `scripts/voice/texts.mjs` mengumpulkan sem
 
 - **Bunyi は/へ** (`tools/voice/ha_he.py`): setiap klip yang katanya berisi は/へ dibandingkan dengan dua rekaman pembanding bersuara sama, versi benar (kata itu ditulis Katakana atau kanji) dan versi salah (は jadi ワ). Klip yang tidak jelas benar dikirim ulang dengan bacaan pengganti di `scripts/voice/ha-he.json` (`kirim`: kanji kalau bunyinya sendiri sudah pasti benar karena nadanya lebih alami, kalau tidak Katakana), lalu didengar lagi sampai lulus (`lulus`: sidik kunci dan teks kirim).
 - **Rekaman basi** (`scripts/voice/check-sound.mjs`): gagal kalau ada klip yang direkam dari teks kirim yang sudah berubah (`recorded.json`) atau klip ber-は/へ yang belum didengar.
-- **Bacaan kanji** (`scripts/check-readings.mjs` dan `tools/voice/bacaan.py`): furigana dan kana semua teks berkanji dibandingkan dengan kamus Jepang; yang sudah cocok dicatat di `scripts/readings-ok.json`. Bacaan salah dibetulkan di `_EXTRA_GLOSS` (`build.py`), pengecualian kamus ditulis di `SAH`.
+- **Bacaan kanji** (`scripts/check-readings.mjs` dan `tools/voice/bacaan.py`): furigana dan kana semua teks berkanji, termasuk naskah Buku JFT, dibandingkan dengan kamus Jepang; yang sudah cocok dicatat di `scripts/readings-ok.json`. Bacaan salah dibetulkan di `_EXTRA_GLOSS` (`build.py`), pengecualian kamus ditulis di `SAH`.
 
 Yang belum bisa diperiksa mesin: nada kata (pitch accent) dan kejelasan bunyi selain は/へ. Urutan setelah teks Jepang berubah: `node scripts/voice/texts.mjs`, `python3 tools/voice/particles.py`, `node scripts/voice/synth.mjs`, `python3 tools/voice/ha_he.py` (ulangi dua yang terakhir sampai "0 salah"), dan `python3 tools/voice/bacaan.py`.
 

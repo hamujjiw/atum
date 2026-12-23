@@ -91,6 +91,18 @@ export async function readingRows() {
     // Kamus, butir kanji, dan papan kota berisi potongan kata, bukan kata utuh.
     if (!/^(glossary|items|signs)/.test(file)) pairs(data, file)
   }
+  // Buku JFT: furigana ditulis di naskahnya sendiri, `{工場|こうじょう}`. Naskah memuat semua yang ada di PDF dan audio.
+  for (const file of readdirSync('tools/buku-jft/bab').filter((name) => name.endsWith('.py'))) {
+    const script = readFileSync(`tools/buku-jft/bab/${file}`, 'utf8')
+    for (const [, value] of script.matchAll(/'([^'\n]*\{[^'\n|{}]+\|[^'\n]*)'/g))
+      for (const part of value.split(/\\n|(?<=[。？！])/)) {
+        const line = part.replace(/[【】\s]/g, '')
+        const read = (group) => line.replace(/\{([^|{}]+)\|([^|{}]+)\}/g, group)
+        const [text, kana] = [read('$1'), read('$2')]
+        if (KANJI.test(text) && text.length > 1 && !/[A-Za-z〜~|（）()]/.test(text))
+          rows.set(`${text}|${kana}`, { text, at: `buku-jft/${file}`, spoken: kana, shown: kana })
+      }
+  }
   return [...rows.values()]
 }
 
