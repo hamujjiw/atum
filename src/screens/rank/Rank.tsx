@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { BottomSheet, Button, Cat, Icon } from '@/components/ui'
 import { KobanIcon } from '@/components/app/KobanIcon'
@@ -217,6 +217,9 @@ function PrizeSheet() {
   )
 }
 
+// Papan terakhir di sesi ini, tampil dulu selagi yang terbaru dimuat.
+let lastBoard: { uid: string | undefined; board: RankBoard } | null = null
+
 export function Rank() {
   const { auth, user, progress } = useAppState()
   const navigate = useNavigate()
@@ -231,7 +234,15 @@ export function Rank() {
   const [saved, setSaved] = useState<{ uid: string | undefined; board: RankBoard } | null>(null)
   const [sheet, setSheet] = useState<'rewards' | 'name' | null>(null)
   const [leaveFailed, setLeaveFailed] = useState(false)
-  const board = saved && saved.uid === auth.uid ? saved.board : loaded.data
+  const fresh = saved && saved.uid === auth.uid ? saved.board : loaded.data
+  useEffect(() => {
+    if (fresh) lastBoard = { uid: auth.uid, board: fresh }
+  }, [fresh, auth.uid])
+  const board =
+    fresh ??
+    (!guest && loaded.status === 'loading' && lastBoard?.uid === auth.uid
+      ? (lastBoard?.board ?? null)
+      : null)
   const put = (next: RankBoard) => {
     setSaved({ uid: auth.uid, board: next })
     setSheet(null)

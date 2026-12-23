@@ -75,7 +75,8 @@ function ReviewPanel() {
   const { go, prompt: guestPrompt } = useGuestGate()
   const srs = useActiveSrs(true)
   const dict = useSrsDictionary(srs.items)
-  const { due, now } = useStats()
+  const { due, dueReady, now } = useStats()
+  const hasDue = due.length > 0 || !dueReady
   const items = inCourse(srs.items, dict)
   const all = Object.values(items)
   const weakCount = all.filter((item) => item.lvl <= 2).length
@@ -112,9 +113,11 @@ function ReviewPanel() {
             {t.review.startLearning}
           </Button>
         </section>
-      ) : due.length > 0 ? (
-        <section className={styles.summary} aria-label={t.review.readyNow}>
-          <span className={styles.summaryCount}>{t.review.count(due.length)}</span>
+      ) : hasDue ? (
+        <section className={styles.summary} aria-label={t.review.readyNow} aria-busy={!dueReady}>
+          <span className={styles.summaryCount} data-pending={!dueReady || undefined}>
+            {t.review.count(due.length)}
+          </span>
           <span className={page.small}>{t.review.dueMeta(weakCount)}</span>
         </section>
       ) : (
@@ -139,7 +142,7 @@ function ReviewPanel() {
         <PracticeModes
           now={now}
           main={
-            due.length > 0 ? (
+            hasDue ? (
               <Button block onClick={() => go('/ulangan/sesi')}>
                 {t.review.start}
               </Button>

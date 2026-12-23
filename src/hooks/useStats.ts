@@ -14,7 +14,7 @@ export function useStats() {
   const srs = useActiveSrs()
   const dict = useSrsDictionary(srs.items)
   const now = useNow()
-  const due = useDueReview(srs.items, srs.taught, now)
+  const { due, ready: dueReady } = useDueReview(srs.items, srs.taught, now)
   return useMemo(() => {
     const today = localDate(now)
     const stats = user?.stats
@@ -36,8 +36,9 @@ export function useStats() {
       goal,
       goalDone: user?.history[today]?.lessons ?? 0,
       due,
+      dueReady,
       mastered: Object.values(items).filter((item) => item.lvl >= MASTERED_LEVEL).length,
       now,
     }
-  }, [user, srs.items, dict, now, due])
+  }, [user, srs.items, dict, now, due, dueReady])
 }
