@@ -832,6 +832,32 @@ test('profil: kucing bisa dielus', async ({ page }) => {
   await expect(page.getByText('Sayang kamu!').first()).toBeVisible()
 })
 
+test('profil: kucing bisa dielus dengan menggeser, hatinya tidak tertutup gelembung', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await tab(page, 'Profil').click()
+  const box = (await page.getByRole('button', { name: /Ketuk untuk mengelus/ }).boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height * 0.5]
+  await page.mouse.move(x - 40, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 40, y, { steps: 6 })
+  const heart = page.locator('[class*="heart"]').first()
+  await expect(heart).toBeAttached()
+  await expect(page.getByText('Ayo semangat!').first()).toBeVisible()
+  const bubble = (await page.locator('[class*="bubble_"]').first().boundingBox())!
+  expect((await heart.boundingBox())!.y).toBeGreaterThanOrEqual(bubble.y + bubble.height - 4)
+  // Lepas jari setelah menggeser tidak dihitung sebagai ketukan tambahan.
+  await page.mouse.up()
+  await expect(page.getByText('Ayo semangat!').first()).toBeVisible()
+  for (let turn = 0; turn < 4; turn += 1) {
+    await page.mouse.down()
+    await page.mouse.move(x + (turn % 2 ? 40 : -40), y, { steps: 6 })
+    await page.mouse.up()
+  }
+  await expect(page.getByText('Sayang kamu!').first()).toBeVisible()
+})
+
 test('kenalan: cerita singkat lalu adopsi kucing', async ({ page }) => {
   await freshStart(page)
   await button(page, 'Mulai belajar').click()

@@ -139,7 +139,11 @@
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  touch-action: manipulation;
+  /* Geser mendatar untuk mengelus, geser tegak tetap menggulir halaman. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -158,8 +162,9 @@
 
 .heart {
   position: absolute;
-  top: 18%;
-  left: calc(50% - 11px + var(--x));
+  /* Naik dari pipi dan berhenti di bawah gelembung sapaan, supaya tidak tertutup. */
+  top: 46%;
+  left: calc(50% - 14px + var(--x));
   color: var(--color-streak);
   pointer-events: none;
   animation: heart-up 900ms var(--ease-out) forwards;
@@ -738,7 +743,7 @@
 
   100% {
     opacity: 0;
-    transform: translate(var(--x), -64px) scale(0.9);
+    transform: translate(calc(var(--x) * 0.2), -64px) scale(0.9);
   }
 }
 

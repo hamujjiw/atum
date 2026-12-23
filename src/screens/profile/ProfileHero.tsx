@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { Cat, Icon, IconButton, Jp } from '@/components/ui'
 import type { CatExpression, CatMood } from '@/domain/mascot'
@@ -20,6 +20,8 @@ const COMBO_MS = 1500
 const REACTION_MS = 1600
 const LOVE_MS = 2600
 const CYCLE_MS = 5000
+/** Jarak jari bergeser di atas kucing yang dihitung satu elusan. */
+const STROKE_PX = 70
 
 const PET_EXPRESSIONS: readonly CatExpression[] = ['happy', 'wink', 'smug', 'laugh', 'shy']
 
@@ -76,6 +78,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
   const [cycle, setCycle] = useState(0)
   const combo = useRef({ count: 0, last: 0 })
   const reset = useRef(0)
+  const stroke = useRef({ x: 0, moved: 0, down: false, petted: false })
 
   useEffect(() => () => window.clearTimeout(reset.current), [])
 
@@ -113,7 +116,9 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
             expression: PET_EXPRESSIONS[taps % PET_EXPRESSIONS.length] ?? 'happy',
           },
     )
-    const burst = love ? [-64, -32, 0, 32, 64] : [Math.round(Math.random() * 48 - 24)]
+    const burst = love
+      ? [-92, -58, 0, 58, 92]
+      : [(taps % 2 ? 1 : -1) * Math.round(56 + Math.random() * 28)]
     setHearts((list) => [
       ...list.slice(-6),
       ...burst.map((x, index) => ({ id: taps * 10 + index, x })),
@@ -126,6 +131,25 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
       },
       love ? LOVE_MS : REACTION_MS,
     )
+  }
+
+  const strokeStart = (event: PointerEvent) => {
+    stroke.current = { x: event.clientX, moved: 0, down: true, petted: false }
+  }
+
+  const strokeMove = (event: PointerEvent) => {
+    const now = stroke.current
+    if (!now.down) return
+    now.moved += Math.abs(event.clientX - now.x)
+    now.x = event.clientX
+    if (now.moved < STROKE_PX) return
+    now.moved = 0
+    now.petted = true
+    pet()
+  }
+
+  const strokeEnd = () => {
+    stroke.current.down = false
   }
 
   return (
@@ -165,7 +189,15 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
         type="button"
         className={styles.petCat}
         aria-label={t.profile.pet(catLabel)}
-        onClick={pet}
+        onPointerDown={strokeStart}
+        onPointerMove={strokeMove}
+        onPointerUp={strokeEnd}
+        onPointerCancel={strokeEnd}
+        onPointerLeave={strokeEnd}
+        onClick={() => {
+          if (!stroke.current.petted) pet()
+          stroke.current.petted = false
+        }}
       >
         <span key={taps} className={cx(styles.catWrap, taps > 0 && styles.squish)}>
           <Cat mood={mood} expression={expression} size={CAT_SIZE} label="" />
@@ -177,7 +209,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
             style={{ '--x': `${heart.x}px` } as CSSProperties}
             aria-hidden="true"
           >
-            <Icon name="heart" size={22} />
+            <Icon name="heart" size={28} />
           </span>
         ))}
       </button>
