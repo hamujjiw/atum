@@ -137,7 +137,7 @@ export interface TypeQuestion extends QuestionBase {
 
 /**
  * Kartu kata di tab Kata: muka depan emoji dan kata berfurigana, muka belakang arti dan romaji. `face` menentukan
- * yang tampil di depan: keduanya (kata baru), kata saja (pilih arti), atau emoji saja (pilih kata Jepang).
+ * yang tampil di depan: keduanya (kata baru), kata saja (pilih arti), atau emoji dengan artinya (pilih kata Jepang).
  */
 export interface ChoiceQuestionL10 extends QuestionBase {
   type: 'L10'
