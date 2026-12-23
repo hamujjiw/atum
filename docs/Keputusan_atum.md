@@ -394,7 +394,7 @@ Di halaman `/feed-atum` saja (bukan di Profil), tampil kartu ringkas pelacak tar
 
 ### Kepala profil hidup
 
-Kepala profil hidup (`ProfileHero`): latar musim setinggi 316 px memudar ke halaman tanpa garis batas, kucingmu 236 px (dibesarkan dari 128 px, keputusan pemilik 23 Desember 2026; urutan kartu di bawahnya tetap) berdiri di tepi bawahnya, dan ikon Lemari serta Pengaturan di kanan atas; kata dan huruf yang sudah dipelajari melayang, sapaan sesuai waktu (pagi, siang, malam, tidur) bergantian dengan ajakan mengelus, dan kucing bisa diketuk untuk dielus (senang, hati melayang, 5 ketukan cepat = bersorak). Malam hari kucing tidur.
+Kepala profil hidup (`ProfileHero`): latar musim setinggi 316 px memudar ke halaman tanpa garis batas, kucingmu 236 px (dibesarkan dari 128 px, keputusan pemilik 23 Desember 2026; urutan kartu di bawahnya tetap) berdiri di tepi bawahnya, dan ikon Lemari serta Pengaturan di kanan atas; kata dan huruf yang sudah dipelajari melayang, sapaan sesuai waktu (pagi, siang, malam, tidur) bergantian dengan ajakan mengelus, dan kucing bisa diketuk untuk dielus (senang, hati melayang, 5 ketukan cepat = bersorak). Malam hari kucing tidur. Mengelus bisa dengan ketukan atau dengan menggeser jari mendatar di atas kucing (tiap 70 px satu elusan, geser tegak tetap menggulir); hatinya naik dari pipi dan berhenti di bawah gelembung sapaan supaya tidak tertutup (laporan pemilik 23 Desember 2026).
 
 ### Grafik
 
