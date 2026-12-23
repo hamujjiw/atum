@@ -490,6 +490,7 @@ export const t: Strings = {
     L07: 'Type it in hiragana',
     L07Kana: 'Turn into hiragana',
     L07StartsWith: 'Starts with',
+    L07Polite: 'Write the polite form',
     L07Kata: 'Turn into katakana',
     L07Listen: 'Listen, then type',
     L09: 'Fill in the blank',

@@ -3,9 +3,10 @@
 import { Mp3Encoder } from '@breezystack/lamejs'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { midMarks, particleReading, sentInKatakana } from './shared.mjs'
+import { midMarks, sentFingerprint, sentInKatakana } from './shared.mjs'
 
-const PARTICLES_DONE = 'scripts/voice/particles-done.json'
+// Sidik (kunci dan teks kirim) semua klip di paket: klip lama hanya dipakai lagi kalau teks kirimnya masih sama.
+const RECORDED = 'scripts/voice/recorded.json'
 
 export const RATE = 24000
 const KBPS = 40
@@ -72,7 +73,7 @@ export function writePacks(texts, clipHash, speaker) {
   const status = {}
   const paused = []
   const katakana = []
-  const withParticles = []
+  const recorded = []
   for (const entry of texts) {
     const hash = clipHash(entry)
     if (!existsSync(join(CACHE, `${hash}.mp3`))) {
@@ -99,7 +100,7 @@ export function writePacks(texts, clipHash, speaker) {
     clips[entry.key] = [id, pack.size, data.length]
     if (midMarks(entry).length) paused.push(entry.key)
     if (sentInKatakana(entry)) katakana.push(entry.key)
-    if (particleReading(entry)) withParticles.push(entry.key)
+    recorded.push(sentFingerprint(entry))
     pack.chunks.push(data)
     pack.size += data.length
   }
@@ -113,8 +114,7 @@ export function writePacks(texts, clipHash, speaker) {
     join(OUT, 'index.json'),
     `${JSON.stringify({ speaker, clips, paused, katakana })}\n`,
   )
-  // Daftar klip yang sudah direkam dengan partikel わ/え, di luar index.json supaya aplikasi tidak ikut mengunduhnya.
-  writeFileSync(PARTICLES_DONE, `${JSON.stringify(withParticles.sort(), null, 0)}\n`)
+  writeFileSync(RECORDED, `${JSON.stringify(recorded.sort(), null, 0).replaceAll(',', ',\n')}\n`)
   writeFileSync(join(CACHE, 'periksa.txt'), `${notes.join('\n')}\n`)
   console.log(
     `${texts.length} klip → ${OUT}/voice-*.bin (${Object.entries(status)
@@ -134,25 +134,15 @@ export function fillCacheFromPacks(texts, clipHash) {
   mkdirSync(CACHE, { recursive: true })
   const indexPath = join(OUT, 'index.json')
   if (!existsSync(indexPath)) return 0
-  const { clips, paused = [], katakana = [] } = JSON.parse(readFileSync(indexPath, 'utf8'))
-  const withPauses = new Set(paused)
-  const inKatakana = new Set(katakana)
-  const inParticles = new Set(
-    existsSync(PARTICLES_DONE) ? JSON.parse(readFileSync(PARTICLES_DONE, 'utf8')) : [],
-  )
+  const { clips } = JSON.parse(readFileSync(indexPath, 'utf8'))
+  const recorded = new Set(existsSync(RECORDED) ? JSON.parse(readFileSync(RECORDED, 'utf8')) : [])
   const packs = new Map()
   let taken = 0
   for (const entry of texts) {
     const target = join(CACHE, `${clipHash(entry)}.mp3`)
     const at = clips[entry.key]
     if (!at || existsSync(target)) continue
-    // Klip bertanda baca di tengah hanya cocok kalau paketnya dibuat dengan jeda eksplisit (daftar `paused`).
-    if (midMarks(entry).length && !withPauses.has(entry.key)) continue
-    // Klip kata は/へ yang direkam dari hiragana terbaca "wa"/"e" (atau partikelnya terbaca "ha"); hanya salin
-    // yang sudah direkam dari Katakana.
-    if (sentInKatakana(entry) && !inKatakana.has(entry.key)) continue
-    // Klip berpartikel は/へ yang direkam sebelum partikelnya dikirim sebagai わ/え dibuat ulang.
-    if (particleReading(entry) && !inParticles.has(entry.key)) continue
+    if (!recorded.has(sentFingerprint(entry))) continue
     const [pack, offset, length] = at
     if (!packs.has(pack)) {
       const path = join(OUT, `voice-${pack}.bin`)

@@ -510,6 +510,7 @@ export const t = {
     L07: 'Ketik dalam hiragana',
     L07Kana: 'Ubah ke hiragana',
     L07StartsWith: 'Diawali',
+    L07Polite: 'Tulis bentuk sopannya',
     L07Kata: 'Ubah ke katakana',
     L07Listen: 'Dengar, lalu ketik',
     L09: 'Isi bagian yang kosong',

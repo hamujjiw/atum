@@ -126,8 +126,11 @@ export interface OrderQuestion extends QuestionBase {
 
 export interface TypeQuestion extends QuestionBase {
   type: 'L07'
-  /** `startsWith`: awal bacaan kana, membedakan kata yang artinya sama dengan kata lain. */
-  prompt: { id: string; hint?: string; startsWith?: string }
+  /**
+   * `startsWith`: awal bacaan kana, membedakan kata yang artinya sama dengan kata lain. `polite`: yang diminta
+   * bentuk sopan, karena artinya saja juga cocok untuk bentuk santainya (行かなかった).
+   */
+  prompt: { id: string; hint?: string; startsWith?: string; polite?: boolean }
   speakerLine?: string
   audioText?: string
   accept: string[]
