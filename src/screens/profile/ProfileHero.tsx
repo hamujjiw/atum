@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router'
 import { Cat, Icon, IconButton, Jp } from '@/components/ui'
 import type { CatExpression, CatMood } from '@/domain/mascot'
 import { dayPart } from '@/domain/dates'
+import type { SetId } from '@/domain/costume'
 import type { SrsItem } from '@/domain/srs'
-import { useMascot } from '@/hooks/useMascot'
+import { useMascot, useWear } from '@/hooks/useMascot'
 import { useJapanSeason } from '@/hooks/useJapanSeason'
 import { cx } from '@/lib/cx'
 import { itemsById } from '@/services/local/contentService'
@@ -46,13 +47,24 @@ interface ProfileHeroProps {
   srs: Record<string, SrsItem>
 }
 
+const CAT_SIZE = 236
 /** Jarak kepala dari tepi bawah pita, untuk menaruh gelembung sapaan. */
-const CAT_SIZE = 128
-const CAT_HEAD = 97
+const CAT_HEAD = 190
+/** Kostum bertopi tinggi: gelembungnya naik supaya topinya tidak tertutup. */
+const TALL_HEAD = 212
+const TALL_SETS: ReadonlySet<SetId> = new Set([
+  'bento',
+  'penyihir',
+  'astronot',
+  'samurai',
+  'kitsune',
+])
 
 export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
   const season = useJapanSeason()
   const reactions = t.profile.reactions[useMascot()]
+  const wear = useWear()
+  const head = wear && TALL_SETS.has(wear) ? TALL_HEAD : CAT_HEAD
   const navigate = useNavigate()
   const [taps, setTaps] = useState(0)
   const [reaction, setReaction] = useState<{
@@ -117,7 +129,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
   }
 
   return (
-    <div className={styles.band} style={{ '--cat-head': `${CAT_HEAD}px` } as CSSProperties}>
+    <div className={styles.band} style={{ '--cat-head': `${head}px` } as CSSProperties}>
       <div className={styles.backdrop} aria-hidden="true">
         <SeasonalBackdrop variant="profile" />
       </div>

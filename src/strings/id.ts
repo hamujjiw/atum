@@ -791,6 +791,7 @@ export const t = {
 
   activities: {
     title: 'Kafe & cerita',
+    short: 'Cerita',
     cafe: 'Kafe',
     chats: 'Obrolan',
     stories: 'Cerita',
@@ -844,6 +845,7 @@ export const t = {
   },
   chat: {
     homeEntry: (name: string) => `Ngobrol sama ${name}`,
+    homeShort: 'Ngobrol',
     title: (name: string) => `Ngobrol dengan ${name}`,
     close: 'Keluar dari obrolan',
     musicOn: 'Nyalakan musik',
@@ -1023,6 +1025,7 @@ export const t = {
   },
 
   home: {
+    shortcuts: 'Pintasan',
     dailyGoalAria: (done: number, goal: number) =>
       `Target hari ini: ${done} dari ${goal} pelajaran`,
     reviewEmpty: 'Ulangan beres',

@@ -651,7 +651,7 @@ export const t: Strings = {
   city: {
     sign: (kanji: string, name: string, level?: string) =>
       `${name} station sign (${kanji})${level ? `, ${level}` : ''}`,
-    change: 'Change city',
+    change: 'Cities',
     pickerTitle: 'Cities',
     levelPickerTitle: 'JLPT level',
     number: (n: number, total: number) => `City ${n} of ${total}`,
@@ -765,6 +765,7 @@ export const t: Strings = {
 
   activities: {
     title: 'Café & stories',
+    short: 'Stories',
     cafe: 'Café',
     chats: 'Chats',
     stories: 'Stories',
@@ -818,6 +819,7 @@ export const t: Strings = {
   },
   chat: {
     homeEntry: (name: string) => `Chat with ${name}`,
+    homeShort: 'Chat',
     title: (name: string) => `Chat with ${name}`,
     close: 'Leave the chat',
     musicOn: 'Turn music on',
@@ -990,6 +992,7 @@ export const t: Strings = {
   },
 
   home: {
+    shortcuts: 'Shortcuts',
     dailyGoalAria: (done: number, goal: number) => `Today's goal: ${done} of ${goal} lessons`,
     reviewEmpty: 'Reviews done',
     streakLabel: (days: number) => `${days}-day streak`,
