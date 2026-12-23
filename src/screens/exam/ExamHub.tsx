@@ -166,6 +166,22 @@ export function ExamHub() {
           {t.exam.jlptOpen}
         </Button>
       </section>
+      <section className={styles.card} aria-labelledby="jft-title">
+        <div className={styles.row}>
+          <span className={styles.latsolIcon} aria-hidden="true">
+            <Icon name="briefcase" size={22} />
+          </span>
+          <div className={styles.grow}>
+            <h2 id="jft-title" className={styles.cardTitle}>
+              {t.exam.jftTitle}
+            </h2>
+            <p className={styles.meta}>{t.exam.jftMeta}</p>
+          </div>
+        </div>
+        <Button block onClick={() => navigate('/ujian/contoh-jft')}>
+          {t.exam.sampleStart}
+        </Button>
+      </section>
       <section className={styles.card} aria-labelledby="practice-title">
         <div className={styles.row}>
           <Icon name="review" size={26} className={styles.icon} />

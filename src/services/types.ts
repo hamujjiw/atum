@@ -16,7 +16,7 @@ import type { ChatScript } from '@/domain/chat'
 import type { LetterScript } from '@/domain/letters'
 import type { KanaGroupId, KanaQuestion } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
-import type { SimulationContent, SimulationLevel } from '@/domain/examMode'
+import type { JftSample, SimulationContent, SimulationLevel } from '@/domain/examMode'
 import type { LatsolContent, LatsolLevel, LatsolType } from '@/domain/latsol'
 import type { ExamAttempt } from '@/domain/progressModel'
 import type { MascotId } from '@/domain/mascot'
@@ -565,6 +565,8 @@ export interface ContentService {
   getExam(examId: string): Promise<ExamContent | null>
   /** Soal simulasi JLPT dan contoh soalnya (mode ujian); bawaannya N5. */
   getSimulation(level?: SimulationLevel): Promise<SimulationContent>
+  /** Contoh soal JFT-Basic, dengan pertanyaan dan penjelasan dalam bahasa antarmuka. */
+  getJftSample(): Promise<JftSample>
   /** Bank Latihan soal JLPT satu level, per jenis soal. */
   getLatsol(level?: LatsolLevel): Promise<LatsolContent>
   /** Urutan goresan: kana (bawaan) atau kanji, dimuat terpisah. */

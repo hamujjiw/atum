@@ -28,8 +28,22 @@ export type ExamKind =
   | 'dengarArti'
   | 'bacaArti'
   | 'ketik'
-/** Bagian simulasi N5, atau fase ujian tahap dan kota (dengar, baca, tulis; Rancangan Ujian bagian 7). */
-export type ExamSectionId = 'kosakata' | 'tatabahasa' | 'mendengar' | 'dengar' | 'baca' | 'tulis'
+  | 'artiKata'
+  | 'kanjiPas'
+  | 'ungkapan'
+  | 'obrolan'
+  | 'layanan'
+  | 'pengumuman'
+  | 'pesan'
+/**
+ * Bagian simulasi JLPT, fase ujian tahap dan kota (dengar, baca, tulis; Rancangan Ujian bagian 7), atau bagian
+ * JFT-Basic (kosakata, percakapan, mendengar, membaca; docs/Rancangan_JFT_atum.md).
+ */
+export type ExamSectionId =
+  'kosakata' | 'tatabahasa' | 'mendengar' | 'dengar' | 'baca' | 'tulis' | 'percakapan' | 'membaca'
+
+/** Adegan kucing untuk soal bergambar. */
+export type ExamPicture = 'tidur'
 
 export interface ExamQuestion {
   id: string
@@ -50,10 +64,15 @@ export interface ExamQuestion {
   spoken?: boolean
   /** Pilihan dalam bahasa antarmuka (arti kalimat), bukan bahasa Jepang. */
   native?: boolean
-  /** Soal ketik: perintahnya (bahasa antarmuka), penilai jawaban, dan contoh jawaban untuk Lihat soal. */
+  /** Perintah khusus soal ini (bahasa antarmuka), menggantikan perintah jenis soalnya. */
   ask?: string
+  /** Soal ketik: penilai jawaban dan contoh jawaban untuk Lihat soal. */
   check?: (value: string) => boolean
   model?: string
+  /** Gambar di atas pilihan (soal arti kata). */
+  picture?: ExamPicture
+  /** Penjelasan singkat di Lihat soal (bahasa antarmuka). */
+  why?: string
   /** Butir SRS yang diuji soal ini. */
   items?: string[]
   /** Soal Paw asal (ujian kota dan tahap), untuk layar perayaan kota yang memakai bukti per keterampilan. */
@@ -75,7 +94,18 @@ export interface ExamSection {
   /** null: tanpa waktu (contoh soal). */
   minutes: number | null
   questions: ExamQuestion[]
+  /** Rekaman diputar lewat tombol, paling banyak sekian kali. Kosong: diputar otomatis sekali. */
+  plays?: number
 }
+
+/** Contoh soal JFT-Basic: satu soal per jenis soal resmi, sudah dalam bahasa antarmuka. */
+export interface JftSample {
+  id: string
+  sections: { id: ExamSectionId; questions: ExamQuestion[] }[]
+}
+
+/** Di JFT-Basic tiap rekaman bisa didengar paling banyak dua kali. */
+export const JFT_PLAYS = 2
 
 export interface SectionRun {
   answers: ExamAnswer[]

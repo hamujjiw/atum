@@ -31,6 +31,7 @@ import core  # noqa: E402
 from kana_stage import FAMILIAR_LOANWORDS, MAX_MORA, WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
 import kartu_pola  # noqa: E402
+import jft  # noqa: E402
 import n2exam  # noqa: E402
 import n3exam  # noqa: E402
 import n4exam  # noqa: E402
@@ -889,6 +890,7 @@ def write(root):
     n4exam.write(root)
     n3exam.write(root)
     n2exam.write(root)
+    jft.write(root)
     # Paket Kotoba N3 tematik (Tab Kata + SRS, lazy) ditulis sebelum latsol agar Latsol N3 dapat memakainya.
     kotoba_n3.write(root, core.EN)
     # Latihan soal JLPT N5, N4, N3, dan N2: bank soal per jenis, penjelasan Inggrisnya masuk kamus di bawah.

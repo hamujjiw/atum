@@ -30,7 +30,8 @@ export function classifyVoicePack(pack) {
   if ((base >= 35 && base <= 50) || (base >= 161 && base <= 168)) return 'okayama'
   if ((base >= 51 && base <= 66) || (base >= 171 && base <= 194)) return 'kobe'
   if (base >= 100 && base <= 149) return 'exams'
-  if (base === 150 || base === 151 || base === 154 || base === 156) return 'simulasi'
+  if (base === 150 || base === 151 || base === 154 || base === 156 || base === 158)
+    return 'simulasi'
   if (base === 152 || base === 153 || base === 155 || base === 157) return 'latsol'
   if (base >= 200 && base <= 299) return 'focus'
   if (base >= 350 && base <= 399) return 'kotoba-n3'
