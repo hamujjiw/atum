@@ -36,3 +36,7 @@ Pratinjau A4 (1240 × 1754 px) tersimpan di cabang bukti `bukti/gemini-buku-paw-
 1. Apakah gaya visual, ukuran kotak latihan tulis, dan susunan contoh halaman 1 Paw 1 sudah cocok untuk dijadikan templat Paw 1–9?
 2. Apakah jumlah halaman per Paw cukup **2 halaman A4** (ringkas, hemat kertas cetak) atau ingin **3 halaman** (lebih banyak kotak latihan tulis)?
 3. Apakah Buku Paw hanya berbahasa Indonesia dulu untuk kuartal 1, atau perlu juga versi bahasa Inggris?
+
+## Cetak ulang 24 Desember 2026
+
+168 PDF dicetak ulang dengan maskot 2.5D (gambar `tools/buku-jft/kucing/`), dan kucing sampulnya sama dengan yang tampil di rak aplikasi (`COVER_CATS` di `tools/buku-paw/bukukit.py` mengikuti `PAW_CATS`). Kata pendek di tabel kosakata tidak dipotong antarbaris, tabelnya boleh mulai di bawah Pemanasan, dan kana di luar penanda teks Jepang tetap memakai `--font-jp`. Penutup buku mengajak mengerjakan Paw-nya di aplikasi, karena "Cek hasil belajar" masih khusus admin.
