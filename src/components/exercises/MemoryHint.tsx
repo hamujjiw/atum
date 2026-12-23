@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
-import { memoryOf, useOpenedLetterData, type Memory } from '@/hooks/useMemory'
+import { memoryOf, useMemory, useOpenedLetterData, type Memory } from '@/hooks/useMemory'
 import { cx } from '@/lib/cx'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
