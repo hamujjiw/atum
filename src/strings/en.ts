@@ -476,7 +476,7 @@ export const t: Strings = {
     L02Word: 'Listen, then pick the word',
     L03: 'What does it mean?',
     L04: 'Pick the right translation',
-    kanaPick: 'Pick the right character',
+    kanaPick: 'Which character makes this sound?',
     L04Picture: (meaning: string) => `Which one means “${meaning}”?`,
     kanjiMeaning: 'What does this kanji mean?',
     kanjiPick: 'Pick the kanji',
