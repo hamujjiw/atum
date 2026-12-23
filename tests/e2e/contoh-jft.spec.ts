@@ -70,7 +70,13 @@ for (const lang of ['id', 'en'] as const)
           await fits(page, question.kind)
           await page
             .getByRole('group')
-            .getByRole('button', { name: question.choices[question.answer]!, exact: true })
+            .getByRole('button', {
+              name:
+                'labels' in question && question.labels
+                  ? question.labels[question.answer]![lang]
+                  : question.choices[question.answer]!,
+              exact: true,
+            })
             .click()
           await fits(page, `${question.kind} terjawab`)
           const last = index === section.questions.length - 1

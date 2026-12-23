@@ -62,6 +62,8 @@ export interface ExamQuestion {
   audio?: { who: MascotId | 'guide' | 'me'; jp: string }[]
   /** Pilihan diucapkan kucingmu dan tampil sebagai nomor, bukan teks. */
   spoken?: boolean
+  /** Pilihan bergambar: `choices` berisi emoji, dan ini keterangannya dalam bahasa antarmuka. */
+  labels?: string[]
   /** Pilihan dalam bahasa antarmuka (arti kalimat), bukan bahasa Jepang. */
   native?: boolean
   /** Perintah khusus soal ini (bahasa antarmuka), menggantikan perintah jenis soalnya. */

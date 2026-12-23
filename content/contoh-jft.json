@@ -9,7 +9,7 @@
           "kind": "artiKata",
           "text": "",
           "picture": "tidur",
-          "choices": ["たべて います", "ねて います", "よんで います", "まって います"],
+          "choices": ["まって います", "ねて います", "よんで います"],
           "answer": 1,
           "paws": [34],
           "why": {
@@ -21,8 +21,8 @@
           "id": "jft-contoh-02",
           "kind": "konteks",
           "text": "仕事に（　）ときは、電話して ください。",
-          "choices": ["むかえる", "えらぶ", "おくれる", "てつだう"],
-          "answer": 2,
+          "choices": ["えらぶ", "おくれる", "むかえる"],
+          "answer": 1,
           "paws": [78],
           "why": {
             "id": "仕事に おくれる artinya \"telat kerja\". Kata lainnya memakai を, bukan に.",
@@ -34,7 +34,7 @@
           "kind": "baca",
           "text": "すみません、出口は どこですか。",
           "mark": "出口",
-          "choices": ["だしぐち", "でくち", "でぐち", "いりぐち"],
+          "choices": ["いりぐち", "でくち", "でぐち"],
           "answer": 2,
           "paws": [10],
           "why": {
@@ -46,8 +46,8 @@
           "id": "jft-contoh-04",
           "kind": "kanjiPas",
           "text": "ごはんの 前に、手を（　）ください。",
-          "choices": ["送って", "洗って", "待って", "飲んで"],
-          "answer": 1,
+          "choices": ["送って", "飲んで", "洗って"],
+          "answer": 2,
           "paws": [14, 42],
           "why": {
             "id": "手を 洗って ください artinya \"tolong cuci tangan\". 洗 itu kanji untuk mencuci.",
@@ -63,9 +63,13 @@
           "id": "jft-contoh-05",
           "kind": "pilih",
           "text": "",
-          "passage": "Ａ：ドアが あきません。\nＢ：この ボタンを（　）、あきますよ。",
-          "choices": ["おしながら", "おすために", "おすと", "おすのに"],
-          "answer": 2,
+          "passage": "エース：ドアが あきません。\nミコ：この ボタンを（　）、あきますよ。",
+          "ask": {
+            "id": "Ace dan Miko di depan pintu. Pilih yang masuk ke kurung.",
+            "en": "Ace and Miko are at a door. Choose what fits the brackets."
+          },
+          "choices": ["おすために", "おすと", "おしながら", "おすのに"],
+          "answer": 1,
           "paws": [45],
           "why": {
             "id": "Kata kerja + と: kalau ditekan, pintunya pasti terbuka. Cocok untuk cara kerja mesin.",
@@ -76,8 +80,12 @@
           "id": "jft-contoh-06",
           "kind": "ungkapan",
           "text": "",
-          "passage": "Ａ：かぜを ひいて、ねつが あります。\nＢ：（　）。ゆっくり 休んで ください。",
-          "choices": ["おかげさまで", "おだいじに", "いらっしゃいませ", "おじゃまします"],
+          "passage": "エース：かぜを ひいて、ねつが あります。\nミコ：（　）。ゆっくり 休んで ください。",
+          "ask": {
+            "id": "Ace izin pulang ke Miko. Pilih ungkapan yang pas.",
+            "en": "Ace asks Miko to leave early. Choose the best expression."
+          },
+          "choices": ["おかげさまで", "おだいじに", "おじゃまします"],
           "answer": 1,
           "paws": [27],
           "why": {
@@ -95,8 +103,8 @@
           "kind": "obrolan",
           "text": "",
           "ask": {
-            "id": "Miko ngapain hari Minggu?",
-            "en": "What is Miko doing on Sunday?"
+            "id": "Mochi mengajak Miko pergi. Miko ngapain hari Minggu?",
+            "en": "Mochi invites Miko out. What is Miko doing on Sunday?"
           },
           "audio": [
             {
@@ -112,13 +120,22 @@
               "jp": "そうですか。じゃあ、らいしゅう いきましょう。"
             }
           ],
-          "choices": [
-            "家で ゆっくり 休む",
-            "ひっこしを てつだう",
-            "友だちと 出かける",
-            "つりに 行く"
+          "choices": ["🎣", "🛋️", "📦"],
+          "labels": [
+            {
+              "id": "mancing",
+              "en": "go fishing"
+            },
+            {
+              "id": "santai di rumah",
+              "en": "rest at home"
+            },
+            {
+              "id": "bantu pindahan",
+              "en": "help with a move"
+            }
           ],
-          "answer": 1,
+          "answer": 2,
           "paws": [65, 71],
           "why": {
             "id": "Miko bilang ともだちの ひっこしを てつだう, jadi ajakan mancingnya ditolak.",
@@ -130,8 +147,8 @@
           "kind": "layanan",
           "text": "",
           "ask": {
-            "id": "Ace akhirnya beli yang mana?",
-            "en": "Which one does Ace buy in the end?"
+            "id": "Ace beli kemeja di toko. Ace beli warna apa?",
+            "en": "Ace is buying a shirt. Which color does Ace buy?"
           },
           "audio": [
             {
@@ -147,13 +164,22 @@
               "jp": "じゃあ、あおを おねがいします。"
             }
           ],
-          "choices": [
-            "あおい 小さい シャツ",
-            "白い 大きい シャツ",
-            "あおい 大きい シャツ",
-            "くろい 大きい シャツ"
+          "choices": ["⚪", "🔵", "⚫"],
+          "labels": [
+            {
+              "id": "putih",
+              "en": "white"
+            },
+            {
+              "id": "biru",
+              "en": "blue"
+            },
+            {
+              "id": "hitam",
+              "en": "black"
+            }
           ],
-          "answer": 2,
+          "answer": 1,
           "paws": [59, 78],
           "why": {
             "id": "Ukuran besarnya cuma ada putih dan biru （しろと あおしか ありません）, lalu Ace pilih biru.",
@@ -186,7 +212,21 @@
               "jp": "ごごは みせの なかで にもつを ならべて ください。"
             }
           ],
-          "choices": ["早く 帰る", "にもつを 送る", "にもつを ならべる", "そとを そうじする"],
+          "choices": ["🧹", "🚚", "📦"],
+          "labels": [
+            {
+              "id": "bersih-bersih",
+              "en": "clean"
+            },
+            {
+              "id": "kirim barang",
+              "en": "send goods"
+            },
+            {
+              "id": "menata barang",
+              "en": "arrange goods"
+            }
+          ],
           "answer": 2,
           "paws": [53, 62],
           "why": {
@@ -205,11 +245,11 @@
           "text": "",
           "passage": "店長から エースさんへ\nあしたは 五時からです。\n四時まで かいぎが あります。\nこれを 読んだら、電話して ください。",
           "ask": {
-            "id": "Habis baca ini, Ace harus apa dulu?",
-            "en": "What should Ace do first?"
+            "id": "Ada pesan buat Ace. Ace harus apa dulu?",
+            "en": "Ace got a message. What should Ace do first?"
           },
-          "choices": ["かいぎに 出る", "四時まで 待つ", "店長に 電話する", "五時に 店へ 行く"],
-          "answer": 2,
+          "choices": ["五時に 店へ 行く", "店長に 電話する", "四時まで 待つ"],
+          "answer": 1,
           "paws": [15, 48],
           "why": {
             "id": "これを 読んだら、電話して ください: habis baca pesannya, telepon dulu.",
@@ -225,7 +265,7 @@
             "id": "Kamu mau buang botol kaca. Kapan?",
             "en": "You want to throw away glass bottles. When?"
           },
-          "choices": ["金曜日の 夜", "月曜日の 朝", "金曜日の 朝", "木曜日の 夜"],
+          "choices": ["金曜日の 夜", "木曜日の 朝", "金曜日の 朝"],
           "answer": 2,
           "paws": [39, 74, 75],
           "why": {

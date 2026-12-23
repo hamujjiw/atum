@@ -133,6 +133,9 @@ const PICTURE_MOODS = {
   tidur: { mood: 'sleep', expression: 'sleep' },
 } as const satisfies Record<ExamPicture, { mood: CatMood; expression: CatExpression }>
 
+const choiceText = (question: ExamQuestion, index: number) =>
+  question.labels ? `${question.choices[index]} ${question.labels[index]}` : question.choices[index]
+
 /** Isi rekaman di Lihat soal: tiap giliran bicara satu blok dengan nama pembicaranya. */
 function Transcript({ audio }: { audio: NonNullable<ExamQuestion['audio']> }) {
   return (
@@ -689,9 +692,11 @@ export function ExamMode({
         <div
           className={cx(
             styles.choices,
-            question.spoken
-              ? styles.spoken
-              : question.choices.every((choice) => [...choice].length <= SHORT_CHOICE) &&
+            question.labels
+              ? cx(styles.spoken, styles.pictured)
+              : question.spoken
+                ? styles.spoken
+                : question.choices.every((choice) => [...choice].length <= SHORT_CHOICE) &&
                   styles.grid,
           )}
           role="group"
@@ -701,18 +706,29 @@ export function ExamMode({
             <ChoiceButton
               key={`${question.id}-${index}`}
               align="center"
-              lang={question.spoken || question.native ? undefined : 'ja'}
+              lang={question.spoken || question.native || question.labels ? undefined : 'ja'}
               className={cx(
                 styles.choice,
-                !question.spoken && choiceClass(choice),
+                !question.spoken && !question.labels && choiceClass(choice),
                 playing?.choice === index && styles.playing,
               )}
-              style={question.spoken ? undefined : choiceStyle}
+              style={question.spoken || question.labels ? undefined : choiceStyle}
               aria-label={question.spoken ? t.exam.spokenChoice(index + 1) : undefined}
               state={chosen === index ? 'selected' : 'idle'}
               onClick={() => answer(index)}
             >
-              {question.spoken ? index + 1 : choice}
+              {question.labels ? (
+                <>
+                  <span className={styles.pictureEmoji} aria-hidden="true">
+                    {choice}
+                  </span>
+                  <span className={styles.pictureLabel}>{question.labels[index]}</span>
+                </>
+              ) : question.spoken ? (
+                index + 1
+              ) : (
+                choice
+              )}
               {playing?.choice === index && (
                 <Icon name="volume" size={18} className={styles.playingIcon} />
               )}
@@ -1002,16 +1018,16 @@ export function ExamMode({
                       {chosen === null ? (
                         t.exam.skippedAnswer
                       ) : (
-                        <span lang={item.native ? undefined : 'ja'}>
-                          {typeof chosen === 'string' ? chosen : item.choices[chosen]}
+                        <span lang={item.native || item.labels ? undefined : 'ja'}>
+                          {typeof chosen === 'string' ? chosen : choiceText(item, chosen)}
                         </span>
                       )}
                     </p>
                     {!right && (
                       <p className={styles.meta}>
                         {t.exam.correctAnswer}:{' '}
-                        <span lang={item.native ? undefined : 'ja'}>
-                          {item.check ? (item.model ?? '…') : item.choices[item.answer]}
+                        <span lang={item.native || item.labels ? undefined : 'ja'}>
+                          {item.check ? (item.model ?? '…') : choiceText(item, item.answer)}
                         </span>
                       </p>
                     )}

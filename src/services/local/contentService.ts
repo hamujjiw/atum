@@ -464,6 +464,7 @@ export const contentService: ContentService = {
           ...question,
           ask: local('ask' in question ? question.ask : undefined),
           why: local(question.why),
+          labels: 'labels' in question ? question.labels?.map((label) => local(label)!) : undefined,
         })),
       })),
     } as JftSample
