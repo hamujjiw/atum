@@ -2002,6 +2002,9 @@ class Builder:
             if not is_word:
                 base = {**base, **choice_trains(others[:2])}
             if kind in ('L03', 'L02'):
+                # 十 sendirian dibaca じゅう (angka 10), jadi kata とお (sepuluh buah) ditanyakan dalam kana.
+                if is_word and (item['jp'], jp) == ('とお', '十'):
+                    jp = item['jp']
                 return {**base, 'jp': jp, 'choices': [meaning, *[o['meaning'] for o in others[:2]]], 'answer': 0}
             if kind == 'L02j':
                 return {**base, 'type': 'L02', 'jp': jp, 'choices': [jp, *[shown(o, pool) if is_word else o['jp']
@@ -2489,7 +2492,7 @@ def _rebalance_g10(groups, bootstrap=False):
             if s + 1 >= len(groups):
                 groups.append([])
             groups[s + 1].append(extra_p)
-        # Paw 01 jari 1 sesi 1 mulai dari 0 kata dikenal: butuh 3 kata awal (わたし・がくせい・せんせい) untuk membentuk
+        # Paw 01 jari 1 sesi 1 mulai dari 0 kata dikenal: butuh 3 kata awal (わたし、がくせい、せんせい) untuk membentuk
         # 2 kalimat pembanding dan pilihan ganda 3 opsi bersama kartu pola pertama 〜は〜です.
         cap = 3 if (bootstrap and s == 0) else _group_cap(group)
         # Sebar 4 kanji di S1 jadi 2 + 2 ke S2 kalau S2 masih kosong (N4/N3 jari 3).

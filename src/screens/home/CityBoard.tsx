@@ -768,17 +768,15 @@ export function StationSign({
   )
 }
 
-/** Kepala peta Belajar: papan stasiun kota yang sedang dibuka dan tombol ganti kota. */
+/** Kepala peta Belajar: papan stasiun dan progres kota yang sedang dibuka. */
 export function CityHeader({
   city,
   index,
   total,
-  onChange,
 }: {
   city: CityView
   index: number
   total: number
-  onChange: () => void
 }) {
   const [arriving] = useState(() => lastMapCity !== city.meta.id)
   useEffect(() => {
@@ -788,15 +786,9 @@ export function CityHeader({
   return (
     <header className={styles.header} data-arriving={arriving || undefined} data-tour="city">
       <StationSign city={city.meta} />
-      <div className={styles.headerRow}>
-        <span className={styles.headerSub}>
-          {t.city.number(index + 1, total)}, {t.city.paws(city.unitsDone, city.unitsTotal)}
-        </span>
-        <button type="button" className={styles.change} onClick={onChange}>
-          <Icon name="map" size={18} strokeWidth={2.2} />
-          {t.city.change}
-        </button>
-      </div>
+      <span className={styles.headerSub}>
+        {t.city.number(index + 1, total)}, {t.city.paws(city.unitsDone, city.unitsTotal)}
+      </span>
     </header>
   )
 }

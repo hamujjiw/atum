@@ -42,5 +42,30 @@ def write_index(root):
     return len(paws)
 
 
+PAW01_USES = {
+    'identity': {'id': 'Buat bilang siapa atau apa itu', 'en': 'To say who or what something is'},
+    'deny': {'id': 'Buat bilang “bukan …”', 'en': 'To say “is not …”'},
+}
+
+
+def write_pattern_uses(root):
+    """Kegunaan tiap pola (content/pattern-uses.json), baris pertama di daftar Pola; dimuat bersama layarnya."""
+    uses = {f'paw-01:{key}': use for key, use in PAW01_USES.items()}
+    names = sorted((name for name in os.listdir(root) if re.fullmatch(r'paw-\d+\.json', name)),
+                   key=lambda name: int(name[4:-5]))
+    for name in names:
+        with open(os.path.join(root, name), encoding='utf-8') as file:
+            paw = json.load(file)
+        for step in paw['steps']:
+            for card in step['cards']:
+                if 'pattern' in card and card.get('use'):
+                    uses[f"{paw['id']}:{card['pattern']}"] = card['use']
+    with open(os.path.join(root, 'pattern-uses.json'), 'w', encoding='utf-8') as file:
+        json.dump(uses, file, ensure_ascii=False, indent=2)
+        file.write('\n')
+    return len(uses)
+
+
 if __name__ == '__main__':
     print(write_index(os.path.join(os.path.dirname(__file__), '..', '..', 'content')), 'Paw ke content/paw-index.json')
+    print(write_pattern_uses(os.path.join(os.path.dirname(__file__), '..', '..', 'content')), 'pola ke content/pattern-uses.json')

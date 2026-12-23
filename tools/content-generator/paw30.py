@@ -47,7 +47,7 @@ P = Paw(30, text('Ceritakan pengalaman, urutan, dan perubahan', 'Share experienc
     'te-kara': {'title': 'V1てから、V2',
                 'reason': text('Untuk urutan "setelah melakukan V1, lalu V2": V1て + から、V2.',
                                'For "after doing V1, do V2": V1て + から、V2.')},
-    'ni-naru': {'title': 'いAくなります・なA/Nになります',
+    'ni-naru': {'title': 'いAくなります、なA/Nになります',
                 'reason': text('Untuk perubahan keadaan ("menjadi ..."): sifat い ganti い jadi くなります; sifat な/kata benda tambah になります.',
                                'For changes ("become ..."): い-adj changes い to くなります; な-adj/noun adds になります.')},
 }, prev='paw-29')
@@ -179,7 +179,7 @@ PAW30 = P.build([
         match('freq-words', GROUPS['freq']),
         match('tekara-words', GROUPS['tekara']),
     ]),
-    step('three', 'Ceritakan perubahan (くなります・になります)', 'Talk about changes (くなります・になります)', [
+    step('three', 'Ceritakan perubahan (くなります、になります)', 'Talk about changes (くなります、になります)', [
         {'words': list(GROUPS['change'])},
         P.pattern('ni-naru', 'Sifat い ganti い jadi くなります; sifat な/kata benda tambah になります.',
                   'い-adj changes い to くなります; な-adj/noun adds になります.', BECOME_WARM, BECOME_SKILLED),

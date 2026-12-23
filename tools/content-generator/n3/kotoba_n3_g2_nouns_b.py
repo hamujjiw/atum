@@ -195,7 +195,7 @@ THEMES = [
               'The desert is very hot during the day, but gets cold suddenly at night.'),
             w('mizuumi', '湖', 'みずうみ', 'danau', 'lake',
               '静かな湖の水面に白い雲がきれいに映っています。',
-              'しずかなみずうみのみずめんにしろいくもがきれいにうつっています。',
+              'しずかなみずうみのすいめんにしろいくもがきれいにうつっています。',
               'Awan putih terpantul dengan indah di permukaan air danau yang tenang.',
               'White clouds are beautifully reflected on the surface of the calm lake.'),
             w('tani', '谷', 'たに', 'lembah', 'valley',

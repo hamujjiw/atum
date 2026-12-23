@@ -45,7 +45,7 @@ BOOK = Book(
         ),
         Pattern(
             'noni-padahal',
-            'Vた・Aのに (padahal): hasil yang bertentangan dengan harapan',
+            'Vた、Aのに (padahal): hasil yang bertentangan dengan harapan',
             'bentuk biasa (N / なA + な) + のに、 + hasil yang mengecewakan / tak terduga',
             examples=[
                 '神戸になれたのに、ひっこすことになりました',

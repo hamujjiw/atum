@@ -467,7 +467,7 @@ test('kana: pelajari huruf baru dengan kartu kenalan', async ({ page }) => {
   await linkAccount(page)
   await tab(page, 'Huruf').click()
   await expect(page.getByRole('heading', { name: 'Ayo belajar hiragana!' })).toBeVisible()
-  await button(page, /^Pelajari huruf/).click()
+  await button(page, /^Pelajari/).click()
   await expect(page.getByText('Huruf baru').first()).toBeVisible()
   await playUntil(page, /Huruf baru dipelajari|Nilai sempurna/)
   await summaryNext(page)
@@ -832,6 +832,32 @@ test('profil: kucing bisa dielus', async ({ page }) => {
   await expect(page.getByText('Sayang kamu!').first()).toBeVisible()
 })
 
+test('profil: kucing bisa dielus dengan menggeser, hatinya tidak tertutup gelembung', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Pelajar aktif/)
+  await tab(page, 'Profil').click()
+  const box = (await page.getByRole('button', { name: /Ketuk untuk mengelus/ }).boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height * 0.5]
+  await page.mouse.move(x - 40, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 40, y, { steps: 6 })
+  const heart = page.locator('[class*="heart"]').first()
+  await expect(heart).toBeAttached()
+  await expect(page.getByText('Ayo semangat!').first()).toBeVisible()
+  const bubble = (await page.locator('[class*="bubble_"]').first().boundingBox())!
+  expect((await heart.boundingBox())!.y).toBeGreaterThanOrEqual(bubble.y + bubble.height - 4)
+  // Lepas jari setelah menggeser tidak dihitung sebagai ketukan tambahan.
+  await page.mouse.up()
+  await expect(page.getByText('Ayo semangat!').first()).toBeVisible()
+  for (let turn = 0; turn < 4; turn += 1) {
+    await page.mouse.down()
+    await page.mouse.move(x + (turn % 2 ? 40 : -40), y, { steps: 6 })
+    await page.mouse.up()
+  }
+  await expect(page.getByText('Sayang kamu!').first()).toBeVisible()
+})
+
 test('kenalan: cerita singkat lalu adopsi kucing', async ({ page }) => {
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
@@ -1120,7 +1146,7 @@ test('ulangan: latihan pilihan dan daftar kosakata', async ({ page }) => {
   await tab(page, 'Ulangan').click()
   await expect(page.getByRole('heading', { name: 'Kosakatamu' })).toBeVisible()
   await page.getByRole('radio', { name: 'Lemah' }).click()
-  await page.getByText('Latihan pilihan', { exact: true }).click()
+  await button(page, 'Latihan').click()
   await button(page, /Pasangkan cepat/).click()
   await playUntil(page, /Latihan selesai|Nilai sempurna/)
 })
@@ -1188,7 +1214,7 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
   await applyPreset(page, /^Tamu setelah sesi pertama/)
   await linkAccount(page)
   await tab(page, 'Huruf').click()
-  await button(page, /^Pelajari huruf/).click()
+  await button(page, /^Pelajari/).click()
   for (let step = 0; step < 40; step += 1) {
     await settled(page)
     if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break
@@ -1219,7 +1245,7 @@ test('kana: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async 
   await applyPreset(page, /^Tamu setelah sesi pertama/)
   await linkAccount(page)
   await tab(page, 'Huruf').click()
-  await button(page, /^Pelajari huruf/).click()
+  await button(page, /^Pelajari/).click()
   for (let step = 0; step < 40; step += 1) {
     await settled(page)
     if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break
@@ -1352,11 +1378,8 @@ test('tantangan kilat: 60 detik, hasil tersimpan, dan bisa main lagi', async ({ 
   await page.clock.install()
   await applyPreset(page, /^Mulai Tahap 3/)
   await page.goto('/ulangan')
-  // Mode latihan kini dilipat di bawah 'Latihan pilihan'.
-  const flashMode = page.getByRole('button', { name: /Tantangan kilat/ })
-  if (!(await flashMode.isVisible()))
-    await page.getByText('Latihan pilihan', { exact: true }).click()
-  await flashMode.click()
+  await button(page, 'Latihan').click()
+  await button(page, /Tantangan kilat/).click()
   await expect(page.getByRole('heading', { name: 'Tantangan kilat' })).toBeVisible()
   await page.getByRole('radio', { name: 'Semua' }).click()
   await page.getByRole('button', { name: 'Mulai', exact: true }).click()

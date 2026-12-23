@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'tameni-noni',
-            'V(kamus)ために・Nのために・V(kamus)のに: "demi ..." & kegunaan',
+            'V(kamus)ために、Nのために、V(kamus)のに: "demi ..." & kegunaan',
             'V(kamus) / Nの + ために、usaha; benda + は + V(kamus) + のに + 便利 / 使います',
             examples=[
                 'くらしきの旅行のために、貯金しています',

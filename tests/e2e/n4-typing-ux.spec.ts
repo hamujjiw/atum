@@ -37,11 +37,9 @@ import { pendingKanaPreview } from '../../src/hooks/useKanaInput.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
 
-// Kontrak teks petunjuk ketik diperbarui agar menjelaskan konversi n akhir saat diperiksa atau lewat n'.
-const HIRA_HINT =
-  "Ketik romaji, jadi hiragana. n akhir jadi ん saat diperiksa (atau n'); - untuk ー."
-const KATA_HINT =
-  "Ketik romaji, jadi katakana. n akhir jadi ン saat diperiksa (atau n'); - bunyi panjang."
+// Petunjuk cukup satu kalimat: n akhir sudah terlihat di pratinjau (→ ほん) sebelum diperiksa.
+const HIRA_HINT = 'Ketik huruf biasa, otomatis jadi hiragana.'
+const KATA_HINT = 'Ketik huruf biasa, otomatis jadi katakana. Bunyi panjang pakai -'
 const PLACEHOLDER = 'Ketik romaji di sini'
 
 function linkedAccount() {
@@ -762,12 +760,6 @@ test('mobile composition preview, blur recovery, cafe submit, and audio fallback
     localStorage.setItem('atum:v1', JSON.stringify(saved))
   })
   await page.goto('/persiapan-kana/tes')
-  await page.evaluate(() => {
-    if (window.speechSynthesis) {
-      window.speechSynthesis.getVoices = () => []
-      window.speechSynthesis.dispatchEvent(new Event('voiceschanged'))
-    }
-  })
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   const optionA = page.getByRole('button', { name: 'Putar pilihan A', exact: true })
   await expect(optionA).toBeVisible()

@@ -6,14 +6,14 @@ import {
   useState,
   type CSSProperties,
   type PointerEvent,
+  type ReactNode,
 } from 'react'
 import { IconButton, Jp, Skeleton } from '@/components/ui'
 import { classifyStroke, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
-import { useAsync } from '@/hooks/useAsync'
+import { useLetterData } from '@/hooks/useMemory'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
-import { contentService } from '@/services'
 import { t } from '@/strings'
 import styles from './Exercises.module.css'
 
@@ -232,12 +232,14 @@ function Tracer({ kana, paths, viewBox, guided, startHint, demo, onDemoEnd, onDo
 interface TraceExerciseProps {
   question: TraceQuestion
   onDone: (hadMistake: boolean, orderSlip: boolean) => void
+  /** Urutan goresan di atas kanvas saat menulis dengan panduan; menggantikan huruf contoh. */
+  example?: ReactNode
 }
 
-export function TraceExercise({ question, onDone }: TraceExerciseProps) {
+export function TraceExercise({ question, onDone, example }: TraceExerciseProps) {
   const kanji = KANJI.test(question.kana)
-  const data = useAsync(() => contentService.getStrokes(kanji ? 'kanji' : 'kana'), [kanji])
-  const paths = data.data?.strokes[question.kana]
+  const data = useLetterData(kanji ? 'kanji' : 'kana')
+  const paths = data?.strokes[question.kana]
   const Header = kanji ? 'div' : Fragment
   const [demo, setDemo] = useState(() => (question.guided && !reducedMotion() ? 1 : 0))
   const round = useRef(1)
@@ -247,11 +249,13 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
       <Header {...(kanji ? { className: styles.headText } : {})}>
         <h1 className={styles.title}>{question.guided ? t.questions.L08 : t.questions.L08Free}</h1>
         <div className={cx(styles.traceHead, !question.guided && kanji && styles.headText)}>
-          {!kanji && paths ? (
+          {!kanji && question.guided && example ? (
+            example
+          ) : !kanji && paths ? (
             // Bentuk huruf digambar dari goresan yang sama dengan area menulis, karena huruf cetak seperti さ dan き
             // menyambung goresan yang di tulisan tangan terpisah.
             <span lang="ja" className={styles.traceKanaStrokes}>
-              <svg viewBox={data.data?.viewBox ?? '0 0 109 109'} aria-hidden="true">
+              <svg viewBox={data?.viewBox ?? '0 0 109 109'} aria-hidden="true">
                 {paths.map((d, index) => (
                   <path key={index} d={d} />
                 ))}
@@ -259,7 +263,7 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
               <span className="sr-only">{question.kana}</span>
             </span>
           ) : (
-            (question.guided || !kanji) && (
+            ((question.guided && !example) || !kanji) && (
               <Jp glyph className={styles.traceKana}>
                 {question.kana}
               </Jp>
@@ -274,28 +278,31 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
             />
           )}
         </div>
-        <p className={styles.traceHelp}>
-          {kanji
-            ? t.questions.traceOrder
-            : question.guided
-              ? t.questions.traceGuided
-              : t.questions.traceFree}
-          {t.questions.traceHandwrittenNotes[question.kana] && (
-            <>
-              <br />
-              {t.questions.traceHandwrittenNotes[question.kana]!.split(/([りいさきふそ])/).map(
-                (part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part),
-              )}
-            </>
-          )}
-        </p>
+        {kanji && question.guided && example}
+        {!(question.guided && example && kanji) && (
+          <p className={styles.traceHelp}>
+            {kanji
+              ? t.questions.traceOrder
+              : question.guided
+                ? t.questions.traceGuided
+                : t.questions.traceFree}
+            {t.questions.traceHandwrittenNotes[question.kana] && (
+              <>
+                <br />
+                {t.questions.traceHandwrittenNotes[question.kana]!.split(/([りいさきふそ])/).map(
+                  (part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part),
+                )}
+              </>
+            )}
+          </p>
+        )}
       </Header>
       {paths ? (
         <Tracer
           key={question.id}
           kana={!question.guided && kanji ? (question.label ?? '') : question.kana}
           paths={paths}
-          viewBox={data.data?.viewBox ?? '0 0 109 109'}
+          viewBox={data?.viewBox ?? '0 0 109 109'}
           guided={question.guided}
           startHint={!question.guided && kanji}
           demo={demo}

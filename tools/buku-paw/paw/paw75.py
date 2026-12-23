@@ -45,7 +45,7 @@ BOOK = Book(
         ),
         Pattern(
             'made-ni',
-            'N・V(kamus)までに: batas waktu "paling lambat ..."',
+            'N、V(kamus)までに: batas waktu "paling lambat ..."',
             'waktu / tenggat + までに + tindakan yang selesai sebelum batas itu',
             examples=[
                 'ごみは月曜日の朝までに出すようにしてください',

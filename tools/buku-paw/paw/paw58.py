@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'ba',
-            'V(ば)、〜・Vなければ、〜: syarat "kalau ..." / "kalau tidak ..."',
+            'V(ば)、〜 / Vなければ、〜: syarat "kalau ..." / "kalau tidak ..."',
             'V(ば)、hasil; Vなければ、akibat',
             examples=[
                 'つきあたりを右へまがれば、城が見えます',

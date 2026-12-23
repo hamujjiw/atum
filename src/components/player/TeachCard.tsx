@@ -4,6 +4,7 @@ import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { MemoryPicture } from '@/components/exercises/MemoryHint'
+import { itemSound } from '@/domain/itemSound'
 import { useMemory, type Memory } from '@/hooks/useMemory'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { JP_TOKEN } from '@/domain/layoutScale'
@@ -172,11 +173,11 @@ function useEnterKey(onContinue: () => void) {
   }, [onContinue])
 }
 
-/** Huruf diputar dari klip hurufnya sendiri; kanji dan kata dari bacaannya. */
-const play = (item: Item) =>
-  item.type === 'kana'
-    ? audioService.play(item.jp, { speaker: 'kana' })
-    : audioService.play(item.audioText)
+/** Huruf diputar dari klip hurufnya sendiri; kanji dan kata dari bacaan yang tampil. */
+const play = (item: Item, slow = false) => {
+  const { text, speaker } = itemSound(item)
+  audioService.play(text, { slow, speaker })
+}
 
 function FactCard({
   item,
@@ -306,21 +307,18 @@ function FactCard({
                     size="icon"
                     icon={<Icon name="turtle" size={20} />}
                     aria-label={t.common.listenSlow}
-                    onClick={() => audioService.play(item.audioText, { slow: true })}
+                    onClick={() => play(item, true)}
                   />
                 )}
               </>
             ) : (
               <>
-                <ListenButton
-                  text={item.type === 'kana' ? item.jp : item.audioText}
-                  options={item.type === 'kana' ? { speaker: 'kana' } : undefined}
-                />
+                <ListenButton text={itemSound(item).text} options={itemSound(item)} />
                 {item.type !== 'kana' && !compact && (
                   <ListenButton
-                    text={item.audioText}
+                    text={itemSound(item).text}
                     label={t.common.listenSlow}
-                    options={{ slow: true }}
+                    options={{ ...itemSound(item), slow: true }}
                   />
                 )}
               </>

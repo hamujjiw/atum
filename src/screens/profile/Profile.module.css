@@ -9,7 +9,7 @@
 .band {
   position: relative;
   flex-shrink: 0;
-  height: calc(var(--space-8) * 5);
+  height: 316px;
 }
 
 /* Latar pita memudar ke latar halaman, tanpa garis batas. */
@@ -18,13 +18,26 @@
   inset: 0;
   border-radius: inherit;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, black 82%, transparent);
+  mask-image: linear-gradient(to bottom, black 88%, transparent);
   pointer-events: none;
 }
 
 @media (min-width: 1024px) {
   .band {
+    height: 360px;
+    margin: var(--space-5) var(--space-4) 0;
     border-radius: var(--radius-card);
+  }
+
+  .backdrop {
+    mask-image: none;
+  }
+}
+
+/* Pita desktop lebih tinggi, jadi kucingnya ikut membesar dari telapak kakinya. */
+@media (min-width: 1024px) {
+  .band {
+    --cat-scale: 1.24;
   }
 }
 
@@ -33,6 +46,7 @@
   position: absolute;
   top: 10px;
   right: 10px;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
   color: var(--color-text-2);
 }
 
@@ -40,51 +54,16 @@
   right: 58px;
 }
 
-.floaters {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.floaters span {
-  position: absolute;
-  bottom: -28px;
-  left: calc(6% + var(--i) * 16%);
-  color: color-mix(in srgb, var(--color-primary-ink) 22%, transparent);
-  font-family: var(--font-jp);
-  font-size: var(--jp-base);
-  animation: float-up 7s linear infinite;
-  animation-delay: calc(var(--i) * -1.3s);
-}
-
-.floaters span:nth-child(even) {
-  font-size: var(--type-body);
-  font-weight: var(--type-body-weight);
-  line-height: var(--type-body-leading);
-  animation-duration: 9s;
-}
-
-/*
- * Gelembung tepat di atas kepala kucing (tinggi kepala per bentuk lewat --cat-head), ekornya menunjuk ke kucing.
- * Sisakan ruang simetris untuk gambar dua tombol di kanan tanpa menggeser sapaan pendek.
- */
+/* Gelembung tepat di atas kepala kucing (tinggi kepala lewat --cat-head), ekornya menunjuk ke kucing. */
 .bubbleSlot {
   position: absolute;
   z-index: 1;
-  right: calc(var(--tap-min) * 2 + var(--space-4));
-  bottom: calc(var(--cat-head) + 4px);
+  right: var(--space-3);
+  bottom: calc(var(--cat-head) * var(--cat-scale, 1) + 4px);
   left: var(--space-3);
   display: flex;
   justify-content: center;
   pointer-events: none;
-}
-
-@media (min-width: 480px) {
-  .bubbleSlot {
-    left: calc(var(--tap-min) * 2 + var(--space-4));
-  }
 }
 
 @media (max-width: 374px) {
@@ -141,14 +120,20 @@
   position: absolute;
   bottom: -6px;
   left: 50%;
-  width: calc(var(--space-8) * 4);
-  margin-left: calc(var(--space-8) * -2);
+  width: 236px;
+  margin-left: -118px;
+  transform: scale(var(--cat-scale, 1));
+  transform-origin: 50% 100%;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  touch-action: manipulation;
+  /* Geser mendatar untuk mengelus, geser tegak tetap menggulir halaman. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -167,8 +152,9 @@
 
 .heart {
   position: absolute;
-  top: 18%;
-  left: calc(50% - 11px + var(--x));
+  /* Naik dari pipi dan berhenti di bawah gelembung sapaan, supaya tidak tertutup. */
+  top: 46%;
+  left: calc(50% - 14px + var(--x));
   color: var(--color-streak);
   pointer-events: none;
   animation: heart-up 900ms var(--ease-out) forwards;
@@ -695,23 +681,6 @@
   opacity: 0.4;
 }
 
-@keyframes float-up {
-  0% {
-    opacity: 0;
-    transform: translateY(0) rotate(-8deg);
-  }
-
-  15%,
-  70% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-190px) rotate(8deg);
-  }
-}
-
 @keyframes bubble-pop {
   from {
     opacity: 0;
@@ -747,7 +716,7 @@
 
   100% {
     opacity: 0;
-    transform: translate(var(--x), -64px) scale(0.9);
+    transform: translate(calc(var(--x) * 0.2), -64px) scale(0.9);
   }
 }
 
@@ -768,10 +737,6 @@
   .squish,
   .badgeFresh::after {
     animation: none;
-  }
-
-  .floaters {
-    display: none;
   }
 }
 

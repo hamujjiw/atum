@@ -58,7 +58,7 @@ P = Paw(16, text('Ajak teman dan pilih opsi', 'Invite friends and pick options')
                  'reason': text('Menawarkan atau mengusulkan: ましょうか.', 'Offer or suggest: ましょうか.')},
     'ka': {'title': 'NかN',
            'reason': text('Atau pakai か di antara dua N.', 'Or: か between two nouns.')},
-    'to-ya': {'title': 'NとN・NやN',
+    'to-ya': {'title': 'NとN、NやN',
               'reason': text('と untuk daftar lengkap; や untuk contoh.', 'と for a full list; や for examples.')},
 }, prev='paw-15')
 L = P.line

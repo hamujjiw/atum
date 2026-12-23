@@ -25,7 +25,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'price',
-            '〜円・いくらですか: menanyakan dan menyebut harga',
+            '〜円、いくらですか: menanyakan dan menyebut harga',
             'benda + は + いくらですか; angka + 円です',
             examples=['さいふはいくらですか', 'さいふは千円です', 'カップは五百円です', 'ぎゅうにゅうはいくらですか', '二百円です'],
             body='Tanya harga dengan *いくらですか* ("berapa?"). Jawab dengan angka + *円です* (えんです). Perhatikan perubahan '

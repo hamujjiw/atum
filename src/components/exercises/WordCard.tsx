@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Icon } from '@/components/ui'
 import type { ChoiceQuestionL10, Item } from '@/domain/content'
+import { itemSound } from '@/domain/itemSound'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import { HintText } from './HintText'
@@ -16,7 +17,7 @@ interface WordCardProps {
 }
 
 /**
- * Kartu kata di tab Kata. Muka depan berisi emoji dan/atau kata, muka belakang arti.
+ * Kartu kata di tab Kata. Muka depan berisi kata, atau emoji dengan artinya; muka belakang kata dan arti.
  * Kata baru boleh dibalik dulu sebelum menjawab; kartu tebakan baru berbalik setelah diperiksa.
  */
 export function WordCard({ item, face, fresh, revealed }: WordCardProps) {
@@ -42,13 +43,13 @@ export function WordCard({ item, face, fresh, revealed }: WordCardProps) {
               {item.emoji}
             </span>
           )}
-          {face === 'emoji' && !item.emoji && item.meaning && (
+          {face === 'emoji' && item.meaning && (
             <span className={styles.wordMeaning}>{item.meaning}</span>
           )}
           {face !== 'emoji' && word}
           {face !== 'emoji' && (
             <span className={styles.wordSay}>
-              <ListenButton text={item.audioText} />
+              <ListenButton text={itemSound(item).text} options={itemSound(item)} />
             </span>
           )}
         </div>

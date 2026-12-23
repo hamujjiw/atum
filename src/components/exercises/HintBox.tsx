@@ -1,5 +1,6 @@
 import { Icon, Jp } from '@/components/ui'
 import type { Item } from '@/domain/content'
+import { itemSound } from '@/domain/itemSound'
 import { audioService } from '@/services'
 import { t } from '@/strings'
 import styles from './Hint.module.css'
@@ -33,7 +34,7 @@ export function HintBox({ ids, items, fresh }: HintBoxProps) {
               type="button"
               className={styles.introListen}
               aria-label={t.common.listen}
-              onClick={() => audioService.play(item.audioText)}
+              onClick={() => audioService.play(itemSound(item).text, itemSound(item))}
             >
               <Icon name="volume" size={20} />
             </button>

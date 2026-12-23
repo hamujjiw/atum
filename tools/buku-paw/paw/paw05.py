@@ -25,7 +25,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'counter',
-            '〜まい・〜本: satuan sesuai bentuk benda',
+            '〜まい、〜本: satuan sesuai bentuk benda',
             'benda + は + angka + まい / 本 + です',
             examples=['かみは二まいです', 'ペンは一本です', 'えんぴつは三本です'],
             body='Bahasa Jepang memakai satuan hitung sesuai bentuk bendanya. Benda tipis seperti kertas memakai *まい* '
@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'people',
-            '一人・二人・〜人: menghitung orang',
+            '一人、二人、〜人: menghitung orang',
             'orang + は + 一人 / 二人 / 〜人 + です',
             examples=['先生は一人です', '学生は二人です', '友だちは三人です'],
             body='Untuk menghitung orang, 1 orang dan 2 orang punya bacaan khusus: *ひとり* (一人) dan *ふたり* (二人). '

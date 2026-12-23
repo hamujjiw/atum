@@ -33,7 +33,7 @@ WORDS = [
 ]
 
 P = Paw(22, text('Ceritakan pekerjaan dan kemahiran', 'Talk about work and skills'), WORDS, [], {
-    'jouzu': {'title': 'Nがじょうずです・へたです',
+    'jouzu': {'title': 'Nがじょうずです、へたです',
               'reason': text('Kemahiran memakai が: りょうりがじょうずです (untuk diri sendiri biasanya merendah).',
                              'Skills take が: りょうりがじょうずです (usually modest about yourself).')},
     'desuga': {'title': '〜ですが、〜',

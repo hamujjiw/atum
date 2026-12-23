@@ -9,7 +9,7 @@ stage(30, 'Makan dan Minum', 'Food and Drinks',
       'Order drinks and food, ask "what is this?", and say it tastes good.', 'pencicip-kedai')
 
 KU = pattern('wo-kudasai', 'Nをください', 'Saya minta N', 'N, please', 'みずをください')
-KORE = pattern('kore', 'これ・それ・あれ', 'ini, itu, yang di sana itu', 'this, that, that over there', 'これはおちゃです')
+KORE = pattern('kore', 'これ、それ、あれ', 'ini, itu, yang di sana itu', 'this, that, that over there', 'これはおちゃです')
 spare('を', KU)
 spare('は', KORE)
 
@@ -120,7 +120,7 @@ KORE_MENYUU = S('これはメニューです。', 'Ini adalah menu.', 'This is t
 MENYUU_KU = S('メニューをください。', 'Saya minta menu.', "Could I have the menu?", [KU])
 SUMI_MENYUU = S('すみません、メニュー、おねがいします。', 'Permisi, tolong menunya.', 'Excuse me, the menu, please.')
 
-CARD_KORE = card('これ・それ',
+CARD_KORE = card('これ、それ',
                  'これ untuk benda di dekatmu, それ untuk benda di dekat lawan bicara. これは おちゃです: '
                  'ini adalah teh.',
                  'これ is for things near you, それ is for things near the person you are talking to. '

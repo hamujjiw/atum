@@ -16,7 +16,12 @@ import type { ChatScript } from '@/domain/chat'
 import type { LetterScript } from '@/domain/letters'
 import type { KanaGroupId, KanaQuestion } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
-import type { SimulationContent, SimulationLevel } from '@/domain/examMode'
+import type {
+  JftSample,
+  JftSimulation,
+  SimulationContent,
+  SimulationLevel,
+} from '@/domain/examMode'
 import type { LatsolContent, LatsolLevel, LatsolType } from '@/domain/latsol'
 import type { ExamAttempt } from '@/domain/progressModel'
 import type { MascotId } from '@/domain/mascot'
@@ -27,7 +32,6 @@ import type { SeasonalEventId } from '@/domain/seasonalEvent'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SavedFrom, SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
-import type { FeedPromptState } from '@/domain/feedAtum'
 import type { FeedbackAskState } from '@/domain/feedback'
 import type { PollAnswer } from '@/domain/poll'
 
@@ -45,20 +49,13 @@ export type RomajiAid = 'always' | 'never'
 type LegacyAid = RomajiAid | 'auto' | boolean
 export type ThemeMode = 'system' | 'light' | 'dark'
 
-/** Sumber suara bahasa Jepang: rekaman atum (Azure, bawaan) atau suara bawaan perangkat. */
-export type VoiceSource = 'device' | 'recorded'
-
 export interface Settings {
-  /** Jadwal ajakan Feed Atum, tersinkron bersama pengaturan. Bukan bukti pembayaran. */
-  feedPrompt?: FeedPromptState
   /** Hari-hari atum dibuka dan kapan ajakan saran ditampilkan (sekali). Tersinkron bersama pengaturan. */
   feedbackAsk?: FeedbackAskState
   romaji?: LegacyAid
   /** Pemberitahuan bahwa romaji berhenti di kalimat (setelah kana tamat) sudah ditampilkan. */
   romajiNotice?: boolean
   theme?: ThemeMode
-  /** Bawaan: suara perangkat, rekaman hanya dipakai kalau perangkat tidak punya suara Jepang. */
-  voice?: VoiceSource
   autoAudio: boolean
   sfx: boolean
   haptics: boolean
@@ -481,6 +478,8 @@ export interface ProgressService {
    * koban, lencana, streak, atau SRS.
    */
   completeLatsol(attempt: ExamAttempt, level: LatsolLevel, type: LatsolType): Promise<void>
+  /** Simulasi JFT-Basic selesai: hanya masuk riwayat `progress.units['jft-simulasi']`, untuk menggilir set soal. */
+  completeJft(attempt: ExamAttempt): Promise<void>
   /**
    * Tes Belajar di rumah: Paw yang lolos ditandai selesai di peta (`units['rumah:<paw>']` selesai) dan butirnya masuk
    * SRS; Paw yang belum lolos mencatat percobaannya supaya baru bisa dites lagi besok.
@@ -524,19 +523,14 @@ export interface ProgressService {
 export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo' | 'tap'
 
 export interface AudioService {
-  readonly supported: boolean
   /** Getaran hanya tersedia di browser yang mendukung Vibration API (Android, bukan iPhone). */
   readonly hapticsSupported: boolean
   /** Nama suara rekaman, misalnya "Azure:ja-JP-NanamiNeural". Null kalau belum ada rekaman. */
   readonly voiceCredit: string | null
   /** Huruf ini punya klip sendiri (diputar dengan `speaker: 'kana'`). */
   hasLetter(kana: string): boolean
-  /** Teks ini bisa dibacakan dengan baik: lewat suara perangkat yang dipilih atau rekaman. */
+  /** Teks ini punya rekaman. */
   hasVoice(text: string): boolean
-  /** Nama suara Jepang perangkat yang layak dipakai, atau null kalau tidak ada. */
-  deviceVoiceName(): string | null
-  /** Daftar suara perangkat dimuat belakangan oleh browser; dipanggil setiap daftarnya berubah. */
-  onVoicesChange(listener: () => void): () => void
   /** Mulai mengunduh rekaman untuk teks-teks ini (misalnya semua teks di satu sesi atau kata yang tampil), sesuai urutannya. */
   preload(
     texts: Iterable<string | { text: string; slow?: boolean; speaker?: VoiceSpeaker }>,
@@ -565,6 +559,9 @@ export interface ContentService {
   getExam(examId: string): Promise<ExamContent | null>
   /** Soal simulasi JLPT dan contoh soalnya (mode ujian); bawaannya N5. */
   getSimulation(level?: SimulationLevel): Promise<SimulationContent>
+  /** Contoh soal JFT-Basic, dengan pertanyaan dan penjelasan dalam bahasa antarmuka. */
+  getJftSample(): Promise<JftSample>
+  getJftSimulation(): Promise<JftSimulation>
   /** Bank Latihan soal JLPT satu level, per jenis soal. */
   getLatsol(level?: LatsolLevel): Promise<LatsolContent>
   /** Urutan goresan: kana (bawaan) atau kanji, dimuat terpisah. */

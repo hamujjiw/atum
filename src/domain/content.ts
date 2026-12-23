@@ -126,8 +126,11 @@ export interface OrderQuestion extends QuestionBase {
 
 export interface TypeQuestion extends QuestionBase {
   type: 'L07'
-  /** `startsWith`: awal bacaan kana, membedakan kata yang artinya sama dengan kata lain. */
-  prompt: { id: string; hint?: string; startsWith?: string }
+  /**
+   * `startsWith`: awal bacaan kana, membedakan kata yang artinya sama dengan kata lain. `polite`: yang diminta
+   * bentuk sopan, karena artinya saja juga cocok untuk bentuk santainya (行かなかった).
+   */
+  prompt: { id: string; hint?: string; startsWith?: string; polite?: boolean }
   speakerLine?: string
   audioText?: string
   accept: string[]
@@ -137,7 +140,7 @@ export interface TypeQuestion extends QuestionBase {
 
 /**
  * Kartu kata di tab Kata: muka depan emoji dan kata berfurigana, muka belakang arti dan romaji. `face` menentukan
- * yang tampil di depan: keduanya (kata baru), kata saja (pilih arti), atau emoji saja (pilih kata Jepang).
+ * yang tampil di depan: keduanya (kata baru), kata saja (pilih arti), atau emoji dengan artinya (pilih kata Jepang).
  */
 export interface ChoiceQuestionL10 extends QuestionBase {
   type: 'L10'

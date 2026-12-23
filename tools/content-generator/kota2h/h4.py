@@ -35,7 +35,7 @@ word('sukoshi', '少し', 'すこし')
 
 GA_SUKI = pattern('ga-suki', 'Nがすきです', 'suka N', 'like N', 'おんがくがすきです')
 DONNA = pattern('donna', 'どんなN', 'N seperti apa', 'what kind of N', 'どんなえいがですか')
-TOTEMO = pattern('totemo-amari', 'とても・あまり', 'sangat, tidak begitu', 'very, not very', 'とてもおもしろいです')
+TOTEMO = pattern('totemo-amari', 'とても、あまり', 'sangat, tidak begitu', 'very, not very', 'とてもおもしろいです')
 KARA = pattern('kara-alasan', '〜から、〜', 'karena ~', 'because ~', 'いそがしいですから')
 GA_JOUZU = pattern('ga-jouzu', 'Nがじょうずです', 'pandai N', 'good at N', 'りょうりがじょうずです')
 
@@ -138,7 +138,7 @@ lesson(
     lambda: sesi(new=[donna], card=CARD_DONNA,
                  sents=[DONNA_ONGAKU, DONNA_EIGA, DONNA_RYOURI, NIHON_EIGA, DONNA_HITO, DONNA_MACHI, ANIME_ONGAKU,
                         DONNA_NOMIMONO, NEKO_SUKI]),
-    lambda: sesi(new=[totemo, amari], card=card('とても・あまり',
+    lambda: sesi(new=[totemo, amari], card=card('とても、あまり',
                                                 'とても artinya "sangat". あまり + bentuk tidak artinya "tidak begitu": '
                                                 'あまり好きじゃないです.',
                                                 'とても means "very". あまり with a negative means "not very": '

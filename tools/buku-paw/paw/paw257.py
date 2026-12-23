@@ -40,7 +40,7 @@ BOOK = Book(
         Pattern(
             'to-omoikiya',
             '〜とおもいきや: dikira ..., ternyata malah ...',
-            'Bentuk biasa (V / いA / なA・Nだ) + とおもいきや、 + fakta mengejutkan',
+            'Bentuk biasa (V / いA / なA、Nだ) + とおもいきや、 + fakta mengejutkan',
             examples=['閲覧室は静かだとおもいきや、人が多いです', '古い書籍だとおもいきや、新しい月刊誌でした'],
             body='Pola *とおもいきや* mengungkapkan *rasa terkejut ringan* saat dugaan awal ternyata *berbalik di luar perkiraan*. Pola ini sering muncul dalam cerita, catatan perjalanan, atau obrolan untuk membangun kejutan kecil.',
             tips=[

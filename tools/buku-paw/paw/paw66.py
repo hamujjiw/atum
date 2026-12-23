@@ -43,7 +43,7 @@ BOOK = Book(
         ),
         Pattern(
             'sasete-kudasai',
-            'V(kausatif)てください・ていただけませんか: meminta izin dengan sopan',
+            'V(kausatif)てください、ていただけませんか: meminta izin dengan sopan',
             'V(kausatif)て + ください ("izinkan saya ..."); 〜ていただけませんか (sangat sopan)',
             examples=[
                 '今日は早く帰らせてください',

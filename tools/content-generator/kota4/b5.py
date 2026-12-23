@@ -280,7 +280,7 @@ gloss('ところでした', 'ところでした', 'hampir saja', 'almost')
 
 OKAGE = pattern('okagede', '〜おかげで、〜', 'berkat ~', 'thanks to ~', 'ともだちのおかげで、まにあいました')
 SEI = pattern('seide', '〜せいで、〜', 'gara-gara ~', 'because of ~ (bad result)', 'あめのせいで、でんしゃがおくれました')
-TAME_RIYUU = pattern('tameni-riyuu', 'Nのために・(biasa)ために (sebab)', 'karena ~ (resmi)', 'due to ~',
+TAME_RIYUU = pattern('tameni-riyuu', 'Nのために、(biasa)ために (sebab)', 'karena ~ (resmi)', 'due to ~',
                      'じこのために、でんしゃがうごいていません')
 TOKORO_DESHITA = pattern('tokoro-deshita', 'V(kamus)ところでした', 'hampir saja V', 'almost V-ed',
                          'もうすこしでのりおくれるところでした')

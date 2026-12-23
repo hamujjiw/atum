@@ -53,7 +53,7 @@ def _build():
                 ),
             },
             'made-ni': {
-                'title': 'N・V(kamus)までに',
+                'title': 'N、V(kamus)までに',
                 'reason': text(
                     'Pakai 〜までに untuk batas waktu: sesuatu harus selesai paling lambat saat itu.',
                     'Use 〜までに for a deadline: something has to be done by that time.',

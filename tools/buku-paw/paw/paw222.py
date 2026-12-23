@@ -5,7 +5,7 @@ BOOK = Book(
     series='Tokyo, Tahap 3: Tradisi dan Akihabara',
     goals=[
         'menyatakan ingin melakukan aksi tapi terhalang kendala memakai V(よう)にも〜ない',
-        'menyatakan "tidak perlu sampai ..." atau "tak sebanding" memakai V・Nにはおよばない',
+        'menyatakan "tidak perlu sampai ..." atau "tak sebanding" memakai V、Nにはおよばない',
         'mengenal kosakata komponen elektronik, perakitan, dan pengukuran presisi',
         'membaca dan menulis 5 kanji N2: 板 駆 密 測 設',
     ],
@@ -39,7 +39,7 @@ BOOK = Book(
         ),
         Pattern(
             'ni-wa-oyobanai',
-            'V・Nにはおよばない: tak perlu / tak sebanding',
+            'V、Nにはおよばない: tak perlu / tak sebanding',
             'V(kamus) + にはおよばない (tak perlu); N + にはおよばない (tak sebanding)',
             examples=['試作の測定は心配するにはおよびません', '私の設計は名匠の技術にはおよびません'],
             body='Pola *にはおよばない* punya dua arti utama sesuai kata di depannya. Setelah kata kerja kamus, artinya "tidak perlu sampai melakukan itu"; setelah kata benda, artinya tingkat atau mutunya "belum sebanding dengan N".',
@@ -94,7 +94,7 @@ BOOK = Book(
     ],
     can=[
         'menyatakan keinginan yang terhalang kendala memakai V(よう)にも〜ない',
-        'membedakan arti "tak perlu" dan "tak sebanding" pada V・Nにはおよばない',
+        'membedakan arti "tak perlu" dan "tak sebanding" pada V、Nにはおよばない',
         'membaca dan menulis kanji 板 駆 密 測 設',
     ],
 )

@@ -167,7 +167,7 @@ test('pattern board: renders highlights without raw square brackets for live pat
     .getByRole('radio', { name: 'Pola', exact: true })
     .click()
 
-  for (const title of ['これ・それ・あれ', 'この・その・あの＋N']) {
+  for (const title of ['これ、それ、あれ', 'この、その、あの＋N']) {
     await page.getByRole('button', { name: new RegExp(title.replace('＋', '\\＋')) }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
@@ -443,7 +443,10 @@ test('pattern board: 来ればよかった keeps く reading above 来 across hi
   state.progress.lessons['paw-95:palm'] = done()
   state.demo.admin = true
   await page.addInitScript(() => {
-    localStorage.setItem('atum:prefs', JSON.stringify({ adminAllLearned: false }))
+    localStorage.setItem(
+      'atum:prefs',
+      JSON.stringify({ adminAllLearned: false, shareIntroSeen: true }),
+    )
   })
   await seedAccount(page, state)
   await page.goto('/ulangan')

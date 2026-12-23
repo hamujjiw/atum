@@ -5,6 +5,8 @@ import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
 import {
   attemptOf,
+  JFT_PLAYS,
+  JFT_UNIT,
   nextSimulationRun,
   SIMULATIONS,
   simulationPawProgress,
@@ -123,6 +125,81 @@ function SampleLoader({ level }: { level: SimulationLevel }) {
       sections={sections}
       sample
       onExit={() => navigate(back)}
+    />
+  )
+}
+
+/** Contoh soal JFT-Basic: gratis dan terbuka untuk semua, satu soal per jenis soal resmi, tanpa waktu dan tanpa nilai. */
+export function JftSampleRoute() {
+  const navigate = useNavigate()
+  const content = useAsync(() => contentService.getJftSample(), [])
+  const sections = useMemo(
+    () =>
+      (content.data?.sections ?? []).map((section) => ({
+        ...section,
+        minutes: null,
+        plays: section.id === 'mendengar' ? JFT_PLAYS : undefined,
+      })),
+    [content.data],
+  )
+  if (content.status === 'loading') return <Loading />
+  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back="/ulangan" />
+  if (!sections.length) return null
+  return (
+    <ExamMode
+      title={t.exam.sampleTitle}
+      badge={{ kind: 'jft' }}
+      sections={sections}
+      sample
+      sampleRules={t.exam.jftRules}
+      rule={{ total: 0, section: 0 }}
+      onExit={() => navigate('/ulangan')}
+    />
+  )
+}
+
+/**
+ * Simulasi JFT-Basic: 48 soal, satu waktu 60 menit untuk empat bagian, seperti tes aslinya. Hasilnya persen per bagian,
+ * tanpa lulus atau gagal dan tanpa tiruan nilai resmi. Gratis sampai paket dijual.
+ */
+export function JftSimulationRoute() {
+  const navigate = useNavigate()
+  const { progress } = useAppState()
+  const content = useAsync(() => contentService.getJftSimulation(), [])
+  // Dibekukan saat dibuka: percobaan yang tersimpan di akhir tidak mengganti set yang sedang tampil.
+  const [attempts] = useState(() => progress.units[JFT_UNIT]?.attempts ?? [])
+  const set = useMemo(
+    () => (content.data ? nextSimulationRun(content.data.sets, attempts).set : undefined),
+    [content.data, attempts],
+  )
+  const sections = useMemo(
+    () =>
+      (set?.sections ?? []).map((section) => ({
+        ...section,
+        minutes: null,
+        plays: section.id === 'mendengar' ? JFT_PLAYS : undefined,
+      })),
+    [set],
+  )
+  if (content.status === 'loading') return <Loading />
+  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back="/ulangan" />
+  if (!content.data || !set) return null
+  const rule = { total: 0, section: 0 }
+  return (
+    <ExamMode
+      title={t.exam.jftSim.title}
+      badge={{ kind: 'jft' }}
+      sections={sections}
+      totalMinutes={content.data.minutes}
+      resultTitle={t.exam.jftSim.result}
+      rule={rule}
+      onExit={() => navigate('/ulangan')}
+      onFinished={(scores) =>
+        void progressService.completeJft({
+          ...attemptOf(set.id, false, scores, Date.now(), rule),
+          passed: false,
+        })
+      }
     />
   )
 }

@@ -61,7 +61,7 @@ def _build():
                 ),
             },
             'o-kudasai': {
-                'title': 'おV(pangkal ます)ください・ごNください',
+                'title': 'おV(pangkal ます)ください、ごNください',
                 'reason': text(
                     'Buat ajakan lebih hormat dengan お + pangkal ます + ください (mis. お座りください).',
                     'Make requests warmer and more respectful with お + ます-stem + ください (e.g., お座りください).',

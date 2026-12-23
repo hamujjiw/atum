@@ -31,6 +31,8 @@ import core  # noqa: E402
 from kana_stage import FAMILIAR_LOANWORDS, MAX_MORA, WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
 import kartu_pola  # noqa: E402
+import jft  # noqa: E402
+import jftsim  # noqa: E402
 import n2exam  # noqa: E402
 import n3exam  # noqa: E402
 import n4exam  # noqa: E402
@@ -73,7 +75,7 @@ from paw33 import PAW33  # noqa: E402
 from paw34 import PAW34  # noqa: E402
 from paw35 import PAW35  # noqa: E402
 from paw36 import PAW36  # noqa: E402
-from paw_index import write_index as write_paw_index  # noqa: E402
+from paw_index import write_index as write_paw_index, write_pattern_uses  # noqa: E402
 from sessions import add_sessions, build_share, trim_to_ranges, type_ranges, type_share  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 from n5.split_n5_24 import build_n5_48, write_v13_migration  # noqa: E402
@@ -486,6 +488,7 @@ def write(root):
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
     # Indeks ringkas untuk peta dan kata; isi soal lengkap tiap Paw dimuat aplikasi saat dibuka.
     write_paw_index(root)
+    write_pattern_uses(root)
     write_v13_migration(root, [*paws, *okayama_paws, *kobe_paws, *osaka_paws, *kyoto_paws, *nagoya_paws])
     # Kobe 24 Paw: kanji juga dibagi 4 per Paw, jadi nomor Paw-nya mengikuti susunan baru.
     kobe_kanji_paw = {c['char']: int(p['id'][4:]) for p in kobe_paws for c in p['carriers']}
@@ -671,14 +674,14 @@ def write(root):
     for entry in N5_KANJI:
         carrier = entry['carrier']
         if carrier['jp'] not in known_words:
-            kana = carrier['kana'].split('・')[0]
+            kana = carrier['kana'].split('、')[0]
             glossary.append({**carrier, 'kana': kana, 'romaji': core.romaji_of(kana)})
             known_words.add(carrier['jp'])
     for entry in [*N4_OKAYAMA_KANJI, *N4_KOBE_KANJI, *N3_OSAKA_KANJI, *N3_KYOTO_KANJI, *N3_NAGOYA_KANJI,
                   *N2_SHIZUOKA_KANJI, *N2_YOKOHAMA_KANJI, *N2_TOKYO_KANJI, *N2_SENDAI_KANJI]:
         carrier = entry['carrier']
         if carrier['jp'] not in known_words:
-            kana = carrier['kana'].split('・')[0]
+            kana = carrier['kana'].split('、')[0]
             glossary.append({
                 'jp': carrier['jp'],
                 'kana': kana,
@@ -717,6 +720,57 @@ def write(root):
         ('九月', 'くがつ', 'kugatsu', 'September', 'September'),
         ('今夜', 'こんや', "kon'ya", 'malam ini', 'tonight'),
         ('今朝', 'けさ', 'kesa', 'tadi pagi', 'this morning'),
+        # Bentuk yang tanpa entri sendiri terbaca salah per kanji (何時まで なにじまで, 白桃 しろもも). Dijaga
+        # tools/voice/bacaan.py.
+        ('何時まで', 'なんじまで', 'nanji made', 'sampai jam berapa', 'until what time'),
+        ('何時までですか', 'なんじまでですか', 'nanji made desu ka', 'sampai jam berapa', 'until what time'),
+        ('何の', 'なんの', 'nan no', 'apa, tentang apa', 'what, about what'),
+        ('何のために', 'なんのために', 'nan no tame ni', 'untuk apa', 'what for'),
+        ('その日', 'そのひ', 'sono hi', 'hari itu', 'that day'),
+        ('その人', 'そのひと', 'sono hito', 'orang itu', 'that person'),
+        ('雨の日', 'あめのひ', 'ame no hi', 'hari hujan', 'a rainy day'),
+        ('ねびきの日', 'ねびきのひ', 'nebiki no hi', 'hari diskon', 'a sale day'),
+        ('出し方', 'だしかた', 'dashikata', 'cara membuang', 'how to put out'),
+        ('迷った', 'まよった', 'mayotta', 'tersesat (lampau)', 'got lost'),
+        ('遠すぎます', 'とおすぎます', 'tōsugimasu', 'terlalu jauh', 'is too far'),
+        ('乗らせますか', 'のらせますか', 'norasemasu ka', 'menyuruh naik?', 'do you make someone ride?'),
+        ('乗った', 'のった', 'notta', 'naik (lampau)', 'got on'),
+        ('飲ませて', 'のませて', 'nomasete', 'membiarkan minum', 'letting drink'),
+        ('落としました', 'おとしました', 'otoshimashita', 'menjatuhkan (lampau)', 'dropped'),
+        ('白桃', 'はくとう', 'hakutō', 'persik putih', 'white peach'),
+        ('甘すぎた', 'あますぎた', 'amasugita', 'terlalu manis (lampau)', 'was too sweet'),
+        ('甘そうです', 'あまそうです', 'amasō desu', 'kelihatannya manis', 'looks sweet'),
+        ('この箱', 'このはこ', 'kono hako', 'kotak ini', 'this box'),
+        ('重すぎます', 'おもすぎます', 'omosugimasu', 'terlalu berat', 'is too heavy'),
+        ('重すぎる', 'おもすぎる', 'omosugiru', 'terlalu berat', 'too heavy'),
+        ('軽すぎます', 'かるすぎます', 'karusugimasu', 'terlalu ringan', 'is too light'),
+        ('降られて', 'ふられて', 'furarete', 'kehujanan', 'getting rained on'),
+        ('降りそうでした', 'ふりそうでした', 'furisō deshita', 'kelihatannya akan hujan (lampau)', 'looked like rain'),
+        ('褒めました', 'ほめました', 'homemashita', 'memuji (lampau)', 'praised'),
+        ('帰らせました', 'かえらせました', 'kaerasemashita', 'menyuruh pulang (lampau)', 'made someone go home'),
+        ('新幹線', 'しんかんせん', 'shinkansen', 'Shinkansen', 'Shinkansen'),
+        ('召し上がりますか', 'めしあがりますか', 'meshiagarimasu ka', 'apakah berkenan makan atau minum?', 'would you like to have some?'),
+        ('座りなさい', 'すわりなさい', 'suwarinasai', 'duduklah', 'sit down'),
+        ('入りません', 'はいりません', 'hairimasen', 'tidak masuk', 'do not enter'),
+        ('止まりません', 'とまりません', 'tomarimasen', 'tidak berhenti', 'does not stop'),
+        ('増えませんでした', 'ふえませんでした', 'fuemasendeshita', 'tidak bertambah (lampau)', 'did not increase'),
+        ('降りながら', 'おりながら', 'orinagara', 'sambil turun', 'while going down'),
+        ('降っていません', 'ふっていません', 'futte imasen', 'tidak sedang hujan', 'is not raining'),
+        ('思いません', 'おもいません', 'omoimasen', 'tidak berpikir', 'do not think'),
+        ('着きません', 'つきません', 'tsukimasen', 'tidak tiba', 'do not arrive'),
+        ('降っていました', 'ふっていました', 'futte imashita', 'sedang hujan (lampau)', 'was raining'),
+        ('増えます', 'ふえます', 'fuemasu', 'bertambah', 'increase'),
+        ('出る時', 'でるとき', 'deru toki', 'saat keluar', 'when leaving'),
+        ('帰る時', 'かえるとき', 'kaeru toki', 'saat pulang', 'when going home'),
+        ('さびしい時', 'さびしいとき', 'sabishii toki', 'saat kesepian', 'when feeling lonely'),
+        ('瀬戸大橋', 'せとおおはし', 'Seto Ōhashi', 'Jembatan Besar Seto', 'Great Seto Bridge'),
+        ('大原美術館', 'おおはらびじゅつかん', 'Ōhara Bijutsukan', 'Museum Seni Ohara', 'Ohara Museum of Art'),
+        ('持ちやすい方', 'もちやすいほう', 'mochiyasui hō', 'yang lebih mudah dibawa', 'the easier one to carry'),
+        ('持ちにくい方', 'もちにくいほう', 'mochinikui hō', 'yang lebih sulit dibawa', 'the harder one to carry'),
+        ('重い方', 'おもいほう', 'omoi hō', 'yang lebih berat', 'the heavier one'),
+        ('褒めて', 'ほめて', 'homete', 'memuji', 'praise'),
+        ('帰られました', 'かえられました', 'kaeraremashita', 'pulang (hormat, lampau)', 'went home (polite)'),
+        ('電気をつけるべき', 'でんきをつけるべき', 'denki o tsukeru beki', 'seharusnya menyalakan lampu', 'should turn on the light'),
     ]
     existing_jp = {g.get('jp') for g in glossary}
     for jp, kana, romaji, mid, men in _EXTRA_GLOSS:
@@ -889,6 +943,8 @@ def write(root):
     n4exam.write(root)
     n3exam.write(root)
     n2exam.write(root)
+    jft.write(root)
+    jftsim.write(root)
     # Paket Kotoba N3 tematik (Tab Kata + SRS, lazy) ditulis sebelum latsol agar Latsol N3 dapat memakainya.
     kotoba_n3.write(root, core.EN)
     # Latihan soal JLPT N5, N4, N3, dan N2: bank soal per jenis, penjelasan Inggrisnya masuk kamus di bawah.

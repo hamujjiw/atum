@@ -33,13 +33,13 @@ WORDS = [
 ]
 
 P = Paw(29, text('Ceritakan kemampuan, hobi, dan urutan', 'Talk about abilities, hobbies, and order of actions'), WORDS, [], {
-    'koto-dekiru': {'title': 'V(kamus)ことができます・Nができます',
+    'koto-dekiru': {'title': 'V(kamus)ことができます、Nができます',
                     'reason': text('Untuk bilang bisa melakukan kegiatan: kata kerja bentuk kamus + ことができます, atau Nができます.',
                                    'To say you can do something: dictionary-form verb + ことができます, or Nができます.')},
     'shumi-koto': {'title': 'しゅみはV(kamus)ことです',
                    'reason': text('Untuk menjelaskan hobi berupa kegiatan: しゅみは + V bentuk kamus + ことです.',
                                   'To describe a hobby as an action: しゅみは + dictionary-form verb + ことです.')},
-    'mae-ni': {'title': 'V(kamus)まえに・Nのまえに',
+    'mae-ni': {'title': 'V(kamus)まえに、Nのまえに',
                'reason': text('Untuk bilang "sebelum ...": V bentuk kamus + まえに, atau Nのまえに.',
                               'To say "before ...": dictionary-form verb + まえに, or Nのまえに.')},
 }, prev='paw-28')

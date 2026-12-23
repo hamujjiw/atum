@@ -1,5 +1,5 @@
 # Kota 4 (Kobe), Tahap 7 Santai dengan Teman (stage 28): Unit 13 (〜って kutipan dan "yang namanya", 〜っけ,
-# 〜とか〜とか, 〜なんか) dan Unit 14 (〜みたいなN, 〜らしい khas, 〜っぽい, 〜がります・〜たがります).
+# 〜とか〜とか, 〜なんか) dan Unit 14 (〜みたいなN, 〜らしい khas, 〜っぽい, 〜がります、〜たがります).
 from core import *
 from t2 import NE, YO
 from t4 import YA, ICHIBAN
@@ -297,7 +297,7 @@ MITAINA = pattern('mitaina', 'NみたいなN', 'N yang seperti N (santai)', 'an 
 RASHII_K = pattern('rashii-tenkei', 'NらしいN', 'N yang khas N, benar-benar N', 'a typical N, very N-like',
                    'こどもらしいえ')
 PPOI = pattern('ppoi', 'Nっぽい', 'terkesan N, agak seperti N', 'N-ish, kind of like N', 'こどもっぽい')
-GARU = pattern('garu', '(A)がります・Vたがります', '(orang lain) merasa ~, ingin V', '(someone else) feels ~, wants to V',
+GARU = pattern('garu', '(A)がります、Vたがります', '(orang lain) merasa ~, ingin V', '(someone else) feels ~, wants to V',
                'おとうとはねこをこわがっています')
 
 # ---------- Pelajaran 1: kayak ----------
@@ -439,7 +439,7 @@ IKITAI = S('わたしは、ちゅうかがいへ行きたいです。', 'Saya in
 IKITAGARU = S('いもうとは、ちゅうかがいへ行きたがっています。', 'Adik perempuan saya ingin ke Pecinan.',
               'My little sister wants to go to Chinatown.', [GARU])
 
-CARD_GARU = card('(A)がります・Vたがります',
+CARD_GARU = card('(A)がります、Vたがります',
                  'がります / たがります dipakai untuk perasaan atau keinginan orang lain (bukan diri sendiri). Bendanya ditandai を, biasanya bentuk ている.',
                  "ほしいです and たいです are for your own wishes: わたしは、新しいふくがほしいです. For someone else's feelings, which you can only see from outside, add がります to the adjective stem: いもうとは、新しいふくをほしがっています. Verbs become たがります: いもうとは、ちゅうかがいへ行きたがっています. The object takes を, not が, and the ている form is usual.",
                  [WATASHI_HOSHII, IMOUTO_HOSHIGARU, IKITAGARU])

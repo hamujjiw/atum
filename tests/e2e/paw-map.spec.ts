@@ -34,8 +34,6 @@ async function openMap(page: Page, account: Account, lessons = {}, linked = fals
   const state = accountState(account)
   if (linked) {
     state.auth = { status: 'linked', provider: 'email' }
-    if (state.user)
-      state.user.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
   }
   Object.assign(state.progress.lessons, lessons)
   await seedAccount(page, state)
@@ -137,8 +135,6 @@ test('pengguna biasa bisa memilih dan mengulang sesi jari Paw yang sudah selesai
   // Tengah jari (Sesi 1 selesai dari 4): Sesi 1–2 terbuka, Sesi 3–4 terkunci, ulang Sesi 1 tidak mundurkan progres/gandakan koban.
   const state = accountState('new')
   state.auth = { status: 'linked', provider: 'email' }
-  if (state.user)
-    state.user.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
   state.progress.lessons['paw-01:one'] = {
     completedAt: null,
     bestAccuracy: 1,
@@ -194,8 +190,6 @@ test('pengguna biasa bisa memilih dan mengulang sesi jari Paw yang sudah selesai
   // membuka ?sesi=N yang dipilih, dan mengulangnya tidak membayar koban penyelesaian pertama.
   const doneState = accountState('migrated')
   doneState.auth = { status: 'linked', provider: 'email' }
-  if (doneState.user)
-    doneState.user.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
   doneState.progress.lessons['paw-01:one'] = {
     completedAt: 1,
     bestAccuracy: 1,
@@ -733,8 +727,6 @@ for (const admin of [false, true])
     await page.setViewportSize({ width: 390, height: 844 })
     const state = accountState('new')
     state.auth = { status: 'linked', provider: 'email' }
-    if (state.user)
-      state.user.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
     if (admin) state.demo.admin = true
     await seedAccount(page, state)
     const toe = toes(page).and(page.locator('[data-current]'))

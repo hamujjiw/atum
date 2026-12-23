@@ -40,7 +40,7 @@ P = Paw(26, text('Ceritakan keinginan dan rencana liburan', 'Express desires and
     'hoshii': {'title': 'Nがほしいです',
                'reason': text('Untuk menginginkan benda, pakai N + がほしいです.',
                               'To want a thing, use N + がほしいです.')},
-    'tai': {'title': 'Vたいです・Vたくないです',
+    'tai': {'title': 'Vたいです、Vたくないです',
             'reason': text('Ganti ます jadi たいです (ingin melakukan) atau たくないです (tidak ingin).',
                            'Replace ます with たいです (want to do) or たくないです (do not want to).')},
     'ni-iku': {'title': 'Tempatへ N/Vにいきます',

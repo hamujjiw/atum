@@ -1,5 +1,5 @@
-# Kota 4 (Kobe), Tahap 8 Sampai Jumpa, Kobe (stage 29): Unit 15 (Nのかわりに・Vかわりに, Vたびに・Nのたびに,
-# Nのついでに・Vついでに) dan Unit 16 (〜ばよかったです, 〜なければよかったです, 〜ておけばよかったです, 〜のに padahal).
+# Kota 4 (Kobe), Tahap 8 Sampai Jumpa, Kobe (stage 29): Unit 15 (Nのかわりに、Vかわりに, Vたびに、Nのたびに,
+# Nのついでに、Vついでに) dan Unit 16 (〜ばよかったです, 〜なければよかったです, 〜ておけばよかったです, 〜のに padahal).
 from core import *
 from t2 import NE, MASHOU
 from t5 import TAI, TE_KUDASAI, TE_IMASU
@@ -27,11 +27,11 @@ gloss('たびに', 'たびに', 'setiap kali', 'every time')
 gloss('三階', 'さんがい', 'lantai tiga', 'third floor')
 gloss('何階', 'なんがい', 'lantai berapa', 'which floor')
 
-KAWARINI = pattern('kawari-ni', 'Nのかわりに・V(kamus)かわりに', 'menggantikan N, sebagai ganti V',
+KAWARINI = pattern('kawari-ni', 'Nのかわりに、V(kamus)かわりに', 'menggantikan N, sebagai ganti V',
                    'instead of N, in exchange for V', 'ははのかわりに、わたしがつくります')
-TABINI = pattern('tabi-ni', 'V(kamus)たびに・Nのたびに', 'setiap kali V atau N', 'every time V or N',
+TABINI = pattern('tabi-ni', 'V(kamus)たびに、Nのたびに', 'setiap kali V atau N', 'every time V or N',
                  'となりのおばあさんにあうたびに')
-TSUIDENI = pattern('tsuide-ni', 'V(kamus)ついでに・Nのついでに', 'sekalian V atau N', 'while V-ing, while at N',
+TSUIDENI = pattern('tsuide-ni', 'V(kamus)ついでに、Nのついでに', 'sekalian V atau N', 'while V-ing, while at N',
                    'かいもののついでに')
 
 # ---------- Pelajaran 1: gantian ----------
@@ -51,7 +51,7 @@ KAWARI_OBAASAN = S('隣のおばあさんのかわりに、ごみの当番をし
 KOUTAI_DE = S('そうじの当番は、こうたいでします。', 'Giliran bersih-bersih dilakukan bergantian.',
               'We take turns on cleaning duty.')
 
-CARD_KAWARI = card('Nのかわりに・Vかわりに',
+CARD_KAWARI = card('Nのかわりに、Vかわりに',
                    'かわりに artinya menggantikan (Nのかわりに) atau sebagai gantinya / tukar tugas setelah kata kerja bentuk kamus.',
                    'ために means for someone\'s sake: 母のために、りょうりを作ります. かわりに means in their place, so they don\'t do it: 母のかわりに、わたしがりょうりを作ります. After a dictionary-form verb, かわりに means in exchange, like swapping chores: わたしがりょうりを作るかわりに、そうじをしてくれる？',
                    [TAME_HAHA, KAWARI_HAHA, KAWARI_OBAASAN])
@@ -108,7 +108,7 @@ SHOUYU_NAI = S('しょうゆがありません。', 'Kecap asinnya tidak ada.', 
 SHOUYU_SATOU = S('しょうゆとさとうを入れます。', 'Saya masukkan kecap asin dan gula.',
                  'I add soy sauce and sugar.')
 
-CARD_TABI = card('V(kamus)たびに・Nのたびに',
+CARD_TABI = card('V(kamus)たびに、Nのたびに',
                  'たびに artinya setiap kali (selalu terjadi). Kata kerja bentuk kamus + たびに; kata benda + のたびに.',
                  'とき names one time: スーパーに行ったとき、野菜を買いました. たびに means every time, so it always happens: スーパーに行くたびに、野菜を買います. Use the dictionary form after a verb, and の after a noun: りょこうのたびに、おみやげを買います.',
                  [TOKI_YASAI, TABI_YASAI, TABI_OMIYAGE])
@@ -157,7 +157,7 @@ ZAIRYOU_KATTA = S('りょうりのざいりょうを買いました。', 'Saya m
 ZAIRYOU_NANGAI = S('ざいりょうは何階にありますか。', 'Bahan masakan ada di lantai berapa?',
                    'Which floor are the ingredients on?')
 
-CARD_TSUIDE = card('Vついでに・Nのついでに',
+CARD_TSUIDE = card('Vついでに、Nのついでに',
                    'ついでに artinya sekalian: manfaatkan satu kegiatan untuk hal lain. Setelah kata benda pakai の (さんぽのついでに).',
                    'ながら means doing two things at once: おんがくを聞きながら、りょうりを作ります. ついでに means while you\'re at it: you\'re doing one thing and use the chance to do another: 買いものに行くついでに、しょうゆを買ってくれる？ After a noun, use の: さんぽのついでに. ついでに can also start a sentence on its own.',
                    [NAGARA_RYOURI, TSUIDE_KAIMONO, TSUIDE_SANPO])

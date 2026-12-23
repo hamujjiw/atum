@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'okage-sei',
-            'Nのおかげで・Nのせいで: "berkat ..." dan "gara-gara ..."',
+            'Nのおかげで、Nのせいで: "berkat ..." dan "gara-gara ..."',
             'N + のおかげで + hasil baik; N + のせいで + hasil buruk',
             examples=[
                 'えきいんのおかげで間に合いました',
@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'te-de-riyuu',
-            'Vて・Nで (sebab): menyebut sebab dengan ringkas',
+            'Vて、Nで (sebab): menyebut sebab dengan ringkas',
             'N + で + kejadian/akibat; Vて + keadaan/akibat',
             examples=[
                 '事故で電車が止まりました',

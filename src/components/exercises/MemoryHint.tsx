@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
-import { useMemory, type Memory } from '@/hooks/useMemory'
+import { memoryOf, useMemory, useOpenedLetterData, type Memory } from '@/hooks/useMemory'
 import { cx } from '@/lib/cx'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
@@ -70,9 +70,15 @@ function wording({ hint }: Memory): { title: ReactNode; note: string } {
   return { title, note: hint[locale] }
 }
 
+/** Gambarnya saja; ubinnya sudah berukuran tetap selama dimuat. */
+export function MemoryTile({ letter, type }: { letter: string; type: 'kana' | 'kanji' }) {
+  const memory = useMemory(letter, type)
+  return memory ? <Picture memory={memory} /> : <span className={styles.picture} />
+}
+
 /** Kotak kecil di lembar huruf. */
 export function MemoryHint({ letter, type }: { letter: string; type: 'kana' | 'kanji' }) {
-  const memory = useMemory(letter, type)
+  const memory = memoryOf(useOpenedLetterData(type), letter)
   if (!memory) return null
   const { title, note } = wording(memory)
   return (

@@ -1,7 +1,7 @@
-"""Paw 72 (Kota 4 Kobe · Pemetaan tahap 6 · Kerja bakti): させられる / V直す / について・によると.
+"""Paw 72 (Kota 4 Kobe · Pemetaan tahap 6 · Kerja bakti): させられる / V直す / について、によると.
 
 Spesifikasi sumber Pemetaan Kobe Paw 64 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
-Keputusan pemilik 3 Desember 2026 (pilihan B): slot てくれてありがとう diganti について・によると dari Tabel 4
+Keputusan pemilik 3 Desember 2026 (pilihan B): slot てくれてありがとう diganti について、によると dari Tabel 4
 Penyelarasan (によると sudah muncul sebagai ungkapan di Okayama bersama そうです kabar).
 - 3 pola: `saserareru`, `naosu`, `nitsuite-niyoruto`.
 - 5 kanji: 洗 (洗う), 起 (起きる), 忙 (忙しい), 仕 (仕事), 業 (作業).
@@ -47,7 +47,7 @@ def _build():
                 ),
             },
             'nitsuite-niyoruto': {
-                'title': 'Nについて・Nによると',
+                'title': 'Nについて、Nによると',
                 'reason': text(
                     'Pakai Nについて untuk pokok bahasan dan Nによると untuk sumber kabar, biasanya bersama そうです.',
                     'Use Nについて for a topic and Nによると for a source of news, usually with そうです.',

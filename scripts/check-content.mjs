@@ -17,6 +17,7 @@ import { checkG45, loadKanaOf } from './check-g45.mjs'
 import { checkLatsol } from './check-latsol.mjs'
 import { checkKotobaN3 } from './check-kotoba-n3.mjs'
 import { checkPractice, loadPractice } from './check-practice.mjs'
+import { checkReadings } from './check-readings.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -838,6 +839,15 @@ const blueprint = checkCities()
   )
 }
 
+// Bacaan kanji di semua teks (kana, furigana, dan suara) sudah dicocokkan dengan kamus lewat tools/voice/bacaan.py.
+{
+  const found = await checkReadings()
+  problems.push(...found.problems)
+  console.log(
+    `Pemeriksaan bacaan: ${found.checked} teks berkanji, ${found.problems.length} belum dicocokkan.`,
+  )
+}
+
 // G44 (Pedoman) untuk soal tab Huruf dan Kata yang disusun saat sesi dibuka: tanpa pengecoh yang ikut benar.
 {
   for (const locale of ['id', 'en']) {
@@ -1137,7 +1147,7 @@ if (existsSync(voiceIndex)) {
       !file.endsWith('paw-01.json') &&
       !file.endsWith('kana-loanwords.json') &&
       !file.endsWith('kotoba-n3.json') &&
-      !/\/(?:simulasi|latsol)-n\d\.json$/.test(file)
+      !/\/(?:simulasi-n\d|latsol-n\d|contoh-jft|simulasi-jft)\.json$/.test(file)
     )
       walk(JSON.parse(readFileSync(file, 'utf8')))
   // Bagian mendengar simulasi N5, N4, dan N3 diputar sekali tanpa teks, jadi setiap baris rekaman dan pilihan yang diucapkan wajib
@@ -1159,6 +1169,13 @@ if (existsSync(voiceIndex)) {
       ]
       for (const key of lines) if (!(key in clips)) letterMissing.push(`${question.id}: ${key}`)
     }
+  for (const section of [
+    ...read('contoh-jft.json').sections,
+    ...read('simulasi-jft.json').sets.flatMap((set) => set.sections),
+  ])
+    for (const question of section.questions)
+      for (const { who, jp } of question.audio ?? [])
+        if (!(clipKey(jp, who) in clips)) letterMissing.push(`${question.id}: ${clipKey(jp, who)}`)
   // Latihan soal mendengar bisa diulang dan diperlambat: tiap kalimat wajib punya klip biasa dan pelan.
   for (const file of ['latsol-n5.json', 'latsol-n4.json', 'latsol-n3.json', 'latsol-n2.json'])
     for (const question of read(file).pools.mendengar)
@@ -1206,6 +1223,40 @@ for (const [source, copy] of [
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
   if (read(source) !== read(copy)) {
     console.error(`Galat: ${copy} berbeda dari ${source}. Salin ulang: cp ${source} ${copy}`)
+    process.exitCode = 1
+  }
+}
+
+// Titik tengah tidak dipakai di konten dan teks antarmuka: maksudnya kabur dan ikut diucapkan mesin suara. Dua pilihan
+// dipisah koma (なな、しち). N2 yang masih terkunci dikecualikan sampai dibuka.
+{
+  const LOCKED = /^(paw-(169|1[7-9]\d|2\d\d)|simulasi-n2)\.json$/
+  const lockedTitles = new Set()
+  const dotted = []
+  const scan = (value, where, sink) => {
+    if (typeof value === 'string') {
+      if (/[・·]/.test(value)) sink(value, where)
+    } else if (value && typeof value === 'object')
+      for (const [key, inner] of Object.entries(value)) {
+        if (/[・·]/.test(key)) sink(key, where)
+        scan(inner, where, sink)
+      }
+  }
+  const all = readdirSync('content', { recursive: true }).filter((name) => name.endsWith('.json'))
+  const load = (name) => JSON.parse(readFileSync(`content/${name}`, 'utf8'))
+  for (const name of all.filter((name) => LOCKED.test(name)))
+    scan(load(name), name, (text) => lockedTitles.add(text))
+  for (const name of all.filter((name) => !LOCKED.test(name)))
+    scan(load(name), `content/${name}`, (text, where) => {
+      if (!lockedTitles.has(text)) dotted.push(`${where}: ${text}`)
+    })
+  for (const name of ['src/strings/id.ts', 'src/strings/en.ts'])
+    scan(readFileSync(name, 'utf8').split('\n'), name, (text, where) =>
+      dotted.push(`${where}: ${text.trim()}`),
+    )
+  if (dotted.length) {
+    console.error(`Galat: ${dotted.length} teks memakai titik tengah, ganti dengan koma:`)
+    for (const line of dotted.slice(0, 20)) console.error(`  ${line}`)
     process.exitCode = 1
   }
 }

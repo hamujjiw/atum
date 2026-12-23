@@ -554,7 +554,7 @@ function mobileBundle(mode: string): Plugin {
     },
     closeBundle() {
       if (mode !== 'mobile') return
-      for (const rel of ['sw.js', '_headers', 'buku', 'email']) {
+      for (const rel of ['sw.js', '_headers', 'buku', 'buku-jft', 'email']) {
         rmSync(join(outDir, rel), { recursive: true, force: true })
       }
       syncIosGoogleUrlScheme(mode)

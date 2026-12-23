@@ -15,10 +15,30 @@ const id = {
   later: 'Nanti aja',
   read: 'Aku udah baca',
   thanks: 'Makasih udah jawab!',
-  plan: {
+  slides: {
     next: 'Lanjut',
     back: 'Kembali',
     step: (n: number, total: number) => `Halaman ${n} dari ${total}`,
+  },
+  news: {
+    /** Isi untuk Riwayat dan versi aplikasi lama. */
+    summary:
+      'Huruf sekarang punya cara ingat, dan Simulasi JFT-Basic lagi gratis. Ada juga Balap Kucing tiap minggu!',
+    open: 'Lihat balapan',
+    letters: {
+      title: 'Belajar huruf jadi lebih gampang',
+      body: 'Kana dan kanji sekarang punya cara ingat dan contoh urutan goresan.',
+    },
+    jft: {
+      title: 'Simulasi JFT lagi gratis',
+      list: ['48 soal, 60 menit', 'Ada bagian mendengar', 'Buka di Ulangan, bagian Ujian'],
+    },
+    race: {
+      title: 'Ada Balap Kucing tiap minggu',
+      list: ['Belajar dan kumpulin XP', 'Mulai lagi dari nol tiap Senin', 'Juara 1 dapat 40 koban'],
+    },
+  },
+  plan: {
     interested: 'Aku tertarik',
     noted: 'Siap, kamu dikabarin pas Maneki dibuka.',
     note: 'Ada masukan? (opsional)',
@@ -77,10 +97,33 @@ const en: AnnouncementStrings = {
   later: 'Maybe later',
   read: 'Got it',
   thanks: 'Thanks for answering!',
-  plan: {
+  slides: {
     next: 'Next',
     back: 'Back',
     step: (n, total) => `Page ${n} of ${total}`,
+  },
+  news: {
+    summary:
+      'Characters now come with memory tips, and the JFT-Basic simulation is free for now. There’s a weekly Cat Race too!',
+    open: 'See the race',
+    letters: {
+      title: 'Learning characters just got easier',
+      body: 'Kana and kanji now have memory tips and stroke order guides.',
+    },
+    jft: {
+      title: 'The JFT simulation is free for now',
+      list: ['48 questions, 60 minutes', 'Listening included', 'Find it in Review, under Exam'],
+    },
+    race: {
+      title: 'There’s a Cat Race every week',
+      list: [
+        'Study and collect XP',
+        'Everyone starts fresh on Monday',
+        'First place wins 40 koban',
+      ],
+    },
+  },
+  plan: {
     interested: 'I’m interested',
     noted: 'Got it, we’ll tell you when Maneki opens.',
     note: 'Any thoughts? (optional)',

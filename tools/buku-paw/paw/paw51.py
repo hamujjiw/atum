@@ -46,7 +46,7 @@ BOOK = Book(
         ),
         Pattern(
             'mou-kanou-neg',
-            'もうV(potensial)ません・よかったら: sudah tak sanggup & tawaran ramah',
+            'もうV(potensial)ません、よかったら: sudah tak sanggup & tawaran ramah',
             'もう + V(potensial)ません; よかったら + kalimat tawaran',
             examples=[
                 'おなかいっぱいです。もう食べられません',

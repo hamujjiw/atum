@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'age',
-            '〜さい・はたち: menanyakan dan menyebut umur',
+            '〜さい、はたち: menanyakan dan menyebut umur',
             'なんさいですか; angka + さい + です; はたちです',
             examples=['なんさいですか', '私ははたちです', '子どもは五さいです', '六さいです'],
             body='Untuk menyebut umur, tambahkan *さい* di belakang angka: *五さい* (5 tahun), *六さい* (6 tahun). '
@@ -104,7 +104,7 @@ BOOK = Book(
     ],
     can=[
         'menyebut nama bulan dengan angka + 月 dan bertanya 何月ですか',
-        'membedakan kata waktu minggu, bulan, dan tahun (せんしゅう・こんしゅう・らいしゅう)',
+        'membedakan kata waktu minggu, bulan, dan tahun (せんしゅう、こんしゅう、らいしゅう)',
         'menanyakan dan menyebut umur dengan なんさいですか, 〜さい, dan はたち',
         'membaca dan menulis kanji 日 月 年',
     ],

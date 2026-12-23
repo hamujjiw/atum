@@ -44,7 +44,7 @@ BOOK = Book(
         ),
         Pattern(
             'kanou',
-            'V(potensial)ます・Nが〜: menyatakan "bisa melakukan ..."',
+            'V(potensial)ます、Nが〜: menyatakan "bisa melakukan ..."',
             'objek + が + V(potensial)ます',
             examples=[
                 'かんじが少し読めます',

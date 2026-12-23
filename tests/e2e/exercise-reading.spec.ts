@@ -77,11 +77,12 @@ for (const [kanji, audio] of [
   })
 }
 
-test('standalone 神 never offers the Kobe recording', async ({ page }) => {
+test('standalone 神 plays its own reading, never the Kobe recording', async ({ page }) => {
   await startKanjiLearn(page, 'kanji:神')
   await playUntil(page, /^Apa arti kanji ini\?$/)
   await expect(page.getByRole('button', { name: 'dewa', exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Dengarkan', exact: true })).toHaveCount(0)
+  await recordKanjiAudio(page)
+  await expectKanjiAudio(page, 'しん')
 })
 
 test('standalone kanji recording coverage', async ({ page }) => {
@@ -113,7 +114,7 @@ test('standalone kanji recording coverage', async ({ page }) => {
   console.log(`Standalone kanji recordings: ${JSON.stringify(counts)}`)
   expect(counts.direct + counts.fallback + counts.silent).toBeGreaterThan(0)
   expect(counts.fallback).toBeGreaterThan(0)
-  expect(counts.silent).toBeGreaterThan(0)
+  expect(counts.silent).toBe(0)
 })
 
 test('kanji tunggal memakai bacaan kata yang mengajarkannya (遠 とお, bukan えん)', async ({
@@ -192,7 +193,7 @@ test('a kanji vocabulary prompt without a whole glossary entry keeps its part hi
     for (const item of itemList) {
       if (item.type !== 'kanji') continue
       for (const word of item.words ?? []) {
-        if (word.kana.includes('・')) continue
+        if (word.kana.includes('、')) continue
         const found = pick(word.jp, word.kana, item.jp)
         if (found) return found
       }

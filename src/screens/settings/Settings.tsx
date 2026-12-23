@@ -22,7 +22,6 @@ import { InstallSheet } from '@/components/app/InstallSheet'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useDevicePref } from '@/hooks/useDevicePref'
 import { useAppState } from '@/hooks/useAppState'
-import { useDeviceVoice } from '@/hooks/useDeviceVoice'
 import { useInstallPrompt } from '@/hooks/useInstallPrompt'
 import { useLetters } from '@/hooks/useLetters'
 import { prefetchSupportMilestone } from '@/hooks/useSupportMilestone'
@@ -36,17 +35,13 @@ import {
   progressService,
   type Locale,
 } from '@/services'
-import type { ThemeMode, VoiceSource } from '@/services/types'
+import type { ThemeMode } from '@/services/types'
 import { t } from '@/strings'
 import { AdminRetention } from './AdminRetention'
 import { ChangeEmailSheet } from './ChangeEmailSheet'
 import styles from './Settings.module.css'
 
 const THEME_OPTIONS: ThemeMode[] = ['system', 'light', 'dark']
-const VOICE_OPTIONS: VoiceSource[] = ['recorded', 'device']
-/** Contoh kalimat saat jenis suara diganti, supaya bedanya langsung terdengar. */
-// Harus kalimat dari materi supaya punya rekaman.
-const VOICE_SAMPLE = 'はじめまして。リナです。'
 
 const TOGGLES: {
   key: 'autoAudio' | 'sfx' | 'music' | 'haptics'
@@ -134,7 +129,6 @@ export function Settings() {
   const goal = user?.onboarding?.dailyGoal ?? 2
   const reason = user?.onboarding?.reason
   const linked = auth.status === 'linked' && user?.provider
-  const deviceVoice = useDeviceVoice()
   const admin = useAdmin()
   const [allLearned, setAllLearned] = useDevicePref('adminAllLearned')
   const [season, setSeason] = useState<Season>(() => japanSeason())
@@ -229,27 +223,6 @@ export function Settings() {
               />
             </div>
           ))}
-          <div className={cx(page.row, page.stack)}>
-            <span className={page.grow}>
-              <span>{t.settings.voice}</span>
-              {!deviceVoice && <span className={page.small}>{t.settings.voiceNoDevice}</span>}
-            </span>
-            {deviceVoice && (
-              <Segmented<VoiceSource>
-                label={t.settings.voice}
-                value={settings?.voice ?? 'recorded'}
-                options={VOICE_OPTIONS.map((value) => ({
-                  value,
-                  label: t.settings.voiceModes[value],
-                }))}
-                onChange={(value) => {
-                  void progressService.updateSettings({ voice: value }).then(() => {
-                    audioService.play(VOICE_SAMPLE)
-                  })
-                }}
-              />
-            )}
-          </div>
           {canFindLevel && (
             <button
               type="button"

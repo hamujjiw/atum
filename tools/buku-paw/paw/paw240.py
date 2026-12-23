@@ -4,7 +4,7 @@ BOOK = Book(
     'paw-240',
     series='Tokyo, Tahap 12: Puncak Tokyo',
     goals=[
-        'menyatakan proses panjang yang berujung pada hasil akhir memakai N・Vにいたる',
+        'menyatakan proses panjang yang berujung pada hasil akhir memakai N、Vにいたる',
         'menyatakan perubahan sikap saat topik atau momen besar tiba memakai 〜となると',
         'mengenal kosakata lisensi, awal langkah baru, dan langit berbintang',
         'membaca dan menulis 5 kanji N2: 了 免 宇 宙 星',
@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'ni-itaru',
-            'N・Vにいたる: akhirnya berujung pada ...',
+            'N、Vにいたる: akhirnya berujung pada ...',
             'N / V(kamus) + にいたる / にいたりました',
             examples=['長い研究のけっか、理論が完成するにいたりました', '毎日の勉強により、卒業と修了にいたりました'],
             body='Pola *にいたる* menyatakan bahwa setelah melewati proses panjang atau berbagai tahapan, akhirnya tercapai hasil penting tersebut. Pola ini sering dipakai dalam bentuk lampau resmi *にいたりました* untuk laporan, pidato, atau ringkasan perjalanan.',
@@ -93,7 +93,7 @@ BOOK = Book(
         kanji_write(('しゅうりょう', '修了'), ('めんきょ', '免許'), ('うちゅう', '宇宙'), ('ほしぞら', '星空')),
     ],
     can=[
-        'menyatakan proses panjang yang berujung pada hasil akhir memakai N・Vにいたる',
+        'menyatakan proses panjang yang berujung pada hasil akhir memakai N、Vにいたる',
         'menyatakan perubahan sikap saat topik atau momen besar tiba memakai 〜となると',
         'membaca dan menulis kanji 了 免 宇 宙 星',
     ],

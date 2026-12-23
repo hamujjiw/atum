@@ -5,28 +5,6 @@
   text-align: center;
 }
 
-.heroProgress {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.drillRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.drillRow > button {
-  flex: 1 1 auto;
-  width: auto;
-  min-width: max-content;
-  padding-inline: var(--space-2);
-  font-size: var(--type-caption);
-  line-height: var(--type-caption-leading);
-  white-space: nowrap;
-}
-
 .learnGlyphs {
   margin-left: 8px;
   font-size: var(--jp-base);
@@ -136,6 +114,10 @@
   --glyph-room: 80px;
 }
 
+.sheetKana:has(rt) {
+  --glyph-size: 40px;
+}
+
 .sheetText {
   display: flex;
   flex-direction: column;
@@ -154,24 +136,29 @@
   line-height: var(--type-heading-leading);
 }
 
+.sheetKanji {
+  gap: var(--space-3);
+}
+
+.sheetKanji .sheetKana {
+  width: 80px;
+  height: 80px;
+}
+
 .readings {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 0 var(--space-5);
 }
 
 .readingRow {
   display: flex;
-  flex: 1 1 120px;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-primary-border);
-  border-radius: var(--radius-card);
-  background: var(--color-primary-faint);
+  align-items: baseline;
+  gap: var(--space-2);
 }
 
 .readingRow dt {
+  flex-shrink: 0;
   color: var(--color-text-muted);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
@@ -180,9 +167,9 @@
 
 .readingRow dd {
   color: var(--color-primary-ink);
-  font-size: var(--type-heading);
+  font-size: var(--jp-xs);
   font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-leading);
+  line-height: 1.5;
 }
 
 .exampleRt {
@@ -202,6 +189,15 @@
   line-height: var(--type-caption-leading);
 }
 
+.sheetActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.sheetActions > button {
+  padding-inline: var(--space-2);
+}
+
 .example {
   display: flex;
   flex-direction: column;
@@ -212,8 +208,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 60px;
-  padding: 10px 14px;
+  min-height: 56px;
+  padding: 4px 14px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-choice);
   background: var(--color-surface);
@@ -238,24 +234,22 @@
   color: var(--color-primary-ink);
 }
 
-.signList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.wordList {
   margin: 0;
   padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-choice);
   list-style: none;
 }
 
-.signChip {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-text);
-  border-top: 6px solid var(--color-primary);
-  border-radius: var(--radius-button);
-  background: var(--color-surface);
+.wordList > .exampleRow {
+  border: 0;
+  border-radius: 0;
+}
+
+.wordList > .exampleRow + .exampleRow {
+  border-top: 2px solid var(--color-border);
 }
 
 .sheetPlay {
@@ -295,4 +289,20 @@
 
 .writePair > button {
   padding-inline: var(--space-2);
+}
+
+/* HP pendek (360 x 640): lembar detail tetap muat tanpa gulir. */
+@media (max-height: 650px) {
+  .sheet {
+    gap: var(--space-3);
+  }
+
+  .sheetKanji {
+    gap: var(--space-2);
+  }
+
+  .sheetKanji .sheetKana {
+    width: 72px;
+    height: 72px;
+  }
 }

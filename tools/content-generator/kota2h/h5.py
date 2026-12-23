@@ -35,10 +35,10 @@ unit('h-u9', 6, 'Ada di Mana?', 'Where Is It?',
 collect('テーブル', '🍽️', 'meja makan', 'table', key='teeburu')
 collect('スプーン', '🥄', 'sendok', 'spoon', key='supuun')
 
-NI_GA = pattern('ni-ga-arimasu', 'N(tempat)にNがあります・います', 'di tempat ada N', 'there is N at a place',
+NI_GA = pattern('ni-ga-arimasu', 'N(tempat)にNがあります、います', 'di tempat ada N', 'there is N at a place',
                 'にわにねこがいます')
-POS = pattern('ichi', 'Nのうえ・した・なか', 'di atas, di bawah, di dalam N', 'on, under, in N', 'つくえのうえ')
-WA_NI = pattern('wa-ni-arimasu', 'NはN(tempat)にあります・います', 'N ada di tempat', 'N is at a place',
+POS = pattern('ichi', 'Nのうえ、した、なか', 'di atas, di bawah, di dalam N', 'on, under, in N', 'つくえのうえ')
+WA_NI = pattern('wa-ni-arimasu', 'NはN(tempat)にあります、います', 'N ada di tempat', 'N is at a place',
                 'えきはがっこうのまえにあります')
 YA = pattern('ya', 'N1やN2(など)', 'N1, N2, dan lain-lain', 'N1, N2, and so on', 'ほんやしゃしんなど')
 spare('や', YA)
@@ -115,7 +115,7 @@ HAI_SHITA = S('はい、いすの下です。', 'Ya, di bawah kursi.', "Yes, it'
               context=('Jawaban untuk "Apakah payungnya di bawah kursi?"', 'Answer to "Is the umbrella under the chair?"'))
 UE_SHITA_Q = S('上ですか、下ですか。', 'Di atas atau di bawah?', 'On top or underneath?', [KAKA])
 
-CARD_POS = card('Nのうえ・した・なか',
+CARD_POS = card('Nのうえ、した、なか',
                 'Letak ditulis benda + の + letak + に: つくえの上に, di atas meja. 下 bawah, 中 dalam, 前 depan.',
                 'Location is noun + の + position + に: つくえの上に, on the desk. 下 under, 中 inside, 前 in front.',
                 [TSUKUE_UE, ISU_SHITA])
@@ -274,7 +274,7 @@ word('sen-1000', '千', 'せん')
 
 KAZU = pattern('kazoeru', 'Nを(jumlah)ください', 'minta N sejumlah ~', 'N, (number) please', 'りんごをひとつください')
 NINZU = pattern('ninzu', '〜人', 'jumlah orang', 'number of people', 'ふたりいます')
-KIKAN = pattern('kikan', '〜時間・〜分かかります', 'memakan waktu ~', 'takes ~ (time)', 'じゅっぷんかかります')
+KIKAN = pattern('kikan', '〜時間、〜分かかります', 'memakan waktu ~', 'takes ~ (time)', 'じゅっぷんかかります')
 DAKE = pattern('dake', '〜だけ', 'hanya ~', 'only ~', 'いちじかんだけ')
 spare('だけ', DAKE)
 
@@ -402,7 +402,7 @@ BASU_SANJUPPUN = S('バスで三十分かかります。', 'Naik bus makan waktu
 FUNE_JUUGOFUN = S('ふねは十五分かかります。', 'Kapalnya makan waktu lima belas menit.', 'The boat takes fifteen minutes.',
                   [KIKAN])
 
-CARD_KIKAN = card('〜時間・〜分かかります',
+CARD_KIKAN = card('〜時間、〜分かかります',
                   'Lama waktu: 一時間 (satu jam), 十分 (sepuluh menit), lalu かかります. Untuk bertanya: '
                   'どのくらいかかりますか.',
                   'For how long: 一時間 (one hour), 十分 (ten minutes), then かかります. To ask: どのくらいかかりますか.',

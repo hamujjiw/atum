@@ -17,7 +17,6 @@ interface MilestoneState {
 
 const DEFAULT_SLUG = 'mobile'
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000
-const PREFETCH_COOLDOWN_MS = 30_000
 const STORAGE_PREFIX = 'atum:support-milestone:'
 
 const memoryCache = new Map<string, CacheEntry>()
@@ -76,13 +75,12 @@ function initialMilestoneState(slug: string): MilestoneState {
 
 /**
  * Mengambil ringkasan milestone publik lebih awal lewat REST tanpa membuka kanal Realtime,
- * agar halaman `/feed-atum` tampil di frame pertama saat pengguna mengetuk ajakan.
+ * agar halaman `/feed-atum` tampil di frame pertama saat pengguna mengetuk ajakan. Dilewati selama simpanan 24 jam
+ * terakhir masih ada, karena halamannya sendiri selalu memuat angka terbaru saat dibuka.
  */
 export function prefetchSupportMilestone(slug = DEFAULT_SLUG): void {
   if (typeof window === 'undefined' || !hasSupabaseConfig) return
-  const cached = readCache(slug)
-  if (cached && Date.now() - cached.at < PREFETCH_COOLDOWN_MS) return
-  if (inFlight.has(slug)) return
+  if (readCache(slug) || inFlight.has(slug)) return
   const startedAt = Date.now()
   const request = import('@/services/supabase/milestoneService')
     .then((mod) => mod.fetchSupportMilestone(slug))

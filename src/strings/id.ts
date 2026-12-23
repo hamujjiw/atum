@@ -38,9 +38,6 @@ export const t = {
     ],
     action: 'Feed lewat Saweria',
     optional: 'Sukarela, seikhlasnya aja.',
-    promptTitle: 'Mau atum ada di HP kamu?',
-    promptBody: 'Yuk, bantu atum hadir di Play Store & App Store.',
-    later: 'Nanti aja',
     soonInvite: 'Mau ini cepat hadir? Yuk, bantu atum.',
     examSupport: 'Selamat lulus! Kalau terbantu, yuk bantu atum terus berkembang.',
     latsolSupport: 'Skor mantap! Kalau latihan ini membantu, yuk bantu atum terus berkembang.',
@@ -177,6 +174,10 @@ export const t = {
   rank: {
     title: 'Balap Kucing',
     left: (days: number) => `${days} hari lagi`,
+    /** Tampil begitu XP hari ini mencapai batas harian balapan. */
+    full: 'XP hari ini penuh, lanjut besok!',
+    /** Tampil begitu XP dari mengulang mencapai batasnya hari ini. */
+    repeatFull: 'XP ngulang penuh, coba yang baru!',
     you: 'Kamu',
     xp: (xp: number) => `${formatNumber(xp)} XP`,
     place: (place: number) => `${place <= 3 ? 'Juara' : 'Urutan'} ${place}`,
@@ -192,8 +193,7 @@ export const t = {
       ['Urutan 4 sampai 10', 10],
       ['Capai target 5 hari', 20],
     ] as readonly (readonly [string, number])[],
-    sheetNote:
-      'Hadiahnya dijumlahkan. Hadiah juara cair hari Senin kalau ada minimal 5 orang yang belajar.',
+    sheetNote: 'Hadiah juara cair Senin, minimal 5 orang belajar.',
     champion: 'Juara minggu lalu',
     tags: { maneki: 'Maneki', pass: 'Sakura' },
     list: 'Daftar pembalap',
@@ -202,10 +202,13 @@ export const t = {
     failed: 'Balapan belum bisa dimuat.',
     retry: 'Coba lagi',
     how: [
-      'Belajar kayak biasa, XP-mu dihitung.',
-      'Lawanmu paling banyak 30 orang acak.',
-      'Mulai lagi dari nol tiap Senin.',
+      'Maks. 1.000 XP sehari',
+      'Maks. 30 lawan acak',
+      'Mulai dari nol tiap Senin',
     ] as readonly string[],
+    /** Baris cara main; `soon` selama aturan barunya belum berlaku. */
+    repeat: (soon: boolean) =>
+      soon ? 'Mulai Senin, ngulang maks. 100 XP' : 'Ngulang maks. 100 XP',
     join: 'Ikut balapan',
     signIn: 'Masuk untuk ikut',
     nameLabel: 'Nama pembalap',
@@ -402,7 +405,7 @@ export const t = {
       'kata-small': 'sha → シャ',
       'hira-double': 'kitte → きって',
       'kata-double': 'kappu → カップ',
-      'hira-long': 'えい・おう・おお',
+      'hira-long': 'えい、おう、おお',
       'kata-long': 'ko-hi- → コーヒー',
       'kata-loan': 'fe → フェ, thi → ティ, we → ウェ',
     },
@@ -492,7 +495,7 @@ export const t = {
     L02Word: 'Dengarkan, lalu pilih katanya',
     L03: 'Apa artinya?',
     L04: 'Pilih terjemahan yang benar',
-    kanaPick: 'Pilih huruf yang benar',
+    kanaPick: 'Mana huruf untuk bunyi ini?',
     L04Picture: (meaning: string) => `Mana yang artinya “${meaning}”?`,
     kanjiMeaning: 'Apa arti kanji ini?',
     kanjiPick: 'Pilih kanjinya',
@@ -507,6 +510,7 @@ export const t = {
     L07: 'Ketik dalam hiragana',
     L07Kana: 'Ubah ke hiragana',
     L07StartsWith: 'Diawali',
+    L07Polite: 'Tulis bentuk sopannya',
     L07Kata: 'Ubah ke katakana',
     L07Listen: 'Dengar, lalu ketik',
     L09: 'Isi bagian yang kosong',
@@ -541,9 +545,8 @@ export const t = {
     answerArea: 'Area jawaban',
     wordBank: 'Potongan kata',
     typePlaceholder: 'Ketik romaji di sini',
-    typeHint: "Ketik romaji, jadi hiragana. n akhir jadi ん saat diperiksa (atau n'); - untuk ー.",
-    typeHintKata:
-      "Ketik romaji, jadi katakana. n akhir jadi ン saat diperiksa (atau n'); - bunyi panjang.",
+    typeHint: 'Ketik huruf biasa, otomatis jadi hiragana.',
+    typeHintKata: 'Ketik huruf biasa, otomatis jadi katakana. Bunyi panjang pakai -',
     kanaScriptLabel: 'Mode huruf ketik',
     kanaHira: 'Hiragana',
     kanaKata: 'Katakana',
@@ -789,6 +792,7 @@ export const t = {
 
   activities: {
     title: 'Kafe & cerita',
+    short: 'Cerita',
     cafe: 'Kafe',
     chats: 'Obrolan',
     stories: 'Cerita',
@@ -842,6 +846,7 @@ export const t = {
   },
   chat: {
     homeEntry: (name: string) => `Ngobrol sama ${name}`,
+    homeShort: 'Ngobrol',
     title: (name: string) => `Ngobrol dengan ${name}`,
     close: 'Keluar dari obrolan',
     musicOn: 'Nyalakan musik',
@@ -1021,6 +1026,7 @@ export const t = {
   },
 
   home: {
+    shortcuts: 'Pintasan',
     dailyGoalAria: (done: number, goal: number) =>
       `Target hari ini: ${done} dari ${goal} pelajaran`,
     reviewEmpty: 'Ulangan beres',
@@ -1276,7 +1282,6 @@ export const t = {
     inHours: (hours: number) => (hours <= 1 ? 'dalam 1 jam' : `dalam ${hours} jam`),
     inDays: (days: number) => `dalam ${days} hari`,
     levels: 'Hafalanmu',
-    practiceTitle: 'Latihan pilihan',
     practiceDone: 'Latihan selesai!',
     flash: {
       name: 'Tantangan kilat',
@@ -1324,12 +1329,8 @@ export const t = {
   },
 
   latsol: {
-    title: 'Latihan soal',
-    hubTitle: 'Latihan soal JLPT',
-    openTag: 'Terbuka untuk semua',
     paidLevel: 'Butuh Atum Pass',
     paidAction: (type: string) => `${type} terkunci, butuh Atum Pass`,
-    subtitle: '10 soal, tanpa batas waktu',
     soon: (level: string) => `Latihan soal ${level} segera hadir.`,
     types: {
       kosakata: 'Kosakata',
@@ -1354,7 +1355,9 @@ export const t = {
   patterns: {
     count: (learned: number, total: number) => `${learned} dari ${total} pola dipelajari`,
     searchLabel: 'Cari pola tata bahasa',
-    searchPlaceholder: 'Cari rumus...',
+    searchPlaceholder: 'Cari pola atau arti',
+    searchPlaceholderShort: 'Cari pola',
+    legend: 'N benda, V kerja, A sifat',
     clearSearch: 'Hapus pencarian pola',
     emptyLearned: 'Belum ada pola yang dipelajari di kota ini.',
     emptySearch: 'Tidak ada pola yang cocok.',
@@ -1362,7 +1365,6 @@ export const t = {
     filterLabel: 'Filter pola',
     filterLearned: 'Dipelajari',
     filterAll: 'Semua',
-    pawCount: (count: number) => `${count} pola`,
     examplesTitle: 'Contoh kalimat',
     loadingExamples: 'Memuat contoh...',
     openPaw: (paw: number) => `Buka Paw ${paw}`,
@@ -1385,9 +1387,27 @@ export const t = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'lulus' : 'belum lulus'}`,
     jlptTitle: 'JLPT',
-    jlptMeta: 'N5 sampai N3',
-    jlptOpen: 'Pilih level',
+    jlptMeta: 'Latihan 10 soal atau simulasi penuh',
     jlptLevelLabel: 'Level JLPT',
+    jftTitle: 'JFT-Basic',
+    previewNote: {
+      jft: 'Lagi gratis, yuk cobain!\nNanti masuk Atum Pass.',
+      latsol: (level: string) => `${level} lagi gratis, yuk cobain!\nNanti masuk Atum Pass.`,
+    },
+    jftSim: {
+      title: 'Simulasi JFT-Basic',
+      short: 'Simulasi',
+      result: 'Hasil simulasi JFT-Basic',
+      oneClock: 'Satu waktu buat semua bagian, jalan terus sampai selesai.',
+      noReturn: 'Bagian yang sudah selesai nggak bisa dibuka lagi.',
+      twice: 'Rekaman bisa diputar 2 kali.',
+      breakMeta: (count: number) => `${count} soal, waktu tetap jalan`,
+    },
+    jftMeta: 'Tes bahasa Jepang untuk kerja',
+    jftRules: [
+      'Soal latihan buatan atum, bukan soal resmi.',
+      'Kata dan kanjinya dari Paw 1 sampai 96.',
+    ],
     jlptSoon: (level: string) => `Simulasi ${level} segera hadir.`,
     sampleTitle: 'Contoh soal',
     sampleStart: 'Coba contoh soal',
@@ -1398,6 +1418,8 @@ export const t = {
       dengar: 'Dengar',
       baca: 'Baca',
       tulis: 'Tulis',
+      percakapan: 'Percakapan dan ungkapan',
+      membaca: 'Membaca',
     },
     sectionShort: {
       kosakata: 'Kosakata',
@@ -1406,6 +1428,8 @@ export const t = {
       dengar: 'Dengar',
       baca: 'Baca',
       tulis: 'Tulis',
+      percakapan: 'Percakapan',
+      membaca: 'Membaca',
     },
     kinds: {
       baca: 'Baca kanji',
@@ -1425,6 +1449,13 @@ export const t = {
       dengarArti: 'Dengar kalimat',
       bacaArti: 'Baca kalimat',
       ketik: 'Tulis kalimat',
+      artiKata: 'Arti kata',
+      kanjiPas: 'Pilih kanji',
+      ungkapan: 'Pilih ungkapan',
+      obrolan: 'Dengar obrolan',
+      layanan: 'Dengar di toko',
+      pengumuman: 'Dengar pengumuman',
+      pesan: 'Baca pesan',
     },
     prompts: {
       baca: 'Bagaimana bacaan kata yang bergaris?',
@@ -1444,6 +1475,13 @@ export const t = {
       dengarArti: 'Dengarkan kalimatnya. Apa artinya?',
       bacaArti: 'Apa arti kalimat ini?',
       ketik: 'Tulis dalam bahasa Jepang.',
+      artiKata: 'Mana kata yang cocok dengan gambarnya?',
+      kanjiPas: 'Pilih kanji yang masuk ke dalam kurung.',
+      ungkapan: 'Pilih ungkapan yang pas dengan percakapannya.',
+      obrolan: 'Dengarkan, lalu jawab pertanyaannya.',
+      layanan: 'Dengarkan, lalu jawab pertanyaannya.',
+      pengumuman: 'Dengarkan, lalu jawab pertanyaannya.',
+      pesan: 'Baca pesannya, lalu jawab pertanyaannya.',
     },
     partOf: (part: number, total: number) => `Bagian ${part} dari ${total}`,
     sectionMeta: (count: number, minutes: number) => `${count} soal, ${minutes} menit`,
@@ -1463,6 +1501,8 @@ export const t = {
     listenWait: 'Rekaman mulai sebentar lagi',
     listenBlocked: 'Audio tertahan, ketuk untuk memutar',
     listenRetry: 'Putar rekaman',
+    listenPlays: (left: number) => `Putar rekaman (${left}x)`,
+    pictures: { tidur: 'Kucing sedang tidur' },
     spokenChoice: (number: number) => `Ucapan ${number}`,
     dontKnow: 'Nggak tahu, lanjut',
     official: 'Percobaan resmi',
@@ -1590,6 +1630,25 @@ export const t = {
     bodyAll: 'Mantap! Semuanya sudah tercatat di peta.',
     bodySome: 'Yang lolos sudah tercatat di peta. Sisanya bisa dites lagi besok.',
     bodyNone: 'Buka Paw-nya dulu buat mengulang, lalu tes lagi besok.',
+  },
+
+  bukuJft: {
+    title: 'Buku JFT',
+    lead: '16 situasi, dari kerja sampai darurat.',
+    chapter: (n: number) => `Bab ${n}`,
+    preview: 'Lagi gratis, yuk cobain! Nanti bab 2 sampai 16 masuk Atum Pass.',
+    open: 'Buka',
+    listen: 'Dengar',
+    listenTitle: (n: number) => `Audio Buku JFT bab ${n}`,
+    listenIntro: 'Ketuk tombol suara buat mendengar kata, percakapan, dan soalnya.',
+    phrases: 'Ungkapan',
+    exam: 'Soal mendengar',
+    examHint: 'Dengarkan paling banyak dua kali, lalu jawab di bukumu.',
+    question: (n: number) => `Soal ${n}`,
+    playDialog: 'Putar percakapan',
+    playQuestion: (n: number) => `Putar soal ${n}`,
+    stop: 'Berhenti',
+    allBooks: 'Lihat semua Buku JFT',
   },
 
   bukuPaw: {
@@ -1957,6 +2016,7 @@ export const t = {
     practiceLabel: 'Latihan kata',
     confusableTitle: 'Kata mirip',
     confusableLabel: 'Kata mirip',
+    moreDrills: 'Lainnya',
     confusableLocked: 'Belum ada pasangan mirip',
     flashLocked: 'Pelajari 4 kata dulu',
     practiceDone: 'Latihan selesai!',
@@ -1972,6 +2032,7 @@ export const t = {
   kana: {
     inTown: 'Ada di kota',
     tryWrite: 'Coba tulis',
+    moreWords: 'Kata lain',
     writeFree: 'Tulis tanpa contoh',
     writeGuided: 'Tulis pakai contoh',
     writeRestart: 'Ulangi dari awal',
@@ -1997,8 +2058,10 @@ export const t = {
     heading: (script: string) => `Ayo belajar ${script.toLowerCase()}!`,
     learnedCount: (count: number, total: number) => `${count} dari ${total} huruf dipelajari`,
     pawProgress: (count: number, total: number) => `${count} dari ${total} huruf dasar menuju Paw`,
-    pawProgressShort: (count: number, total: number) => `Menuju Paw (${count}/${total})`,
-    learn: 'Pelajari huruf',
+    pawProgressShort: 'Menuju Paw',
+    learn: 'Pelajari',
+    drillLetters: 'Kenali huruf',
+    drillKanji: 'Kenali kanji',
     practiceTitle: 'Latihan',
     confusableTitle: 'Huruf mirip',
     kanjiConfusableTitle: 'Kanji mirip',
@@ -2031,9 +2094,6 @@ export const t = {
     theme: 'Mode gelap',
     themeModes: { system: 'Ikuti HP', light: 'Terang', dark: 'Gelap' },
     autoAudio: 'Putar audio otomatis',
-    voice: 'Jenis suara',
-    voiceNoDevice: 'Pakai rekaman suara atum.',
-    voiceModes: { recorded: 'Rekaman', device: 'Perangkat' },
     sfx: 'Efek suara',
     music: 'Musik latar',
     haptics: 'Getaran',
@@ -2368,12 +2428,6 @@ export const t = {
         'Rekaman dibuat dari teks atum dengan layanan ini, lalu ujungnya dirapikan dan kerasnya disamakan.',
       links: ['azureSpeech', 'azureTerms'] as const,
     },
-    voiceDevice: {
-      title: 'Suara cadangan',
-      use: 'Membacakan teks yang belum punya rekaman, atau semua teks kalau kamu memilih suara Perangkat di Pengaturan.',
-      by: 'Mesin suara (text to speech) bawaan perangkat atau browser',
-      license: 'Tidak disertakan di atum, diputar langsung oleh perangkat.',
-    },
     links: {
       kanjivg: 'Situs KanjiVG',
       ccBySa: 'Lisensi CC BY-SA 3.0',
@@ -2414,7 +2468,7 @@ export const t = {
       },
       {
         title: 'Suara',
-        body: 'Rekaman bahasa Jepang dibuat sebelumnya dengan Azure AI Speech, bukan dari suara pengguna. atum tidak merekam mikrofon. Jika memakai suara Perangkat atau rekaman belum tersedia, teks dibacakan mesin suara browser yang dapat memakai server penyedianya.',
+        body: 'Rekaman bahasa Jepang dibuat sebelumnya dengan Azure AI Speech, bukan dari suara pengguna. atum tidak merekam mikrofon.',
       },
       {
         title: 'Iklan dan analitik',
@@ -2531,9 +2585,6 @@ export const t = {
       ],
     } satisfies Record<MascotId, string[]>,
     streak: (days: number) => `Sudah ${days} hari berturut\u2011turut. Lanjutkan!`,
-    kana: (count: number) => `${count} huruf hiragana dan katakana sudah kamu kenal. Teliti terus.`,
-    reviewGreeting: 'Ulang sebentar, aku temani.',
-    words: (count: number) => `${formatNumber(count)} kata sudah kamu kumpulkan.`,
   },
   invite: {
     mistakes: (count: number) =>

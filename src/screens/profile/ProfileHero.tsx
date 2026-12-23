@@ -1,24 +1,23 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { Cat, Icon, IconButton, Jp } from '@/components/ui'
+import { Cat, Icon, IconButton } from '@/components/ui'
 import type { CatExpression, CatMood } from '@/domain/mascot'
 import { dayPart } from '@/domain/dates'
-import type { SrsItem } from '@/domain/srs'
-import { useMascot } from '@/hooks/useMascot'
+import type { SetId } from '@/domain/costume'
+import { useMascot, useWear } from '@/hooks/useMascot'
 import { useJapanSeason } from '@/hooks/useJapanSeason'
 import { cx } from '@/lib/cx'
-import { itemsById } from '@/services/local/contentService'
 import { t, type BubbleLine } from '@/strings'
 import styles from './Profile.module.css'
 import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
 
-const FLOATERS = 6
-const DEFAULT_FLOATERS = ['ね', 'こ', 'に', 'ゃ', 'あ', 'ん']
 const LOVE_TAPS = 5
 const COMBO_MS = 1500
 const REACTION_MS = 1600
 const LOVE_MS = 2600
 const CYCLE_MS = 5000
+/** Jarak jari bergeser di atas kucing yang dihitung satu elusan. */
+const STROKE_PX = 70
 
 const PET_EXPRESSIONS: readonly CatExpression[] = ['happy', 'wink', 'smug', 'laugh', 'shy']
 
@@ -27,32 +26,31 @@ interface Heart {
   x: number
 }
 
-/** Kata dan huruf yang sudah dipelajari, melayang pelan di latar. */
-function floatersOf(srs: Record<string, SrsItem>): string[] {
-  const learned = Object.keys(srs)
-    .map((id) => itemsById[id])
-    .filter((item) => item && (item.type === 'kana' || item.type === 'vocab'))
-    .map((item) => item?.jp ?? '')
-    .filter((jp) => jp.length > 0 && jp.length <= 3)
-  const picked = learned.slice(-FLOATERS)
-  return [...picked, ...DEFAULT_FLOATERS].slice(0, FLOATERS)
-}
-
 interface ProfileHeroProps {
   catLabel: string
   name: string | null
   now: number
   goalDone: boolean
-  srs: Record<string, SrsItem>
 }
 
+const CAT_SIZE = 236
 /** Jarak kepala dari tepi bawah pita, untuk menaruh gelembung sapaan. */
-const CAT_SIZE = 128
-const CAT_HEAD = 97
+const CAT_HEAD = 190
+/** Kostum bertopi tinggi: gelembungnya naik supaya topinya tidak tertutup. */
+const TALL_HEAD = 212
+const TALL_SETS: ReadonlySet<SetId> = new Set([
+  'bento',
+  'penyihir',
+  'astronot',
+  'samurai',
+  'kitsune',
+])
 
-export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
+export function ProfileHero({ catLabel, name, now, goalDone }: ProfileHeroProps) {
   const season = useJapanSeason()
   const reactions = t.profile.reactions[useMascot()]
+  const wear = useWear()
+  const head = wear && TALL_SETS.has(wear) ? TALL_HEAD : CAT_HEAD
   const navigate = useNavigate()
   const [taps, setTaps] = useState(0)
   const [reaction, setReaction] = useState<{
@@ -64,6 +62,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
   const [cycle, setCycle] = useState(0)
   const combo = useRef({ count: 0, last: 0 })
   const reset = useRef(0)
+  const stroke = useRef({ x: 0, moved: 0, down: false, petted: false })
 
   useEffect(() => () => window.clearTimeout(reset.current), [])
 
@@ -84,7 +83,6 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
   const mood: CatMood = reaction?.mood ?? (asleep ? 'sleep' : 'idle')
   const expression: CatExpression | undefined =
     reaction?.expression ?? (asleep ? 'sleep' : undefined)
-  const floaters = floatersOf(srs)
 
   const pet = () => {
     const time = Date.now()
@@ -101,7 +99,9 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
             expression: PET_EXPRESSIONS[taps % PET_EXPRESSIONS.length] ?? 'happy',
           },
     )
-    const burst = love ? [-64, -32, 0, 32, 64] : [Math.round(Math.random() * 48 - 24)]
+    const burst = love
+      ? [-92, -58, 0, 58, 92]
+      : [(taps % 2 ? 1 : -1) * Math.round(56 + Math.random() * 28)]
     setHearts((list) => [
       ...list.slice(-6),
       ...burst.map((x, index) => ({ id: taps * 10 + index, x })),
@@ -116,18 +116,30 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
     )
   }
 
+  const strokeStart = (event: PointerEvent) => {
+    stroke.current = { x: event.clientX, moved: 0, down: true, petted: false }
+  }
+
+  const strokeMove = (event: PointerEvent) => {
+    const now = stroke.current
+    if (!now.down) return
+    now.moved += Math.abs(event.clientX - now.x)
+    now.x = event.clientX
+    if (now.moved < STROKE_PX) return
+    now.moved = 0
+    now.petted = true
+    pet()
+  }
+
+  const strokeEnd = () => {
+    stroke.current.down = false
+  }
+
   return (
-    <div className={styles.band} style={{ '--cat-head': `${CAT_HEAD}px` } as CSSProperties}>
+    <div className={styles.band} style={{ '--cat-head': `${head}px` } as CSSProperties}>
       <div className={styles.backdrop} aria-hidden="true">
         <SeasonalBackdrop variant="profile" />
       </div>
-      <span className={styles.floaters} aria-hidden="true">
-        {floaters.map((jp, index) => (
-          <Jp key={index} style={{ '--i': index } as CSSProperties}>
-            {jp}
-          </Jp>
-        ))}
-      </span>
       <IconButton
         icon="settings"
         label={t.profile.settings}
@@ -153,7 +165,15 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
         type="button"
         className={styles.petCat}
         aria-label={t.profile.pet(catLabel)}
-        onClick={pet}
+        onPointerDown={strokeStart}
+        onPointerMove={strokeMove}
+        onPointerUp={strokeEnd}
+        onPointerCancel={strokeEnd}
+        onPointerLeave={strokeEnd}
+        onClick={() => {
+          if (!stroke.current.petted) pet()
+          stroke.current.petted = false
+        }}
       >
         <span key={taps} className={cx(styles.catWrap, taps > 0 && styles.squish)}>
           <Cat mood={mood} expression={expression} size={CAT_SIZE} label="" />
@@ -165,7 +185,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
             style={{ '--x': `${heart.x}px` } as CSSProperties}
             aria-hidden="true"
           >
-            <Icon name="heart" size={22} />
+            <Icon name="heart" size={28} />
           </span>
         ))}
       </button>

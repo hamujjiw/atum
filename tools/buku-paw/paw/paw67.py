@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'ka-dou-ka',
-            '〜か・〜かどうか: menyisipkan pertanyaan dalam kalimat',
+            '〜か、〜かどうか: menyisipkan pertanyaan dalam kalimat',
             'kalimat tanya (bentuk biasa) + か / かどうか、 + 知っていますか / 調べます',
             examples=[
                 '船が何時に出るか、知っていますか',
@@ -44,14 +44,14 @@ BOOK = Book(
         ),
         Pattern(
             'no-wa-ga',
-            '〜のは〜です・〜のがすき: menjadikan kegiatan sebagai kata benda',
+            '〜のは〜です、〜のがすき: menjadikan kegiatan sebagai kata benda',
             'V(kamus) + のは + kata sifat + です; V(kamus) + のが + すきです',
             examples=[
                 'びじゅつかんでえを見るのがすきです',
             ],
             body='Untuk membicarakan suatu kegiatan sebagai topik atau objek kesukaan ("melihat lukisan itu menyenangkan / '
                  'saya suka melihat lukisan"), tambahkan *の* tepat setelah kata kerja bentuk kamus (*見るの*). '
-                 'Setelah itu, pasang partikel seperti kata benda biasa: *のは* (topik) atau *のが* (objek すき・じょうず).',
+                 'Setelah itu, pasang partikel seperti kata benda biasa: *のは* (topik) atau *のが* (objek すき、じょうず).',
             tips=[
                 'Kata kerja tidak bisa langsung diikuti は atau が tanpa の: 見るのがすきです, bukan ✗{見るがすきです}.',
                 'Pola 〜のは〜です dipakai untuk menilai suatu kegiatan (misalnya 見るのは楽しいです), sedangkan 〜のがすきです untuk hobi atau kesukaan.',

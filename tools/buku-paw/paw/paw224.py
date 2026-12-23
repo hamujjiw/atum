@@ -24,7 +24,7 @@ BOOK = Book(
         Pattern(
             'koto-ni-wa-naranai',
             '〜ことにはならない: bukan berarti ...',
-            'V・いA(biasa) / なA(な) + ことにはならない',
+            'V、いA(biasa) / なA(な) + ことにはならない',
             examples=['方針を決めただけでは、問題が終わったことにはなりません', '昇進しただけでは、せいこうしたことにはなりません'],
             body='Pola *〜ことにはならない* menyangkal kesimpulan logis yang terlalu cepat. Kamu memakainya untuk menegaskan bahwa satu syarat atau tindakan belum cukup untuk langsung dianggap hasil akhir.',
             tips=[

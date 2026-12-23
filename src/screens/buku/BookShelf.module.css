@@ -1,0 +1,113 @@
+/* Rak buku: sampul berwarna, empat kolom di desktop dan dua kolom di HP. */
+.intro {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  line-height: var(--type-caption-leading);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
+}
+
+.cover {
+  position: relative;
+  flex: 1;
+  min-height: 136px;
+  padding: var(--space-3) var(--space-3) 60px;
+  background: var(--tahap);
+  color: var(--color-on-color);
+}
+
+.number {
+  display: block;
+  font-size: var(--type-label);
+  line-height: var(--type-label-leading);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-strong);
+  line-height: 1.3;
+}
+
+.cat {
+  position: absolute;
+  right: var(--space-1);
+  bottom: 0;
+  width: auto;
+  height: 62px;
+}
+
+.actions {
+  display: flex;
+}
+
+.action {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary-ink);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  cursor: pointer;
+}
+
+.action + .action {
+  border-left: 2px solid var(--color-border);
+}
+
+.action:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.action:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+@media (min-width: 1024px) {
+  main.wide {
+    max-width: 1072px;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .cover {
+    min-height: 112px;
+    padding: var(--space-3) 92px var(--space-3) var(--space-4);
+  }
+
+  .cat {
+    right: var(--space-2);
+    height: 84px;
+  }
+}

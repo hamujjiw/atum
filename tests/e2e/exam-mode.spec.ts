@@ -115,8 +115,8 @@ for (const viewport of [
     await expect(page.getByRole('radio', { name: 'Ujian' })).toHaveAttribute('aria-checked', 'true')
 
     // Simulasi JLPT: N5, N4, dan N3 terkunci dengan progres Paw; contoh soal terbuka untuk semua level.
-    await page.getByRole('button', { name: 'Pilih level' }).click()
-    await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+    await page.getByRole('button', { name: 'Simulasi N5' }).click()
+    await expect(page).toHaveURL(/\/ujian\/jlpt\?level=N5$/)
     await expect(page.getByText('Selesaikan Paw N5 dulu (0/48)')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await page.getByRole('radio', { name: 'N4' }).click()
@@ -197,7 +197,7 @@ for (const viewport of [
     await page.setViewportSize(viewport)
     const server = await signIn(page, true)
     await openExamSegment(page)
-    await page.getByRole('button', { name: 'Pilih level' }).click()
+    await page.getByRole('button', { name: 'Simulasi N5' }).click()
     await page.getByRole('button', { name: 'Mulai simulasi' }).click()
 
     await expect(page.getByRole('heading', { name: 'Kosakata dan huruf' })).toBeVisible()
@@ -303,8 +303,10 @@ for (const viewport of [
   }) => {
     await page.setViewportSize(viewport)
     const server = await signIn(page, true)
-    await page.goto('/ujian/jlpt')
+    // Level yang dipilih di tab Ujian ikut terbawa.
+    await page.goto('/ulangan?bagian=ujian')
     await page.getByRole('radio', { name: 'N4' }).click()
+    await page.getByRole('button', { name: 'Simulasi N4' }).click()
     await expect(page.getByRole('heading', { name: 'Simulasi N4' })).toBeVisible()
     await expect(page.getByText('52 menit, 3 bagian, tanpa petunjuk')).toBeVisible()
     await page.getByRole('button', { name: 'Mulai simulasi' }).click()

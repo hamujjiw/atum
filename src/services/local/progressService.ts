@@ -1,7 +1,9 @@
 import { adminOpen } from '@/domain/adminAccess'
-import { SIMULATIONS } from '@/domain/examMode'
+import { JFT_UNIT, SIMULATIONS } from '@/domain/examMode'
+import type { ExamAttempt } from '@/domain/progressModel'
 import { latsolUnit } from '@/domain/latsol'
 import { homeUnit } from '@/domain/homeCheck'
+import { earlyPractice, earlyReviewXp, pawSkipped } from '@/domain/raceRepeat'
 import { mergeAttempts } from '@/domain/syncMerge'
 import { cleanCatName } from '@/domain/catLook'
 import { cleanNickname } from '@/domain/nickname'
@@ -20,11 +22,6 @@ import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
-import {
-  completedFeedLesson,
-  learnedKanaRowCount,
-  scheduleRecurringFeedPrompt,
-} from '@/domain/feedAtum'
 import { awardEventTasks, recordDailyTasks, type EventTaskId } from '@/domain/seasonalEvent'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { MATCH_PAIRS } from '@/domain/matchPairs'
@@ -172,11 +169,9 @@ async function unitItemIds(unitIds: string[]): Promise<string[]> {
 
 interface Activity {
   xp: number
+  /** Bagian dari `xp` yang datang dari mengulang materi yang sudah lulus. */
+  repeat?: number
   lessons: number
-  /** Sesi pelajaran yang benar-benar dimainkan, bukan kredit target harian dari tes. */
-  lessonSession?: boolean
-  /** Sesi belajar Kana (setelah minimal 3 baris dipelajari) yang ikut jadwal ulang Feed Atum 12 jam. */
-  recurringFeed?: boolean
   reviews: number
   newItemIds: string[]
   extraBadges?: BadgeId[]
@@ -190,11 +185,13 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   const user: UserDoc = state.user ?? newUser(now)
   const today = localDate(now)
   const target = user.onboarding?.dailyGoal ?? 2
-  const day = user.history[today] ?? { xp: 0, lessons: 0, reviews: 0 }
+  const day: DayHistory = user.history[today] ?? { xp: 0, lessons: 0, reviews: 0 }
+  const repeat = (day.repeat ?? 0) + (activity.repeat ?? 0)
   const nextDay: DayHistory = {
     xp: day.xp + activity.xp,
     lessons: day.lessons + activity.lessons,
     reviews: day.reviews + activity.reviews,
+    ...(repeat > 0 ? { repeat } : {}),
   }
   const reachedNow = day.lessons < target && nextDay.lessons >= target
 
@@ -248,24 +245,6 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
       stats,
       badges,
       history,
-      ...(activity.lessonSession
-        ? {
-            settings: {
-              ...user.settings,
-              feedPrompt: completedFeedLesson(
-                user.settings.feedPrompt,
-                state.auth.status === 'signedOut' ? undefined : now,
-              ),
-            },
-          }
-        : activity.recurringFeed && state.auth.status !== 'signedOut'
-          ? {
-              settings: {
-                ...user.settings,
-                feedPrompt: scheduleRecurringFeedPrompt(user.settings.feedPrompt, now),
-              },
-            }
-          : {}),
       ...(nextCloset === closetNow && user.closet ? {} : { closet: nextCloset }),
     },
     srs: { ...state.srs, items: srsItems },
@@ -352,12 +331,13 @@ export function finishPawStep(
     })
   })
   const words = applyAnswers(state.srs.words ?? {}, srsAnswers, now).items
+  const xp = review ? reviewXp(recalled) : lessonXp(result.perfect)
   const { nextState, outcome } = applyActivity(
     { ...state, srs: { ...state.srs, words } },
     {
-      xp: review ? reviewXp(recalled) : lessonXp(result.perfect),
+      xp,
+      repeat: replay || pawSkipped(progress, pawId) ? xp : 0,
       lessons: !review || reviewed >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
-      lessonSession: !review,
       reviews: review ? reviewed : 0,
       newItemIds,
       extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
@@ -398,6 +378,27 @@ export function finishPawStep(
   return outcome
 }
 
+/** Percobaan yang hanya masuk riwayat unitnya: tanpa XP, koban, lencana, streak, atau SRS. */
+function recordAttempt(unitId: string, attempt: ExamAttempt) {
+  const state = store.getState()
+  const before = state.progress.units[unitId]
+  store.replace({
+    ...state,
+    progress: {
+      ...state.progress,
+      guestLessonUsed: state.progress.guestLessonUsed || state.auth.status === 'guest',
+      units: {
+        ...state.progress.units,
+        [unitId]: {
+          ...before,
+          status: before?.status ?? 'inProgress',
+          attempts: mergeAttempts(before?.attempts, [attempt]),
+        },
+      },
+    },
+  })
+}
+
 export const progressService: ProgressService = {
   recordKanaAttempt(ids, answers, options) {
     const groups = KANA_GROUPS.filter((group) => ids.includes(group.id))
@@ -426,8 +427,6 @@ export const progressService: ProgressService = {
     }
     const prepared = kanaPassed(result.progress) ? completeKanaPreparation(next, now) : next
     let finalState = prepared
-    const kanaFeedEligible =
-      wasPawOpen || kanaPassed(result.progress) || learnedKanaRowCount(prepared) >= 3
     if (newlyPassed && prepared.user) {
       finalState = applyActivity(
         prepared,
@@ -437,7 +436,6 @@ export const progressService: ProgressService = {
           reviews: 0,
           newItemIds: [],
           eventTasks: ['sesi'],
-          recurringFeed: kanaFeedEligible,
         },
         now,
       ).nextState
@@ -450,7 +448,6 @@ export const progressService: ProgressService = {
           reviews: answers.length,
           newItemIds: [],
           eventTasks: ['ulangan'],
-          recurringFeed: kanaFeedEligible,
         },
         now,
       ).nextState
@@ -481,7 +478,6 @@ export const progressService: ProgressService = {
           reviews: 0,
           newItemIds: [],
           eventTasks: ['sesi'],
-          recurringFeed: kanaPassed(nextBase.progress.kana) || learnedKanaRowCount(nextBase) >= 3,
         },
         now,
       ).nextState
@@ -596,8 +592,8 @@ export const progressService: ProgressService = {
       { ...state, srs: { ...state.srs, items: answered, words } },
       {
         xp: lessonXp(result.perfect),
+        repeat: wasComplete ? lessonXp(result.perfect) : 0,
         lessons: 1,
-        lessonSession: true,
         reviews: 0,
         newItemIds: result.itemIds,
         extraBadges: firstEver ? ['langkah-pertama'] : [],
@@ -755,6 +751,7 @@ export const progressService: ProgressService = {
       },
       {
         xp: reviewXp(correct),
+        repeat: earlyReviewXp(firstAnswers, active, now),
         lessons: total >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
         reviews: total,
         newItemIds: [],
@@ -867,11 +864,20 @@ export const progressService: ProgressService = {
           result.answers.some((answer) =>
             answer.itemIds.some((id) => id.startsWith('kanji:') || isKanjiWordId(id)),
           )))
-    const kanaFeedEligible = !isKanjiScript && (wasPawOpen || learnedKanaRowCount(nextWithSrs) >= 3)
+    const xp = lessonXp(result.perfect)
+    const repeated =
+      result.newItemIds.length === 0 &&
+      (isKanjiScript || wasPawOpen) &&
+      earlyPractice(
+        result.answers.flatMap((answer) => answer.itemIds),
+        { ...state.srs.items, ...state.srs.kanji },
+        now,
+      )
     const { nextState, outcome } = applyActivity(
       nextWithSrs,
       {
-        xp: lessonXp(result.perfect),
+        xp,
+        repeat: repeated ? xp : 0,
         lessons: 1,
         reviews: 0,
         newItemIds: [],
@@ -881,7 +887,6 @@ export const progressService: ProgressService = {
           ? [{ key: `huruf:${[...result.newItemIds].sort()[0]}`, amount: KOBAN.huruf, daily: true }]
           : [],
         eventTasks: result.newItemIds.length ? ['sesi'] : kanaPracticeReview ? ['ulangan'] : [],
-        recurringFeed: kanaFeedEligible,
       },
       now,
     )
@@ -901,9 +906,17 @@ export const progressService: ProgressService = {
       ? applyAnswers(state.srs.words, result.answers, now).items
       : undefined
     const srs = words ? { ...state.srs, items, words } : { ...state.srs, items }
+    const xp = lessonXp(result.perfect)
+    const repeated =
+      result.newItemIds.length === 0 &&
+      earlyPractice(
+        result.answers.flatMap((answer) => answer.itemIds),
+        { ...state.srs.items, ...state.srs.words },
+        now,
+      )
     const { nextState, outcome } = applyActivity(
       { ...state, srs },
-      { xp: lessonXp(result.perfect), lessons: 1, reviews: 0, newItemIds: [] },
+      { xp, repeat: repeated ? xp : 0, lessons: 1, reviews: 0, newItemIds: [] },
       now,
     )
     store.replace(nextState)
@@ -914,15 +927,17 @@ export const progressService: ProgressService = {
     const now = Date.now()
     const state = store.getState()
     const { items } = applyAnswers(state.srs.items, result.answers, now)
+    const chatted = Boolean(state.progress.lessons[chatKey(result.unitId)]?.completedAt)
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items } },
       {
         xp: lessonXp(result.perfect),
+        repeat: chatted ? lessonXp(result.perfect) : 0,
         lessons: 1,
         reviews: 0,
         newItemIds: [],
         koban: [{ key: `obrolan:${result.unitId}`, amount: KOBAN.obrolan, daily: false }],
-        eventTasks: state.progress.lessons[chatKey(result.unitId)]?.completedAt ? [] : ['sesi'],
+        eventTasks: chatted ? [] : ['sesi'],
       },
       now,
     )
@@ -1187,24 +1202,11 @@ export const progressService: ProgressService = {
   },
 
   async completeLatsol(attempt, level, type) {
-    const unitId = latsolUnit(level, type)
-    const state = store.getState()
-    const before = state.progress.units[unitId]
-    store.replace({
-      ...state,
-      progress: {
-        ...state.progress,
-        guestLessonUsed: state.progress.guestLessonUsed || state.auth.status === 'guest',
-        units: {
-          ...state.progress.units,
-          [unitId]: {
-            ...before,
-            status: before?.status ?? 'inProgress',
-            attempts: mergeAttempts(before?.attempts, [attempt]),
-          },
-        },
-      },
-    })
+    recordAttempt(latsolUnit(level, type), attempt)
+  },
+
+  async completeJft(attempt) {
+    recordAttempt(JFT_UNIT, attempt)
   },
 
   async completeSimulation(attempt, level = 'N5') {
@@ -1257,6 +1259,9 @@ export const progressService: ProgressService = {
     const learned = passed ? await unitItemIds(result.unitIds) : []
     const now = Date.now()
     const state = store.getState()
+    const alreadyPassed = result.unitIds.every(
+      (id) => state.progress.units[id]?.status === 'completed',
+    )
     const items = applyAnswers(state.srs.items, result.answers, now).items
     if (passed) {
       const spread = Math.max(12, Math.ceil(learned.length / MAX_DUE_PER_DAY))
@@ -1268,6 +1273,7 @@ export const progressService: ProgressService = {
       { ...state, srs: { ...state.srs, items } },
       {
         xp: passed ? XP.stageExam : 0,
+        repeat: passed && alreadyPassed ? XP.stageExam : 0,
         lessons: 1,
         reviews: 0,
         newItemIds: [],

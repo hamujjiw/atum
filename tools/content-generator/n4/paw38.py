@@ -41,7 +41,7 @@ def _build():
         [],
         {
             'kanou': {
-                'title': 'V(potensial)ます・Nが〜',
+                'title': 'V(potensial)ます、Nが〜',
                 'reason': text(
                     'Bentuk potensial menyatakan bisa melakukan sesuatu; objeknya biasanya memakai partikel が (bukan を).',
                     'The potential form expresses ability; its object normally takes the particle が rather than を.',
@@ -55,7 +55,7 @@ def _build():
                 ),
             },
             'mou-kanou-neg': {
-                'title': 'もうV(potensial)ません・よかったら',
+                'title': 'もうV(potensial)ません、よかったら',
                 'reason': text(
                     'もう + potensial negatif artinya sudah tidak sanggup lagi; よかったら dipakai untuk menawarkan dengan ramah.',
                     'もう + negative potential means you cannot anymore; よかったら gently offers something ("if you like").',

@@ -17,6 +17,7 @@ const server = await createServer({
 })
 const { slowSpeechText } = await server.ssrLoadModule('/src/domain/slowSpeech.ts')
 const { voiceKey, isSilent } = await server.ssrLoadModule('/src/domain/voice.ts')
+const { itemSound } = await server.ssrLoadModule('/src/domain/itemSound.ts')
 const { MASCOTS } = await server.ssrLoadModule('/src/domain/mascot.ts')
 const { spokenSentence } = await server.ssrLoadModule('/src/domain/letters.ts')
 const { speechGlossary, kanaOf } = await server.ssrLoadModule(
@@ -131,6 +132,7 @@ const BUCKET_RANK = {
   exams: 11,
   simulasi: 12,
   latsol: 13,
+  jft: 14,
 }
 const earlierPack = (a, b) => {
   const rankA = BUCKET_RANK[classifyVoicePack(a)] ?? 99
@@ -143,7 +145,7 @@ const earlierPack = (a, b) => {
 }
 // Tombol pelan hanya ada untuk teks audio (audioText), jadi versi pelan dibuat untuk teks itu saja.
 const add = (text, slow, pack, fallback, city) => {
-  const clean = spokenText(text.trim(), slow)
+  const clean = spokenText(text.trim().replace(/・/g, '、'), slow)
   // Lewati penjelasan campuran bahasa Indonesia dan label pola seperti 〜は〜です.
   if (!JP.test(clean) || /^[っッー]+$/.test(clean) || /[A-Za-z〜~]/.test(clean)) return
   const key = voiceKey(clean, slow)
@@ -158,7 +160,7 @@ const add = (text, slow, pack, fallback, city) => {
   if (isSilent(kanaOf(clean))) return
   // Kanji dibacakan dari bacaan kananya supaya mesin suara tidak salah baca (日 bisa ひ atau にち).
   // Versi pelan selalu dibuat, juga untuk kata utuh yang tidak perlu dipenggal: tombol kura-kura
-  // tidak boleh jatuh ke suara bawaan browser.
+  // tidak boleh diam.
   const paced = slow ? slowSpeechText(clean, slowGlossary) : clean
   const reading = slow ? kanaOf(paced) : withPauses(kanaOf(paced))
   const entry = { key, text: reading, slow, pack }
@@ -237,7 +239,12 @@ for (const file of files('content/exams')) {
 for (const chat of read('content/chats.json').chats)
   if (unitPack.has(chat.unit))
     walk(chat.turns, undefined, unitPack.get(chat.unit), false, cityByUnit.get(chat.unit))
-for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
+for (const item of read('content/items.json')) {
+  const pack = itemPack.get(item.id) ?? 1
+  walk(item, undefined, pack)
+  // Bacaan yang tampil di atas kanji (学 = がく) diputar sendiri, terpisah dari kata contohnya.
+  if (item.type === 'kanji') for (const slow of [false, true]) add(itemSound(item).text, slow, pack)
+}
 // Fukuoka Paw 01–24 memakai paket asal terpisah (311–334) supaya kalimat uniknya tidak menumpuk di paket 1.
 const FUKUOKA_PAW_PACK = 310
 for (const { jp } of read('content/paw-02.json').words)
@@ -377,7 +384,7 @@ walk(read('content/tiket-sendai.json'), undefined, SENDAI_PACK, false, 'sendai')
   }
 }
 // Semua teks Paw yang benar-benar diputar pemutar (soal sesi buatan generator, dialog beberapa kalimat, versi pelan
-// kartu kata, dan pilihan yang bersuara saat diketuk), supaya tidak jatuh ke suara perangkat.
+// kartu kata, dan pilihan yang bersuara saat diketuk), supaya tidak diam.
 for (const { paw, text, slow, fallback } of pawPlayedTexts()) {
   const { city, pack } = pawCityAndPack(paw)
   add(text, slow, pack, fallback ?? false, city)
@@ -506,6 +513,15 @@ for (const [file, pack] of [
         else addSpoken(jp, who, pack)
       if (question.spoken) for (const choice of question.choices) addSpoken(choice, 'me', pack)
     }
+// Contoh soal JFT-Basic (paket 158): diputar lewat tombol paling banyak dua kali, tanpa versi pelan.
+for (const section of [
+  ...read('content/contoh-jft.json').sections,
+  ...read('content/simulasi-jft.json').sets.flatMap((set) => set.sections),
+])
+  for (const question of section.questions)
+    for (const { who, jp } of question.audio ?? [])
+      if (who === 'guide') add(jp, false, 158)
+      else addSpoken(jp, who, 158)
 // Latihan soal mendengar N5, N4, dan N3 (paket 152, 153, dan 155): kalimat soal dengan suara soal pelajaran, versi biasa dan pelan karena
 // bisa diulang dan diperlambat.
 for (const [file, pack] of [
@@ -526,6 +542,22 @@ for (const entry of read('src/domain/bukuPawManifest.json')) {
       [false, true].forEach((slow) => add(example.jp, slow, pack, true, city))
   for (const line of entry.dialog?.lines ?? [])
     [false, true].forEach((slow) => add(line.jp, slow, pack, true, city))
+}
+// Buku JFT (/dengar/jft-NN, paket 67 sampai 82): kata, contoh, dan ungkapan biasa dan pelan. Percakapan dan soal
+// mendengar memakai suara kucingnya; versi pelan percakapan memakai suara soal pelajaran.
+const JFT_BOOK_PACK = 66
+for (const book of read('src/domain/bukuJftManifest.json')) {
+  const pack = JFT_BOOK_PACK + book.number
+  const line = ({ kana }) => [false, true].forEach((slow) => add(kana, slow, pack))
+  for (const word of book.groups.flatMap((group) => group.words)) [word, word.example].forEach(line)
+  book.phrases.forEach(line)
+  for (const { who, kana } of book.dialog) {
+    addSpoken(kana, who, pack)
+    add(kana, true, pack)
+  }
+  for (const { who, kana } of book.listening.flatMap((question) => question.lines))
+    if (who === 'guide') add(kana, false, pack)
+    else addSpoken(kana, who, pack)
 }
 // Paket Kotoba N3 tematik (paket 350..399, ember 'kotoba-n3'): setiap kata dan contoh kalimat, biasa dan pelan.
 const KOTOBA_N3_PACK = 350

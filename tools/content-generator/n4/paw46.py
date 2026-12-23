@@ -1,4 +1,4 @@
-"""Paw 46 (Kota 3 Okayama · Tahap 5 · Kelihatannya dan Katanya): Katanya & Sepertinya (〜そうです kabar / 〜らしい / 〜よう・みたい).
+"""Paw 46 (Kota 3 Okayama · Tahap 5 · Kelihatannya dan Katanya): Katanya & Sepertinya (〜そうです kabar / 〜らしい / 〜よう、みたい).
 
 Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-46 ← k2-u10):
 - 3 pola tata bahasa: `sou-denbun`, `rashii`, `you-mitai`.
@@ -34,7 +34,7 @@ def _build():
         n4_word('rashiiyo', 'らしいよ', 'katanya lho (santai)', 'I heard that... (casual)'),
         n4_word('douyara', 'どうやら', 'tampaknya, sepertinya', 'apparently, it seems'),
         n4_word('hontouni', 'ほんとうに', 'sungguh, benar-benar', 'really, truly', '本当に'),
-        # --- Kata bentukan untuk pola そうです (kabar) / らしい / よう・みたい ---
+        # --- Kata bentukan untuk pola そうです (kabar) / らしい / よう、みたい ---
         form('futta', 'ふった', 'turun hujan/salju (lampau)', 'fell (rain/snow)', '降った'),
         form('kondeiru', 'こんでいる', 'sedang ramai/padat', 'is crowded', '混んでいる'),
         form('suiteiru', 'すいている', 'sedang sepi/lengang', 'is uncrowded', '空いている'),
@@ -54,14 +54,14 @@ def _build():
                 ),
             },
             'rashii': {
-                'title': '(bentuk biasa)らしいです・らしいよ',
+                'title': '(bentuk biasa)らしいです、らしいよ',
                 'reason': text(
                     'らしいです menyatakan dugaan dari info yang didengar (tanpa だ); らしいよ untuk obrolan santai.',
                     'らしいです guesses from heard info (no だ after nouns/な-adj); らしいよ is casual.',
                 ),
             },
             'you-mitai': {
-                'title': '〜ようです・〜みたいです',
+                'title': '〜ようです、〜みたいです',
                 'reason': text(
                     'ようです dan みたいです (santai) menyatakan dugaan dari tanda yang kamu lihat atau rasakan.',
                     'ようです and みたいです (casual) infer from signs you directly see, hear, or sense.',

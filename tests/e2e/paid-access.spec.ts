@@ -202,28 +202,32 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
     '/ujian/Latihan/2001',
     '/ujian/latihan/%202001',
   ]
-  const n5 = ['/ujian/latsol/n5/kosakata', '/Ujian/Latsol/N5/membaca']
-  const later = ['/ujian/latsol/n4/kosakata', '/ujian/latsol/n3/mendengar']
+  const later = ['/ujian/latsol/n4/kosakata', '/Ujian/Latsol/N3/mendengar']
   const n3 = ['/kata/n3', '/Kata/N3/tema', '/latihan-kata/n3', '/latihan-kata/n3/tema']
-  for (const path of [...hiroshima, ...n5, ...later, ...n3]) {
+  const jft = ['/ujian/simulasi-jft', '/Ujian/Simulasi-JFT/', '/dengar/jft-02', '/Dengar/JFT-16/']
+  for (const path of [...hiroshima, ...later, ...n3, ...jft]) {
     expect(isPaidPath(course, path), path).toBe(true)
     expect(open(path, null), path).toBe(true)
     expect(open(path, rights({ lockAt: null })), path).toBe(true)
     expect(open(path, rights()), path).toBe(false)
     expect(open(path, rights({ createdAt: null })), path).toBe(false)
-    expect(open(path, early), path).toBe([...hiroshima, ...n5].includes(path))
+    expect(open(path, early), path).toBe(hiroshima.includes(path))
     for (const kind of ['pass', 'maneki', 'maneki-donatur'])
       expect(open(path, rights({ plans: [plan(kind, -5, 25)] })), path).toBe(true)
   }
   for (const path of [
     '/dengar/paw-24',
     '/dengar/lain',
+    '/dengar/jft-01',
+    '/buku-jft',
     '/kata',
     '/latihan-kata',
     '/ulangan/sesi',
+    '/ujian/contoh-jft',
     '/ujian/contoh',
     '/ujian/contoh-n4',
     '/ujian/jlpt',
+    '/ujian/latsol/n5/kosakata',
   ]) {
     expect(isPaidPath(course, path), path).toBe(false)
     expect(open(path, rights()), path).toBe(true)
@@ -422,7 +426,7 @@ test.describe('kunci paket', () => {
 
       await page.goto('/ulangan?bagian=pola')
       await city(page, 'Hiroshima').click()
-      await page.getByRole('radio', { name: 'Semua', exact: true }).click()
+      await page.getByRole('radio', { name: /^Semua \d+$/ }).click()
       await patternRow(page, 25).click()
       await expect(page.getByRole('dialog').getByText('Contoh kalimat')).toBeVisible()
 
@@ -448,7 +452,7 @@ test.describe('kunci paket', () => {
 
     await page.goto('/ulangan?bagian=pola')
     await city(page, 'Hiroshima').click()
-    await page.getByRole('radio', { name: 'Semua', exact: true }).click()
+    await page.getByRole('radio', { name: /^Semua \d+$/ }).click()
     await patternRow(page, 25).click()
     await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
     await expect(locked(page)).toBeVisible()
@@ -472,31 +476,27 @@ test.describe('kunci paket', () => {
 
   for (const [name, access, open] of [
     ['kunci mati', rights({ lockAt: null }), ['N5', 'N4', 'N3']],
-    ['akun baru', rights(), []],
+    ['akun baru', rights(), ['N5']],
     ['akun lama', rights({ createdAt: EARLY }), ['N5']],
     ['Maneki', rights({ plans: [plan('maneki', -5, null)] }), ['N5', 'N4', 'N3']],
   ] as const)
-    test(`${name}: Latihan soal mengikuti kunci paket di tab Ulangan dan halaman JLPT`, async ({
-      page,
-    }) => {
+    test(`${name}: Latihan soal mengikuti kunci paket di tab Ulangan`, async ({ page }) => {
       await signedIn(page, access)
-      for (const path of ['/ulangan?bagian=ujian', '/ujian/jlpt']) {
-        await page.goto(path)
-        for (const level of ['N5', 'N4', 'N3'] as const) {
-          const tab = page.getByRole('radio', { name: level, exact: true }).first()
-          await tab.click()
-          const isOpen = (open as readonly string[]).includes(level)
-          await expect(tab.locator('svg'), `${path} ${level}`).toHaveCount(isOpen ? 0 : 1)
-          await expect(
-            page.getByRole('button', {
-              name: isOpen ? 'Kosakata' : 'Kosakata terkunci, butuh Atum Pass',
-              exact: true,
-            }),
-            `${path} ${level}`,
-          ).toBeVisible()
-        }
+      await page.goto('/ulangan?bagian=ujian')
+      for (const level of ['N5', 'N4', 'N3'] as const) {
+        const tab = page.getByRole('radio', { name: level, exact: true }).first()
+        await tab.click()
+        const isOpen = (open as readonly string[]).includes(level)
+        await expect(tab.locator('svg'), level).toHaveCount(isOpen ? 0 : 1)
+        await expect(
+          page.getByRole('button', {
+            name: isOpen ? 'Kosakata' : 'Kosakata terkunci, butuh Atum Pass',
+            exact: true,
+          }),
+          level,
+        ).toBeVisible()
       }
-      if (open.length) return
+      if (open.length > 1) return
       await page.getByRole('button', { name: 'Kosakata terkunci, butuh Atum Pass' }).click()
       await expect(page).toHaveURL(/\/ujian\/latsol\/n3\/kosakata$/)
       await expect(locked(page)).toBeVisible()
@@ -632,7 +632,7 @@ test.describe('kunci paket', () => {
       await shot('kata-tombol')
       await page.goto('/ulangan?bagian=pola')
       await city(page, 'Hiroshima').click()
-      await page.getByRole('radio', { name: lang === 'id' ? 'Semua' : 'All', exact: true }).click()
+      await page.getByRole('radio', { name: lang === 'id' ? /^Semua \d+$/ : /^All \d+$/ }).click()
       await center(patternRow(page, 25))
       await shot('pola')
       await kanjiBoard(page, 'Hiroshima')
@@ -644,16 +644,6 @@ test.describe('kunci paket', () => {
       await page.goto('/dengar/paw-26')
       await expect(page.getByRole('button', { name: /map|peta/ })).toBeVisible()
       await shot('dengar')
-      const needsPlan = page.getByRole('button', { name: /butuh Atum Pass$|needs Atum Pass$/ })
-      for (const [name, path] of [
-        ['ujian', '/ulangan?bagian=ujian'],
-        ['jlpt', '/ujian/jlpt'],
-        ['buku', '/buku-paw'],
-      ] as const) {
-        await page.goto(path)
-        await expect(needsPlan.first()).toBeVisible()
-        await shot(name)
-      }
     })
 
   test('tamu: pengaturan kunci ditanya sekali saat membuka Paw berbayar', async ({ page }) => {

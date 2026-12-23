@@ -15,6 +15,7 @@ export type VoiceBucket =
   | 'simulasi'
   | 'latsol'
   | 'focus'
+  | 'jft'
 
 export const VOICE_BUCKETS: readonly VoiceBucket[]
 export const VOICE_BUCKET_SET: ReadonlySet<VoiceBucket>

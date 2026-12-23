@@ -34,11 +34,11 @@ CARRIERS = [
 ]
 
 P = Paw(3, text('Tunjuk benda di kelas', 'Point at things in class'), WORDS, CARRIERS, {
-    'kosoa': {'title': 'これ・それ・あれ',
+    'kosoa': {'title': 'これ、それ、あれ',
               'reason': text('Pilih これ, それ, atau あれ sesuai letak benda.', 'Pick これ, それ or あれ by where it is.')},
-    'ask': {'title': 'なんですか・どれですか',
+    'ask': {'title': 'なんですか、どれですか',
             'reason': text('Tanya dengan なんですか atau どれですか.', 'Ask with なんですか or どれですか.')},
-    'kono': {'title': 'この・その・あの＋N',
+    'kono': {'title': 'この、その、あの＋N',
              'reason': text('Taruh この, その, atau あの tepat sebelum kata benda.', 'Put この, その or あの right before the noun.')},
 }, prev='paw-02')
 L = P.line

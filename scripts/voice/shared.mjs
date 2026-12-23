@@ -87,6 +87,29 @@ function standaloneHaHeVocab() {
   return set
 }
 
+// Bacaan kanji yang berdiri sendiri (半 = はん, 白 = はく) selalu dibaca ha/he, bukan partikel. Terpisah dari kosakata
+// di atas supaya tidak mengubah kalimat.
+let kanjiHaHe = null
+function kanjiHaHeReadings() {
+  if (kanjiHaHe) return kanjiHaHe
+  kanjiHaHe = new Set()
+  try {
+    for (const item of JSON.parse(readFileSync('content/items.json', 'utf8')))
+      if (item.type === 'kanji')
+        for (const reading of `${item.on ?? ''}、${item.kun ?? ''}`.split(/[、,・]/)) {
+          const kana = [...reading.replace(/[（(].*?[）)]|[.．].*$/g, '').trim()]
+            .map((char) =>
+              /[ァ-ヶ]/.test(char) ? String.fromCharCode(char.charCodeAt(0) - 0x60) : char,
+            )
+            .join('')
+          if (kana.length >= 2 && /^[はへ]/.test(kana)) kanjiHaHe.add(kana)
+        }
+  } catch {
+    // Dipanggil dari luar root repo.
+  }
+  return kanjiHaHe
+}
+
 const toKatakana = (text) =>
   [...text]
     .map((char) => {
@@ -104,7 +127,7 @@ export function needsKatakanaHaHe(entry) {
   const plain = entry.slow ? entry.text.replace(/、/g, '') : entry.text
   if (!/^[ぁ-ゖー]+$/.test(plain) || !/[はへ]/.test(plain) || WA_PARTICLE_WORDS.has(plain))
     return false
-  return standaloneHaHeVocab().has(plain)
+  return standaloneHaHeVocab().has(plain) || kanjiHaHeReadings().has(plain)
 }
 
 // Kata berhuruf は/へ di dalam kalimat yang langsung diikuti partikel は/へ (はこはいくつですか, はははせんせいです,
@@ -157,6 +180,26 @@ export function particleReading(entry) {
   return particles()[entry.text] ?? null
 }
 
+// Kata berisi は/へ di dalam kalimat hiragana kadang dipenggal Azure sebagai partikel (へやに dibaca "e ya ni", はこ
+// dibaca "wa ko"), walau partikelnya sudah ditulis わ/え. scripts/voice/ha-he.json (dibuat tools/voice/ha_he.py dari
+// perbandingan bunyi rekaman) menulis kata itu dengan kanji atau Katakana. Teks tampilan dan kunci klip tidak berubah.
+let haHeMap = null
+function haHe() {
+  if (haHeMap) return haHeMap
+  try {
+    haHeMap = JSON.parse(readFileSync('scripts/voice/ha-he.json', 'utf8')).kirim
+  } catch {
+    haHeMap = {}
+  }
+  return haHeMap
+}
+
+/** Bacaan yang katanya dipastikan berbunyi ha/he, atau null kalau teks itu tidak perlu. */
+export function haHeReading(entry) {
+  if (entry.speaker === 'kana' || needsKatakanaHaHe(entry)) return null
+  return haHe()[entry.text] ?? null
+}
+
 export const voiceOf = (entry) => VOICES[entry.speaker ?? 'guide']
 
 /** Tanda baca asli di tengah teks (yang di ujung dibuang), berurutan; 、 buatan di versi pelan tidak dihitung. */
@@ -166,30 +209,17 @@ export function midMarks(entry) {
 }
 
 /**
- * Versi hash cache:
- * 1 = teks biasa, 2 = jeda tanda baca eksplisit, 4 = kata tunggal は/へ dikirim dalam Katakana (versi 3 dulu
- * terisi rekaman hiragana dari paket lama, jadi cache versi 3 di komputer mana pun tidak boleh dipakai lagi),
- * 5 = kata は/へ sebelum partikel は/へ di dalam kalimat dikirim dalam Katakana (katakanaHaHeTopic),
- * 6 = partikel は/へ dikirim sebagai わ/え (particleReading; menggantikan versi 5 untuk teks itu).
+ * Nama klip di cache: suara dan teks yang benar-benar dikirim ke Azure, jadi jeda, partikel, atau bacaan pengganti yang
+ * berubah selalu merekam ulang klipnya. Huruf versi pelan direkam dengan kecepatan sendiri (LETTER_SLOW_RATE).
  */
 export const clipHash = (entry) =>
   createHash('sha1')
     .update(
       JSON.stringify([
-        needsKatakanaHaHe(entry)
-          ? 4
-          : particleReading(entry)
-            ? 6
-            : katakanaHaHeTopic(entry)
-              ? 5
-              : midMarks(entry).length
-                ? 2
-                : 1,
-        // Huruf versi pelan direkam dengan kecepatan 0,5 (LETTER_SLOW_RATE di synth.mjs).
-        entry.speaker === 'kana' && entry.slow ? 'azure-letter-0.5' : 'azure',
+        entry.speaker === 'kana' && entry.slow ? 'letter-0.5' : 'azure',
         voiceOf(entry),
-        entry.text,
-        entry.slow,
+        spoken(entry),
+        Boolean(entry.slow),
       ]),
     )
     .digest('hex')
@@ -201,7 +231,7 @@ export const escapeXml = (text) =>
 export function spoken(entry) {
   const source = needsKatakanaHaHe(entry)
     ? toKatakana(entry.text)
-    : (particleReading(entry) ?? katakanaHaHeTopic(entry) ?? entry.text)
+    : (haHeReading(entry) ?? particleReading(entry) ?? katakanaHaHeTopic(entry) ?? entry.text)
   const trail = source.match(TRAILING)?.[0] ?? ''
   const lead = source.match(LEADING)?.[0] ?? ''
   const body = source.slice(lead.length, source.length - trail.length)
@@ -253,7 +283,7 @@ const NOT_ADVERB = {
   いま: /^(す|せ|し|は|が|を|に|で|の|も|から|まで|です|でした|だ|、|，|。|？|！)/,
 }
 const CLAUSE =
-  /(?<=[るたいなすくつむぐぶぬうだ])(ので(?!はあるまいか)|けど|けれど|けれども)|(?<=[いたな])のに|(?<=です|ます)(から|が)/g
+  /(?<=[るたいなすくつむぐぶぬうだ])(ので(?!はあるまいか|す|しょう)|けど|けれど|けれども)|(?<=[いたな])のに|(?<=です|ます)(から|が)/g
 const MIN_REST = 4
 
 /** Bacaan kana dengan 、 tambahan untuk jeda dengar; dipakai hanya untuk suara normal (versi pelan sudah dipenggal). */
@@ -278,3 +308,10 @@ export function withPauses(reading) {
     })
   })
 }
+
+/** Sidik satu klip: kunci, suara, dan teks yang dikirim ke Azure (termasuk jeda dan bacaan pengganti). */
+export const sentFingerprint = (entry) =>
+  createHash('sha1')
+    .update(`${entry.key}|${voiceOf(entry)}|${spoken(entry)}`)
+    .digest('hex')
+    .slice(0, 8)

@@ -81,7 +81,7 @@ ARE_HON = S('あれはほんです。', 'Yang di sana itu adalah buku.', 'That o
 why(WHY_ARE, KORE_KABAN, SORE_HON_Q, ARE_KABAN_Q, ARE_HON)
 why(WHY_KONO, KONO_KABAN_IKURA, SONO_HON_KU, ANO_KABAN_TAKAI, KONO_HON_YASUI)
 
-CARD_ARE = card('これ・それ・あれ',
+CARD_ARE = card('これ、それ、あれ',
                 'あれ untuk benda yang jauh dari kamu dan lawan bicara. あれはかさです: yang di sana itu adalah '
                 'payung.',
                 'あれ is for things far from both you and the other person. あれはかさです: that over there is '
@@ -341,7 +341,7 @@ HAHA_DESU = S('ははです。', 'Ibu saya.', "That's my mother.",
               context=('Jawaban untuk "Itu siapa?" sambil menunjuk foto', 'Answer to "Who is that?" about a photo'))
 why(WHY_KORE, KORE_KAZOKU, KAZOKU_Q, SORE_DARE_Q)
 
-CARD_HAHA = card('はは・ちち',
+CARD_HAHA = card('はは、ちち',
                  'Saat bercerita tentang keluargamu sendiri, pakai はは (ibu saya) dan ちち (ayah saya): '
                  'はははせんせいです.',
                  'When talking about your own family, use はは (my mother) and ちち (my father): はははせんせいです.',

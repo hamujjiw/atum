@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'soreni-kara',
-            'それに・(biasa)から・そうなんだ: menambah alasan & sebab',
+            'それに、(biasa)から、そうなんだ: menambah alasan & sebab',
             'kalimat 1。それに kalimat 2; (biasa)から、hasil',
             examples=[
                 '駅から近いです。それに静かです',

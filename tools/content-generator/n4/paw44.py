@@ -1,4 +1,4 @@
-"""Paw 44 (Kota 3 Okayama · Tahap 4 · Kalau dan Supaya): Supaya dan Demi (〜ように / 〜ようになりました / 〜ために・〜のに).
+"""Paw 44 (Kota 3 Okayama · Tahap 4 · Kalau dan Supaya): Supaya dan Demi (〜ように / 〜ようになりました / 〜ために、〜のに).
 
 Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-44 ← k2-u8):
 - 3 pola tata bahasa: `youni`, `youni-narimashita`, `tameni-noni`.
@@ -58,7 +58,7 @@ def _build():
                 ),
             },
             'tameni-noni': {
-                'title': 'V(kamus)ために・Nのために・V(kamus)のに',
+                'title': 'V(kamus)ために、Nのために、V(kamus)のに',
                 'reason': text(
                     'ために untuk tujuan usaha (Vkamus / Nの); のに untuk kegunaan alat atau benda.',
                     'ために states a deliberate purpose (dict verb / Nの); のに states what an item is for.',

@@ -25,7 +25,7 @@ import {
 import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
-import { pendingKanaPreview, useKanaInput } from '@/hooks/useKanaInput'
+import { pendingKanaPreview, useKanaInput, useTypeToFocus } from '@/hooks/useKanaInput'
 import { cx } from '@/lib/cx'
 import { audioService, localeService, progressService } from '@/services'
 import { AUDIO_FAILED_EVENT } from '@/services/local/audioService'
@@ -510,6 +510,7 @@ function KanaPrompt({
     question.kind === 'type' && question.script === 'kata',
     { preserveKana: true },
   )
+  useTypeToFocus(inputRef, question.kind === 'type')
   const preview =
     question.kind === 'type'
       ? pendingKanaPreview(value, question.script === 'kata', { preserveKana: true })

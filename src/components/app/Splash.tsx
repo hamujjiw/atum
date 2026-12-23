@@ -3,6 +3,7 @@ import { Paw } from '@/components/ui'
 import { seasonOverride } from '@/domain/japanSeason'
 import { useAppState } from '@/hooks/useAppState'
 import { SeasonalBackdrop } from './SeasonalBackdrop'
+import { useSceneNight } from '@/hooks/useSceneNight'
 import { setSplashPlaying } from '@/hooks/useSplashDone'
 import { t } from '@/strings'
 import styles from './Splash.module.css'
@@ -37,6 +38,7 @@ function wanted(redirectsFromRoot: boolean, redirectsFromWelcome: boolean): bool
 /** Animasi pembuka atum setiap kali web dibuka; ketuk untuk melewatinya. */
 export function Splash() {
   const { auth, user } = useAppState()
+  const night = useSceneNight()
   const redirectsFromRoot = auth.status !== 'signedOut' && Boolean(user)
   const redirectsFromWelcome =
     redirectsFromRoot && Boolean(user?.onboarding) && !seasonOverride(window.location.search)
@@ -62,6 +64,7 @@ export function Splash() {
     <div
       className={styles.splash}
       data-splash=""
+      data-night={night || undefined}
       aria-hidden="true"
       onClick={hide}
       onAnimationEnd={(event) => {

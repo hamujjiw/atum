@@ -23,7 +23,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'give-receive',
-            'あげる・もらう・くれる: arah memberi dan menerima',
+            'あげる、もらう、くれる: arah memberi dan menerima',
             'pemberiは/が + (penerimaに) + bendaを + あげる / くれる; penerimaは + pemberiに + bendaを + もらう',
             examples=[
                 '私は母にはなたばをあげました',
@@ -42,7 +42,7 @@ BOOK = Book(
         ),
         Pattern(
             'te-ageru-morau',
-            'Vてあげる・Vてもらう: melakukan untuk dan menerima bantuan',
+            'Vてあげる、Vてもらう: melakukan untuk dan menerima bantuan',
             'V bentuk て + あげます (melakukan untuk) / もらいます (menerima bantuan dari に)',
             examples=[
                 '私は友だちにかさを貸してあげました',

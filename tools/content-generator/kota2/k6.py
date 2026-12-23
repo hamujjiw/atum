@@ -199,7 +199,7 @@ unit('k2-u12', 14, 'Menyuruh dan Membiarkan', 'Making and Letting',
 
 CAUS = pattern('shieki', 'N(orang)にV(kausatif)', 'menyuruh N V', 'make N V', 'こどもにやさいをたべさせます')
 CAUS_LET = pattern('shieki-kyoka', 'N(orang)をV(kausatif)', 'membiarkan N V', 'let N V', 'こどもをあそばせます')
-SASETE = pattern('sasete-kudasai', 'V(kausatif)てください・てもらいます', 'izinkan saya V', 'let me V, please',
+SASETE = pattern('sasete-kudasai', 'V(kausatif)てください、てもらいます', 'izinkan saya V', 'let me V, please',
                  'すこしやすませてください')
 
 tenchou = word('tenchou', 'てんちょう', meaning='manajer toko', english='store manager', emoji='🧑‍💼')
@@ -290,7 +290,7 @@ TORASETE_MORATTA = S('ここでしゃしんをとらせてもらいました。'
                      [SASETE])
 YASUMASETE_MORAE = S('あした休ませてもらえませんか。', 'Bolehkah saya libur besok?', 'Could I take tomorrow off?', [SASETE])
 
-CARD_SASETE = card('V(kausatif)てください・てもらいます',
+CARD_SASETE = card('V(kausatif)てください、てもらいます',
                    'Minta izin sopan: kausatif + てください (izinkan saya…). させてもらえませんか lebih halus; させてもらいました = diizinkan.',
                    'To ask permission politely, use the causative + てください: 帰らせてください (please let me go home). 〜させてもらえませんか is even softer. 〜させてもらいました means you were allowed to.',
                    [KAERASETE, KANGAESASETE])

@@ -122,8 +122,16 @@ const decoded = (part: string) => {
   }
 }
 
+const N4_CITIES = ['okayama', 'kobe'] as const
+
 /** Kota N3 yang sudah rilis: semua Paw-nya menjadi syarat paket Kotoba N3. */
 const N3_CITIES = ['osaka', 'kyoto', 'nagoya'] as const
+
+/** Simulasi dan Buku JFT-Basic bagian dari paket: syaratnya sama dengan N4, level bahannya. */
+const jftMaterial = (): Material => ({
+  paws: N4_CITIES.flatMap((city) => ids(pawsOfCity(city))),
+  owned: [],
+})
 
 function materialOf(course: Course, pathname: string): Material {
   // Router mencocokkan alamat tanpa membedakan huruf besar dan sesudah %xx dibaca, jadi di sini juga.
@@ -144,14 +152,20 @@ function materialOf(course: Course, pathname: string): Material {
     }
     return none
   }
-  if (root === 'dengar') return { paws: isPawId(first) ? [first] : [], owned: [] }
+  if (root === 'dengar') {
+    // Buku JFT: bab 1 gratis, bab lain ikut paket seperti simulasinya.
+    if (/^jft-\d\d$/i.test(first) && first.toLowerCase() !== 'jft-01') return jftMaterial()
+    return { paws: isPawId(first) ? [first] : [], owned: [] }
+  }
   if ((root === 'kata' || root === 'latihan-kata') && first.toLowerCase() === 'n3')
     return { paws: N3_CITIES.flatMap((city) => ids(pawsOfCity(city))), owned: [] }
+  if (root === 'ujian' && first.toLowerCase() === 'simulasi-jft') return jftMaterial()
   if (root === 'tiket') return { paws: ids(pawsOfCity(first).slice(0, 1)), owned: [] }
 
-  // Latihan soal mencampur seluruh materi satu level, jadi butuh semua Paw level itu.
+  // Latihan soal mencampur seluruh materi satu level, jadi butuh semua Paw level itu. N5 tetap gratis.
   if (root === 'ujian' && first.toLowerCase() === 'latsol') {
     const level = second.toUpperCase()
+    if (level === 'N5') return none
     const cities = citiesOf(course).filter((city) => city.jlptLevel === level)
     return { paws: cities.flatMap(({ id }) => cityMaterial(id, []).paws), owned: [] }
   }

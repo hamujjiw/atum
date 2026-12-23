@@ -1,7 +1,7 @@
+import { lazy, Suspense, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { Segmented } from '@/components/app/Segmented'
-import { TabHost } from '@/components/app/TabHost'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon } from '@/components/ui'
 import { inCourse } from '@/domain/practice'
@@ -14,10 +14,12 @@ import { ExamHub } from '@/screens/exam/ExamHub'
 import { useStats } from '@/hooks/useStats'
 import { useSrsDictionary } from '@/hooks/useSrsDictionary'
 import { t } from '@/strings'
-import { PatternBoard } from './PatternBoard'
+import { loadedPatternBoard, loadPatternBoard } from './patternBoardLoader'
 import { PracticeModes } from './PracticeModes'
 import styles from './Review.module.css'
 import { WordList } from './WordList'
+
+const LazyPatternBoard = lazy(loadPatternBoard)
 
 function whenText(at: number, now: number) {
   const hours = Math.max(1, Math.ceil((at - now) / HOUR))
@@ -52,30 +54,29 @@ export function Review() {
         onChange={setSegment}
         className={styles.segment}
       />
-      {segment === 'ujian' ? (
-        <ExamHub />
-      ) : segment === 'pola' ? (
-        <PatternBoard />
-      ) : (
-        <ReviewPanel
-          onOpenLatsol={() => {
-            setSegment('ujian')
-            window.scrollTo({ top: 0 })
-          }}
-        />
-      )}
+      {segment === 'ujian' ? <ExamHub /> : segment === 'pola' ? <PatternPanel /> : <ReviewPanel />}
     </main>
+  )
+}
+
+function PatternPanel() {
+  const [Board] = useState(() => loadedPatternBoard() ?? LazyPatternBoard)
+  return (
+    <Suspense fallback={null}>
+      <Board />
+    </Suspense>
   )
 }
 
 const LEVEL_GROUPS = [[1], [2, 3], [4, 5], [MASTERED_LEVEL]]
 
-function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
+function ReviewPanel() {
   const navigate = useNavigate()
   const { go, prompt: guestPrompt } = useGuestGate()
   const srs = useActiveSrs(true)
   const dict = useSrsDictionary(srs.items)
-  const { due, now } = useStats()
+  const { due, dueReady, now } = useStats()
+  const hasDue = due.length > 0 || !dueReady
   const items = inCourse(srs.items, dict)
   const all = Object.values(items)
   const weakCount = all.filter((item) => item.lvl <= 2).length
@@ -112,13 +113,12 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
             {t.review.startLearning}
           </Button>
         </section>
-      ) : due.length > 0 ? (
-        <section className={styles.summary} aria-label={t.review.readyNow}>
-          <span className={styles.summaryCount}>{t.review.count(due.length)}</span>
+      ) : hasDue ? (
+        <section className={styles.summary} aria-label={t.review.readyNow} aria-busy={!dueReady}>
+          <span className={styles.summaryCount} data-pending={!dueReady || undefined}>
+            {t.review.count(due.length)}
+          </span>
           <span className={page.small}>{t.review.dueMeta(weakCount)}</span>
-          <Button className={styles.startButton} onClick={() => go('/ulangan/sesi')}>
-            {t.review.start}
-          </Button>
         </section>
       ) : (
         <section className={styles.caughtUp} aria-labelledby="caught-up-title">
@@ -135,19 +135,25 @@ function ReviewPanel({ onOpenLatsol }: { onOpenLatsol: () => void }) {
               {t.review.next(upcoming.count, whenText(upcoming.at, now))}
             </span>
           )}
-          <Button block className={styles.startButton} onClick={() => navigate('/belajar')}>
-            {t.review.continueLearning}
-          </Button>
         </section>
       )}
 
       {all.length > 0 && (
-        <div className={styles.hostCard}>
-          <TabHost tab="ulangan" lines={[t.hosts.reviewGreeting]} compact />
-        </div>
+        <PracticeModes
+          now={now}
+          main={
+            hasDue ? (
+              <Button block onClick={() => go('/ulangan/sesi')}>
+                {t.review.start}
+              </Button>
+            ) : (
+              <Button block onClick={() => navigate('/belajar')}>
+                {t.review.continueLearning}
+              </Button>
+            )
+          }
+        />
       )}
-
-      <PracticeModes now={now} hasItems={all.length > 0} onOpenLatsol={onOpenLatsol} />
 
       {all.length > 0 && (
         <section className={styles.levels} aria-labelledby="levels-title">

@@ -1,13 +1,15 @@
 import { Mastery } from '@/components/ui/Mastery'
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { addTour } from '@/domain/tabTour'
 import { useDevicePref } from '@/hooks/useDevicePref'
 import { AppTour } from '@/components/app/AppTour'
 import { EventBanner } from '@/components/app/EventBanner'
 import page from '@/components/app/Page.module.css'
+import { CollectionProgress } from '@/components/app/CollectionProgress'
+import { DrillTile } from '@/components/app/DrillTile'
 import { Segmented } from '@/components/app/Segmented'
-import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
+import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import type { Item, KanaCell, KanaScript, KanaSection } from '@/domain/content'
 import {
   confusableAvailable,
@@ -32,13 +34,13 @@ import { useSplashDone } from '@/hooks/useSplashDone'
 import { cx } from '@/lib/cx'
 import { audioService, prefService, progressService } from '@/services'
 import { itemList, kanaTable } from '@/services/local/contentService'
-import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { KanjiBoard } from './KanjiBoard'
 import { scriptOf, type Script } from './script'
 import { HintText } from '@/components/exercises/HintText'
 import { MemoryHint } from '@/components/exercises/MemoryHint'
-import { StrokeSteps } from '@/components/exercises/StrokeSteps'
+import { preloadLetters, whenLettersReady } from '@/hooks/useMemory'
+import { DrillActions } from '@/components/app/DrillActions'
 import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
 
@@ -65,9 +67,10 @@ export function KanaTable() {
   const location = useLocation()
   const navigate = useNavigate()
   const state = useAppState()
-  const { srs, progress } = useLearnedView()
+  const { progress } = useLearnedView()
   const admin = useAdmin()
   const splashDone = useSplashDone()
+  useEffect(() => preloadLetters('kana'), [])
   const locked = !admin && !kanaPassed(progress.kana)
   const showKanaLock = useKanaLock()
   const back = location.state as { script?: unknown; startTour?: boolean } | null
@@ -100,11 +103,6 @@ export function KanaTable() {
     // Diputar ulang dari Pengaturan: petunjuk tab lain ikut muncul lagi.
     setToursSeen(manualTour ? 'kana' : addTour(prefService.get('toursSeen'), 'kana'))
   }, [manualTour, setToursSeen])
-  const known = Object.entries(srs.items).filter(
-    ([id, item]) => id.startsWith('kana:') && item.lvl > 0,
-  ).length
-  // Miko menyapa di bawah tombol belajar dan latihan, bukan di atas, supaya isi tab tampil lebih dulu.
-  const host = <TabHost tab="huruf" lines={known > 0 ? [t.hosts.kana(known)] : []} />
 
   return (
     <main className={page.page}>
@@ -122,17 +120,13 @@ export function KanaTable() {
           else setScript(next)
         }}
       />
-      {script === 'kanji' ? (
-        <KanjiBoard host={<TabHost key="kanji" tab="huruf" lines={[]} />} />
-      ) : (
-        <KanaBoard key={script} script={script} host={host} />
-      )}
+      {script === 'kanji' ? <KanjiBoard /> : <KanaBoard key={script} script={script} />}
       {tourOpen && <AppTour mode="kana" withInstall={manualTour} onClose={closeTour} />}
     </main>
   )
 }
 
-function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
+function KanaBoard({ script }: { script: KanaScript }) {
   const { go, prompt: guestPrompt } = useGuestGate()
   const { progress, srs, user } = useLearnedView()
   const showRomaji = aidOn(user?.settings.romaji)
@@ -189,79 +183,69 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
 
   const tap = (cell: KanaCell) => {
     audioService.play(cell.kana, { speaker: 'kana' })
-    setOpen(cell)
+    whenLettersReady('kana', () => setOpen(cell))
   }
 
   return (
     <>
       <section className={styles.hero} data-tour="kana-start">
         <h2 className="sr-only">{t.kana.heading(t.kana.tabs[script])}</h2>
-        <div className={styles.heroProgress}>
-          {pawOpen ? (
-            <>
-              <ProgressBar
-                value={learned / cells.length}
-                tone="primary"
-                label={t.kana.learnedCount(learned, cells.length)}
-              />
-              <span className={page.micro} aria-hidden="true">
-                {learned} / {cells.length}
-              </span>
-            </>
-          ) : (
-            <>
-              <ProgressBar
-                value={gate.done / gate.total}
-                tone="primary"
-                label={t.kana.pawProgress(gate.done, gate.total)}
-              />
-              <span className={page.micro} aria-hidden="true">
-                {t.kana.pawProgressShort(gate.done, gate.total)}
-              </span>
-            </>
-          )}
-        </div>
-        {upcoming.length > 0 && (
-          <Button block onClick={() => go(`/pelajari-kana/${script}`)}>
-            {t.kana.learn}
-            <Jp className={styles.learnGlyphs}>{upcoming.map((cell) => cell.kana).join(' ')}</Jp>
-          </Button>
-        )}
-        {marksNext && (
-          <Button block onClick={() => go(`${KANA_STAGE_PATH}/bertitik`)}>
-            {t.kanaGate.marks.learn}
-            <Jp className={styles.learnGlyphs}>が ぱ</Jp>
-          </Button>
-        )}
-        {upcoming.length === 0 && !marksNext && learned > 0 && (
-          <Button block onClick={() => go(`/latihan-kana/${script}`)}>
-            {t.kana.practiceTitle}
-          </Button>
-        )}
-        {(learned > 0 || canConfusable || canFlash) && (
-          <div className={styles.drillRow}>
-            {upcoming.length > 0 && learned > 0 && (
-              <Button block variant="secondary" onClick={() => go(`/latihan-kana/${script}`)}>
-                {t.kana.practiceTitle}
+        <CollectionProgress
+          city={pawOpen ? t.kana.tabs[script] : t.kana.pawProgressShort}
+          count={pawOpen ? learned : gate.done}
+          total={pawOpen ? cells.length : gate.total}
+          label={
+            pawOpen
+              ? t.kana.learnedCount(learned, cells.length)
+              : t.kana.pawProgress(gate.done, gate.total)
+          }
+        />
+        <DrillActions
+          main={
+            upcoming.length > 0 ? (
+              <Button block onClick={() => go(`/pelajari-kana/${script}`)}>
+                {t.kana.learn}
+                <Jp className={styles.learnGlyphs}>
+                  {upcoming.map((cell) => cell.kana).join(' ')}
+                </Jp>
               </Button>
-            )}
-            {writable.length > 0 && (
-              <Button block variant="secondary" onClick={startWriting}>
-                {t.kana.writeDrill}
+            ) : marksNext ? (
+              <Button block onClick={() => go(`${KANA_STAGE_PATH}/bertitik`)}>
+                {t.kanaGate.marks.learn}
               </Button>
-            )}
-            {canConfusable && (
-              <Button block variant="secondary" onClick={() => go(`/latihan-kana/${script}/mirip`)}>
-                {t.kana.confusableTitle}
-              </Button>
-            )}
-            {canFlash && (
-              <Button block variant="secondary" onClick={() => go(`/kana/kilat/${script}`)}>
-                {t.kana.flashTitle}
-              </Button>
-            )}
-          </div>
-        )}
+            ) : undefined
+          }
+          drills={
+            learned > 0 || canConfusable || canFlash ? (
+              <>
+                {learned > 0 && (
+                  <DrillTile
+                    icon="cards"
+                    title={t.kana.drillLetters}
+                    onClick={() => go(`/latihan-kana/${script}`)}
+                  />
+                )}
+                {writable.length > 0 && (
+                  <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
+                )}
+                {canConfusable && (
+                  <DrillTile
+                    icon="shuffle"
+                    title={t.kana.confusableTitle}
+                    onClick={() => go(`/latihan-kana/${script}/mirip`)}
+                  />
+                )}
+                {canFlash && (
+                  <DrillTile
+                    icon="bolt"
+                    title={t.kana.flashTitle}
+                    onClick={() => go(`/kana/kilat/${script}`)}
+                  />
+                )}
+              </>
+            ) : undefined
+          }
+        />
         {!pawOpen && (
           <Button
             block
@@ -273,7 +257,6 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
         )}
       </section>
       {!pawOpen && <EventBanner variant="home" />}
-      {host}
 
       {SECTIONS.map((section) => (
         <section key={section} className={styles.section}>
@@ -369,20 +352,17 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
             </div>
             <MemoryHint type="kana" letter={open.kana} />
             {canWrite && (
-              <>
-                <StrokeSteps letter={open.kana} kind="kana" />
-                <Button
-                  block
-                  variant="secondary"
-                  icon={<Icon name="pencil" size={22} />}
-                  onClick={() => {
-                    setWriteGuided(true)
-                    setWriting(true)
-                  }}
-                >
-                  {t.kana.tryWrite}
-                </Button>
-              </>
+              <Button
+                block
+                variant="secondary"
+                icon={<Icon name="pencil" size={22} />}
+                onClick={() => {
+                  setWriteGuided(true)
+                  setWriting(true)
+                }}
+              >
+                {t.kana.tryWrite}
+              </Button>
             )}
             <div className={styles.example}>
               <span className={page.micro}>{t.kana.example}</span>

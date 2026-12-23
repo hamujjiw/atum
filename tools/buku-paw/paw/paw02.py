@@ -52,7 +52,7 @@ BOOK = Book(
                  '*わたしのともだち* ("saya の teman"). Yang diterangkan selalu di belakang.',
             tips=[
                 'Jangan dibalik: ✗{ともだちのわたし} artinya "saya milik teman", bukan "teman saya".',
-                'Keluarga sendiri memakai ちち・はは・あに・あね; keluarga orang lain memakai おとうさん・おかあさん・おにいさん・おねえさん.',
+                'Keluarga sendiri memakai ちち、はは、あに、あね; keluarga orang lain memakai おとうさん、おかあさん、おにいさん、おねえさん.',
             ],
             exercise=[
                 fill('リナさんはわたしのともだちです', 'の', hint='milik saya'),

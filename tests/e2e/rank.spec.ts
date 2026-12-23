@@ -64,6 +64,8 @@ async function open(
   page: Page,
   answer: (rpc: string, body: Record<string, unknown>) => { status?: number; body: unknown },
   lang: 'id' | 'en' = 'id',
+  todayXp = 0,
+  todayRepeat = 0,
 ) {
   await page.setViewportSize({ width: 375, height: 660 })
   const server = await fakeSupabase(page, [{ ...RINA }])
@@ -77,7 +79,17 @@ async function open(
     onboarding: { reason: 'budaya', dailyGoal: 2, kana: 'none', startUnit: 'u1', completedAt: 1 },
     settings: { autoAudio: true, sfx: true, haptics: true, arrivals: ['fukuoka'] },
     stats: { xpTotal: 250, lessonsCompleted: 3, streakCurrent: 0, streakLongest: 2 },
-    history: { [week]: { xp: 120, lessons: 2, reviews: 0 } },
+    history: {
+      [week]: { xp: 120, lessons: 2, reviews: 0 },
+      ...(todayXp > 0 && {
+        [localDate()]: {
+          xp: todayXp,
+          lessons: 80,
+          reviews: 0,
+          ...(todayRepeat > 0 && { repeat: todayRepeat }),
+        },
+      }),
+    },
     badges: {},
     created_at: '2026-12-01T00:00:00Z',
   })
@@ -113,7 +125,7 @@ async function open(
   await page.evaluate((locale) => {
     localStorage.setItem(
       'atum:prefs',
-      JSON.stringify({ shareIntroSeen: true, toursSeen: 'home,rank' }),
+      JSON.stringify({ shareIntroSeen: true, toursSeen: 'home,rank,words' }),
     )
     localStorage.setItem('atum:lang', locale)
   }, lang)
@@ -139,14 +151,14 @@ test.describe('dengan akun', () => {
           ? {
               label: 'Nama pembalap',
               join: 'Ikut balapan',
-              how: 'Mulai lagi dari nol tiap Senin.',
+              how: 'Mulai dari nol tiap Senin',
               first: 'Juara 1',
               bad: /nggak bisa dipakai/,
             }
           : {
               label: 'Your racer name',
               join: 'Join the race',
-              how: 'It starts from zero every Monday.',
+              how: 'Resets every Monday',
               first: '1st',
               bad: /can't be used/,
             }
@@ -196,11 +208,71 @@ test.describe('dengan akun', () => {
           .last()
           .evaluate((node) => Math.round(node.getBoundingClientRect().top))
       const top = await titleTop()
+      await expect(page.getByText(/ini penuh|is full for today/)).toHaveCount(0)
       await page.waitForTimeout(400)
       await page.screenshot({ path: testInfo.outputPath(`papan-${lang}.png`) })
       await page.locator('nav [data-tab="review"]:visible').click()
       await expect(page).toHaveURL(/ulangan/)
       expect(await titleTop()).toBe(top)
+    })
+
+  for (const [lang, full] of [
+    ['id', 'XP hari ini penuh, lanjut besok!'],
+    ['en', 'Race XP is full for today!'],
+  ] as const)
+    test(`batas XP harian dijelaskan, dan penandanya hanya saat penuh (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      const rows = [...board().rows, row('Rina', 0, { me: true, mascot: 'miko' })]
+      await open(page, () => ({ body: board({ rows }) }), lang, 1200)
+      await expect(page.getByText(full)).toBeVisible()
+      await expect(page.locator('li[data-place="1"]')).toContainText(/1[.,]\d{3} XP/)
+      await expectNoHorizontalScroll(page)
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: testInfo.outputPath(`penuh-${lang}.png`) })
+      await page.getByRole('button', { name: lang === 'id' ? 'Hadiah' : 'Rewards' }).click()
+      await expect(page.locator('dialog[open]')).toContainText(/1[.,]000 XP/)
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: testInfo.outputPath(`aturan-${lang}.png`) })
+    })
+
+  for (const [lang, soon, now, full] of [
+    [
+      'id',
+      'Mulai Senin, ngulang maks. 100 XP',
+      'Ngulang maks. 100 XP',
+      'XP ngulang penuh, coba yang baru!',
+    ],
+    [
+      'en',
+      'From Monday, repeats max 100 XP',
+      'Repeats max 100 XP',
+      'Repeat XP is full, try something new!',
+    ],
+  ] as const)
+    test(`batas mengulang: diumumkan minggu ini, berlaku balapan 28 Desember (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      let shown = '2026-12-21'
+      const rows = [...board().rows, row('Rina', 0, { me: true, mascot: 'miko' })]
+      await open(page, () => ({ body: board({ rows, week: shown }) }), lang, 400, 300)
+      const rules = page.locator('dialog[open]')
+      const openRules = () =>
+        page.getByRole('button', { name: lang === 'id' ? 'Hadiah' : 'Rewards' }).click()
+      await expect(page.getByText('Dimas')).toBeVisible()
+      await expect(page.getByText(full)).toHaveCount(0)
+      await openRules()
+      await expect(rules.getByText(soon, { exact: true })).toBeVisible()
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: testInfo.outputPath(`ulang-segera-${lang}.png`) })
+      shown = '2026-12-28'
+      await page.reload()
+      await expect(page.getByText(full)).toBeVisible()
+      await expectNoHorizontalScroll(page)
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: testInfo.outputPath(`ulang-penuh-${lang}.png`) })
+      await openRules()
+      await expect(rules.getByText(now, { exact: true })).toBeVisible()
     })
 
   test('hadiah minggu lalu masuk sekali, dan berhenti ikut mengosongkan papan', async ({
@@ -262,6 +334,29 @@ test.describe('dengan akun', () => {
         ),
       ])
     expect(sizes).toEqual(['14px'])
+  })
+
+  test('dibuka lagi: papan terakhir tampil dulu selagi yang terbaru dimuat', async ({ page }) => {
+    let rows = [row('Dimas', 500)]
+    let slow = false
+    let release = () => {}
+    const held = new Promise<void>((resolve) => (release = resolve))
+    await open(page, () => ({ body: board({ rows }) }))
+    await expect(page.getByText('Dimas')).toBeVisible()
+    await page.route(`${FAKE_SUPABASE}/rest/v1/rpc/rank_*`, async (route) => {
+      if (slow) await held
+      await route.fallback()
+    })
+    await page.getByRole('link', { name: 'Kata', exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
+    rows = [row('Sari', 900)]
+    slow = true
+    await page.getByRole('link', { name: 'Balap Kucing', exact: true }).click()
+    await expect(page.getByText('Dimas')).toBeVisible()
+    await expect(page.getByText('Memuat balapan')).toHaveCount(0)
+    release()
+    await expect(page.getByText('Sari')).toBeVisible()
+    await expect(page.getByText('Dimas')).toHaveCount(0)
   })
 
   test('server gagal: bisa dicoba lagi', async ({ page }) => {

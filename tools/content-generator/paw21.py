@@ -35,13 +35,13 @@ WORDS = [
 ]
 
 P = Paw(21, text('Bicara soal bahasa dan belajar', 'Talk about language and learning'), WORDS, [], {
-    'wakaru': {'title': 'Nがわかります・わかりません',
+    'wakaru': {'title': 'Nがわかります、わかりません',
                'reason': text('Objek yang dipahami pakai が (bukan を): にほんごがわかります.',
                               'What you understand takes が (not を): にほんごがわかります.')},
-    'ni-learn': {'title': 'N1にN2をおしえます・ならいます',
+    'ni-learn': {'title': 'N1にN2をおしえます、ならいます',
                  'reason': text('Orang yang diajari atau tempat belajar pakai に: せんせいにならいます.',
                                 'The person you teach or learn from takes に: せんせいにならいます.')},
-    'de-lang': {'title': 'Nではなします・かきます',
+    'de-lang': {'title': 'Nではなします、かきます',
                 'reason': text('Bahasa atau aksara yang dipakai ditandai で: にほんごではなします.',
                                'The language or script you use takes で: にほんごではなします.')},
 }, prev='paw-20')

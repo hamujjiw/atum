@@ -1,5 +1,5 @@
-// Pemeriksa suara: teks Jepang yang benar-benar diputar pemutar Paw, obrolan kucing, dan papan kanji tidak boleh jatuh
-// ke suara perangkat, dan setiap teks di texts.json harus sudah punya klip. Dijalankan bersama npm run check:content.
+// Pemeriksa suara: teks Jepang yang benar-benar diputar pemutar Paw, obrolan kucing, dan papan kanji tidak boleh tanpa
+// rekaman, dan setiap teks di texts.json harus sudah punya klip. Dijalankan bersama npm run check:content.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 import { classifyVoiceClip, VOICE_BUCKETS, VOICE_BUCKET_SET } from './buckets.mjs'
@@ -22,16 +22,17 @@ const { isOneMora, isSilent, moraLetter, voiceKey } =
 const { listenSteps } = await server.ssrLoadModule('/src/domain/examMode.ts')
 const { bucketsForCity, bucketsForLevel, bucketsForStage, bucketsForUnitOrPaw } =
   await server.ssrLoadModule('/src/domain/voiceBuckets.ts')
+const { itemSound } = await server.ssrLoadModule('/src/domain/itemSound.ts')
 await server.close()
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const JP = /[぀-ヿ一-鿿]/
-const device = new Map()
+const missing = new Map()
 let checked = 0
 const add = (where, text, from, speaker) => {
   if (typeof text !== 'string' || !JP.test(text) || /[A-Za-z〜~]/.test(text)) return
   checked++
-  if (voiceSource(text, speaker) === 'device') device.set(`${where}: ${text}`, from)
+  if (voiceSource(text, speaker) === 'missing') missing.set(`${where}: ${text}`, from)
 }
 
 for (const paw of pawCourseFull) {
@@ -72,7 +73,11 @@ for (const chat of read('content/chats.json').chats)
       add('obrolan pilihan', typeof choice === 'string' ? choice : choice.jp, chat.unit, 'me')
   }
 for (const item of read('content/items.json'))
-  if (item.type === 'kanji') add('papan kanji', item.words?.[0]?.kana ?? item.audioText, item.id)
+  if (item.type === 'kanji') {
+    const sound = itemSound(item)
+    add('papan kanji', sound.text, item.id, sound.speaker)
+    for (const word of item.words ?? []) add('kata kanji', word.kana, item.id)
+  }
 if (existsSync('content/kotoba-n3.json')) {
   for (const theme of read('content/kotoba-n3.json').themes ?? []) {
     for (const word of theme.words ?? []) {
@@ -111,6 +116,14 @@ const checkBucket = (route, allowed, text, speaker, allowSlow = true) => {
     }
   }
 }
+
+for (const section of [
+  ...read('content/contoh-jft.json').sections,
+  ...read('content/simulasi-jft.json').sets.flatMap((set) => set.sections),
+])
+  for (const q of section.questions)
+    for (const step of listenSteps(q))
+      checkBucket(`jft:${q.id}`, bucketsForLevel('N4', 'simulasi'), step.text, step.speaker, false)
 
 for (const level of ['N5', 'N4', 'N3', 'N2']) {
   const simBuckets = bucketsForLevel(level, 'simulasi')
@@ -267,9 +280,9 @@ const unvoiced = existsSync('scripts/voice/texts.json')
   ? read('scripts/voice/texts.json').filter((entry) => !(entry.key in clips))
   : []
 
-if (device.size) {
+if (missing.size) {
   console.error(
-    `Galat: ${device.size} teks yang diputar jatuh ke suara perangkat (${[...device]
+    `Galat: ${missing.size} teks yang diputar tidak punya rekaman (${[...missing]
       .slice(0, 5)
       .map(([text, from]) => `${from} ${text}`)
       .join(

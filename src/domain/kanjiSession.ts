@@ -129,7 +129,7 @@ export function kanjiSessionDictionary(dictionary: Record<string, Item>): Record
             type: 'vocab' as const,
             jp: word.jp,
             kana: word.kana,
-            audioText: word.kana.split('・')[0] ?? word.kana,
+            audioText: word.kana.split('、')[0] ?? word.kana,
             meaning: word.meaning,
           },
         ]
@@ -158,8 +158,8 @@ const meaningDistractors = (kanji: Item, word: KanjiWord, pool: KanjiWord[]) =>
     2,
   )
 
-/** Kata dengan dua bacaan (七 なな・しち) ditanya dengan bacaan pertamanya saja, supaya tanda ・ tidak membocorkan jawaban. */
-const readingOf = (word: KanjiWord) => word.kana.split('・')[0] ?? word.kana
+/** Kata dengan dua bacaan (七 なな、しち) ditanya dengan bacaan pertamanya saja, supaya tanda 、 tidak membocorkan jawaban. */
+const readingOf = (word: KanjiWord) => word.kana.split('、')[0] ?? word.kana
 
 /** Cara baca satu kata yang memakai kanji ini, tanpa furigana. Pengecohnya bacaan kata lain. */
 function reading(kanji: Item, word: KanjiWord, pool: KanjiWord[]): ChoiceQuestionL04 {
@@ -338,7 +338,7 @@ export function planKanjiSession(
         questions.push({
           id: nextId(),
           type: 'L03',
-          prompt: { jp: first.jp, audioText: first.kana.split('・')[0] },
+          prompt: { jp: first.jp, audioText: first.kana.split('、')[0] },
           choices: [first.meaning, ...meaningDistractors(kanji, first, words)],
           answer: first.meaning,
           items: [`kanjicarrier:${kanji.jp}`],
@@ -525,7 +525,7 @@ function confusablePrompt(item: Item): ChoiceQuestionL04['prompt'] {
   const carrier = item.carrier
   if (!carrier || carrier.jp === item.jp || !carrier.jp.includes(item.jp))
     return { id: meaningOf(item), jp: kanjiGlyphReading(item) }
-  const kana = carrier.kana.split('・')[0] ?? carrier.kana
+  const kana = carrier.kana.split('、')[0] ?? carrier.kana
   return { id: carrier.meaning, jp: carrier.jp.replace(item.jp, '□'), audioText: kana }
 }
 

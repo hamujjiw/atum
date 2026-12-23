@@ -24,7 +24,7 @@ BOOK = Book(
     patterns=[
         Pattern(
             'ndesu',
-            '〜んです・Nなんです: menjelaskan keadaan atau alasan',
+            '〜んです、Nなんです: menjelaskan keadaan atau alasan',
             'bentuk biasa (V / いA) + んです; kata benda / なA + なんです',
             examples=[
                 'おなかが空いたんです',
@@ -47,7 +47,7 @@ BOOK = Book(
         ),
         Pattern(
             'ndesuka',
-            '〜んですか・どうしたんですか: bertanya ada apa atau kenapa',
+            '〜んですか、どうしたんですか: bertanya ada apa atau kenapa',
             'bentuk biasa + んですか; どうしたんですか ("Ada apa?")',
             examples=[
                 'どうしたんですか',
