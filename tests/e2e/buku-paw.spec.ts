@@ -13,6 +13,7 @@ import {
   watermarkIdentity,
   watermarkText,
 } from '../../src/domain/bukuPaw.ts'
+import { N2_RELEASED } from '../../src/domain/city.ts'
 import { stampBukuPawPdf } from '../../src/services/local/bukuPawPdf.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import type { Course } from '../../src/domain/content.ts'
@@ -22,10 +23,10 @@ test('domain buku paw: manifest malas Paw 1-264, 168 PDF rilis, grup tahap, dan 
   expect(manifest).toHaveLength(264)
   expect(manifest[0]?.pawId).toBe('paw-01')
   expect(manifest.at(-1)?.pawId).toBe('paw-264')
-  // Hanya 168 PDF N5-N3 (paw-01..168) yang terbit di public/buku/; 96 PDF N2 (paw-169..264) dipindah ke tools/buku-paw/unreleased-n2/.
-  expect(BUKU_PAW_READY.size).toBe(168)
+  // PDF N2 (paw-169..264) baru terbit bersama saklar `N2_RELEASED`; sebelum itu disimpan di tools/buku-paw/unreleased-n2/.
+  expect(BUKU_PAW_READY.size).toBe(N2_RELEASED ? 264 : 168)
   expect(BUKU_PAW_READY.has('paw-168')).toBe(true)
-  expect(BUKU_PAW_READY.has('paw-169')).toBe(false)
+  expect(BUKU_PAW_READY.has('paw-169')).toBe(N2_RELEASED)
   for (const entry of manifest) {
     expect(entry.patterns.length).toBeGreaterThan(0)
     expect(entry.dialog.lines.length).toBeGreaterThan(0)
@@ -278,8 +279,8 @@ test('halaman dengar publik /dengar/:pawId: terbuka tanpa akun dan muat tanpa gu
   await page.goto('/dengar/paw-999')
   await expect(page.getByRole('heading', { name: 'Audio Buku Paw belum tersedia' })).toBeVisible()
 
-  // Paw N2 (Shizuoka..Sendai) tetap tertutup di /dengar/:pawId selama N2 berada di UPCOMING_LEVELS.
-  for (const lockedPaw of ['paw-169', 'paw-241']) {
+  // Paw N2 (Shizuoka..Sendai) tertutup di /dengar/:pawId sampai dirilis.
+  for (const lockedPaw of N2_RELEASED ? [] : ['paw-169', 'paw-241']) {
     await page.goto(`/dengar/${lockedPaw}`)
     await expect(page.getByRole('heading', { name: 'Audio Buku Paw belum tersedia' })).toBeVisible()
   }

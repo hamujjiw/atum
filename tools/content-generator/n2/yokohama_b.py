@@ -167,7 +167,7 @@ def s11(kanji):
               ('{shippai}したので、{new}{keikaku}をかんがえざるをえません', 'Karena gagal, kami terpaksa pikirkan rencana baru.', 'Having failed, we have no choice but to rethink.'),
               ('{hours-time}がないので、{meeting-n}をおえざるをえませんでした', 'Karena habis waktu, kami terpaksa mengakhiri rapat.', 'Out of time, we had no choice but to end the meeting.'),
           ])
-    s.pat('uru-enai', 'V(ます)うる・えない',
+    s.pat('uru-enai', 'V(ます)うる、えない',
           ('Pakai V(ます)うる untuk "mungkin terjadi" dan V(ます)えない untuk "mustahil terjadi" (resmi).',
            'Use V(ます)うる for "possible to happen" and V(ます)えない for "impossible to happen" (formal).'),
           ('Pakai うる／えない sesudah pangkal ます untuk arti "mungkin / mustahil"',
@@ -282,7 +282,7 @@ def s13(kanji):
         W('raikyaku', 'らいきゃく', 'tamu kunjungan', 'visitor, caller', '来客'),
         W('moushiageru', 'もうしあげる', 'menyampaikan (rendah hati)', 'to state (humble)', '申し上げる'),
     ], kanji)
-    s.pat('to-areba', 'N・V(biasa)とあれば',
+    s.pat('to-areba', 'N、V(biasa)とあれば',
           ('Pakai 〜とあれば untuk menegaskan "kalau demi / kalau memang … (saya rela melakukan apa saja)".',
            'Use 〜とあれば to emphasize "if it is for / if it means … (I will gladly do anything)".'),
           ('Pakai とあれば sesudah kata benda atau bentuk biasa untuk arti "kalau demi / kalau memang …"',

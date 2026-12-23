@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test } from './base.ts'
 import type { Course, ExamContent } from '../../src/domain/content.ts'
-import { HIDDEN_CITIES } from '../../src/domain/city.ts'
+import { HIDDEN_CITIES, N2_RELEASED } from '../../src/domain/city.ts'
 import { levelProgressOf } from '../../src/domain/journey.ts'
 import { levelExamOf, levelExamQuestions } from '../../src/domain/levelExam.ts'
 
@@ -156,8 +156,8 @@ test('JLPT: progress counts completed units across cities, not exam readiness or
       percent: Math.round(((8 + kobe.length) / (n4.length + kobe.length)) * 100),
     },
   ])
-  // N3 (Osaka, Kyoto, Nagoya) sudah rilis; hanya N2 (Shizuoka, Yokohama, Tokyo, Sendai) yang disembunyikan sementara untuk ekspansi 4 kota.
-  expect(HIDDEN_CITIES).toEqual(['shizuoka', 'yokohama', 'tokyo', 'sendai'])
+  // N3 (Osaka, Kyoto, Nagoya) sudah rilis; N2 disembunyikan sampai saklar `N2_RELEASED` menyala.
+  expect(HIDDEN_CITIES).toEqual(N2_RELEASED ? [] : ['shizuoka', 'yokohama', 'tokyo', 'sendai'])
   for (const unit of n5) progress.units[unit.id] = { status: 'completed' }
   expect(levelProgressOf(course, progress)[0]!.percent).toBe(100)
   expect(levelProgressOf({ ...course, stages: [] }, progress)).toEqual([])
@@ -231,8 +231,8 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N4' })).toHaveCount(1)
     await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N3' })).toHaveCount(1)
     const comingSoon = route.getByRole('listitem').filter({ hasText: 'Segera hadir' })
-    await expect(comingSoon).toHaveCount(1)
-    await expect(comingSoon.first()).toContainText('N2')
+    await expect(comingSoon).toHaveCount(N2_RELEASED ? 0 : 1)
+    await expect(route.getByRole('listitem').last()).toContainText('N2')
     for (const stop of await comingSoon.all()) {
       const atum = stop.locator('[aria-hidden="true"] [data-cat="atum"][data-face]')
       await expect(atum).toBeVisible()

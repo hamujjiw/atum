@@ -257,7 +257,7 @@ def s4(kanji):
               ('{hours-time}がなくて、{buhin}を{sekkei}しようにもできません', 'Karena tak ada waktu, mau merancang komponen pun tak bisa.', 'Without time, I cannot design parts even if I try.'),
               ('{kagi}を{wasurete}、{koubou}へはいろうにもはいれません', 'Karena lupa kunci, mau masuk bengkel pun tidak bisa.', 'Forgetting the key, I cannot enter the studio at all.'),
           ])
-    s.pat('ni-wa-oyobanai', 'V(kamus)・Nにはおよばない',
+    s.pat('ni-wa-oyobanai', 'V(kamus)、Nにはおよばない',
           ('Pakai Vにはおよばない untuk "tidak perlu sampai V", atau Nにはおよばない untuk "tak sebanding dengan N".',
            'Use Vにはおよばない for "no need to go so far as V", or Nにはおよばない for "no match for N".'),
           ('Pakai にはおよばない sesudah kata kerja kamus atau benda untuk arti "tidak perlu / tak sebanding"',

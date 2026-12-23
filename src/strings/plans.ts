@@ -1,4 +1,13 @@
+import { N2_RELEASED } from '@/domain/city'
 import { localeService } from '@/services/local/localeService'
+
+// Sesudah N2 rilis janjinya jadi akses langsung.
+const idAccess = N2_RELEASED
+  ? ['Akses N4, N3, & N2 langsung aktif', 'Semua simulasi & Buku Paw']
+  : ['Akses N4 & N3 langsung aktif', 'Akses N2 begitu rilis']
+const enAccess = N2_RELEASED
+  ? ['Instant access to N4, N3, & N2', 'Every simulation & Paw Book']
+  : ['Instant access to N4 & N3', 'N2 access on release']
 
 /** Terpisah dari id.ts dan en.ts karena hanya dipakai halaman paket dan layar terkunci yang dimuat malas. */
 const id = {
@@ -10,7 +19,7 @@ const id = {
   notYet: 'Paket belum dijual',
   notYetBody: 'Semua materi yang udah rilis masih gratis. Tanggal mulainya kami kabarin dulu.',
   passTitle: 'Atum Pass',
-  passPerks: ['Akses N4 & N3 langsung aktif', 'Akses N2 begitu rilis', 'Tanpa perpanjang otomatis'],
+  passPerks: [...idAccess, 'Tanpa perpanjang otomatis'],
   choose: 'Pilih paket',
   months: (count: number) => `${count} bulan`,
   passMonths: (count: number) => `Pass ${count} bulan`,
@@ -21,7 +30,7 @@ const id = {
   slotsAll: (slots: number) => `Cuma ${slots} slot`,
   slotsFull: 'Slot habis',
   includes: (plan: string) => `Yang kamu dapat di ${plan}`,
-  perks: ['Akses N4 & N3 langsung aktif', 'Akses N2 begitu rilis', 'Kostum, lencana, & tag Maneki'],
+  perks: [...idAccess, 'Kostum, lencana, & tag Maneki'],
   price: (amount: number) => `Rp${amount.toLocaleString('id-ID')}`,
   soon: 'Segera dibuka',
   activeUntil: (at: number) =>
@@ -64,7 +73,7 @@ const en: PlanStrings = {
   notYet: 'Plans aren’t on sale yet',
   notYetBody: 'Everything we’ve released is still free. We’ll let you know the start date first.',
   passTitle: 'Atum Pass',
-  passPerks: ['Instant access to N4 & N3', 'N2 access on release', 'No auto-renewal'],
+  passPerks: [...enAccess, 'No auto-renewal'],
   choose: 'Choose a plan',
   months: (count) => (count === 1 ? '1 month' : `${count} months`),
   passMonths: (count) => (count === 1 ? '1-month Pass' : `${count}-month Pass`),
@@ -75,7 +84,7 @@ const en: PlanStrings = {
   slotsAll: (slots) => `Only ${slots} slots`,
   slotsFull: 'All slots taken',
   includes: (plan) => `What you get with ${plan}`,
-  perks: ['Instant access to N4 & N3', 'N2 access on release', 'Maneki costume, badge, & tag'],
+  perks: [...enAccess, 'Maneki costume, badge, & tag'],
   price: (amount) => `Rp${amount.toLocaleString('en-US')}`,
   soon: 'Opening soon',
   activeUntil: (at) =>

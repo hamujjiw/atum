@@ -332,7 +332,9 @@ export function loadExceptions() {
 /** Kota yang belum rilis (`HIDDEN_CITIES` di src/domain/city.ts), dibaca dari sumbernya supaya satu tempat. */
 export function hiddenCities() {
   const source = readFileSync(new URL('../src/domain/city.ts', import.meta.url), 'utf8')
-  const list = source.match(/HIDDEN_CITIES[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? ''
+  if (/N2_RELEASED: boolean = true/.test(source)) return []
+  const list = source.match(/HIDDEN_CITIES[^=]*= N2_RELEASED\s*\? \[\]\s*: \[([^\]]*)\]/)?.[1]
+  if (!list) throw new Error('HIDDEN_CITIES di src/domain/city.ts tidak terbaca')
   return [...list.matchAll(/'([^']+)'/g)].map((match) => match[1])
 }
 

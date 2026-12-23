@@ -1,3 +1,4 @@
+import { N2_RELEASED } from '../../src/domain/city.ts'
 import { expect, test, type Page } from './base.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 import { letterKey } from '../../src/domain/letters.ts'
@@ -109,7 +110,9 @@ test('7 kota (admin): 6 layar dikelompokkan per level JLPT tanpa menumpuk di HP 
     await expect(practiceCard.getByRole('radio', { name: 'N5', exact: true })).toBeVisible()
     await expect(practiceCard.getByRole('radio', { name: 'N4', exact: true })).toBeVisible()
     await expect(practiceCard.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
-    await expect(practiceCard.getByRole('radio', { name: 'N2', exact: true })).toHaveCount(0)
+    await expect(practiceCard.getByRole('radio', { name: 'N2', exact: true })).toHaveCount(
+      N2_RELEASED ? 1 : 0,
+    )
     await expect(practiceCard.getByText(/^Osaka,/)).toBeVisible()
     await expect(practiceCard.getByText(/^Fukuoka,/)).toHaveCount(0)
     await expectNoHorizontalScroll(page)
@@ -152,7 +155,9 @@ test('pengguna biasa: kota N3 terbuka di semua layar yang dirapikan sejak N3 ril
   await next.click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveCount(5)
-  await expect(route.getByRole('listitem').filter({ hasText: 'Segera hadir' })).toHaveCount(1)
+  await expect(route.getByRole('listitem').filter({ hasText: 'Segera hadir' })).toHaveCount(
+    N2_RELEASED ? 0 : 1,
+  )
   await expect(route.getByRole('listitem').filter({ hasText: 'N2' })).toHaveCount(1)
   await expectNoHorizontalScroll(page)
 })

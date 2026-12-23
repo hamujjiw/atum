@@ -1,3 +1,4 @@
+import { N2_RELEASED } from '../../src/domain/city.ts'
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
@@ -190,28 +191,18 @@ test('audioService: sfx/haptics default aktif, wake() mengabaikan pointerdown, d
   expect(result.clips.pawItem).toEqual({ text: 'は', speaker: 'kana' })
 })
 
-test('dist/buku dan public/buku hanya memuat 168 PDF rilis (paw-01..168); 96 PDF N2 ada di tools/buku-paw/unreleased-n2', () => {
-  const publicPdfs = readdirSync('public/buku').filter((name) => name.endsWith('.pdf'))
-  expect(publicPdfs).toHaveLength(168)
-  expect(existsSync('public/buku/paw-01.pdf')).toBe(true)
-  expect(existsSync('public/buku/paw-168.pdf')).toBe(true)
-  expect(existsSync('public/buku/paw-169.pdf')).toBe(false)
-  expect(existsSync('public/buku/paw-264.pdf')).toBe(false)
-
-  const unreleasedPdfs = readdirSync('tools/buku-paw/unreleased-n2').filter((name) =>
-    name.endsWith('.pdf'),
-  )
-  expect(unreleasedPdfs).toHaveLength(96)
-  expect(existsSync('tools/buku-paw/unreleased-n2/paw-169.pdf')).toBe(true)
-  expect(existsSync('tools/buku-paw/unreleased-n2/paw-264.pdf')).toBe(true)
-
-  expect(existsSync('dist/buku')).toBe(true)
-  const distPdfs = readdirSync('dist/buku').filter((name) => name.endsWith('.pdf'))
-  expect(distPdfs).toHaveLength(168)
-  expect(existsSync('dist/buku/paw-01.pdf')).toBe(true)
-  expect(existsSync('dist/buku/paw-168.pdf')).toBe(true)
-  expect(existsSync('dist/buku/paw-169.pdf')).toBe(false)
-  expect(existsSync('dist/buku/paw-264.pdf')).toBe(false)
+test('public/buku dan dist/buku hanya memuat PDF Paw yang sudah rilis; PDF N2 menunggu di tools/buku-paw/unreleased-n2', () => {
+  const pdfs = (folder: string) =>
+    existsSync(folder) ? readdirSync(folder).filter((name) => name.endsWith('.pdf')) : []
+  const released = N2_RELEASED ? 264 : 168
+  for (const folder of ['public/buku', 'dist/buku']) {
+    expect(pdfs(folder)).toHaveLength(released)
+    expect(existsSync(`${folder}/paw-01.pdf`)).toBe(true)
+    expect(existsSync(`${folder}/paw-168.pdf`)).toBe(true)
+    for (const paw of ['paw-169', 'paw-264'])
+      expect(existsSync(`${folder}/${paw}.pdf`)).toBe(N2_RELEASED)
+  }
+  expect(pdfs('tools/buku-paw/unreleased-n2')).toHaveLength(N2_RELEASED ? 0 : 96)
 })
 
 test('worker.mjs: aset hilang di /assets/* dibalas 404 no-store, deep link HTML dapat / tanpa 307', async () => {
