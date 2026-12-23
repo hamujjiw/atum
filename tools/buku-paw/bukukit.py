@@ -1044,13 +1044,16 @@ def _asset(path):
     return _ASSET_CACHE[path]
 
 
+# Urutan kucing sampul, sama dengan PAW_CATS di src/screens/buku/BukuPawScreen.tsx supaya PDF dan raknya kembar.
+COVER_CATS = ('atum-happy', 'miko-wave', 'ace-cheer', 'mochi-talk', 'miko-idle', 'ace-happy',
+              'atum-cheer', 'mochi-wave', 'ace-talk', 'atum-wave', 'mochi-happy')
+
+
 def _cat(name):
+    """Maskot 2.5D dalam bentuk gambar (tools/buku-jft/cats.mjs)."""
     if name not in _CAT_CACHE:
-        svg = _asset(f'src/assets/cat/rig/{name}-remaja.svg').decode()
-        face = ('<style>.face-idle,.face-sad,.face-sleep,.sparks,.zzz,.streams,.mark,.tear,.eyes-look{opacity:0}'
-                '.face-happy{opacity:1}</style>')
-        svg = svg.replace('>', '>' + face, 1)
-        _CAT_CACHE[name] = 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
+        png = base64.b64encode(_asset(f'tools/buku-jft/kucing/{name}.png')).decode()
+        _CAT_CACHE[name] = f'data:image/png;base64,{png}'
     return _CAT_CACHE[name]
 
 
@@ -1177,7 +1180,11 @@ class Renderer:
         rows = []
         for key in keys:
             word = self.m.word(key)
-            rows.append(f'<tr><td class="kana">{ja(word["jp"])}</td><td class="kanji">{ja(self.m.kanji_form(word))}</td>'
+            kanji = self.m.kanji_form(word)
+            # Kata pendek tidak dipotong; yang panjang diberi lebar minimum supaya tidak berdiri satu dua huruf per baris.
+            kana_fit = ' fit' if len(word['jp']) <= 6 else ' long'
+            kanji_fit = '' if not kanji else ' fit' if len(kanji) <= 6 else ' long'
+            rows.append(f'<tr><td class="kana{kana_fit}">{ja(word["jp"])}</td><td class="kanji{kanji_fit}">{ja(kanji)}</td>'
                         f'<td>{esc(word["meaning"]["id"])}</td></tr>')
         return (f'<div class="vgroup"><h4>{esc(title)}</h4><table class="vocab"><thead><tr><th>Kata</th><th>Kanji</th>'
                 f'<th>Arti</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
@@ -1229,8 +1236,8 @@ class Renderer:
         cards = self.kanji_cards()
         title = b.title
         number = b.number
-        cat = _cat('atum')
-        miko = _cat('miko')
+        cat = _cat(COVER_CATS[number % len(COVER_CATS)])
+        miko = _cat('miko-talk')
         tahap = _tahap_of(number)
 
         warm = self.exercise('Pemanasan', b.warmup, title='Pemanasan') if b.warmup else ''
@@ -1274,7 +1281,7 @@ class Renderer:
             examples = ''.join(
                 f'<div class="ex">{self._ja(end_punct(e))}<span class="id">{esc(m.meaning(e)["id"])}</span></div>' for e in p.examples)
             tips = ''.join(f'<div class="note"><img class="note-cat" src="{miko}" alt=""><div><span class="tag tip">Sering keliru</span><br>{self._rich(t)}</div></div>' for t in p.tips)
-            scene = SCENES[p.scene](cat, miko) if p.scene else ''
+            scene = SCENES[p.scene](_cat('atum-talk'), miko) if p.scene else ''
             ex = self.exercise(p.exercise_title or f'Latihan {letter}', p.exercise) if p.exercise else ''
             # Judul, rumus, gambar, dan contoh satu blok; penjelasan dan "Sering keliru" satu blok, supaya tidak ada judul
             # atau catatan yang tertinggal sendirian di ujung halaman.
@@ -1365,9 +1372,9 @@ class Renderer:
 <div class="flow">
   {warm}
   {kana_section}
-  <div class="keep"><div class="h2row"><h2><span class="num">{num_vocab}</span>Kosakata</h2>{self.listen('kosakata', 'Pindai untuk mendengar semua kata bab ini.')}</div>
+  <div class="h2row"><h2><span class="num">{num_vocab}</span>Kosakata</h2>{self.listen('kosakata', 'Pindai untuk mendengar semua kata bab ini.')}</div>
   <div class="{vocab_cls}">{vocab}</div>
-  <p class="hint">Kolom kanji hanya diisi kanji yang sudah kamu pelajari. Kata lain cukup ditulis dengan kana dulu.</p></div>
+  <p class="hint">Kolom kanji hanya diisi kanji yang sudah kamu pelajari. Kata lain cukup ditulis dengan kana dulu.</p>
   {vocab_exercise}
 
   <div class="keep"><div class="h2row"><h2><span class="num">{num_patterns}</span>Pola kalimat</h2>{self.listen('pola', 'Pindai untuk mendengar contoh kalimat.')}</div>
@@ -1388,7 +1395,7 @@ class Renderer:
   {final}
   <div class="stamp-row"><div><h4>Aku sudah bisa</h4><ul class="can">{can}</ul></div>
     <div class="stamp">{PAW_MARK}<span>Cap Paw {number}</span><small>tempel atau gambar cap di sini setelah semua tercentang</small></div></div>
-  <div class="app"><b>Sudah lancar?</b> Buktikan di aplikasi atum lewat "Sudah belajar di rumah?" supaya Paw {number} tercatat di peta.</div>
+  <div class="app"><b>Sudah lancar?</b> Kerjakan Paw {number} di aplikasi atum supaya tercatat di petamu.</div>
   <div class="key"><h2 class="keyhead"><span class="num">✓</span>Kunci jawaban</h2><div class="keys">{key}</div></div>
 </div>
 </body></html>'''
@@ -1452,7 +1459,7 @@ CSS = '''
 :root{ --box: var(--sumi-3); --guide: color-mix(in srgb, var(--sumi-3) 45%, #fff); --ghost: color-mix(in srgb, var(--sumi-3) 42%, #fff); }
 *{ box-sizing:border-box }
 html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; background:#fff }
-body{ margin:0; background:#fff; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; color:var(--sumi); font-size:10pt; line-height:1.55 }
+body{ margin:0; background:#fff; font-family:'Plus Jakarta Sans',var(--font-jp),sans-serif; font-weight:600; color:var(--sumi); font-size:10pt; line-height:1.55 }
 .jp{ font-family:var(--font-jp); font-weight:500 }
 ruby{ ruby-align:center }
 rt{ font-size:.5em; font-weight:500; color:var(--sumi-2) }
@@ -1478,7 +1485,7 @@ p{ margin:0 0 6pt }
 .goal{ background:var(--tahap-soft); border:1pt solid var(--tahap); border-radius:10pt; padding:7pt 12pt; margin-bottom:8pt }
 .goal b{ color:var(--tahap-edge) }
 .goal ul{ margin:4pt 0 0 16pt; padding:0 }
-.guide,.toc{ border:1pt solid var(--line); border-radius:12pt; padding:12pt 14pt; margin-bottom:10pt }
+.guide,.toc{ border:1pt solid var(--line); border-radius:12pt; padding:10pt 14pt; margin-bottom:9pt }
 .ways{ display:grid; grid-template-columns:1fr 1fr; gap:10pt; margin:6pt 0 8pt }
 .way{ background:var(--washi); border:1pt solid var(--line); border-radius:10pt; padding:10pt 12pt }
 .wayh{ font-weight:800; font-size:11pt; margin-bottom:4pt }
@@ -1491,7 +1498,7 @@ p{ margin:0 0 6pt }
 .toc-head{ display:flex; justify-content:space-between; align-items:center; gap:10pt; margin-bottom:2pt }
 .toc-head h3{ margin:0 }
 .toc ol{ margin:4pt 0 0; padding:0; list-style:none; counter-reset:t }
-.toc li{ padding:5pt 0; border-bottom:.6pt dashed var(--line); counter-increment:t }
+.toc li{ padding:3.5pt 0; border-bottom:.6pt dashed var(--line); counter-increment:t }
 .toc li::before{ content:counter(t) ". "; color:var(--tahap); font-weight:800 }
 
 .word-grid{ display:flex; flex-direction:column; gap:1.5pt; break-inside:avoid }
@@ -1519,6 +1526,7 @@ p{ margin:0 0 6pt }
 table.vocab{ width:100%; border-collapse:collapse; font-size:9.5pt }
 table.vocab th{ text-align:left; font-size:7.5pt; color:var(--sumi-3); font-weight:700; text-transform:uppercase; letter-spacing:.05em; border-bottom:1pt solid var(--sumi-3); padding:2pt 4pt }
 table.vocab td{ border-bottom:.6pt solid var(--line); padding:2pt 4pt }
+table.vocab td.fit{ white-space:nowrap } table.vocab td.long{ min-width:5.2em; text-wrap:balance }
 td.kana{ font-size:12pt; width:38% } td.kanji{ font-size:12pt; color:var(--tahap-edge); width:14% }
 .vgroup{ break-inside:avoid }
 
