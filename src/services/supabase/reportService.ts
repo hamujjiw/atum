@@ -3,6 +3,8 @@ import { localeService } from '../local/localeService'
 import type { QuestionReport, ReportResult, ReportService } from '../types'
 import type { SupabaseClient } from './client'
 
+let downloadLogPausedUntil = 0
+
 /** Laporan soal masuk ke tabel content_reports; user_id diisi server dari sesi login. */
 export function createCloudReports(supabase: SupabaseClient): ReportService {
   return {
@@ -48,11 +50,13 @@ export function createCloudReports(supabase: SupabaseClient): ReportService {
       return { items, hasMore }
     },
     async recordBukuPawDownload(pawId: string) {
-      if (!/^paw-\d{2,3}$/.test(pawId)) return
+      if (!/^paw-\d{2,3}$/.test(pawId) || Date.now() < downloadLogPausedUntil) return
       try {
         const { data } = await supabase.auth.getSession()
         if (!data.session) return
-        await supabase.from('buku_paw_downloads').insert({ paw_id: pawId })
+        const { error } = await supabase.from('buku_paw_downloads').insert({ paw_id: pawId })
+        // Server mencatat paling banyak 60 unduhan per jam; sisanya tidak perlu dikirim.
+        if (error?.code === '54000') downloadLogPausedUntil = Date.now() + 3_600_000
       } catch {
         // Pencatatan statistik tidak pernah menghalangi unduhan pengguna.
       }

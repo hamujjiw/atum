@@ -27,7 +27,7 @@ import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import type { CatExpression, CatMood } from '@/domain/mascot'
 import { allMapPaws } from '@/domain/pawMap'
 import { toKana } from '@/domain/romaji'
-import { useMixedKanaInput, type KanaScriptMode } from '@/hooks/useKanaInput'
+import { useMixedKanaInput, useTypeToFocus, type KanaScriptMode } from '@/hooks/useKanaInput'
 import { KanaScriptToggle } from '@/components/exercises/KanaScriptToggle'
 import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
@@ -275,6 +275,7 @@ function TypedAnswer({
     mode: scriptMode,
     onModeChange: onScriptModeChange,
   })
+  useTypeToFocus(inputRef)
   const preview = kana.preview
   return (
     <div className={styles.typedWrap}>

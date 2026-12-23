@@ -1,6 +1,6 @@
 import { useId, useRef, type ComponentPropsWithRef, type ReactNode } from 'react'
 import { KanaScriptToggle } from '@/components/exercises/KanaScriptToggle'
-import { pendingKanaPreview, type KanaScriptMode } from '@/hooks/useKanaInput'
+import { pendingKanaPreview, useTypeToFocus, type KanaScriptMode } from '@/hooks/useKanaInput'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import type { SceneId } from '@/domain/scene'
 import { cx } from '@/lib/cx'
@@ -72,6 +72,7 @@ export function ChatTypingField({
     else if (ref) ref.current = node
   }
   const active = !props.disabled && !props.readOnly
+  useTypeToFocus(innerRef, active)
   const preview =
     explicitPreview !== undefined
       ? explicitPreview
