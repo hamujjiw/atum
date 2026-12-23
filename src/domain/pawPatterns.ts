@@ -33,7 +33,6 @@ export interface PawPatternExample {
 }
 
 export interface PawPatternDetail {
-  use?: Text
   body: Text
   examples: PawPatternExample[]
 }
@@ -216,7 +215,6 @@ export async function loadPatternDetail(pattern: PawPattern): Promise<PawPattern
     for (const card of step.cards) {
       if ('pattern' in card && card.pattern === pattern.key) {
         return {
-          ...(card.use ? { use: card.use } : {}),
           body: card.body,
           examples: card.examples.map((ex) => ({ jp: ex.jp, meaning: ex.meaning })),
         }

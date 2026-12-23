@@ -1,3 +1,4 @@
+import { lazy, Suspense, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { Segmented } from '@/components/app/Segmented'
@@ -13,10 +14,12 @@ import { ExamHub } from '@/screens/exam/ExamHub'
 import { useStats } from '@/hooks/useStats'
 import { useSrsDictionary } from '@/hooks/useSrsDictionary'
 import { t } from '@/strings'
-import { PatternBoard } from './PatternBoard'
+import { loadedPatternBoard, loadPatternBoard } from './patternBoardLoader'
 import { PracticeModes } from './PracticeModes'
 import styles from './Review.module.css'
 import { WordList } from './WordList'
+
+const LazyPatternBoard = lazy(loadPatternBoard)
 
 function whenText(at: number, now: number) {
   const hours = Math.max(1, Math.ceil((at - now) / HOUR))
@@ -51,8 +54,17 @@ export function Review() {
         onChange={setSegment}
         className={styles.segment}
       />
-      {segment === 'ujian' ? <ExamHub /> : segment === 'pola' ? <PatternBoard /> : <ReviewPanel />}
+      {segment === 'ujian' ? <ExamHub /> : segment === 'pola' ? <PatternPanel /> : <ReviewPanel />}
     </main>
+  )
+}
+
+function PatternPanel() {
+  const [Board] = useState(() => loadedPatternBoard() ?? LazyPatternBoard)
+  return (
+    <Suspense fallback={null}>
+      <Board />
+    </Suspense>
   )
 }
 

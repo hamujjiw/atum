@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { DesktopNav, DesktopRail } from '@/components/app/DesktopNav'
 import { EventSheetProvider } from '@/components/app/EventSheetProvider'
@@ -7,6 +7,7 @@ import { TabTour } from '@/components/app/TabTour'
 import { TabBar } from '@/components/app/TabBar'
 import { KanaLockProvider } from '@/components/app/KanaLock'
 import { StreakSheet } from '@/screens/home/StreakSheet'
+import { loadPatternBoard } from '@/screens/review/patternBoardLoader'
 import styles from './AppShell.module.css'
 
 export function TabLayout() {
@@ -16,6 +17,15 @@ export function TabLayout() {
   const fullContent = pathname.startsWith('/lemari')
   const tabStats = ['/ulangan', '/kana', '/kata', '/peringkat'].includes(pathname)
   const railStats = !tabStats && pathname !== '/belajar' && pathname !== '/profil'
+  useEffect(() => {
+    const warm = () => void loadPatternBoard().catch(() => undefined)
+    if (typeof window.requestIdleCallback === 'function') {
+      const handle = window.requestIdleCallback(warm, { timeout: 1000 })
+      return () => window.cancelIdleCallback(handle)
+    }
+    const handle = window.setTimeout(warm, 800)
+    return () => window.clearTimeout(handle)
+  }, [])
   return (
     <KanaLockProvider>
       <EventSheetProvider>

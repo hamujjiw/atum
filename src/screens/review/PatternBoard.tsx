@@ -9,7 +9,6 @@ import {
 } from 'react'
 import { useNavigate } from 'react-router'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
-import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
 import { HintText } from '@/components/exercises/HintText'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
@@ -36,7 +35,10 @@ import { audioService } from '@/services'
 import { displayGlossary } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
+import patternUses from '../../../content/pattern-uses.json' with { type: 'json' }
 import styles from './PatternBoard.module.css'
+
+const uses = patternUses as Record<string, { id: string; en: string } | undefined>
 
 const JP_RUN = /([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー〜]+)/u
 
@@ -307,6 +309,7 @@ export function PatternBoard() {
           if (!needle) return true
           return (
             entry.title.toLowerCase().includes(needle) ||
+            (uses[entry.id]?.[locale].toLowerCase().includes(needle) ?? false) ||
             entry.reason.id.toLowerCase().includes(needle) ||
             entry.reason.en.toLowerCase().includes(needle) ||
             pawTitle.toLowerCase().includes(needle) ||
@@ -319,6 +322,7 @@ export function PatternBoard() {
   }, [activeCity, allLearned, locale, needle, progress, showUpcoming])
 
   const upcomingCount = Math.max(0, total - learned)
+  const filtering = !needle && upcomingCount > 0
 
   return (
     <div className={styles.board}>
@@ -326,13 +330,6 @@ export function PatternBoard() {
         <CollectionPicker {...picker} />
         {!upcomingLevel && (
           <>
-            <CollectionProgress
-              city={city?.name ?? activeCity}
-              level={city?.jlptLevel}
-              count={learned}
-              total={total}
-              label={t.patterns.count(learned, total)}
-            />
             <div className={styles.controls}>
               <div className={styles.searchWrap}>
                 <input
@@ -340,7 +337,9 @@ export function PatternBoard() {
                   className={cx(styles.searchInput, query && styles.searchInputHasClear)}
                   value={query}
                   aria-label={t.patterns.searchLabel}
-                  placeholder={t.patterns.searchPlaceholder}
+                  placeholder={
+                    filtering ? t.patterns.searchPlaceholderShort : t.patterns.searchPlaceholder
+                  }
                   onChange={(event) => setQuery(event.target.value)}
                 />
                 {query && (
@@ -354,7 +353,15 @@ export function PatternBoard() {
                   </button>
                 )}
               </div>
-              {!needle && upcomingCount > 0 && (
+              {!filtering && (
+                <span className={styles.total}>
+                  <span aria-hidden="true">
+                    {learned}/{total}
+                  </span>
+                  <span className="sr-only">{t.patterns.count(learned, total)}</span>
+                </span>
+              )}
+              {filtering && (
                 <div
                   className={styles.filterGroup}
                   role="radiogroup"
@@ -376,11 +383,12 @@ export function PatternBoard() {
                     className={cx(styles.filterPill, showUpcoming && styles.filterPillActive)}
                     onClick={() => setShowUpcoming(true)}
                   >
-                    {t.patterns.filterAll}
+                    {`${t.patterns.filterAll} ${total}`}
                   </button>
                 </div>
               )}
             </div>
+            <p className={styles.legend}>{withJp(t.patterns.legend)}</p>
           </>
         )}
       </section>
@@ -412,9 +420,6 @@ export function PatternBoard() {
                       {section.pawTitle}
                     </h2>
                   </div>
-                  <span className={styles.pawCount}>
-                    {t.patterns.pawCount(section.matched.length)}
-                  </span>
                 </header>
                 <ul className={styles.rows}>
                   {section.matched.map((entry) => {
@@ -431,8 +436,10 @@ export function PatternBoard() {
                           }
                         >
                           <span className={styles.rowMain}>
+                            <span className={styles.use}>
+                              {(uses[entry.id] ?? entry.reason)[locale]}
+                            </span>
                             <Jp className={styles.formula}>{entry.title}</Jp>
-                            <span className={styles.reason}>{entry.reason[locale]}</span>
                           </span>
                           <span className={styles.rowEnd} aria-hidden="true">
                             <Icon name={done ? 'chevronRight' : 'lock'} size={18} />
@@ -469,7 +476,7 @@ export function PatternBoard() {
                 Paw {open.pawNumber}, {city?.name ?? open.city}
               </span>
               <Jp className={styles.heroFormula}>{open.title}</Jp>
-              {detail?.use?.[locale] && <p className={styles.useNote}>{detail.use[locale]}</p>}
+              {uses[open.id] && <p className={styles.useNote}>{uses[open.id]![locale]}</p>}
             </div>
             {detail?.body?.[locale] ? (
               <PatternBody body={detail.body[locale]} />

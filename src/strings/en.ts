@@ -1321,7 +1321,9 @@ export const t: Strings = {
   patterns: {
     count: (learned: number, total: number) => `${learned} of ${total} patterns learned`,
     searchLabel: 'Search grammar patterns',
-    searchPlaceholder: 'Search formula...',
+    searchPlaceholder: 'Search pattern or meaning',
+    searchPlaceholderShort: 'Search',
+    legend: 'N noun, V verb, A adjective',
     clearSearch: 'Clear pattern search',
     emptyLearned: 'No patterns learned in this city yet.',
     emptySearch: 'No matching patterns found.',
@@ -1329,7 +1331,6 @@ export const t: Strings = {
     filterLabel: 'Filter patterns',
     filterLearned: 'Learned',
     filterAll: 'All',
-    pawCount: (count: number) => `${count} ${count === 1 ? 'pattern' : 'patterns'}`,
     examplesTitle: 'Example sentences',
     loadingExamples: 'Loading examples...',
     openPaw: (paw: number) => `Open Paw ${paw}`,
