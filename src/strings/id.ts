@@ -178,7 +178,9 @@ export const t = {
     title: 'Balap Kucing',
     left: (days: number) => `${days} hari lagi`,
     /** Tampil begitu XP hari ini mencapai batas harian balapan. */
-    full: 'XP balapan hari ini udah penuh, lanjut besok!',
+    full: 'XP hari ini penuh, lanjut besok!',
+    /** Tampil begitu XP dari mengulang mencapai batasnya hari ini. */
+    repeatFull: 'XP ngulang penuh, coba yang baru!',
     you: 'Kamu',
     xp: (xp: number) => `${formatNumber(xp)} XP`,
     place: (place: number) => `${place <= 3 ? 'Juara' : 'Urutan'} ${place}`,
@@ -194,8 +196,7 @@ export const t = {
       ['Urutan 4 sampai 10', 10],
       ['Capai target 5 hari', 20],
     ] as readonly (readonly [string, number])[],
-    sheetNote:
-      'Hadiahnya dijumlahkan. Hadiah juara cair hari Senin kalau ada minimal 5 orang yang belajar.',
+    sheetNote: 'Hadiah juara cair Senin, minimal 5 orang belajar.',
     champion: 'Juara minggu lalu',
     tags: { maneki: 'Maneki', pass: 'Sakura' },
     list: 'Daftar pembalap',
@@ -204,10 +205,13 @@ export const t = {
     failed: 'Balapan belum bisa dimuat.',
     retry: 'Coba lagi',
     how: [
-      'Belajar kayak biasa, maksimal 1.000 XP dihitung sehari.',
-      'Lawanmu paling banyak 30 orang acak.',
-      'Mulai lagi dari nol tiap Senin.',
+      'Maks. 1.000 XP sehari',
+      'Maks. 30 lawan acak',
+      'Mulai dari nol tiap Senin',
     ] as readonly string[],
+    /** Baris cara main; `soon` selama aturan barunya belum berlaku. */
+    repeat: (soon: boolean) =>
+      soon ? 'Mulai Senin, ngulang maks. 100 XP' : 'Ngulang maks. 100 XP',
     join: 'Ikut balapan',
     signIn: 'Masuk untuk ikut',
     nameLabel: 'Nama pembalap',

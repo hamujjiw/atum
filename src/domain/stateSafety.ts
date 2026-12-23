@@ -418,9 +418,23 @@ export function sanitizeAppState(
           typeof entry.reviews === 'number' && Number.isFinite(entry.reviews)
             ? Math.max(0, entry.reviews)
             : 0
-        if (xp !== entry.xp || lessonsCount !== entry.lessons || reviews !== entry.reviews) {
+        const { repeat, ...rest } = entry
+        const repeatOk =
+          repeat === undefined ||
+          (typeof repeat === 'number' && Number.isFinite(repeat) && repeat >= 0)
+        if (
+          xp !== entry.xp ||
+          lessonsCount !== entry.lessons ||
+          reviews !== entry.reviews ||
+          !repeatOk
+        ) {
           if (history === nextUser.history) history = { ...nextUser.history }
-          history[day] = { ...entry, xp, lessons: lessonsCount, reviews }
+          history[day] = {
+            ...(repeatOk ? entry : rest),
+            xp,
+            lessons: lessonsCount,
+            reviews,
+          }
           historyChanged = true
         }
       }

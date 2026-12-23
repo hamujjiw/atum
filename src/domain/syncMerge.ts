@@ -212,6 +212,12 @@ const mergeDay = (a: DayHistory, b: DayHistory): DayHistory => ({
   xp: Math.max(a.xp, b.xp),
   lessons: Math.max(a.lessons, b.lessons),
   reviews: Math.max(a.reviews, b.reviews),
+  // `repeat` bagian dari `xp`, jadi ikut sisi yang XP-nya dipakai.
+  ...optional(
+    'repeat',
+    (a.xp === b.xp ? Math.max(a.repeat ?? 0, b.repeat ?? 0) : (a.xp > b.xp ? a : b).repeat) ||
+      undefined,
+  ),
 })
 
 function mergeCloset(

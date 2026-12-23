@@ -65,6 +65,7 @@ async function open(
   answer: (rpc: string, body: Record<string, unknown>) => { status?: number; body: unknown },
   lang: 'id' | 'en' = 'id',
   todayXp = 0,
+  todayRepeat = 0,
 ) {
   await page.setViewportSize({ width: 375, height: 660 })
   const server = await fakeSupabase(page, [{ ...RINA }])
@@ -80,7 +81,14 @@ async function open(
     stats: { xpTotal: 250, lessonsCompleted: 3, streakCurrent: 0, streakLongest: 2 },
     history: {
       [week]: { xp: 120, lessons: 2, reviews: 0 },
-      ...(todayXp > 0 && { [localDate()]: { xp: todayXp, lessons: 80, reviews: 0 } }),
+      ...(todayXp > 0 && {
+        [localDate()]: {
+          xp: todayXp,
+          lessons: 80,
+          reviews: 0,
+          ...(todayRepeat > 0 && { repeat: todayRepeat }),
+        },
+      }),
     },
     badges: {},
     created_at: '2026-12-01T00:00:00Z',
@@ -143,14 +151,14 @@ test.describe('dengan akun', () => {
           ? {
               label: 'Nama pembalap',
               join: 'Ikut balapan',
-              how: 'Mulai lagi dari nol tiap Senin.',
+              how: 'Mulai dari nol tiap Senin',
               first: 'Juara 1',
               bad: /nggak bisa dipakai/,
             }
           : {
               label: 'Your racer name',
               join: 'Join the race',
-              how: 'It starts from zero every Monday.',
+              how: 'Resets every Monday',
               first: '1st',
               bad: /can't be used/,
             }
@@ -200,7 +208,7 @@ test.describe('dengan akun', () => {
           .last()
           .evaluate((node) => Math.round(node.getBoundingClientRect().top))
       const top = await titleTop()
-      await expect(page.getByText(/udah penuh|is full for today/)).toHaveCount(0)
+      await expect(page.getByText(/ini penuh|is full for today/)).toHaveCount(0)
       await page.waitForTimeout(400)
       await page.screenshot({ path: testInfo.outputPath(`papan-${lang}.png`) })
       await page.locator('nav [data-tab="review"]:visible').click()
@@ -209,8 +217,8 @@ test.describe('dengan akun', () => {
     })
 
   for (const [lang, full] of [
-    ['id', 'XP balapan hari ini udah penuh, lanjut besok!'],
-    ['en', 'Your race XP is full for today!'],
+    ['id', 'XP hari ini penuh, lanjut besok!'],
+    ['en', 'Race XP is full for today!'],
   ] as const)
     test(`batas XP harian dijelaskan, dan penandanya hanya saat penuh (${lang})`, async ({
       page,
@@ -226,6 +234,45 @@ test.describe('dengan akun', () => {
       await expect(page.locator('dialog[open]')).toContainText(/1[.,]000 XP/)
       await page.waitForTimeout(400)
       await page.screenshot({ path: testInfo.outputPath(`aturan-${lang}.png`) })
+    })
+
+  for (const [lang, soon, now, full] of [
+    [
+      'id',
+      'Mulai Senin, ngulang maks. 100 XP',
+      'Ngulang maks. 100 XP',
+      'XP ngulang penuh, coba yang baru!',
+    ],
+    [
+      'en',
+      'From Monday, repeats max 100 XP',
+      'Repeats max 100 XP',
+      'Repeat XP is full, try something new!',
+    ],
+  ] as const)
+    test(`batas mengulang: diumumkan minggu ini, berlaku balapan 28 Desember (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      let shown = '2026-12-21'
+      const rows = [...board().rows, row('Rina', 0, { me: true, mascot: 'miko' })]
+      await open(page, () => ({ body: board({ rows, week: shown }) }), lang, 400, 300)
+      const rules = page.locator('dialog[open]')
+      const openRules = () =>
+        page.getByRole('button', { name: lang === 'id' ? 'Hadiah' : 'Rewards' }).click()
+      await expect(page.getByText('Dimas')).toBeVisible()
+      await expect(page.getByText(full)).toHaveCount(0)
+      await openRules()
+      await expect(rules.getByText(soon, { exact: true })).toBeVisible()
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: testInfo.outputPath(`ulang-segera-${lang}.png`) })
+      shown = '2026-12-28'
+      await page.reload()
+      await expect(page.getByText(full)).toBeVisible()
+      await expectNoHorizontalScroll(page)
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: testInfo.outputPath(`ulang-penuh-${lang}.png`) })
+      await openRules()
+      await expect(rules.getByText(now, { exact: true })).toBeVisible()
     })
 
   test('hadiah minggu lalu masuk sekali, dan berhenti ikut mengosongkan papan', async ({

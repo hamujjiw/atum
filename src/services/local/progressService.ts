@@ -3,6 +3,7 @@ import { JFT_UNIT, SIMULATIONS } from '@/domain/examMode'
 import type { ExamAttempt } from '@/domain/progressModel'
 import { latsolUnit } from '@/domain/latsol'
 import { homeUnit } from '@/domain/homeCheck'
+import { earlyPractice, earlyReviewXp, pawSkipped } from '@/domain/raceRepeat'
 import { mergeAttempts } from '@/domain/syncMerge'
 import { cleanCatName } from '@/domain/catLook'
 import { cleanNickname } from '@/domain/nickname'
@@ -173,6 +174,8 @@ async function unitItemIds(unitIds: string[]): Promise<string[]> {
 
 interface Activity {
   xp: number
+  /** Bagian dari `xp` yang datang dari mengulang materi yang sudah lulus. */
+  repeat?: number
   lessons: number
   /** Sesi pelajaran yang benar-benar dimainkan, bukan kredit target harian dari tes. */
   lessonSession?: boolean
@@ -191,11 +194,13 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   const user: UserDoc = state.user ?? newUser(now)
   const today = localDate(now)
   const target = user.onboarding?.dailyGoal ?? 2
-  const day = user.history[today] ?? { xp: 0, lessons: 0, reviews: 0 }
+  const day: DayHistory = user.history[today] ?? { xp: 0, lessons: 0, reviews: 0 }
+  const repeat = (day.repeat ?? 0) + (activity.repeat ?? 0)
   const nextDay: DayHistory = {
     xp: day.xp + activity.xp,
     lessons: day.lessons + activity.lessons,
     reviews: day.reviews + activity.reviews,
+    ...(repeat > 0 ? { repeat } : {}),
   }
   const reachedNow = day.lessons < target && nextDay.lessons >= target
 
@@ -353,10 +358,12 @@ export function finishPawStep(
     })
   })
   const words = applyAnswers(state.srs.words ?? {}, srsAnswers, now).items
+  const xp = review ? reviewXp(recalled) : lessonXp(result.perfect)
   const { nextState, outcome } = applyActivity(
     { ...state, srs: { ...state.srs, words } },
     {
-      xp: review ? reviewXp(recalled) : lessonXp(result.perfect),
+      xp,
+      repeat: replay || pawSkipped(progress, pawId) ? xp : 0,
       lessons: !review || reviewed >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
       lessonSession: !review,
       reviews: review ? reviewed : 0,
@@ -618,6 +625,7 @@ export const progressService: ProgressService = {
       { ...state, srs: { ...state.srs, items: answered, words } },
       {
         xp: lessonXp(result.perfect),
+        repeat: wasComplete ? lessonXp(result.perfect) : 0,
         lessons: 1,
         lessonSession: true,
         reviews: 0,
@@ -777,6 +785,7 @@ export const progressService: ProgressService = {
       },
       {
         xp: reviewXp(correct),
+        repeat: earlyReviewXp(firstAnswers, active, now),
         lessons: total >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
         reviews: total,
         newItemIds: [],
@@ -890,10 +899,20 @@ export const progressService: ProgressService = {
             answer.itemIds.some((id) => id.startsWith('kanji:') || isKanjiWordId(id)),
           )))
     const kanaFeedEligible = !isKanjiScript && (wasPawOpen || learnedKanaRowCount(nextWithSrs) >= 3)
+    const xp = lessonXp(result.perfect)
+    const repeated =
+      result.newItemIds.length === 0 &&
+      (isKanjiScript || wasPawOpen) &&
+      earlyPractice(
+        result.answers.flatMap((answer) => answer.itemIds),
+        { ...state.srs.items, ...state.srs.kanji },
+        now,
+      )
     const { nextState, outcome } = applyActivity(
       nextWithSrs,
       {
-        xp: lessonXp(result.perfect),
+        xp,
+        repeat: repeated ? xp : 0,
         lessons: 1,
         reviews: 0,
         newItemIds: [],
@@ -923,9 +942,17 @@ export const progressService: ProgressService = {
       ? applyAnswers(state.srs.words, result.answers, now).items
       : undefined
     const srs = words ? { ...state.srs, items, words } : { ...state.srs, items }
+    const xp = lessonXp(result.perfect)
+    const repeated =
+      result.newItemIds.length === 0 &&
+      earlyPractice(
+        result.answers.flatMap((answer) => answer.itemIds),
+        { ...state.srs.items, ...state.srs.words },
+        now,
+      )
     const { nextState, outcome } = applyActivity(
       { ...state, srs },
-      { xp: lessonXp(result.perfect), lessons: 1, reviews: 0, newItemIds: [] },
+      { xp, repeat: repeated ? xp : 0, lessons: 1, reviews: 0, newItemIds: [] },
       now,
     )
     store.replace(nextState)
@@ -936,15 +963,17 @@ export const progressService: ProgressService = {
     const now = Date.now()
     const state = store.getState()
     const { items } = applyAnswers(state.srs.items, result.answers, now)
+    const chatted = Boolean(state.progress.lessons[chatKey(result.unitId)]?.completedAt)
     const { nextState, outcome } = applyActivity(
       { ...state, srs: { ...state.srs, items } },
       {
         xp: lessonXp(result.perfect),
+        repeat: chatted ? lessonXp(result.perfect) : 0,
         lessons: 1,
         reviews: 0,
         newItemIds: [],
         koban: [{ key: `obrolan:${result.unitId}`, amount: KOBAN.obrolan, daily: false }],
-        eventTasks: state.progress.lessons[chatKey(result.unitId)]?.completedAt ? [] : ['sesi'],
+        eventTasks: chatted ? [] : ['sesi'],
       },
       now,
     )
@@ -1266,6 +1295,9 @@ export const progressService: ProgressService = {
     const learned = passed ? await unitItemIds(result.unitIds) : []
     const now = Date.now()
     const state = store.getState()
+    const alreadyPassed = result.unitIds.every(
+      (id) => state.progress.units[id]?.status === 'completed',
+    )
     const items = applyAnswers(state.srs.items, result.answers, now).items
     if (passed) {
       const spread = Math.max(12, Math.ceil(learned.length / MAX_DUE_PER_DAY))
@@ -1277,6 +1309,7 @@ export const progressService: ProgressService = {
       { ...state, srs: { ...state.srs, items } },
       {
         xp: passed ? XP.stageExam : 0,
+        repeat: passed && alreadyPassed ? XP.stageExam : 0,
         lessons: 1,
         reviews: 0,
         newItemIds: [],
