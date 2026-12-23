@@ -56,7 +56,10 @@ for (const width of [360, 375]) {
         const button = page.getByLabel(label, { exact: true })
         const artwork = await button.locator('svg').boundingBox()
         expect(artwork).not.toBeNull()
-        expect(bubble!.x + bubble!.width).toBeLessThanOrEqual(artwork!.x)
+        // Gelembung di tengah atas kucing: boleh sejajar ikon, asal mulai di bawahnya.
+        const beside = bubble!.x + bubble!.width <= artwork!.x
+        const below = bubble!.y >= artwork!.y + artwork!.height
+        expect(beside || below, JSON.stringify({ bubble, artwork })).toBe(true)
         await button.click()
         await expect(page).toHaveURL(route)
         await page.goto('/profil')
