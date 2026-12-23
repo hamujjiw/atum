@@ -15,6 +15,7 @@ import {
   type RankBoard,
   type RankLevel,
 } from '@/domain/rank'
+import { RANK_DAY_CAP } from '@/domain/rankLimits'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useCity } from '@/hooks/useCity'
@@ -238,6 +239,8 @@ export function Rank() {
     goalDays(user?.history ?? {}, localDate(now), user?.onboarding?.dailyGoal ?? 2),
   )
 
+  const full = (user?.history[localDate(now)]?.xp ?? 0) >= RANK_DAY_CAP
+
   const leave = async () => {
     if (!board) return
     const ok = await rankService.leave()
@@ -254,6 +257,7 @@ export function Rank() {
             {t.rank.left(Math.max(1, Math.ceil((board.endsAt - now) / 86_400_000)))}
           </p>
         )}
+        {board?.name && !board.hidden && full && <p className={styles.full}>{t.rank.full}</p>}
       </header>
 
       {guest || (board && !board.name) ? (
