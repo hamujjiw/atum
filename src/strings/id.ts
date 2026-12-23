@@ -1659,6 +1659,7 @@ export const t = {
     guestBody: 'Tidak ada data yang dikirim saat mengunduh.',
     guestCta: 'Masuk atau buat akun',
     stageGroup: (stage: number) => `Tahap ${stage}`,
+    trackLabel: 'Pilih jenis buku',
     cityLabel: 'Pilih kota',
     pawLabel: (paw: number, title: string) => `Paw ${paw}: ${title}`,
     download: 'Unduh PDF',

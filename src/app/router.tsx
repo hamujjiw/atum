@@ -1,4 +1,5 @@
 import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router'
+import { BooksLayout } from '@/screens/buku/BooksLayout'
 import { BukuPawScreen } from '@/screens/buku/BukuPawScreen'
 import { CityPicker } from '@/screens/city/CityPicker'
 import { CityArrival } from '@/screens/city/CityArrival'
@@ -124,12 +125,17 @@ const routes: RouteObject[] = [
               Component: (await import('@/screens/about/About')).AboutTerms,
             }),
           },
-          { path: 'buku-paw', element: <BukuPawScreen /> },
           {
-            path: 'buku-jft',
-            lazy: async () => ({
-              Component: (await import('@/screens/buku/BukuJftScreen')).BukuJftScreen,
-            }),
+            element: <BooksLayout />,
+            children: [
+              { path: 'buku-paw', element: <BukuPawScreen /> },
+              {
+                path: 'buku-jft',
+                lazy: async () => ({
+                  Component: (await import('@/screens/buku/BukuJftScreen')).BukuJftScreen,
+                }),
+              },
+            ],
           },
         ],
         CORE_VOICE_BUCKETS,

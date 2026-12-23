@@ -2,11 +2,10 @@ import { CitySignPicker } from '@/components/app/CitySignPicker'
 import pickerStyles from '@/components/app/CollectionPicker.module.css'
 import { FeedNote } from '@/components/app/FeedNote'
 import { FeedSoon } from '@/components/app/FeedSoon'
-import page from '@/components/app/Page.module.css'
 import { useMemo, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Icon, IconButton } from '@/components/ui'
+import { Button, Icon } from '@/components/ui'
 import {
   bukuPawGroups,
   bukuPawUrl,
@@ -53,8 +52,6 @@ const PAW_CATS: readonly CoverCat[] = [
  */
 export function BukuPawScreen() {
   const navigate = useNavigate()
-  // Dibuka dari Belajar di rumah: Kembali cukup mundur satu langkah supaya riwayat browser tidak berputar.
-  const fromHome = Boolean((useLocation().state as { fromHome?: boolean } | null)?.fromHome)
   const { auth, user, progress } = useAppState()
   const admin = useAdmin()
   const homeOpen = useHomeLearningOpen()
@@ -166,124 +163,110 @@ export function BukuPawScreen() {
   }
 
   return (
-    <div className={styles.screen}>
-      <header className={page.topBar}>
-        <IconButton
-          icon="chevronLeft"
-          label={t.bukuPaw.back}
-          onClick={() => (fromHome ? navigate(-1) : navigate('/', { replace: true }))}
-        />
-        <h1 className={page.topTitle}>{t.bukuPaw.title}</h1>
-        <span aria-hidden="true" />
-      </header>
-
-      <main className={cx(styles.main, shelf.wide)}>
-        {/* Belajar dari buku, lalu cek hasilnya: Paw yang lolos tercatat di peta (Belajar di rumah). */}
-        {homeOpen && (
-          <div className={shelf.check}>
-            <Button
-              variant="secondary"
-              block
-              icon={<Icon name="check" size={18} />}
-              onClick={() => navigate('/ujian/rumah')}
-            >
-              {t.homeCheck.cardStart}
-            </Button>
-          </div>
-        )}
-
-        {cities.length > 1 && (
-          <div className={pickerStyles.wrap}>
-            {levels.length > 1 && activeLevel && (
-              <Segmented
-                label={t.city.levelPickerTitle}
-                value={activeLevel}
-                options={levels.map((label) => ({
-                  value: label,
-                  label,
-                  ...(isLevelLocked(label) && {
-                    previewDescription: t.bukuPaw.levelLockedBadge(label),
-                  }),
-                }))}
-                onChange={selectLevel}
-              />
-            )}
-            {levelCities.length > 1 && (
-              <CitySignPicker<PawMapCity>
-                label={t.bukuPaw.cityLabel}
-                value={activeCity}
-                options={levelCities}
-                onChange={setCity}
-              />
-            )}
-          </div>
-        )}
-
-        {activeLevelLocked && activeLevel && (
-          <section
-            className={styles.lockedCard}
-            aria-label={t.bukuPaw.levelLockedTitle(activeLevel)}
+    <>
+      {/* Belajar dari buku, lalu cek hasilnya: Paw yang lolos tercatat di peta (Belajar di rumah). */}
+      {homeOpen && (
+        <div className={shelf.check}>
+          <Button
+            variant="secondary"
+            block
+            icon={<Icon name="check" size={18} />}
+            onClick={() => navigate('/ujian/rumah')}
           >
-            <Icon name="lock" size={18} className={styles.lockedIcon} />
-            <div className={styles.lockedText}>
-              <h2 className={styles.lockedTitle}>{t.bukuPaw.levelLockedTitle(activeLevel)}</h2>
-              <p className={styles.lockedBody}>{t.bukuPaw.levelLockedBody(activeLevel)}</p>
-            </div>
-          </section>
-        )}
-
-        {error && (
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
-        )}
-
-        {feedBanner === 'open' && (
-          <FeedNote
-            source="buku-paw"
-            text={t.bukuPaw.downloadFeed}
-            onDismiss={() => setFeedBanner('dismissed')}
-          />
-        )}
-
-        <div className={shelf.stages}>
-          {groups.map((group) => (
-            <section key={group.key} aria-label={t.bukuPaw.stageGroup(group.stage)}>
-              <h2 className={shelf.stageTitle} data-tahap={group.tahapColor}>
-                {t.bukuPaw.stageGroup(group.stage)}
-              </h2>
-              <ul className={cx(shelf.shelf, shelf.pair)}>
-                {group.paws.map((paw) => (
-                  <BookCover
-                    key={paw.pawId}
-                    tahap={group.tahapColor}
-                    number={`Paw ${paw.number}`}
-                    title={paw.title[locale]}
-                    cat={PAW_CATS[paw.number % PAW_CATS.length]!}
-                    lock={
-                      activeLevelLocked
-                        ? { label: t.bukuPaw.levelLockedAction(paw.number, activeLevel) }
-                        : canOpen(paw.pawId)
-                          ? undefined
-                          : {
-                              label: t.bukuPaw.paidAction(paw.number),
-                              onOpen: () => navigate(`/pelajaran/${paw.pawId}`),
-                            }
-                    }
-                    soon={!paw.ready}
-                    busy={busyId === paw.pawId}
-                    disabled={busyId !== null}
-                    downloaded={downloaded.has(paw.pawId)}
-                    onListen={() => navigate(`/dengar/${paw.pawId}`)}
-                    onDownload={() => void handleDownload(paw.pawId)}
-                  />
-                ))}
-              </ul>
-            </section>
-          ))}
+            {t.homeCheck.cardStart}
+          </Button>
         </div>
-        <FeedSoon variant="banner" text={t.bukuPaw.moreSoon} />
-      </main>
-    </div>
+      )}
+
+      {cities.length > 1 && (
+        <div className={pickerStyles.wrap}>
+          {levels.length > 1 && activeLevel && (
+            <Segmented
+              className={shelf.track}
+              label={t.city.levelPickerTitle}
+              value={activeLevel}
+              options={levels.map((label) => ({
+                value: label,
+                label,
+                ...(isLevelLocked(label) && {
+                  previewDescription: t.bukuPaw.levelLockedBadge(label),
+                }),
+              }))}
+              onChange={selectLevel}
+            />
+          )}
+          {levelCities.length > 1 && (
+            <CitySignPicker<PawMapCity>
+              label={t.bukuPaw.cityLabel}
+              value={activeCity}
+              options={levelCities}
+              onChange={setCity}
+            />
+          )}
+        </div>
+      )}
+
+      {activeLevelLocked && activeLevel && (
+        <section className={styles.lockedCard} aria-label={t.bukuPaw.levelLockedTitle(activeLevel)}>
+          <Icon name="lock" size={18} className={styles.lockedIcon} />
+          <div className={styles.lockedText}>
+            <h2 className={styles.lockedTitle}>{t.bukuPaw.levelLockedTitle(activeLevel)}</h2>
+            <p className={styles.lockedBody}>{t.bukuPaw.levelLockedBody(activeLevel)}</p>
+          </div>
+        </section>
+      )}
+
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
+
+      {feedBanner === 'open' && (
+        <FeedNote
+          source="buku-paw"
+          text={t.bukuPaw.downloadFeed}
+          onDismiss={() => setFeedBanner('dismissed')}
+        />
+      )}
+
+      <div className={shelf.stages}>
+        {groups.map((group) => (
+          <section key={group.key} aria-label={t.bukuPaw.stageGroup(group.stage)}>
+            <h2 className={shelf.stageTitle} data-tahap={group.tahapColor}>
+              {t.bukuPaw.stageGroup(group.stage)}
+            </h2>
+            <ul className={cx(shelf.shelf, shelf.pair)}>
+              {group.paws.map((paw) => (
+                <BookCover
+                  key={paw.pawId}
+                  tahap={group.tahapColor}
+                  number={`Paw ${paw.number}`}
+                  title={paw.title[locale]}
+                  cat={PAW_CATS[paw.number % PAW_CATS.length]!}
+                  lock={
+                    activeLevelLocked
+                      ? { label: t.bukuPaw.levelLockedAction(paw.number, activeLevel) }
+                      : canOpen(paw.pawId)
+                        ? undefined
+                        : {
+                            label: t.bukuPaw.paidAction(paw.number),
+                            onOpen: () => navigate(`/pelajaran/${paw.pawId}`),
+                          }
+                  }
+                  soon={!paw.ready}
+                  busy={busyId === paw.pawId}
+                  disabled={busyId !== null}
+                  downloaded={downloaded.has(paw.pawId)}
+                  onListen={() => navigate(`/dengar/${paw.pawId}`)}
+                  onDownload={() => void handleDownload(paw.pawId)}
+                />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <FeedSoon variant="banner" text={t.bukuPaw.moreSoon} />
+    </>
   )
 }

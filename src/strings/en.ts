@@ -1627,6 +1627,7 @@ export const t: Strings = {
     guestBody: 'Nothing is sent to a server when you download.',
     guestCta: 'Sign in or create account',
     stageGroup: (stage: number) => `Stage ${stage}`,
+    trackLabel: 'Choose a book type',
     cityLabel: 'Choose a city',
     pawLabel: (paw: number, title: string) => `Paw ${paw}: ${title}`,
     download: 'Download PDF',
