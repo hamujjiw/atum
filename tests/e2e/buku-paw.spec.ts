@@ -14,11 +14,12 @@ import {
   watermarkText,
 } from '../../src/domain/bukuPaw.ts'
 import { N2_RELEASED } from '../../src/domain/city.ts'
-import { stampBukuPawPdf } from '../../src/services/local/bukuPawPdf.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import type { Course } from '../../src/domain/content.ts'
 
-test('domain buku paw: manifest malas Paw 1-264, 168 PDF rilis, grup tahap, dan watermark Latin/non-Latin', async () => {
+test('domain buku paw: manifest malas Paw 1-264, 168 PDF rilis, grup tahap, dan watermark Latin/non-Latin', async ({
+  page,
+}) => {
   const manifest = await loadBukuPawManifest()
   expect(manifest).toHaveLength(264)
   expect(manifest[0]?.pawId).toBe('paw-01')
@@ -59,8 +60,16 @@ test('domain buku paw: manifest malas Paw 1-264, 168 PDF rilis, grup tahap, dan 
   // Stempel watermark client-side mempertahankan seluruh halaman PDF dasar dan menambahkan aliran konten di setiap halaman.
   const baseBytes = new Uint8Array(readFileSync('public/buku/paw-03.pdf'))
   const baseDoc = await PDFDocument.load(baseBytes)
-  const stamped = await stampBukuPawPdf(baseBytes, 'Rina · 2026-12-04')
-  const stampedDoc = await PDFDocument.load(stamped)
+  // Dijalankan di halaman karena modulnya membaca `import.meta.env` milik Vite.
+  await page.goto('/buku-paw')
+  const stamped = await page.evaluate(async (path) => {
+    const { stampBukuPawPdf } = (await import(path)) as {
+      stampBukuPawPdf: (bytes: Uint8Array, watermark: string) => Promise<Uint8Array>
+    }
+    const base = await (await fetch('/buku/paw-03.pdf')).arrayBuffer()
+    return Array.from(await stampBukuPawPdf(new Uint8Array(base), 'Rina, 2026-12-04'))
+  }, '/src/services/local/bukuPawPdf.ts')
+  const stampedDoc = await PDFDocument.load(Uint8Array.from(stamped))
   expect(stampedDoc.getPageCount()).toBe(baseDoc.getPageCount())
   expect(stampedDoc.getPageCount()).toBeLessThanOrEqual(8)
   const objectsText = stampedDoc.context
@@ -76,27 +85,27 @@ test('domain buku paw: manifest malas Paw 1-264, 168 PDF rilis, grup tahap, dan 
   }
 })
 
-test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa unduh dengan watermark dan centang', async ({
+test('halaman unduh Buku Paw: tamu diminta masuk saat mengetuk PDF, pengguna masuk bisa unduh dengan watermark dan tanda unduh lagi', async ({
   page,
 }) => {
-  // 1. Tamu: melihat ajakan masuk dan tombol unduh terkunci. Seluruh 7 kota (N5, N4, N3) tersedia lewat pemilih level & kota.
+  // 1. Tamu: rak terbuka, tombol PDF membawa ke layar masuk. Seluruh 7 kota (N5, N4, N3) tersedia lewat pemilih level & kota.
   await page.setViewportSize({ width: 375, height: 660 })
   await seedAccount(page, accountState('new'))
   await page.goto('/buku-paw')
   await settled(page)
   await expectNoHorizontalScroll(page)
-  await expect(page.getByRole('heading', { name: 'Masuk untuk mengunduh Buku Paw' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Masuk atau buat akun' })).toBeVisible()
-  await expect(page.getByText('Paw 1: Kenalkan diri')).toBeVisible()
-  await expect(page.getByText(/^Paw 24:/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Kenalkan diri', exact: true })).toBeVisible()
+  await expect(page.getByText('Paw 24', { exact: true })).toBeVisible()
   await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('radio', { name: 'Hiroshima', exact: true })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: /Unduh PDF/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Feed Atum' })).toBeVisible()
   await page.screenshot({ path: process.env.SHOT ?? 'test-results/buku-kota.png' })
+  await page.getByRole('button', { name: 'Unduh PDF, Kenalkan diri' }).click()
+  await expect(page).toHaveURL(/\/masuk/)
+  await page.goto('/buku-paw')
 
-  // 2. Pengguna masuk akun: bisa mengunduh PDF ber-watermark dan mendapat centang Sudah diunduh.
+  // 2. Pengguna masuk akun: bisa mengunduh PDF ber-watermark dan tombolnya berubah jadi Unduh lagi.
   const linked = accountState('new')
   linked.auth = { status: 'linked', provider: 'email', uid: 'user-buku-1' }
   linked.user!.displayName = 'Rina'
@@ -105,9 +114,8 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await page.reload()
   await settled(page)
   await expectNoHorizontalScroll(page)
-  await expect(page.getByRole('heading', { name: 'Masuk untuk mengunduh Buku Paw' })).toHaveCount(0)
 
-  const firstDownloadBtn = page.getByRole('button', { name: 'Unduh PDF', exact: true }).first()
+  const firstDownloadBtn = page.getByRole('button', { name: /^Unduh PDF, / }).first()
   await expect(firstDownloadBtn).toBeEnabled()
   const [download] = await Promise.all([page.waitForEvent('download'), firstDownloadBtn.click()])
   expect(download.suggestedFilename()).toBe('atum-paw-01.pdf')
@@ -116,7 +124,9 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   const pdfDoc = await PDFDocument.load(readFileSync(filePath!))
   expect(pdfDoc.getPageCount()).toBe(8)
 
-  await expect(page.getByText('Sudah diunduh', { exact: true }).first()).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Unduh lagi, Kenalkan diri' }).first(),
+  ).toBeVisible()
 
   // Setelah unduh PDF, tampil kartu terima kasih lembut yang bisa ditutup dan tidak menghalangi unduhan berikutnya.
   const feedBanner = page.locator('[data-feed-note="buku-paw"]')
@@ -131,20 +141,22 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await expect(page).toHaveURL('/buku-paw')
 
   // Unduh lagi memunculkan banner sekali per kunjungan; setelah ditutup tidak muncul lagi walau unduh PDF lain.
-  const secondDownloadBtn = page.getByRole('button', { name: 'Unduh PDF', exact: true }).first()
+  const secondDownloadBtn = page.getByRole('button', { name: /^Unduh PDF, / }).first()
   const [download2] = await Promise.all([page.waitForEvent('download'), secondDownloadBtn.click()])
   expect(download2.suggestedFilename()).toBe('atum-paw-02.pdf')
   await expect(feedBanner).toBeVisible()
   await feedBanner.getByRole('button', { name: 'Tutup', exact: true }).click()
   await expect(feedBanner).toHaveCount(0)
 
-  const thirdDownloadBtn = page.getByRole('button', { name: 'Unduh PDF', exact: true }).first()
+  const thirdDownloadBtn = page.getByRole('button', { name: /^Unduh PDF, / }).first()
   const [download3] = await Promise.all([page.waitForEvent('download'), thirdDownloadBtn.click()])
   expect(download3.suggestedFilename()).toBe('atum-paw-03.pdf')
   await expect(feedBanner).toHaveCount(0)
 
   await page.reload()
-  await expect(page.getByText('Sudah diunduh', { exact: true }).first()).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Unduh lagi, Kenalkan diri' }).first(),
+  ).toBeVisible()
 })
 
 test('halaman Buku Paw publik: pengunjung tanpa akun dan tanpa onboarding bisa membuka Feed Atum lalu kembali', async ({
@@ -157,7 +169,7 @@ test('halaman Buku Paw publik: pengunjung tanpa akun dan tanpa onboarding bisa m
   await settled(page)
   await expect(page).toHaveURL('/buku-paw')
   expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBeNull()
-  await expect(page.getByRole('heading', { name: 'Masuk untuk mengunduh Buku Paw' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Buku Paw', exact: true })).toBeVisible()
 
   const feedButton = page.getByRole('button', { name: 'Feed Atum', exact: true })
   await expect(feedButton).toBeVisible()
@@ -190,12 +202,12 @@ test('halaman Buku Paw: dikunci per level JLPT terbuka sebagai etalase dan terbu
   const n3Tab = page.getByRole('radio', { name: 'N3', exact: true })
   await expect(n5Tab).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByRole('heading', { name: /terkunci/ })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+  await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(24)
   await page.getByRole('radio', { name: 'Hiroshima', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
-  await expect(page.getByRole('link', { name: 'Dengar audio', exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(24)
+  await expect(page.getByRole('button', { name: /^Dengar, / }).first()).toBeVisible()
 
-  // N4 & N3 tampil sebagai etalase terkunci: daftar dan kota tetap bisa dilihat, tombol PDF nonaktif, tautan Dengar disembunyikan.
+  // N4 & N3 tampil sebagai etalase terkunci: daftar dan kota tetap bisa dilihat, tombol PDF nonaktif, tombol Dengar disembunyikan.
   await expect(n4Tab).toHaveAttribute('aria-description', 'Buka di N4')
   await expect(n3Tab).toHaveAttribute('aria-description', 'Buka di N3')
   await n4Tab.click()
@@ -205,8 +217,8 @@ test('halaman Buku Paw: dikunci per level JLPT terbuka sebagai etalase dan terbu
   ).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Okayama', exact: true })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Kobe', exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('link', { name: 'Dengar audio', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^Dengar, / })).toHaveCount(0)
   const lockedPaw49 = page.getByRole('button', {
     name: 'Buku Paw 49, buka N4 untuk mengunduh',
     exact: true,
@@ -221,7 +233,7 @@ test('halaman Buku Paw: dikunci per level JLPT terbuka sebagai etalase dan terbu
   await expect(
     page.getByRole('heading', { name: 'Buku Paw N3 terkunci', exact: true }),
   ).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(0)
   await expect(
     page.getByRole('button', { name: 'Buku Paw 97, buka N3 untuk mengunduh', exact: true }),
   ).toBeDisabled()
@@ -238,14 +250,14 @@ test('halaman Buku Paw: dikunci per level JLPT terbuka sebagai etalase dan terbu
   await expect(n3Tab).toHaveAttribute('aria-description', 'Buka di N3')
   await n4Tab.click()
   await expect(page.getByRole('heading', { name: 'Buku Paw N4 terkunci' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+  await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(24)
   await page.getByRole('radio', { name: 'Kobe', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(24)
+  await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(24)
   await n3Tab.click()
   await expect(
     page.getByRole('heading', { name: 'Buku Paw N3 terkunci', exact: true }),
   ).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Unduh PDF', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^Unduh PDF, / })).toHaveCount(0)
 })
 
 test('halaman dengar publik /dengar/:pawId: terbuka tanpa akun dan muat tanpa gulir samping', async ({
