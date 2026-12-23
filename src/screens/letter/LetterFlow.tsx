@@ -20,7 +20,7 @@ import { toKana } from '@/domain/romaji'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { KanaScriptToggle } from '@/components/exercises/KanaScriptToggle'
-import { useMixedKanaInput } from '@/hooks/useKanaInput'
+import { useMixedKanaInput, useTypeToFocus } from '@/hooks/useKanaInput'
 import { useCatName } from '@/hooks/useMascot'
 import { useNativeBack } from '@/lib/nativeBack'
 import { audioService, contentService, progressService, type Outcome } from '@/services'
@@ -397,6 +397,7 @@ function Reply({
   }, [onClose])
   const [typed, setTyped] = useState('')
   const kana = useMixedKanaInput(typed, setTyped, { resetKey: letter.id })
+  useTypeToFocus(inputRef)
   const [grade, setGrade] = useState<(ReplyGrade & { model: string }) | null>(null)
   const kanaText = toKana(typed, {
     final: true,

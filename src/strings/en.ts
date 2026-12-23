@@ -523,9 +523,8 @@ export const t: Strings = {
     answerArea: 'Answer area',
     wordBank: 'Word bank',
     typePlaceholder: 'Type romaji here',
-    typeHint: "Type romaji for hiragana. Trailing n turns to ん on check (or n'); - only for ー.",
-    typeHintKata:
-      "Type romaji for katakana. Trailing n turns to ン on check (or n'); - for long vowels.",
+    typeHint: 'Type normal letters, they turn into hiragana.',
+    typeHintKata: 'Type normal letters, they turn into katakana. Use - for long sounds',
     kanaScriptLabel: 'Typing script mode',
     kanaHira: 'Hiragana',
     kanaKata: 'Katakana',

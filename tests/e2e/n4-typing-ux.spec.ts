@@ -37,11 +37,9 @@ import { pendingKanaPreview } from '../../src/hooks/useKanaInput.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
 
-// Kontrak teks petunjuk ketik diperbarui agar menjelaskan konversi n akhir saat diperiksa atau lewat n'.
-const HIRA_HINT =
-  "Ketik romaji, jadi hiragana. n akhir jadi ん saat diperiksa (atau n'); - untuk ー."
-const KATA_HINT =
-  "Ketik romaji, jadi katakana. n akhir jadi ン saat diperiksa (atau n'); - bunyi panjang."
+// Petunjuk cukup satu kalimat: n akhir sudah terlihat di pratinjau (→ ほん) sebelum diperiksa.
+const HIRA_HINT = 'Ketik huruf biasa, otomatis jadi hiragana.'
+const KATA_HINT = 'Ketik huruf biasa, otomatis jadi katakana. Bunyi panjang pakai -'
 const PLACEHOLDER = 'Ketik romaji di sini'
 
 function linkedAccount() {
