@@ -3,6 +3,8 @@ import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
 import sampleJson from '../../content/contoh-jft.json' with { type: 'json' }
 
+const LONGEST_TITLE = 'Ceritakan waktu kejadian dan sebab-akibat mesin/jalan'
+
 // Contoh soal JFT-Basic (docs/Rancangan_JFT_atum.md): sebelas soal di empat bagian, rekaman paling banyak dua kali, dan
 // semua layarnya muat tanpa gulir.
 const TEXT = {
@@ -143,4 +145,16 @@ test('contoh JFT: kartu di segmen Ujian, rekaman dua kali, dan hasil yang banyak
   await button(page, TEXT.id.finish).click()
   await expect(page.getByText('0%')).toBeVisible()
   await fits(page, 'hasil dengan jenis yang salah')
+
+  // Judul Paw tampil utuh, dan judul terpanjang pun tidak membuat layarnya bergulir.
+  const title = page
+    .getByRole('button', { name: /Buka Paw/ })
+    .first()
+    .locator('span')
+    .first()
+  await expect(title).toHaveCSS('text-overflow', 'clip')
+  await title.evaluate((node, longest) => {
+    node.textContent = `Paw 96: ${longest}`
+  }, LONGEST_TITLE)
+  await fits(page, 'hasil dengan judul Paw terpanjang')
 })
