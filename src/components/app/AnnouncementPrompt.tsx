@@ -29,7 +29,7 @@ export default function AnnouncementPrompt({
 
   useQuietPrompt(
     quiet && !open && !finished,
-    () => announcementService.ready(uid, announcement.id, announcement.kind === 'penting'),
+    () => announcementService.ready(uid, announcement.id),
     () => setOpen(true),
     [key, announcement.id],
   )

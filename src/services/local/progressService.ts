@@ -22,11 +22,6 @@ import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
-import {
-  completedFeedLesson,
-  learnedKanaRowCount,
-  scheduleRecurringFeedPrompt,
-} from '@/domain/feedAtum'
 import { awardEventTasks, recordDailyTasks, type EventTaskId } from '@/domain/seasonalEvent'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { MATCH_PAIRS } from '@/domain/matchPairs'
@@ -177,10 +172,6 @@ interface Activity {
   /** Bagian dari `xp` yang datang dari mengulang materi yang sudah lulus. */
   repeat?: number
   lessons: number
-  /** Sesi pelajaran yang benar-benar dimainkan, bukan kredit target harian dari tes. */
-  lessonSession?: boolean
-  /** Sesi belajar Kana (setelah minimal 3 baris dipelajari) yang ikut jadwal ulang Feed Atum 12 jam. */
-  recurringFeed?: boolean
   reviews: number
   newItemIds: string[]
   extraBadges?: BadgeId[]
@@ -254,24 +245,6 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
       stats,
       badges,
       history,
-      ...(activity.lessonSession
-        ? {
-            settings: {
-              ...user.settings,
-              feedPrompt: completedFeedLesson(
-                user.settings.feedPrompt,
-                state.auth.status === 'signedOut' ? undefined : now,
-              ),
-            },
-          }
-        : activity.recurringFeed && state.auth.status !== 'signedOut'
-          ? {
-              settings: {
-                ...user.settings,
-                feedPrompt: scheduleRecurringFeedPrompt(user.settings.feedPrompt, now),
-              },
-            }
-          : {}),
       ...(nextCloset === closetNow && user.closet ? {} : { closet: nextCloset }),
     },
     srs: { ...state.srs, items: srsItems },
@@ -365,7 +338,6 @@ export function finishPawStep(
       xp,
       repeat: replay || pawSkipped(progress, pawId) ? xp : 0,
       lessons: !review || reviewed >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
-      lessonSession: !review,
       reviews: review ? reviewed : 0,
       newItemIds,
       extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
@@ -455,8 +427,6 @@ export const progressService: ProgressService = {
     }
     const prepared = kanaPassed(result.progress) ? completeKanaPreparation(next, now) : next
     let finalState = prepared
-    const kanaFeedEligible =
-      wasPawOpen || kanaPassed(result.progress) || learnedKanaRowCount(prepared) >= 3
     if (newlyPassed && prepared.user) {
       finalState = applyActivity(
         prepared,
@@ -466,7 +436,6 @@ export const progressService: ProgressService = {
           reviews: 0,
           newItemIds: [],
           eventTasks: ['sesi'],
-          recurringFeed: kanaFeedEligible,
         },
         now,
       ).nextState
@@ -479,7 +448,6 @@ export const progressService: ProgressService = {
           reviews: answers.length,
           newItemIds: [],
           eventTasks: ['ulangan'],
-          recurringFeed: kanaFeedEligible,
         },
         now,
       ).nextState
@@ -510,7 +478,6 @@ export const progressService: ProgressService = {
           reviews: 0,
           newItemIds: [],
           eventTasks: ['sesi'],
-          recurringFeed: kanaPassed(nextBase.progress.kana) || learnedKanaRowCount(nextBase) >= 3,
         },
         now,
       ).nextState
@@ -627,7 +594,6 @@ export const progressService: ProgressService = {
         xp: lessonXp(result.perfect),
         repeat: wasComplete ? lessonXp(result.perfect) : 0,
         lessons: 1,
-        lessonSession: true,
         reviews: 0,
         newItemIds: result.itemIds,
         extraBadges: firstEver ? ['langkah-pertama'] : [],
@@ -898,7 +864,6 @@ export const progressService: ProgressService = {
           result.answers.some((answer) =>
             answer.itemIds.some((id) => id.startsWith('kanji:') || isKanjiWordId(id)),
           )))
-    const kanaFeedEligible = !isKanjiScript && (wasPawOpen || learnedKanaRowCount(nextWithSrs) >= 3)
     const xp = lessonXp(result.perfect)
     const repeated =
       result.newItemIds.length === 0 &&
@@ -922,7 +887,6 @@ export const progressService: ProgressService = {
           ? [{ key: `huruf:${[...result.newItemIds].sort()[0]}`, amount: KOBAN.huruf, daily: true }]
           : [],
         eventTasks: result.newItemIds.length ? ['sesi'] : kanaPracticeReview ? ['ulangan'] : [],
-        recurringFeed: kanaFeedEligible,
       },
       now,
     )

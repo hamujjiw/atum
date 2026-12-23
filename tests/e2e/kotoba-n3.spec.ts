@@ -14,7 +14,6 @@ const VIEWPORT = { width: 375, height: 660 }
 function makeAccount(options: { unlocked: boolean; learnedIds?: string[] }) {
   const state = accountState('new')
   state.auth = { status: 'linked', provider: 'email' }
-  state.user!.settings.feedPrompt = { handled: ['first-lesson'], lastShownAt: Date.now() }
   if (options.unlocked) {
     // Tiket Osaka atau Paw 96 selesai membuka kota N3 pertama (Osaka).
     state.progress.lessons['paw-96:palm'] = {

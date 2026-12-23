@@ -32,7 +32,6 @@ import type { SeasonalEventId } from '@/domain/seasonalEvent'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SavedFrom, SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
-import type { FeedPromptState } from '@/domain/feedAtum'
 import type { FeedbackAskState } from '@/domain/feedback'
 import type { PollAnswer } from '@/domain/poll'
 
@@ -51,8 +50,6 @@ type LegacyAid = RomajiAid | 'auto' | boolean
 export type ThemeMode = 'system' | 'light' | 'dark'
 
 export interface Settings {
-  /** Jadwal ajakan Feed Atum, tersinkron bersama pengaturan. Bukan bukti pembayaran. */
-  feedPrompt?: FeedPromptState
   /** Hari-hari atum dibuka dan kapan ajakan saran ditampilkan (sekali). Tersinkron bersama pengaturan. */
   feedbackAsk?: FeedbackAskState
   romaji?: LegacyAid

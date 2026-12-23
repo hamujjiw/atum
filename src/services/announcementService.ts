@@ -1,11 +1,8 @@
-import { store } from './local/store'
 import { supabase } from './supabase/client'
 
 /** Dimuat malas bersama popupnya, bukan bagian muat pertama. */
 
 const KEY = 'atum:pengumuman'
-/** Jeda sesudah ajakan Feed Atum supaya dua popup tidak muncul beruntun. */
-const AFTER_FEED_MS = 10 * 60_000
 
 interface Done {
   id: string
@@ -35,14 +32,13 @@ export const announcementService = {
    * Boleh ditampilkan sekarang. Pengumuman yang sudah ditutup di perangkat ini tapi masih dikirim server berarti
    * catatannya belum sampai (misalnya sedang offline): dikirim ulang, bukan ditampilkan lagi.
    */
-  ready(uid: string, id: string, important: boolean): boolean {
+  ready(uid: string, id: string): boolean {
     const done = readDone(uid).find((entry) => entry.id === id)
     if (done) {
       void send(done).then(undefined, () => undefined)
       return false
     }
-    const feedShown = store.getState().user?.settings.feedPrompt?.lastShownAt ?? 0
-    return important || Date.now() - feedShown > AFTER_FEED_MS
+    return true
   },
 
   done(uid: string, entry: Done) {
