@@ -49,9 +49,15 @@ function lines(text: string) {
   let offset = 0
   for (const line of text.split('\n')) {
     const parts: { part: string; start: number; joined: boolean }[] = []
-    for (const match of line.matchAll(/[^ \u3000]+/g)) {
+    // Kurung isian satu kesatuan: spasi di dalamnya bukan batas frasa.
+    for (const match of line.matchAll(/(?:（\u3000+）|[^ \u3000])+/g)) {
       let start = offset + match.index
-      match[0].match(/[^、。]+[、。]*|[、。]+/g)?.forEach((part, index) => {
+      const pieces = match[0]
+        .match(/[^、。]+[、。]*|[、。]+/g)
+        ?.flatMap((piece) =>
+          piece.length > LONG_PHRASE ? piece.match(/.*?（\u3000+）[、。]*|.+/g)! : [piece],
+        )
+      pieces?.forEach((part, index) => {
         parts.push({ part, start, joined: index > 0 })
         start += part.length
       })
