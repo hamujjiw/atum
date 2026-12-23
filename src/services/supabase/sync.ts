@@ -156,8 +156,7 @@ function readMeta(): Meta | null {
 /** Abaikan tulisan housekeeping otomatis saat boot agar tidak dianggap edit preferensi pengguna. */
 function withoutBootHousekeeping(state: AppState): unknown {
   if (!state.user) return state
-  const { feedPrompt: _fp, feedbackAsk: _fa, ...settings } = state.user.settings
-  void _fp
+  const { feedbackAsk: _fa, ...settings } = state.user.settings
   void _fa
   const closet = state.user.closet
     ? (() => {
@@ -576,7 +575,7 @@ export function createSync(supabase: SupabaseClient) {
         if (mine !== epoch || connectedUid !== uid || current.auth.uid !== uid) return 'skipped'
         adminVerifiedUid = uid
         if (current.auth.admin !== verifiedAdmin) {
-          apply({ ...current, auth: { ...current.auth, admin: verifiedAdmin } }, true)
+          apply({ ...current, auth: { ...current.auth, admin: verifiedAdmin } })
         }
         markAdminCheckSettled(uid)
       } catch (err) {
@@ -607,7 +606,7 @@ export function createSync(supabase: SupabaseClient) {
       })
       next = { ...merged, auth: local.auth, demo: local.demo }
       if (stable(next) !== stable(local)) {
-        apply(next, true)
+        apply(next)
         markBase(uid, theirs, true)
       } else {
         // Isi sama: tetap pakai objek perangkat, supaya selesai kirim tidak dikira ada perubahan baru.
@@ -692,10 +691,10 @@ export function createSync(supabase: SupabaseClient) {
     void flush()
   }
 
-  function apply(next: AppState, restored = false) {
+  function apply(next: AppState) {
     applying = true
     try {
-      store.replace(next, { restored })
+      store.replace(next)
     } finally {
       applying = false
     }
@@ -799,7 +798,7 @@ export function createSync(supabase: SupabaseClient) {
         current.auth.uid === uid &&
         current.auth.admin !== isAdminUser
       ) {
-        apply({ ...current, auth: { ...current.auth, admin: isAdminUser } }, true)
+        apply({ ...current, auth: { ...current.auth, admin: isAdminUser } })
         if (current === initialLocal) initialLocal = store.getState()
       }
       markAdminCheckSettled(uid)
@@ -895,7 +894,7 @@ export function createSync(supabase: SupabaseClient) {
         }
       }
       // Downloaded achievements are history, not milestones just earned on this device.
-      apply(next, true)
+      apply(next)
     } else {
       // Data demo tidak pernah dikirim ke akun: akun kosong mulai dari awal.
       const mine = demo

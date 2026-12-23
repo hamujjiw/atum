@@ -26,7 +26,6 @@ import { pawTeaching } from '@/domain/pawSteps'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import { newSrsItem } from '@/domain/srs'
 import { sanitizeAppState } from '@/domain/stateSafety'
-import { recordFeedMilestones } from '@/domain/feedAtum'
 import { grantEarnedEventSets } from '@/domain/seasonalEvent'
 import type { AppState, Settings } from '../types'
 import { newUser } from './defaults'
@@ -332,18 +331,13 @@ if (loaded.reset) save()
 export const store = {
   getState: () => state,
   setState(update: (current: AppState) => AppState) {
-    const next = recordFeedMilestones(
-      state,
-      update(state),
-      courseJson as unknown as Course,
-      Date.now(),
-    )
+    const next = update(state)
     if (next === state) return
     state = next
     save()
     listeners.forEach((listener) => listener())
   },
-  replace(next: AppState, { restored = false }: { restored?: boolean } = {}) {
+  replace(next: AppState) {
     const prevUid = state.auth.status === 'linked' ? state.auth.uid : null
     const nextUid = next.auth.status === 'linked' ? next.auth.uid : null
     if (
@@ -352,9 +346,7 @@ export const store = {
     ) {
       clearDownloadedBukuPaws()
     }
-    state = restored
-      ? next
-      : recordFeedMilestones(state, next, courseJson as unknown as Course, Date.now())
+    state = next
     save()
     listeners.forEach((listener) => listener())
   },
