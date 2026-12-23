@@ -5,13 +5,7 @@ import { FeedSoonCard } from '@/components/app/FeedSoon'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, type IconName } from '@/components/ui'
 import { citiesOf, isUpcomingLevel, UPCOMING_LEVELS, type UpcomingLevel } from '@/domain/city'
-import {
-  SIMULATIONS,
-  simulationPawProgress,
-  simulationReleased,
-  simulationState,
-  type SimulationLevel,
-} from '@/domain/examMode'
+import { simulationReleased, type SimulationLevel } from '@/domain/examMode'
 import { LATSOL_TYPES, type LatsolLevel, type LatsolType } from '@/domain/latsol'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { usePaidLock } from '@/hooks/useAccess'
@@ -44,14 +38,13 @@ function PreviewNote({ text }: { text: string }) {
   )
 }
 
-/** Isi segmen Ujian di tab Ulangan: Latihan soal JLPT di sorotan utama, diikuti Simulasi JLPT dan latihan ujian tahap. */
+/** Isi segmen Ujian di tab Ulangan: satu kartu JLPT (latihan soal dan simulasi per level), JFT, lalu ujian tahap. */
 export function ExamHub() {
   const { go, prompt: guestPrompt } = useGuestGate()
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
   const { preview } = usePaidLock()
-  const [now] = useState(() => Date.now())
   const availableLevels = SIM_LEVELS.filter(
     (level) => !isUpcomingLevel(level) && (admin || simulationReleased(level)),
   )
@@ -61,11 +54,6 @@ export function ExamHub() {
     ? latsolLevel
     : (availableLevels[0] ?? 'N5')
   const latsolUpcoming = isUpcomingLevel(activeLatsolLevel)
-  const levelPills = availableLevels.map((level) => {
-    const paws = simulationPawProgress(progress, level)
-    const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
-    return { level, done: paws.done, total: paws.total, passed: sim.passed }
-  })
   const practice = practiceList(progress, admin).filter(
     (entry) => !isUpcomingLevel(levelOfCity(entry.target.city)),
   )
@@ -101,18 +89,17 @@ export function ExamHub() {
   return (
     <div className={styles.hub}>
       {availableLevels.length > 0 && (
-        <section className={cx(styles.card, styles.latsolCard)} aria-labelledby="hub-latsol-title">
-          <div className={cx(styles.row, styles.latsolHead)}>
+        <section className={cx(styles.card, styles.latsolCard)} aria-labelledby="jlpt-title">
+          <div className={styles.row}>
             <span className={styles.latsolIcon}>
               <Icon name="cards" size={22} />
             </span>
             <div className={styles.grow}>
-              <h2 id="hub-latsol-title" className={styles.cardTitle}>
-                {t.latsol.hubTitle}
+              <h2 id="jlpt-title" className={styles.cardTitle}>
+                {t.exam.jlptTitle}
               </h2>
-              <p className={styles.meta}>{t.latsol.subtitle}</p>
+              <p className={styles.meta}>{t.exam.jlptMeta}</p>
             </div>
-            <span className={styles.openTag}>{t.latsol.openTag}</span>
           </div>
           {latsolLevels.length > 1 && (
             <Segmented<LatsolLevel | UpcomingLevel>
@@ -144,43 +131,16 @@ export function ExamHub() {
               ))}
             </DrillGrid>
           )}
+          {!latsolUpcoming && (
+            <Button block onClick={() => navigate(`/ujian/jlpt?level=${activeLatsolLevel}`)}>
+              {t.exam.simTitle(activeLatsolLevel)}
+            </Button>
+          )}
           {preview && !latsolUpcoming && activeLatsolLevel !== 'N5' && (
             <PreviewNote text={t.exam.previewNote.latsol(activeLatsolLevel)} />
           )}
         </section>
       )}
-      <section className={styles.card} aria-labelledby="jlpt-title">
-        <div className={styles.row}>
-          <span className={styles.jlptIcon} aria-hidden="true">
-            <Icon name="trophy" size={22} />
-          </span>
-          <div className={styles.grow}>
-            <h2 id="jlpt-title" className={styles.cardTitle}>
-              {t.exam.jlptTitle}
-            </h2>
-            <p className={styles.meta}>{t.exam.jlptMeta}</p>
-          </div>
-        </div>
-        {levelPills.length > 0 && (
-          <div className={styles.levelPills}>
-            {levelPills.map((entry) => (
-              <span
-                key={entry.level}
-                className={entry.passed ? styles.levelPillOk : styles.levelPill}
-              >
-                {entry.passed && <Icon name="check" size={14} />}
-                <b>{entry.level}</b>
-                <span>
-                  {entry.done}/{entry.total}
-                </span>
-              </span>
-            ))}
-          </div>
-        )}
-        <Button block onClick={() => navigate('/ujian/jlpt')}>
-          {t.exam.jlptOpen}
-        </Button>
-      </section>
       <section className={styles.card} aria-labelledby="jft-title">
         <div className={styles.row}>
           <span className={styles.latsolIcon} aria-hidden="true">
@@ -193,12 +153,14 @@ export function ExamHub() {
             <p className={styles.meta}>{t.exam.jftMeta}</p>
           </div>
         </div>
-        <Button block onClick={() => navigate('/ujian/contoh-jft')}>
-          {t.exam.sampleStart}
-        </Button>
-        <Button variant="secondary" block onClick={() => go('/ujian/simulasi-jft')}>
-          {t.exam.jftSim.title}
-        </Button>
+        <div className={styles.pair}>
+          <Button block aria-label={t.exam.jftSim.title} onClick={() => go('/ujian/simulasi-jft')}>
+            {t.exam.jftSim.short}
+          </Button>
+          <Button variant="secondary" block onClick={() => navigate('/ujian/contoh-jft')}>
+            {t.exam.sampleTitle}
+          </Button>
+        </div>
         {preview && <PreviewNote text={t.exam.previewNote.jft} />}
       </section>
       <section className={styles.card} aria-labelledby="practice-title">
@@ -218,12 +180,8 @@ export function ExamHub() {
             onChange={setSelectedLevel}
           />
         )}
-        {visiblePracticeCities.map(([city, entries], index) => (
-          <details
-            key={city}
-            className={styles.cityGroup}
-            open={index === visiblePracticeCities.length - 1}
-          >
+        {visiblePracticeCities.map(([city, entries]) => (
+          <details key={city} className={styles.cityGroup}>
             <summary className={styles.citySummary}>
               <span>{t.exam.practiceCity(entries[0]!.target.cityName, entries.length)}</span>
               <Icon name="chevronRight" size={18} className={styles.summaryIcon} />

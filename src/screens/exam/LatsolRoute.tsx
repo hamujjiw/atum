@@ -44,6 +44,8 @@ import styles from './LatsolRoute.module.css'
 const SHORT_CHOICE = 6
 const FURIGANA = { romaji: false, furigana: true }
 const BLANK = '（　）'
+/** Tab Ujian, tempat semua latihan soal berada. */
+const HUB = '/ulangan?bagian=ujian'
 
 /**
  * Latihan soal JLPT: set 10 soal tanpa waktu, satu per satu, dengan penjelasan Indonesia dan Inggris setelah tiap
@@ -56,14 +58,14 @@ export function LatsolRoute() {
   const type = params.type
   const blocked = isLatsolLevel(level) && isLatsolType(type) && !admin && !simulationReleased(level)
   if (useAdminPending(blocked)) return <BootSplash overlay />
-  if (!isLatsolLevel(level) || !isLatsolType(type)) return <Navigate to="/ujian/jlpt" replace />
-  if (!admin && !simulationReleased(level)) return <Navigate to="/ujian/jlpt" replace />
+  if (!isLatsolLevel(level) || !isLatsolType(type)) return <Navigate to={HUB} replace />
+  if (!admin && !simulationReleased(level)) return <Navigate to={HUB} replace />
   return <LatsolLoader key={`${level}-${type}`} level={level} type={type} />
 }
 
 function LatsolLoader({ level, type }: { level: LatsolLevel; type: LatsolType }) {
   const content = useAsync(() => contentService.getLatsol(level), [level])
-  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back="/ujian/jlpt" />
+  if (content.status === 'failed') return <LoadFailed onRetry={content.retry} back={HUB} />
   if (!content.data) return <Loading />
   return <LatsolPlayer level={level} type={type} pool={content.data.pools[type]} />
 }
@@ -110,7 +112,7 @@ function LatsolPlayer({
 }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const origin = (location.state as { from?: string } | null)?.from ?? '/ujian/jlpt'
+  const origin = (location.state as { from?: string } | null)?.from ?? HUB
   const { auth, user, progress } = useAppState()
   const admin = useAdmin()
   const [askLogin, setAskLogin] = useState(false)

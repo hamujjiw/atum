@@ -1,39 +1,43 @@
 import type { ReactNode } from 'react'
 import { Button, Icon, type IconName } from '@/components/ui'
+import { cx } from '@/lib/cx'
 import styles from './DrillTile.module.css'
 
-/** Kotak pilihan datar: ikon dan nama saja, syarat buka hanya tampil saat terkunci. Tombol 3D khusus aksi utama. */
+/** Tombol pilihan berbentuk mochi: ikon dan nama saja, satu baris keterangan hanya saat terkunci atau ada rekor. */
 export function DrillTile({
   icon,
   title,
   locked,
+  note,
+  wide,
   tourTarget,
-  raised,
   onClick,
 }: {
   icon: IconName
   title: string
   locked?: string
+  note?: string
+  /** Selebar dua kolom, untuk pilihan ganjil terakhir. */
+  wide?: boolean
   tourTarget?: string
-  /** Bentuk mochi seperti tombol lain di tab Huruf. */
-  raised?: boolean
   onClick: () => void
 }) {
+  const hint = locked ?? note
   return (
     <Button
       block
-      variant={raised ? 'secondary' : 'ghost'}
+      variant="secondary"
       disabled={locked !== undefined}
-      className={raised ? styles.raised : styles.tile}
+      className={cx(styles.tile, wide && styles.wide)}
       data-tour={tourTarget}
-      aria-label={locked ? `${title}, ${locked}` : undefined}
+      aria-label={hint ? `${title}, ${hint}` : undefined}
       onClick={onClick}
     >
       <span className={styles.title}>
         <Icon name={locked ? 'lock' : icon} size={18} />
         {title}
       </span>
-      {locked && <span className={styles.hint}>{locked}</span>}
+      {hint && <span className={styles.hint}>{hint}</span>}
     </Button>
   )
 }

@@ -16,11 +16,12 @@ const choices = (page: Page) => page.locator('main button:not([aria-label])')
 const atQuestion = (page: Page, current: number) =>
   expect(page.getByText(`Soal ${current}/10`, { exact: true })).toBeVisible()
 
-async function openJlpt(page: Page) {
+const hub = (page: Page) => page.getByRole('region', { name: 'JLPT', exact: true })
+
+async function openHub(page: Page) {
   await page.goto('/ulangan')
   await page.getByRole('radio', { name: 'Ujian' }).click()
-  await page.getByRole('button', { name: 'Pilih level' }).click()
-  await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+  await expect(hub(page)).toBeVisible()
 }
 
 async function answer(page: Page) {
@@ -38,13 +39,16 @@ for (const viewport of [
   }) => {
     await page.setViewportSize(viewport)
     await seedAccount(page, accountState('new'))
-    await openJlpt(page)
+    await openHub(page)
+    await hub(page).getByRole('button', { name: 'Simulasi N5' }).click()
     await expect(page.getByRole('heading', { name: 'JLPT', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Latihan soal' })).toBeVisible()
     await expect(page.getByText('Selesaikan Paw N5 dulu (0/48)')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
     await page.goto('/ujian/simulasi-n5')
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+    // Latihan soal hanya ada di tab Ujian, tidak diulang di halaman simulasi.
+    await expect(page.getByRole('button', { name: 'Kosakata', exact: true })).toHaveCount(0)
+    await openHub(page)
 
     for (const [index, name] of TYPES.entries()) {
       await page.getByRole('button', { name, exact: true }).click()
@@ -58,17 +62,16 @@ for (const viewport of [
       await answer(page)
       await expect(choices(page).first()).toBeDisabled()
       await page.getByRole('button', { name: 'Tutup' }).first().click()
-      await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+      await expect(page).toHaveURL(/\/ulangan$/)
     }
 
-    // N4 dan N3 sudah rilis: latihan soalnya terbuka juga, di atas kartu simulasi masing-masing.
+    // N4 dan N3 sudah rilis: latihan soalnya terbuka juga, di atas tombol simulasi masing-masing.
     for (const level of ['N4', 'N3']) {
-      await page.getByRole('radio', { name: level }).click()
-      await expect(page.getByRole('heading', { name: 'Latihan soal' })).toBeVisible()
+      await hub(page).getByRole('radio', { name: level }).click()
       for (const name of TYPES)
         await expect(page.getByRole('button', { name, exact: true })).toBeVisible()
     }
-    await expect(page.getByRole('heading', { name: 'Simulasi N3' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Simulasi N3' })).toBeVisible()
     await expect(page.getByText('Simulasi N3 segera hadir.')).toHaveCount(0)
     // Satu set N3 terbuka lewat tombolnya dan bisa dijawab.
     await page.getByRole('button', { name: 'Kosakata', exact: true }).click()
@@ -76,10 +79,10 @@ for (const viewport of [
     await atQuestion(page, 1)
     await answer(page)
     await page.getByRole('button', { name: 'Tutup' }).first().click()
-    await expect(page).toHaveURL(/\/ujian\/jlpt$/)
-    // Level yang tidak ada tetap dialihkan ke JLPT.
+    await expect(page).toHaveURL(/\/ulangan$/)
+    // Level yang tidak ada tetap dialihkan ke tab Ujian.
     await page.goto('/ujian/latsol/n2/kosakata')
-    await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+    await expect(page).toHaveURL(/\/ulangan\?bagian=ujian$/)
   })
 }
 
@@ -290,8 +293,8 @@ test.describe('admin', () => {
     await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
     await page.waitForURL((url) => !url.pathname.startsWith('/masuk') && url.pathname !== '/mulai')
 
-    await openJlpt(page)
-    await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toBeVisible()
+    await openHub(page)
+    await expect(page.getByRole('button', { name: 'Simulasi N5' })).toBeVisible()
     for (const name of TYPES)
       await expect(page.getByRole('button', { name, exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Membaca', exact: true }).click()

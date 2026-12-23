@@ -27,10 +27,10 @@ import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
-import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { wordItem, wordItems } from './words'
-import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
+import { DrillActions } from '@/components/app/DrillActions'
+import { DrillTile } from '@/components/app/DrillTile'
 import styles from './Words.module.css'
 
 const DOTS = MASTERED_LEVEL - 1
@@ -90,7 +90,6 @@ export function WordBoard() {
     canOpen,
   )
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
-  const collected = pawWordCount(openCities, srs.items).introduced
   const activeSrs = useActiveSrs(true)
   const canPractice = pawWordCount(openCities, activeSrs.items).introduced > 0
   const canConfusable = useMemo(
@@ -141,26 +140,33 @@ export function WordBoard() {
               total={total}
               label={t.words.count(learned, total)}
             />
-            {canPractice && (
-              <Button block onClick={() => go('/latihan-kata')}>
-                {t.words.practice}
-              </Button>
-            )}
-            <DrillGrid>
-              <DrillTile
-                icon="shuffle"
-                title={t.words.confusableTitle}
-                locked={canConfusable ? undefined : t.words.confusableLocked}
-                onClick={() => go('/latihan-kata/mirip')}
-              />
-              <DrillTile
-                icon="bolt"
-                title={t.kana.flashTitle}
-                locked={canFlash ? undefined : t.words.flashLocked}
-                onClick={() => go('/ulangan/kilat', { state: { from: '/kata' } })}
-              />
-            </DrillGrid>
-            {n3Open ? (
+            <DrillActions
+              label={canPractice ? t.words.moreDrills : undefined}
+              main={
+                canPractice && (
+                  <Button block onClick={() => go('/latihan-kata')}>
+                    {t.words.practice}
+                  </Button>
+                )
+              }
+              drills={
+                <>
+                  <DrillTile
+                    icon="shuffle"
+                    title={t.words.confusableTitle}
+                    locked={canConfusable ? undefined : t.words.confusableLocked}
+                    onClick={() => go('/latihan-kata/mirip')}
+                  />
+                  <DrillTile
+                    icon="bolt"
+                    title={t.kana.flashTitle}
+                    locked={canFlash ? undefined : t.words.flashLocked}
+                    onClick={() => go('/ulangan/kilat', { state: { from: '/kata' } })}
+                  />
+                </>
+              }
+            />
+            {n3Open && city?.jlptLevel === 'N3' && (
               <button type="button" className={styles.n3Card} onClick={() => go('/kata/n3')}>
                 <span className={styles.n3Icon} aria-hidden="true">
                   <Icon name="book" size={20} />
@@ -176,27 +182,12 @@ export function WordBoard() {
                 </span>
                 <Icon name="chevronRight" size={20} className={styles.n3Arrow} />
               </button>
-            ) : (
-              <div className={cx(styles.n3Card, styles.n3CardLocked)} aria-label={t.words.n3Title}>
-                <span className={cx(styles.n3Icon, styles.n3IconLocked)} aria-hidden="true">
-                  <Icon name="lock" size={20} />
-                </span>
-                <span className={styles.n3Text}>
-                  <span className={styles.n3TitleRow}>
-                    <span className={styles.n3Title}>{t.words.n3Title}</span>
-                    <span className={styles.n3Badge}>{t.words.n3Badge}</span>
-                  </span>
-                  <span className={styles.n3Sub}>{t.words.n3Locked}</span>
-                </span>
-              </div>
             )}
           </>
         )}
       </section>
       {!upcomingLevel && (
         <>
-          <TabHost tab="kata" lines={[t.hosts.words(collected)]} />
-
           {shown.map((section, sectionIndex) => {
             const title = section.title ? section.title[localeService.locale] : t.paw01.title
             return (
@@ -280,12 +271,12 @@ export function WordBoard() {
             </span>
             <Button
               variant="secondary"
+              icon={<Icon name="volume" size={20} />}
               onClick={() => {
                 const clip = wordAudio(open)
                 audioService.play(clip.text, clip.speaker ? { speaker: clip.speaker } : undefined)
               }}
             >
-              <Icon name="volume" size={20} />
               {t.common.listen}
             </Button>
           </div>

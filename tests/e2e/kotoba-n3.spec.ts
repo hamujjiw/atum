@@ -96,7 +96,7 @@ test('regresi review: Latsol N3 Kotoba N3 bebas pengecoh ambigu dan SRS kata bar
   expect(afterHit['kn3-awateru']).toMatchObject({ lvl: 1, ok: 1, ng: 0 })
 })
 
-test('keadaan terkunci sebelum Osaka tampil ringkas di ID dan EN tanpa luapan horizontal', async ({
+test('sebelum Osaka: kartunya tidak tampil di tab Kata, halamannya terkunci ringkas di ID dan EN', async ({
   page,
 }) => {
   await page.setViewportSize(VIEWPORT)
@@ -104,20 +104,18 @@ test('keadaan terkunci sebelum Osaka tampil ringkas di ID dan EN tanpa luapan ho
   // Indonesia
   await seedWithLang(page, { unlocked: false, lang: 'id' })
   await page.goto('/kata')
-  await expect(page.getByText('Kotoba N3')).toBeVisible()
-  await expect(page.getByText('Terbuka saat tiba di Osaka.')).toBeVisible()
-  await expectNoHorizontalScroll(page)
-  await maybeShot(page, 'kotoba-n3-locked-id')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByText('Kotoba N3')).toHaveCount(0)
 
   // Akses langsung /kata/n3 tetap terkunci ringkas.
   await page.goto('/kata/n3')
   await expect(page.getByText('Terbuka saat tiba di Osaka.')).toBeVisible()
   await expectNoHorizontalScroll(page)
+  await maybeShot(page, 'kotoba-n3-locked-id')
 
   // English
   await seedWithLang(page, { unlocked: false, lang: 'en' })
-  await page.goto('/kata')
-  await expect(page.getByText('N3 Vocabulary')).toBeVisible()
+  await page.goto('/kata/n3')
   await expect(page.getByText('Unlocks when you reach Osaka.')).toBeVisible()
   await expectNoHorizontalScroll(page)
   await maybeShot(page, 'kotoba-n3-locked-en')

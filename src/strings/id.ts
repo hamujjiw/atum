@@ -1281,7 +1281,6 @@ export const t = {
     inHours: (hours: number) => (hours <= 1 ? 'dalam 1 jam' : `dalam ${hours} jam`),
     inDays: (days: number) => `dalam ${days} hari`,
     levels: 'Hafalanmu',
-    practiceTitle: 'Latihan pilihan',
     practiceDone: 'Latihan selesai!',
     flash: {
       name: 'Tantangan kilat',
@@ -1329,10 +1328,6 @@ export const t = {
   },
 
   latsol: {
-    title: 'Latihan soal',
-    hubTitle: 'Latihan soal JLPT',
-    openTag: 'Terbuka untuk semua',
-    subtitle: '10 soal, tanpa batas waktu',
     soon: (level: string) => `Latihan soal ${level} segera hadir.`,
     types: {
       kosakata: 'Kosakata',
@@ -1388,8 +1383,7 @@ export const t = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'lulus' : 'belum lulus'}`,
     jlptTitle: 'JLPT',
-    jlptMeta: 'N5 sampai N3',
-    jlptOpen: 'Pilih level',
+    jlptMeta: 'Latihan 10 soal atau simulasi penuh',
     jlptLevelLabel: 'Level JLPT',
     jftTitle: 'JFT-Basic',
     previewNote: {
@@ -1398,6 +1392,7 @@ export const t = {
     },
     jftSim: {
       title: 'Simulasi JFT-Basic',
+      short: 'Simulasi',
       result: 'Hasil simulasi JFT-Basic',
       oneClock: 'Satu waktu buat semua bagian, jalan terus sampai selesai.',
       noReturn: 'Bagian yang sudah selesai nggak bisa dibuka lagi.',
@@ -1997,6 +1992,7 @@ export const t = {
     practiceLabel: 'Latihan kata',
     confusableTitle: 'Kata mirip',
     confusableLabel: 'Kata mirip',
+    moreDrills: 'Lainnya',
     confusableLocked: 'Belum ada pasangan mirip',
     flashLocked: 'Pelajari 4 kata dulu',
     practiceDone: 'Latihan selesai!',
@@ -2565,8 +2561,6 @@ export const t = {
       ],
     } satisfies Record<MascotId, string[]>,
     streak: (days: number) => `Sudah ${days} hari berturut\u2011turut. Lanjutkan!`,
-    reviewGreeting: 'Ulang sebentar, aku temani.',
-    words: (count: number) => `${formatNumber(count)} kata sudah kamu kumpulkan.`,
   },
   invite: {
     mistakes: (count: number) =>

@@ -1250,7 +1250,6 @@ export const t: Strings = {
     inHours: (hours: number) => (hours <= 1 ? 'within 1 hour' : `in ${hours} hours`),
     inDays: (days: number) => `in ${days} ${plural(days, 'day', 'days')}`,
     levels: 'Your memory',
-    practiceTitle: 'Practice modes',
     practiceDone: 'Practice done!',
     flash: {
       name: 'Speed challenge',
@@ -1298,10 +1297,6 @@ export const t: Strings = {
   },
 
   latsol: {
-    title: 'Practice sets',
-    hubTitle: 'JLPT practice sets',
-    openTag: 'Open to everyone',
-    subtitle: '10 questions, untimed',
     soon: (level: string) => `${level} practice sets are coming soon.`,
     types: {
       kosakata: 'Vocabulary',
@@ -1357,8 +1352,7 @@ export const t: Strings = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'passed' : 'not passed yet'}`,
     jlptTitle: 'JLPT',
-    jlptMeta: 'N5 to N3',
-    jlptOpen: 'Choose a level',
+    jlptMeta: '10-question sets or a full simulation',
     jlptLevelLabel: 'JLPT level',
     jftTitle: 'JFT-Basic',
     previewNote: {
@@ -1367,6 +1361,7 @@ export const t: Strings = {
     },
     jftSim: {
       title: 'JFT-Basic mock test',
+      short: 'Mock test',
       result: 'JFT-Basic mock test result',
       oneClock: 'One clock for every part. It keeps running until you finish.',
       noReturn: "You can't reopen a part once it's done.",
@@ -1967,6 +1962,7 @@ export const t: Strings = {
     practiceLabel: 'Word practice',
     confusableTitle: 'Similar words',
     confusableLabel: 'Similar words',
+    moreDrills: 'More',
     confusableLocked: 'No similar pairs yet',
     flashLocked: 'Learn 4 words first',
     practiceDone: 'Practice done!',
@@ -2530,8 +2526,6 @@ export const t: Strings = {
       ],
     },
     streak: (days: number) => `${days} days in a row. Keep going!`,
-    reviewGreeting: 'A quick review? I’m here with you.',
-    words: (count: number) => `You’ve collected ${formatNumber(count)} words.`,
   },
   invite: {
     mistakes: (count: number) =>

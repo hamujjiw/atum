@@ -25,6 +25,7 @@ test('terkunci saat belum ada pasangan mirip atau kurang dari 4 butir dipelajari
   ]) {
     await page.setViewportSize(viewport)
     await page.goto('/kata')
+    await page.getByRole('button', { name: 'Latihan', exact: true }).click()
     await settled(page)
     await expectNoHorizontalScroll(page)
     const kataMirip = page.getByRole('button', { name: /Kata mirip/ })
@@ -145,6 +146,7 @@ test('kata mirip dan pintasan kilat kata di tab Kata: pengecoh ketat dari pasang
 
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/kata')
+  await page.getByRole('button', { name: 'Lainnya', exact: true }).click()
 
   const kataMirip = page.getByRole('button', { name: 'Kata mirip', exact: true })
   const kilatKata = page.getByRole('button', { name: 'Kilat 1 menit', exact: true })
@@ -188,6 +190,7 @@ test('kata mirip dan pintasan kilat kata di tab Kata: pengecoh ketat dari pasang
 
   // 2. Pintasan Kilat kata di tab Kata membuka /ulangan/kilat yang sudah ada.
   await page.goto('/kata')
+  await page.getByRole('button', { name: 'Lainnya', exact: true }).click()
   await page.getByRole('button', { name: 'Kilat 1 menit', exact: true }).click()
   await expect(page).toHaveURL(/\/ulangan\/kilat$/)
   await expect(page.getByRole('button', { name: 'Mulai', exact: true })).toBeVisible()

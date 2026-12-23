@@ -66,7 +66,7 @@ test('latihan ujian tahap dari segmen Ujian: 12 soal tiga fase, ketik di Tulis, 
   await page.goto('/ulangan')
   await page.getByRole('radio', { name: 'Ujian' }).click()
   await expect(page.getByRole('heading', { name: 'Latihan ujian tahap' })).toBeVisible()
-  // Daftar dikelompokkan per kota; hanya kota terakhir yang terbuka.
+  // Daftar dikelompokkan per kota; semuanya tertutup dulu.
   await page.getByText(/^Fukuoka, \d+ ujian$/).click()
   await page.getByRole('button', { name: 'Ujian tahap 1 Fukuoka' }).click()
   await expect(page.getByText('Ujian tahap 1 Fukuoka (Latihan)')).toBeVisible()

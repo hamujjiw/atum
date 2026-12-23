@@ -144,7 +144,7 @@ for (const lang of ['id', 'en'] as const)
     expect(Math.round(lines)).toBe(2)
 
     // Latihan soal: N5 tetap gratis jadi tanpa catatan, N4 dan N3 memakai catatan yang sama.
-    const drills = page.locator('section[aria-labelledby="hub-latsol-title"]')
+    const drills = page.locator('section[aria-labelledby="jlpt-title"]')
     await expect(drills.getByText(copy.note)).toHaveCount(0)
     for (const level of ['N4', 'N3']) {
       await drills.getByRole('radio', { name: level }).click()

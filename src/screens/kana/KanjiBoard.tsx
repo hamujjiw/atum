@@ -39,7 +39,7 @@ import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { MemoryHint } from '@/components/exercises/MemoryHint'
 import { preloadLetters, whenLettersReady } from '@/hooks/useMemory'
-import { LetterActions } from './LetterActions'
+import { DrillActions } from '@/components/app/DrillActions'
 import { LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
 
@@ -196,7 +196,7 @@ export function KanjiBoard() {
               total={total}
               label={t.kana.stamped(stamped, total)}
             />
-            <LetterActions
+            <DrillActions
               main={
                 upcoming.length > 0 && (
                   <Button block onClick={() => go('/pelajari-kana/kanji')}>
@@ -208,29 +208,21 @@ export function KanjiBoard() {
                 <>
                   {learned > 0 && (
                     <DrillTile
-                      raised
                       icon="cards"
                       title={t.kana.drillKanji}
                       onClick={() => go('/latihan-kana/kanji')}
                     />
                   )}
                   {learned > 0 && (
-                    <DrillTile
-                      raised
-                      icon="pencil"
-                      title={t.kana.writeDrill}
-                      onClick={startWriting}
-                    />
+                    <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
                   )}
                   <DrillTile
-                    raised
                     icon="shuffle"
                     title={t.kana.kanjiConfusableTitle}
                     locked={canConfusable ? undefined : t.kana.kanjiConfusableLocked}
                     onClick={() => go('/latihan-kana/kanji/mirip')}
                   />
                   <DrillTile
-                    raised
                     icon="bolt"
                     title={t.kana.flashTitle}
                     locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
