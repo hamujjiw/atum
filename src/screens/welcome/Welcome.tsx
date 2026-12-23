@@ -12,6 +12,7 @@ import { authService } from '@/services'
 import { t } from '@/strings'
 import styles from './Welcome.module.css'
 import { GrassTuft, SeasonalBackdrop, SeasonalMeadow } from '@/components/app/SeasonalBackdrop'
+import { useSeasonScene } from '@/hooks/useSeasonScene'
 import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
 
 /**
@@ -63,6 +64,7 @@ function isActionVisible(target: EventTarget | null, container: HTMLElement | nu
 export function Welcome() {
   const navigate = useNavigate()
   const { user } = useAppState()
+  const scene = useSeasonScene()
   const [demoOpen, setDemoOpen] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [bounce, setBounce] = useState<{ who: MascotId | 'all'; key: number } | null>(null)
@@ -137,6 +139,8 @@ export function Welcome() {
   return (
     <main
       className={styles.screen}
+      style={scene.style}
+      data-night={scene.night || undefined}
       data-leaving={leaving || undefined}
       data-intro={intro || undefined}
       onClickCapture={(event) => {
