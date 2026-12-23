@@ -2072,9 +2072,6 @@ export const t = {
     theme: 'Mode gelap',
     themeModes: { system: 'Ikuti HP', light: 'Terang', dark: 'Gelap' },
     autoAudio: 'Putar audio otomatis',
-    voice: 'Jenis suara',
-    voiceNoDevice: 'Pakai rekaman suara atum.',
-    voiceModes: { recorded: 'Rekaman', device: 'Perangkat' },
     sfx: 'Efek suara',
     music: 'Musik latar',
     haptics: 'Getaran',
@@ -2409,12 +2406,6 @@ export const t = {
         'Rekaman dibuat dari teks atum dengan layanan ini, lalu ujungnya dirapikan dan kerasnya disamakan.',
       links: ['azureSpeech', 'azureTerms'] as const,
     },
-    voiceDevice: {
-      title: 'Suara cadangan',
-      use: 'Membacakan teks yang belum punya rekaman, atau semua teks kalau kamu memilih suara Perangkat di Pengaturan.',
-      by: 'Mesin suara (text to speech) bawaan perangkat atau browser',
-      license: 'Tidak disertakan di atum, diputar langsung oleh perangkat.',
-    },
     links: {
       kanjivg: 'Situs KanjiVG',
       ccBySa: 'Lisensi CC BY-SA 3.0',
@@ -2455,7 +2446,7 @@ export const t = {
       },
       {
         title: 'Suara',
-        body: 'Rekaman bahasa Jepang dibuat sebelumnya dengan Azure AI Speech, bukan dari suara pengguna. atum tidak merekam mikrofon. Jika memakai suara Perangkat atau rekaman belum tersedia, teks dibacakan mesin suara browser yang dapat memakai server penyedianya.',
+        body: 'Rekaman bahasa Jepang dibuat sebelumnya dengan Azure AI Speech, bukan dari suara pengguna. atum tidak merekam mikrofon.',
       },
       {
         title: 'Iklan dan analitik',

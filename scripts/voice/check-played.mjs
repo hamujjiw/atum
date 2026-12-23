@@ -1,5 +1,5 @@
-// Pemeriksa suara: teks Jepang yang benar-benar diputar pemutar Paw, obrolan kucing, dan papan kanji tidak boleh jatuh
-// ke suara perangkat, dan setiap teks di texts.json harus sudah punya klip. Dijalankan bersama npm run check:content.
+// Pemeriksa suara: teks Jepang yang benar-benar diputar pemutar Paw, obrolan kucing, dan papan kanji tidak boleh tanpa
+// rekaman, dan setiap teks di texts.json harus sudah punya klip. Dijalankan bersama npm run check:content.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 import { classifyVoiceClip, VOICE_BUCKETS, VOICE_BUCKET_SET } from './buckets.mjs'
@@ -27,12 +27,12 @@ await server.close()
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const JP = /[぀-ヿ一-鿿]/
-const device = new Map()
+const missing = new Map()
 let checked = 0
 const add = (where, text, from, speaker) => {
   if (typeof text !== 'string' || !JP.test(text) || /[A-Za-z〜~]/.test(text)) return
   checked++
-  if (voiceSource(text, speaker) === 'device') device.set(`${where}: ${text}`, from)
+  if (voiceSource(text, speaker) === 'missing') missing.set(`${where}: ${text}`, from)
 }
 
 for (const paw of pawCourseFull) {
@@ -280,9 +280,9 @@ const unvoiced = existsSync('scripts/voice/texts.json')
   ? read('scripts/voice/texts.json').filter((entry) => !(entry.key in clips))
   : []
 
-if (device.size) {
+if (missing.size) {
   console.error(
-    `Galat: ${device.size} teks yang diputar jatuh ke suara perangkat (${[...device]
+    `Galat: ${missing.size} teks yang diputar tidak punya rekaman (${[...missing]
       .slice(0, 5)
       .map(([text, from]) => `${from} ${text}`)
       .join(

@@ -139,7 +139,7 @@ function playOnce(
   const startPlayback = () => {
     if (settled || started) return
     waitingForRetry = false
-    if (!step.text.trim() || !audioService.supported) {
+    if (!step.text.trim()) {
       finish()
       return
     }
@@ -149,7 +149,7 @@ function playOnce(
     onBlockedChange(false, null)
     startTimer = window.setTimeout(() => {
       if (settled || started || waitingForRetry) return
-      if (!audioService.supported || retried) {
+      if (retried) {
         timeoutFinish()
         return
       }

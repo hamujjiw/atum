@@ -50,9 +50,6 @@ export type RomajiAid = 'always' | 'never'
 type LegacyAid = RomajiAid | 'auto' | boolean
 export type ThemeMode = 'system' | 'light' | 'dark'
 
-/** Sumber suara bahasa Jepang: rekaman atum (Azure, bawaan) atau suara bawaan perangkat. */
-export type VoiceSource = 'device' | 'recorded'
-
 export interface Settings {
   /** Jadwal ajakan Feed Atum, tersinkron bersama pengaturan. Bukan bukti pembayaran. */
   feedPrompt?: FeedPromptState
@@ -62,8 +59,6 @@ export interface Settings {
   /** Pemberitahuan bahwa romaji berhenti di kalimat (setelah kana tamat) sudah ditampilkan. */
   romajiNotice?: boolean
   theme?: ThemeMode
-  /** Bawaan: suara perangkat, rekaman hanya dipakai kalau perangkat tidak punya suara Jepang. */
-  voice?: VoiceSource
   autoAudio: boolean
   sfx: boolean
   haptics: boolean
@@ -531,19 +526,14 @@ export interface ProgressService {
 export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo' | 'tap'
 
 export interface AudioService {
-  readonly supported: boolean
   /** Getaran hanya tersedia di browser yang mendukung Vibration API (Android, bukan iPhone). */
   readonly hapticsSupported: boolean
   /** Nama suara rekaman, misalnya "Azure:ja-JP-NanamiNeural". Null kalau belum ada rekaman. */
   readonly voiceCredit: string | null
   /** Huruf ini punya klip sendiri (diputar dengan `speaker: 'kana'`). */
   hasLetter(kana: string): boolean
-  /** Teks ini bisa dibacakan dengan baik: lewat suara perangkat yang dipilih atau rekaman. */
+  /** Teks ini punya rekaman. */
   hasVoice(text: string): boolean
-  /** Nama suara Jepang perangkat yang layak dipakai, atau null kalau tidak ada. */
-  deviceVoiceName(): string | null
-  /** Daftar suara perangkat dimuat belakangan oleh browser; dipanggil setiap daftarnya berubah. */
-  onVoicesChange(listener: () => void): () => void
   /** Mulai mengunduh rekaman untuk teks-teks ini (misalnya semua teks di satu sesi atau kata yang tampil), sesuai urutannya. */
   preload(
     texts: Iterable<string | { text: string; slow?: boolean; speaker?: VoiceSpeaker }>,

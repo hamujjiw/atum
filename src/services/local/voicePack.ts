@@ -13,7 +13,7 @@ interface VoiceIndex {
   clips: Record<string, [number, number, number]>
 }
 
-// Paket suara bersifat opsional: kalau belum dibuat, semua suara memakai mesin suara perangkat. Indeksnya dipecah
+// Paket suara bersifat opsional: kalau belum dibuat, tidak ada suara. Indeksnya dipecah
 // saat build/dev menjadi modul virtual per ember (`virtual:atum-voice-index/*`, tanpa daftar `paused`), masing-masing
 // membawa URL paket `voice-*.bin` miliknya sendiri, sehingga layar pertama tidak membundel ratusan URL paket maupun
 // indeks utuh. Rute sesi menunggu ember yang dibutuhkan lewat `voiceGate` di router.
@@ -129,7 +129,7 @@ export function ensureVoiceBuckets(buckets: readonly VoiceBucket[]): Promise<voi
           mergeBucket(bucket, mod)
         })
         .catch(() => {
-          // Tanpa indeks semua suara memakai mesin suara perangkat; coba ulang saat diminta lagi.
+          // Tanpa indeks tidak ada suara; coba ulang saat diminta lagi.
           // Bila SW belum aktif dan deploy baru membalas fallback HTML, jadwalkan muat ulang tertunda di luar sesi aktif.
           const url = VOICE_BUCKET_URLS?.[bucket]
           if (import.meta.env.PROD && url && navigator.onLine !== false) {

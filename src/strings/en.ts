@@ -2042,9 +2042,6 @@ export const t: Strings = {
     appearance: 'Appearance',
     theme: 'Dark mode',
     themeModes: { system: 'Match phone', light: 'Light', dark: 'Dark' },
-    voice: 'Voice',
-    voiceNoDevice: 'Uses atum recorded voice.',
-    voiceModes: { recorded: 'Recorded', device: 'Device' },
     autoAudio: 'Autoplay audio',
     sfx: 'Sound effects',
     music: 'Background music',
@@ -2380,12 +2377,6 @@ export const t: Strings = {
         'Recordings were made from atum’s text with this service, then trimmed and leveled to the same loudness.',
       links: ['azureSpeech', 'azureTerms'],
     },
-    voiceDevice: {
-      title: 'Backup voice',
-      use: 'Reads text that has no recording yet, or all text if you pick the Device voice in Settings.',
-      by: 'Your device’s or browser’s built-in text to speech',
-      license: 'Not included in atum, played directly by your device.',
-    },
     links: {
       kanjivg: 'KanjiVG website',
       ccBySa: 'CC BY-SA 3.0 license',
@@ -2425,7 +2416,7 @@ export const t: Strings = {
       },
       {
         title: 'Voice',
-        body: 'Japanese recordings are prepared in advance with Azure AI Speech, not from users’ voices. atum does not record your microphone. When you choose Device voice or a recording is unavailable, the browser’s speech engine reads the text and may use its provider’s servers.',
+        body: 'Japanese recordings are prepared in advance with Azure AI Speech, not from users’ voices. atum does not record your microphone.',
       },
       {
         title: 'Ads and analytics',

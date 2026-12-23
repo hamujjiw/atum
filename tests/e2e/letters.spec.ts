@@ -109,29 +109,20 @@ for (const [width, height] of [
   })
 }
 
-/** Ucapan terakhir yang dikirim ke speechSynthesis; klip rekaman dimatikan supaya semua suara lewat sini. */
+/** Mencatat tiap klip rekaman yang mulai diputar, dan panggilan ke suara bawaan browser (harus selalu nol). */
 async function recordSpeech(page: Page) {
   await page.addInitScript(() => {
-    const spoken: string[] = []
-    ;(window as unknown as { spoken: string[] }).spoken = spoken
-    const synth = window.speechSynthesis as SpeechSynthesis | undefined
-    if (synth) {
-      let token = 0
-      synth.cancel = () => {
-        token += 1
-      }
-      synth.speak = (utterance: SpeechSynthesisUtterance) => {
-        const my = token
-        spoken.push(utterance.text)
-        window.setTimeout(() => {
-          if (my === token) utterance.onstart?.(new Event('start') as SpeechSynthesisEvent)
-        }, 10)
-        window.setTimeout(() => {
-          if (my === token) utterance.onend?.(new Event('end') as SpeechSynthesisEvent)
-        }, 60)
-      }
+    const log = { clips: 0, browser: 0 }
+    ;(window as unknown as { heard: typeof log }).heard = log
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if ((this.buffer?.length ?? 0) > 1) log.clips += 1
+      return start.apply(this, args)
     }
-    delete (window as { AudioContext?: unknown }).AudioContext
+    if ('speechSynthesis' in window)
+      window.speechSynthesis.speak = () => {
+        log.browser += 1
+      }
   })
 }
 
@@ -279,20 +270,22 @@ test('surat: diputar otomatis saat dibuka dan tombol Dengarkan dapat menghentika
   await expect(stop).toHaveAttribute('aria-pressed', 'true')
   // Satu kalimat disorot; kalimat bisa terdiri dari beberapa potongan kata.
   await expect(dialog.locator('[class*="heard"]').first()).toBeVisible()
-  const spoken = () => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken)
-  await expect.poll(async () => (await spoken()).length).toBeGreaterThanOrEqual(1)
+  const heard = () =>
+    page.evaluate(() => (window as unknown as { heard: { clips: number; browser: number } }).heard)
+  await expect.poll(async () => (await heard()).clips).toBeGreaterThanOrEqual(1)
   // Kalimat berikutnya menyusul dengan sendirinya.
   await expect
-    .poll(async () => (await spoken()).length, { timeout: 6000 })
+    .poll(async () => (await heard()).clips, { timeout: 15_000 })
     .toBeGreaterThanOrEqual(2)
 
   await stop.click()
   const listen = dialog.getByRole('button', { name: 'Dengarkan surat' })
   await expect(listen).toHaveAttribute('aria-pressed', 'false')
   await expect(dialog.locator('[class*="heard"]')).toHaveCount(0)
-  const count = (await spoken()).length
+  const count = (await heard()).clips
   await page.waitForTimeout(2200)
-  expect((await spoken()).length).toBe(count)
+  expect((await heard()).clips).toBe(count)
+  expect((await heard()).browser).toBe(0)
 
   // Mengetuk lagi memulai pemutaran ulang.
   await listen.click()

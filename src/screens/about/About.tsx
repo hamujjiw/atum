@@ -210,12 +210,7 @@ export function About() {
 /** Semua karya yang dipakai beserta pembuat, lisensi, dan perubahannya. */
 export function AboutSources() {
   const fields = t.about.fields
-  // Rekaman Azure jadi suara utama; suara perangkat hanya cadangan.
-  const sources = [
-    ...t.about.sources,
-    ...(audioService.voiceCredit ? [t.about.voicePack] : []),
-    t.about.voiceDevice,
-  ]
+  const sources = [...t.about.sources, ...(audioService.voiceCredit ? [t.about.voicePack] : [])]
   return (
     <AboutLayout title={t.about.sourcesTitle}>
       <p className={styles.lead}>{t.about.sourcesIntro}</p>

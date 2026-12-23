@@ -60,7 +60,7 @@ export function encode(samples) {
 
 /**
  * Menyusun paket dari klip di cache. `clipHash(entry)` menunjuk berkas `${hash}.mp3` (dan `${hash}.json` berisi
- * status pemeriksaan kalau ada). Teks yang klipnya tidak ada tetap tanpa klip dan dibacakan suara perangkat.
+ * status pemeriksaan kalau ada). Teks yang klipnya tidak ada tidak berbunyi.
  */
 export function writePacks(texts, clipHash, speaker) {
   mkdirSync(OUT, { recursive: true })
