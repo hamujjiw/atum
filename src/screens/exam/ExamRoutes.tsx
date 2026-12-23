@@ -163,13 +163,6 @@ export function JftSampleRoute() {
  * tanpa lulus atau gagal dan tanpa tiruan nilai resmi. Belum dijual, jadi hanya untuk admin.
  */
 export function JftSimulationRoute() {
-  const admin = useAdmin()
-  if (useAdminPending(!admin)) return <BootSplash overlay />
-  if (!admin) return <Navigate to="/ulangan" replace />
-  return <JftSimulationLoader />
-}
-
-function JftSimulationLoader() {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const content = useAsync(() => contentService.getJftSimulation(), [])

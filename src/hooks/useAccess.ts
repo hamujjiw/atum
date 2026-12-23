@@ -39,6 +39,8 @@ export function usePaidLock() {
     const check: AccessCheck = { access, progress, now, admin }
     return {
       access,
+      /** Kunci belum berlaku: materi paket masih gratis dan diberi catatan halus. */
+      preview: access?.lockAt == null || now < access.lockAt,
       canOpen: (pawId: string) => canOpenPaw(pawId, check),
       canOpenPath: (pathname: string) => canOpenPath(course, pathname, check),
     }

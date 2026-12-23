@@ -1387,6 +1387,10 @@ export const t = {
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',
     jftTitle: 'JFT-Basic',
+    previewNote: {
+      jft: 'Lagi gratis, yuk cobain!\nNanti simulasinya masuk Atum Pass.',
+      latsol: (level: string) => `${level} lagi gratis, yuk cobain!\nNanti masuk Atum Pass.`,
+    },
     jftSim: {
       title: 'Simulasi JFT-Basic',
       result: 'Hasil simulasi JFT-Basic',

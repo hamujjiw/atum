@@ -1360,6 +1360,10 @@ export const t: Strings = {
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',
     jftTitle: 'JFT-Basic',
+    previewNote: {
+      jft: 'Free for now, try it out!\nThe mock test joins Atum Pass later.',
+      latsol: (level: string) => `${level} is free for now, try it out!\nLater it joins Atum Pass.`,
+    },
     jftSim: {
       title: 'JFT-Basic mock test',
       result: 'JFT-Basic mock test result',

@@ -203,7 +203,8 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
     '/ujian/latihan/%202001',
   ]
   const n3 = ['/kata/n3', '/Kata/N3/tema', '/latihan-kata/n3', '/latihan-kata/n3/tema']
-  for (const path of [...hiroshima, ...n3]) {
+  const jft = ['/ujian/simulasi-jft', '/Ujian/Simulasi-JFT/']
+  for (const path of [...hiroshima, ...n3, ...jft]) {
     expect(isPaidPath(course, path), path).toBe(true)
     expect(open(path, null), path).toBe(true)
     expect(open(path, rights({ lockAt: null })), path).toBe(true)
@@ -219,6 +220,7 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
     '/kata',
     '/latihan-kata',
     '/ulangan/sesi',
+    '/ujian/contoh-jft',
   ]) {
     expect(isPaidPath(course, path), path).toBe(false)
     expect(open(path, rights()), path).toBe(true)
