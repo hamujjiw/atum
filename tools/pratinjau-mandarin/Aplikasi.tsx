@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+  createContext,
+  useContext,
+} from 'react'
 import {
   BottomSheet,
   Button,
@@ -232,12 +240,24 @@ function Pilih({
           ))}
         </div>
       </div>
-      <div className={cx(player.foot, selesai && g.held)}>
+      <Dok selesai={selesai}>
         <Button block disabled={pilih === null} onClick={() => onNilai(pilih === 0)}>
           Periksa
         </Button>
-      </div>
+      </Dok>
     </>
+  )
+}
+
+/** Lembar umpan balik soal yang sedang tampil, dipasang di sel yang sama dengan tombol Periksa seperti di aplikasi. */
+const Lembar = createContext<ReactNode>(null)
+
+function Dok({ selesai, children }: { selesai?: boolean; children?: ReactNode }) {
+  return (
+    <div className={player.dock}>
+      {children && <div className={cx(player.foot, selesai && g.held)}>{children}</div>}
+      {useContext(Lembar)}
+    </div>
   )
 }
 
@@ -279,11 +299,11 @@ function PilihNada({
           ))}
         </div>
       </div>
-      <div className={cx(player.foot, selesai && g.held)}>
+      <Dok selesai={selesai}>
         <Button block disabled={pilih === null} onClick={() => onNilai(pilih === n)}>
           Periksa
         </Button>
-      </div>
+      </Dok>
     </>
   )
 }
@@ -328,7 +348,7 @@ function Susun({
           ))}
         </div>
       </div>
-      <div className={cx(player.foot, selesai && g.held)}>
+      <Dok selesai={selesai}>
         <Button
           block
           disabled={isi.length === 0}
@@ -336,7 +356,7 @@ function Susun({
         >
           Periksa
         </Button>
-      </div>
+      </Dok>
     </>
   )
 }
@@ -345,36 +365,39 @@ function Tulis({ h, pandu, onNilai }: SoalProps & { h: string; pandu: boolean })
   const [demo, setDemo] = useState(pandu ? 1 : 0)
   const { arti } = HANZI[h]!
   return (
-    <div className={cx(player.body, g.room)}>
-      <h1 className={exercise.title}>
-        {pandu ? 'Tulis hanzinya' : `Tulis “${arti}” dari ingatan`}
-      </h1>
-      <div className={exercise.traceHead}>
-        {pandu && (
-          <Zh size="lg" pinyin="tidak">
-            {h}
-          </Zh>
-        )}
-        {pandu && <span className={exercise.traceLabel}>{arti}</span>}
-        {pandu && (
-          <IconButton
-            icon="eye"
-            label="Lihat contoh goresan"
-            onClick={() => setDemo((d) => d + 1)}
-          />
-        )}
+    <>
+      <div className={cx(player.body, g.room)}>
+        <h1 className={exercise.title}>
+          {pandu ? 'Tulis hanzinya' : `Tulis “${arti}” dari ingatan`}
+        </h1>
+        <div className={exercise.traceHead}>
+          {pandu && (
+            <Zh size="lg" pinyin="tidak">
+              {h}
+            </Zh>
+          )}
+          {pandu && <span className={exercise.traceLabel}>{arti}</span>}
+          {pandu && (
+            <IconButton
+              icon="eye"
+              label="Lihat contoh goresan"
+              onClick={() => setDemo((d) => d + 1)}
+            />
+          )}
+        </div>
+        <Tracer
+          kana={h}
+          paths={goresan[h]!}
+          viewBox={KOTAK}
+          guided={pandu}
+          startHint={!pandu}
+          demo={demo}
+          onDemoEnd={() => setDemo(0)}
+          onDone={(salah) => onNilai(pandu || !salah)}
+        />
       </div>
-      <Tracer
-        kana={h}
-        paths={goresan[h]!}
-        viewBox={KOTAK}
-        guided={pandu}
-        startHint={!pandu}
-        demo={demo}
-        onDemoEnd={() => setDemo(0)}
-        onDone={(salah) => onNilai(pandu || !salah)}
-      />
-    </div>
+      <Dok />
+    </>
   )
 }
 
@@ -716,16 +739,27 @@ function Pemutar({
         </div>
         <span className={player.topLabel}>{kini.ulang ? 'Ulang lagi' : sesi.jenis}</span>
       </div>
-      <Layar key={i} langkah={kini.l} selesai={hasil !== null} onNilai={nilai} onLanjut={lanjut} />
-      {hasil !== null && (
-        <FeedbackPanel
-          correct={hasil}
-          title={hasil ? 'Benar!' : kini.l.k === 'tulis' ? 'Kita ulang nanti' : 'Belum tepat'}
-          detail={penjelasan(kini.l)}
-          actionLabel="Lanjut"
-          onContinue={lanjut}
+      <Lembar
+        value={
+          hasil !== null && (
+            <FeedbackPanel
+              correct={hasil}
+              title={hasil ? 'Benar!' : kini.l.k === 'tulis' ? 'Kita ulang nanti' : 'Belum tepat'}
+              detail={penjelasan(kini.l)}
+              actionLabel="Lanjut"
+              onContinue={lanjut}
+            />
+          )
+        }
+      >
+        <Layar
+          key={i}
+          langkah={kini.l}
+          selesai={hasil !== null}
+          onNilai={nilai}
+          onLanjut={lanjut}
         />
-      )}
+      </Lembar>
     </main>
   )
 }
