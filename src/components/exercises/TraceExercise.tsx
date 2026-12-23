@@ -52,7 +52,16 @@ interface TracerProps {
   onDone: (hadMistake: boolean, orderSlip: boolean) => void
 }
 
-export function Tracer({ kana, paths, viewBox, guided, startHint, demo, onDemoEnd, onDone }: TracerProps) {
+export function Tracer({
+  kana,
+  paths,
+  viewBox,
+  guided,
+  startHint,
+  demo,
+  onDemoEnd,
+  onDone,
+}: TracerProps) {
   const svg = useRef<SVGSVGElement>(null)
   const refs = useRef<(SVGPathElement | null)[]>([])
   const [done, setDone] = useState(0)
