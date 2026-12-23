@@ -165,19 +165,26 @@ export function TypeExercise({
           ? t.questions.L07Kana
           : t.questions.L07
 
+  const hasHint = Boolean(
+    question.prompt.hint || question.prompt.startsWith || question.prompt.polite,
+  )
+
   return (
     <>
       {question.speakerLine ? (
         <Utterance title={title} text={question.speakerLine} />
-      ) : question.prompt.hint || question.prompt.startsWith ? (
+      ) : hasHint ? (
         <div className={styles.headText}>
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.muted} id={`${id}-hint`}>
-            {question.prompt.hint ?? (
-              <>
-                {t.questions.L07StartsWith} <Jp>{`${question.prompt.startsWith}…`}</Jp>
-              </>
-            )}
+            {question.prompt.hint ??
+              (question.prompt.startsWith ? (
+                <>
+                  {t.questions.L07StartsWith} <Jp>{`${question.prompt.startsWith}…`}</Jp>
+                </>
+              ) : (
+                t.questions.L07Polite
+              ))}
           </p>
         </div>
       ) : (
@@ -218,11 +225,7 @@ export function TypeExercise({
               className={styles.typeInput}
               lang="ja"
               aria-label={question.instruction}
-              aria-describedby={
-                (question.prompt.hint || question.prompt.startsWith) && !question.speakerLine
-                  ? `${id}-hint`
-                  : undefined
-              }
+              aria-describedby={hasHint && !question.speakerLine ? `${id}-hint` : undefined}
               value={value}
               placeholder={t.questions.typePlaceholder}
               autoComplete="off"

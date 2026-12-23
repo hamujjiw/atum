@@ -113,6 +113,11 @@ function distinguishingStart(item: Item, sameMeaning: readonly Item[]): string |
   return undefined
 }
 
+/** Kata berbentuk sopan yang artinya tidak menyebut sopan: bentuk santainya sama artinya, jadi perlu petunjuk. */
+const needsPoliteHint = (item: Item) =>
+  /.{2}(?:ます|ました|ません|です|でした)$/.test(readingOf(item)) &&
+  !/sopan|hormat|rendah hati|polite|honorific|humble/i.test(item.meaning ?? '')
+
 /** Bentuk soal kata sesuai levelnya: makin hafal, makin banyak bentuk yang menuntut mengingat sendiri. */
 function wordFormat(
   item: Item,
@@ -325,7 +330,11 @@ export function buildReviewQuestions(
         {
           id: qid,
           type: 'L07',
-          prompt: startsWith ? { id: meaning, startsWith } : { id: meaning },
+          prompt: {
+            id: meaning,
+            ...(startsWith && { startsWith }),
+            ...(needsPoliteHint(item) && { polite: true }),
+          },
           // Kata berkanji diketik dengan bacaannya, sambil tetap menerima bentuk kanji dan kana setara.
           accept,
           scriptInsensitive: true,

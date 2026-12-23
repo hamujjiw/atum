@@ -17,6 +17,7 @@ import { checkG45, loadKanaOf } from './check-g45.mjs'
 import { checkLatsol } from './check-latsol.mjs'
 import { checkKotobaN3 } from './check-kotoba-n3.mjs'
 import { checkPractice, loadPractice } from './check-practice.mjs'
+import { checkReadings } from './check-readings.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -835,6 +836,15 @@ const blueprint = checkCities()
   for (const f of found.problems) problems.push(`G47 bacaan potongan: ${f}`)
   console.log(
     `Pemeriksaan G47 bacaan potongan: ${found.checked} soal berkanji di sekitar rumpang, ${found.problems.length} bacaan salah.`,
+  )
+}
+
+// Bacaan kanji di semua teks (kana, furigana, dan suara) sudah dicocokkan dengan kamus lewat tools/voice/bacaan.py.
+{
+  const found = await checkReadings()
+  problems.push(...found.problems)
+  console.log(
+    `Pemeriksaan bacaan: ${found.checked} teks berkanji, ${found.problems.length} belum dicocokkan.`,
   )
 }
 
