@@ -125,6 +125,12 @@ const routes: RouteObject[] = [
             }),
           },
           { path: 'buku-paw', element: <BukuPawScreen /> },
+          {
+            path: 'buku-jft',
+            lazy: async () => ({
+              Component: (await import('@/screens/buku/BukuJftScreen')).BukuJftScreen,
+            }),
+          },
         ],
         CORE_VOICE_BUCKETS,
       ),
@@ -133,7 +139,7 @@ const routes: RouteObject[] = [
           {
             path: 'dengar/:pawId',
             lazy: async () => ({
-              Component: (await import('@/screens/buku/ListenBookScreen')).ListenBookScreen,
+              Component: (await import('@/screens/buku/ListenRoute')).ListenRoute,
             }),
           },
         ],

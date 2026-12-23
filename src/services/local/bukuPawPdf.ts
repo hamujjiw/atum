@@ -1,4 +1,3 @@
-import { bukuPawUrl } from '@/domain/bukuPaw'
 import { isNativeApp, remoteAssetUrl } from '../platform'
 
 /**
@@ -47,24 +46,25 @@ export async function stampBukuPawPdf(
 }
 
 /**
- * Mengambil PDF statis Buku Paw dari asal aplikasi, menempel watermark di browser tanpa mengirim data ke server,
+ * Mengambil PDF statis (Buku Paw atau Buku JFT) dari asal aplikasi, menempel watermark di browser tanpa mengirim data ke server,
  * lalu memicu unduhan berkas PDF.
  */
-export async function downloadBukuPawPdf(pawId: string, watermark: string): Promise<void> {
-  const assetUrl = remoteAssetUrl(bukuPawUrl(pawId))
+export async function downloadBukuPdf(url: string, watermark: string): Promise<void> {
+  const name = url.slice(url.lastIndexOf('/') + 1)
+  const assetUrl = remoteAssetUrl(url)
   let raw: Uint8Array
   if (import.meta.env.MODE === 'mobile' && isNativeApp() && /^https?:\/\//i.test(assetUrl)) {
     const { nativeFetchBytes } = await import('../native/http')
     const response = await nativeFetchBytes(assetUrl)
-    if (!response.ok) throw new Error(`Gagal memuat ${pawId} (${response.status})`)
+    if (!response.ok) throw new Error(`Gagal memuat ${name} (${response.status})`)
     raw = new Uint8Array(await response.arrayBuffer())
   } else {
     const response = await fetch(assetUrl)
-    if (!response.ok) throw new Error(`Gagal memuat ${pawId} (${response.status})`)
+    if (!response.ok) throw new Error(`Gagal memuat ${name} (${response.status})`)
     raw = new Uint8Array(await response.arrayBuffer())
   }
   const stamped = await stampBukuPawPdf(raw, watermark)
-  const fileName = `atum-${pawId}.pdf`
+  const fileName = `atum-${name}`
   if (import.meta.env.MODE === 'mobile' && isNativeApp()) {
     const { saveNativePdf } = await import('../native/files')
     await saveNativePdf(fileName, stamped)
@@ -73,15 +73,15 @@ export async function downloadBukuPawPdf(pawId: string, watermark: string): Prom
   const copy = new Uint8Array(stamped.byteLength)
   copy.set(stamped)
   const blob = new Blob([copy], { type: 'application/pdf' })
-  const url = URL.createObjectURL(blob)
+  const objectUrl = URL.createObjectURL(blob)
   try {
     const link = document.createElement('a')
-    link.href = url
+    link.href = objectUrl
     link.download = fileName
     document.body.appendChild(link)
     link.click()
     link.remove()
   } finally {
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
   }
 }

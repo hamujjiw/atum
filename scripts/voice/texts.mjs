@@ -132,6 +132,7 @@ const BUCKET_RANK = {
   exams: 11,
   simulasi: 12,
   latsol: 13,
+  jft: 14,
 }
 const earlierPack = (a, b) => {
   const rankA = BUCKET_RANK[classifyVoicePack(a)] ?? 99
@@ -541,6 +542,22 @@ for (const entry of read('src/domain/bukuPawManifest.json')) {
       [false, true].forEach((slow) => add(example.jp, slow, pack, true, city))
   for (const line of entry.dialog?.lines ?? [])
     [false, true].forEach((slow) => add(line.jp, slow, pack, true, city))
+}
+// Buku JFT (/dengar/jft-NN, paket 67 sampai 82): kata, contoh, dan ungkapan biasa dan pelan. Percakapan dan soal
+// mendengar memakai suara kucingnya; versi pelan percakapan memakai suara soal pelajaran.
+const JFT_BOOK_PACK = 66
+for (const book of read('src/domain/bukuJftManifest.json')) {
+  const pack = JFT_BOOK_PACK + book.number
+  const line = ({ kana }) => [false, true].forEach((slow) => add(kana, slow, pack))
+  for (const word of book.groups.flatMap((group) => group.words)) [word, word.example].forEach(line)
+  book.phrases.forEach(line)
+  for (const { who, kana } of book.dialog) {
+    addSpoken(kana, who, pack)
+    add(kana, true, pack)
+  }
+  for (const { who, kana } of book.listening.flatMap((question) => question.lines))
+    if (who === 'guide') add(kana, false, pack)
+    else addSpoken(kana, who, pack)
 }
 // Paket Kotoba N3 tematik (paket 350..399, ember 'kotoba-n3'): setiap kata dan contoh kalimat, biasa dan pelan.
 const KOTOBA_N3_PACK = 350

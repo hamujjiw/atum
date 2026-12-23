@@ -419,20 +419,20 @@ def build(bab):
 
 
 def manifest(bab):
-    """Isi halaman dengar /dengar/jft-NN."""
+    """Isi halaman dengar /dengar/jft-NN. `jp` membawa penanda furigana, `kana` teks rekamannya."""
+    def line(jp, id_, en):
+        return {'jp': jp, 'kana': kana(jp), 'id': id_, 'en': en}
+
     return {
         'id': bab.id,
         'number': bab.nomor,
         'title': jft.dua(bab.judul, bab.judul_en),
         'groups': [{'title': day.judul,
-                    'words': [{'jp': plain(w.word), 'kana': w.kana, 'id': w.id, 'en': w.en,
-                               'example': {'jp': plain(w.contoh), 'kana': kana(w.contoh), 'id': w.contoh_id,
-                                           'en': w.contoh_en}} for w in day.kata]} for day in bab.hari],
-        'phrases': [{'jp': plain(u.jp), 'kana': kana(u.jp), 'id': u.id, 'en': u.en} for u in bab.ungkapan],
-        'dialog': {'title': bab.dialog['judul'],
-                   'lines': [{'who': who, 'jp': plain(line), 'kana': kana(line), 'id': id_, 'en': en}
-                             for who, line, id_, en in bab.dialog['baris']]},
+                    'words': [{**line(w.word, w.id, w.en), 'example': line(w.contoh, w.contoh_id, w.contoh_en)}
+                              for w in day.kata]} for day in bab.hari],
+        'phrases': [line(u.jp, u.id, u.en) for u in bab.ungkapan],
+        'dialog': [{'who': who, **line(jp, id_, en)} for who, jp, id_, en in bab.dialog['baris']],
         'listening': [{'number': number, 'ask': q['ask']['id'],
-                       'lines': [{'who': who, 'kana': line} for who, line in q['audio']]}
+                       'lines': [{'who': who, 'kana': jp} for who, jp in q['audio']]}
                       for number, q in enumerate(bab.soal, 1) if q['audio']],
     }

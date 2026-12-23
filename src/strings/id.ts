@@ -1388,7 +1388,7 @@ export const t = {
     jlptLevelLabel: 'Level JLPT',
     jftTitle: 'JFT-Basic',
     previewNote: {
-      jft: 'Lagi gratis, yuk cobain!\nNanti simulasinya masuk Atum Pass.',
+      jft: 'Lagi gratis, yuk cobain!\nNanti masuk Atum Pass.',
       latsol: (level: string) => `${level} lagi gratis, yuk cobain!\nNanti masuk Atum Pass.`,
     },
     jftSim: {
@@ -1627,6 +1627,26 @@ export const t = {
     bodyAll: 'Mantap! Semuanya sudah tercatat di peta.',
     bodySome: 'Yang lolos sudah tercatat di peta. Sisanya bisa dites lagi besok.',
     bodyNone: 'Buka Paw-nya dulu buat mengulang, lalu tes lagi besok.',
+  },
+
+  bukuJft: {
+    title: 'Buku JFT',
+    lead: '16 situasi, dari kerja sampai darurat.',
+    parts: { work: 'Di tempat kerja', out: 'Urusan di luar', daily: 'Sehari-hari' },
+    chapter: (n: number, title: string) => `${n}. ${title}`,
+    guestTitle: 'Masuk untuk mengunduh Buku JFT',
+    preview: 'Lagi gratis, yuk cobain!\nNanti bab 2 sampai 16 masuk Atum Pass.',
+    openLocked: (n: number) => `Buka bab ${n}`,
+    listenTitle: (n: number) => `Audio Buku JFT bab ${n}`,
+    listenIntro: 'Ketuk tombol suara buat mendengar kata, percakapan, dan soalnya.',
+    phrases: 'Ungkapan',
+    exam: 'Soal mendengar',
+    examHint: 'Dengarkan paling banyak dua kali, lalu jawab di bukumu.',
+    question: (n: number) => `Soal ${n}`,
+    playDialog: 'Putar percakapan',
+    playQuestion: (n: number) => `Putar soal ${n}`,
+    stop: 'Berhenti',
+    allBooks: 'Lihat semua Buku JFT',
   },
 
   bukuPaw: {

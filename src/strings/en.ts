@@ -1357,7 +1357,7 @@ export const t: Strings = {
     jlptLevelLabel: 'JLPT level',
     jftTitle: 'JFT-Basic',
     previewNote: {
-      jft: 'Free for now, try it out!\nThe mock test joins Atum Pass later.',
+      jft: 'Free for now, try it out!\nLater it joins Atum Pass.',
       latsol: (level: string) => `${level} is free for now, try it out!\nLater it joins Atum Pass.`,
     },
     jftSim: {
@@ -1595,6 +1595,26 @@ export const t: Strings = {
     bodyAll: 'Nice! They are all on your map now.',
     bodySome: 'The ones you passed are on your map. Try the rest again tomorrow.',
     bodyNone: 'Open the Paws to review first, then test again tomorrow.',
+  },
+
+  bukuJft: {
+    title: 'JFT Books',
+    lead: '16 situations, from work to emergencies. Written in Indonesian.',
+    parts: { work: 'At work', out: 'Out and about', daily: 'Everyday life' },
+    chapter: (n: number, title: string) => `${n}. ${title}`,
+    guestTitle: 'Sign in to download the JFT Books',
+    preview: 'Free for now, try it out!\nChapters 2 to 16 join Atum Pass later.',
+    openLocked: (n: number) => `Open chapter ${n}`,
+    listenTitle: (n: number) => `JFT Book audio, chapter ${n}`,
+    listenIntro: 'Tap a sound button to hear the words, the dialogue, and the questions.',
+    phrases: 'Phrases',
+    exam: 'Listening questions',
+    examHint: 'Listen twice at most, then answer in your book.',
+    question: (n: number) => `Question ${n}`,
+    playDialog: 'Play the dialogue',
+    playQuestion: (n: number) => `Play question ${n}`,
+    stop: 'Stop',
+    allBooks: 'See all JFT Books',
   },
 
   bukuPaw: {

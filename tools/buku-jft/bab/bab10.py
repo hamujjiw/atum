@@ -1,7 +1,7 @@
 from jftbuku import Bab, Hari, Kata, Teks, Ungkapan, soal
 
 BAB = Bab(
-    10, 'Pos, bank, dan toko serbaada', 'Post office, bank, and convenience store', 'Di luar: kirim barang, buka rekening, dan kirim uang',
+    10, 'Pos, bank, dan toko serbaada', 'Post office, bank, and konbini', 'Di luar: kirim barang, buka rekening, dan kirim uang',
     cando=[73, 74, 75, 76, 77, 78, 79],
     bisa=['mengirim surat dan paket', 'membuka rekening dan mengambil uang', 'membaca petunjuk di mesin bank'],
     paw=[5, 30, 58, 78],

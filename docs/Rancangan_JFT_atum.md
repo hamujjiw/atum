@@ -102,6 +102,18 @@ Yang masih kurang sebelum dijual:
 - Dua set lagi (total 144 soal), supaya percobaan kedua tidak mengulang soal yang sama.
 - Set pertama diperiksa penutur asli.
 
+## 5. Buku JFT (16 bab PDF)
+
+Enam belas bab, satu situasi tiap bab, supaya bahan JFT tidak menumpang di kurikulum JLPT (keputusan pemilik, 23 Desember 2026). Temanya dicocokkan dengan 381 situasi resmi JF Can-do untuk hidup di Jepang (Oktober 2023, 18 kelompok), lalu dibagi tiga: tempat kerja (bab 1 sampai 5), urusan di luar (6 sampai 12), dan sehari-hari (13 sampai 16).
+
+- Tiap bab delapan halaman: 12 kata baru dalam empat hari, ungkapan, percakapan, latihan, dua belas soal di empat bagian JFT, kunci, dan daftar Paw yang perlu diulang. Kata baru tidak pernah sama dengan kata Paw 1 sampai 96 atau bab sebelumnya. Kata lainnya hanya dari Paw 1 sampai 96, dan semua soalnya buatan atum.
+- Naskahnya di `tools/buku-jft/bab/`, diperiksa dan dirakit `tools/buku-jft/build.py`, dicetak `tools/buku-jft/render.mjs` ke `public/buku-jft/jft-NN.pdf`. Isi yang dibunyikan ditulis ke `src/domain/bukuJftManifest.json` (`--manifest`).
+- Daftarnya di `/buku-jft`, dibuka dari kartu JFT-Basic. Mengunduh perlu akun dan PDF ditandai namanya di browser, sama dengan Buku Paw.
+- Kode QR di buku membuka `/dengar/jft-NN`. Halaman itu berisi kata, ungkapan, percakapan yang bisa diputar berurutan, dan soal mendengar tanpa naskah (`#soal`).
+- Bab 1 gratis. Bab 2 sampai 16 mengikuti kunci paket (`jftMaterial` di `src/domain/access.ts`), dan sampai tanggal kunci terbuka untuk semua dengan catatan halus.
+- Suaranya di ember `jft` (paket 67 sampai 82).
+- Isinya berbahasa Indonesia. Terjemahan Inggris hanya ada di halaman dengar.
+
 ## Sumber
 
 1. Tentang JFT-Basic: <https://www.jpf.go.jp/jft-basic/about/index.html>, versi Indonesia <https://www.jpf.go.jp/jft-basic/id/about/index.html>

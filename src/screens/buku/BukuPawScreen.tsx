@@ -9,6 +9,7 @@ import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, IconButton } from '@/components/ui'
 import {
   bukuPawGroups,
+  bukuPawUrl,
   markBukuPawDownloaded,
   readDownloadedBukuPaws,
   watermarkText,
@@ -19,7 +20,7 @@ import { useAdmin, useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useOpenCities } from '@/hooks/useOpenCities'
 import { cx } from '@/lib/cx'
-import { downloadBukuPawPdf } from '@/services/local/bukuPawPdf'
+import { downloadBukuPdf } from '@/services/local/bukuPawPdf'
 import { reportService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
@@ -130,7 +131,7 @@ export function BukuPawScreen() {
     setError(null)
     try {
       const label = watermarkText(user?.displayName, user?.email)
-      await downloadBukuPawPdf(pawId, label)
+      await downloadBukuPdf(bukuPawUrl(pawId), label)
       setDownloaded(markBukuPawDownloaded(pawId))
       setFeedBanner((current) => (current === 'idle' ? 'open' : current))
       void reportService.recordBukuPawDownload(pawId)
