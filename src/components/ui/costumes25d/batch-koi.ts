@@ -117,15 +117,12 @@ const koinobori: Costume25DEntry = {
         .map((row) => {
           const y = f(191 + row * 18 + odd * 9 + lift)
           const low = f(209 + row * 18 + odd * 9 + lift)
-          return `<path d="M${sx + 40} ${y} H${sx + 9} C${sx - 5} ${y} ${sx - 5} ${low} ${sx + 9} ${low} H${sx + 40} Z" fill="${(row + col) % 3 === 0 ? '#b9e0f9' : row < 2 ? '#74b8ee' : '#5ba4e2'}" stroke="#2f69aa" stroke-width="2.2" ${RL}/>`
+          return `<path d="M${sx + 40} ${y} H${sx + 13} C${sx - 5} ${y} ${sx - 5} ${low} ${sx + 13} ${low} H${sx + 40} Z" fill="${(row + col) % 3 === 0 ? '#b9e0f9' : row < 2 ? '#74b8ee' : '#5ba4e2'}" stroke="#2f69aa" stroke-width="2.2" ${RL}/>`
         })
         .join('')
     }).join('')
     const blink = !calm && Math.sin(at * 0.9) > 0.985 ? 0.15 : 1
     const fin = `M176 252 C164 262 150 280 128 ${f(284 + wave(1, 3))} C134 272 136 262 146 250 Z`
-    // Kakinya menggantung di sisi koi dan berayun pelan.
-    const foot = (side: -1 | 1) =>
-      `<g transform="translate(${f(bx0 - kx + side * 21 * frontScaleX)} 206) rotate(${f(calm ? side * -4 : Math.sin(at * 2.4 + side) * 7)})"><path d="M-11 0 C-12 8 -11 13 -10.4 15 Q0 18 10.4 15 C11 13 12 8 11 0 Z" fill="#3b66b0" stroke="${INK}" stroke-width="2.8" ${RL}/><path d="M-11.4 14 C-13 27 -6 30 0 30 C6 30 13 27 11.4 14 Q0 18 -11.4 14 Z" fill="${ctx.palette.armColor ?? ctx.palette.fur}" stroke="${INK}" stroke-width="2.8" ${RL}/><path d="M-4 29 V25 M4 29 V25" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/></g>`
     const collarFront = `<g transform="translate(${f(kx)} 0)">
       <path d="${tail}" fill="url(#ko-blue)" stroke="${INK}" stroke-width="3.4" ${RL}/>
       <path d="M-16 ${f(226 + t2)} C-28 ${f(218 + t3)} -36 ${f(208 + t3)} -42 ${f(202 + t3)} M-16 ${f(236 + t2)} C-28 ${f(242 + t3)} -36 ${f(250 + t3)} -42 ${f(257 + t3)}" fill="none" stroke="#cfe9fb" stroke-width="2.8" stroke-linecap="round"/>
@@ -143,7 +140,6 @@ const koinobori: Costume25DEntry = {
       <ellipse cx="259.4" cy="234" rx="5.6" ry="27" fill="#e9776c" stroke="${INK}" stroke-width="2.4"/>
       <g transform="translate(231 226) scale(1 ${blink})"><circle r="14.6" fill="#ffffff" stroke="${INK}" stroke-width="3"/><circle cx="1.6" cy="0.6" r="8.6" fill="${INK}"/><circle cx="-1.6" cy="-3" r="3.2" fill="#ffffff"/><circle cx="4.6" cy="4" r="1.6" fill="#ffffff"/></g>
       <ellipse cx="226" cy="249" rx="7" ry="4" fill="#ff9a8c" opacity="0.75"/>
-      ${foot(-1)}${foot(1)}
       <path d="M${f(150 + s * 4)} 205 Q206 ${f(190 + drift(1, 2))} 254 201" fill="none" stroke="${INK}" stroke-width="5.6" stroke-linecap="round"/>
       <path d="M${f(150 + s * 4)} 205 Q206 ${f(190 + drift(1, 2))} 254 201" fill="none" stroke="#ffd873" stroke-width="2.6" stroke-linecap="round"/>
     </g>`

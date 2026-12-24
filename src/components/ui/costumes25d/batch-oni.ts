@@ -3,7 +3,7 @@ import type { Costume25DBatch, Costume25DEntry, Costume25DSleevePalette } from '
 
 /*
  * Oni Mungil: hoodie monster oni. Wajah kucing berada di dalam mulut oni kain (mata cemas, gigi, telinga samping,
- * tanduk besar); badannya hoodie bertali dengan saku depan penuh kacang dan celana motif macan.
+ * tanduk besar); badannya hoodie bertali dengan saku depan penuh kacang dan celana motif macan, ditemani oni kecil dari komiknya.
  */
 
 const TIGER = '#6b4032'
@@ -32,10 +32,11 @@ const DEFS = `
     <stop offset="0%" stop-color="#fff6d6" />
     <stop offset="100%" stop-color="#ffd67a" />
   </linearGradient>
-  <linearGradient id="oni-wood" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#ffe9c4" />
-    <stop offset="100%" stop-color="#e6b878" />
-  </linearGradient>
+  <radialGradient id="oni-kid" cx="40%" cy="26%" r="84%">
+    <stop offset="0%" stop-color="#ffb5a5" />
+    <stop offset="60%" stop-color="#fb937f" />
+    <stop offset="100%" stop-color="#ec7664" />
+  </radialGradient>
   <radialGradient id="oni-bean" cx="36%" cy="30%" r="72%">
     <stop offset="0%" stop-color="#fff3cf" />
     <stop offset="60%" stop-color="#f4cf87" />
@@ -46,6 +47,19 @@ const DEFS = `
 /** Kacang panggang (福豆) dengan garis belah di tengah. */
 const bean = (x: number, y: number, r: number, rot: number) =>
   `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})"><ellipse rx="${f(r)}" ry="${f(r * 0.84)}" fill="url(#oni-bean)" stroke="${INK}" stroke-width="1.8"/><path d="M${f(-r * 0.5)} ${f(r * 0.1)} Q0 ${f(r * 0.42)} ${f(r * 0.5)} ${f(r * 0.1)}" fill="none" stroke="#a86f2b" stroke-width="1.3" stroke-linecap="round"/></g>`
+
+/** Oni kecil dari komiknya, senang karena akhirnya punya kembaran; ia memeluk sebutir kacang. */
+const KID = `<g>
+    <path d="M-16 24 C-19 10 -14 2 0 2 C14 2 19 10 16 24 Q0 29 -16 24 Z" fill="url(#oni-kid)" stroke="${INK}" stroke-width="2.8" ${RL}/>
+    <path d="M-16.4 16 Q0 21 16.4 16 L16 24 Q0 29 -16 24 Z" fill="url(#oni-tiger)" stroke="${INK}" stroke-width="2.2" ${RL}/><path d="M-9 19 v5 M0 20.4 v5 M9 19 v5" stroke="${TIGER}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-14 -31 C-15 -40 -11 -46 -8 -49 C-5 -45 -3 -40 -4 -33 Z M14 -31 C15 -40 11 -46 8 -49 C5 -45 3 -40 4 -33 Z" fill="url(#oni-horn)" stroke="${INK}" stroke-width="2.4" ${RL}/>
+    <path d="M-22 -14 C-22 -28 -12 -35 0 -35 C12 -35 22 -28 22 -14 C22 0 12 6 0 6 C-12 6 -22 0 -22 -14 Z" fill="url(#oni-kid)" stroke="${INK}" stroke-width="3" ${RL}/>
+    <path d="M-14 -26 Q-9 -31 -3 -31.4" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <path d="M-12 -14 q3.6 -5 7.2 0 M4.8 -14 q3.6 -5 7.2 0" fill="none" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/><path d="M-5 -9 H5 Q4 -2 0 -2 Q-4 -2 -5 -9 Z" fill="#8f2f3a" stroke="${INK}" stroke-width="1.9" ${RL}/><path d="M-3.4 -8.4 l1.4 3 l1.4 -3 Z" fill="#fff"/>
+    <ellipse cx="-14" cy="-8" rx="3.6" ry="2.2" fill="#e8604e" opacity="0.6"/><ellipse cx="14" cy="-8" rx="3.6" ry="2.2" fill="#e8604e" opacity="0.6"/>
+    ${bean(0, 12, 7, 10)}
+    <ellipse cx="-7.6" cy="12" rx="4.6" ry="4" fill="url(#oni-kid)" stroke="${INK}" stroke-width="2.2"/><ellipse cx="7.6" cy="12" rx="4.6" ry="4" fill="url(#oni-kid)" stroke="${INK}" stroke-width="2.2"/>
+  </g>`
 
 const SLEEVE: Costume25DSleevePalette = {
   sleeve: '#f98974',
@@ -132,8 +146,8 @@ const oni: Costume25DEntry = {
     const bx = (u: number) => f(hx + u * headScaleX + s * 7)
     const by = (v: number) => f(hy + v + hatLagY * 0.14)
     // Bibir atas mulut oni: satu lengkung polos dengan deretan gigi di bawahnya.
-    const lip = `M${bx(-77)} ${by(-14)} C${bx(-66)} ${by(-36)} ${bx(-38)} ${by(-45)} ${bx(0)} ${by(-45)} C${bx(38)} ${by(-45)} ${bx(66)} ${by(-36)} ${bx(77)} ${by(-14)}`
-    const cap = `${lip} C${f(hx + rx - 4)} ${by(-54)} ${bx(50)} ${by(-top + 3)} ${f(hx)} ${by(-top + 3)} C${bx(-50)} ${by(-top + 3)} ${f(hx - rx + 4)} ${by(-54)} ${bx(-77)} ${by(-14)} Z`
+    const lip = `M${f(inX - inR)} ${f(hy + 4)} Q${f(inX - inR)} ${by(-6)} ${bx(-77)} ${by(-14)} C${bx(-66)} ${by(-36)} ${bx(-38)} ${by(-45)} ${bx(0)} ${by(-45)} C${bx(38)} ${by(-45)} ${bx(66)} ${by(-36)} ${bx(77)} ${by(-14)} Q${f(inX + inR)} ${by(-6)} ${f(inX + inR)} ${f(hy + 4)}`
+    const cap = `${lip} L${f(hx + rx - 4)} ${f(hy + 4)} C${f(hx + rx - 4)} ${by(-54)} ${bx(50)} ${by(-top + 3)} ${f(hx)} ${by(-top + 3)} C${bx(-50)} ${by(-top + 3)} ${f(hx - rx + 4)} ${by(-54)} ${f(hx - rx + 4)} ${f(hy + 4)} Z`
     const lipAt = (part: number) => {
       const u = Math.abs(part - 0.5) * 2
       const side = part < 0.5 ? -1 : 1
@@ -186,11 +200,11 @@ const oni: Costume25DEntry = {
       </g>`
 
     const hop = !calm && patActive ? Math.abs(Math.sin(patElapsed * 9)) * -9 : 0
-    const orbitFront = [
+    const flying = [
       [2, 74, 6.4, -20],
       [-12, 150, 5.2, 34],
       [236, 60, 5.4, 20],
-      [252, 128, 6.4, -30],
+      [250, 118, 6.4, -30],
     ]
       .map(([x, y, r, rot], i) =>
         bean(
@@ -201,6 +215,7 @@ const oni: Costume25DEntry = {
         ),
       )
       .join('')
+    const orbitFront = `${flying}<g transform="translate(${f(238 - s * 9)} ${f(210 + (calm ? 0 : -Math.abs(Math.sin(at * 2.1)) * 3) + hop * 1.4)}) rotate(6)">${KID}</g>`
 
     return {
       aura,
