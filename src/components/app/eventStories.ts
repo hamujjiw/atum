@@ -247,7 +247,7 @@ const setsubun = (): StoryPanel[] => [
         .slice(0, 3)
         .join('')}
       <path d="M166 176q5 6 0 12q-5 6 0 12M160 214q5 5 0 10q-5 5 0 10" fill="none" stroke="#fff6df" stroke-width="3" stroke-linecap="round"/>`,
-    front: `${sfx('ドキ', 118, 290, 19, -10)}${sfx('ドキ', 9, 178, 17, 12)}`,
+    front: `${sfx('ドキ', 9, 176, 17, 12)}${sfx('ドキ', 14, 246, 20, -10)}`,
     note: { x: 6, y: 297 },
   },
   {
