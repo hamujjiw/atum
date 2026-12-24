@@ -2906,6 +2906,7 @@ export const t: Strings = {
     gained: (gained: number, points: number, target: number) =>
       `+${gained} event stamp${gained === 1 ? '' : 's'} (${points}/${target})`,
     unlocked: (name: string) => `${name} set unlocked!`,
+    koban: (koban: number) => `Stamp card full, you got ${koban} koban!`,
   },
 
   costumeReward: {

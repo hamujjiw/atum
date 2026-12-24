@@ -478,14 +478,14 @@ test('koban: saldo dihitung dari koban lama, koban baru, bonus, dan yang dibelan
   expect(balance(emptyCloset())).toBe(0)
 })
 
-// Menambah set eksklusif event `santa` & `oshogatsu` (disetujui pemilik Des 2026); 34 set dijual (11.550 koban) tetap.
-test('katalog set: 38 set, tingkat, kota, dan harga', () => {
+// Tiap event bulanan menambah satu set eksklusif; 34 set dijual (11.550 koban) tetap.
+test('katalog set: 39 set, tingkat, kota, dan harga', () => {
   const ids = CATALOG.map((entry) => entry.id)
-  expect(ids).toHaveLength(38)
-  expect(new Set(ids).size).toBe(38)
+  expect(ids).toHaveLength(39)
+  expect(new Set(ids).size).toBe(39)
   expect([...ids].sort()).toEqual([...SETS].sort())
   for (const entry of CATALOG) expect(isSet(entry.id) && entry.available).toBe(true)
-  expect(availableIds()).toHaveLength(38)
+  expect(availableIds()).toHaveLength(39)
   expect(priceOf(catalogEntry('kerja')!)).toBe(150)
   expect(priceOf(catalogEntry('yatai')!)).toBe(150)
   expect(priceOf(catalogEntry('tsuyu')!)).toBe(150)

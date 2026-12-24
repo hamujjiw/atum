@@ -14,6 +14,7 @@ import { AdminGate } from './components/AdminGate'
 import { AdminLayout } from './components/AdminLayout'
 import { AnnouncementSection } from './sections/AnnouncementSection'
 import { BukuPawSection } from './sections/BukuPawSection'
+import { EventSection } from './sections/EventSection'
 import { HealthSection } from './sections/HealthSection'
 import { LatsolSection } from './sections/LatsolSection'
 import { LiveSection } from './sections/LiveSection'
@@ -100,6 +101,7 @@ export default function AdminDashboardApp() {
               { path: 'polling', element: <PollSection /> },
               { path: 'pengumuman', element: <AnnouncementSection /> },
               { path: 'live', element: <LiveSection /> },
+              { path: 'event', element: <EventSection /> },
               { path: 'paket', element: <PlanSection /> },
               { path: 'peringkat', element: <RankSection /> },
               { path: 'kesehatan', element: <HealthSection /> },

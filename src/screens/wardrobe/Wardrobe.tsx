@@ -24,6 +24,7 @@ import { eventProgress, isEventRewardSet, visibleEventSets } from '@/domain/seas
 import { useDailyCap } from '@/hooks/useAccess'
 import { useCloset, useKoban } from '@/hooks/useCloset'
 import { useCourseView } from '@/hooks/useCourseView'
+import { useEventPaused } from '@/hooks/useEventPaused'
 import { useEventSheet } from '@/hooks/useEventSheet'
 import { useCatLook, useCatName } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
@@ -160,9 +161,10 @@ export function Wardrobe() {
     cityId && cityNames[cityId] ? t.wardrobe.unlockInCity(cityNames[cityId]) : t.wardrobe.cityLocked
   const owned = closet.owned
   const eventCtx = useEventSheet()
+  const eventPaused = useEventPaused()
   const eventToday = eventCtx?.today ?? dateNow
-  const evProgress = eventCtx?.progress ?? eventProgress(closet, eventToday)
-  const evCopy = eventCopy(evProgress?.event.id)
+  const evProgress = eventCtx?.progress ?? eventProgress(closet, eventToday, eventPaused)
+  const evCopy = eventCopy(evProgress?.event)
   const paramTab = params.get('tab')
   const tab: Tab = paramTab === 'toko' ? 'shop' : paramTab === 'event' ? 'event' : 'mine'
   const [prevParamTab, setPrevParamTab] = useState(paramTab)
@@ -204,7 +206,10 @@ export function Wardrobe() {
     [],
   )
 
-  const eventSets = useMemo(() => visibleEventSets(closet, eventToday), [closet, eventToday])
+  const eventSets = useMemo(
+    () => visibleEventSets(closet, eventToday, eventPaused),
+    [closet, eventToday, eventPaused],
+  )
   const selected = preview ? CATALOG.find((entry) => entry.id === preview) : undefined
   const selectedLocked = Boolean(selected && !owned[selected.id] && !inShop(selected, cities))
   const price = selected ? priceOf(selected) : 0

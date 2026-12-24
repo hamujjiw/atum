@@ -343,6 +343,8 @@ export type Database = {
         Args: { p_id: string; p_active: boolean }
         Returns: undefined
       }
+      admin_event_paused: { Args: never; Returns: boolean }
+      admin_event_pause: { Args: { p_paused: boolean }; Returns: undefined }
       access_public: { Args: never; Returns: Json }
       admin_access: { Args: never; Returns: Json }
       admin_access_set: {

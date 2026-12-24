@@ -14,7 +14,7 @@ interface EventBannerInnerProps {
 }
 
 export function EventBannerInner({ variant, progress, className, onOpen }: EventBannerInnerProps) {
-  const copy = eventCopy(progress.event.id)
+  const copy = eventCopy(progress.event)
   const collapsed =
     (variant === 'home' || variant === 'rail') && progress.todayDone >= progress.todayTotal
   const ratio = Math.max(0, Math.min(1, progress.points / Math.max(1, progress.target)))

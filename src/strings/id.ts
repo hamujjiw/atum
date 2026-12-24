@@ -2939,6 +2939,7 @@ export const t = {
     gained: (gained: number, points: number, target: number) =>
       `+${gained} cap event (${points}/${target})`,
     unlocked: (name: string) => `Set ${name} terbuka!`,
+    koban: (koban: number) => `Kartu cap penuh, dapat ${koban} koban!`,
   },
 
   costumeReward: {

@@ -100,6 +100,7 @@ as $$
     'progress', (select pg_catalog.to_jsonb(g) from public.progress g where g.user_id = p_uid),
     'srs', (select pg_catalog.to_jsonb(s) from public.srs s where s.user_id = p_uid),
     'announcement', case when p_uid = auth.uid() then public.announcement_pending() end,
+    'eventPaused', public.event_paused(),
     'access', case when p_uid = auth.uid() then public.access_mine() end
   );
 $$;

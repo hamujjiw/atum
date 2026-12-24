@@ -356,6 +356,9 @@ export interface AdminDashboardService {
   /** Mengembalikan jumlah akun yang cocok dengan `emails` (0 untuk tujuan selain `akun`). */
   createAnnouncement(draft: AnnouncementDraft, emails: string[]): Promise<number>
   setAnnouncementActive(id: string, active: boolean): Promise<void>
+  /** Tombol darurat event bulanan sedang menyala. */
+  getEventPaused(): Promise<boolean>
+  setEventPaused(paused: boolean): Promise<void>
   getAccess(): Promise<AccessOverview>
   setAccess(lockAt: string | null, shop: boolean): Promise<void>
   /** Mengembalikan waktu berakhir, atau null untuk paket selamanya. */

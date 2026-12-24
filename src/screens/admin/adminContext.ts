@@ -31,6 +31,7 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { to: '/polling', label: 'Polling', icon: 'chat', tone: 'info', noRange: true },
   { to: '/pengumuman', label: 'Pengumuman', icon: 'flag', tone: 'warn', noRange: true },
   { to: '/live', label: 'Pengumuman live', icon: 'bolt', tone: 'streak', noRange: true },
+  { to: '/event', label: 'Event', icon: 'star', tone: 'warn', noRange: true },
   { to: '/paket', label: 'Paket', icon: 'ticket', tone: 'success', noRange: true },
   { to: '/peringkat', label: 'Balap Kucing', icon: 'crown', tone: 'accent', noRange: true },
   { to: '/kesehatan', label: 'Kesehatan', icon: 'alert', tone: 'danger' },

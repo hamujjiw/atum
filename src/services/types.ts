@@ -153,6 +153,8 @@ export interface EventOutcome {
   points: number
   target: number
   unlockedSet?: SetId
+  /** Koban hadiah kartu cap penuh untuk yang sudah punya kostumnya. */
+  koban?: number
 }
 
 export interface Outcome {

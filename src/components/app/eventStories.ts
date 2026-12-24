@@ -1,5 +1,6 @@
 import type { SetId } from '@/domain/costume'
 import type { CatExpression, CatFacing, CatMood } from '@/domain/mascot'
+import type { EventTheme } from '@/domain/seasonalEvent'
 import { EVENT_SCENES } from './eventScenes'
 
 /**
@@ -414,4 +415,7 @@ const oshogatsu = (): StoryPanel[] => [
   },
 ]
 
-export const EVENT_STORIES: Partial<Record<string, () => StoryPanel[]>> = { oshogatsu, setsubun }
+export const EVENT_STORIES: Partial<Record<EventTheme, () => StoryPanel[]>> = {
+  oshogatsu,
+  setsubun,
+}

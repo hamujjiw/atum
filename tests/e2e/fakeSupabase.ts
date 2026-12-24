@@ -86,6 +86,8 @@ export async function fakeSupabase(
   const announcementsDone: Row[] = []
   /** Hak akses paket di jawaban `sync_pull`; undefined berarti migrasinya belum dijalankan. */
   let access: Row | undefined
+  /** Tombol darurat event; undefined berarti migrasinya belum dijalankan. */
+  let eventPaused: boolean | undefined
   let current: FakeUser | null = null
   let googleAs: string | null = null
   let latency = 0
@@ -300,6 +302,7 @@ export async function fakeSupabase(
               ? announcement
               : null,
           ...(access && { access }),
+          ...(eventPaused !== undefined && { eventPaused }),
         })
       }
       const body = request.postDataJSON() as { p_profile: Row; p_progress: Row; p_srs: Row }
@@ -434,6 +437,9 @@ export async function fakeSupabase(
     announcementsDone,
     setAccess(row: Row | undefined) {
       access = row
+    },
+    pauseEvent(paused: boolean) {
+      eventPaused = paused
     },
     announce(row: Row | null) {
       announcement = row

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { localDate } from '@/domain/dates'
 import { eventProgress } from '@/domain/seasonalEvent'
 import { useAppState } from '@/hooks/useAppState'
+import { useEventPaused } from '@/hooks/useEventPaused'
 import { EventSheetContext } from '@/hooks/useEventSheet'
 
 const SEEN_STORAGE_KEY = 'atum:event-seen'
@@ -29,7 +30,8 @@ export function EventSheetProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const closet = useAppState().user?.closet
   const today = localDate()
-  const progress = useMemo(() => eventProgress(closet, today), [closet, today])
+  const paused = useEventPaused()
+  const progress = useMemo(() => eventProgress(closet, today, paused), [closet, today, paused])
   const [seenStamp, setSeenStamp] = useState(() => readKey(SEEN_STORAGE_KEY))
   const [storySeen, setStorySeen] = useState(() => readKey(STORY_STORAGE_KEY))
 

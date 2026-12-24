@@ -1,7 +1,7 @@
 -- Peringkat mingguan (keputusan pemilik, 22 Desember 2026): XP Senin sampai Minggu (WIB), grup acak paling banyak 30
 -- akun, tanpa liga. Hanya akun yang memilih nama tampilan yang ikut dan terlihat; nama Google, email, dan ID akun tidak
 -- pernah dikembalikan. XP dibaca dari `profiles.history` yang dikirim aplikasi, jadi dibatasi per hari dan bisa
--- disembunyikan admin. Tag paket baru terisi kalau 20261222140000_paket_berbayar.sql sudah dijalankan.
+-- disembunyikan admin. Tag paket baru terisi kalau 20261224130000_paket_berbayar.sql sudah dijalankan.
 
 create table public.rank_players (
   user_id uuid primary key references auth.users (id) on delete cascade,
