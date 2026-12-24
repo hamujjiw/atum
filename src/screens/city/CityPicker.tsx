@@ -1,4 +1,4 @@
-import { FeedSoon, FeedSoonCard } from '@/components/app/FeedSoon'
+import { SoonCard } from '@/components/app/SoonCard'
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
@@ -255,11 +255,10 @@ export function CityPicker() {
                 <span className={cx(styles.chip, styles.lockBadge)}>{t.city.soon}</span>
               </span>
             </div>
-            <FeedSoon className={styles.upcomingStub} />
           </section>
         ))}
         {isUpcomingLevel(activeLevel) && (
-          <FeedSoonCard
+          <SoonCard
             size="lg"
             band={{ label: t.city.nextLine, badge: t.city.soon }}
             title={

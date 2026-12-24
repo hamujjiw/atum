@@ -277,7 +277,6 @@ export interface AccessOverview {
   shop: boolean
   slots: number
   maneki: number
-  donatur: number
   pass: number
 }
 

@@ -152,7 +152,6 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     shop: false,
     slots: 50,
     maneki: 12,
-    donatur: 7,
     pass: 31,
   }
   const player = (name: string, cat: string, level: string, xp: number, peak: number) => ({
@@ -768,14 +767,12 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     },
 
     async grantAccess(_email: string, kind: PlanKind, months: number | null) {
-      const field = kind === 'maneki-donatur' ? 'donatur' : kind
-      access = { ...access, [field]: access[field] + 1 }
+      access = { ...access, [kind]: access[kind] + 1 }
       return months ? new Date(BASE_UTC + months * 30 * DAY_MS).toISOString() : null
     },
 
     async revokeAccess(_email: string, kind: PlanKind) {
-      const field = kind === 'maneki-donatur' ? 'donatur' : kind
-      access = { ...access, [field]: access[field] - 1 }
+      access = { ...access, [kind]: access[kind] - 1 }
       return 1
     },
 

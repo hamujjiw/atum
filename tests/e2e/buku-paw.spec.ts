@@ -99,7 +99,6 @@ test('halaman unduh Buku Paw: tamu diminta masuk saat mengetuk PDF, pengguna mas
   await expect(page.getByText('Segera', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('radio', { name: 'Hiroshima', exact: true })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Feed Atum' })).toHaveCount(N2_RELEASED ? 0 : 1)
   await page.screenshot({ path: process.env.SHOT ?? 'test-results/buku-kota.png' })
   await page.getByRole('button', { name: 'Unduh PDF, Kenalkan diri' }).click()
   await expect(page).toHaveURL(/\/masuk/)
@@ -128,30 +127,10 @@ test('halaman unduh Buku Paw: tamu diminta masuk saat mengetuk PDF, pengguna mas
     page.getByRole('button', { name: 'Unduh lagi, Kenalkan diri' }).first(),
   ).toBeVisible()
 
-  // Setelah unduh PDF, tampil kartu terima kasih lembut yang bisa ditutup dan tidak menghalangi unduhan berikutnya.
-  const feedBanner = page.locator('[data-feed-note="buku-paw"]')
-  await expect(feedBanner).toBeVisible()
-  await expect(feedBanner).toContainText('Buku Paw ini membantu?')
-  await expectNoHorizontalScroll(page)
-
-  // Klik tombol Feed Atum di banner mengarah ke /feed-atum dan tombol Kembali pulang ke /buku-paw.
-  await feedBanner.getByRole('button', { name: 'Feed Atum', exact: true }).click()
-  await expect(page).toHaveURL('/feed-atum')
-  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
-  await expect(page).toHaveURL('/buku-paw')
-
-  // Unduh lagi memunculkan banner sekali per kunjungan; setelah ditutup tidak muncul lagi walau unduh PDF lain.
+  // Tanda Unduh lagi bertahan sesudah unduhan berikutnya dan muat ulang.
   const secondDownloadBtn = page.getByRole('button', { name: /^Unduh PDF, / }).first()
   const [download2] = await Promise.all([page.waitForEvent('download'), secondDownloadBtn.click()])
   expect(download2.suggestedFilename()).toBe('atum-paw-02.pdf')
-  await expect(feedBanner).toBeVisible()
-  await feedBanner.getByRole('button', { name: 'Tutup', exact: true }).click()
-  await expect(feedBanner).toHaveCount(0)
-
-  const thirdDownloadBtn = page.getByRole('button', { name: /^Unduh PDF, / }).first()
-  const [download3] = await Promise.all([page.waitForEvent('download'), thirdDownloadBtn.click()])
-  expect(download3.suggestedFilename()).toBe('atum-paw-03.pdf')
-  await expect(feedBanner).toHaveCount(0)
 
   await page.reload()
   await expect(
@@ -159,10 +138,9 @@ test('halaman unduh Buku Paw: tamu diminta masuk saat mengetuk PDF, pengguna mas
   ).toBeVisible()
 })
 
-test('halaman Buku Paw publik: pengunjung tanpa akun dan tanpa onboarding bisa membuka Feed Atum lalu kembali', async ({
+test('halaman Buku Paw publik: pengunjung tanpa akun dan tanpa onboarding tetap melihat raknya', async ({
   page,
 }) => {
-  test.skip(N2_RELEASED, 'Banner Feed Atum hanya tampil selama masih ada buku yang ditunggu.')
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/buku-paw')
   await page.evaluate(() => localStorage.clear())
@@ -171,15 +149,7 @@ test('halaman Buku Paw publik: pengunjung tanpa akun dan tanpa onboarding bisa m
   await expect(page).toHaveURL('/buku-paw')
   expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBeNull()
   await expect(page.getByRole('heading', { name: 'Buku Paw', exact: true })).toBeVisible()
-
-  const feedButton = page.getByRole('button', { name: 'Feed Atum', exact: true })
-  await expect(feedButton).toBeVisible()
   await expectNoHorizontalScroll(page)
-  await feedButton.click()
-  await expect(page).toHaveURL('/feed-atum')
-
-  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
-  await expect(page).toHaveURL('/buku-paw')
 })
 
 test('halaman Buku Paw: dikunci per level JLPT terbuka sebagai etalase dan terbuka saat level tercapai', async ({

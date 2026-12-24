@@ -2,7 +2,7 @@ import { Cat } from '@/components/ui'
 import type { ComponentProps } from 'react'
 import styles from './MedallionCat.module.css'
 
-/** Kucing di medalion matte berbayangan lantai, gaya yang sama dengan polling dan Feed Atum. */
+/** Kucing di medalion matte berbayangan lantai, gaya yang sama dengan polling. */
 export function MedallionCat({
   size,
   mascot,

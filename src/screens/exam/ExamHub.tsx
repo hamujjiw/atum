@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
-import { FeedSoonCard } from '@/components/app/FeedSoon'
+import { SoonCard } from '@/components/app/SoonCard'
 import { PreviewNote } from '@/components/app/PreviewNote'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, type IconName } from '@/components/ui'
@@ -111,7 +111,7 @@ export function ExamHub() {
             />
           )}
           {latsolUpcoming ? (
-            <FeedSoonCard as="div" size="sm" nested title={t.latsol.soon(activeLatsolLevel)} />
+            <SoonCard as="div" size="sm" nested title={t.latsol.soon(activeLatsolLevel)} />
           ) : (
             <DrillGrid>
               {LATSOL_TYPES.map((type) => (

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { FeedNote } from '@/components/app/FeedNote'
 import { BottomSheet, Button, Cat, ChoiceButton, Icon, IconButton, Modal } from '@/components/ui'
 import {
   choose,
@@ -1100,9 +1099,6 @@ export function ExamMode({
             )}
             <Button onClick={onExit}>{t.exam.done}</Button>
           </div>
-          {!single && verdict.passed && shareable && (
-            <FeedNote source="exam" text={t.feed.examSupport} />
-          )}
         </div>
       </section>
     )

@@ -12,8 +12,6 @@ import { Segmented } from '@/components/app/Segmented'
 import { ShareProgressSheet } from '@/components/app/ShareProgressSheet'
 import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
-import { FeedCat } from '@/screens/feed/FeedAtum'
-import feed from '@/screens/feed/FeedAtum.module.css'
 import { activePlan } from '@/domain/access'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
@@ -40,7 +38,6 @@ import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
-import { prefetchSupportMilestone } from '@/hooks/useSupportMilestone'
 import { useAccess } from '@/hooks/useAccess'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
@@ -139,9 +136,6 @@ export function Profile() {
     setSeenKey(location.key)
     if (navState?.rewards?.length && !reducedMotion()) setRewards(navState.rewards)
   }
-  useEffect(() => {
-    prefetchSupportMilestone()
-  }, [])
   useEffect(() => {
     const current = location.state as { rewards?: Reward[] } | null
     if (!current?.rewards) return
@@ -486,15 +480,6 @@ export function Profile() {
             <Icon name="chevronRight" size={20} />
           </button>
         </section>
-
-        <button type="button" className={feed.entry} onClick={() => navigate('/feed-atum')}>
-          <FeedCat small />
-          <span className={feed.entryText}>
-            <span className={feed.entryTitle}>{t.feed.title}</span>
-            <span className={page.small}>{t.feed.entry}</span>
-          </span>
-          <Icon name="chevronRight" size={20} className={page.muted} />
-        </button>
 
         <div className={page.list}>
           <button

@@ -104,7 +104,6 @@ test('rumah: centang Paw, tes bermode ujian, Paw yang belum lolos menunggu besok
   await expect(
     page.getByRole('heading', { name: 'Belum ada yang lolos, coba lagi besok' }),
   ).toBeVisible()
-  await expect(page.locator('[data-feed-note]')).toHaveCount(0)
   await expect(page.getByText('Belum lulus', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Simpan/ })).toHaveCount(0)
   await expect(page.getByText('Belum lolos, coba lagi besok')).toBeVisible()

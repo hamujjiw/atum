@@ -144,7 +144,6 @@ test('aturan: satu fungsi untuk kunci mati, akun lama, akun baru, paket, dan Paw
   expect(edge(rights({ plans: [plan('pass', -40, -1)] }))).toEqual([24])
   expect(edge(rights({ plans: [plan('pass', 5, 35)] }))).toEqual([24])
   expect(edge(rights({ plans: [plan('maneki', -5, null)] }))).toEqual(all)
-  expect(edge(rights({ plans: [plan('maneki-donatur', -5, null)] }))).toEqual(all)
   expect(edge(rights({ plans: [plan('lain', -5, null)] }))).toEqual([24])
   expect(open(rights(), 60, emptyProgress(), true)).toBe(true)
   const progress = {
@@ -163,7 +162,6 @@ test('aturan: batas koban harian 25 selama paket berlaku, 15 untuk yang lain', (
   expect(cap([plan('pass', -40, -1)])).toBe(15)
   expect(cap([plan('pass', 5, 35)])).toBe(15)
   expect(cap([plan('maneki', -5, null)])).toBe(25)
-  expect(cap([plan('maneki-donatur', -5, null)])).toBe(25)
 })
 
 test('aturan: tes penempatan tidak menandai Paw terkunci sebagai selesai', () => {
@@ -212,7 +210,7 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
     expect(open(path, rights()), path).toBe(false)
     expect(open(path, rights({ createdAt: null })), path).toBe(false)
     expect(open(path, early), path).toBe(hiroshima.includes(path))
-    for (const kind of ['pass', 'maneki', 'maneki-donatur'])
+    for (const kind of ['pass', 'maneki'])
       expect(open(path, rights({ plans: [plan(kind, -5, 25)] })), path).toBe(true)
   }
   for (const path of [
@@ -313,7 +311,6 @@ test.describe('kunci paket', () => {
   for (const [name, plans] of [
     ['Pass aktif', [plan('pass', -5, 25)]],
     ['Maneki', [plan('maneki', -5, null)]],
-    ['Maneki Donatur', [plan('maneki-donatur', -5, null)]],
   ] as const)
     test(`${name}: semua Paw rilis terbuka, juga saat server tidak terjangkau`, async ({
       page,

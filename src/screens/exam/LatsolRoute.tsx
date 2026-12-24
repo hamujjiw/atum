@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { BootSplash } from '@/app/BootSplash'
-import { FeedNote } from '@/components/app/FeedNote'
 import { JpPhrases } from '@/components/exam/JpPhrases'
 import exam from '@/components/exam/ExamMode.module.css'
 import { HintText, ReadingWord } from '@/components/exercises/HintText'
@@ -476,7 +475,6 @@ function LatsolResult({
   const total = questions.length
   const ratio = total > 0 ? correct / total : 0
   const pct = Math.round(ratio * 100)
-  const showSupport = ratio >= 0.7
   return (
     <section className={cx(exam.center, styles.result)} aria-labelledby="latsol-score">
       <div className={styles.hero}>
@@ -546,7 +544,6 @@ function LatsolResult({
             {t.latsol.back}
           </Button>
         </div>
-        {showSupport && <FeedNote source="latsol" text={t.feed.latsolSupport} />}
       </div>
     </section>
   )

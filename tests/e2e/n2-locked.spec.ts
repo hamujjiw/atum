@@ -7,27 +7,23 @@ import { resolveCollectionCity } from '../../src/domain/collectionCity.ts'
 test.skip(N2_RELEASED, 'N2 sudah dirilis; lihat n2-release.spec.ts')
 
 // N2 disembunyikan sementara (menuju ekspansi 4 kota / 96 Paw), sehingga kembali menjadi slot terkunci
-// "Segera hadir" berisi ajakan Feed Atum (komponen FeedSoon) di Pilih Kota, JLPT, Latsol, dan koleksi.
+// "Segera hadir" (komponen SoonCard) di Pilih Kota, JLPT, Latsol, dan koleksi.
 const COPY = {
   id: {
     soon: 'Segera hadir',
-    invite: 'Mau ini cepat hadir? Yuk, bantu atum.',
     simulation: 'Simulasi N2 segera hadir.',
     latsol: 'Latihan soal N2 segera hadir.',
     collection: 'Materi N2 segera hadir.',
     examTab: 'Ujian',
     patternsTab: 'Pola',
-    back: 'Kembali',
   },
   en: {
     soon: 'Coming soon',
-    invite: 'Want this sooner? Help atum out.',
     simulation: 'N2 simulation is coming soon.',
     latsol: 'N2 practice sets are coming soon.',
     collection: 'N2 content is coming soon.',
     examTab: 'Exam',
     patternsTab: 'Patterns',
-    back: 'Back',
   },
 } as const
 
@@ -55,7 +51,7 @@ for (const viewport of [
     for (const admin of [false, true]) {
       // Admin sama dengan pengguna biasa di N2 saat terkunci sebagai UPCOMING_LEVELS, jadi cukup satu ukuran.
       if (admin && viewport.width !== 375) continue
-      test(`N2 terkunci berisi Feed Atum di Pilih Kota dan JLPT: ${admin ? 'admin' : 'pengguna biasa'}, ${viewport.width}, ${lang}`, async ({
+      test(`N2 terkunci di Pilih Kota dan JLPT: ${admin ? 'admin' : 'pengguna biasa'}, ${viewport.width}, ${lang}`, async ({
         page,
       }) => {
         const copy = COPY[lang]
@@ -65,7 +61,7 @@ for (const viewport of [
         if (admin) state.auth = { status: 'linked', provider: 'email', admin: true }
         await seedAccount(page, state)
 
-        // Pilih Kota: tab N2 terkunci, isinya kartu Segera hadir tunggal dan ajakan Feed Atum, tanpa tombol masuk kota.
+        // Pilih Kota: tab N2 terkunci, isinya kartu Segera hadir tunggal, tanpa tombol masuk kota.
         await page.goto('/kota')
         const cityTab = page.getByRole('radio', { name: 'N2', exact: true })
         await expect(cityTab).toHaveAccessibleDescription(copy.soon)
@@ -76,28 +72,22 @@ for (const viewport of [
         await expect(cityTab).toHaveAttribute('aria-checked', 'true')
         await expect(page.getByText(copy.soon, { exact: true })).toBeVisible()
         await expect(page.getByText('JLPT N2', { exact: true })).toBeVisible()
-        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
-        await expect(page.getByRole('main').getByRole('button')).toHaveCount(1)
+        await expect(page.getByRole('main').getByRole('button')).toHaveCount(0)
         await expectNoHorizontalScroll(page)
         if (viewport.width < 1024) {
           expect(
             await page.evaluate(() => document.documentElement.scrollHeight),
           ).toBeLessThanOrEqual(viewport.height)
         }
-        await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
-        await expect(page).toHaveURL('/feed-atum')
-        await page.getByRole('button', { name: copy.back, exact: true }).click()
-        await expect(page).toHaveURL('/kota')
 
-        // JLPT: N2 menampilkan atum tidur, keterangan segera hadir, dan ajakan Feed Atum, tanpa simulasi atau latihan.
+        // JLPT: N2 menampilkan atum tidur dan keterangan segera hadir, tanpa simulasi atau latihan.
         await page.goto('/ujian/jlpt')
         await expect(
           page.getByRole('radio', { name: 'N2', exact: true }),
         ).toHaveAccessibleDescription(copy.soon)
         await page.getByRole('radio', { name: 'N2', exact: true }).click()
         await expect(page.getByText(copy.simulation, { exact: true })).toBeVisible()
-        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
-        await expect(page.getByRole('main').getByRole('button')).toHaveCount(1)
+        await expect(page.getByRole('main').getByRole('button')).toHaveCount(0)
         await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveCount(0)
         await expectNoHorizontalScroll(page)
         if (viewport.width < 1024) {
@@ -105,45 +95,31 @@ for (const viewport of [
             await page.evaluate(() => document.documentElement.scrollHeight),
           ).toBeLessThanOrEqual(viewport.height)
         }
-        await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
-        await expect(page).toHaveURL('/feed-atum')
-        await page.getByRole('button', { name: copy.back, exact: true }).click()
-        await expect(page).toHaveURL('/ujian/jlpt')
 
         // N3 tetap terbuka: tidak berisi keterangan segera hadir.
         await page.goto('/ujian/jlpt')
         await page.getByRole('radio', { name: 'N3', exact: true }).click()
-        await expect(page.getByText(copy.invite, { exact: true })).toHaveCount(0)
+        await expect(page.getByText(copy.simulation, { exact: true })).toHaveCount(0)
         await expect(
           page.getByRole('main').getByRole('heading', { level: 2 }).first(),
         ).toBeVisible()
 
-        // Latihan soal JLPT di tab Ulangan -> Ujian: N2 menampilkan Feed Atum.
+        // Latihan soal JLPT di tab Ulangan -> Ujian: N2 menampilkan Segera hadir.
         await page.goto('/ulangan')
         await page.getByRole('radio', { name: copy.examTab, exact: true }).click()
         const hubN2 = page.getByRole('radio', { name: 'N2', exact: true })
         await expect(hubN2).toHaveAccessibleDescription(copy.soon)
         await hubN2.click()
         await expect(page.getByText(copy.latsol, { exact: true })).toBeVisible()
-        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
         await expectNoHorizontalScroll(page)
-        await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
-        await expect(page).toHaveURL('/feed-atum')
-        await page.getByRole('button', { name: copy.back, exact: true }).click()
-        await expect(page).toHaveURL('/ulangan')
 
-        // Tab Kata, Kanji, dan Pola: N2 menampilkan Feed Atum melalui CollectionPicker.
+        // Tab Kata, Kanji, dan Pola: N2 menampilkan Segera hadir melalui CollectionPicker.
         await page.goto('/kata')
         const wordN2 = page.getByRole('radio', { name: 'N2', exact: true })
         await expect(wordN2).toHaveAccessibleDescription(copy.soon)
         await wordN2.click()
         await expect(page.getByText(copy.collection, { exact: true })).toBeVisible()
-        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
         await expectNoHorizontalScroll(page)
-        await page.getByRole('button', { name: 'Feed Atum', exact: true }).click()
-        await expect(page).toHaveURL('/feed-atum')
-        await page.getByRole('button', { name: copy.back, exact: true }).click()
-        await expect(page).toHaveURL('/kata')
 
         await page.goto('/kana')
         await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
@@ -151,7 +127,6 @@ for (const viewport of [
         await expect(kanjiN2).toHaveAccessibleDescription(copy.soon)
         await kanjiN2.click()
         await expect(page.getByText(copy.collection, { exact: true })).toBeVisible()
-        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
         await expectNoHorizontalScroll(page)
 
         await page.goto('/ulangan')
@@ -160,7 +135,6 @@ for (const viewport of [
         await expect(patternN2).toHaveAccessibleDescription(copy.soon)
         await patternN2.click()
         await expect(page.getByText(copy.collection, { exact: true })).toBeVisible()
-        await expect(page.getByText(copy.invite, { exact: true })).toBeVisible()
         await expectNoHorizontalScroll(page)
       })
     }
@@ -213,7 +187,7 @@ test('admin dengan kota tersimpan yokohama tidak membocorkan N2 di Pola, Kanji, 
     await expectNoHorizontalScroll(page)
   }
 
-  // Tab Kata, Kanji, dan Pola: jatuh kembali ke N3, bukan Yokohama, dan N2 menampilkan Segera hadir + Feed Atum.
+  // Tab Kata, Kanji, dan Pola: jatuh kembali ke N3, bukan Yokohama, dan N2 menampilkan Segera hadir.
   await page.goto('/kata')
   await expect(page.getByRole('radio', { name: 'N3', exact: true })).toHaveAttribute(
     'aria-checked',
@@ -226,7 +200,6 @@ test('admin dengan kota tersimpan yokohama tidak membocorkan N2 di Pola, Kanji, 
   await assertClean()
   await page.getByRole('radio', { name: 'N2', exact: true }).click()
   await expect(page.getByText(COPY.id.collection, { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Feed Atum', exact: true })).toBeVisible()
   await assertClean()
 
   await page.goto('/kana')
@@ -242,7 +215,6 @@ test('admin dengan kota tersimpan yokohama tidak membocorkan N2 di Pola, Kanji, 
   await assertClean()
   await page.getByRole('radio', { name: 'N2', exact: true }).click()
   await expect(page.getByText(COPY.id.collection, { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Feed Atum', exact: true })).toBeVisible()
   await assertClean()
 
   await page.goto('/ulangan')
@@ -258,7 +230,6 @@ test('admin dengan kota tersimpan yokohama tidak membocorkan N2 di Pola, Kanji, 
   await assertClean()
   await page.getByRole('radio', { name: 'N2', exact: true }).click()
   await expect(page.getByText(COPY.id.collection, { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Feed Atum', exact: true })).toBeVisible()
   await assertClean()
 
   for (const route of ['/belajar', '/profil', '/kota', '/buku-paw']) {

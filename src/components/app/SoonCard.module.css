@@ -1,0 +1,183 @@
+/* Kartu stasiun matte. */
+.card {
+  position: relative;
+  width: 100%;
+  margin-bottom: var(--button-depth);
+  overflow: visible;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 var(--button-depth) 0 var(--color-ticket-edge);
+}
+
+.nested {
+  margin-bottom: 0;
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+
+.card > :first-child {
+  border-top-left-radius: calc(var(--radius-card) - 2px);
+  border-top-right-radius: calc(var(--radius-card) - 2px);
+}
+
+.card > :last-child {
+  border-bottom-left-radius: calc(var(--radius-card) - 2px);
+  border-bottom-right-radius: calc(var(--radius-card) - 2px);
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) 14px;
+  border-bottom: 1.5px solid var(--color-border);
+  background: var(--color-ticket-band-wait);
+}
+
+.route {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  letter-spacing: 0.02em;
+}
+
+.routeDots {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+}
+
+.routeDot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-locked-ink);
+  opacity: 0.45;
+}
+
+.routeDotMain {
+  width: 6px;
+  height: 6px;
+  opacity: 0.65;
+}
+
+.routeLock {
+  flex: none;
+}
+
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  white-space: nowrap;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px var(--space-4) var(--space-4);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.heroCompact {
+  gap: var(--space-2);
+  padding: 14px var(--space-4) var(--space-3);
+}
+
+.medallion {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-feed-medallion-ring);
+  border-radius: var(--radius-pill);
+  background: var(--color-feed-medallion);
+}
+
+.medallion::before {
+  position: absolute;
+  top: 84%;
+  left: 50%;
+  width: 40%;
+  height: 4.5%;
+  border-radius: var(--radius-pill);
+  background: var(--color-feed-shadow);
+  content: '';
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Sembunyikan bayangan bawaan SVG agar hanya bayangan lantai datar bertema di ::before yang tampil. */
+.medallion :global(.shadow),
+.medallion :global([data-s='shadow']) {
+  display: none;
+}
+
+.medallionLg {
+  width: 88px;
+  height: 88px;
+}
+
+.medallionMd {
+  width: 80px;
+  height: 80px;
+}
+
+.medallionSm {
+  width: 68px;
+  height: 68px;
+}
+
+/* viewBox rig menyisakan ruang atas kostum; geser ke atas agar tubuh Atum tepat di tengah medalion. */
+.mascot {
+  position: relative;
+  top: -11%;
+  z-index: 1;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--type-heading);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--type-heading-leading);
+  text-wrap: balance;
+}
+
+.titleCompact {
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--type-heading-leading);
+}
+
+@media (max-height: 680px) {
+  .hero {
+    gap: var(--space-2);
+    padding: 14px var(--space-4) var(--space-3);
+  }
+
+  .medallionLg {
+    width: 78px;
+    height: 78px;
+  }
+}
