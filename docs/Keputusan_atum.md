@@ -4,6 +4,8 @@ Keputusan produk dan teknis yang sudah diambil. Dipindah dari `CLAUDE.md` pada 1
 
 Kalau keputusan berubah, perbarui bagian di sini. Kalau keputusan baru berlaku untuk hampir semua tugas, tambahkan juga ke aturan di `CLAUDE.md`.
 
+Keputusan baru dicatat di sini di hari yang sama, termasuk yang baru dibicarakan dan belum ada kodenya.
+
 ## Daftar isi
 
 1. [Belajar dan sesi](#1-belajar-dan-sesi)
@@ -86,6 +88,10 @@ Tamu yang membuka pelajaran kedua melihat modal S09 tanpa tombol "Nanti saja". T
 ### Hampir benar di soal tulis Paw
 
 Hampir benar (feedback pengguna 20 Desember 2026, "terjemahin rada mirip tapi disalahin"): soal tulis Paw ("Katakan:", "Bilang:", "Tulis:") yang hanya salah ketik di kata benda atau kata lain yang bentuknya tetap (はごはいくつですか untuk はこはいくつですか, たこやこ untuk たこやき) dihitung benar untuk XP, kombo, dan akurasi sesi, dengan banner kuning "Hampir benar!", "Cek lagi ejaannya.", dan kalimat contohnya. Di SRS butirnya tidak naik level dan dijadwalkan ulang secepat level 1 (`almost` di `applyAnswers`). Aturannya `isNearMissWrite` di `src/domain/nearMissWrite.ts`, dimuat terpisah saat pelajaran Paw dibuka: jawaban dan contoh dibandingkan dalam hiragana, paling banyak 1 huruf berbeda (2 untuk kalimat 10 huruf atau lebih), dan setiap huruf yang berbeda harus berada di dalam bacaan kata soal yang bentuknya tetap. Salah partikel, salah akhiran, dan salah ketik di kata kerja atau sifat (たべれば, たべませんでした, ゆうめい) tetap salah karena di situlah pola yang dilatih. Berlaku di pelajaran Paw 3 ke atas; ujian, tiket, tes kana, tab Kata, dan Kafe tetap tanpa hampir benar. Batas muat pertama ID naik dari 1.200 ke 1.201 KB untuk fitur ini (sisa sebelumnya 126 byte).
+
+### Jawaban bentuk kasual di soal tulis Paw
+
+Laporan pengguna 24 Desember 2026: jawaban bentuk biasa (わけじゃない untuk わけではありません) ditolak padahal benar. Mulai Paw 49 (N4, saat bentuk biasa sudah diajarkan), jawaban soal tulis Paw yang hanya beda kesopanan di akhir kalimat dihitung benar penuh, dan lembar umpan balik menampilkan bentuk sopannya. Tidak berlaku kalau soalnya sendiri meminta bentuk sopan, dan tidak berlaku di ujian maupun tiket. Aturannya di `src/domain/casualWrite.ts`, dijaga `tests/e2e/casual-write.spec.ts`.
 
 ## 2. Kurikulum dan konten
 
@@ -233,6 +239,8 @@ Cerita bergambar (tugas 22, `/cerita/:unitId`, `src/screens/story/`): satu per u
 
 Tegami (PRD `docs/PRD_Tegami_atum.md`, `/surat/:id`, `src/screens/letter/`, `src/domain/letters.ts`, `content/letters.json`): 15 surat, tiap surat datang setelah ujian satu tahap lulus (tahap Hiroshima dan Okayama), dari satu maskot atau dari semuanya (surat bersama). Naskah di `tools/content-generator/tegami/naskah.py`, dibangun `letters.py`; `check:content` menolak butir yang belum diajarkan. Di peta Belajar surat baru muncul sebagai popup amplop (`Envelope`, `LetterOffer`) sekali per kunjungan, didahulukan dari tawaran ngobrol, dan titik di tab Profil menandainya. Pembaca (`LetterReader`) memakai kertas krem tetap di kedua tema, garis tulis tepat di bawah huruf, tanpa romaji, dan arti ketuk dengan tombol Simpan (kata masuk ulangan, bisa dibatalkan selama surat terbuka). Sesudahnya soal paham (tanpa SRS), balasan romaji yang jadi kana (bisa dilewati), dan kartu selesai dengan waktu baca. Hasilnya di `progress.lessons['surat-<id>']` dengan `bestAccuracy` dan waktu terbaik; XP hanya saat pertama selesai. Kartu Surat di Profil membuka daftar dan baca ulang; admin bisa membuka semuanya; preset demo "Siap surat".
 
+**Tampilan surat per kota** (keputusan pemilik 24 Desember 2026): kertas surat punya kaki bergambar kota pengirim dengan kucing yang menandatangani surat itu (surat bersama: semua penandatangan), dan perangko plus cap pos kota di pojok lembar pertama dan di amplop popup. Satu ciri khas per kota: Fukuoka yatai dan ramen, Hiroshima trem dan momiji, Okayama rumah gudang Kurashiki dan persik, Kobe menara pelabuhan dan perahu, Osaka kedai gurita dan takoyaki, Kyoto machiya dan kipas, Nagoya kastel dan shachihoko, Shizuoka kebun teh dan cangkir teh, Yokohama kincir dan bakpao, Tokyo menara dan sakura; tanpa Gunung Fuji, pagoda, dan torii. Gambar dibuat `tools/letter-art/build.mjs` ke `src/assets/surat/`, tidak ditulis di kode aplikasi. Pemandangan hanya memakai sisa kertas; kalau sisanya tidak cukup, tidak tampil dan tulisan tetap utuh. Huruf surat `--jp-base` (20 px) di HP, `--jp-sm` (18 px) di bawah 375 px, `--jp-md` (22 px) di desktop, dan `--jp-base` di desktop pendek. Di desktop semua lembar disatukan jadi satu kertas setinggi isinya. Amplop kecil di Profil tetap memakai wajah pengirim.
+
 Suara surat: tombol Dengarkan di pembaca memutar kalimat isi di lembar itu satu per satu (`audioService.play` dengan `speaker`, kalimat yang disorot ikut berpindah, ketuk lagi berhenti). Pembacanya pengirim surat (`letterSpeaker` di `src/domain/letters.ts`, dicerminkan di `scripts/voice/texts.mjs`); surat bersama dibacakan Atum, kecuali `surat-h9` yang dibacakan Mochi. Kalimat berisi `{nama}` tidak direkam dan dilompati. Klip dibuat per kalimat, bukan per paragraf, jadi `check:content` memeriksa surat per kalimat isi saja. Tes: `tests/e2e/letters.spec.ts` (Dengarkan) dan `screens.spec.ts` (popup, ketuk kata, soal paham, balasan, Profil, ukuran layar).
 
 ### Papan stasiun
@@ -280,6 +288,25 @@ Penempatan antarmuka (dimuat malas agar muat pertama tetap ringan): kartu minima
 - **Tombol darurat:** Dashboard, halaman Event, menampilkan jadwal 12 bulan dan tombol matikan. Saklarnya (`event_settings`, `20261224120000_event_jeda.sql`) ikut jawaban `sync_pull`, jadi tanpa permintaan tambahan, dan disimpan di perangkat. Saat mati, banner dan misi event hilang, sedangkan cap dan kostum yang sudah didapat tetap ada. Tamu tidak ikut sinkron, jadi selalu mengikuti kalender.
 - **Menambah bulan:** satu baris di `EVENT_PLANS`, teks dua bahasa di `eventCopy.ts`, komik di `eventStories.ts`, kostum tingkat `eksklusif`, dan nama di `EventSection.tsx`. Tes `seasonal-event.spec.ts` gagal kalau salah satunya kurang.
 
+**Tema event bulanan (disetujui pemilik 24 Desember 2026).** Temanya tetap tiap tahun, kostumnya berganti:
+
+| Bulan | Tema | Kostum pertama |
+| --- | --- | --- |
+| Januari | <span lang="ja">お正月</span> | Boneka Salju |
+| Februari | <span lang="ja">節分</span> | Oni Mungil |
+| Maret | <span lang="ja">ひな祭り</span> | Boneka Hina |
+| April | <span lang="ja">お花見</span> | Dango Tiga Warna |
+| Mei | <span lang="ja">こどもの日</span> | Penunggang Koi |
+| Juni | <span lang="ja">梅雨</span> | Penangkal Hujan |
+| Juli | <span lang="ja">七夕</span> | Bintang Jatuh |
+| Agustus | <span lang="ja">夏祭り</span> | Es Serut |
+| September | <span lang="ja">お月見</span> | Kelinci Bulan |
+| Oktober | <span lang="ja">ハロウィン</span> | Labu Bulat |
+| November | <span lang="ja">紅葉狩り</span> | Tupai Momiji |
+| Desember | <span lang="ja">クリスマス</span> | Santa Kereta Salju |
+
+Tema harus relevan dengan bulannya di Jepang dan diteliti dulu, tanpa unsur ibadah, dan kostumnya tidak boleh mirip set yang sudah ada di Toko. Tiap kostum event punya komik asal-usulnya sendiri.
+
 ### Tuan rumah per tab
 
 Tuan rumah per tab (`TabHost` di `src/components/app/TabHost.tsx`, `src/domain/hosts.ts`), selalu di bawah isi utama tab, tidak di paling atas: Atum (kondektur) di Belajar tepat di bawah unit yang sedang berjalan (di bawah peta kalau semua unit kota itu selesai), selalu dengan penampilan aslinya dan papan nama. Gelembungnya diawali kabar tab itu (streak) lalu kalimat khas karakternya (`t.hosts`). Diketuk untuk sapaan berikutnya sambil tersenyum. Ringkasan sesi pelajaran bisa memuat satu ajakan santai (`InviteCard`, `pickInvite`): Ace kalau ada jawaban keliru (latihan kata lemah), Miko kalau unit itu punya kanji yang belum dipelajari, Mochi kalau ada kata bergambar baru; hanya kalau tidak ada kartu keping dan sesudah ringkasan langsung kembali ke peta.
@@ -303,6 +330,8 @@ Tombol gaya mochi (opsi F di kanvas Eksplorasi UI atum): warna rata tanpa gradas
 ### Ikon antarmuka
 
 Ikon antarmuka (`Icon`, gambarnya di `src/components/ui/iconGlyphs.tsx`) memakai keluarga **C, Siluet Atum** yang dipilih pemilik: telinga menyatu dengan bentuk buku, kartu, toko, obrolan, dan objek lain yang cocok, bukan hiasan paw tambahan. Bentuk terisi dua lapis satu warna mengikuti warna teks (`currentColor`), bentuk utama penuh dan bagian pendukung 40%, sudut membulat. Tanda sederhana (centang, silang, panah), status, dan simbol yang sudah jelas tetap familier sesuai katalog pilihan. Semua gambar, termasuk ikon tab dan pensil editor kucing, ada di satu berkas supaya gayanya bisa diganti sekaligus; ikon baru digambar di kanvas 24 x 24 dengan aturan yang sama, bukan ikon garis tipis. Koban, indikator penguasaan, logo paw, avatar, dan ilustrasi tetap memakai gambar khususnya. Emoji di soal dan gambar kata tetap emoji perangkat; emoji lain juga tidak diganti.
+
+**Satu ikon, satu arti** (keputusan pemilik 25 Desember 2026): ikon tidak dipinjam untuk arti lain; fitur baru yang belum punya ikon digambarkan ikonnya sendiri. Paket memakai `maneki` (Maneki), `sakura` (Pass, sama dengan tag di Balap Kucing), `plan` (halaman dan menu Paket), `unlock` (akses langsung aktif), dan `calendar` (menyusul sesudah rilis). Ikon lain yang masih dobel didata dan dirapikan terpisah.
 
 ### Pemakaian paw
 
@@ -431,7 +460,7 @@ Mode gelap memakai palet Laut malam (latar biru kehijauan gelap #0f1c24, permuka
 
 ### Desktop
 
-Desktop (≥1024 px, dipilih dari opsi B di kanvas): menu kiri (`DesktopNav`), kolom tengah 560 px, dan panel kanan (`DesktopRail`: statistik, target harian, ulangan, kucing). Di Profil panel kanan tidak menampilkan kartu kucing dan ajakan buat akun karena sudah ada di halaman itu. Bar tab dan bar statistik HP disembunyikan. Layar satu langkah (kenalan dan Buat kucingmu, onboarding, tes penempatan, ringkasan sesi, dan pemutar pelajaran di kolom 680 px) berupa satu blok di tengah layar: judul, pilihan, dan tombol utama menempel, tombol selebar `min(100%, 360px)` di tengah kolom tepat di bawah pilihan, tanpa bar bawah dan tanpa garis atas; tombol kedua (Aku belum tahu, Kembali) di kirinya. Blok yang lebih tinggi dari layar mulai dari atas dan halaman bergulir. Di pemutar, lembar umpan balik muncul di tempat tombol Periksa sebagai panel selebar kolom (satu sel grid `.dock` dengan bar bawah yang disembunyikan, jadi pilihan tidak bergeser). Di HP tombol tetap lengket di bawah. Buat kucingmu: panggung dan panel pilihan sama tinggi. Sambutan (`/mulai`) dua kolom dengan pemandangan musim Jepang: logo dan tombol di kiri, kucing di kanan. `/masuk` dibagi dua: panel biru mizutama berisi logo dan kucing di kiri, teks dan tombol di kanan. Halaman Tentang memakai kolom 760 px. Pengaturan ikut tata letak tab dan punya menu sendiri (Profil tidak ikut menyala); Lemari juga ikut tata letak tab dengan Profil menyala. Popup detail selebar maksimal 520 px. Rute yang tetap berupa kolom HP (hanya halaman pengembangan) ada di `src/app/desktopLayout.ts`.
+Desktop (≥1024 px, dipilih dari opsi B di kanvas): menu kiri (`DesktopNav`), kolom tengah 560 px, dan panel kanan (`DesktopRail`: statistik, target harian, ulangan, kucing). Di Profil panel kanan tidak menampilkan kartu kucing dan ajakan buat akun karena sudah ada di halaman itu. Bar tab dan bar statistik HP disembunyikan. Layar satu langkah (kenalan dan Buat kucingmu, onboarding, tes penempatan, ringkasan sesi, dan pemutar pelajaran di kolom 680 px) berupa satu blok di tengah layar: bar atas (tutup, kembali, kemajuan), judul, pilihan, dan tombol utama menempel (juga simulasi dan contoh soal ujian, halaman JLPT, dan huruf bertitik; dijaga `tests/e2e/desktop-block.spec.ts`), tombol selebar `min(100%, 360px)` di tengah kolom tepat di bawah pilihan, tanpa bar bawah dan tanpa garis atas; tombol kedua (Aku belum tahu, Kembali) di kirinya. Blok yang lebih tinggi dari layar mulai dari atas dan halaman bergulir. Di pemutar, lembar umpan balik muncul di tempat tombol Periksa sebagai panel selebar kolom (satu sel grid `.dock` dengan bar bawah yang disembunyikan, jadi pilihan tidak bergeser). Di HP tombol tetap lengket di bawah. Buat kucingmu: panggung dan panel pilihan sama tinggi. Sambutan (`/mulai`) dua kolom dengan pemandangan musim Jepang: logo dan tombol di kiri, kucing di kanan. `/masuk` dibagi dua: panel biru mizutama berisi logo dan kucing di kiri, teks dan tombol di kanan. Halaman Tentang memakai kolom 760 px. Pengaturan ikut tata letak tab dan punya menu sendiri (Profil tidak ikut menyala); Lemari juga ikut tata letak tab dengan Profil menyala. Popup detail selebar maksimal 520 px. Rute yang tetap berupa kolom HP (hanya halaman pengembangan) ada di `src/app/desktopLayout.ts`.
 
 **Layar besar** (keputusan 3 Desember 2026, monitor 27 inci 2560 x 1440 pemilik): mulai 1800 x 1000 px seluruh halaman diperbesar 1,25 kali, dan mulai 2400 x 1300 px 1,333 kali, lewat `zoom` di `html` dengan nilai dari token `--page-zoom` (`tokens.css`). Syarat tinggi minimum menjaga monitor lebar yang pendek tetap 1 kali. Lebar efektifnya 1440 dan 1920 px, jadi tata letak desktop yang sama tampil proporsional tanpa ruang kosong lebar. Di bawah 1800 px tidak ada yang berubah (`zoom` hanya dipasang di media query, tangkapan layar 1440 x 900 dan 390 x 844 identik piksel dengan sebelumnya). Karena satuan viewport ikut terkali zoom, CSS memakai `--vh`, `--dvh`, dan `--vw` (sudah dibagi zoom), bukan `vh`, `dvh`, atau `vw` langsung. Di skrip, `getBoundingClientRect`, `innerWidth`, `innerHeight`, `clientX`, dan `scrollY` memakai piksel layar, sedangkan nilai yang ditulis ke style memakai piksel CSS: ubah lewat `src/lib/zoom.ts` (`cssRect`, `viewportWidth`, `viewportHeight`, `pageZoom`), misalnya pembuka Sambutan, hadiah terbang, koban, susun kalimat, petunjuk ketuk, furigana jukugo, surat, dan gulir peta.
 
@@ -440,6 +469,8 @@ Bar statistik HP memuat avatar kucing sebagai tautan Profil, ikon api dengan ang
 ## 7. Bahasa
 
 ### Bahasa
+
+**Tanpa titik tengah** (keputusan pemilik): teks antarmuka dan konten tidak memakai `·` atau `・` sebagai pemisah. Pakai koma atau "dan". Titik tengah juga bisa mengacaukan bacaan suara.
 
 Bahasa: Inggris (bawaan, keputusan 14 November 2026) dan Indonesia, dipilih di langkah kedua `/kenalan` (tepat setelah sapaan "Halo, ini atum!", pertanyaannya tampil dalam dua bahasa) dan di baris Bahasa di Pengaturan > Tampilan; sambutan tidak punya pilihan bahasa. Pilihan Inggris tampil pertama dan terpilih bawaan. Kalau `atum:lang` belum ada, pengunjung baru mendapat Inggris (dan itu disimpan, supaya progres yang tercatat sesudahnya tidak membuat mereka dikira pengguna lama); pengguna lama yang sudah punya progres lokal (`atum:v1`) tapi belum punya `atum:lang` tetap Indonesia, disimpan sekali. Penyimpanan yang diblokir jatuh ke Inggris. Teks sumber tetap ditulis di `id.ts` dengan terjemahan `en.ts`; yang berubah hanya bawaannya. Tes e2e memasang `atum:lang=id` lewat `tests/e2e/base.ts` (impor `test` dari sana; `test.use({ defaultLang: null })` mematikannya, dipakai `lang.spec.ts`). Pilihannya per perangkat (`localeService`, kunci `atum:lang`, tidak ikut sinkron akun dan tidak terhapus saat keluar); menggantinya memuat ulang halaman supaya teks dan konten dibaca ulang. Dari `/kenalan`, `localeService.set(locale, 'kenalan')` menitipkan penanda di sessionStorage (`localeService.resume`) supaya perkenalan berlanjut ke layar sesudah pilihan bahasa. `src/strings/index.ts` memilih `t`, `formatNumber`, dan `formatMonth` saat aplikasi dimuat, dan `<html lang>` ikut berganti. Konten tetap ditulis dalam bahasa Indonesia; terjemahannya kamus teks utuh di `content/i18n/en.json` yang diterapkan `contentTranslator` (`src/services/local/contentLocale.ts`) saat dimuat, lewat `import()` terpisah yang hanya diunduh di mode Inggris. Yang diterjemahkan hanya teks Indonesia (arti, pilihan, judul, kartu pola, instruksi); teks Jepang, id, dan romaji tetap. Bank kata soal terjemahan (L06 `prompt.jp`) disusun ulang dari kalimat Inggris utuh, dan terjemahan kalimat bank boleh memuat urutan lain yang juga benar dengan pemisah `|` yang diapit spasi (misalnya `Yesterday I watched a movie | I watched a movie yesterday`). Teks yang belum ada di kamus tampil dalam bahasa Indonesia. `scripts/i18n/strings.mjs` mengumpulkan teks yang perlu diterjemahkan (bidangnya harus sama dengan `contentLocale.ts`), dan `check:content` gagal kalau terjemahan membuat pilihan atau pasangan dalam satu soal jadi kembar atau urutan lain memakai kata yang berbeda, serta memberi peringatan untuk teks yang belum diterjemahkan. Setiap mengubah teks Indonesia di konten, perbarui juga kamusnya.
 
@@ -463,6 +494,7 @@ Rekaman: klip dibuat `npm run voice`. `scripts/voice/texts.mjs` mengumpulkan sem
 - **Bunyi sama dengan bacaan yang tampil** (`scripts/voice/check-spoken.mjs`, laporan pengguna 24 Desember 2026: ubin 人 di 五人 tertulis "nin" tapi berbunyi "hito"): setiap teks yang bisa diketuk (soal, pilihan, pasangan, ubin, kata di kalimat, butir, obrolan, cerita, surat) dibandingkan bacaan tampilnya dengan bacaan klip yang diputar. Ubin memakai `tileSpeech`, kata yang diketuk di kalimat memakai `wordSound` (歯 berbunyi "ha", bukan partikel "wa").
 
 - **Nada kalimat kana** (`tools/voice/nada.py`, laporan pengguna 24 Desember 2026: ぎゅうにゅうはいくらですか nadanya salah): kalimat serba hiragana sering dipenggal salah oleh Azure, jadi nadanya keliru walau hurufnya benar. Kalimat yang punya tulisan kanji direkam sekali lagi dari kanjinya lalu dibandingkan. Kalau nadanya berbeda jauh dan bunyi suku katanya tetap sama, klipnya dikirim dengan tulisan kanji itu (`kirim` di `scripts/voice/nada.json`, dibaca `nadaReading`); kalau bunyinya jadi lain (明日 terbaca あす), klip lama dipertahankan. Teks tampilan dan kunci klip tidak berubah. `check-sound.mjs` gagal kalau klip bertulisan kanji belum didengar (`nada.py --dengar`). Putaran pertama: 15.599 kalimat dibandingkan, 4.491 nadanya meleset, 2.068 teks (2.889 klip) diganti. Belum tercakup: versi pelan (memang dieja per kata), kata sangat pendek, dan kalimat yang tidak punya tulisan kanji.
+- **Nada kata pendek** (laporan pengguna 24 Desember 2026: おとうさん terdengar datar): `nada.py` melewatkan kata sampai tiga huruf dan kata yang di konten hanya ditulis kana, jadi kata-kata itu diperiksa terpisah dan yang nadanya meleset ditambahkan ke `kirim`. Tulisannya dipilih dengan tangan karena satu kata kana bisa punya dua arti (きって: 切手 atau 切って), dan kata seperti itu sengaja tidak diubah. Kata satu kanji yang dibaca lain oleh Azure (音 dibaca オン, 店 dibaca テン) juga tetap dikirim kana.
 
 Yang belum bisa diperiksa mesin: kejelasan bunyi selain は/へ dan nada kalimat yang tidak punya tulisan kanji. Urutan setelah teks Jepang berubah: `node scripts/voice/texts.mjs`, `python3 tools/voice/particles.py`, `node scripts/voice/synth.mjs`, `python3 tools/voice/ha_he.py` (ulangi dua yang terakhir sampai "0 salah"), `python3 tools/voice/nada.py` lalu `synth.mjs` dan `nada.py --dengar`, dan `python3 tools/voice/bacaan.py`.
 
@@ -532,6 +564,10 @@ PWA: `public/manifest.webmanifest` (nama atum, tampilan standalone, ikon dari `s
 
 ### Deploy
 
+**Pengecekan bot di form email** (keputusan pemilik 24 Desember 2026): daftar, masuk, lupa sandi, dan login email dashboard memakai Cloudflare Turnstile (`src/services/humanCheck.ts`, komponen `HumanCheck`) supaya akun palsu tidak bisa dibuat massal. Kotaknya hanya tampil kalau pengguna perlu mencentang; tokennya dikirim ke Supabase sebagai `captchaToken` dan diperiksa di sana, bukan di browser. Masuk lewat Google tidak memakai token (Supabase mengecualikan `id_token`, `pkce`, dan `refresh_token`). Kalau skripnya diblokir atau jaringannya putus, form tetap dikirim tanpa token dan server yang memutuskan; penolakannya tampil sebagai pesan `humanCheck` yang menyarankan Google. Mati selama `VITE_TURNSTILE_SITE_KEY` kosong.
+
+Urutan menyalakan, tidak boleh dibalik: (1) buat widget Turnstile mode Managed di Cloudflare untuk `atum.pet` (sudah mencakup subdomain dashboard); (2) isi `VITE_TURNSTILE_SITE_KEY` di variabel build Worker `atum`, lalu deploy; (3) tunggu beberapa hari supaya aplikasi terpasang versi lama ikut diperbarui, karena versi lama tidak mengirim token; (4) baru nyalakan captcha di Supabase (Authentication, Bot and Abuse Protection) dengan kunci rahasianya. Kunci rahasia hanya diisi pemilik di Supabase, tidak pernah di repo atau chat. Mematikan darurat cukup dari sakelar Supabase. Build mobile belum memakainya; sebelum rilis toko, alamat WebView dan CSP di build mobile harus ikut disesuaikan.
+
 Deploy (sejak 2 Desember 2026, keputusan pemilik): Cloudflare Workers dengan aset statis, proyek Worker `atum` yang tersambung ke repo `hamujjiw/atum` (Workers Builds). Setiap push ke `claude/new-session-2823kr` otomatis dibangun (`npm run build`) dan dideploy (`npx wrangler deploy`, pengaturan di `wrangler.jsonc`: aset `dist`, penanganan SPA); cabang lain mendapat pratinjau. Variabel build: `NODE_VERSION` 22, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Domain `atum.pet` dan `www.atum.pet` (DNS di Cloudflare, domain dibeli di Porkbun). Aturan cache di `public/_headers`. Analitik: Cloudflare Web Analytics yang disisipkan Cloudflare, tanpa paket di aplikasi. Proyek Vercel `atum` (`https://atumu.vercel.app`) tidak dihapus dan hanya mengalihkan permanen semua rute ke `https://atum.pet` (`vercel.json`); pengguna dengan akun masuk lagi sekali di atum.pet, progres tamu di alamat lama tidak dibawa (keputusan pemilik).
 
 ### Supabase
@@ -566,7 +602,7 @@ Keputusan pemilik 22 Desember 2026, menggantikan bagian "Jalur belajar tidak per
 - Maneki: sekali bayar, selamanya, Rp49.000, 50 slot. Tidak ada jatah khusus untuk donatur lama. Satu akun hanya punya satu paket selamanya.
 - Ketiganya membuka semua Paw yang sudah rilis. N2 tetap mengikuti `HIDDEN_CITIES` dan `UPCOMING_LEVELS`.
 - Batas koban harian 25 selama paket berlaku, 15 untuk akun gratis (`dailyCapOf` di `src/domain/access.ts`). Saat Pass habis batasnya kembali 15; koban dan kostum yang sudah didapat tetap. XP tidak ikut naik, jadi Balap Kucing tetap adil. Belum ditulis di halaman harga sampai peninjauan penyedia pembayaran selesai.
-- Penyedia pembayaran belum dipilih. Admin memberi dan mencabut hak akses lewat email sesudah pembayarannya masuk.
+- Penyedia pembayaran: DOKU (keputusan pemilik 24 Desember 2026), lihat Pembayaran di bawah. Admin tetap bisa memberi dan mencabut hak akses lewat email.
 
 Aturan kuncinya satu fungsi murni, `canOpenPaw` di `src/domain/access.ts`, dipakai peta (`buildPawMap`), penjaga rute (`PaidGate` di `guards.tsx`, lewat `canOpenPath` yang memetakan alamat ke Paw-nya), daftar di tab, dan tes penempatan (`capPlacement`, supaya tes tidak menandai Paw terkunci sebagai selesai). Hak akses, tanggal akun dibuat, dan pengaturan kunci ikut jawaban `sync_pull`, lalu disimpan di perangkat per akun (`accessStore`, kunci `atum:akses`) supaya yang sudah bayar tetap terbuka saat offline. Selama server belum pernah menjawab, tidak ada yang terkunci. Tamu tidak ikut sinkron, jadi pengaturannya ditanya sekali lewat `access_public`, tanpa data apa pun, hanya saat membuka materi di atas Paw 24.
 
@@ -583,6 +619,35 @@ Selain Paw di peta, kunci yang sama berlaku di tempat lain yang memuat isinya. Y
 Simulasi JLPT tidak butuh kunci sendiri karena baru terbuka sesudah semua Paw levelnya lulus. Contoh soal simulasi (4 sampai 5 soal) tetap terbuka untuk semua. Ulangan, latihan, dan tantangan kilat hanya memakai materi yang sudah dipelajari, jadi tidak pernah dikunci.
 
 Di server (`20261224130000_paket_berbayar.sql`) akun hanya bisa membaca haknya sendiri; semua tulisan lewat RPC yang memeriksa admin. Batas 50 slot dihitung sesudah baris pengaturan dikunci, jadi dua permintaan bersamaan antre dan slot ke-51 ditolak. Penyedia pembayaran nanti cukup memanggil `_access_grant` dari server. Kunci ini ada di aplikasi: isi pelajaran tetap berkas publik.
+
+#### Pembayaran
+
+Keputusan pemilik 24 Desember 2026: pembayaran lewat DOKU, uang kembali penuh tanpa alasan dalam 7 hari sesudah membayar (sekali untuk tiap akun), dan tanggal mulai dijual mengikuti selesainya verifikasi DOKU. Sebelum dijual, hanya akun admin yang bisa mencoba membeli.
+
+Alurnya: `/beli` (pilih paket) ke `/beli/bayar` (paket, masa aktif, akun, total, dan kotak setuju yang kosong di awal; tombol bayar baru aktif sesudah dicentang), lalu halaman bayar DOKU, lalu `/beli/selesai` yang menunggu kabarnya masuk, dan `/beli/riwayat` untuk bukti pembelian dan permintaan uang kembali. Pembelian butuh akun; yang belum masuk diarahkan masuk dulu lalu kembali ke pesanannya. Aplikasi dari toko tidak menampilkan tombol beli.
+
+- Harga selalu ditentukan server (`_purchase_price`), sama dengan `src/domain/plans.ts` (dijaga `tests/e2e/payment-functions.spec.ts`). Aplikasi hanya mengirim pilihan paket dan versi syarat yang disetujui; versi dan waktunya disimpan bersama pembelian. Naikkan `TERMS_VERSION` setiap kali isi syaratnya berubah.
+- Dua Edge Function: `bayar` (membuat tagihan dan mengecek status) dan `bayar-notifikasi` (kabar dari DOKU, diperiksa tanda tangannya). Kabar yang sama boleh datang berkali-kali; paketnya hanya aktif sekali.
+- Status pembayaran berganti sendiri seperti di toko pada umumnya (permintaan pemilik, 25 Desember 2026): sepulang dari halaman bayar tertulis "Pembayaran sedang diproses", lalu "Pembayaran berhasil!". Di riwayat statusnya Belum dibayar, Sedang diproses, lalu Berhasil, tanpa memuat ulang. Kartunya seperti pesanan di toko: tanggal dan lencana status di atas, ikon paket, nama, harga, dan nomor di tengah, tindakannya di bawah.
+- DOKU mengulang kabar yang gagal sampai hanya 3 kali dalam 12 jam. Karena itu tagihan yang belum lunas dari tiga hari terakhir juga ditanyakan sendiri ke DOKU: semenit sesudah kembali dari halaman bayar, setiap kali `/beli` atau `/beli/riwayat` dibuka, dan lewat tombol "Cek ke DOKU" di Dashboard. Statusnya di DOKU baru tersedia semenit sesudah dibayar.
+- Tagihan berlaku 60 menit dan memesan satu slot Maneki selama itu.
+- Uang yang masuk tetapi paketnya tidak bisa diaktifkan (slot habis, sudah punya Maneki, nominal tidak cocok, akun terhapus) berstatus `attention` dan muncul paling atas di Dashboard bagian Paket untuk dikembalikan.
+- Pengembalian dana dilakukan pemilik lewat DOKU atau transfer, lalu dicatat di Dashboard; paketnya langsung dicabut dan Pass berikutnya maju.
+- Bukti pembelian dikirim database lewat Resend, sama seperti ringkasan harian saran, dan selalu tersimpan di riwayat walau emailnya gagal. Akun yang dihapus meninggalkan catatan transaksi tanpa identitas untuk pembukuan.
+
+Menyalakannya: jalankan migrasi berurutan `20261224120000_event_jeda.sql`, `20261224130000_paket_berbayar.sql`, lalu `20261225090000_pembayaran.sql` (dua yang pertama menulis ulang `sync_pull`, jadi urutannya tidak boleh dibalik); pemilik mengisi secret `DOKU_CLIENT_ID`, `DOKU_SECRET_KEY`, dan `DOKU_ENV` (`sandbox` atau `production`), dan bila perlu `DOKU_METHODS` (bawaan `QRIS`), di Supabase; isi Notification URL metode QRIS di dasbor DOKU dengan alamat `bayar-notifikasi` yang lengkap (jalurnya harus sama dengan yang dikirim aplikasi, kalau beda kabarnya tidak sampai); pasang `bayar` dan `bayar-notifikasi` (yang kedua dengan `--no-verify-jwt`); coba satu pembelian dengan akun admin; baru buka penjualan dan isi tanggal kunci di hari yang sama. Tanpa ketiga secret itu, pembayaran mati.
+
+### Arah produk dan uang
+
+Keputusan pemilik yang sebelumnya hanya dibicarakan, dicatat 25 Desember 2026. Angka biaya, proyeksi, dan harga gelombang yang belum diumumkan sengaja tidak ditulis di sini karena repo ini publik.
+
+- **Biaya setahun murni dari Maneki.** Server, AI, dan akun toko aplikasi dibayar dari uang Maneki. Uang Pass adalah pemasukan bersih, jadi tidak dipakai untuk menutup biaya dan tidak dicampur saat menghitung proyeksi.
+- **Maneki dibuka tiga gelombang** dengan harga yang naik tiap gelombang. Gelombang berikutnya dibuka begitu yang sebelumnya habis, tidak menunggu Android atau iOS. Sesudah gelombang ketiga, gelombang keempat dengan harga normal dan tanpa batas slot boleh dibuka, diputuskan dari seberapa cepat tiga gelombang pertama habis (25 Desember 2026, menggantikan rencana ditutup). Karena itu jangan menulis ke pembeli bahwa Maneki ditutup selamanya. Pembeli Pass 12 bulan tidak boleh merasa dirugikan oleh gelombang baru.
+- **Buka penjualan dan kunci di hari yang sama.** Semua fitur berbayar dibuka dan dikunci bersamaan. Tanggalnya mengikuti verifikasi DOKU dan tidak diumumkan sebelum itu.
+- **Pembaruan gratis dan berbayar dipisah** ke PR yang berbeda, dengan judul berawalan `[Gratis]` atau `[Pass]`. Perbaikan kerusakan selalu gratis, yang sekarang gratis tidak ditarik diam-diam, dan tiap fitur berbayar punya cicipan gratis.
+- **Yang tidak pernah dikunci:** event bulanan, Balap Kucing, dan mengulang materi yang sudah dipelajari. Bonus Pass dan Maneki untuk event hanya mengejar kostum yang terlewat.
+- **N2** sudah siap, tetapi tidak dibuka sampai pemilik memutuskan (`docs/Rilis_N2_atum.md`).
+- **Mandarin** baru pratinjau di luar aplikasi, berfokus pada nada dan hanzi. Belum ada janji rilis, dan harus diperiksa penutur asli dulu.
 
 ### Popup pengumuman admin
 
@@ -609,6 +674,10 @@ Data: migrasi `20261220120000_polling_langkah.sql` (butuh izin pemilik sebelum d
 ### Mobile (Capacitor)
 
 Aplikasi mobile Android dan iOS berada di repo yang sama memakai Capacitor (`capacitor.config.ts`, `android/`, `ios/`, ID paket sementara `pet.atum.app`, rincian fase dan log di `docs/Rencana_Mobile_atum.md`). Build mobile (`npm run build:mobile`, `vite build --mode mobile` ke `dist-mobile/`) menyisipkan CSP lewat `<meta>`, mematikan service worker, dan mengeluarkan paket suara `voice-*.bin` serta PDF `buku/` dari bundel sambil menjaga nama berkas suara berhash identik dengan `atum.pet` sehingga suara dan Buku Paw diambil dari `https://atum.pet` dan disimpan di cache perangkat. Penanda platform berada di satu tempat (`src/services/platform.ts`) dan seluruh plugin native (`src/services/native/bridge.ts`, `src/services/native/socialAuth.ts`) hanya dimuat dinamis pada mode mobile agar muatan awal web (`check:load`) tetap nol tambahan. Login Google di app memakai `@capgo/capacitor-social-login` (hanya Google dan Apple aktif, tanpa Facebook/Twitter) dengan nonce SHA-256 ke `signInWithIdToken` Supabase; Sign in with Apple disiapkan di balik `VITE_APPLE_SIGN_IN=1` khusus iOS sampai akun Apple Developer aktif. Tautan konfirmasi email dan atur ulang sandi di mode mobile tetap mengarah ke `https://atum.pet` dan ditangani lewat `appUrlOpen` serta intent filter Android.
+
+**Android dan iOS rilis bersamaan, paling lambat Februari 2027** (25 Desember 2026). Yang tidak bisa dipercepat: tes tertutup Google Play minimal 12 orang selama 14 hari berturut-turut, jadi dimulai paling lambat 16 Januari, dan persetujuan akun Apple.
+
+**Pengingat belajar masuk rilis pertama di Android dan iOS** (25 Desember 2026): banyak pengguna meminta notifikasi karena sering lupa belajar, dan web belum punya pengingat apa pun. Sebelumnya notifikasi ditunda dari rilis pertama. Rinciannya di `docs/Rencana_Mobile_atum.md` Fase 3.
 
 ## 10. Pengecualian gerak
 

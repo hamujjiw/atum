@@ -61,7 +61,7 @@ const Face = ({ row, size }: { row: Row; size: number }) => (
 
 const Tag = ({ plan }: { plan: 'maneki' | 'pass' }) => (
   <span className={styles.tag} data-plan={plan} data-tahap={plan === 'pass' ? 6 : undefined}>
-    {plan === 'maneki' ? <KobanIcon size={13} /> : <Icon name="sakura" size={12} />}
+    <Icon name={plan === 'maneki' ? 'maneki' : 'sakura'} size={plan === 'maneki' ? 14 : 12} />
     {t.rank.tags[plan]}
   </span>
 )

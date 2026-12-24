@@ -1,5 +1,5 @@
 import type { AnnouncementAudience, AnnouncementKind, Bilingual } from '@/domain/announcement'
-import type { PlanKind } from '@/domain/plans'
+import type { PlanKind, PurchaseStatus } from '@/domain/plans'
 export type DaysRange = 7 | 30 | 90
 export type SortDir = 'asc' | 'desc'
 export type DashboardTheme = 'light' | 'dark'
@@ -272,6 +272,28 @@ export interface RankOverview {
   rows: RankPlayer[]
 }
 
+export interface PurchaseRow {
+  invoice: string
+  kind: PlanKind
+  months: number | null
+  price: number
+  status: PurchaseStatus
+  /** Alasan paket tidak bisa diaktifkan (`_purchase_paid`). */
+  problem: string | null
+  createdAt: string
+  paidAt: string | null
+  refundedAt: string | null
+  /** Akunnya sudah pernah meminta uang kembali tanpa alasan. */
+  refundedBefore: boolean
+}
+
+export interface PurchaseOverview {
+  paid: number
+  revenue: number
+  attention: number
+  rows: PurchaseRow[]
+}
+
 export interface AccessOverview {
   lockAt: string | null
   shop: boolean
@@ -335,7 +357,7 @@ export interface AdminDashboardService {
   getSession(): Promise<AdminSessionState>
   onSessionChange(listener: (state: AdminSessionState) => void): () => void
   signInWithGoogle(): Promise<AdminAuthResult>
-  signInWithEmail(email: string, password: string): Promise<AdminAuthResult>
+  signInWithEmail(email: string, password: string, captchaToken?: string): Promise<AdminAuthResult>
   signOut(): Promise<void>
   readTheme(): DashboardTheme
   writeTheme(theme: DashboardTheme): void
@@ -364,6 +386,12 @@ export interface AdminDashboardService {
   grantAccess(email: string, kind: PlanKind, months: number | null): Promise<string | null>
   /** Mengembalikan jumlah hak akses yang dicabut. */
   revokeAccess(email: string, kind: PlanKind): Promise<number>
+  /** Pembelian terbaru, atau satu pembelian menurut nomornya. */
+  getPurchases(invoice?: string): Promise<PurchaseOverview>
+  /** Mencatat dananya sudah dikembalikan dan mencabut paketnya. */
+  refundPurchase(invoice: string): Promise<void>
+  /** Menanyakan tagihan yang belum lunas ke DOKU; kalau sudah dibayar paketnya langsung aktif. */
+  checkPurchase(invoice: string): Promise<PurchaseRow['status'] | null>
   getRank(): Promise<RankOverview>
   hideRankPlayer(ref: string, hidden: boolean): Promise<void>
 }

@@ -5,10 +5,10 @@ Status: **berjalan (M1 dan M2 selesai, menunggu tinjauan pemilik)**. Dokumen ini
 ## 1. Keputusan yang sudah final
 
 - **Satu repo** (`hamujjiw/atum`), **Capacitor** untuk Android dan iOS, bukan TWA. Folder `android/` dan `ios/` berada di samping kode web.
-- **Kualitas Android dan iOS setara**: satu kode, fitur native dipasang ke dua platform sekaligus. Yang boleh berbeda hanya tanggal rilis.
+- **Kualitas Android dan iOS setara**: satu kode, fitur native dipasang ke dua platform sekaligus.
 - **Backend tetap Supabase**: akun, progres, dan sinkron sama dengan web. Tidak ada layanan eksternal baru tanpa keputusan pemilik.
-- **Android rilis lebih dulu** (akun Google Play segera didaftarkan). **iOS dikerjakan bersamaan** dan dirilis begitu akun Apple Developer dibeli.
-- **Rilis pertama dipotong**: isi sama dengan web ditambah syarat wajib toko. Ditunda: pembayaran, mode offline penuh, notifikasi, Mandarin.
+- **Android dan iOS rilis bersamaan, paling lambat Februari 2027** (25 Desember 2026, menggantikan rencana Android lebih dulu). Akun Google Play didaftarkan akhir Desember. Akun Apple Developer didaftarkan begitu Maneki gelombang 1 laku, paling lambat pertengahan Januari.
+- **Rilis pertama dipotong**: isi sama dengan web ditambah syarat wajib toko. Ditunda: pembayaran, mode offline penuh, Mandarin. Pengingat belajar **tidak** ditunda (25 Desember 2026), lihat Fase 3.
 - Semua pekerjaan berat untuk kedua platform ditargetkan selesai **sebelum 16 Januari 2027**.
 - Pemilik tidak punya HP Android: tes harian lewat emulator Android Studio, HP asli lewat closed testing. iOS lewat simulator Xcode dan iPhone pemilik dengan Apple ID gratis.
 
@@ -49,6 +49,7 @@ Setiap PR: `typecheck`, `lint`, prettier untuk berkas yang berubah, `check:conte
 
 - [ ] Suara: buka kunci di ketukan pertama, lanjut setelah app kembali dari latar belakang, tetap terdengar sesuai perilaku tombol senyap iPhone yang diputuskan.
 - [ ] Getar lewat `@capacitor/haptics`, mengikuti pengaturan bunyi dan getar yang sudah ada.
+- [ ] Pengingat belajar harian lewat `@capacitor/local-notifications`: dijadwalkan di HP tanpa server, jam dan mati-nyalanya dipilih pengguna, izin diminta sesudah satu Paw selesai (bukan saat pertama dibuka), dan tidak muncul kalau hari itu sudah belajar. Jamnya boleh meleset beberapa menit, jadi tidak meminta izin alarm tepat waktu.
 - [ ] Cek ukuran layar HP umum, tanpa gulir ke samping, keyboard tidak menutupi soal ketik.
 - **Selesai kalau**: satu sesi Paw penuh, Ulangan, dan obrolan kucing mulus di emulator dan simulator, dengan screenshot 375 x 660 dalam bahasa Indonesia dan Inggris.
 

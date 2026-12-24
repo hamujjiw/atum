@@ -4,6 +4,8 @@ import { PLAN_NOTE_PREFIX } from '@/domain/announcement'
 import type { PlanKind } from '@/domain/plans'
 import type {
   AccessOverview,
+  PurchaseOverview,
+  PurchaseRow,
   RankOverview,
   AdminAuthResult,
   AdminDashboardService,
@@ -133,8 +135,18 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
       return error ? { ok: false, error: 'Gagal membuka login Google.' } : { ok: true }
     },
 
-    async signInWithEmail(email: string, password: string): Promise<AdminAuthResult> {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
+    async signInWithEmail(
+      email: string,
+      password: string,
+      captchaToken?: string,
+    ): Promise<AdminAuthResult> {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+        options: { captchaToken },
+      })
+      if (error?.code === 'captcha_failed')
+        return { ok: false, error: 'Pengecekan bot belum lolos. Coba lagi, atau pakai Google.' }
       if (error) return { ok: false, error: 'Email atau kata sandi tidak cocok.' }
       return { ok: true }
     },
@@ -305,6 +317,25 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
       })
       if (error) throw error
       return data ?? 0
+    },
+
+    async getPurchases(invoice?: string): Promise<PurchaseOverview> {
+      const { data, error } = await supabase.rpc('admin_purchases', { p_invoice: invoice ?? null })
+      if (error || !data) throw error ?? new Error('Data pembelian tidak tersedia')
+      return data as unknown as PurchaseOverview
+    },
+
+    async refundPurchase(invoice: string) {
+      const { error } = await supabase.rpc('admin_purchase_refund', { p_invoice: invoice })
+      if (error) throw error
+    },
+
+    async checkPurchase(invoice: string) {
+      const { data, error } = await supabase.functions.invoke<{
+        status: PurchaseRow['status'] | null
+      }>('bayar', { body: { action: 'check', invoice } })
+      if (error) throw error
+      return data?.status ?? null
     },
 
     async getHealth(query: TableQuery): Promise<HealthData> {

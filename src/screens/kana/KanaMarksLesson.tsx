@@ -272,7 +272,7 @@ export function KanaMarksLesson() {
         </p>
       </section>
       <div className={player.dock}>
-        <div className={player.foot}>
+        <div className={cx(player.foot, styles.foot)}>
           <Button block disabled={!answered} onClick={next}>
             {t.common.continue}
           </Button>

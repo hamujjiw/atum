@@ -22,6 +22,17 @@ const fill = (d: string, soft = false, edge = EDGE) => (
 
 const siluet = (d: string, soft = false) => fill(d, soft, 1.2)
 
+/** Bentuk tanpa garis tepi, untuk gambar yang lekuk dan lubangnya sudah persis. */
+const solid = (d: string, soft = false) => (
+  <path
+    d={d}
+    fill="currentColor"
+    fillRule="evenodd"
+    stroke="none"
+    opacity={soft ? SOFT : undefined}
+  />
+)
+
 /** Garis; tebalnya mengikuti `strokeWidth` ikon. */
 const line = (d: string, soft = false) => <path d={d} opacity={soft ? SOFT : undefined} />
 
@@ -162,6 +173,41 @@ export const glyphs = {
   /** Bunga sakura lima kelopak: tag paket Pass. */
   sakura: fill(
     'M12.0 10.8C8.0 7.9 8.1 3.6 10.5 2.7L12.0 4.2L13.5 2.7C15.9 3.6 16.0 7.9 12.0 10.8zM13.5 11.9C15.0 7.2 19.1 6.0 20.7 8.0L19.8 9.9L21.7 10.9C21.5 13.4 17.5 14.8 13.5 11.9zM12.9 13.7C17.9 13.6 20.3 17.2 18.9 19.3L16.8 19.0L16.4 21.1C14.0 21.8 11.4 18.4 12.9 13.7zM11.1 13.7C12.6 18.4 10.0 21.8 7.6 21.1L7.2 19.0L5.1 19.3C3.7 17.2 6.1 13.6 11.1 13.7zM10.5 11.9C6.5 14.8 2.5 13.4 2.3 10.9L4.2 9.9L3.3 8.0C4.9 6.0 9.0 7.2 10.5 11.9z',
+  ),
+  /** Kucing pemanggil rezeki yang tersenyum, tangannya terangkat dan ada koin di perut: hanya untuk Maneki. */
+  maneki: (
+    <>
+      {solid(
+        'M3.1 3.9C3.2 2.3 4.9 1.7 6 2.7L7.9 4.4C9.2 4.1 10.8 4.1 12.1 4.4L14 2.7C15.1 1.7 16.8 2.3 16.9 3.9L17.1 6.6C17.7 7.6 18 8.6 18 9.6C18 13 14.8 15.2 10 15.2S2 13 2 9.6C2 8.6 2.3 7.6 2.9 6.6ZM4.85 10.6C4.85 7.8 8.35 7.8 8.35 10.6A0.5 0.5 0 0 1 7.35 10.6C7.35 9.15 5.85 9.15 5.85 10.6A0.5 0.5 0 0 1 4.85 10.6ZM11.65 10.6C11.65 7.8 15.15 7.8 15.15 10.6A0.5 0.5 0 0 1 14.15 10.6C14.15 9.15 12.65 9.15 12.65 10.6A0.5 0.5 0 0 1 11.65 10.6Z',
+      )}
+      {solid(
+        'M4.5 15.4C6 16.2 7.9 16.6 10 16.6C12.3 16.6 14.3 16.1 15.9 15.2C17.9 14 19 12.3 19 10.2C19 9.2 18.5 8.7 18.5 7.5C18.5 6 19.6 4.9 21 4.9C22.5 4.9 23.5 6 23.5 7.5C23.5 8.7 23 9.2 23 10.4C23 14.1 21 16.9 17.8 18.5V20.3C17.8 21.7 16.9 22.6 15.5 22.6H4.5C3.1 22.6 2.2 21.7 2.2 20.3V19.4C2.2 17.7 3 16.3 4.5 15.4ZM10 17.7C8.8 17.7 8 18.5 8 19.6S8.8 21.5 10 21.5S12 20.7 12 19.6S11.2 17.7 10 17.7Z',
+        true,
+      )}
+    </>
+  ),
+  /** Kartu anggota bertelinga: halaman dan menu Paket. */
+  plan: siluet(
+    'M2.6 3.4l4 3h10.8l4-3v13.8q0 2.6-2.6 2.6H5.2q-2.6 0-2.6-2.6zM8 9.4a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zM12.6 9.2h6v2.3h-6zM12.6 13h4.4v2.3h-4.4z',
+  ),
+  /** Gembok terbuka: isi yang jadi bisa diakses. */
+  unlock: (
+    <>
+      {line('M7.8 10.6V7.4a4.2 4.2 0 0 1 8-1.8', true)}
+      {fill(
+        'M6.8 10.4h10.4a2 2 0 0 1 2 2v6.2a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2v-6.2a2 2 0 0 1 2-2zM12 13.6a1.4 1.4 0 0 0-.8 2.5v1.5h1.6v-1.5a1.4 1.4 0 0 0-.8-2.5z',
+      )}
+    </>
+  ),
+  /** Lembar kalender bertelinga: sesuatu yang menyusul pada tanggalnya. */
+  calendar: (
+    <>
+      {siluet('M3 3l4 3h10l4-3v6.4H3z')}
+      {siluet(
+        'M3 11.6h18v6.8q0 2.4-2.4 2.4H5.4Q3 20.8 3 18.4zM5.9 14.2h2.6v2.6H5.9zM10.7 14.2h2.6v2.6h-2.6zM15.5 14.2h2.6v2.6h-2.6z',
+        true,
+      )}
+    </>
   ),
   crown: fill(
     'M3.6 8.6l4.2 3.6L12 5.6l4.2 6.6 4.2-3.6-1.6 9a1.2 1.2 0 0 1-1.2 1H6.4a1.2 1.2 0 0 1-1.2-1z',

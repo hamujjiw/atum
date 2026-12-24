@@ -124,6 +124,8 @@ const toKatakana = (text) =>
  */
 export function needsKatakanaHaHe(entry) {
   if (entry.speaker && entry.speaker !== 'guide') return false
+  // Tulisan kanji yang sudah lulus nada.py tidak terbaca wa/e dan nadanya benar.
+  if (nadaReading(entry)) return false
   const plain = entry.slow ? entry.text.replace(/、/g, '') : entry.text
   if (!/^[ぁ-ゖー]+$/.test(plain) || !/[はへ]/.test(plain) || WA_PARTICLE_WORDS.has(plain))
     return false

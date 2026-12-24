@@ -487,7 +487,7 @@ export function Profile() {
             className={cx(page.row, page.rowButton)}
             onClick={() => navigate('/beli')}
           >
-            <Icon name="ticket" size={22} className={styles.menuIcon} />
+            <Icon name="plan" size={22} className={styles.menuIcon} />
             <span className={page.grow}>{t.profile.plan}</span>
             <span className={page.small}>
               {plan ? t.profile.planNames[plan.kind] : t.profile.planFree}

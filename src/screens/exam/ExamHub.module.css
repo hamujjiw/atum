@@ -374,13 +374,20 @@
 @media (min-width: 1024px) {
   /* Lebar kartu desktop cukup untuk satu baris, jadi patahan baris HP dilepas dan isinya di tengah. */
   .jlptTop.jlptTop {
-    padding-inline: max(var(--space-3), calc((100% - 560px) / 2));
+    position: static;
+    width: 100%;
+    max-width: 560px;
+    margin: auto auto 0;
+    padding-inline: var(--space-4);
+    border-bottom: 0;
   }
 
   .jlptMain {
+    flex: 0 0 auto;
     max-width: 560px;
     gap: var(--space-5);
-    padding-top: var(--space-6);
+    margin-bottom: auto;
+    padding-block: var(--space-4) var(--space-6);
   }
 
   .simCard {

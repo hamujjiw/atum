@@ -1,6 +1,7 @@
-import { useEffect, useId, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import { CatPile } from '@/components/app/CatPile'
+import { HumanCheck } from '@/components/app/HumanCheck'
 import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
 import { useSceneNight } from '@/hooks/useSceneNight'
 import { Segmented } from '@/components/app/Segmented'
@@ -8,7 +9,8 @@ import { Button, Cat, Icon, IconButton, Logo } from '@/components/ui'
 import { afterSignInPath } from '@/domain/returnPath'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
-import { authService, type AuthError } from '@/services'
+import { authService, localeService, type AuthError } from '@/services'
+import type { HumanCheckHandle } from '@/services/humanCheck'
 import { t } from '@/strings'
 import styles from './Login.module.css'
 
@@ -75,6 +77,7 @@ export function Login() {
   const [resetting, setResetting] = useState(params.get('mode') === 'lupa')
   const [resetSent, setResetSent] = useState<string | null>(null)
   const ids = { name: useId(), email: useId(), password: useId() }
+  const check = useRef<HumanCheckHandle>(null)
   const inApp = useMemo(() => isInAppBrowser(), [])
 
   const [signedIn, setSignedIn] = useState(false)
@@ -115,10 +118,11 @@ export function Login() {
         return
       }
     }
+    const captcha = await check.current?.take()
     const result =
       mode === 'daftar'
-        ? await authService.signUpWithEmail(name.trim(), email.trim(), password, returnTo)
-        : await authService.signInWithEmail(email.trim(), password)
+        ? await authService.signUpWithEmail(name.trim(), email.trim(), password, returnTo, captcha)
+        : await authService.signInWithEmail(email.trim(), password, captcha)
     setBusy(null)
     if (result.status === 'ok') done()
     else if (result.status === 'confirmEmail') setSent(email.trim())
@@ -140,7 +144,7 @@ export function Login() {
     setErrors({})
     setBusy('form')
     setFailed(null)
-    const result = await authService.requestPasswordReset(email.trim())
+    const result = await authService.requestPasswordReset(email.trim(), await check.current?.take())
     setBusy(null)
     if (result.status === 'error') setFailed(result.error)
     else setResetSent(email.trim())
@@ -190,9 +194,12 @@ export function Login() {
               onChange={(event) => setEmail(event.target.value)}
             />
           </Field>
-          <Button type="submit" block loading={busy === 'form'}>
-            {t.login.reset.submit}
-          </Button>
+          <div>
+            <HumanCheck ref={check} locale={localeService.locale} />
+            <Button type="submit" block loading={busy === 'form'}>
+              {t.login.reset.submit}
+            </Button>
+          </div>
           <Button variant="ghost" block onClick={leaveReset}>
             {t.login.reset.back}
           </Button>
@@ -468,15 +475,18 @@ export function Login() {
                           {t.login.forgot}
                         </button>
                       )}
-                      <Button
-                        type="submit"
-                        variant="secondary"
-                        block
-                        loading={busy === 'form'}
-                        disabled={busy === 'google' || busy === 'apple'}
-                      >
-                        {mode === 'daftar' ? t.login.submitDaftar : t.login.submitMasuk}
-                      </Button>
+                      <div>
+                        <HumanCheck ref={check} locale={localeService.locale} />
+                        <Button
+                          type="submit"
+                          variant="secondary"
+                          block
+                          loading={busy === 'form'}
+                          disabled={busy === 'google' || busy === 'apple'}
+                        >
+                          {mode === 'daftar' ? t.login.submitDaftar : t.login.submitMasuk}
+                        </Button>
+                      </div>
                     </form>
                   )}
                 </>

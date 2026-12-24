@@ -765,10 +765,8 @@ test.describe('kunci paket', () => {
       await expect(see).toBeVisible()
       await fits('terkunci')
       await see.click()
-      const soon = page.getByRole('button', {
-        name: lang === 'id' ? 'Segera dibuka' : 'Opening soon',
-      })
-      await expect(soon).toBeDisabled()
+      const next = page.getByRole('button', { name: lang === 'id' ? 'Lanjut' : 'Continue' })
+      await expect(next).toBeEnabled()
       for (const price of [19, 49, 99])
         await expect(
           page.getByText(`Rp${price}${lang === 'id' ? '.' : ','}000`).first(),

@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
+import { HumanCheck } from '@/components/app/HumanCheck'
 import { Button } from '@/components/ui/Button'
 import { AdminLogo } from './AdminLogo'
 import { cx } from '@/lib/cx'
 import { adminDashboardService, type AdminSessionState } from '@/services/adminDashboard'
+import type { HumanCheckHandle } from '@/services/humanCheck'
 import styles from './AdminGate.module.css'
 
 export function AdminGate({
@@ -14,6 +16,7 @@ export function AdminGate({
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const check = useRef<HumanCheckHandle>(null)
 
   if (session.status === 'loading') {
     return (
@@ -66,7 +69,11 @@ export function AdminGate({
     if (!email.trim() || !password) return
     setBusy(true)
     setError(null)
-    const res = await adminDashboardService.signInWithEmail(email.trim(), password)
+    const res = await adminDashboardService.signInWithEmail(
+      email.trim(),
+      password,
+      await check.current?.take(),
+    )
     if (!res.ok) setError(res.error ?? 'Email atau kata sandi salah.')
     setBusy(false)
   }
@@ -121,9 +128,12 @@ export function AdminGate({
               required
             />
           </label>
-          <Button type="submit" variant="secondary" block loading={busy}>
-            Masuk
-          </Button>
+          <div>
+            <HumanCheck ref={check} locale="id" />
+            <Button type="submit" variant="secondary" block loading={busy}>
+              Masuk
+            </Button>
+          </div>
         </form>
       </section>
     </main>

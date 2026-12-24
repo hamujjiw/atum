@@ -325,6 +325,8 @@ export type AuthError =
   | 'samePassword'
   /** Pengiriman email sedang penuh atau bermasalah; sarankan masuk dengan Google. */
   | 'emailUnavailable'
+  /** Pengecekan bot tidak lolos atau tidak bisa jalan di browser ini. */
+  | 'humanCheck'
   | 'network'
   | 'unknown'
 
@@ -363,15 +365,16 @@ export interface AuthService {
     email: string,
     password: string,
     returnTo: string,
+    captchaToken?: string,
   ): Promise<AuthResult>
-  signInWithEmail(email: string, password: string): Promise<AuthResult>
+  signInWithEmail(email: string, password: string, captchaToken?: string): Promise<AuthResult>
   /** Dipanggil /masuk/lanjut setelah kembali dari Google atau dari tautan di email. */
   completeSignIn(): Promise<AuthResult>
   /**
    * Mengirim tautan atur ulang kata sandi. Hasilnya sama untuk email terdaftar atau tidak, supaya tidak bisa
-   * dipakai menebak akun; yang berbeda hanya gangguan jaringan dan batas kirim.
+   * dipakai menebak akun; yang berbeda hanya gangguan jaringan, batas kirim, dan pengecekan bot.
    */
-  requestPasswordReset(email: string): Promise<AuthResult>
+  requestPasswordReset(email: string, captchaToken?: string): Promise<AuthResult>
   /** Dipanggil /masuk/sandi-baru setelah membuka tautan atur ulang: menyimpan sandi baru lalu masuk. */
   setNewPassword(password: string): Promise<AuthResult>
   /** Mengirim tautan konfirmasi ganti email (`updateUser({ email })`) untuk akun email. */

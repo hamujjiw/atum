@@ -65,6 +65,7 @@ export const t = {
     productionRetry: 'Coba lagi tugas ketiknya.',
     clarify: 'Tulis satu kalimat pendek.',
     almost: 'Cek lagi ejaannya.',
+    polite: 'Bentuk sopannya:',
     particle: ({ right, wrong }: { right: string; wrong: string }) =>
       `Tulis ${right}, bukan ${wrong}.`,
   },
@@ -716,7 +717,6 @@ export const t = {
       tokyo: 'Tokyo',
       sendai: 'Sendai',
     } as Record<string, string>,
-    sheet: (n: number, total: number) => `Lembar ${n} dari ${total}`,
     sheetDot: (n: number) => `Ke lembar ${n}`,
     next: 'Lanjut',
     listen: 'Dengarkan surat',
@@ -975,6 +975,7 @@ export const t = {
         'Tautannya sudah terpakai atau kedaluwarsa. Kalau emailmu sudah dikonfirmasi, langsung masuk pakai email dan kata sandimu.',
       samePassword: 'Kata sandi barunya sama dengan yang lama. Pakai yang lain.',
       emailUnavailable: 'Gagal mengirim email sekarang. Coba lagi nanti atau pakai Google.',
+      humanCheck: 'Pengecekan keamanannya belum lolos. Coba lagi, atau pakai Google.',
       network: 'Koneksinya lagi putus. Cek internetmu, lalu coba lagi.',
       unknown: 'Ada yang tidak beres. Coba lagi sebentar.',
     },
@@ -2425,6 +2426,10 @@ export const t = {
         body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Jawaban polling sekali isi disimpan di Supabase bersama ID akun, level, Paw terakhir, streak, bahasa, dan versi aplikasi; ID akun dikosongkan saat akun dihapus. Pengumuman yang sudah ditutup dan jawaban polling di dalamnya dicatat per akun supaya tidak tampil dua kali, dan ikut terhapus bersama akun. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi).',
       },
       {
+        title: 'Pembelian paket',
+        body: 'Pembayaran diproses oleh DOKU. atum mengirim nomor pembelian, nominal, dan bahasa halaman bayar, dan tidak menerima atau menyimpan data kartu, rekening, maupun dompet digital. Yang disimpan di Supabase adalah paket, harga, waktu, status, dan persetujuan syarat. Bukti pembelian dikirim ke email akun lewat Resend. Setelah akun dihapus, catatan transaksi tetap disimpan tanpa identitas akun untuk pembukuan.',
+      },
+      {
         title: 'Balap Kucing',
         body: 'Balap Kucing hanya diikuti akun yang memilih nama tampilan. Nama itu, nama dan penampilan kucing, tingkat belajar, XP minggu ini, dan tanda paket terlihat oleh paling banyak 30 pengguna lain di grup yang sama. Nama akun, email, dan ID akun tidak ditampilkan. Ikut serta bisa dihentikan kapan saja dari halaman Balap Kucing, dan datanya terhapus bersama akun.',
       },
@@ -2438,7 +2443,7 @@ export const t = {
       },
       {
         title: 'Iklan dan analitik',
-        body: 'Situs produksi (atum.pet) di-host di Cloudflare dan memakai Cloudflare Web Analytics tanpa cookie pelacak, termasuk untuk kunjungan tanpa akun. Data kunjungan mencakup halaman, situs asal, negara, perangkat, browser, dan sistem operasi. Nama, email, jawaban, dan progres tidak dikirim ke analitik. Tidak ada iklan.',
+        body: 'Situs produksi (atum.pet) di-host di Cloudflare dan memakai Cloudflare Web Analytics tanpa cookie pelacak, termasuk untuk kunjungan tanpa akun. Data kunjungan mencakup halaman, situs asal, negara, perangkat, browser, dan sistem operasi. Nama, email, jawaban, dan progres tidak dikirim ke analitik. Formulir daftar, masuk, dan lupa kata sandi lewat email memakai Cloudflare Turnstile untuk membedakan manusia dari bot; Cloudflare menerima data teknis seperti alamat IP serta informasi browser dan perangkat, bukan email atau kata sandimu. Tidak ada iklan.',
       },
       {
         title: 'Hak kamu',
@@ -2453,7 +2458,7 @@ export const t = {
         body: 'Kalau cara atum menyimpan atau memakai datamu berubah, halaman ini akan diperbarui lebih dulu beserta tanggal berlakunya.',
       },
     ],
-    privacyEffective: 'Diperbarui 22 Desember 2026',
+    privacyEffective: 'Diperbarui 25 Desember 2026',
   },
 
   look: {

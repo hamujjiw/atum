@@ -73,6 +73,13 @@ export function activePlan(access: Access | null, now: number): Plan | null {
   return active.sort((a, b) => (b.endsAt ?? Infinity) - (a.endsAt ?? Infinity))[0] ?? null
 }
 
+/** Kapan Pass yang baru dibeli mulai: sesudah Pass terakhir yang masih berjalan, atau sekarang. */
+export const nextPassStart = (access: Access | null, now: number): number =>
+  Math.max(
+    now,
+    ...(access?.plans ?? []).map((plan) => (plan.kind === 'pass' ? (plan.endsAt ?? 0) : 0)),
+  )
+
 /** Batas koban harian: lebih tinggi selama paket berlaku, kembali biasa setelah Pass habis. */
 export const dailyCapOf = (access: Access | null, now: number): number =>
   activePlan(access, now) ? PLAN_DAILY_CAP : DAILY_CAP
@@ -83,7 +90,9 @@ export function accessFor(
   auth: { status: string; uid?: string },
 ): Access | null {
   if (!saved) return null
-  if (auth.status === 'guest') return { ...saved.access, createdAt: null, plans: [] }
+  // Pengunjung tanpa akun (halaman paket dan halaman dengar) mengikuti pengaturan umum, sama dengan tamu.
+  if (auth.status === 'guest' || auth.status === 'signedOut')
+    return { ...saved.access, createdAt: null, plans: [] }
   return auth.uid && auth.uid === saved.uid ? saved.access : null
 }
 

@@ -1,7 +1,7 @@
 -- Fondasi paket berbayar (keputusan pemilik, 22 Desember 2026). Semuanya mati secara bawaan: `lock_at` kosong berarti
 -- tidak ada materi yang terkunci, dan `shop` false berarti halaman beli hanya untuk admin. Penyedia pembayaran belum ada,
 -- jadi hak akses diberikan admin lewat RPC sesudah pembayarannya masuk. Hak akses dan pengaturannya ikut jawaban
--- `sync_pull`. Butuh 20261222130000_pengumuman.sql.
+-- `sync_pull`. Butuh 20261222130000_pengumuman.sql dan 20261224120000_event_jeda.sql.
 
 -- Hak akses per akun. Pass berbatas waktu; Maneki selamanya.
 create table public.entitlements (

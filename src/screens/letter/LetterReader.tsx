@@ -7,7 +7,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react'
-import { Button, Cat, Icon, IconButton, Paw } from '@/components/ui'
+import { Button, Icon, IconButton, Paw } from '@/components/ui'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
 import { wordSound } from '@/domain/itemSound'
@@ -32,6 +32,9 @@ import { allUnits } from '@/domain/courseView'
 import { cityOfStage, citiesOf } from '@/domain/city'
 import type { SrsItem } from '@/domain/srs'
 import { t } from '@/strings'
+import { useViewport } from '@/hooks/useLayoutScale'
+import { CityStamp } from './CityStamp'
+import { LetterScene } from './LetterScene'
 import styles from './Letter.module.css'
 import { cssRect } from '@/lib/zoom'
 
@@ -164,8 +167,14 @@ export function LetterReader({
   const { user, srs } = useAppState()
   const catName = letterAddressee(useCatName(), letter.sender, user?.displayName ?? undefined)
   const autoAudio = user?.settings.autoAudio ?? true
-  const [sheetIndex, setSheetIndex] = useState(() =>
-    Math.min(Math.max(initialSheet, 0), letter.sheets.length - 1),
+  // Desktop punya ruang untuk seluruh surat, jadi lembarnya disatukan.
+  const { desktop } = useViewport()
+  const sheets = useMemo(
+    () => (desktop ? [{ paras: letter.sheets.flatMap((entry) => entry.paras) }] : letter.sheets),
+    [desktop, letter.sheets],
+  )
+  const [openSheet, setSheetIndex] = useState(() =>
+    Math.min(Math.max(initialSheet, 0), sheets.length - 1),
   )
   const [direction, setDirection] = useState(1)
   const [turned, setTurned] = useState(false)
@@ -182,8 +191,9 @@ export function LetterReader({
   const [ruleShift, setRuleShift] = useState<number | null>(null)
   const readMs = useReadClock(pop !== null)
 
-  const total = letter.sheets.length
-  const sheet = letter.sheets[sheetIndex]
+  const total = sheets.length
+  const sheetIndex = Math.min(openSheet, total - 1)
+  const sheet = sheets[sheetIndex]
   const sentences = useMemo(
     () =>
       (sheet?.paras ?? []).flatMap((para: LetterPara, paraIndex: number) =>
@@ -245,7 +255,8 @@ export function LetterReader({
       if (cancelled) return
       alignJukugoRuby(box)
       const baseline = cssRect(probe).bottom - cssRect(box).top
-      setRuleShift(Math.round((baseline - 31) * 10) / 10)
+      const lineHeight = parseFloat(getComputedStyle(box).lineHeight)
+      setRuleShift(Math.round((baseline - lineHeight + 3) * 10) / 10)
     }
     run()
     const observer = new ResizeObserver(run)
@@ -346,7 +357,7 @@ export function LetterReader({
   const go = (to: number) => {
     if (to < 0 || to >= total || to === sheetIndex) return
     audioService.stop()
-    const nextHasBody = (letter.sheets[to]?.paras ?? []).some(
+    const nextHasBody = (sheets[to]?.paras ?? []).some(
       (para) => para.kind === 'body' && (para.jp.match(SENTENCE) ?? []).length > 0,
     )
     setHear(autoAudio && nextHasBody ? 0 : null)
@@ -426,8 +437,22 @@ export function LetterReader({
       <div className={styles.head}>
         <IconButton icon="close" label={t.common.close} onClick={onClose} />
         <div className={styles.who}>
-          <b>{t.letters.from(name)}</b>
-          <span>{t.letters.sheet(sheetIndex + 1, total)}</span>
+          <b>
+            {t.letters.from(name)}
+            {letter.sender !== 'bersama' && `, ${place}`}
+          </b>
+          <div className={styles.dots} role="group" hidden={total < 2}>
+            {sheets.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                className={styles.dot}
+                aria-label={t.letters.sheetDot(index + 1)}
+                aria-current={index === sheetIndex ? 'true' : undefined}
+                onClick={() => go(index)}
+              />
+            ))}
+          </div>
         </div>
         {sentences.length > 0 && (
           <ListenButton
@@ -450,22 +475,7 @@ export function LetterReader({
           onPointerUp={onPointerUp}
           onPointerCancel={() => (swipe.current = null)}
         >
-          <div className={styles.band}>
-            <span className={styles.avatar} aria-hidden="true">
-              {letter.sender === 'bersama' ? (
-                <Icon name="user" size={30} />
-              ) : (
-                <Cat mascot={letter.sender} face size={42} animated={false} />
-              )}
-            </span>
-            <span className={styles.bandTitle}>
-              <b>{name}</b>
-              <span>{place}</span>
-            </span>
-            <Paw size={22} className={styles.logo} />
-          </div>
           <div key={sheetIndex} className={styles.sheetBody} onScroll={() => setPop(null)}>
-            <Paw size={86} className={styles.trail} />
             <div
               ref={text}
               lang="ja"
@@ -477,6 +487,7 @@ export function LetterReader({
                 } as CSSProperties
               }
             >
+              {sheetIndex === 0 && <CityStamp place={letter.place} className={styles.stamp} />}
               {sheet?.paras.map((para, paraIndex) => (
                 <p
                   key={paraIndex}
@@ -542,6 +553,7 @@ export function LetterReader({
                 </p>
               ))}
             </div>
+            <LetterScene letter={letter} />
           </div>
         </div>
 
@@ -601,18 +613,6 @@ export function LetterReader({
         )}
       </div>
 
-      <div className={styles.dots} role="group">
-        {letter.sheets.map((_, index) => (
-          <button
-            key={index}
-            type="button"
-            className={styles.dot}
-            aria-label={t.letters.sheetDot(index + 1)}
-            aria-current={index === sheetIndex ? 'true' : undefined}
-            onClick={() => go(index)}
-          />
-        ))}
-      </div>
       <div className={styles.foot}>
         <Button
           block

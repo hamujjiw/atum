@@ -29,12 +29,17 @@ import { coursePawQuestions } from './pawQuestions'
 
 const copy = t.pawCourse
 
-// Penilai hampir benar dimuat terpisah saat pelajaran Paw dibuka, jauh sebelum soal ketik pertama.
+// Penilai hampir benar dan bentuk santai dimuat terpisah saat pelajaran Paw dibuka, jauh sebelum soal ketik pertama.
 let nearMiss: typeof import('@/domain/nearMissWrite').isNearMissWrite | undefined
-const loadNearMiss = () =>
-  import('@/domain/nearMissWrite').then((module) => {
-    nearMiss = module.isNearMissWrite
-  })
+let casual: typeof import('@/domain/casualWrite') | undefined
+const loadNearMiss = async () => {
+  const [near, plain] = await Promise.all([
+    import('@/domain/nearMissWrite'),
+    import('@/domain/casualWrite'),
+  ])
+  nearMiss = near.isNearMissWrite
+  casual = plain
+}
 const local = (text: { id: string; en: string }) => text[localeService.locale]
 const pawNumber = (id: string) => Number(id.replace('paw-', ''))
 const titleOf = (id: string) =>
@@ -121,6 +126,20 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
       const grade = gradeCoursePawWrite(entry, value)
       if (grade === 'correct') return { correct: true }
       if (grade === 'pattern') {
+        if (
+          casual &&
+          pawNumber(paw.id) >= casual.CASUAL_FROM_PAW &&
+          casual.isCasualWrite(entry, value)
+        )
+          return {
+            correct: true,
+            detail: (
+              <>
+                {copy.polite}
+                <FeedbackAnswer text={entry.example} />
+              </>
+            ),
+          }
         const readings = paw.words
           .filter(({ key }) => entry.words.includes(key))
           .flatMap(({ jp, spellings }) => [jp, ...(spellings ?? [])])

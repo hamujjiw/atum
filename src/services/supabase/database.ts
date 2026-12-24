@@ -346,6 +346,10 @@ export type Database = {
       admin_event_paused: { Args: never; Returns: boolean }
       admin_event_pause: { Args: { p_paused: boolean }; Returns: undefined }
       access_public: { Args: never; Returns: Json }
+      access_mine: { Args: never; Returns: Json }
+      purchase_mine: { Args: never; Returns: Json }
+      admin_purchases: { Args: { p_invoice?: string | null }; Returns: Json }
+      admin_purchase_refund: { Args: { p_invoice: string }; Returns: undefined }
       admin_access: { Args: never; Returns: Json }
       admin_access_set: {
         Args: { p_lock_at: string | null; p_shop: boolean }

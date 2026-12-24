@@ -50,6 +50,7 @@ export const t: Strings = {
     productionRetry: 'Try the typing tasks again.',
     clarify: 'Write one short sentence.',
     almost: 'Check the spelling.',
+    polite: 'The polite form:',
     particle: ({ right, wrong }: { right: string; wrong: string }) =>
       `Write ${right}, not ${wrong}.`,
   },
@@ -690,7 +691,6 @@ export const t: Strings = {
       tokyo: 'Tokyo',
       sendai: 'Sendai',
     } as Record<string, string>,
-    sheet: (n: number, total: number) => `Page ${n} of ${total}`,
     sheetDot: (n: number) => `Go to page ${n}`,
     next: 'Next',
     listen: 'Listen to the letter',
@@ -942,6 +942,7 @@ export const t: Strings = {
         'That link was already used or has expired. If your email is already confirmed, sign in with your email and password.',
       samePassword: "That's the same as your old password. Pick a different one.",
       emailUnavailable: 'Could not send the email right now. Try again later or use Google.',
+      humanCheck: 'The security check didn’t go through. Try again, or use Google.',
       network: 'Your connection dropped. Check your internet, then try again.',
       unknown: 'Something went wrong. Try again in a bit.',
     },
@@ -1212,7 +1213,7 @@ export const t: Strings = {
       { label: 'New', hint: 'due today' },
       { label: 'Learning', hint: 'every 2 days' },
       { label: 'Strong', hint: 'every week' },
-      { label: 'Memorized', hint: 'every month' },
+      { label: 'Mastered', hint: 'every month' },
     ],
     levelBar: (label: string, count: number, hint: string) =>
       `${label}: ${count} ${plural(count, 'item', 'items')}, ${hint}`,
@@ -2395,6 +2396,10 @@ export const t: Strings = {
         body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. One-time poll answers are stored in Supabase with the account ID, level, last Paw, streak, language, and app version; the account ID is cleared when the account is deleted. Closed announcements and the poll answers in them are recorded per account so they don’t show twice, and are deleted with the account. For admin statistics, Supabase also records account sign-in times, Paw Book downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version).',
       },
       {
+        title: 'Buying a plan',
+        body: 'Payments are processed by DOKU. atum sends the purchase number, amount, and payment page language, and never receives or stores card, bank account, or e-wallet details. What we keep in Supabase is the plan, price, time, status, and your agreement to the terms. Your receipt is emailed to your account address through Resend. If you delete your account, the transaction record stays for bookkeeping without your identity.',
+      },
+      {
         title: 'Cat Race',
         body: 'Only accounts that choose a display name take part in Cat Race. That name, your cat’s name and look, your study level, this week’s XP, and a plan tag are visible to up to 30 other users in the same group. Your account name, email, and account ID are never shown. You can stop taking part at any time from the Cat Race page, and the data is deleted with your account.',
       },
@@ -2408,7 +2413,7 @@ export const t: Strings = {
       },
       {
         title: 'Ads and analytics',
-        body: 'The production site (atum.pet) is hosted on Cloudflare and uses Cloudflare Web Analytics without tracking cookies, including visits without an account. Visit data includes pages, referring sites, country, device, browser, and operating system. Names, emails, answers, and progress are not sent to analytics. There are no ads.',
+        body: 'The production site (atum.pet) is hosted on Cloudflare and uses Cloudflare Web Analytics without tracking cookies, including visits without an account. Visit data includes pages, referring sites, country, device, browser, and operating system. Names, emails, answers, and progress are not sent to analytics. The email sign-up, sign-in, and password reset forms use Cloudflare Turnstile to tell people from bots; Cloudflare receives technical data such as your IP address and browser and device information, not your email or password. There are no ads.',
       },
       {
         title: 'Your rights',
@@ -2423,7 +2428,7 @@ export const t: Strings = {
         body: 'If the way atum stores or uses your data changes, this page will be updated first, along with the date the change takes effect.',
       },
     ],
-    privacyEffective: 'Updated December 22, 2026',
+    privacyEffective: 'Updated December 25, 2026',
   },
 
   look: {
