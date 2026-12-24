@@ -106,7 +106,7 @@ function ContactRow() {
         <span className={styles.contactEmail}>{CONTACT_EMAIL}</span>
       </a>
       <IconButton
-        icon={copied ? 'check' : 'cards'}
+        icon={copied ? 'check' : 'copy'}
         label={copied ? t.settings.copied : t.settings.copyEmail}
         onClick={() => {
           void navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true))

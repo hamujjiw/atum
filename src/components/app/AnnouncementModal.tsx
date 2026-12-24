@@ -14,7 +14,7 @@ import { PlanIntroModal } from './PlanIntroModal'
 /** Warna dari palet tahap (`data-tahap`), supaya tiap jenis langsung beda tanpa token baru. */
 const LOOK: Record<AnnouncementKind, { tone: number; icon: IconName; mood: 'idle' | 'cheer' }> = {
   info: { tone: 1, icon: 'info', mood: 'idle' },
-  event: { tone: 2, icon: 'ticket', mood: 'cheer' },
+  event: { tone: 2, icon: 'event', mood: 'cheer' },
   promo: { tone: 5, icon: 'shop', mood: 'cheer' },
   penting: { tone: 0, icon: 'alert', mood: 'idle' },
   polling: { tone: 3, icon: 'chat', mood: 'idle' },

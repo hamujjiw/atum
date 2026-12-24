@@ -22,6 +22,17 @@ const fill = (d: string, soft = false, edge = EDGE) => (
 
 const siluet = (d: string, soft = false) => fill(d, soft, 1.2)
 
+/** Bentuk tanpa garis tepi, untuk gambar yang lekuk dan lubangnya sudah persis. */
+const solid = (d: string, soft = false) => (
+  <path
+    d={d}
+    fill="currentColor"
+    fillRule="evenodd"
+    stroke="none"
+    opacity={soft ? SOFT : undefined}
+  />
+)
+
 /** Garis; tebalnya mengikuti `strokeWidth` ikon. */
 const line = (d: string, soft = false) => <path d={d} opacity={soft ? SOFT : undefined} />
 
@@ -199,6 +210,33 @@ export const glyphs = {
     'M12 19.8s-7.4-4.5-7.4-10A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.4 2.6c0 5.5-7.4 10-7.4 10z',
   ),
   bolt: fill('M13.4 3L5.4 13.2h5.4l-1 7.8 8.8-10.6h-5.6z'),
+  /** Lampion festival: hanya untuk event bulanan. */
+  event: solid(
+    'M8.5 1.3H15.5C16.3 1.3 17 2 17 2.8V3.9H7V2.8C7 2 7.7 1.3 8.5 1.3ZM7.3 5.2H16.7C19.7 6.5 21.7 9.1 21.7 12S19.7 17.5 16.7 18.8H7.3C4.3 17.5 2.3 14.9 2.3 12S4.3 6.5 7.3 5.2ZM8.6 5.2C6.8 9.5 6.8 14.5 8.6 18.8H10C8.3 14.5 8.3 9.5 10 5.2ZM15.4 5.2H14C15.7 9.5 15.7 14.5 14 18.8H15.4C17.2 14.5 17.2 9.5 15.4 5.2ZM7 20.1H17V21.2C17 22 16.3 22.7 15.5 22.7H8.5C7.7 22.7 7 22 7 21.2Z',
+  ),
+  /** Lembar soal bertanda seru: hanya untuk melaporkan soal. */
+  report: (
+    <>
+      {solid(
+        'M6.3 2.6H14.7C16.4 2.6 17.7 3.9 17.7 5.6V9.8C14.3 9.9 11.5 12.7 11.5 16.2C11.5 17.9 12.1 19.4 13.1 20.6H6.3C4.6 20.6 3.3 19.3 3.3 17.6V5.6C3.3 3.9 4.6 2.6 6.3 2.6ZM7.4 6.4A1 1 0 0 0 7.4 8.4H13.6A1 1 0 0 0 13.6 6.4ZM7.4 10.4A1 1 0 0 0 7.4 12.4H9.6A1 1 0 0 0 9.6 10.4Z',
+        true,
+      )}
+      {solid(
+        'M17.9 11.2A5.2 5.2 0 1 0 17.9 21.6A5.2 5.2 0 1 0 17.9 11.2ZM17.9 13A0.950.95 0 0 0 16.95 13.95V16.4A0.950.95 0 0 0 18.85 16.4V13.95A0.950.95 0 0 0 17.9 13ZM17.9 18A1.05 1.05 0 1 0 17.9 20.1A1.05 1.05 0 1 0 17.9 18Z',
+      )}
+    </>
+  ),
+  copy: (
+    <>
+      {solid(
+        'M6 2.6H13C14.7 2.6 16 3.9 16 5.6V6.6H11C8.5 6.6 6.6 8.5 6.6 11V16H6C4.3 16 3 14.7 3 13V5.6C3 3.9 4.3 2.6 6 2.6Z',
+        true,
+      )}
+      {solid(
+        'M11 8H18C19.7 8 21 9.3 21 11V18.4C21 20.1 19.7 21.4 18 21.4H11C9.3 21.4 8 20.1 8 18.4V11C8 9.3 9.3 8 11 8Z',
+      )}
+    </>
+  ),
   star: fill('M12 3.4l2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16.4l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z'),
   mail: (
     <>

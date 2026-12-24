@@ -33,7 +33,7 @@ export function EventBannerInner({ variant, progress, className, onOpen }: Event
         <span className={styles.accent} aria-hidden="true" />
         <span className={styles.rowBody}>
           <span className={styles.streakIcon} aria-hidden="true">
-            <Icon name="star" size={18} />
+            <Icon name="event" size={18} />
           </span>
           <span className={styles.streakBody}>
             <span className={styles.title}>

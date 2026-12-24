@@ -301,7 +301,9 @@ Ikon antarmuka (`Icon`, gambarnya di `src/components/ui/iconGlyphs.tsx`) memakai
 
 ### Pemakaian paw
 
-Paw hanya dipakai untuk identitas merek (logo, cap surat, sambutan) dan simpul pelajaran di peta. Streak memakai api, penguasaan huruf memakai segel centang, dan memuat memakai indikator netral. Jangan dipakai untuk tanda benar atau salah.
+Paw hanya dipakai untuk identitas merek (logo, cap surat, sambutan) dan simpul pelajaran di peta. Hari beruntun (streak) juga memakai paw, penguasaan huruf memakai segel centang, dan memuat memakai indikator netral. Jangan dipakai untuk tanda benar atau salah.
+
+Ikon yang tampil tanpa tulisan dan bisa disalahartikan punya gambar sendiri (keputusan pemilik 25 Desember 2026): `event` (lampion festival) untuk event bulanan, `report` (lembar soal bertanda seru) untuk melaporkan soal sehingga `flag` di ujian hanya berarti menandai soal, dan `copy` untuk menyalin. Label "Tiket Shinkansen" di hasil ujian tiket memakai `ticket`, bukan bintang atau jam; `clock` hanya untuk waktu dan jeda menunggu. Ikon dobel lain yang didampingi tulisan sengaja dibiarkan.
 
 ### Latar mizutama
 

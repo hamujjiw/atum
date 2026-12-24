@@ -708,7 +708,7 @@ export function Summary({
               )}
               {hasEvent && event && (
                 <div className={styles.eventRow} data-event-summary>
-                  <Icon name="star" size={18} className={styles.eventIcon} />
+                  <Icon name="event" size={18} className={styles.eventIcon} />
                   <span>
                     {event.unlockedSet
                       ? t.event.unlocked(t.sets[event.unlockedSet].name)

@@ -645,7 +645,7 @@ export function LessonPlayer({
             !toTeach &&
             !pop &&
             (phase === 'answering' || phase === 'checked') && (
-              <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
+              <IconButton icon="report" label={t.report.open} onClick={() => setReportOpen(true)} />
             )}
         </div>
 
