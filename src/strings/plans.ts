@@ -65,7 +65,7 @@ const id = {
     },
     {
       title: 'Pembeli di bawah 18 tahun',
-      body: 'Pembelian perlu izin orang tua atau wali.',
+      body: 'Pembelian perlu izin orang tua atau wali. Dengan menyetujui syarat ini, pembeli menyatakan izinnya sudah ada.',
     },
     {
       title: 'Perubahan syarat',
@@ -87,7 +87,6 @@ const id = {
     account: 'Akun',
     total: 'Total',
     agree: ['Aku setuju dengan ', 'syarat pembelian', '.'],
-    minor: 'Kalau umurku di bawah 18 tahun, orang tua atau waliku sudah mengizinkan.',
     pay: (price: string) => `Bayar ${price}`,
     note: 'Dibayar lewat DOKU. Uang bisa kembali dalam 7 hari.',
     errors: {
@@ -199,7 +198,7 @@ const en: PlanStrings = {
     },
     {
       title: 'Buyers under 18',
-      body: 'Buying needs permission from a parent or guardian.',
+      body: 'Buying needs permission from a parent or guardian. By agreeing to these terms, the buyer confirms they have it.',
     },
     {
       title: 'Changes to these terms',
@@ -220,7 +219,6 @@ const en: PlanStrings = {
     account: 'Account',
     total: 'Total',
     agree: ['I agree to the ', 'purchase terms', '.'],
-    minor: 'If I’m under 18, my parent or guardian has said yes.',
     pay: (price) => `Pay ${price}`,
     note: 'Paid through DOKU. Refundable within 7 days.',
     errors: {

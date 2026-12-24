@@ -103,7 +103,7 @@ export function Checkout() {
             <span>
               {before}
               <Link to="/tentang/syarat">{terms}</Link>
-              {after} {copy.minor}
+              {after}
             </span>
           </label>
         </div>
