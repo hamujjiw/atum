@@ -690,7 +690,6 @@ export const t: Strings = {
       tokyo: 'Tokyo',
       sendai: 'Sendai',
     } as Record<string, string>,
-    sheet: (n: number, total: number) => `Page ${n} of ${total}`,
     sheetDot: (n: number) => `Go to page ${n}`,
     next: 'Next',
     listen: 'Listen to the letter',

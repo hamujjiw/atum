@@ -1,20 +1,18 @@
 import { Cat } from '@/components/ui'
-import type { LetterSender } from '@/domain/letters'
-import { cityPaper } from './cityPaper'
+import { letterWriters, type LetterScript } from '@/domain/letters'
+import { sceneUrl } from './cityPaper'
 import styles from './Letter.module.css'
 
 /** Kaki kertas: pemandangan kota pengirim dan kucing yang menulis suratnya. */
-export function LetterScene({ place, sender }: { place: string; sender: LetterSender }) {
+export function LetterScene({ letter }: { letter: LetterScript }) {
+  const writers = letterWriters(letter)
   return (
     <div className={styles.scene} aria-hidden="true">
-      <svg
-        className={styles.sceneArt}
-        viewBox="0 0 480 180"
-        focusable="false"
-        dangerouslySetInnerHTML={{ __html: cityPaper(place).scene }}
-      />
-      <span className={styles.sceneCat}>
-        <Cat mascot={sender === 'bersama' ? 'atum' : sender} size={120} label="" />
+      <img className={styles.sceneArt} src={sceneUrl(letter.place)} alt="" />
+      <span className={styles.sceneCats} data-count={writers.length}>
+        {writers.map((writer) => (
+          <Cat key={writer} mascot={writer} size={writers.length > 2 ? 84 : 116} label="" />
+        ))}
       </span>
     </div>
   )

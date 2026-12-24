@@ -39,6 +39,7 @@ python3 tools/scene-generator/scenes.py src/assets/scene   # gambar ulang latar 
 node tools/scene-generator/shinkansen3d/render.mjs <folder dengan node_modules/three> <keluaran>   # render ulang kereta dan bidikan 3D (three.js lewat Playwright), lalu salin ke src/assets/kota
 node tools/memory-art/build.mjs   # bangun ulang content/kana-hints.json dan content/kanji-hints.json (cara ingat huruf) dari letters.mjs dan kanji.mjs di folder yang sama
 python3 tools/buku-jft/build.py --check --manifest src/domain/bukuJftManifest.json   # periksa 16 bab Buku JFT dan tulis isi halaman dengarnya; cetak PDF lewat tools/buku-jft/render.mjs
+node --experimental-strip-types tools/letter-art/build.mjs   # bangun ulang perangko dan pemandangan surat Tegami per kota di src/assets/surat
 node tools/costume-art/build.mjs [folder]   # bangun ulang gambar 16 set di src/components/ui/setArtData.ts (dan folder/sets.json untuk costume-check)
 node tools/costume-check/check.mjs <sets.json> [folder]   # pemeriksaan otomatis sambungan kostum per frame (PRD Kostum Set 4.7), contoh masukan tools/costume-check/contoh-set.json; set `fill: true` dan `hideArms: true`, markup `head`, `body`, `back` seperti di setArtData.ts
 ```
@@ -77,6 +78,7 @@ src/components/ui/    komponen dasar: Button, IconButton, Card, ChoiceButton, Pr
                       setArt.ts (applySet) dengan gambar di setArtData.ts, pakaian obrolan dan tuan rumah di costumeArt.ts
 src/assets/cat/rig/   maskot ber-rig: {atum,miko,ace,mochi}-remaja.svg (kucing tidak tumbuh, satu bentuk)
 src/assets/scene/     latar obrolan kucing (11 tempat) dan koper, dibuat tools/scene-generator/scenes.py
+src/assets/surat/     perangko dan pemandangan kaki surat per kota, dibuat tools/letter-art
 src/assets/kota/      render 3D dari layar tiba lama yang disimpan untuk layar penggantinya: tiba-latar.jpg, tiba-kereta.png, tiba-jauh.jpg, tiba-dekat(-buka).jpg (shinkansen3d)
 src/components/exercises/  L01 sampai L09 (L08 menulis huruf)
 src/components/player/     pemutar pelajaran, kartu penjelasan, lembar umpan balik, pop kombo (ComboPop)

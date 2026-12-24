@@ -92,7 +92,6 @@ for (const [width, height] of [
   }) => {
     await page.setViewportSize({ width: width!, height: height! })
     await openLetter(page, 'surat-h3')
-    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
     await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
     await page
       .getByRole('group')

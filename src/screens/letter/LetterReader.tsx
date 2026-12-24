@@ -255,7 +255,8 @@ export function LetterReader({
       if (cancelled) return
       alignJukugoRuby(box)
       const baseline = cssRect(probe).bottom - cssRect(box).top
-      setRuleShift(Math.round((baseline - 31) * 10) / 10)
+      const lineHeight = parseFloat(getComputedStyle(box).lineHeight)
+      setRuleShift(Math.round((baseline - lineHeight + 3) * 10) / 10)
     }
     run()
     const observer = new ResizeObserver(run)
@@ -437,7 +438,8 @@ export function LetterReader({
         <IconButton icon="close" label={t.common.close} onClick={onClose} />
         <div className={styles.who}>
           <b>
-            {t.letters.from(name)}, {place}
+            {t.letters.from(name)}
+            {letter.sender !== 'bersama' && `, ${place}`}
           </b>
           <div className={styles.dots} role="group" hidden={total < 2}>
             {sheets.map((_, index) => (
@@ -551,7 +553,7 @@ export function LetterReader({
                 </p>
               ))}
             </div>
-            <LetterScene place={letter.place} sender={letter.sender} />
+            <LetterScene letter={letter} />
           </div>
         </div>
 

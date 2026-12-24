@@ -94,6 +94,20 @@ export const letterSpeaker = (letter: Pick<LetterScript, 'id' | 'sender'>): Masc
  */
 export const spokenSentence = (jp: string): string => jp.replaceAll('{nama}さん', 'あなた')
 
+const SIGNATURES = [
+  ['アトム', 'atum'],
+  ['ミコ', 'miko'],
+  ['エース', 'ace'],
+  ['モチ', 'mochi'],
+] as const
+
+/** Kucing yang menandatangani surat; surat bersama ditandatangani beberapa kucing. */
+export function letterWriters(letter: LetterScript) {
+  if (letter.sender !== 'bersama') return [letter.sender]
+  const signature = letter.sheets.at(-1)?.paras.at(-1)?.jp ?? ''
+  return SIGNATURES.filter(([jp]) => signature.includes(jp)).map(([, mascot]) => mascot)
+}
+
 export const letterKey = (letterId: string) => letterId
 
 export interface LetterLocation {

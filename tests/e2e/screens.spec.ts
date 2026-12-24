@@ -186,7 +186,7 @@ for (const [width, height] of SIZES) {
             const text = document.querySelector<HTMLElement>('[lang="ja"][class*="text"]')
             const probe = text?.querySelector<HTMLElement>('[data-probe]')
             if (!text || !probe) return null
-            const lineHeight = 34
+            const lineHeight = parseFloat(getComputedStyle(text).lineHeight)
             const top = text.getBoundingClientRect().top
             const baseline = probe.getBoundingClientRect().bottom - top
             const shift = parseFloat(getComputedStyle(text).getPropertyValue('--rule-shift'))
@@ -195,7 +195,7 @@ for (const [width, height] of SIZES) {
             )
             return {
               overflow: text.scrollHeight - text.clientHeight,
-              // Garis ada di tiap 34 px mulai 32,5 px, digeser sebesar --rule-shift.
+              // Garis ada di tiap baris, 1,5 px di atas batas bawahnya, digeser sebesar --rule-shift.
               gap: shift + (lineHeight - 1.5) - baseline,
               lineMultiples: paras.every(
                 (h) => Math.abs(h / lineHeight - Math.round(h / lineHeight)) < 0.02,
@@ -204,7 +204,7 @@ for (const [width, height] of SIZES) {
           })
           expect(measure, 'teks surat ada').not.toBeNull()
           expect(measure?.overflow, `lembar ${index + 1} meluap`).toBeLessThanOrEqual(0)
-          expect(measure?.lineMultiples, 'tinggi baris tetap 34 px').toBe(true)
+          expect(measure?.lineMultiples, 'baris tidak melar').toBe(true)
           expect(measure?.gap, 'garis menempel di bawah huruf').toBeGreaterThanOrEqual(0)
           expect(measure?.gap).toBeLessThanOrEqual(3)
         }
@@ -282,7 +282,7 @@ test('surat: popup amplop muncul sekali dan didahulukan dari ngobrol, titik di t
   await expect(popup).toBeVisible()
   await button(page, 'Buka surat').click()
   await expect(page.getByRole('dialog', { name: 'Surat dari Atum' })).toBeVisible()
-  await expect(page.getByText('Lembar 1 dari 2')).toBeVisible({ timeout: 4000 })
+  await expect(button(page, 'Ke lembar 2')).toBeVisible({ timeout: 4000 })
   await button(page, 'Lanjut').click()
   await button(page, 'Selesai membaca').click()
   await answerLetter(page, false)

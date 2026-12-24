@@ -1,5 +1,5 @@
 import { useId, type CSSProperties } from 'react'
-import { PAW_PAD } from '@/components/ui'
+import { Cat, Icon, PAW_PAD } from '@/components/ui'
 import { PAW_TOES } from '@/components/ui/pawShape'
 import type { LetterSender } from '@/domain/letters'
 import { cx } from '@/lib/cx'
@@ -8,7 +8,7 @@ import styles from './Envelope.module.css'
 
 interface EnvelopeProps {
   sender: LetterSender
-  /** Kota pengirim, untuk perangko dan cap pos. */
+  /** Kota pengirim, untuk perangko dan cap pos; tanpa kota, perangkonya wajah pengirim. */
   place?: string
   /** Urutan buka: segel lepas, tutup berbalik, kertas naik. */
   opening?: boolean
@@ -32,7 +32,7 @@ const SEAL_POINTS = Array.from({ length: 14 }, (_, index) => {
  */
 export function Envelope({
   sender,
-  place = 'hiroshima',
+  place,
   opening = false,
   float = false,
   open = false,
@@ -113,7 +113,19 @@ export function Envelope({
           />
         </svg>
       </span>
-      <CityStamp place={place} mark={size > 100} className={styles.stamp} />
+      {place ? (
+        <CityStamp place={place} className={styles.cityStamp} />
+      ) : (
+        <span className={styles.stamp}>
+          <span className={styles.stampFace}>
+            {sender === 'bersama' ? (
+              <Icon name="user" size={22} />
+            ) : (
+              <Cat mascot={sender} face size={32} animated={false} label="" />
+            )}
+          </span>
+        </span>
+      )}
       <svg className={styles.seal} viewBox="0 0 50 50" focusable="false">
         <polygon
           points={SEAL_POINTS}

@@ -1,5 +1,5 @@
 import { cx } from '@/lib/cx'
-import { cityPaper } from './cityPaper'
+import { stampUrl } from './cityPaper'
 import styles from './CityStamp.module.css'
 
 /** Perangko kota pengirim dengan cap pos; `mark` mematikan capnya untuk ukuran kecil. */
@@ -15,11 +15,7 @@ export function CityStamp({
   return (
     <span className={cx(styles.stamp, className)} aria-hidden="true">
       <span className={styles.perf}>
-        <svg
-          viewBox="0 0 56 68"
-          focusable="false"
-          dangerouslySetInnerHTML={{ __html: cityPaper(place).stamp }}
-        />
+        <img src={stampUrl(place)} alt="" />
       </span>
       {mark && (
         <svg className={styles.mark} viewBox="0 0 92 46" focusable="false">
@@ -33,7 +29,7 @@ export function CityStamp({
             <circle cx="20.8" cy="17.4" r="2.3" />
             <circle cx="25.6" cy="17.4" r="2.3" />
             <circle cx="29.6" cy="21" r="2.1" />
-            <path d="M23.2 22c3 0 5.6 3 5.2 5.4-.4 2.2-2.8 1.8-5.2 1.8s-4.800.4-5.200-1.800c-.4-2.400 2.200-5.400 5.200-5.400Z" />
+            <path d="M23.2 22c3 0 5.6 3 5.2 5.4-.4 2.2-2.8 1.8-5.2 1.8s-4.8.4-5.2-1.8c-.4-2.4 2.2-5.4 5.2-5.4Z" />
           </g>
         </svg>
       )}

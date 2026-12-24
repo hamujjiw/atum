@@ -52,17 +52,6 @@
   line-height: var(--type-body-leading);
 }
 
-.who span {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-  color: var(--color-text-muted);
-}
-
 .paperWrap {
   position: relative;
   flex: 1;
@@ -87,20 +76,6 @@
   touch-action: pan-y;
 }
 
-.band {
-  --band-ink: var(--letter-ink);
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--space-3);
-  height: 54px;
-  padding: 0 var(--space-3);
-  background-color: var(--letter-paper);
-  border-bottom: 2px dashed var(--letter-edge);
-  color: var(--band-ink);
-}
-
 .paper[data-paper='miko'] {
   --band: var(--letter-band-miko);
 }
@@ -111,43 +86,6 @@
 
 .paper[data-paper='mochi'] {
   --band: var(--letter-band-edge-mochi);
-}
-
-.avatar {
-  display: grid;
-  flex: none;
-  width: 42px;
-  height: 42px;
-  border: 2px solid var(--letter-edge);
-  border-radius: var(--radius-small);
-  place-items: center;
-  color: var(--band-ink);
-}
-
-.bandTitle {
-  min-width: 0;
-  flex: 1;
-  line-height: 1.15;
-}
-
-.bandTitle b {
-  display: block;
-  font-size: var(--type-caption);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-caption-leading);
-}
-
-.bandTitle span {
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-  opacity: 0.9;
-}
-
-.logo {
-  flex: none;
-  color: var(--band);
-  transform: rotate(-10deg);
 }
 
 .sheetBody {
@@ -182,17 +120,23 @@
   width: 100%;
 }
 
-.sceneCat {
+.sceneCats {
   position: absolute;
-  right: 6%;
+  right: 5%;
   bottom: 4px;
+  display: flex;
+  align-items: flex-end;
   transform: scale(0.78);
-  transform-origin: 80% 100%;
+  transform-origin: 100% 100%;
 }
 
-@container (max-height: 124px) {
+.sceneCats > * + * {
+  margin-left: -22px;
+}
+
+@container (max-height: 107px) {
   .sceneArt,
-  .sceneCat {
+  .sceneCats {
     display: none;
   }
 }
@@ -205,15 +149,6 @@
   .scene {
     margin-inline: calc(-1 * var(--space-3));
   }
-}
-
-.trail {
-  position: absolute;
-  right: 10px;
-  bottom: 8px;
-  color: var(--letter-band-atum);
-  opacity: 0.1;
-  pointer-events: none;
 }
 
 .text {
@@ -596,20 +531,25 @@
   .head {
     padding-block: var(--space-1);
   }
-
-  .band {
-    height: calc(var(--tap-min) + var(--space-2));
-  }
-
-  .dots {
-    padding-top: 0;
-  }
 }
 
 @media (min-width: 1024px) {
   .card {
     max-width: 640px;
-    max-height: 760px;
+    height: auto;
+    max-height: min(820px, calc(100 * var(--dvh) - var(--space-6)));
+  }
+
+  .paperWrap {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+  }
+
+  .paper {
+    flex: 0 1 auto;
+    height: auto;
+    min-height: 0;
   }
 
   .text {
@@ -627,12 +567,20 @@
   }
 
   .scene {
+    flex: 0 1 236px;
     margin-inline: calc(-1 * var(--space-6));
   }
 
-  .sceneCat {
+  .sceneCats {
     bottom: 8px;
     transform: none;
+  }
+
+  @container (max-height: 196px) {
+    .sceneArt,
+    .sceneCats {
+      display: none;
+    }
   }
 
   .stamp {
@@ -640,10 +588,35 @@
   }
 }
 
+/* Layar pendek: baris sedikit lebih rapat supaya surat terpanjang tetap satu lembar tanpa gulir. */
+@media (max-width: 1023px) and (max-height: 700px) {
+  .text {
+    --lh: 36px;
+  }
+}
+
 @media (max-width: 374px) {
   .text {
     --lh: 36px;
     font-size: var(--jp-sm);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 840px) {
+  .text {
+    --lh: 38px;
+    font-size: var(--jp-base);
+  }
+
+  .text ruby {
+    --base-line: 25px;
+  }
+}
+
+@media (max-width: 400px) {
+  .who b {
+    font-size: var(--type-caption);
+    line-height: var(--type-caption-leading);
   }
 }
 
