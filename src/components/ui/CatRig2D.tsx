@@ -1364,6 +1364,7 @@ export function CatRig2D({
           hBot,
           hMid,
           headYOff,
+          headTilt,
           headScaleX,
           frontShift,
           frontScaleX,

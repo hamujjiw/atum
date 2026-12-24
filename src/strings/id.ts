@@ -2856,6 +2856,18 @@ export const t = {
       name: 'Penunggang Koi',
       line: 'Terbang naik koi raksasa.',
     },
+    kunang: {
+      name: 'Lampion Kunang',
+      line: 'Ekornya nyala kayak lampion.',
+    },
+    bintang: {
+      name: 'Bintang Jatuh',
+      line: 'Bintang yang turun buat main.',
+    },
+    kakigori: {
+      name: 'Es Serut',
+      line: 'Dingin, manis, siram stroberi.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {

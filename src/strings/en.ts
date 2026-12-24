@@ -2823,6 +2823,18 @@ export const t: Strings = {
       name: 'Koi Rider',
       line: 'Up in the sky on a giant koi.',
     },
+    kunang: {
+      name: 'Firefly Lantern',
+      line: 'Glows like a little lantern.',
+    },
+    bintang: {
+      name: 'Fallen Star',
+      line: 'A star that came down to play.',
+    },
+    kakigori: {
+      name: 'Shaved Ice',
+      line: 'Cold, sweet, strawberry on top.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {

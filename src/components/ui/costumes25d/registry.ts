@@ -16,6 +16,9 @@ const loadOni: BatchLoader = () => import('./batch-oni').then((m) => m.BATCH_ONI
 const loadHina: BatchLoader = () => import('./batch-hina').then((m) => m.BATCH_HINA)
 const loadDango: BatchLoader = () => import('./batch-dango').then((m) => m.BATCH_DANGO)
 const loadKoi: BatchLoader = () => import('./batch-koi').then((m) => m.BATCH_KOI)
+const loadKunang: BatchLoader = () => import('./batch-kunang').then((m) => m.BATCH_KUNANG)
+const loadBintang: BatchLoader = () => import('./batch-bintang').then((m) => m.BATCH_BINTANG)
+const loadKakigori: BatchLoader = () => import('./batch-kakigori').then((m) => m.BATCH_KAKIGORI)
 
 /**
  * Peta malas seluruh 38 set kostum 2.5D ke pemuat batch dinamisnya.
@@ -64,6 +67,9 @@ export const COSTUME_25D_BATCH_MAP: Record<SetId, BatchLoader> = {
   hina: loadHina,
   sanshoku: loadDango,
   koinobori: loadKoi,
+  kunang: loadKunang,
+  bintang: loadBintang,
+  kakigori: loadKakigori,
 }
 
 export const HAS_COSTUME_25D: ReadonlySet<SetId> = new Set(

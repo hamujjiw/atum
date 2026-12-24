@@ -19,7 +19,18 @@ export interface SetArt {
 }
 
 const BASE_SET_ART: Record<
-  Exclude<SetId, 'santa' | 'oshogatsu' | 'oni' | 'hina' | 'sanshoku' | 'koinobori'>,
+  Exclude<
+    SetId,
+    | 'santa'
+    | 'oshogatsu'
+    | 'oni'
+    | 'hina'
+    | 'sanshoku'
+    | 'koinobori'
+    | 'kunang'
+    | 'bintang'
+    | 'kakigori'
+  >,
   SetArt
 > = {
   kerja: {
@@ -293,6 +304,33 @@ const KOINOBORI_BODY = BASE_SET_ART.kerja.body
   .replaceAll('#F7B2A5', '#FFFAF0')
   .replaceAll('#FCE3A0', '#FFFFFF')
 
+const KUNANG_HEAD =
+  '<g transform="translate(120 58)"><path d="M-18 -16 C-20 -32 -28 -38 -34 -39 M18 -16 C20 -32 28 -38 34 -39" fill="none" stroke="#4B4146" stroke-width="4" stroke-linecap="round"/><circle cx="-35" cy="-39" r="5.4" fill="#F4FF96" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="35" cy="-39" r="5.4" fill="#F4FF96" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-38 6 C-38 -16 -20 -26 0 -26 C20 -26 38 -16 38 6 Q0 12 -38 6 Z" fill="#5665A8" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -23 Q0 -4 13 -23" fill="#FF9A8A" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g>'
+
+const KUNANG_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#E9FF8C')
+  .replaceAll('#D4B392', '#FF9A8A')
+  .replaceAll('#DCC3A8', '#CDEB6A')
+  .replaceAll('#C7A584', '#8FB42F')
+
+const BINTANG_HEAD =
+  '<g transform="translate(120 58)"><path d="M-46 4 L-20 -12 L-6 -42 Q0 -50 6 -42 L20 -12 L46 4 Q0 14 -46 4 Z" fill="#FFD95E" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-8 -26 Q-5 -34 -2 -38" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></g>'
+
+const BINTANG_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#5A63B4')
+  .replaceAll('#D4B392', '#FFD95E')
+  .replaceAll('#DCC3A8', '#4A5299')
+  .replaceAll('#C7A584', '#2B2F66')
+
+const KAKIGORI_HEAD =
+  '<g transform="translate(120 58)"><path d="M-40 6 C-48 -4 -40 -16 -30 -14 C-28 -28 -14 -34 0 -34 C14 -34 28 -28 30 -14 C40 -16 48 -4 40 6 Q0 12 -40 6 Z" fill="#EFF9FF" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-28 -10 C-26 -26 -12 -32 0 -32 C12 -32 26 -26 28 -10 C20 -2 14 -4 10 -10 C4 -2 -4 -2 -8 -10 C-14 -3 -22 -2 -28 -10 Z" fill="#FB6F86" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cy="-36" r="6.4" fill="#EF3F57" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g>'
+
+const KAKIGORI_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#EAF7FF')
+  .replaceAll('#D4B392', '#A5DCF6')
+  .replaceAll('#DCC3A8', '#CFE9F7')
+  .replaceAll('#C7A584', '#86BFE0')
+
 export const SET_ART: Record<SetId, SetArt> = {
   ...BASE_SET_ART,
   santa: {
@@ -324,5 +362,20 @@ export const SET_ART: Record<SetId, SetArt> = {
     top: 18,
     head: KOINOBORI_HEAD,
     body: KOINOBORI_BODY,
+  },
+  kunang: {
+    top: 14,
+    head: KUNANG_HEAD,
+    body: KUNANG_BODY,
+  },
+  bintang: {
+    top: 10,
+    head: BINTANG_HEAD,
+    body: BINTANG_BODY,
+  },
+  kakigori: {
+    top: 16,
+    head: KAKIGORI_HEAD,
+    body: KAKIGORI_BODY,
   },
 }

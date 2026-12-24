@@ -479,13 +479,13 @@ test('koban: saldo dihitung dari koban lama, koban baru, bonus, dan yang dibelan
 })
 
 // Tiap event bulanan menambah satu set eksklusif; 34 set dijual (11.550 koban) tetap.
-test('katalog set: 42 set, tingkat, kota, dan harga', () => {
+test('katalog set: 45 set, tingkat, kota, dan harga', () => {
   const ids = CATALOG.map((entry) => entry.id)
-  expect(ids).toHaveLength(42)
-  expect(new Set(ids).size).toBe(42)
+  expect(ids).toHaveLength(45)
+  expect(new Set(ids).size).toBe(45)
   expect([...ids].sort()).toEqual([...SETS].sort())
   for (const entry of CATALOG) expect(isSet(entry.id) && entry.available).toBe(true)
-  expect(availableIds()).toHaveLength(42)
+  expect(availableIds()).toHaveLength(45)
   expect(priceOf(catalogEntry('kerja')!)).toBe(150)
   expect(priceOf(catalogEntry('yatai')!)).toBe(150)
   expect(priceOf(catalogEntry('tsuyu')!)).toBe(150)

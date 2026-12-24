@@ -1,6 +1,7 @@
 import type { EventTheme } from '@/domain/seasonalEvent'
 import { EVENT_SCENES } from './eventScenes'
 import { hanami, hinamatsuri, tango } from './storiesSpring'
+import { hotaru, natsu, tanabata } from './storiesSummer'
 import {
   at,
   bean,
@@ -285,4 +286,7 @@ export const EVENT_STORIES: Partial<Record<EventTheme, () => StoryPanel[]>> = {
   hinamatsuri,
   hanami,
   tango,
+  hotaru,
+  tanabata,
+  natsu,
 }

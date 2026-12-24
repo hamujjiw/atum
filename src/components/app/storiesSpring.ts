@@ -15,28 +15,9 @@ import {
   TOP,
   type StoryPanel,
 } from './storyArt'
+import { HEAD, kittyHead, type KittyMood } from './storyKitty'
 
 /** Komik event Maret, April, dan Mei. */
-
-/* ---------- Kucing kecil ---------- */
-
-type KittyMood = 'senang' | 'bingung' | 'ssst' | 'kaget'
-
-const HEAD = `M-31 3C-33 -13 -31 -30 -26 -40L-11 -28Q0 -30 11 -28L26 -40C31 -30 33 -13 31 3C31 21 17 28 0 28C-17 28 -31 21 -31 3Z`
-const EARS = `<path d="M-26 -23L-23.6 -32.6L-15.4 -26ZM26 -23L23.6 -32.6L15.4 -26Z" fill="#f7a8b8"/>`
-
-const dot = (x: number, look = 0) =>
-  `<ellipse cx="${x}" cy="1" rx="4" ry="5" fill="#2d2528"/><circle cx="${x - 1.2 + look}" cy="-1" r="1.7" fill="#fff"/>`
-
-const KITTY_FACE: Record<KittyMood, string> = {
-  senang: `<path d="M-17 3Q-12.4 -4 -8 3M8 3Q12.4 -4 17 3" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M-4 8H4Q3.6 15 0 15Q-3.6 15 -4 8Z" fill="#8f3a35" stroke="${INK}" stroke-width="1.8" ${RL}/>`,
-  bingung: `${dot(-11, 2.4)}${dot(13, 2.4)}<path d="M-17 -9L-8 -11.6M18 -11.6L9 -9" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="1" cy="12" rx="2.6" ry="3.2" fill="#8f3a35" stroke="${INK}" stroke-width="1.8"/>`,
-  ssst: `<path d="M-17 1Q-12.4 6 -8 1M8 1Q12.4 6 17 1" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cy="11" r="2.2" fill="#8f3a35" stroke="${INK}" stroke-width="1.6"/>`,
-  kaget: `<circle cx="-12" cy="0" r="6.4" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="12" cy="0" r="6.4" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="-12" cy="0" r="2.4" fill="#2d2528"/><circle cx="12" cy="0" r="2.4" fill="#2d2528"/><ellipse cy="14" rx="4" ry="5.4" fill="#8f3a35" stroke="${INK}" stroke-width="1.8"/>`,
-}
-
-const kittyHead = (fur: string, mood: KittyMood) =>
-  `<path d="${HEAD}" fill="${fur}" stroke="${INK}" stroke-width="3" ${RL}/>${EARS}<ellipse cx="-19" cy="10" rx="4.4" ry="2.8" fill="#f28fa0" opacity=".65"/><ellipse cx="19" cy="10" rx="4.4" ry="2.8" fill="#f28fa0" opacity=".65"/>${KITTY_FACE[mood]}`
 
 /** Boneka hina berwujud kucing: jubah melebar dengan kerah berlapis. */
 const doll = (fur: string, robe: string, dark: string, mood: KittyMood, hat: string, hold = '') =>
@@ -178,12 +159,8 @@ export const hanami = (): StoryPanel[] => [
       <path d="M96 128L122 108H262L282 128L270 146H96Z" fill="#ef6a72" stroke="${INK}" stroke-width="3" ${RL}/><path d="M118 116H266" stroke="#ffd98a" stroke-width="2.6"/>
       ${at(140, 84, 0.68, -4, watcher('#ffd9a0', '#7cb5dc', -1))}${at(192, 82, 0.74, 3, watcher('#fffaf2', '#8fcf9f', 1))}${at(246, 86, 0.66, 5, watcher('#8f8794', '#f7c35c', 1))}
       ${petals([
-        [30, 74, 30],
-        [82, 60, -40],
-        [116, 34, 70],
-        [164, 66, 10],
-        [216, 72, -20],
-        [62, 100, 60],
+        [44, 84, 30],
+        [122, 100, -40],
         [276, 98, 20],
       ])}`,
     bubble: { parts: [['きれい！', '']], x: 66, y: 34, w: 92, h: 38, tip: [120, 62] },

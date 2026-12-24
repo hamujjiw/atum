@@ -21,6 +21,9 @@ const THEMES: Record<EventTheme, { title: string; reward: string }> = {
   hinamatsuri: { title: 'ひな祭り', reward: 'Boneka Hina' },
   hanami: { title: 'お花見', reward: 'Dango Tiga Warna' },
   tango: { title: 'こいのぼり', reward: 'Penunggang Koi' },
+  hotaru: { title: 'ほたる', reward: 'Lampion Kunang' },
+  tanabata: { title: '七夕', reward: 'Bintang Jatuh' },
+  natsu: { title: 'かき氷', reward: 'Es Serut' },
   santa: { title: 'そりサンタ', reward: 'Santa Kereta Salju' },
 }
 

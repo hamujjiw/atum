@@ -95,6 +95,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   set('hina', 'eksklusif'),
   set('sanshoku', 'eksklusif'),
   set('koinobori', 'eksklusif'),
+  set('kunang', 'eksklusif'),
+  set('bintang', 'eksklusif'),
+  set('kakigori', 'eksklusif'),
 ]
 
 export const catalogEntry = (id: string): CatalogEntry | undefined =>

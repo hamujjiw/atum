@@ -114,6 +114,9 @@ export const SETS = [
   'hina',
   'sanshoku',
   'koinobori',
+  'kunang',
+  'bintang',
+  'kakigori',
 ] as const
 export type SetId = (typeof SETS)[number]
 

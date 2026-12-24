@@ -153,6 +153,8 @@ export interface Costume25DContext {
   hBot: number
   hMid: number
   headYOff: number
+  /** Miring kepala dalam derajat, berporos di (120, 174); untuk bagian tudung yang digambar di `back`. */
+  headTilt: number
   headScaleX: number
   frontShift: number
   frontScaleX: number
