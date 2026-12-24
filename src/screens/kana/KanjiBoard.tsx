@@ -99,7 +99,7 @@ export function KanjiBoard() {
   const next = new Set(upcoming.map((item) => item.id))
   const learnedKanji = kanji.filter((item) => isKanjiReleased(item, admin) && level(item.id) > 0)
   const learned = learnedKanji.length
-  const canConfusable = kanjiConfusableAvailable(itemsById, available)
+  const canConfusable = kanjiConfusableAvailable(itemsById, srs.items, admin)
   const canFlash = kanjiFlashAvailable(itemsById, srs.items)
   const stampedCities = new Set(
     shelves.filter((shelf) => shelf.kanji.some((item) => level(item.id) > 0)).map(({ id }) => id),

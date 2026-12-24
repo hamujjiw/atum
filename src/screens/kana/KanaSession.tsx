@@ -46,6 +46,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
   const { canOpen } = usePaidLock()
   const [plan] = useState(() => {
     if (kanaScript === 'kanji') {
+      if (mode === 'confusable') return planKanjiConfusableSession(srs.items, itemsById, admin)
       const available = availableKanji(
         kanjiOrder(itemsById),
         course,
@@ -54,7 +55,6 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
         admin,
         kanjiOpener(srs.items, canOpen),
       )
-      if (mode === 'confusable') return planKanjiConfusableSession(srs.items, itemsById, available)
       return planKanjiSession(
         mode === 'learn' ? 'learn' : 'practice',
         srs.items,

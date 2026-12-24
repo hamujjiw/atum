@@ -296,9 +296,17 @@ export function planKanjiSession(
   available?: ReadonlySet<string>,
   includeHidden = false,
 ): KanjiPlan {
-  // Kata yang paling lemah (atau belum pernah dijawab) di hafalan per pasangan kanji dan kata didahulukan.
+  const canTestReading = (word: KanjiWord) => {
+    const chars = [...word.jp]
+    return chars.every(
+      (char, index) =>
+        !hasKanji(char) || isKanjiLearned(srs, char === '々' ? (chars[index - 1] ?? char) : char),
+    )
+  }
+  // Kata yang paling lemah (atau belum pernah dijawab) di hafalan per pasangan kanji dan kata didahulukan. Kata yang
+  // memuat kanji belum dipelajari (学校 tanpa 校) tidak dipakai.
   const weakestWord = (kanji: Item): KanjiWord | undefined =>
-    shuffle(wordsOf(kanji)).sort((a, b) => {
+    shuffle(wordsOf(kanji).filter(canTestReading)).sort((a, b) => {
       const left = wordSrs[kanjiWordId(a.jp)]
       const right = wordSrs[kanjiWordId(b.jp)]
       return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
@@ -308,20 +316,15 @@ export function planKanjiSession(
   const learned = all.filter(
     (item) => isKanjiReleased(item, includeHidden) && isKanjiLearned(srs, item.jp),
   )
-  const canTestReading = (word: KanjiWord) => {
-    const chars = [...word.jp]
-    return chars.every(
-      (char, index) =>
-        !hasKanji(char) || isKanjiLearned(srs, char === '々' ? (chars[index - 1] ?? char) : char),
-    )
-  }
   // Kalau kanji yang dikenal belum cukup, pengecoh diambil dari kanji terdekat di urutan belajar.
   const poolOf = (list: Item[]) =>
-    list.length >= 4 ? list : [...list, ...all.filter((item) => !list.includes(item))].slice(0, 6)
+    list.length >= 3 ? list : [...list, ...all.filter((item) => !list.includes(item))].slice(0, 6)
   const wordPool = (list: Item[]) => poolOf(list).flatMap(wordsOf)
   const readable = (known: Item[]) => {
-    const ids = new Set(known.map((item) => item.id))
-    return visibleSigns.filter((sign) => sign.kanji.every((id) => ids.has(id)))
+    const chars = new Set(known.map((item) => item.jp))
+    return visibleSigns.filter((sign) =>
+      [...sign.jp].every((char) => !hasKanji(char) || char === '々' || chars.has(char)),
+    )
   }
   const byChar = (list: Item[]) => new Map(list.map((item) => [item.jp, item]))
 
@@ -332,8 +335,15 @@ export function planKanjiSession(
     const pool = poolOf(known)
     const words = wordPool(known)
     const questions: Question[] = []
+    const freshChars = new Set(fresh.map((item) => item.jp))
+    const familiar = (word: KanjiWord) =>
+      [...word.jp].every(
+        (char) =>
+          !hasKanji(char) || char === '々' || freshChars.has(char) || isKanjiLearned(srs, char),
+      )
     for (const kanji of fresh) {
-      const [first, second] = wordsOf(kanji)
+      const [first, ...rest] = wordsOf(kanji)
+      const second = rest.find(familiar)
       if (first)
         questions.push({
           id: nextId(),
@@ -395,14 +405,7 @@ export function planKanjiSession(
       questions.push(word ? wordMeaning(kanji, word, words) : meaning(kanji, pool, 3))
     else if (index % 3 === 1) questions.push(pickKanji(kanji, pool, 3))
     else {
-      const readableWord = word && canTestReading(word) ? word : wordsOf(kanji).find(canTestReading)
-      questions.push(
-        readableWord
-          ? reading(kanji, readableWord, words)
-          : word
-            ? wordMeaning(kanji, word, words)
-            : meaning(kanji, pool, 3),
-      )
+      questions.push(word ? reading(kanji, word, words) : meaning(kanji, pool, 3))
     }
   })
   const practiceMatch = pickMatchItems(
@@ -425,14 +428,14 @@ export function planKanjiSession(
   }
 }
 
-/** Kelompok kanji mirip yang punya minimal 3 kanji tersedia untuk pengguna (`availableKanji`), supaya soalnya tiga pilihan. */
+/** Kelompok kanji mirip yang punya minimal 3 kanji di `known`, supaya soalnya tiga pilihan. */
 export function confusableKanjiGroups(
   dictionary: Record<string, Item>,
-  available: ReadonlySet<string>,
+  known: ReadonlySet<string>,
 ): Item[][] {
   const byGlyph = new Map<string, Item>()
   for (const item of Object.values(dictionary)) {
-    if (item.type === 'kanji' && available.has(item.id)) byGlyph.set(item.jp, item)
+    if (item.type === 'kanji' && known.has(item.id)) byGlyph.set(item.jp, item)
   }
   const groups: Item[][] = []
   for (const raw of KANJI_GROUPS) {
@@ -444,23 +447,82 @@ export function confusableKanjiGroups(
   return groups
 }
 
+/** Kelompok yang anggotanya sudah dipelajari semua; kanji yang baru terbuka Paw-nya belum ikut. */
+const learnedConfusableKanji = (
+  dictionary: Record<string, Item>,
+  srs: Record<string, SrsItem>,
+  includeHidden: boolean,
+) =>
+  confusableKanjiGroups(
+    dictionary,
+    new Set(
+      Object.values(dictionary)
+        .filter(
+          (item) =>
+            item.type === 'kanji' &&
+            isKanjiReleased(item, includeHidden) &&
+            isKanjiLearned(srs, item.jp),
+        )
+        .map((item) => item.id),
+    ),
+  )
+
+const dictionaryWords = (dictionary: Record<string, Item>) =>
+  new Set(Object.values(dictionary).map((entry) => entry.jp))
+
 export function kanjiConfusableAvailable(
   dictionary: Record<string, Item>,
-  available: ReadonlySet<string>,
+  srs: Record<string, SrsItem>,
+  includeHidden = false,
 ): boolean {
-  return confusableKanjiGroups(dictionary, available).length > 0
+  const groups = learnedConfusableKanji(dictionary, srs, includeHidden)
+  if (groups.length === 0) return false
+  const words = dictionaryWords(dictionary)
+  return groups.some((members) =>
+    members.some((item) => confusableQuestion(item, [members], words, srs) !== null),
+  )
+}
+
+/** Satu soal Kanji mirip, atau null kalau tidak ada dua pengecoh yang aman. */
+function confusableQuestion(
+  item: Item,
+  own: Item[][],
+  words: ReadonlySet<string>,
+  srs: Record<string, SrsItem>,
+): ChoiceQuestionL04 | null {
+  const prompt = confusablePrompt(item, srs)
+  // Pengecoh yang ikut membentuk kata asli di kotak kosong (□い: 近い dan 遠い) membuat soal punya dua jawaban.
+  const blank = prompt.audioText ? prompt.jp : undefined
+  const distractors = shuffle(own)
+    .map((members) =>
+      shuffle(members)
+        .filter((mate) => mate.id !== item.id && !sharesSense(meaningOf(mate), meaningOf(item)))
+        .map((mate) => mate.jp)
+        .filter((jp) => !blank || !words.has(blank.replace('□', jp)))
+        .slice(0, 3),
+    )
+    .find((list) => list.length >= 2)
+  if (!distractors) return null
+  return {
+    id: nextId(),
+    type: 'L04',
+    prompt,
+    choices: shuffle([item.jp, ...distractors]),
+    answer: item.jp,
+    items: [item.id],
+  }
 }
 
 /**
- * Sesi Kanji mirip: tampilkan bacaan dan arti, pilih kanji yang benar dari anggota kelompoknya.
- * Hanya kanji yang punya pasangan tersedia di kelompok yang sama; tidak pernah ditambah kanji acak.
+ * Sesi Kanji mirip: tampilkan bacaan dan arti, pilih kanji yang benar dari anggota kelompoknya. Jawaban dan
+ * pengecohnya hanya kanji yang sudah dipelajari; tidak pernah ditambah kanji acak.
  */
 export function planKanjiConfusableSession(
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
-  available: ReadonlySet<string>,
+  includeHidden = false,
 ): KanjiPlan {
-  const groups = confusableKanjiGroups(dictionary, available)
+  const groups = learnedConfusableKanji(dictionary, srs, includeHidden)
   if (groups.length === 0) return { questions: [], freshIds: [] }
 
   // Tiap kanji menyimpan kelompoknya masing-masing; satu soal memakai satu kelompok saja (雪 dari 雨雪雲電 atau dari
@@ -482,31 +544,12 @@ export function planKanjiConfusableSession(
     (entry) => entry.item.id,
   )
 
-  const words = new Set(Object.values(dictionary).map((entry) => entry.jp))
+  const words = dictionaryWords(dictionary)
   const questions: ChoiceQuestionL04[] = []
   for (const { item, groups: own } of ordered) {
     if (questions.length >= CONFUSABLE_SIZE) break
-    const prompt = confusablePrompt(item)
-    // Pengecoh yang ikut membentuk kata asli di kotak kosong (□い: 近い dan 遠い) membuat soal punya dua jawaban.
-    const blank = prompt.audioText ? prompt.jp : undefined
-    const distractors = shuffle(own)
-      .map((members) =>
-        shuffle(members)
-          .filter((mate) => mate.id !== item.id && !sharesSense(meaningOf(mate), meaningOf(item)))
-          .map((mate) => mate.jp)
-          .filter((jp) => !blank || !words.has(blank.replace('□', jp)))
-          .slice(0, 3),
-      )
-      .find((list) => list.length >= 2)
-    if (!distractors) continue
-    questions.push({
-      id: nextId(),
-      type: 'L04',
-      prompt,
-      choices: shuffle([item.jp, ...distractors]),
-      answer: item.jp,
-      items: [item.id],
-    })
+    const question = confusableQuestion(item, own, words, srs)
+    if (question) questions.push(question)
   }
   rememberConfusableTargets(
     'kanji',
@@ -519,11 +562,15 @@ export function planKanjiConfusableSession(
 
 /**
  * Soal kanji mirip memakai kata pembawa (説明 → □明, せつめい) supaya suaranya rekaman kata utuh, bukan bacaan
- * potongan seperti せつ yang tidak punya rekaman. Kanji yang berdiri sendiri (本) cukup bacaannya.
+ * potongan seperti せつ yang tidak punya rekaman. Kanji yang berdiri sendiri (本), atau yang kata pembawanya memuat kanji
+ * belum dipelajari (□前 tanpa 前), cukup bacaannya.
  */
-function confusablePrompt(item: Item): ChoiceQuestionL04['prompt'] {
+function confusablePrompt(item: Item, srs: Record<string, SrsItem>): ChoiceQuestionL04['prompt'] {
   const carrier = item.carrier
-  if (!carrier || carrier.jp === item.jp || !carrier.jp.includes(item.jp))
+  const familiar = [...(carrier?.jp ?? '')].every(
+    (char) => !hasKanji(char) || char === '々' || isKanjiLearned(srs, char),
+  )
+  if (!carrier || !familiar || carrier.jp === item.jp || !carrier.jp.includes(item.jp))
     return { id: meaningOf(item), jp: kanjiGlyphReading(item) }
   const kana = carrier.kana.split('、')[0] ?? carrier.kana
   return { id: carrier.meaning, jp: carrier.jp.replace(item.jp, '□'), audioText: kana }
@@ -552,7 +599,10 @@ export function buildKanjiFlashDeck(
 ): ChoiceQuestion[] {
   const learned = learnedFlashKanji(dictionary, srs)
   if (learned.length < FLASH_MIN_WORDS) return []
-  const allKanji = kanjiOrder(dictionary).filter((item) => isKanjiReleased(item, false))
+  // Pengecoh cadangan kalau kanji yang dikenal belum cukup: kanji terdekat berikutnya, bukan sembarang kanji N3.
+  const spare = kanjiOrder(dictionary)
+    .filter((item) => isKanjiReleased(item, false) && !learned.includes(item))
+    .slice(0, 6)
   const deck: ChoiceQuestion[] = []
   let round = 0
   while (deck.length < 40) {
@@ -567,8 +617,8 @@ export function buildKanjiFlashDeck(
         const clash = (other: Item) => valid.has(kanjiGlyphReading(other))
         const readDistractors = others(learned, item, 3, kanjiGlyphReading, clash)
         const fill =
-          readDistractors.length < 3
-            ? others(allKanji, item, 3, kanjiGlyphReading, clash).filter(
+          readDistractors.length < 2
+            ? others(spare, item, 3, kanjiGlyphReading, clash).filter(
                 (r) => r !== glyphRead && !readDistractors.includes(r),
               )
             : []
@@ -585,8 +635,8 @@ export function buildKanjiFlashDeck(
       } else {
         const meanDistractors = others(learned, item, 3, meaningOf)
         const fill =
-          meanDistractors.length < 3
-            ? others(allKanji, item, 3, meaningOf).filter(
+          meanDistractors.length < 2
+            ? others(spare, item, 3, meaningOf).filter(
                 (m) => m !== meaningOf(item) && !meanDistractors.includes(m),
               )
             : []
