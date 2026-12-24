@@ -1,9 +1,9 @@
-import { drawNightBackdropStars, f, f2, floorRing, INK, renderSleeveArm, RL } from './helpers'
+import { cubic, drawNightBackdropStars, f, f2, floorRing, INK, RL } from './helpers'
 import type { Costume25DBatch, Costume25DEntry, Costume25DSleevePalette } from './types'
 
 /*
- * Oni Mungil: hoodie bulu oni merah (tudung bertanduk dan bertaring kain, celana motif macan) yang memeluk
- * kotak kacang Setsubun.
+ * Oni Mungil: hoodie monster oni. Wajah kucing berada di dalam mulut oni kain (mata cemas, gigi, telinga samping,
+ * tanduk besar); badannya hoodie bertali dengan saku depan penuh kacang dan celana motif macan.
  */
 
 const TIGER = '#6b4032'
@@ -47,40 +47,38 @@ const DEFS = `
 const bean = (x: number, y: number, r: number, rot: number) =>
   `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})"><ellipse rx="${f(r)}" ry="${f(r * 0.84)}" fill="url(#oni-bean)" stroke="${INK}" stroke-width="1.8"/><path d="M${f(-r * 0.5)} ${f(r * 0.1)} Q0 ${f(r * 0.42)} ${f(r * 0.5)} ${f(r * 0.1)}" fill="none" stroke="#a86f2b" stroke-width="1.3" stroke-linecap="round"/></g>`
 
-const PLUSH = '#f98974'
 const SLEEVE: Costume25DSleevePalette = {
-  sleeve: PLUSH,
-  weld: PLUSH,
-  cuff: PLUSH,
-  cuffEdge: PLUSH,
+  sleeve: '#f98974',
+  weld: '#fb927d',
+  cuff: '#ffd064',
+  trim: INK,
+  trimW: 1.6,
   shade: '#8a3a30',
   seam: SEAM,
   seamOpacity: 0.6,
-  glove: PLUSH,
-  shoulderBase: 47,
 }
 
-/** Telinga tudung, bentuknya sama dengan tudung kucing lain; ujungnya sedikit condong ke luar. */
-const EAR_D = 'M-25 25 C-26 6 -24 -15 -17 -22 C-13 -26 -8 -25 -3 -21 C9 -12 21 1 27 14 Z'
-const EAR_IN_D = 'M-15 16 C-16 4 -15 -8 -12 -12 C-10 -14 -7 -13 -4 -10 C4 -4 11 4 14 11 Z'
-
-/** Tanduk boneka: kerucut kain gemuk dengan satu lilitan. */
+/** Tanduk kain gemuk di pundak tudung. */
 const HORN_D =
-  'M-12 12 C-12 0 -7.4 -13 -3 -17.6 C-1.2 -19.6 1.2 -19.6 3 -17.6 C7.4 -13 12 0 12 12 Q0 16 -12 12 Z'
-const HORN = `<path d="${HORN_D}" fill="url(#oni-horn)"/><path d="M-11.6 1.6 Q0 6.6 11.6 1.6 L10.6 -2.8 Q0 1.8 -10.6 -2.8 Z M-8 -8.6 Q0 -4.8 8 -8.6 L6 -12.6 Q0 -9.6 -6 -12.6 Z" fill="#f2b650"/><path d="${HORN_D}" fill="none" stroke="${INK}" stroke-width="2.8" ${RL}/>`
+  'M-16 16 C-17 1 -10.5 -17 -4 -24.5 C-1.6 -27.4 2.4 -27.2 4.4 -24 C10.4 -15 16 1 16 16 Q0 21 -16 16 Z'
+const HORN = `<path d="${HORN_D}" fill="url(#oni-horn)"/><path d="M-15.8 4.6 Q0 10.6 15.4 4.6 L13.6 -2 Q0 3.6 -14 -2 Z M-10.6 -12.4 Q0 -7.6 9.8 -12.4 L7 -18.4 Q0 -14.8 -7.4 -18.4 Z" fill="#f2b650"/><path d="M-10.4 5 C-10 -5 -6 -14 -1.4 -20" fill="none" stroke="#fffdf2" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/><path d="${HORN_D}" fill="none" stroke="${INK}" stroke-width="3" ${RL}/>`
 
-/** Masu kayu berisi kacang yang dipeluk di pangkuan. */
-const MASU = `
-    <path d="M-22 -8 L-17 -14 L17 -14 L22 -8 L19.5 12.5 Q0 15.5 -19.5 12.5 Z" fill="#a8743a" stroke="${INK}" stroke-width="5.6" ${RL}/>
-    ${bean(-12, -13, 5.6, -20)}${bean(12, -13, 5.6, 24)}${bean(0, -17, 6, 10)}${bean(-6, -10, 5.4, 60)}${bean(6.5, -10, 5.4, -50)}
-    <path d="M-22 -8 L22 -8 L19.5 12.5 Q0 15.5 -19.5 12.5 Z" fill="url(#oni-wood)" stroke="${INK}" stroke-width="2.6" ${RL}/>
-    <path d="M-20 -4 L20 -4" stroke="#fff6df" stroke-width="2" stroke-linecap="round"/>
-    <g fill="#e36b59"><ellipse cx="0" cy="7" rx="4.2" ry="3.4"/><circle cx="-5.2" cy="2.4" r="1.8"/><circle cx="-1.9" cy="0" r="1.9"/><circle cx="1.9" cy="0" r="1.9"/><circle cx="5.2" cy="2.4" r="1.8"/></g>`
+/** Telinga samping oni: daun kecil bulat meruncing di tinggi pipi. */
+const EAR_D = 'M-4 -15 C8 -22 22 -19 27 -11 C24 -8 24 -4 23 0 C21 9 9 13 -4 11 Z'
+
+/** Gigi kain tumpul di tepi atas tudung: [posisi sepanjang bibir 0 sampai 1, setengah lebar, panjang]. */
+const TEETH: readonly (readonly [number, number, number])[] = [
+  [0.2, 6.6, 15],
+  [0.37, 4.6, 7.5],
+  [0.5, 4.6, 7.5],
+  [0.63, 4.6, 7.5],
+  [0.8, 6.6, 15],
+]
 
 const oni: Costume25DEntry = {
   id: 'oni',
   ears: 'hide',
-  viewBox: '-38 -34 316 288',
+  viewBox: '-38 -46 316 300',
   ringLight: '#f98974',
   ringDark: '#ffd166',
   patColors: ['#f4cf87', '#ffa795', '#fff3cf'],
@@ -88,7 +86,7 @@ const oni: Costume25DEntry = {
   defs: DEFS,
   render(ctx) {
     const { at, s, absS, hCx, headRx, hBot, headYOff, headScaleX, pitchPx } = ctx
-    const { frontShift, frontScaleX, shoulderHalf, hatLagY, yawRad, breath, palette } = ctx
+    const { frontShift, frontScaleX, shoulderHalf, hatLagY, propAng, breath } = ctx
     const { patActive, patElapsed, surgeEnv, night, still, reducedMotion } = ctx
     const { makeHeadPath, buildBody } = ctx
     const calm = still || reducedMotion
@@ -98,14 +96,14 @@ const oni: Costume25DEntry = {
     const bW = shoulderHalf + 1
     const hem = 55 * (1 - 0.1 * absS)
     const sil = `M${f(120 - bW)} 168 C${f(120 - bW - 4)} 190 ${f(120 - hem - 3)} 204 ${f(120 - hem)} 214 C${f(120 - hem + 6)} 226 ${f(120 + hem - 6)} 226 ${f(120 + hem)} 214 C${f(120 + hem + 3)} 204 ${f(120 + bW + 4)} 190 ${f(120 + bW)} 168 Z`
-    const waist = `M44 203 Q${f(120 + frontShift)} 213 196 203`
+    const waist = `M44 208 Q${f(120 + frontShift)} 217 196 208`
     const body = buildBody(
       sil,
       `<path d="${sil}" fill="url(#oni-plush)"/>
       <path d="${waist} V232 H44 Z" fill="url(#oni-tiger)"/>
       <path d="${waist}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
       <g transform="translate(${f(frontShift)} 0) translate(120 210) scale(${f2(frontScaleX)} 1) translate(-120 -210)">
-        <path d="M72 208 Q77 213 74 219 M90 223 Q93 217 89 213 M168 208 Q163 213 166 219 M150 223 Q147 217 151 213" fill="none" stroke="${TIGER}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M66 212 l3 8 M80 215 l2 7 M94 216.5 l1.4 7 M108 217 l0.6 7 M132 217 l-0.6 7 M146 216.5 l-1.4 7 M160 215 l-2 7 M174 212 l-3 8" fill="none" stroke="${TIGER}" stroke-width="3.6" stroke-linecap="round"/>
       </g>`,
       '#8a3a30',
       { neckOp: 0.2, rimBase: 0.05, rimAmp: 0.16, rimTop: 164, rimBot: 230 },
@@ -115,74 +113,77 @@ const oni: Costume25DEntry = {
     const hx = hCx
     const hy = 122 + headYOff + pitchPx * 0.25
     const rx = headRx + 14.5
-    const hood = `M${f(hx - rx)} ${f(hy + 2)} C${f(hx - rx)} ${f(hy - 46)} ${f(hx - rx * 0.58)} ${f(hy - 78)} ${f(hx)} ${f(hy - 78)} C${f(hx + rx * 0.58)} ${f(hy - 78)} ${f(hx + rx)} ${f(hy - 46)} ${f(hx + rx)} ${f(hy + 2)} C${f(hx + rx)} ${f(hy + 48)} ${f(hx + rx * 0.64)} ${f(hy + 60)} ${f(hx)} ${f(hy + 60)} C${f(hx - rx * 0.64)} ${f(hy + 60)} ${f(hx - rx)} ${f(hy + 48)} ${f(hx - rx)} ${f(hy + 2)} Z`
+    const top = 90
+    const hood = `M${f(hx - rx)} ${f(hy + 2)} C${f(hx - rx)} ${f(hy - 52)} ${f(hx - rx * 0.6)} ${f(hy - top)} ${f(hx)} ${f(hy - top)} C${f(hx + rx * 0.6)} ${f(hy - top)} ${f(hx + rx)} ${f(hy - 52)} ${f(hx + rx)} ${f(hy + 2)} C${f(hx + rx)} ${f(hy + 48)} ${f(hx + rx * 0.64)} ${f(hy + 60)} ${f(hx)} ${f(hy + 60)} C${f(hx - rx * 0.64)} ${f(hy + 60)} ${f(hx - rx)} ${f(hy + 48)} ${f(hx - rx)} ${f(hy + 2)} Z`
     const inX = hx + s * 6
     const inR = headRx + 7
     const lining = `M${f(inX - inR)} ${f(hy + 2)} C${f(inX - inR)} ${f(hy - 42)} ${f(inX - inR * 0.56)} ${f(hy - 68)} ${f(inX)} ${f(hy - 68)} C${f(inX + inR * 0.56)} ${f(hy - 68)} ${f(inX + inR)} ${f(hy - 42)} ${f(inX + inR)} ${f(hy + 2)} C${f(inX + inR)} ${f(hy + 46)} ${f(inX + inR * 0.64)} ${f(hBot + 2)} ${f(inX)} ${f(hBot + 2)} C${f(inX - inR * 0.64)} ${f(hBot + 2)} ${f(inX - inR)} ${f(hy + 46)} ${f(inX - inR)} ${f(hy + 2)} Z`
-    const ear = (side: -1 | 1, inner: string) =>
-      `<g transform="translate(${f(hx + side * 57 * headScaleX + s * 5)} ${f(hy - 65 + hatLagY * 0.2)}) scale(${f2(side * headScaleX)} 1) rotate(8) scale(-1 1)">${inner}</g>`
-    const ears = (inner: string) => ear(-1, inner) + ear(1, inner)
-    const hoodBackOl = `${ears(`<path d="${EAR_D}" fill="none" stroke="${INK}" stroke-width="7.2" ${RL}/>`)}<path d="${hood}" fill="none" stroke="${INK}" stroke-width="7.2" ${RL}/>`
+    const twitch = calm ? 0 : Math.max(0, Math.sin(at * 1.7) - 0.9) * 60
+    const ear = (side: -1 | 1) =>
+      `<g transform="translate(${f(hx + side * (rx - 3) - s * 5)} ${f(hy - 6)}) scale(${f2(side * headScaleX * 0.88)} 0.88) rotate(${f(-twitch)})"><path d="${EAR_D}" fill="#ff9f8d" stroke="${INK}" stroke-width="3.4" ${RL}/><path d="M3 -8 C10 -12 15 -11 18 -8 C17 -3 14 3 4 4" fill="#ea7462"/></g>`
+    const horn = (side: -1 | 1) =>
+      `<g transform="translate(${f(hx + side * 53 * headScaleX + s * 3)} ${f(hy - 77 + hatLagY * 0.2)}) scale(${f2(side * headScaleX)} 1) rotate(26)">${HORN}</g>`
+    const hoodBackOl = `${ear(-1)}${ear(1)}${horn(-1)}${horn(1)}<path d="${hood}" fill="none" stroke="${INK}" stroke-width="7.2" ${RL}/>`
     const headBack = `
-      ${ears(`<path d="${EAR_D}" fill="#ff9f8d"/><path d="${EAR_IN_D}" fill="url(#oni-lining)"/>`)}
       <path d="${hood}" fill="url(#oni-plush)"/>
-      <path d="M${f(hx - rx + 6)} ${f(hy + 20)} Q${f(hx - rx + 11)} ${f(hy + 42)} ${f(hx - rx + 28)} ${f(hy + 50)} M${f(hx + rx - 6)} ${f(hy + 20)} Q${f(hx + rx - 11)} ${f(hy + 42)} ${f(hx + rx - 28)} ${f(hy + 48)}" fill="none" stroke="#cf5a4b" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-      <path d="${lining}" fill="url(#oni-lining)" stroke="${INK}" stroke-width="2.4" ${RL}/>
+      <path d="${lining}" fill="#b5483d" stroke="${INK}" stroke-width="2.4" ${RL}/>
       <path d="${makeHeadPath(0)}" fill="none" stroke="${INK}" stroke-width="6.6" ${RL}/>`
 
     const bx = (u: number) => f(hx + u * headScaleX + s * 7)
     const by = (v: number) => f(hy + v + hatLagY * 0.14)
-    const fringe = `M${bx(-76)} ${by(-18)} C${bx(-68)} ${by(-32)} ${bx(-52)} ${by(-42)} ${bx(-33)} ${by(-43)} C${bx(-24)} ${by(-43)} ${bx(-17)} ${by(-41)} ${bx(-12)} ${by(-37)} Q${bx(-8)} ${by(-43)} ${bx(-4)} ${by(-40)} Q${bx(0)} ${by(-33)} ${bx(4)} ${by(-40)} Q${bx(8)} ${by(-43)} ${bx(12)} ${by(-37)} C${bx(17)} ${by(-41)} ${bx(24)} ${by(-43)} ${bx(33)} ${by(-43)} C${bx(52)} ${by(-42)} ${bx(68)} ${by(-32)} ${bx(76)} ${by(-18)}`
-    const cap = `${fringe} C${f(hx + rx - 6)} ${by(-50)} ${bx(46)} ${by(-76)} ${f(hx)} ${by(-76)} C${bx(-46)} ${by(-76)} ${f(hx - rx + 6)} ${by(-50)} ${bx(-76)} ${by(-18)} Z`
-    const horn = (side: -1 | 1) =>
-      `<g transform="translate(${bx(side * 21)} ${by(-73)}) scale(${f2(headScaleX)} 1) rotate(${side * 14})">${HORN}</g>`
-    const fang = (side: -1 | 1) =>
-      `<path d="M${bx(side * 41 - 5)} ${by(-42.6)} L${bx(side * 41)} ${by(-31)} L${bx(side * 41 + 5)} ${by(-41.4)}" fill="#fffdf6" stroke="${INK}" stroke-width="2.4" ${RL}/>`
+    // Bibir atas mulut oni: satu lengkung polos dengan deretan gigi di bawahnya.
+    const lip = `M${bx(-77)} ${by(-14)} C${bx(-66)} ${by(-36)} ${bx(-38)} ${by(-45)} ${bx(0)} ${by(-45)} C${bx(38)} ${by(-45)} ${bx(66)} ${by(-36)} ${bx(77)} ${by(-14)}`
+    const cap = `${lip} C${f(hx + rx - 4)} ${by(-54)} ${bx(50)} ${by(-top + 3)} ${f(hx)} ${by(-top + 3)} C${bx(-50)} ${by(-top + 3)} ${f(hx - rx + 4)} ${by(-54)} ${bx(-77)} ${by(-14)} Z`
+    const lipAt = (part: number) => {
+      const u = Math.abs(part - 0.5) * 2
+      const side = part < 0.5 ? -1 : 1
+      return [side * cubic(0, 38, 66, 77, u), cubic(-45, -45, -36, -14, u)] as const
+    }
+    const teeth = TEETH.map(([part, half, long]) => {
+      const [u, v] = lipAt(part)
+      const lean = u * 0.0075
+      const [a, b] = [f(half), f(half * 0.42)]
+      return `<path d="M-${a} -5 L-${b} ${f(long - 2.6)} Q0 ${f(long + 2)} ${b} ${f(long - 2.6)} L${a} -5 Z" transform="translate(${bx(u)} ${by(v)}) rotate(${f(lean * 57.3 * 0.7)})" fill="#fffdf6" stroke="${INK}" stroke-width="2.4" ${RL}/>`
+    }).join('')
+    // Tudungnya takut kacang: matanya sebentar-sebentar melirik kacang yang nyangkut di kepala, lalu berkeringat.
+    const glance = calm ? 1 : Math.min(1, Math.max(0, Math.sin(at * 0.9 + 0.6) * 2.2 - 0.5))
+    const eye = (side: -1 | 1) =>
+      `<g transform="translate(${bx(side * (25 - glance * 2.6))} ${by(-59 - glance * 3.4)})"><ellipse rx="${f(5.4 * headScaleX)}" ry="6.6" fill="${INK}"/><circle cx="${f(-1.4 - side * glance * 0.8)}" cy="${f(-2.4 - glance * 0.8)}" r="2.1" fill="#ffffff"/><circle cx="2" cy="2.8" r="1" fill="#ffffff"/></g><path d="M${bx(side * 35)} ${by(-68 - glance)} Q${bx(side * 28)} ${by(-73 - glance * 2)} ${bx(side * 19)} ${by(-74 - glance * 3)}" fill="none" stroke="${TIGER}" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="${bx(side * 40)}" cy="${by(-52)}" rx="${f(5.6 * headScaleX)}" ry="3.4" fill="#e8604e" opacity="0.5"/>`
+    const sweat = `<path d="M0 -7 C4 -2 5.4 1 5.4 3.4 A5.4 5.4 0 0 1 -5.4 3.4 C-5.4 1 -4 -2 0 -7 Z" transform="translate(${bx(54)} ${by(-60 + glance * 3)}) rotate(-14)" fill="#bfe6fb" stroke="${INK}" stroke-width="2.2" ${RL} opacity="${f2(glance)}"/>`
     const headFront = `
-      ${fang(-1)}${fang(1)}
+      ${teeth}
       <path d="${cap}" fill="url(#oni-plush)"/>
-      <path d="${fringe}" fill="none" stroke="#cf5a4b" stroke-width="6" ${RL} transform="translate(0 -3)" opacity="0.4"/>
-      <path d="${fringe}" fill="none" stroke="${INK}" stroke-width="2.8" ${RL}/>
-      <path d="M${bx(-60)} ${by(-48)} Q${bx(-52)} ${by(-60)} ${bx(-40)} ${by(-65)}" fill="none" stroke="#ffd8cc" stroke-width="4.6" stroke-linecap="round"/>
-      ${horn(-1)}${horn(1)}`
+      <path d="${lip}" fill="none" stroke="#cf5a4b" stroke-width="5" ${RL} transform="translate(0 -3)" opacity="0.4"/>
+      <path d="${lip}" fill="none" stroke="${INK}" stroke-width="2.8" ${RL}/>
+      ${eye(-1)}${eye(1)}${sweat}
+      <path d="M${bx(-66)} ${by(-44)} Q${bx(-61)} ${by(-56)} ${bx(-52)} ${by(-64)}" fill="none" stroke="#ffd8cc" stroke-width="4.6" stroke-linecap="round"/>
+      <g transform="translate(${bx(1)} ${f(hy - top - 3)}) rotate(${f(propAng * 0.2)})">${bean(0, 0, 7.4, 16)}</g>`
     const hatCastShadow = {
-      d: `M${bx(-76)} ${by(-14)} Q${bx(-40)} ${by(-40)} ${bx(0)} ${by(-31)} Q${bx(40)} ${by(-40)} ${bx(76)} ${by(-14)} V${by(-76)} H${bx(-76)} Z`,
-      opacity: '0.16',
+      d: `M${bx(-77)} ${by(-8)} Q${bx(-44)} ${by(-34)} ${bx(0)} ${by(-34)} Q${bx(44)} ${by(-34)} ${bx(77)} ${by(-8)} V${by(-76)} H${bx(-77)} Z`,
+      opacity: '0.14',
     }
 
-    // Lengan memakai tangan standar rig, tetap memeluk kotak walau dielus.
-    const frame = {
-      yawRad,
-      s,
-      absS,
-      shoulderHalf,
-      breath,
-      patActive: false,
-      patElapsed: 0,
-      palette,
-    }
-    const armL = renderSleeveArm(-1, frame, SLEEVE)
-    const armR = renderSleeveArm(1, frame, SLEEVE)
-
-    const holdX = 121 + frontShift * 0.7
-    const holdY = 203.5 + breath * 0.6
-    const tip = (side: -1 | 1) =>
-      `<g transform="translate(${f(holdX + side * 23 * frontScaleX)} ${f(holdY - 1)}) rotate(${side * 24})"><ellipse rx="7.6" ry="6.4" fill="${PLUSH}" stroke="${INK}" stroke-width="2.8"/><path d="M-2.3 2.6 V5 M2.3 2.6 V5" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/></g>`
-    const crease = (side: -1 | 1) => {
-      const sx = 120 + side * (shoulderHalf - 9) + s * 1.4
-      const tx = holdX + side * 30 * frontScaleX
-      return `<path d="M${f(sx)} ${f(holdY - 14)} Q${f(sx + side)} ${f(holdY - 2)} ${f(tx)} ${f(holdY + 2)}" fill="none" stroke="#cf5a4b" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>`
-    }
-
+    // Rahang bawah tudung dengan dua taring, tali hoodie, dan saku kanguru.
     const k = 1 - 0.09 * absS
-    const collar = `M${f(-44 * k)} -5 Q0 13 ${f(44 * k)} -5`
-    const collarFront = `${crease(-1)}${crease(1)}
-      <g transform="translate(${f(120 + frontShift * 0.5)} ${f(178.5 + headYOff * 0.45 + pitchPx * 0.18)})">
-        <path d="${collar}" fill="none" stroke="${INK}" stroke-width="14.4" stroke-linecap="round"/>
-        <path d="${collar}" fill="none" stroke="#ffd064" stroke-width="8.8" stroke-linecap="round"/>
-        <path d="M${f(-35 * k)} -3.6 l1.8 3.4 M${f(-21 * k)} 0.8 l1.2 3.6 M${f(-7 * k)} 2.4 l0.4 3.6 M${f(7 * k)} 2.4 l-0.4 3.6 M${f(21 * k)} 0.8 l-1.2 3.6 M${f(35 * k)} -3.6 l-1.8 3.4" stroke="${TIGER}" stroke-width="3" stroke-linecap="round"/>
+    const jaw = `M${f(-50 * k)} -9 Q0 15 ${f(50 * k)} -9`
+    const swing = calm ? 0 : Math.sin(at * 2.2) * 3 + propAng * 0.3
+    const lowerFang = (side: -1 | 1) =>
+      `<path d="M-6 6 L-2.6 -9 Q0 -13 2.6 -9 L6 6 Z" transform="translate(${f(side * 31 * k)} -5) rotate(${side * -6})" fill="#fffdf6" stroke="${INK}" stroke-width="2.4" ${RL}/>`
+    const string = (side: -1 | 1) =>
+      `<g transform="translate(${side * 27} 5) rotate(${f(side * -4 + swing)})"><path d="M0 0 V8" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M0 0 V8" stroke="#fff3cf" stroke-width="2.2" stroke-linecap="round"/><circle cy="10" r="3.2" fill="#ffd064" stroke="${INK}" stroke-width="1.9"/></g>`
+    const collarFront = `
+      <g transform="translate(${f(120 + frontShift)} ${f(199.5 + breath * 0.4)}) scale(${f2(frontScaleX)} 1)">
+        ${bean(-13, -7, 5.6, -20)}${bean(13, -7, 5.6, 24)}${bean(0, -10, 6.2, 10)}${bean(-6.5, -5, 5.4, 60)}${bean(7, -5, 5.4, -50)}
+        <path d="M-25 -3 Q0 1.6 25 -3 L31 7 Q30 11 25 11.6 Q0 15 -25 11.6 Q-30 11 -31 7 Z" fill="#fb927d" stroke="${INK}" stroke-width="2.6" ${RL}/>
+        <g fill="#fff3cf"><ellipse cx="0" cy="8.8" rx="3.6" ry="2.6"/><circle cx="-4.6" cy="5.2" r="1.5"/><circle cx="-1.7" cy="3.6" r="1.6"/><circle cx="1.7" cy="3.6" r="1.6"/><circle cx="4.6" cy="5.2" r="1.5"/></g>
       </g>
-      <g transform="translate(${f(holdX)} ${f(holdY)}) scale(${f2(frontScaleX)} 1)">${MASU}</g>${tip(-1)}${tip(1)}`
+      <g transform="translate(${f(120 + frontShift * 0.5)} ${f(177 + headYOff * 0.45 + pitchPx * 0.18)})">
+        ${string(-1)}${string(1)}
+        ${lowerFang(-1)}${lowerFang(1)}
+        <path d="${jaw}" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>
+        <path d="${jaw}" fill="none" stroke="#fb927d" stroke-width="10.4" stroke-linecap="round"/>
+        <path d="M${f(-42 * k)} -7 Q-20 2.6 -8 3" fill="none" stroke="#ffd8cc" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+      </g>`
 
     const hop = !calm && patActive ? Math.abs(Math.sin(patElapsed * 9)) * -9 : 0
     const orbitFront = [
@@ -206,9 +207,6 @@ const oni: Costume25DEntry = {
       auraFloor: floorRing(night, '#f98974', '#ffd166'),
       orbitFront,
       ...body,
-      armOl: armL.ol + armR.ol,
-      armFar: (armL.isFar ? armL.fill : '') + (armR.isFar ? armR.fill : ''),
-      armNear: (armL.isFar ? '' : armL.fill) + (armR.isFar ? '' : armR.fill),
       hoodBackOl,
       headBack,
       headFront,
