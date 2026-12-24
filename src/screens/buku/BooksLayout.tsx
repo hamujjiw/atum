@@ -11,9 +11,13 @@ import shelf from './BookShelf.module.css'
 import styles from './BukuPaw.module.css'
 import { useBookShelf } from './useBookShelf'
 
-const JFT = 'JFT'
+type Track = 'JLPT' | 'JFT'
+const TRACKS = [
+  { value: 'JLPT', label: 'JLPT' },
+  { value: 'JFT', label: 'JFT' },
+] as const satisfies readonly { value: Track; label: string }[]
 
-/** Satu halaman Buku Paw: level JLPT (/buku-paw) dan JFT (/buku-jft) dipilih dari satu baris. */
+/** Satu halaman Buku Paw: JLPT (/buku-paw) atau JFT (/buku-jft) dipilih paling atas, baru level dan kotanya. */
 export function BooksLayout() {
   const navigate = useNavigate()
   const { pathname, state } = useLocation()
@@ -23,9 +27,8 @@ export function BooksLayout() {
   const jft = pathname === '/buku-jft'
   // Dibuka dari dalam aplikasi: Kembali cukup mundur satu langkah supaya riwayat browser tidak berputar.
   const inApp = Boolean((state as { fromHome?: boolean } | null)?.fromHome)
-  const pick = (value: string) => {
-    if (value !== JFT) books.selectLevel(value)
-    const to = value === JFT ? '/buku-jft' : '/buku-paw'
+  const pickTrack = (track: Track) => {
+    const to = track === 'JFT' ? '/buku-jft' : '/buku-paw'
     if (to !== pathname) navigate(to, { replace: true, state })
   }
   return (
@@ -41,20 +44,11 @@ export function BooksLayout() {
       </header>
       <main className={styles.main}>
         <div className={shelf.controls}>
-          <Segmented
+          <Segmented<Track>
             label={t.bukuPaw.trackLabel}
-            value={jft ? JFT : books.activeLevel}
-            options={[
-              ...books.levels.map((level) => ({
-                value: level,
-                label: level,
-                ...(books.isLevelLocked(level) && {
-                  previewDescription: t.bukuPaw.levelLockedBadge(level),
-                }),
-              })),
-              { value: JFT, label: JFT },
-            ]}
-            onChange={pick}
+            value={jft ? 'JFT' : 'JLPT'}
+            options={[...TRACKS]}
+            onChange={pickTrack}
           />
           {jft ? (
             <p className={shelf.intro}>
@@ -62,6 +56,19 @@ export function BooksLayout() {
             </p>
           ) : (
             <>
+              <Segmented
+                variant="chips"
+                label={t.bukuPaw.levelLabel}
+                value={books.activeLevel}
+                options={books.levels.map((level) => ({
+                  value: level,
+                  label: level,
+                  ...(books.isLevelLocked(level) && {
+                    previewDescription: t.bukuPaw.levelLockedBadge(level),
+                  }),
+                }))}
+                onChange={books.selectLevel}
+              />
               <div className={shelf.cities}>
                 <CitySignPicker<PawMapCity>
                   label={t.bukuPaw.cityLabel}
