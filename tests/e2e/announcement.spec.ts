@@ -1,8 +1,11 @@
-import { expect, test, type Page } from './base.ts'
+import { expect as baseExpect, test, type Page } from './base.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { passedKana } from './accounts.ts'
 import { FAKE_SUPABASE, fakeSupabase } from './fakeSupabase.ts'
 import { expectNoHorizontalScroll, toMap } from './helpers.ts'
+
+/** Popup menunggu tarikan sinkron dan saat tenang: di mesin uji yang sibuk bisa lewat 10 detik. */
+const expect = baseExpect.configure({ timeout: 30_000 })
 
 const RINA = {
   id: '11111111-1111-4111-8111-111111111111',

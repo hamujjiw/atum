@@ -21,7 +21,7 @@ export function EventButton({ className }: { className?: string }) {
       onClick={openEvent}
     >
       <span className={styles.iconWrap}>
-        <Icon name="star" size={24} className={styles.eventIcon} />
+        <Icon name="event" size={24} className={styles.eventIcon} />
         {hasNew && <span className={styles.dot} aria-hidden="true" />}
       </span>
     </button>

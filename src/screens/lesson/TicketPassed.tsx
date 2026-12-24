@@ -142,7 +142,7 @@ function TicketScreen({
         </div>
 
         <span className={cx(styles.eyebrow, wait && styles.eyebrowWait)}>
-          <Icon name={passed ? 'star' : 'clock'} size={13} className={styles.eyebrowIcon} />
+          <Icon name="ticket" size={13} className={styles.eyebrowIcon} />
           <span>{t.ticket.eyebrow}</span>
         </span>
 

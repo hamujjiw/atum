@@ -567,7 +567,7 @@ function KanaPrompt({
         </div>
         <span className={player.topLabel}>{copy.progress(position, count)}</span>
         <IconButton
-          icon="flag"
+          icon="report"
           label={t.report.open}
           onClick={() => {
             audioService.stop()
