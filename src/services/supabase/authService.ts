@@ -31,6 +31,7 @@ const ERRORS: Record<string, AuthError> = {
   over_email_send_rate_limit: 'rateLimited',
   over_request_rate_limit: 'rateLimited',
   email_provider_disabled: 'emailUnavailable',
+  captcha_failed: 'humanCheck',
   // Tautan konfirmasi dibuka di browser lain: emailnya sudah terkonfirmasi, tinggal masuk.
   bad_code_verifier: 'signInAgain',
   flow_state_not_found: 'signInAgain',
@@ -200,7 +201,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       return finishIdToken('apple', await nativeAppleSignIn())
     },
 
-    async signUpWithEmail(name, email, password, returnTo) {
+    async signUpWithEmail(name, email, password, returnTo, captchaToken) {
       const previousUid = store.getState().auth.uid ?? null
       await sync.handover()
       const { data, error } = await supabase.auth.signUp({
@@ -210,6 +211,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
         options: {
           data: { full_name: name, locale: localeService.locale },
           emailRedirectTo: callbackUrl(returnTo),
+          captchaToken,
         },
       })
       if (error) {
@@ -228,10 +230,14 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       return connect(data.session, name)
     },
 
-    async signInWithEmail(email, password) {
+    async signInWithEmail(email, password, captchaToken) {
       const previousUid = store.getState().auth.uid ?? null
       await sync.handover()
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+        options: { captchaToken },
+      })
       if (error) {
         await restoreSession(previousUid)
         return failure(error)
@@ -249,15 +255,18 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       return connect(data.session)
     },
 
-    async requestPasswordReset(email) {
+    async requestPasswordReset(email, captchaToken) {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${publicAppOrigin()}/masuk/sandi-baru`,
+        captchaToken,
       })
       if (!error) return OK
       const result = failure(error)
-      // Selain gangguan jaringan dan batas kirim, hasilnya selalu "terkirim" supaya akun tidak bisa ditebak.
+      // Selain gangguan jaringan, batas kirim, dan pengecekan bot, hasilnya selalu "terkirim" supaya akun tidak bisa ditebak.
       return result.status === 'error' &&
-        (result.error === 'network' || result.error === 'rateLimited')
+        (result.error === 'network' ||
+          result.error === 'rateLimited' ||
+          result.error === 'humanCheck')
         ? result
         : OK
     },

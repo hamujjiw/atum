@@ -942,6 +942,7 @@ export const t: Strings = {
         'That link was already used or has expired. If your email is already confirmed, sign in with your email and password.',
       samePassword: "That's the same as your old password. Pick a different one.",
       emailUnavailable: 'Could not send the email right now. Try again later or use Google.',
+      humanCheck: 'The security check didn’t go through. Try again, or use Google.',
       network: 'Your connection dropped. Check your internet, then try again.',
       unknown: 'Something went wrong. Try again in a bit.',
     },
@@ -2408,7 +2409,7 @@ export const t: Strings = {
       },
       {
         title: 'Ads and analytics',
-        body: 'The production site (atum.pet) is hosted on Cloudflare and uses Cloudflare Web Analytics without tracking cookies, including visits without an account. Visit data includes pages, referring sites, country, device, browser, and operating system. Names, emails, answers, and progress are not sent to analytics. There are no ads.',
+        body: 'The production site (atum.pet) is hosted on Cloudflare and uses Cloudflare Web Analytics without tracking cookies, including visits without an account. Visit data includes pages, referring sites, country, device, browser, and operating system. Names, emails, answers, and progress are not sent to analytics. The email sign-up, sign-in, and password reset forms use Cloudflare Turnstile to tell people from bots; Cloudflare receives technical data such as your IP address and browser and device information, not your email or password. There are no ads.',
       },
       {
         title: 'Your rights',
@@ -2423,7 +2424,7 @@ export const t: Strings = {
         body: 'If the way atum stores or uses your data changes, this page will be updated first, along with the date the change takes effect.',
       },
     ],
-    privacyEffective: 'Updated December 22, 2026',
+    privacyEffective: 'Updated December 24, 2026',
   },
 
   look: {

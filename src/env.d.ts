@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string
   readonly VITE_GOOGLE_CLIENT_ID?: string
   readonly VITE_GOOGLE_IOS_CLIENT_ID?: string
+  /** Kunci situs Cloudflare Turnstile (publik). Kosong berarti tanpa pengecekan bot. */
+  readonly VITE_TURNSTILE_SITE_KEY?: string
   readonly VITE_APPLE_SIGN_IN?: string
   readonly VITE_VOICE_ORIGIN?: string
   readonly VITE_ASSET_ORIGIN?: string
