@@ -6,7 +6,7 @@ import {
   EVENT_TASKS,
   eventOf,
   type EventTheme,
-} from '@/domain/seasonalEvent'
+} from '@/domain/eventCalendar'
 import { adminDashboardService } from '@/services/adminDashboard'
 import styles from '../AdminSection.module.css'
 import form from '../AdminForm.module.css'
