@@ -130,7 +130,8 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     returnsNote:
       'Set ini balik lagi tiap Februari. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Setsubun',
-    story: 'Awal Februari, orang Jepang lempar kacang buat ngusir oni. Yang ini malah minta ikut main.',
+    story:
+      'Awal Februari, orang Jepang lempar kacang buat ngusir oni. Yang ini malah minta ikut main.',
     unit: 'kacang',
     phrase: { parts: ONI_PHRASE, meaning: 'Oni di luar, rezeki di dalam' },
   },
