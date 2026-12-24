@@ -1212,7 +1212,7 @@ export const t: Strings = {
       { label: 'New', hint: 'due today' },
       { label: 'Learning', hint: 'every 2 days' },
       { label: 'Strong', hint: 'every week' },
-      { label: 'Memorized', hint: 'every month' },
+      { label: 'Mastered', hint: 'every month' },
     ],
     levelBar: (label: string, count: number, hint: string) =>
       `${label}: ${count} ${plural(count, 'item', 'items')}, ${hint}`,
