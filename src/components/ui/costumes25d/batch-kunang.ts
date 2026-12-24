@@ -66,7 +66,7 @@ const kunang: Costume25DEntry = {
   sleeve: SLEEVE,
   defs: DEFS,
   render(ctx) {
-    const { at, s, absS, headYOff, headScaleX, frontShift, frontScaleX, shoulderHalf } = ctx
+    const { at, s, absS, headScaleX, frontShift, frontScaleX, shoulderHalf } = ctx
     const { hatLagRot, hatLagY, patActive, patElapsed, surgeEnv, night, still, reducedMotion } = ctx
     const calm = still || reducedMotion
     const pulse = calm ? 0.8 : 0.72 + Math.sin(at * 1.8) * 0.2 + surgeEnv * 0.12
@@ -149,7 +149,7 @@ const kunang: Costume25DEntry = {
       auraFloor: floorRing(night, '#b6d84f', '#eaff9e'),
       back,
       ...body,
-      hoodBackOl: `<g transform="translate(0 ${f(headYOff * 0)})">${antenna(-1)}${antenna(1)}</g>${hood.outline}`,
+      hoodBackOl: `${antenna(-1)}${antenna(1)}${hood.outline}`,
       headBack: hood.headBack,
       headFront,
       hatCastShadow: hood.hatCastShadow,
