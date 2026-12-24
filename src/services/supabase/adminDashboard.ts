@@ -133,8 +133,18 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
       return error ? { ok: false, error: 'Gagal membuka login Google.' } : { ok: true }
     },
 
-    async signInWithEmail(email: string, password: string): Promise<AdminAuthResult> {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
+    async signInWithEmail(
+      email: string,
+      password: string,
+      captchaToken?: string,
+    ): Promise<AdminAuthResult> {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+        options: { captchaToken },
+      })
+      if (error?.code === 'captcha_failed')
+        return { ok: false, error: 'Pengecekan bot belum lolos. Coba lagi, atau pakai Google.' }
       if (error) return { ok: false, error: 'Email atau kata sandi tidak cocok.' }
       return { ok: true }
     },

@@ -335,7 +335,7 @@ export interface AdminDashboardService {
   getSession(): Promise<AdminSessionState>
   onSessionChange(listener: (state: AdminSessionState) => void): () => void
   signInWithGoogle(): Promise<AdminAuthResult>
-  signInWithEmail(email: string, password: string): Promise<AdminAuthResult>
+  signInWithEmail(email: string, password: string, captchaToken?: string): Promise<AdminAuthResult>
   signOut(): Promise<void>
   readTheme(): DashboardTheme
   writeTheme(theme: DashboardTheme): void

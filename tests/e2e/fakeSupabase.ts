@@ -22,6 +22,37 @@ const CORS = {
   'access-control-expose-headers': '*',
 }
 
+/** Turnstile tiruan: token baru tiap render dan reset. `window.__centang` menahan token sampai kotaknya diklik. */
+const FAKE_TURNSTILE = `
+  let n = 0
+  const widgets = {}
+  const run = (id) => {
+    const { box, options } = widgets[id]
+    box.replaceChildren()
+    const done = () => options.callback('token-' + ++n)
+    if (!window.__centang) return void setTimeout(done, 30)
+    options['before-interactive-callback']()
+    const tick = document.createElement('button')
+    tick.type = 'button'
+    tick.textContent = 'Centang uji'
+    tick.style.cssText = 'width:100%;min-width:300px;height:65px'
+    tick.onclick = done
+    box.append(tick)
+  }
+  window.turnstile = {
+    render(box, options) {
+      const id = 'w' + Object.keys(widgets).length
+      widgets[id] = { box, options }
+      run(id)
+      return id
+    },
+    reset: run,
+    remove(id) {
+      widgets[id].box.replaceChildren()
+    },
+  }
+`
+
 const base64url = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
 
 function session(user: FakeUser) {
@@ -71,6 +102,9 @@ export async function fakeSupabase(
   const reports: Row[] = []
   const feedbacks: Row[] = []
   const recoveries: string[] = []
+  /** Token pengecekan bot di tiap permintaan form email; null kalau tidak ada. */
+  const captchas: (string | null)[] = []
+  let captchaRequired = false
   const emailChanges: string[] = []
   let nextEmailError: { status: number; code: string; msg: string } | null = null
   const rejectOnce = new Set<string>()
@@ -114,10 +148,29 @@ export async function fakeSupabase(
       body: body === undefined ? '' : JSON.stringify(body),
     })
 
+  await page.route('https://challenges.cloudflare.com/**', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: FAKE_TURNSTILE }),
+  )
   await page.route(`${FAKE_SUPABASE}/**`, async (route) => {
     const request = route.request()
     const url = new URL(request.url())
     const path = url.pathname
+    if (path.startsWith('/auth/v1/') && request.method() === 'POST') {
+      const grant = url.searchParams.get('grant_type')
+      const checked =
+        path === '/auth/v1/signup' || path === '/auth/v1/recover' || grant === 'password'
+      const sent = checked
+        ? (request.postDataJSON() as { gotrue_meta_security?: { captcha_token?: string } })
+            .gotrue_meta_security?.captcha_token
+        : undefined
+      if (checked) captchas.push(sent ?? null)
+      if (checked && captchaRequired && (!sent || captchas.indexOf(sent) < captchas.length - 1))
+        return json(route, 400, {
+          code: 'captcha_failed',
+          error_code: 'captcha_failed',
+          msg: 'captcha protection: request disallowed',
+        })
+    }
     if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS })
 
     if (path === '/auth/v1/authorize') {
@@ -413,6 +466,11 @@ export async function fakeSupabase(
     feedbacks,
     /** Email yang meminta tautan atur ulang kata sandi. */
     recoveries,
+    captchas,
+    /** Server menolak form email tanpa token baru, seperti captcha Supabase yang menyala. */
+    requireCaptcha() {
+      captchaRequired = true
+    },
     /** Email baru yang diminta lewat updateUser({ email }). */
     emailChanges,
     google,

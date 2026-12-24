@@ -974,6 +974,7 @@ export const t = {
         'Tautannya sudah terpakai atau kedaluwarsa. Kalau emailmu sudah dikonfirmasi, langsung masuk pakai email dan kata sandimu.',
       samePassword: 'Kata sandi barunya sama dengan yang lama. Pakai yang lain.',
       emailUnavailable: 'Gagal mengirim email sekarang. Coba lagi nanti atau pakai Google.',
+      humanCheck: 'Pengecekan keamanannya belum lolos. Coba lagi, atau pakai Google.',
       network: 'Koneksinya lagi putus. Cek internetmu, lalu coba lagi.',
       unknown: 'Ada yang tidak beres. Coba lagi sebentar.',
     },
@@ -2437,7 +2438,7 @@ export const t = {
       },
       {
         title: 'Iklan dan analitik',
-        body: 'Situs produksi (atum.pet) di-host di Cloudflare dan memakai Cloudflare Web Analytics tanpa cookie pelacak, termasuk untuk kunjungan tanpa akun. Data kunjungan mencakup halaman, situs asal, negara, perangkat, browser, dan sistem operasi. Nama, email, jawaban, dan progres tidak dikirim ke analitik. Tidak ada iklan.',
+        body: 'Situs produksi (atum.pet) di-host di Cloudflare dan memakai Cloudflare Web Analytics tanpa cookie pelacak, termasuk untuk kunjungan tanpa akun. Data kunjungan mencakup halaman, situs asal, negara, perangkat, browser, dan sistem operasi. Nama, email, jawaban, dan progres tidak dikirim ke analitik. Formulir daftar, masuk, dan lupa kata sandi lewat email memakai Cloudflare Turnstile untuk membedakan manusia dari bot; Cloudflare menerima data teknis seperti alamat IP serta informasi browser dan perangkat, bukan email atau kata sandimu. Tidak ada iklan.',
       },
       {
         title: 'Hak kamu',
@@ -2452,7 +2453,7 @@ export const t = {
         body: 'Kalau cara atum menyimpan atau memakai datamu berubah, halaman ini akan diperbarui lebih dulu beserta tanggal berlakunya.',
       },
     ],
-    privacyEffective: 'Diperbarui 22 Desember 2026',
+    privacyEffective: 'Diperbarui 24 Desember 2026',
   },
 
   look: {
