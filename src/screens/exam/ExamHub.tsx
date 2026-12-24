@@ -172,7 +172,7 @@ export function ExamHub() {
           variant="secondary"
           block
           icon={<Icon name="book" size={18} />}
-          onClick={() => navigate('/buku-jft')}
+          onClick={() => navigate('/buku-jft', { state: { fromHome: true } })}
         >
           {t.bukuJft.title}
         </Button>
