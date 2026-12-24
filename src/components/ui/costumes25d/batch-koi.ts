@@ -193,3 +193,6 @@ const koinobori: Costume25DEntry = {
 }
 
 export const BATCH_KOI: Costume25DBatch = { koinobori }
+
+/** Potongan langit untuk komik event Mei. */
+export const KOI_ART = { cloud, smallKoi }

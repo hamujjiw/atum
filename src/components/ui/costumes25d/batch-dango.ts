@@ -198,3 +198,6 @@ const sanshoku: Costume25DEntry = {
 }
 
 export const BATCH_DANGO: Costume25DBatch = { sanshoku }
+
+/** Potongan dango untuk komik event April. */
+export const DANGO_ART = { mini, blossom, petal }

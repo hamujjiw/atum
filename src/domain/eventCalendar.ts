@@ -7,7 +7,7 @@ export type EventTaskId = 'sesi' | 'target' | 'ulangan'
 export const EVENT_TASKS: readonly EventTaskId[] = ['sesi', 'target', 'ulangan']
 
 /** Tema event yang sudah jadi, satu per bulan. Bulan tanpa tema tidak punya event. */
-export type EventTheme = 'oshogatsu' | 'setsubun' | 'santa'
+export type EventTheme = 'oshogatsu' | 'setsubun' | 'hinamatsuri' | 'hanami' | 'tango' | 'santa'
 
 export type SeasonalEventId = `${EventTheme}-${number}`
 
@@ -42,7 +42,10 @@ interface EventPlan {
 export const EVENT_PLANS: readonly EventPlan[] = [
   { theme: 'santa', month: 12, since: 2026, rewardSet: 'santa', rewardScale: 'langka' },
   { theme: 'oshogatsu', month: 1, since: 2027, rewardSet: 'oshogatsu', rewardScale: 'langka' },
-  { theme: 'setsubun', month: 2, since: 2027, rewardSet: 'oni', rewardScale: 'spesial' },
+  { theme: 'setsubun', month: 2, since: 2027, rewardSet: 'oni', rewardScale: 'langka' },
+  { theme: 'hinamatsuri', month: 3, since: 2027, rewardSet: 'hina', rewardScale: 'langka' },
+  { theme: 'hanami', month: 4, since: 2027, rewardSet: 'sanshoku', rewardScale: 'langka' },
+  { theme: 'tango', month: 5, since: 2027, rewardSet: 'koinobori', rewardScale: 'langka' },
 ]
 
 const EVENT_LAST_DAY = 25

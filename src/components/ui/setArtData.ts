@@ -260,6 +260,39 @@ const ONI_BODY = BASE_SET_ART.kerja.body
   .replaceAll('#F7B2A5', '#5B3A2E')
   .replaceAll('#FCE3A0', '#FFF1C9')
 
+const HINA_HEAD =
+  '<g transform="translate(120 58)"><path d="M-30 0 C-28 -14 -18 -20 -10 -20 C-8 -30 -4 -34 0 -40 C4 -34 8 -30 10 -20 C18 -20 28 -14 30 0 Q0 7 -30 0 Z" fill="#F8CD62" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-25 -3 Q0 3 25 -3" fill="none" stroke="#FFF1BD" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(0 -11) scale(1.1) rotate(0)" fill="#FF9FB1" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(0 -11) scale(1.1) rotate(72)" fill="#FF9FB1" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(0 -11) scale(1.1) rotate(144)" fill="#FF9FB1" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(0 -11) scale(1.1) rotate(216)" fill="#FF9FB1" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(0 -11) scale(1.1) rotate(288)" fill="#FF9FB1" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-11" r="3.7" fill="#FFD873"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(-17 -6) scale(0.7) rotate(0)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(-17 -6) scale(0.7) rotate(72)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(-17 -6) scale(0.7) rotate(144)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(-17 -6) scale(0.7) rotate(216)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(-17 -6) scale(0.7) rotate(288)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="-17" cy="-6" r="2.4" fill="#FFD873"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(17 -6) scale(0.7) rotate(0)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(17 -6) scale(0.7) rotate(72)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(17 -6) scale(0.7) rotate(144)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(17 -6) scale(0.7) rotate(216)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(17 -6) scale(0.7) rotate(288)" fill="#FFC2CF" stroke="#4B4146" stroke-width="1.5"/><circle cx="17" cy="-6" r="2.4" fill="#FFD873"/><path d="M-28 2 V13 M28 2 V13" stroke="#4B4146" stroke-width="2" stroke-linecap="round"/><circle cx="-28" cy="15" r="3.6" fill="#F88D9C" stroke="#4B4146" stroke-width="1.8"/><circle cx="28" cy="15" r="3.6" fill="#F88D9C" stroke="#4B4146" stroke-width="1.8"/></g>'
+
+const HINA_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#F88D9C')
+  .replaceAll('#D4B392', '#FFF6DC')
+  .replaceAll('#DCC3A8', '#EA6D81')
+  .replaceAll('#C7A584', '#C9546B')
+  .replaceAll('#F7B2A5', '#A9DCB8')
+  .replaceAll('#FCE3A0', '#FFD873')
+
+const SANSHOKU_HEAD =
+  '<g transform="translate(120 58)"><path d="M0 -12 V-40" stroke="#4B4146" stroke-width="8.4" stroke-linecap="round"/><path d="M0 -12 V-40" stroke="#F0C27F" stroke-width="3.6" stroke-linecap="round"/><path d="M-38 6 C-38 -16 -20 -26 0 -26 C20 -26 38 -16 38 6 Q0 12 -38 6 Z" fill="#FFB8C7" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-28 -4 Q-24 -14 -14 -18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(19 -9) scale(1) rotate(0)" fill="#FFF1F4" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(19 -9) scale(1) rotate(72)" fill="#FFF1F4" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(19 -9) scale(1) rotate(144)" fill="#FFF1F4" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(19 -9) scale(1) rotate(216)" fill="#FFF1F4" stroke="#4B4146" stroke-width="1.5"/><circle cx="0" cy="-4.6" r="3.9" transform="translate(19 -9) scale(1) rotate(288)" fill="#FFF1F4" stroke="#4B4146" stroke-width="1.5"/><circle cx="19" cy="-9" r="3.4" fill="#FFD873"/></g>'
+
+const SANSHOKU_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#FFFAF2')
+  .replaceAll('#D4B392', '#A9D38F')
+  .replaceAll('#DCC3A8', '#F6EAD9')
+  .replaceAll('#C7A584', '#8FC07C')
+  .replaceAll('#F7B2A5', '#FFB8C7')
+  .replaceAll('#FCE3A0', '#FFD3DC')
+
+const KOINOBORI_HEAD =
+  '<g transform="translate(120 58)"><path d="M0 -40 L28 -2 H-28 Z" fill="#FFE9B8" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -40 V-4" stroke="#D9A75C" stroke-width="1.6"/><path d="M-3 -4 L-16 -20 L-38 -26 L-25 -2 Z M3 -4 L16 -20 L38 -26 L25 -2 Z" fill="#7CC0F2" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-33 -4 Q0 -9 33 -4 L30 7 Q0 2 -30 7 Z" fill="#4B98DC" stroke="#4B4146" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M-26 1 Q0 -3 26 1" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/><circle cy="-9" r="5" fill="#FF8A7C" stroke="#4B4146" stroke-width="2"/></g>'
+
+const KOINOBORI_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#4F7FC9')
+  .replaceAll('#D4B392', '#FF8A7C')
+  .replaceAll('#DCC3A8', '#345DA3')
+  .replaceAll('#C7A584', '#213D70')
+  .replaceAll('#F7B2A5', '#FFFAF0')
+  .replaceAll('#FCE3A0', '#FFFFFF')
+
 export const SET_ART: Record<SetId, SetArt> = {
   ...BASE_SET_ART,
   santa: {
@@ -276,5 +309,20 @@ export const SET_ART: Record<SetId, SetArt> = {
     top: 22,
     head: ONI_HEAD,
     body: ONI_BODY,
+  },
+  hina: {
+    top: 18,
+    head: HINA_HEAD,
+    body: HINA_BODY,
+  },
+  sanshoku: {
+    top: 14,
+    head: SANSHOKU_HEAD,
+    body: SANSHOKU_BODY,
+  },
+  koinobori: {
+    top: 18,
+    head: KOINOBORI_HEAD,
+    body: KOINOBORI_BODY,
   },
 }

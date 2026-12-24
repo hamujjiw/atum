@@ -267,3 +267,6 @@ const hina: Costume25DEntry = {
 }
 
 export const BATCH_HINA: Costume25DBatch = { hina }
+
+/** Potongan panggung untuk komik event Maret. */
+export const HINA_ART = { defs: DEFS, screen: SCREEN, stage: STAGE, lantern, peach, petal }

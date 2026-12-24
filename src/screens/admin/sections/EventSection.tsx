@@ -18,6 +18,9 @@ import { useAdminQuery } from '../useAdminQuery'
 const THEMES: Record<EventTheme, { title: string; reward: string }> = {
   oshogatsu: { title: 'お正月', reward: 'Boneka Salju' },
   setsubun: { title: '節分', reward: 'Oni Mungil' },
+  hinamatsuri: { title: 'ひな祭り', reward: 'Boneka Hina' },
+  hanami: { title: 'お花見', reward: 'Dango Tiga Warna' },
+  tango: { title: 'こいのぼり', reward: 'Penunggang Koi' },
   santa: { title: 'そりサンタ', reward: 'Santa Kereta Salju' },
 }
 

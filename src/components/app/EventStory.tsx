@@ -3,7 +3,7 @@ import { Button, Cat, IconButton, Jp } from '@/components/ui'
 import { useModalDialog } from '@/components/ui/useModalDialog'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
-import { PAGE_H, PAGE_W, type StoryPanel } from './eventStories'
+import { PAGE_H, PAGE_W, type StoryPanel } from './storyArt'
 import styles from './EventStory.module.css'
 
 interface EventStoryProps {
