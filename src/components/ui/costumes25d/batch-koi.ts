@@ -123,6 +123,20 @@ const koinobori: Costume25DEntry = {
     }).join('')
     const blink = !calm && Math.sin(at * 0.9) > 0.985 ? 0.15 : 1
     const fin = `M176 252 C164 262 150 280 128 ${f(284 + wave(1, 3))} C134 272 136 262 146 250 Z`
+    // Duduk selonjor di punggung koi: celana menggembung, telapak bulat menghadap depan dan bergoyang pelan.
+    const fur = ctx.palette.armColor ?? ctx.palette.fur
+    const foot = (side: -1 | 1) => {
+      const wiggle = calm ? 0 : Math.sin(at * 2.4 + side * 0.9) * (patActive ? 12 : 5)
+      return `<g transform="translate(${f(bx0 - kx + side * 27 * frontScaleX)} 212) scale(${side} 1)">
+        <path d="M-25 -9 C-20 -20 2 -22 13 -11 C20 -3 18 10 8 13 C-6 17 -24 10 -25 -9 Z" fill="#fffaf0" stroke="${INK}" stroke-width="3" ${RL}/>
+        <path d="M-15 -11 C-8 -14 0 -13 5 -9" fill="none" stroke="#d8cdbb" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="translate(4 9) rotate(${f(14 + wiggle)})">
+          <path d="M0 -17 C11 -17 17 -9 16.4 1 C16 12 9 17.6 0 17.6 C-9 17.6 -16 12 -16.4 1 C-17 -9 -11 -17 0 -17 Z" fill="${fur}" stroke="${INK}" stroke-width="3.2" ${RL}/>
+          <path d="M0 -1 C5 -1 9 3.6 8.4 8 C7.8 11.6 3.6 10.8 0 10.8 C-3.6 10.8 -7.8 11.6 -8.4 8 C-9 3.6 -5 -1 0 -1 Z" fill="#f7a3b1"/>
+          <ellipse cx="-9.2" cy="-4.4" rx="2.9" ry="3.6" transform="rotate(-24 -9.2 -4.4)" fill="#f7a3b1"/><ellipse cx="-3.2" cy="-9.2" rx="2.9" ry="3.7" transform="rotate(-8 -3.2 -9.2)" fill="#f7a3b1"/><ellipse cx="3.8" cy="-9.2" rx="2.9" ry="3.7" transform="rotate(8 3.8 -9.2)" fill="#f7a3b1"/><ellipse cx="9.6" cy="-4.2" rx="2.9" ry="3.6" transform="rotate(24 9.6 -4.2)" fill="#f7a3b1"/>
+        </g>
+      </g>`
+    }
     const collarFront = `<g transform="translate(${f(kx)} 0)">
       <path d="${tail}" fill="url(#ko-blue)" stroke="${INK}" stroke-width="3.4" ${RL}/>
       <path d="M-16 ${f(226 + t2)} C-28 ${f(218 + t3)} -36 ${f(208 + t3)} -42 ${f(202 + t3)} M-16 ${f(236 + t2)} C-28 ${f(242 + t3)} -36 ${f(250 + t3)} -42 ${f(257 + t3)}" fill="none" stroke="#cfe9fb" stroke-width="2.8" stroke-linecap="round"/>
@@ -142,6 +156,7 @@ const koinobori: Costume25DEntry = {
       <ellipse cx="226" cy="249" rx="7" ry="4" fill="#ff9a8c" opacity="0.75"/>
       <path d="M${f(150 + s * 4)} 205 Q206 ${f(190 + drift(1, 2))} 254 201" fill="none" stroke="${INK}" stroke-width="5.6" stroke-linecap="round"/>
       <path d="M${f(150 + s * 4)} 205 Q206 ${f(190 + drift(1, 2))} 254 201" fill="none" stroke="#ffd873" stroke-width="2.6" stroke-linecap="round"/>
+      ${foot(-1)}${foot(1)}
     </g>`
 
     // Topi lipat kertas (かぶと) dengan dua tanduk dan pita di puncaknya.
