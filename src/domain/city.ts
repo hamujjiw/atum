@@ -30,7 +30,7 @@ export const HIDDEN_CITIES: readonly string[] = N2_RELEASED
 
 /**
  * Tingkat JLPT di atas kota terakhir yang sudah rilis. Kotanya belum dibuat, jadi Pilih Kota dan JLPT menampilkannya
- * sebagai slot terkunci "Segera hadir" berisi ajakan Feed Atum (keputusan pemilik 12 Desember 2026), untuk semua
+ * sebagai slot terkunci "Segera hadir" (keputusan pemilik 12 Desember 2026), untuk semua
  * pengguna termasuk admin. Hapus tingkat dari daftar ini saat kota pertamanya dirilis.
  */
 export type UpcomingLevel = 'N2'

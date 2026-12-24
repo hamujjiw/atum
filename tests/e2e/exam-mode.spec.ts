@@ -374,12 +374,9 @@ test('ujian: waktu habis menutup bagian dan soal yang belum dijawab dihitung', a
   await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
   await expect(page.getByText('0/20', { exact: true })).toBeVisible()
   await expect(page.getByText(/dilewati/).first()).toBeVisible()
-  await expect(page.locator('[data-feed-note="exam"]')).toHaveCount(0)
 })
 
-test('ujian: lulus simulasi JLPT N5 menampilkan kartu dukungan Feed Atum yang sopan', async ({
-  page,
-}) => {
+test('ujian: lulus simulasi JLPT N5 menampilkan Lulus dan muat ke samping', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await signIn(page, true)
   const sections = simulationSections(simN5Json as unknown as SimulationContent, 0)
@@ -408,11 +405,7 @@ test('ujian: lulus simulasi JLPT N5 menampilkan kartu dukungan Feed Atum yang so
 
   await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
   await expect(page.getByText('Lulus', { exact: true })).toBeVisible()
-  const supportCard = page.locator('[data-feed-note="exam"]')
-  await expect(supportCard).toBeVisible()
   await expectNoHorizontalScroll(page)
-  await supportCard.getByRole('button', { name: 'Feed Atum', exact: true }).click()
-  await expect(page).toHaveURL('/feed-atum')
 })
 
 test('simulasi multi-set: 3 set per level, rotasi melewati batas 20, dan acak soal jaga blok bacaan', () => {

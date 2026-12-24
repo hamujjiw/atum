@@ -3,11 +3,11 @@
 -- jadi hak akses diberikan admin lewat RPC sesudah pembayarannya masuk. Hak akses dan pengaturannya ikut jawaban
 -- `sync_pull`. Butuh 20261222130000_pengumuman.sql.
 
--- Hak akses per akun. Pass berbatas waktu; Maneki dan Maneki Donatur selamanya.
+-- Hak akses per akun. Pass berbatas waktu; Maneki selamanya.
 create table public.entitlements (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
-  kind text not null check (kind in ('pass', 'maneki', 'maneki-donatur')),
+  kind text not null check (kind in ('pass', 'maneki')),
   starts_at timestamptz not null default now(),
   -- Kosong berarti selamanya.
   ends_at timestamptz,
@@ -19,7 +19,7 @@ create table public.entitlements (
   check (ends_at > starts_at)
 );
 create index entitlements_user_idx on public.entitlements (user_id);
--- Satu paket selamanya per akun: donatur lama tidak ikut memakai slot Maneki.
+-- Satu paket selamanya per akun.
 create unique index entitlements_lifetime_idx on public.entitlements (user_id)
   where kind <> 'pass' and revoked_at is null;
 
@@ -133,14 +133,14 @@ begin
     from public.entitlements e
     where e.user_id = p_user and e.kind = 'pass' and e.revoked_at is null;
     v_end := v_start + pg_catalog.make_interval(months => p_months);
-  elsif p_kind in ('maneki', 'maneki-donatur') then
+  elsif p_kind = 'maneki' then
     if exists (
       select 1 from public.entitlements e
       where e.user_id = p_user and e.kind <> 'pass' and e.revoked_at is null
     ) then
       raise exception 'already lifetime' using errcode = '22023';
     end if;
-    if p_kind = 'maneki' and (
+    if (
       select count(*) from public.entitlements e where e.kind = 'maneki' and e.revoked_at is null
     ) >= public._maneki_slots() then
       raise exception 'slots full' using errcode = '22023';
@@ -188,7 +188,6 @@ begin
     select pg_catalog.jsonb_build_object(
       'slots', public._maneki_slots(),
       'maneki', count(*) filter (where e.kind = 'maneki'),
-      'donatur', count(*) filter (where e.kind = 'maneki-donatur'),
       'pass', count(distinct e.user_id) filter (where e.kind = 'pass' and e.ends_at > pg_catalog.now())
     )
     from public.entitlements e where e.revoked_at is null

@@ -7,7 +7,7 @@ Status: **berjalan (M1 dan M2 selesai, menunggu tinjauan pemilik)**. Dokumen ini
 - **Satu repo** (`hamujjiw/atum`), **Capacitor** untuk Android dan iOS, bukan TWA. Folder `android/` dan `ios/` berada di samping kode web.
 - **Kualitas Android dan iOS setara**: satu kode, fitur native dipasang ke dua platform sekaligus. Yang boleh berbeda hanya tanggal rilis.
 - **Backend tetap Supabase**: akun, progres, dan sinkron sama dengan web. Tidak ada layanan eksternal baru tanpa keputusan pemilik.
-- **Android rilis lebih dulu** (akun Google Play segera didaftarkan). **iOS dikerjakan bersamaan** dan dirilis begitu akun Apple Developer dibeli dari dukungan Saweria.
+- **Android rilis lebih dulu** (akun Google Play segera didaftarkan). **iOS dikerjakan bersamaan** dan dirilis begitu akun Apple Developer dibeli.
 - **Rilis pertama dipotong**: isi sama dengan web ditambah syarat wajib toko. Ditunda: pembayaran, mode offline penuh, notifikasi, Mandarin.
 - Semua pekerjaan berat untuk kedua platform ditargetkan selesai **sebelum 16 Januari 2027**.
 - Pemilik tidak punya HP Android: tes harian lewat emulator Android Studio, HP asli lewat closed testing. iOS lewat simulator Xcode dan iPhone pemilik dengan Apple ID gratis.

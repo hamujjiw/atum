@@ -25,35 +25,6 @@ interface IntroSlide {
 }
 
 export const t = {
-  feed: {
-    title: 'Feed Atum',
-    entry: 'Bantu atum jadi aplikasi mobile',
-    heading: 'Temani atum tumbuh',
-    body: 'Dukunganmu bantu hadirkan materi baru.',
-    freeBadge: 'Gratis untuk mulai, tanpa iklan',
-    purposes: [
-      'Server & suara asli Jepang',
-      'Buku Paw PDF siap cetak',
-      'Pengembangan JLPT N2 & N1',
-    ],
-    action: 'Feed lewat Saweria',
-    optional: 'Sukarela, seikhlasnya aja.',
-    soonInvite: 'Mau ini cepat hadir? Yuk, bantu atum.',
-    examSupport: 'Selamat lulus! Kalau terbantu, yuk bantu atum terus berkembang.',
-    latsolSupport: 'Skor mantap! Kalau latihan ini membantu, yuk bantu atum terus berkembang.',
-    milestone: {
-      title: 'atum goes mobile!',
-      percent: (value: number) => `${value}%`,
-      count: (count: number) => `${count} dukungan`,
-      progressLabel: 'Progres atum goes mobile',
-      steps: {
-        android: 'Android',
-        iphone: 'iPhone',
-      },
-      reached: 'Tercapai',
-      upcoming: 'Belum tercapai',
-    },
-  },
   feedbackAsk: {
     title: 'Ada saran buat atum?',
     body: 'Ada yang bikin bingung atau kurang? Ceritain aja.',
@@ -1653,7 +1624,6 @@ export const t = {
   },
 
   bukuPaw: {
-    moreSoon: 'Buku Paw berikutnya segera hadir. Mau lebih cepat? Yuk, bantu atum.',
     title: 'Buku Paw',
     back: 'Kembali',
     stageGroup: (stage: number) => `Tahap ${stage}`,
@@ -1672,7 +1642,6 @@ export const t = {
       `Buku Paw ${paw}, buka ${level} untuk mengunduh`,
     paidAction: (paw: number) => `Buku Paw ${paw} terkunci, butuh Atum Pass`,
     downloadError: 'Gagal menyiapkan PDF. Coba lagi sebentar.',
-    downloadFeed: 'Buku Paw ini membantu? Traktir atum lewat Feed Atum.',
     listenTitle: (paw: number) => `Audio Buku Paw ${paw}`,
     listenIntro: 'Ketuk tombol suara untuk mendengar pelafalan kata dan kalimat bab ini.',
     listenNav: {
@@ -1695,7 +1664,7 @@ export const t = {
     createAccount: 'Buat akun',
     plan: 'Paket kamu',
     planFree: 'Gratis',
-    planNames: { pass: 'Atum Pass', maneki: 'Maneki', 'maneki-donatur': 'Maneki Donatur' },
+    planNames: { pass: 'Atum Pass', maneki: 'Maneki' },
     provider: { google: 'Google', email: 'Email' },
     settings: 'Pengaturan',
     learnedTitle: 'Sudah dipelajari',
@@ -2453,7 +2422,7 @@ export const t = {
       },
       {
         title: 'Tempat penyimpanan',
-        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Jawaban polling sekali isi disimpan di Supabase bersama ID akun, level, Paw terakhir, streak, bahasa, dan versi aplikasi; ID akun dikosongkan saat akun dihapus. Pengumuman yang sudah ditutup dan jawaban polling di dalamnya dicatat per akun supaya tidak tampil dua kali, dan ikut terhapus bersama akun. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi). Halaman Feed Atum membaca ringkasan publik berupa persentase progres dan jumlah dukungan tanpa nama pendukung, pesan, maupun nominal rupiah, dan tidak mengirim data pengunjung.',
+        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Jawaban polling sekali isi disimpan di Supabase bersama ID akun, level, Paw terakhir, streak, bahasa, dan versi aplikasi; ID akun dikosongkan saat akun dihapus. Pengumuman yang sudah ditutup dan jawaban polling di dalamnya dicatat per akun supaya tidak tampil dua kali, dan ikut terhapus bersama akun. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi).',
       },
       {
         title: 'Balap Kucing',

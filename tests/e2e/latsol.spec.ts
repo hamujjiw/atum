@@ -1,6 +1,5 @@
 import { accountState, passedKana, seedAccount } from './accounts.ts'
 import { expect, test, type Page } from './base.ts'
-import { expectNoHorizontalScroll } from './helpers.ts'
 import { N2_RELEASED } from '../../src/domain/city.ts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
@@ -202,47 +201,6 @@ test('latsol: tautan Pelajari di Paw membuka Paw sumbernya', async ({ page }) =>
   const paw = Number((await link.innerText()).match(/\d+/)![0])
   await link.click()
   await expect(page).toHaveURL(new RegExp(`/pelajaran/paw-${String(paw).padStart(2, '0')}$`))
-})
-
-test('latsol: skor >= 70% menampilkan kartu dukungan Feed Atum, skor < 70% tidak', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 375, height: 660 })
-  const state = accountState('new')
-  state.auth = { status: 'linked', provider: 'email' }
-  await seedAccount(page, state)
-  const latsolN5 = latsolN5Json as unknown as LatsolContent
-  const seed = latsolSeed('N5', 'kosakata', String(state.user!.createdAt))
-  const set0 = latsolSet(latsolN5.pools.kosakata, 0, seed)
-
-  // Skor 8/10 (80% >= 70%): kartu dukungan Feed Atum tampil di bawah tombol utama.
-  await page.goto('/ujian/latsol/n5/kosakata')
-  for (let i = 0; i < set0.length; i += 1) {
-    await atQuestion(page, i + 1)
-    const q = set0[i]!
-    const pickIndex = i < 8 ? q.answer : (q.answer + 1) % q.choices.length
-    await choices(page).nth(pickIndex).click()
-    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-  }
-  await expect(page.getByRole('heading', { name: 'Skor 8 dari 10', exact: true })).toBeVisible()
-  const supportCard = page.locator('[data-feed-note="latsol"]')
-  await expect(supportCard).toBeVisible()
-  await expectNoHorizontalScroll(page)
-  await supportCard.getByRole('button', { name: 'Feed Atum', exact: true }).click()
-  await expect(page).toHaveURL('/feed-atum')
-
-  // Skor 3/10 (30% < 70%): kartu dukungan tidak muncul.
-  const set1 = latsolSet(latsolN5.pools.kosakata, 1, seed)
-  await page.goto('/ujian/latsol/n5/kosakata')
-  for (let i = 0; i < set1.length; i += 1) {
-    await atQuestion(page, i + 1)
-    const q = set1[i]!
-    const pickIndex = i < 3 ? q.answer : (q.answer + 1) % q.choices.length
-    await choices(page).nth(pickIndex).click()
-    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-  }
-  await expect(page.getByRole('heading', { name: 'Skor 3 dari 10', exact: true })).toBeVisible()
-  await expect(page.locator('[data-feed-note="latsol"]')).toHaveCount(0)
 })
 
 test.describe('admin', () => {
