@@ -2,6 +2,7 @@ import { PLAN_INTRO_TITLE } from '@/domain/announcement'
 import type { PlanKind } from '@/domain/plans'
 import type {
   AccessOverview,
+  PurchaseRow,
   AdminDashboardService,
   AdminSessionState,
   AnnouncementDraft,
@@ -146,6 +147,29 @@ function paginateAndSort<T>(
 
 /** Implementasi simulasi lokal untuk pengembangan (`npm run dev`) dan tes Playwright tanpa Supabase. */
 export function createLocalAdminDashboard(): AdminDashboardService {
+  const sold = (index: number, row: Partial<PurchaseRow>): PurchaseRow => {
+    const at = new Date(BASE_UTC - index * 5 * 3600_000).toISOString()
+    return {
+      invoice: `ATM-270110-0000000${index}`,
+      kind: 'pass',
+      months: 1,
+      price: 19_000,
+      status: 'paid',
+      problem: null,
+      createdAt: at,
+      paidAt: at,
+      refundedAt: null,
+      refundedBefore: false,
+      ...row,
+    }
+  }
+  const lifetime = { kind: 'maneki', months: null, price: 49_000 } as const
+  let purchases: PurchaseRow[] = [
+    sold(1, { ...lifetime, status: 'attention', problem: 'slots full' }),
+    sold(2, lifetime),
+    sold(3, { months: 12, price: 99_000 }),
+    sold(4, { refundedBefore: true }),
+  ]
   let access: AccessOverview = {
     lockAt: null,
     shop: false,
@@ -765,6 +789,29 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     async revokeAccess(_email: string, kind: PlanKind) {
       access = { ...access, [kind]: access[kind] - 1 }
       return 1
+    },
+
+    async getPurchases(invoice?: string) {
+      const wanted = invoice?.trim().toUpperCase()
+      const paid = purchases.filter((row) => row.status === 'paid')
+      return {
+        paid: paid.length,
+        revenue: paid.reduce((sum, row) => sum + row.price, 0),
+        attention: purchases.filter((row) => row.status === 'attention').length,
+        rows: wanted ? purchases.filter((row) => row.invoice === wanted) : purchases,
+      }
+    },
+
+    async checkPurchase(invoice: string) {
+      return purchases.find((row) => row.invoice === invoice)?.status ?? null
+    },
+
+    async refundPurchase(invoice: string) {
+      purchases = purchases.map((row) =>
+        row.invoice === invoice
+          ? { ...row, status: 'refunded', refundedAt: new Date(BASE_UTC).toISOString() }
+          : row,
+      )
     },
 
     async setAnnouncementActive(id: string, active: boolean) {

@@ -2425,6 +2425,10 @@ export const t = {
         body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Jawaban polling sekali isi disimpan di Supabase bersama ID akun, level, Paw terakhir, streak, bahasa, dan versi aplikasi; ID akun dikosongkan saat akun dihapus. Pengumuman yang sudah ditutup dan jawaban polling di dalamnya dicatat per akun supaya tidak tampil dua kali, dan ikut terhapus bersama akun. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi).',
       },
       {
+        title: 'Pembelian paket',
+        body: 'Pembayaran diproses oleh DOKU. atum mengirim nomor pembelian, nominal, dan bahasa halaman bayar, dan tidak menerima atau menyimpan data kartu, rekening, maupun dompet digital. Yang disimpan di Supabase adalah paket, harga, waktu, status, dan persetujuan syarat. Bukti pembelian dikirim ke email akun lewat Resend. Setelah akun dihapus, catatan transaksi tetap disimpan tanpa identitas akun untuk pembukuan.',
+      },
+      {
         title: 'Balap Kucing',
         body: 'Balap Kucing hanya diikuti akun yang memilih nama tampilan. Nama itu, nama dan penampilan kucing, tingkat belajar, XP minggu ini, dan tanda paket terlihat oleh paling banyak 30 pengguna lain di grup yang sama. Nama akun, email, dan ID akun tidak ditampilkan. Ikut serta bisa dihentikan kapan saja dari halaman Balap Kucing, dan datanya terhapus bersama akun.',
       },
@@ -2453,7 +2457,7 @@ export const t = {
         body: 'Kalau cara atum menyimpan atau memakai datamu berubah, halaman ini akan diperbarui lebih dulu beserta tanggal berlakunya.',
       },
     ],
-    privacyEffective: 'Diperbarui 24 Desember 2026',
+    privacyEffective: 'Diperbarui 25 Desember 2026',
   },
 
   look: {

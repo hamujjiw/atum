@@ -120,6 +120,10 @@ export async function fakeSupabase(
   const announcementsDone: Row[] = []
   /** Hak akses paket di jawaban `sync_pull`; undefined berarti migrasinya belum dijalankan. */
   let access: Row | undefined
+  /** Pembelian akun yang sedang masuk (`purchase_mine`), dan jawaban fungsi `bayar`. */
+  let purchases: Row[] = []
+  let payAnswer: { status: number; body: Row } = { status: 503, body: { error: 'unavailable' } }
+  const payments: Row[] = []
   let current: FakeUser | null = null
   let googleAs: string | null = null
   let latency = 0
@@ -287,6 +291,12 @@ export async function fakeSupabase(
       return access
         ? json(route, 200, { lockAt: access.lockAt, shop: access.shop })
         : json(route, 404, { code: 'PGRST202', message: 'Could not find the function' })
+    }
+    if (path === '/rest/v1/rpc/access_mine') return json(route, 200, access ?? null)
+    if (path === '/rest/v1/rpc/purchase_mine') return json(route, 200, purchases)
+    if (path === '/functions/v1/bayar') {
+      payments.push(request.postDataJSON() as Row)
+      return json(route, payAnswer.status, payAnswer.body)
     }
     if (path === '/rest/v1/rpc/email_signup_open') {
       return json(route, 200, true)
@@ -493,6 +503,14 @@ export async function fakeSupabase(
     setAccess(row: Row | undefined) {
       access = row
     },
+    setPurchases(rows: Row[]) {
+      purchases = rows
+    },
+    /** Jawaban fungsi `bayar` berikutnya dan seterusnya. */
+    answerPayment(status: number, body: Row) {
+      payAnswer = { status, body }
+    },
+    payments,
     announce(row: Row | null) {
       announcement = row
     },

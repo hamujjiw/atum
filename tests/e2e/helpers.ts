@@ -231,7 +231,12 @@ export async function toMap(page: Page) {
       .waitForURL((url) => !url.pathname.startsWith('/tiba'), { timeout: 5000 })
       .catch(() => {})
   }
-  await expect(page).toHaveURL(/\/belajar/)
+  // Di mesin yang lambat sambutannya baru muncul sesudah pemeriksaan di atas.
+  await expect(async () => {
+    if (/\/tiba/.test(page.url()))
+      await page.getByRole('button', { name: 'Lewati', exact: true }).click({ timeout: 2000 })
+    await expect(page).toHaveURL(/\/belajar/, { timeout: 2000 })
+  }).toPass({ timeout: 15_000 })
 }
 
 /** Lewati halaman cara ingat sesudah kartu huruf baru; hanya ada untuk huruf yang petunjuknya sudah termuat. */

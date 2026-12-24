@@ -99,6 +99,22 @@ const routes: RouteObject[] = [
         path: 'beli',
         lazy: async () => ({ Component: (await import('@/screens/plans/Plans')).Plans }),
       },
+      {
+        path: 'beli/bayar',
+        lazy: async () => ({ Component: (await import('@/screens/plans/Checkout')).Checkout }),
+      },
+      {
+        path: 'beli/selesai',
+        lazy: async () => ({
+          Component: (await import('@/screens/plans/PurchaseDone')).PurchaseDone,
+        }),
+      },
+      {
+        path: 'beli/riwayat',
+        lazy: async () => ({
+          Component: (await import('@/screens/plans/PurchaseHistory')).PurchaseHistory,
+        }),
+      },
       voiceGate(
         [
           // Tentang menyebut pengisi suara dari indeks suara; dimuat malas agar tidak membebani render pertama.
