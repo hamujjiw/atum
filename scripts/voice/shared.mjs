@@ -200,6 +200,26 @@ export function haHeReading(entry) {
   return haHe()[entry.text] ?? null
 }
 
+// Kalimat serba hiragana sering dipenggal salah sehingga nadanya keliru walau hurufnya benar. scripts/voice/nada.json
+// (dibuat tools/voice/nada.py dari perbandingan nada dan bunyi rekaman) menulis kalimat itu dengan kanji. Hanya untuk
+// suara normal: versi pelan memang dieja per kata. Teks tampilan dan kunci klip tidak berubah.
+let nadaMap = null
+function nada() {
+  if (nadaMap) return nadaMap
+  try {
+    nadaMap = JSON.parse(readFileSync('scripts/voice/nada.json', 'utf8')).kirim
+  } catch {
+    nadaMap = {}
+  }
+  return nadaMap
+}
+
+/** Tulisan kanji yang nadanya sudah dipastikan benar, atau null kalau teks itu tidak perlu. */
+export function nadaReading(entry) {
+  if (entry.speaker === 'kana' || entry.slow) return null
+  return nada()[entry.text] ?? null
+}
+
 export const voiceOf = (entry) => VOICES[entry.speaker ?? 'guide']
 
 /** Tanda baca asli di tengah teks (yang di ujung dibuang), berurutan; 、 buatan di versi pelan tidak dihitung. */
@@ -231,7 +251,11 @@ export const escapeXml = (text) =>
 export function spoken(entry) {
   const source = needsKatakanaHaHe(entry)
     ? toKatakana(entry.text)
-    : (haHeReading(entry) ?? particleReading(entry) ?? katakanaHaHeTopic(entry) ?? entry.text)
+    : (nadaReading(entry) ??
+      haHeReading(entry) ??
+      particleReading(entry) ??
+      katakanaHaHeTopic(entry) ??
+      entry.text)
   const trail = source.match(TRAILING)?.[0] ?? ''
   const lead = source.match(LEADING)?.[0] ?? ''
   const body = source.slice(lead.length, source.length - trail.length)
