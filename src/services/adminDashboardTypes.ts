@@ -387,6 +387,8 @@ export interface AdminDashboardService {
   getPurchases(invoice?: string): Promise<PurchaseOverview>
   /** Mencatat dananya sudah dikembalikan dan mencabut paketnya. */
   refundPurchase(invoice: string): Promise<void>
+  /** Menanyakan tagihan yang belum lunas ke DOKU; kalau sudah dibayar paketnya langsung aktif. */
+  checkPurchase(invoice: string): Promise<PurchaseRow['status'] | null>
   getRank(): Promise<RankOverview>
   hideRankPlayer(ref: string, hidden: boolean): Promise<void>
 }

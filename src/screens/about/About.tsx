@@ -30,7 +30,7 @@ const PAGES = {
   about: { to: '/tentang', title: t.about.title, icon: 'info' },
   sources: { to: '/tentang/sumber', title: t.about.sourcesTitle, icon: 'book' },
   privacy: { to: '/tentang/privasi', title: t.about.privacyTitle, icon: 'lock' },
-  plans: { to: '/beli', title: planTexts.link, icon: 'ticket' },
+  plans: { to: '/beli', title: planTexts.link, icon: 'plan' },
   terms: { to: '/tentang/syarat', title: planTexts.termsTitle, icon: 'check' },
 } satisfies Record<string, { to: string; title: string; icon: IconName }>
 

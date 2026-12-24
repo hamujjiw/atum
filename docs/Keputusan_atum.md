@@ -299,6 +299,8 @@ Tombol gaya mochi (opsi F di kanvas Eksplorasi UI atum): warna rata tanpa gradas
 
 Ikon antarmuka (`Icon`, gambarnya di `src/components/ui/iconGlyphs.tsx`) memakai keluarga **C, Siluet Atum** yang dipilih pemilik: telinga menyatu dengan bentuk buku, kartu, toko, obrolan, dan objek lain yang cocok, bukan hiasan paw tambahan. Bentuk terisi dua lapis satu warna mengikuti warna teks (`currentColor`), bentuk utama penuh dan bagian pendukung 40%, sudut membulat. Tanda sederhana (centang, silang, panah), status, dan simbol yang sudah jelas tetap familier sesuai katalog pilihan. Semua gambar, termasuk ikon tab dan pensil editor kucing, ada di satu berkas supaya gayanya bisa diganti sekaligus; ikon baru digambar di kanvas 24 x 24 dengan aturan yang sama, bukan ikon garis tipis. Koban, indikator penguasaan, logo paw, avatar, dan ilustrasi tetap memakai gambar khususnya. Emoji di soal dan gambar kata tetap emoji perangkat; emoji lain juga tidak diganti.
 
+**Satu ikon, satu arti** (keputusan pemilik 25 Desember 2026): ikon tidak dipinjam untuk arti lain; fitur baru yang belum punya ikon digambarkan ikonnya sendiri. Paket memakai `maneki` (Maneki), `sakura` (Pass, sama dengan tag di Balap Kucing), `plan` (halaman dan menu Paket), `unlock` (akses langsung aktif), dan `calendar` (menyusul sesudah rilis). Ikon lain yang masih dobel didata dan dirapikan terpisah.
+
 ### Pemakaian paw
 
 Paw hanya dipakai untuk identitas merek (logo, cap surat, sambutan) dan simpul pelajaran di peta. Streak memakai api, penguasaan huruf memakai segel centang, dan memuat memakai indikator netral. Jangan dipakai untuk tanda benar atau salah.
@@ -591,12 +593,14 @@ Alurnya: `/beli` (pilih paket) ke `/beli/bayar` (paket, masa aktif, akun, total,
 
 - Harga selalu ditentukan server (`_purchase_price`), sama dengan `src/domain/plans.ts` (dijaga `tests/e2e/payment-functions.spec.ts`). Aplikasi hanya mengirim pilihan paket dan versi syarat yang disetujui; versi dan waktunya disimpan bersama pembelian. Naikkan `TERMS_VERSION` setiap kali isi syaratnya berubah.
 - Dua Edge Function: `bayar` (membuat tagihan dan mengecek status) dan `bayar-notifikasi` (kabar dari DOKU, diperiksa tanda tangannya). Kabar yang sama boleh datang berkali-kali; paketnya hanya aktif sekali.
+- Status pembayaran berganti sendiri seperti di toko pada umumnya (permintaan pemilik, 25 Desember 2026): sepulang dari halaman bayar tertulis "Pembayaran sedang diproses", lalu "Pembayaran berhasil!". Di riwayat statusnya Belum dibayar, Sedang diproses, lalu Berhasil, tanpa memuat ulang. Kartunya seperti pesanan di toko: tanggal dan lencana status di atas, ikon paket, nama, harga, dan nomor di tengah, tindakannya di bawah.
+- DOKU mengulang kabar yang gagal sampai hanya 3 kali dalam 12 jam. Karena itu tagihan yang belum lunas dari tiga hari terakhir juga ditanyakan sendiri ke DOKU: semenit sesudah kembali dari halaman bayar, setiap kali `/beli` atau `/beli/riwayat` dibuka, dan lewat tombol "Cek ke DOKU" di Dashboard. Statusnya di DOKU baru tersedia semenit sesudah dibayar.
 - Tagihan berlaku 60 menit dan memesan satu slot Maneki selama itu.
 - Uang yang masuk tetapi paketnya tidak bisa diaktifkan (slot habis, sudah punya Maneki, nominal tidak cocok, akun terhapus) berstatus `attention` dan muncul paling atas di Dashboard bagian Paket untuk dikembalikan.
 - Pengembalian dana dilakukan pemilik lewat DOKU atau transfer, lalu dicatat di Dashboard; paketnya langsung dicabut dan Pass berikutnya maju.
 - Bukti pembelian dikirim database lewat Resend, sama seperti ringkasan harian saran, dan selalu tersimpan di riwayat walau emailnya gagal. Akun yang dihapus meninggalkan catatan transaksi tanpa identitas untuk pembukuan.
 
-Menyalakannya: jalankan migrasi `20261222140000_paket_berbayar.sql` lalu `20261225090000_pembayaran.sql`; pemilik mengisi secret `DOKU_CLIENT_ID`, `DOKU_SECRET_KEY`, dan `DOKU_ENV` (`sandbox` atau `production`), dan bila perlu `DOKU_METHODS` (bawaan `QRIS`), di Supabase; pasang `bayar` dan `bayar-notifikasi` (yang kedua dengan `--no-verify-jwt`); coba satu pembelian dengan akun admin; baru buka penjualan dan isi tanggal kunci di hari yang sama. Tanpa ketiga secret itu, pembayaran mati.
+Menyalakannya: jalankan migrasi `20261222140000_paket_berbayar.sql` lalu `20261225090000_pembayaran.sql`; pemilik mengisi secret `DOKU_CLIENT_ID`, `DOKU_SECRET_KEY`, dan `DOKU_ENV` (`sandbox` atau `production`), dan bila perlu `DOKU_METHODS` (bawaan `QRIS`), di Supabase; isi Notification URL metode QRIS di dasbor DOKU dengan alamat `bayar-notifikasi` yang lengkap (jalurnya harus sama dengan yang dikirim aplikasi, kalau beda kabarnya tidak sampai); pasang `bayar` dan `bayar-notifikasi` (yang kedua dengan `--no-verify-jwt`); coba satu pembelian dengan akun admin; baru buka penjualan dan isi tanggal kunci di hari yang sama. Tanpa ketiga secret itu, pembayaran mati.
 
 ### Popup pengumuman admin
 

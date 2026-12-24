@@ -28,6 +28,18 @@ async function call(body: Record<string, unknown>): Promise<Record<string, unkno
   return { error: (answer as { error?: string } | null)?.error ?? 'other' }
 }
 
+/** Tagihan yang pembelinya baru kembali dari halaman bayar, dan sampai kapan masih disebut diproses. */
+const processing = new Map<string, number>()
+const PROCESSING_MS = 75_000
+
+let recovering: Promise<boolean> | null = null
+
+async function mine(): Promise<Purchase[]> {
+  const { data, error } = (await supabase?.rpc('purchase_mine')) ?? { data: [], error: null }
+  if (error) throw error
+  return data as unknown as Purchase[]
+}
+
 export const purchaseService = {
   /** Aplikasi dari toko tidak boleh menjual lewat pembayaran luar. */
   available: supabase !== null && !isMobileBuild,
@@ -43,20 +55,40 @@ export const purchaseService = {
     return { error: typeof answer.error === 'string' ? answer.error : 'other' }
   },
 
+  setProcessing(invoice: string, on: boolean) {
+    if (on) processing.set(invoice, Date.now() + PROCESSING_MS)
+    else processing.delete(invoice)
+  },
+  isProcessing: (invoice: string) => (processing.get(invoice) ?? 0) > Date.now(),
+
   open(url: string) {
     window.location.assign(url)
   },
 
+  /** Tagihan yang tidak dibayar sampai lewat waktu tidak ditampilkan. */
   async list(): Promise<Purchase[]> {
-    const { data, error } = (await supabase?.rpc('purchase_mine')) ?? { data: [], error: null }
-    if (error) throw error
-    return data as unknown as Purchase[]
+    return (await mine()).filter(({ status, url }) => status !== 'pending' || url !== null)
   },
 
-  /** Tanya langsung ke penyedia, untuk pembayaran yang kabarnya belum sampai. */
-  async check(invoice: string): Promise<PurchaseStatus | null> {
+  /** Tanya langsung ke penyedia untuk pembayaran yang kabarnya belum sampai: satu nomor, atau semua yang menunggu. */
+  async check(invoice?: string): Promise<PurchaseStatus | null> {
     const { status } = await call({ action: 'check', invoice })
     return (status as PurchaseStatus | undefined) ?? null
+  },
+
+  /** Pembayaran yang sudah masuk tetapi kabarnya hilang diaktifkan di sini. `true` kalau ada yang berubah. */
+  recover(): Promise<boolean> {
+    recovering ??= (async () => {
+      const list = await mine().catch(() => [])
+      if (!list.some(({ status }) => status === 'pending')) return false
+      const status = await purchaseService.check().catch(() => null)
+      if (status === null || status === 'pending') return false
+      await purchaseService.refreshAccess().catch(() => undefined)
+      return true
+    })().finally(() => {
+      recovering = null
+    })
+    return recovering
   },
 
   /** Ambil hak akses terbaru tanpa menunggu sinkron berikutnya. */

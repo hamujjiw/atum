@@ -181,11 +181,11 @@ test('admin mencoba membeli sebelum dijual', async ({ page }) => {
 test('selesai: menunggu kabar, lalu paketnya langsung aktif', async ({ page }) => {
   const fake = await signedIn(page)
   await page.goto(`/beli/selesai?nomor=${INVOICE}`)
-  await expect(page.getByRole('heading', { name: 'Lagi nunggu pembayaranmu' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Pembayaran sedang diproses' })).toBeVisible()
   await fits(page, 'menunggu')
   fake.setPurchases([purchase()])
   fake.setAccess(rights({ plans: [{ kind: 'maneki', startsAt: iso(-1), endsAt: null }] }))
-  await expect(page.getByRole('heading', { name: 'Paketmu udah aktif!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Pembayaran berhasil!' })).toBeVisible()
   await page.getByRole('button', { name: 'Mulai belajar' }).click()
   await toMap(page)
   await page.goto('/beli')
@@ -199,7 +199,7 @@ test('selesai: kabar telat bisa dicek ulang, uang yang harus dikembalikan diberi
   fake.answerPayment(200, { status: 'pending' })
   await page.goto(`/beli/selesai?nomor=${INVOICE}`)
   await expect(page.getByRole('heading', { name: 'Pembayaranmu belum masuk' })).toBeVisible({
-    timeout: 45_000,
+    timeout: 90_000,
   })
   expect(fake.payments).toEqual([{ action: 'check', invoice: INVOICE }])
   fake.setPurchases([purchase({ status: 'attention', refundUntil: null })])
@@ -208,6 +208,48 @@ test('selesai: kabar telat bisa dicek ulang, uang yang harus dikembalikan diberi
   await expect(page.getByText(INVOICE)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Kirim email' })).toBeVisible()
   await fits(page, 'dikembalikan')
+})
+
+test('riwayat: status berganti sendiri, dan kabar yang hilang dicari ke penyedia', async ({
+  page,
+}) => {
+  const unpaid = { status: 'pending', paidAt: null, refundUntil: null }
+  const fake = await signedIn(page)
+  fake.answerPayment(200, { status: 'pending' })
+  // Lewat waktu dan tidak dibayar: tidak ditampilkan, tetapi tetap ditanyakan.
+  fake.setPurchases([purchase(unpaid)])
+  await page.goto('/beli/riwayat')
+  await expect(page.getByText('Belum ada pembelian.')).toBeVisible()
+  await expect.poll(() => fake.payments).toContainEqual({ action: 'check' })
+
+  fake.setPurchases([purchase({ ...unpaid, url: CHECKOUT })])
+  await page.reload()
+  await expect(page.getByText('Belum dibayar')).toBeVisible()
+  fake.setPurchases([purchase()])
+  await expect(page.getByText('Berhasil', { exact: true })).toBeVisible({ timeout: 15_000 })
+
+  const asked = fake.payments.length
+  await page.reload()
+  await expect(page.getByText('Berhasil', { exact: true })).toBeVisible()
+  expect(fake.payments).toHaveLength(asked)
+})
+
+test('riwayat: baru kembali dari halaman bayar disebut sedang diproses', async ({ page }) => {
+  const fake = await signedIn(page)
+  fake.answerPayment(200, { status: 'pending' })
+  const unpaid = { status: 'pending', paidAt: null, refundUntil: null, url: CHECKOUT }
+  fake.setPurchases([purchase(unpaid)])
+  await page.goto(`/beli/selesai?nomor=${INVOICE}`)
+  await expect(page.getByRole('heading', { name: 'Pembayaran sedang diproses' })).toBeVisible()
+  // Pindah layar tanpa memuat ulang, seperti ketukan di dalam aplikasi.
+  await page.evaluate(() => {
+    history.pushState(null, '', '/beli/riwayat')
+    dispatchEvent(new PopStateEvent('popstate'))
+  })
+  await expect(page.getByText('Sedang diproses', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Lanjut bayar' })).toHaveCount(0)
+  fake.setPurchases([purchase()])
+  await expect(page.getByText('Berhasil', { exact: true })).toBeVisible({ timeout: 15_000 })
 })
 
 test('selesai di jendela yang belum masuk akun mengarahkan kembali ke aplikasi', async ({
@@ -271,7 +313,7 @@ for (const lang of ['id', 'en'] as const)
     }
     await page.goto(`/beli/selesai?nomor=ATM-261224-00000001`)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      lang === 'id' ? 'Paketmu udah aktif!' : 'Your plan is active!',
+      lang === 'id' ? 'Pembayaran berhasil!' : 'Payment successful!',
     )
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height })

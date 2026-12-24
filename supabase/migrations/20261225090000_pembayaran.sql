@@ -256,18 +256,28 @@ begin
 end;
 $$;
 
--- Tagihan milik akun ini yang masih menunggu, untuk dicek ulang ke penyedia.
-create function public._purchase_waiting(p_user uuid, p_invoice text)
-returns boolean
+-- Tagihan yang masih menunggu, untuk ditanyakan ke penyedia: satu nomor (milik akun ini, atau mana pun untuk admin), atau
+-- tanpa nomor semua milik akun ini dari tiga hari terakhir. Penyedia hanya mengulang notifikasi tiga kali dalam 12 jam,
+-- jadi pembayaran yang kabarnya hilang tetap ketemu lewat sini. Status baru bisa ditanya semenit sesudah dibayar.
+create function public._purchase_unpaid(p_user uuid, p_invoice text)
+returns jsonb
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select exists (
-    select 1 from public.purchases b
-    where b.invoice = p_invoice and b.user_id = p_user and b.status = 'pending'
-  );
+  select coalesce(pg_catalog.jsonb_agg(r.invoice), '[]'::jsonb)
+  from (
+    select b.invoice from public.purchases b
+    where b.status = 'pending' and b.checkout_url is not null
+      and case
+        when p_invoice is null then b.user_id = p_user
+          and b.created_at between pg_catalog.now() - interval '3 days' and pg_catalog.now() - interval '1 minute'
+        else b.invoice = p_invoice
+          and (b.user_id = p_user or exists (select 1 from public.admins a where a.user_id = p_user))
+      end
+    order by b.created_at desc limit 5
+  ) r;
 $$;
 
 -- Riwayat pembelian akun yang memanggil. Tagihan yang lewat waktunya tanpa dibayar tidak ditampilkan.
@@ -282,7 +292,7 @@ as $$
   from (
     select b.invoice, b.kind, b.months, b.price, b.status,
       b.created_at as "createdAt", b.paid_at as "paidAt",
-      case when b.status = 'pending' then b.checkout_url end as url,
+      case when b.status = 'pending' and b.expires_at > pg_catalog.now() then b.checkout_url end as url,
       -- Tujuh hari tanpa alasan, sekali per akun.
       case when b.status = 'paid' and not exists (
         select 1 from public.purchases o
@@ -290,7 +300,9 @@ as $$
       ) then b.paid_at + interval '7 days' end as "refundUntil"
     from public.purchases b
     where b.user_id = auth.uid()
-      and (b.status <> 'pending' or (b.checkout_url is not null and b.expires_at > pg_catalog.now()))
+      -- Tagihan yang lewat waktu ikut tanpa url: tidak ditampilkan, tetapi aplikasi jadi tahu masih ada yang perlu ditanyakan.
+      and (b.status <> 'pending'
+        or (b.checkout_url is not null and b.created_at > pg_catalog.now() - interval '3 days'))
     order by b.created_at desc limit 30
   ) r;
 $$;
@@ -366,14 +378,14 @@ revoke all on function public._purchase_open(uuid, text, integer, text, text) fr
 revoke all on function public._purchase_url(text, text) from public, anon, authenticated;
 revoke all on function public._purchase_receipt(uuid) from public, anon, authenticated;
 revoke all on function public._purchase_paid(text, numeric) from public, anon, authenticated;
-revoke all on function public._purchase_waiting(uuid, text) from public, anon, authenticated;
+revoke all on function public._purchase_unpaid(uuid, text) from public, anon, authenticated;
 revoke all on function public.purchase_mine() from public, anon;
 revoke all on function public.admin_purchases(text) from public, anon;
 revoke all on function public.admin_purchase_refund(text) from public, anon;
 grant execute on function public._purchase_open(uuid, text, integer, text, text) to service_role;
 grant execute on function public._purchase_url(text, text) to service_role;
 grant execute on function public._purchase_paid(text, numeric) to service_role;
-grant execute on function public._purchase_waiting(uuid, text) to service_role;
+grant execute on function public._purchase_unpaid(uuid, text) to service_role;
 grant execute on function public.purchase_mine() to authenticated;
 grant execute on function public.admin_purchases(text) to authenticated;
 grant execute on function public.admin_purchase_refund(text) to authenticated;

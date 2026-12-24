@@ -44,6 +44,7 @@ export function PurchasePanel({ onChanged }: { onChanged: () => void }) {
   const [confirming, setConfirming] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [checked, setChecked] = useState(false)
 
   if (error && !data)
     return (
@@ -62,6 +63,18 @@ export function PurchasePanel({ onChanged }: { onChanged: () => void }) {
       </div>
     )
 
+  const check = async (row: PurchaseRow) => {
+    setBusy(true)
+    try {
+      setChecked((await adminDashboardService.checkPurchase(row.invoice)) === 'pending')
+      reload()
+      onChanged()
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(false)
+    }
+  }
   const refund = async (row: PurchaseRow) => {
     if (confirming !== row.invoice) return setConfirming(row.invoice)
     setBusy(true)
@@ -100,7 +113,7 @@ export function PurchasePanel({ onChanged }: { onChanged: () => void }) {
     },
     {
       key: 'action',
-      label: 'Pengembalian',
+      label: 'Tindakan',
       align: 'right',
       render: (row) =>
         row.status === 'paid' || row.status === 'attention' ? (
@@ -112,6 +125,15 @@ export function PurchasePanel({ onChanged }: { onChanged: () => void }) {
             onClick={() => void refund(row)}
           >
             {confirming === row.invoice ? 'Yakin?' : 'Sudah dikembalikan'}
+          </button>
+        ) : row.status === 'pending' ? (
+          <button
+            type="button"
+            className={form.secondary}
+            disabled={busy}
+            onClick={() => void check(row)}
+          >
+            {checked ? 'Belum dibayar, cek lagi' : 'Cek ke DOKU'}
           </button>
         ) : (
           '-'
@@ -138,6 +160,7 @@ export function PurchasePanel({ onChanged }: { onChanged: () => void }) {
           className={form.form}
           onSubmit={(event) => {
             event.preventDefault()
+            setChecked(false)
             setInvoice(draft.trim())
           }}
         >

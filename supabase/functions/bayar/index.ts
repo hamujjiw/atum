@@ -3,6 +3,7 @@
 
 import {
   callDoku,
+  type Config,
   Deno,
   NOTIFY_PATH,
   paidOrder,
@@ -34,6 +35,19 @@ function checkoutUrl(value: unknown): string | null {
   return protocol === 'https:' && hostname.endsWith('.doku.com') ? url : null
 }
 
+/** Tanya penyedia tentang satu tagihan, dan aktifkan paketnya kalau ternyata sudah dibayar. */
+async function settle(config: Config, invoice: string): Promise<unknown> {
+  // Tagihan yang belum pernah dibayar juga dijawab galat oleh penyedia.
+  const answer = await callDoku(
+    config,
+    'GET',
+    `/orders/v1/status/${encodeURIComponent(invoice)}`,
+  ).catch(() => null)
+  const paid = paidOrder(answer)
+  if (paid?.invoice !== invoice) return 'pending'
+  return rpc(config, '_purchase_paid', { p_invoice: invoice, p_amount: paid.amount })
+}
+
 async function handle(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (req.method !== 'POST') return json({ error: 'method' }, 405)
@@ -57,20 +71,13 @@ async function handle(req: Request): Promise<Response> {
   if (!user?.id || user.is_anonymous) return json({ error: 'signed out' }, 401)
 
   if (input?.action === 'check') {
-    const invoice = String(input.invoice ?? '')
-    if (!(await rpc(config, '_purchase_waiting', { p_user: user.id, p_invoice: invoice })))
-      return json({ status: null })
-    // Tagihan yang belum pernah dibayar juga dijawab galat oleh penyedia.
-    const status = await callDoku(
-      config,
-      'GET',
-      `/orders/v1/status/${encodeURIComponent(invoice)}`,
-    ).catch(() => null)
-    const paid = paidOrder(status)
-    if (paid?.invoice !== invoice) return json({ status: 'pending' })
-    return json({
-      status: await rpc(config, '_purchase_paid', { p_invoice: invoice, p_amount: paid.amount }),
-    })
+    const invoice = typeof input.invoice === 'string' ? input.invoice : null
+    const unpaid = (await rpc(config, '_purchase_unpaid', {
+      p_user: user.id,
+      p_invoice: invoice,
+    })) as string[]
+    const found = await Promise.all(unpaid.map((number) => settle(config, number)))
+    return json({ status: found.find((status) => status !== 'pending') ?? found[0] ?? null })
   }
 
   const locale = input?.locale === 'en' ? 'en' : 'id'

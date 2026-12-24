@@ -99,14 +99,14 @@ const id = {
     },
   },
   done: {
-    waiting: 'Lagi nunggu pembayaranmu',
+    waiting: 'Pembayaran sedang diproses',
     waitingBody: 'Biasanya beres kurang dari semenit.',
     late: 'Pembayaranmu belum masuk',
     lateBody:
       'Kalau udah bayar, tunggu sebentar lalu cek lagi. Paketmu aktif sendiri begitu masuk.',
     check: 'Cek lagi',
-    paid: 'Paketmu udah aktif!',
-    paidBody: 'Makasih ya, udah dukung atum.',
+    paid: 'Pembayaran berhasil!',
+    paidBody: 'Paketmu udah aktif. Makasih, ya!',
     start: 'Mulai belajar',
     attention: 'Uangmu kami kembalikan',
     attentionBody:
@@ -124,13 +124,15 @@ const id = {
     retry: 'Coba lagi',
     status: {
       pending: 'Belum dibayar',
-      paid: 'Lunas',
+      paid: 'Berhasil',
       attention: 'Perlu dikembalikan',
       refunded: 'Dikembalikan',
     },
+    processing: 'Sedang diproses',
     pay: 'Lanjut bayar',
-    refund: (at: number) =>
-      `Minta uang kembali, sampai ${new Date(at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long' })}`,
+    refund: 'Minta uang kembali',
+    refundUntil: (at: number) =>
+      `sampai ${new Date(at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}`,
     refundSubject: (invoice: string) => `Pengembalian dana ${invoice}`,
     contact: 'Hubungi atum',
   },
@@ -231,13 +233,13 @@ const en: PlanStrings = {
     },
   },
   done: {
-    waiting: 'Waiting for your payment',
+    waiting: 'Processing your payment',
     waitingBody: 'It usually takes less than a minute.',
     late: 'Your payment isn’t in yet',
     lateBody: 'If you already paid, wait a moment and check again. Your plan opens by itself.',
     check: 'Check again',
-    paid: 'Your plan is active!',
-    paidBody: 'Thank you for supporting atum.',
+    paid: 'Payment successful!',
+    paidBody: 'Your plan is active. Thank you!',
     start: 'Start learning',
     attention: 'We’ll refund you',
     attentionBody:
@@ -255,13 +257,15 @@ const en: PlanStrings = {
     retry: 'Try again',
     status: {
       pending: 'Not paid',
-      paid: 'Paid',
+      paid: 'Successful',
       attention: 'To be refunded',
       refunded: 'Refunded',
     },
+    processing: 'Processing',
     pay: 'Finish paying',
-    refund: (at) =>
-      `Ask for a refund, until ${new Date(at).toLocaleDateString('en-US', { day: 'numeric', month: 'long' })}`,
+    refund: 'Ask for a refund',
+    refundUntil: (at) =>
+      `until ${new Date(at).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })}`,
     refundSubject: (invoice) => `Refund ${invoice}`,
     contact: 'Contact atum',
   },

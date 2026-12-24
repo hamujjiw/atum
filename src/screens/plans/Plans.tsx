@@ -5,6 +5,7 @@ import page from '@/components/app/Page.module.css'
 import { PlanPerks } from '@/components/app/PlanCards'
 import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
 import { activePlan } from '@/domain/access'
+import { N2_RELEASED } from '@/domain/city'
 import { MANEKI_PRICE, MANEKI_SLOTS, PASS_OPTIONS } from '@/domain/plans'
 import { useAccess } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
@@ -56,7 +57,9 @@ export function Plans() {
   }, [visitor])
   // Pembayaran yang selesai di tempat lain langsung terlihat di sini.
   useEffect(() => {
-    if (open) void purchaseService.refreshAccess().catch(() => undefined)
+    if (!open) return
+    void purchaseService.refreshAccess().catch(() => undefined)
+    void purchaseService.recover()
   }, [open])
   const plan = activePlan(access, now)
   const selling = access?.shop === true
@@ -100,9 +103,16 @@ export function Plans() {
             {copy.includes(maneki ? copy.manekiTitle : copy.passTitle)}
           </h2>
           {maneki ? (
-            <PlanPerks items={copy.perks} icons={['book', 'star', 'hanger']} gold />
+            <PlanPerks
+              items={copy.perks}
+              icons={['unlock', N2_RELEASED ? 'book' : 'calendar', 'maneki']}
+              gold
+            />
           ) : (
-            <PlanPerks items={copy.passPerks} icons={['book', 'star', 'check']} />
+            <PlanPerks
+              items={copy.passPerks}
+              icons={['unlock', N2_RELEASED ? 'book' : 'calendar', 'check']}
+            />
           )}
         </section>
 

@@ -11,8 +11,8 @@ import styles from './Purchase.module.css'
 
 const copy = planTexts.done
 const POLL_MS = 3000
-/** Sesudah ini kabarnya ditanyakan langsung ke penyedia, sekali tiap ketukan. */
-const POLLS = 10
+/** Sesudah semenit kabarnya ditanyakan langsung ke penyedia; lebih awal dari itu statusnya belum tersedia. */
+const POLLS = 20
 
 const TEXT = {
   waiting: [copy.waiting, copy.waitingBody],
@@ -43,11 +43,13 @@ export function PurchaseDone() {
       const list = await purchaseService.list().catch(() => null)
       const status = list?.find((entry) => entry.invoice === invoice)?.status
       if (stopped || !status || status === 'pending') return false
+      purchaseService.setProcessing(invoice, false)
       if (status === 'paid') await purchaseService.refreshAccess().catch(() => undefined)
       if (!stopped) setState(status)
       return true
     }
     void (async () => {
+      purchaseService.setProcessing(invoice, true)
       if (round > 0) await purchaseService.check(invoice).catch(() => null)
       for (let turn = 0; turn < (round > 0 ? 1 : POLLS) && !stopped; turn += 1) {
         if (await settled()) return
@@ -55,7 +57,9 @@ export function PurchaseDone() {
       }
       if (stopped) return
       if (round === 0) await purchaseService.check(invoice).catch(() => null)
-      if (!(await settled()) && !stopped) setState('late')
+      if ((await settled()) || stopped) return
+      purchaseService.setProcessing(invoice, false)
+      setState('late')
     })()
     return () => {
       stopped = true

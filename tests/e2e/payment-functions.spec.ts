@@ -211,12 +211,12 @@ test('beli: tanpa kunci DOKU pembayaran mati', async () => {
 })
 
 test('cek status: hanya tagihan milik akun itu, dan hanya SUCCESS yang mengaktifkan', async () => {
-  answers._purchase_waiting = () => ({ body: false })
+  answers._purchase_unpaid = () => ({ body: [] })
   const check = () => buy({ action: 'check', invoice: INVOICE })
   expect(await (await check()).json()).toEqual({ status: null })
   expect(calls.some((call) => call.url.includes('doku.com'))).toBe(false)
 
-  answers._purchase_waiting = () => ({ body: true })
+  answers._purchase_unpaid = () => ({ body: [INVOICE] })
   answers['/orders/v1/status/'] = () => ({ status: 404, body: {} })
   expect(await (await check()).json()).toEqual({ status: 'pending' })
   answers['/orders/v1/status/'] = () => ({
@@ -237,6 +237,18 @@ test('cek status: hanya tagihan milik akun itu, dan hanya SUCCESS yang mengaktif
       target: `/orders/v1/status/${INVOICE}`,
     }),
   )
+})
+
+test('cek status: tanpa nomor semua tagihan yang menunggu diperiksa', async () => {
+  const other = 'ATM-261225-FFFFFFFF'
+  answers._purchase_unpaid = () => ({ body: [other, INVOICE] })
+  answers[`/orders/v1/status/${other}`] = () => ({ status: 404, body: {} })
+  answers[`/orders/v1/status/${INVOICE}`] = () => ({ body: SUCCESS })
+  answers._purchase_paid = () => ({ body: 'paid' })
+  expect(await (await buy({ action: 'check' })).json()).toEqual({ status: 'paid' })
+  expect(JSON.parse(rpcs()[0]!.body)).toEqual({ p_user: 'akun-1', p_invoice: null })
+  const paid = rpcs().filter((call) => call.url.includes('_purchase_paid'))
+  expect(paid.map((call) => JSON.parse(call.body).p_invoice)).toEqual([INVOICE])
 })
 
 test('notifikasi: yang asli mengaktifkan paket, yang palsu atau diubah ditolak', async () => {

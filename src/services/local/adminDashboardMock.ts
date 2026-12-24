@@ -802,6 +802,10 @@ export function createLocalAdminDashboard(): AdminDashboardService {
       }
     },
 
+    async checkPurchase(invoice: string) {
+      return purchases.find((row) => row.invoice === invoice)?.status ?? null
+    },
+
     async refundPurchase(invoice: string) {
       purchases = purchases.map((row) =>
         row.invoice === invoice

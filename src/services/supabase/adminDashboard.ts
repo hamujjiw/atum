@@ -5,6 +5,7 @@ import type { PlanKind } from '@/domain/plans'
 import type {
   AccessOverview,
   PurchaseOverview,
+  PurchaseRow,
   RankOverview,
   AdminAuthResult,
   AdminDashboardService,
@@ -316,6 +317,14 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
     async refundPurchase(invoice: string) {
       const { error } = await supabase.rpc('admin_purchase_refund', { p_invoice: invoice })
       if (error) throw error
+    },
+
+    async checkPurchase(invoice: string) {
+      const { data, error } = await supabase.functions.invoke<{
+        status: PurchaseRow['status'] | null
+      }>('bayar', { body: { action: 'check', invoice } })
+      if (error) throw error
+      return data?.status ?? null
     },
 
     async getHealth(query: TableQuery): Promise<HealthData> {
