@@ -1,37 +1,36 @@
-import { drawNightBackdropStars, f, f2, floorRing, INK, RL } from './helpers'
-import type { Costume25DBatch, Costume25DEntry } from './types'
+import { drawNightBackdropStars, f, f2, floorRing, INK, renderSleeveArm, RL } from './helpers'
+import type { Costume25DBatch, Costume25DEntry, Costume25DSleevePalette } from './types'
 
-const TIGER = '#5b3a2e'
+/*
+ * Oni Mungil: hoodie bulu oni merah (tudung bertanduk dan bertaring kain, celana motif macan) yang memeluk
+ * kotak kacang Setsubun.
+ */
+
+const TIGER = '#6b4032'
+const SEAM = '#c4574a'
 
 const DEFS = `
   <radialGradient id="oni-halo" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#ffe7b8" stop-opacity="0.72" />
-    <stop offset="58%" stop-color="#ffd2b0" stop-opacity="0.24" />
-    <stop offset="100%" stop-color="#ffd2b0" stop-opacity="0" />
+    <stop offset="0%" stop-color="#ffd9b0" stop-opacity="0.66" />
+    <stop offset="58%" stop-color="#ffd9c0" stop-opacity="0.24" />
+    <stop offset="100%" stop-color="#ffd9c0" stop-opacity="0" />
   </radialGradient>
-  <linearGradient id="oni-suit" x1="18%" y1="0%" x2="82%" y2="100%">
-    <stop offset="0%" stop-color="#ff9f86" />
-    <stop offset="54%" stop-color="#f0765d" />
-    <stop offset="100%" stop-color="#d2523d" />
+  <linearGradient id="oni-plush" gradientUnits="userSpaceOnUse" x1="86" y1="36" x2="150" y2="232">
+    <stop offset="0%" stop-color="#ffa594" />
+    <stop offset="60%" stop-color="#f98974" />
+    <stop offset="100%" stop-color="#ea7462" />
   </linearGradient>
-  <linearGradient id="oni-hair" x1="20%" y1="0%" x2="80%" y2="100%">
-    <stop offset="0%" stop-color="#ff8f73" />
-    <stop offset="100%" stop-color="#d9503a" />
+  <linearGradient id="oni-lining" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffe3b3" />
+    <stop offset="100%" stop-color="#ffd08a" />
   </linearGradient>
-  <linearGradient id="oni-tiger" x1="18%" y1="0%" x2="82%" y2="100%">
-    <stop offset="0%" stop-color="#ffe490" />
-    <stop offset="56%" stop-color="#fbc64a" />
-    <stop offset="100%" stop-color="#e29c26" />
+  <linearGradient id="oni-tiger" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffe08a" />
+    <stop offset="100%" stop-color="#f7bd4c" />
   </linearGradient>
-  <linearGradient id="oni-horn" x1="10%" y1="0%" x2="90%" y2="100%">
-    <stop offset="0%" stop-color="#fff4c9" />
-    <stop offset="60%" stop-color="#ffd977" />
-    <stop offset="100%" stop-color="#efb040" />
-  </linearGradient>
-  <linearGradient id="oni-club" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#8d7aa8" />
-    <stop offset="45%" stop-color="#6b5a87" />
-    <stop offset="100%" stop-color="#4c3f66" />
+  <linearGradient id="oni-horn" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff6d6" />
+    <stop offset="100%" stop-color="#ffd67a" />
   </linearGradient>
   <linearGradient id="oni-wood" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#ffe9c4" />
@@ -48,129 +47,173 @@ const DEFS = `
 const bean = (x: number, y: number, r: number, rot: number) =>
   `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})"><ellipse rx="${f(r)}" ry="${f(r * 0.84)}" fill="url(#oni-bean)" stroke="${INK}" stroke-width="1.8"/><path d="M${f(-r * 0.5)} ${f(r * 0.1)} Q0 ${f(r * 0.42)} ${f(r * 0.5)} ${f(r * 0.1)}" fill="none" stroke="#a86f2b" stroke-width="1.3" stroke-linecap="round"/></g>`
 
-/** Tanduk pendek tumpul bercincin, sengaja bukan segitiga supaya tidak terbaca sebagai telinga kedua. */
-const horn = (side: -1 | 1) =>
-  `<g transform="translate(${side * 14} -12) rotate(${side * 12}) scale(${side * 1.16} 1.16)">
-    <path d="M-8.6 5 C-9.4 -6 -8.4 -14 -4 -20.5 C-1.4 -24.6 4.4 -24.4 5.6 -19.8 C7.8 -12 9 -5 8.8 5 Z" fill="url(#oni-horn)" stroke="${INK}" stroke-width="3" ${RL}/>
-    <path d="M-8.6 -3 Q0.4 1 8.8 -3.4 L8.2 -8.4 Q0.2 -4.4 -8 -8.2 Z" fill="#e79a2c"/>
-    <path d="M-6.4 -13.6 Q0.6 -10.2 7.2 -14 L6 -18 Q0.6 -15 -4.4 -17.6 Z" fill="#e79a2c"/>
-    <path d="M-5 1 C-5.4 -6 -4.4 -12 -1.4 -17.4" fill="none" stroke="#fffdf2" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
-  </g>`
+const PLUSH = '#f98974'
+const SLEEVE: Costume25DSleevePalette = {
+  sleeve: PLUSH,
+  weld: PLUSH,
+  cuff: PLUSH,
+  cuffEdge: PLUSH,
+  shade: '#8a3a30',
+  seam: SEAM,
+  seamOpacity: 0.6,
+  glove: PLUSH,
+  shoulderBase: 47,
+}
 
-/** Masu kayu berisi kacang, dipeluk di depan perut. */
-const masu = (x: number, y: number) => `<g transform="translate(${f(x)} ${f(y)})">
-    ${bean(-11, -13, 5.6, -20)}${bean(11, -13, 5.6, 24)}${bean(0, -16.5, 6, 6)}${bean(-5, -10.5, 5.4, 40)}${bean(6, -10, 5.4, -30)}
-    <path d="M-22 -10 L22 -10 L19.5 14 Q0 17.5 -19.5 14 Z" fill="url(#oni-wood)" stroke="${INK}" stroke-width="3" ${RL}/>
-    <path d="M-21 -4.6 Q0 -2.2 21 -4.6" fill="none" stroke="#c98f4b" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M-12.5 0 L-11.8 13.4 M12.5 0 L11.8 13.4" fill="none" stroke="#d6a566" stroke-width="1.4" stroke-linecap="round"/>
-    <g fill="#d8583f"><ellipse cx="0" cy="7.4" rx="3.7" ry="3"/><circle cx="-4.4" cy="3" r="1.6"/><circle cx="-1.6" cy="0.9" r="1.7"/><circle cx="1.6" cy="0.9" r="1.7"/><circle cx="4.4" cy="3" r="1.6"/></g>
-  </g>`
+/** Telinga tudung, bentuknya sama dengan tudung kucing lain; ujungnya sedikit condong ke luar. */
+const EAR_D = 'M-25 25 C-26 6 -24 -15 -17 -22 C-13 -26 -8 -25 -3 -21 C9 -12 21 1 27 14 Z'
+const EAR_IN_D = 'M-15 16 C-16 4 -15 -8 -12 -12 C-10 -14 -7 -13 -4 -10 C4 -4 11 4 14 11 Z'
 
-const club = `<g>
-    <path d="M-4.6 0 L4.6 0 L5 34 Q0 37.5 -5 34 Z" fill="#fbc64a" stroke="${INK}" stroke-width="3" ${RL}/>
-    <path d="M-4.6 9 L4.8 13 M-4.8 17 L4.9 21 M-4.9 25 L5 29" fill="none" stroke="#b9791f" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M-8 2 C-13 -16 -16.5 -38 -14 -52 C-12.5 -62 12.5 -62 14 -52 C16.5 -38 13 -16 8 2 Q0 5.5 -8 2 Z" fill="url(#oni-club)" stroke="${INK}" stroke-width="3.2" ${RL}/>
-    <path d="M-9.6 -50 C-11 -38 -9.4 -24 -6 -10" fill="none" stroke="#c9bbe0" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
-    ${[
-      [0, -48],
-      [-7, -36],
-      [7, -36],
-      [0, -25],
-      [-5, -13],
-      [5.4, -13],
-    ]
-      .map(
-        ([x, y]) =>
-          `<circle cx="${x}" cy="${y}" r="3.5" fill="#ffe9a8" stroke="${INK}" stroke-width="1.7"/>`,
-      )
-      .join('')}
-  </g>`
+/** Tanduk boneka: kerucut kain gemuk dengan satu lilitan. */
+const HORN_D =
+  'M-12 12 C-12 0 -7.4 -13 -3 -17.6 C-1.2 -19.6 1.2 -19.6 3 -17.6 C7.4 -13 12 0 12 12 Q0 16 -12 12 Z'
+const HORN = `<path d="${HORN_D}" fill="url(#oni-horn)"/><path d="M-11.6 1.6 Q0 6.6 11.6 1.6 L10.6 -2.8 Q0 1.8 -10.6 -2.8 Z M-8 -8.6 Q0 -4.8 8 -8.6 L6 -12.6 Q0 -9.6 -6 -12.6 Z" fill="#f2b650"/><path d="${HORN_D}" fill="none" stroke="${INK}" stroke-width="2.8" ${RL}/>`
+
+/** Masu kayu berisi kacang yang dipeluk di pangkuan. */
+const MASU = `
+    <path d="M-22 -8 L-17 -14 L17 -14 L22 -8 L19.5 12.5 Q0 15.5 -19.5 12.5 Z" fill="#a8743a" stroke="${INK}" stroke-width="5.6" ${RL}/>
+    ${bean(-12, -13, 5.6, -20)}${bean(12, -13, 5.6, 24)}${bean(0, -17, 6, 10)}${bean(-6, -10, 5.4, 60)}${bean(6.5, -10, 5.4, -50)}
+    <path d="M-22 -8 L22 -8 L19.5 12.5 Q0 15.5 -19.5 12.5 Z" fill="url(#oni-wood)" stroke="${INK}" stroke-width="2.6" ${RL}/>
+    <path d="M-20 -4 L20 -4" stroke="#fff6df" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#e36b59"><ellipse cx="0" cy="7" rx="4.2" ry="3.4"/><circle cx="-5.2" cy="2.4" r="1.8"/><circle cx="-1.9" cy="0" r="1.9"/><circle cx="1.9" cy="0" r="1.9"/><circle cx="5.2" cy="2.4" r="1.8"/></g>`
 
 const oni: Costume25DEntry = {
   id: 'oni',
-  ears: 'show',
-  hover: 0,
-  viewBox: '-34 -48 308 300',
-  ringLight: '#f0765d',
+  ears: 'hide',
+  viewBox: '-38 -34 316 288',
+  ringLight: '#f98974',
   ringDark: '#ffd166',
-  patColors: ['#f4cf87', '#ff9f86', '#fff3cf'],
-  sleeve: {
-    sleeve: '#f0826a',
-    weld: '#f58f77',
-    cuff: '#fbc64a',
-    trim: TIGER,
-    trimW: 1.5,
-    shade: '#7a2f2a',
-    seam: '#b8452f',
-    seamOpacity: 0.5,
-  },
+  patColors: ['#f4cf87', '#ffa795', '#fff3cf'],
+  sleeve: SLEEVE,
   defs: DEFS,
   render(ctx) {
-    const { at, s, absS, hCx, headYOff, headScaleX, pitchPx, frontShift, frontScaleX } = ctx
-    const { shoulderHalf, hatLagX, hatLagY, hatLagRot, backLagX, surgeEnv, night } = ctx
-    const { still, reducedMotion, patActive, patElapsed, buildBody } = ctx
+    const { at, s, absS, hCx, headRx, hBot, headYOff, headScaleX, pitchPx } = ctx
+    const { frontShift, frontScaleX, shoulderHalf, hatLagY, yawRad, breath, palette } = ctx
+    const { patActive, patElapsed, surgeEnv, night, still, reducedMotion } = ctx
+    const { makeHeadPath, buildBody } = ctx
     const calm = still || reducedMotion
 
-    const aura = `${drawNightBackdropStars(at, s, night)}<ellipse class="glow-add" cx="${f(120 - s * 8)}" cy="126" rx="${f(138 * (1 + surgeEnv * 0.06))}" ry="124" fill="url(#oni-halo)" opacity="${night ? '0.5' : '0.95'}"/>`
+    const aura = `${drawNightBackdropStars(at, s, night)}<ellipse class="glow-add" cx="${f(120 - s * 8)}" cy="118" rx="${f(150 * (1 + surgeEnv * 0.06))}" ry="132" fill="url(#oni-halo)" opacity="${night ? '0.42' : '0.95'}"/>`
 
-    const swing = calm ? 0 : Math.sin(at * 1.6) * 2.2
-    const back = `<g transform="translate(${f(196 - s * 26 + backLagX * 0.5)} ${f(178 - pitchPx * 0.2)}) rotate(${f(30 - s * 14 + swing)}) scale(1.16)">${club}</g>`
-
-    const bW = shoulderHalf + 2.5
-    const hem = 57 * (1 - 0.1 * absS)
-    const sil = `M${f(120 - bW)} 170 C${f(120 - bW - 3)} 188 ${f(120 - hem)} 202 ${f(120 - hem)} 214 C${f(120 - hem)} 222 ${f(120 - 32)} 224 120 224 C${f(120 + 32)} 224 ${f(120 + hem)} 222 ${f(120 + hem)} 214 C${f(120 + hem)} 202 ${f(120 + bW + 3)} 188 ${f(120 + bW)} 170 Z`
-    const waist = `M44 200 Q${f(120 + frontShift)} 211 196 200`
+    const bW = shoulderHalf + 1
+    const hem = 55 * (1 - 0.1 * absS)
+    const sil = `M${f(120 - bW)} 168 C${f(120 - bW - 4)} 190 ${f(120 - hem - 3)} 204 ${f(120 - hem)} 214 C${f(120 - hem + 6)} 226 ${f(120 + hem - 6)} 226 ${f(120 + hem)} 214 C${f(120 + hem + 3)} 204 ${f(120 + bW + 4)} 190 ${f(120 + bW)} 168 Z`
+    const waist = `M44 203 Q${f(120 + frontShift)} 213 196 203`
     const body = buildBody(
       sil,
-      `<path d="${sil}" fill="url(#oni-suit)"/>
-      <path d="${waist} L196 232 L44 232 Z" fill="url(#oni-tiger)"/>
+      `<path d="${sil}" fill="url(#oni-plush)"/>
+      <path d="${waist} V232 H44 Z" fill="url(#oni-tiger)"/>
       <path d="${waist}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
-      <g transform="translate(${f(frontShift)} 0) translate(120 198) scale(${f2(frontScaleX)} 1) translate(-120 -198)">
-        <path d="M50 202 Q55 208 52 216 M190 202 Q185 208 188 216 M66 205 Q72 211 69 219 M82 224 Q84 216 80 211 M158 224 Q156 216 160 211 M174 205 Q168 211 171 219 M97 222 Q100 217 97 213 M143 222 Q140 217 143 213" fill="none" stroke="${TIGER}" stroke-width="4" stroke-linecap="round"/>
+      <g transform="translate(${f(frontShift)} 0) translate(120 210) scale(${f2(frontScaleX)} 1) translate(-120 -210)">
+        <path d="M72 208 Q77 213 74 219 M90 223 Q93 217 89 213 M168 208 Q163 213 166 219 M150 223 Q147 217 151 213" fill="none" stroke="${TIGER}" stroke-width="4" stroke-linecap="round"/>
       </g>`,
-      '#7a2f2a',
-      { neckOp: 0.16, rimBase: 0.06, rimAmp: 0.14 },
+      '#8a3a30',
+      { neckOp: 0.2, rimBase: 0.05, rimAmp: 0.16, rimTop: 164, rimBot: 230 },
     )
 
-    const collarFront = `
-      <g transform="translate(${f(frontShift * 0.6)} ${f(pitchPx * 0.2)})">
-        <path d="M73 169 C68 162 76 157 82 163 C86 158 96 160 98 167 C103 162 113 163 116 170 C120 165 128 165 130 170 C135 163 144 162 147 167 C150 160 158 158 162 163 C169 157 174 163 168 170 C172 178 163 183 157 179 C153 187 142 187 138 182 C133 189 121 189 117 184 C111 189 101 188 98 181 C92 186 82 184 81 178 C73 180 69 175 73 169 Z" fill="url(#oni-tiger)" stroke="${INK}" stroke-width="2.9" ${RL}/>
-        <path d="M84 168 Q88 172 86 177 M103 171 Q106 176 104 181 M124 173 Q126 178 124 183 M144 171 Q143 176 146 180 M159 167 Q156 172 159 176" fill="none" stroke="${TIGER}" stroke-width="3.2" stroke-linecap="round"/>
-      </g>
-      ${masu(120 + frontShift * 1.15, 205 + pitchPx * 0.15)}`
+    // Tudung: kepala oni kain yang lebih besar dari kepala aslinya.
+    const hx = hCx
+    const hy = 122 + headYOff + pitchPx * 0.25
+    const rx = headRx + 14.5
+    const hood = `M${f(hx - rx)} ${f(hy + 2)} C${f(hx - rx)} ${f(hy - 46)} ${f(hx - rx * 0.58)} ${f(hy - 78)} ${f(hx)} ${f(hy - 78)} C${f(hx + rx * 0.58)} ${f(hy - 78)} ${f(hx + rx)} ${f(hy - 46)} ${f(hx + rx)} ${f(hy + 2)} C${f(hx + rx)} ${f(hy + 48)} ${f(hx + rx * 0.64)} ${f(hy + 60)} ${f(hx)} ${f(hy + 60)} C${f(hx - rx * 0.64)} ${f(hy + 60)} ${f(hx - rx)} ${f(hy + 48)} ${f(hx - rx)} ${f(hy + 2)} Z`
+    const inX = hx + s * 6
+    const inR = headRx + 7
+    const lining = `M${f(inX - inR)} ${f(hy + 2)} C${f(inX - inR)} ${f(hy - 42)} ${f(inX - inR * 0.56)} ${f(hy - 68)} ${f(inX)} ${f(hy - 68)} C${f(inX + inR * 0.56)} ${f(hy - 68)} ${f(inX + inR)} ${f(hy - 42)} ${f(inX + inR)} ${f(hy + 2)} C${f(inX + inR)} ${f(hy + 46)} ${f(inX + inR * 0.64)} ${f(hBot + 2)} ${f(inX)} ${f(hBot + 2)} C${f(inX - inR * 0.64)} ${f(hBot + 2)} ${f(inX - inR)} ${f(hy + 46)} ${f(inX - inR)} ${f(hy + 2)} Z`
+    const ear = (side: -1 | 1, inner: string) =>
+      `<g transform="translate(${f(hx + side * 57 * headScaleX + s * 5)} ${f(hy - 65 + hatLagY * 0.2)}) scale(${f2(side * headScaleX)} 1) rotate(8) scale(-1 1)">${inner}</g>`
+    const ears = (inner: string) => ear(-1, inner) + ear(1, inner)
+    const hoodBackOl = `${ears(`<path d="${EAR_D}" fill="none" stroke="${INK}" stroke-width="7.2" ${RL}/>`)}<path d="${hood}" fill="none" stroke="${INK}" stroke-width="7.2" ${RL}/>`
+    const headBack = `
+      ${ears(`<path d="${EAR_D}" fill="#ff9f8d"/><path d="${EAR_IN_D}" fill="url(#oni-lining)"/>`)}
+      <path d="${hood}" fill="url(#oni-plush)"/>
+      <path d="M${f(hx - rx + 6)} ${f(hy + 20)} Q${f(hx - rx + 11)} ${f(hy + 42)} ${f(hx - rx + 28)} ${f(hy + 50)} M${f(hx + rx - 6)} ${f(hy + 20)} Q${f(hx + rx - 11)} ${f(hy + 42)} ${f(hx + rx - 28)} ${f(hy + 48)}" fill="none" stroke="#cf5a4b" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+      <path d="${lining}" fill="url(#oni-lining)" stroke="${INK}" stroke-width="2.4" ${RL}/>
+      <path d="${makeHeadPath(0)}" fill="none" stroke="${INK}" stroke-width="6.6" ${RL}/>`
 
-    const hatX = hCx + hatLagX * 0.45 + s * 4
-    const hatY = 57 + headYOff + pitchPx * 0.28 + hatLagY * 0.45
+    const bx = (u: number) => f(hx + u * headScaleX + s * 7)
+    const by = (v: number) => f(hy + v + hatLagY * 0.14)
+    const fringe = `M${bx(-76)} ${by(-18)} C${bx(-68)} ${by(-32)} ${bx(-52)} ${by(-42)} ${bx(-33)} ${by(-43)} C${bx(-24)} ${by(-43)} ${bx(-17)} ${by(-41)} ${bx(-12)} ${by(-37)} Q${bx(-8)} ${by(-43)} ${bx(-4)} ${by(-40)} Q${bx(0)} ${by(-33)} ${bx(4)} ${by(-40)} Q${bx(8)} ${by(-43)} ${bx(12)} ${by(-37)} C${bx(17)} ${by(-41)} ${bx(24)} ${by(-43)} ${bx(33)} ${by(-43)} C${bx(52)} ${by(-42)} ${bx(68)} ${by(-32)} ${bx(76)} ${by(-18)}`
+    const cap = `${fringe} C${f(hx + rx - 6)} ${by(-50)} ${bx(46)} ${by(-76)} ${f(hx)} ${by(-76)} C${bx(-46)} ${by(-76)} ${f(hx - rx + 6)} ${by(-50)} ${bx(-76)} ${by(-18)} Z`
+    const horn = (side: -1 | 1) =>
+      `<g transform="translate(${bx(side * 21)} ${by(-73)}) scale(${f2(headScaleX)} 1) rotate(${side * 14})">${HORN}</g>`
+    const fang = (side: -1 | 1) =>
+      `<path d="M${bx(side * 41 - 5)} ${by(-42.6)} L${bx(side * 41)} ${by(-31)} L${bx(side * 41 + 5)} ${by(-41.4)}" fill="#fffdf6" stroke="${INK}" stroke-width="2.4" ${RL}/>`
     const headFront = `
-      <g transform="translate(${f(hatX)} ${f(hatY)}) scale(${f2(headScaleX)} 1) rotate(${f(hatLagRot * 0.6)})">
-        ${horn(-1)}${horn(1)}
-        <path d="M-33 6 C-41 1 -38 -10 -29 -10 C-30 -19 -17 -22 -12 -15 C-8 -23 8 -23 12 -15 C17 -22 30 -19 29 -10 C38 -10 41 1 33 6 C29 12 20 11 17 6 C13 13 4 13 0 7.5 C-4 13 -13 13 -17 6 C-20 11 -29 12 -33 6 Z" fill="url(#oni-hair)" stroke="${INK}" stroke-width="3" ${RL}/>
-        <path d="M-27 1 C-29 -4 -22 -7 -20 -2 C-19 1 -23 2 -23.5 -0.4 M-4 -4 C-6 -10 3 -13 5 -7 C6 -3 0 -2 0 -5.4 M20 0 C18 -5 25 -8 27 -3 C28 0 23.6 1 23.4 -1.6" fill="none" stroke="#a83a2a" stroke-width="2" stroke-linecap="round"/>
-        <path d="M-15 -13 Q-13 -16 -9 -15 M15 -15 Q19 -17 23 -14" fill="none" stroke="#ffd0c2" stroke-width="2.2" stroke-linecap="round"/>
-      </g>`
+      ${fang(-1)}${fang(1)}
+      <path d="${cap}" fill="url(#oni-plush)"/>
+      <path d="${fringe}" fill="none" stroke="#cf5a4b" stroke-width="6" ${RL} transform="translate(0 -3)" opacity="0.4"/>
+      <path d="${fringe}" fill="none" stroke="${INK}" stroke-width="2.8" ${RL}/>
+      <path d="M${bx(-60)} ${by(-48)} Q${bx(-52)} ${by(-60)} ${bx(-40)} ${by(-65)}" fill="none" stroke="#ffd8cc" stroke-width="4.6" stroke-linecap="round"/>
+      ${horn(-1)}${horn(1)}`
+    const hatCastShadow = {
+      d: `M${bx(-76)} ${by(-14)} Q${bx(-40)} ${by(-40)} ${bx(0)} ${by(-31)} Q${bx(40)} ${by(-40)} ${bx(76)} ${by(-14)} V${by(-76)} H${bx(-76)} Z`,
+      opacity: '0.16',
+    }
+
+    // Lengan memakai tangan standar rig, tetap memeluk kotak walau dielus.
+    const frame = {
+      yawRad,
+      s,
+      absS,
+      shoulderHalf,
+      breath,
+      patActive: false,
+      patElapsed: 0,
+      palette,
+    }
+    const armL = renderSleeveArm(-1, frame, SLEEVE)
+    const armR = renderSleeveArm(1, frame, SLEEVE)
+
+    const holdX = 121 + frontShift * 0.7
+    const holdY = 203.5 + breath * 0.6
+    const tip = (side: -1 | 1) =>
+      `<g transform="translate(${f(holdX + side * 23 * frontScaleX)} ${f(holdY - 1)}) rotate(${side * 24})"><ellipse rx="7.6" ry="6.4" fill="${PLUSH}" stroke="${INK}" stroke-width="2.8"/><path d="M-2.3 2.6 V5 M2.3 2.6 V5" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/></g>`
+    const crease = (side: -1 | 1) => {
+      const sx = 120 + side * (shoulderHalf - 9) + s * 1.4
+      const tx = holdX + side * 30 * frontScaleX
+      return `<path d="M${f(sx)} ${f(holdY - 14)} Q${f(sx + side)} ${f(holdY - 2)} ${f(tx)} ${f(holdY + 2)}" fill="none" stroke="#cf5a4b" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>`
+    }
+
+    const k = 1 - 0.09 * absS
+    const collar = `M${f(-44 * k)} -5 Q0 13 ${f(44 * k)} -5`
+    const collarFront = `${crease(-1)}${crease(1)}
+      <g transform="translate(${f(120 + frontShift * 0.5)} ${f(178.5 + headYOff * 0.45 + pitchPx * 0.18)})">
+        <path d="${collar}" fill="none" stroke="${INK}" stroke-width="14.4" stroke-linecap="round"/>
+        <path d="${collar}" fill="none" stroke="#ffd064" stroke-width="8.8" stroke-linecap="round"/>
+        <path d="M${f(-35 * k)} -3.6 l1.8 3.4 M${f(-21 * k)} 0.8 l1.2 3.6 M${f(-7 * k)} 2.4 l0.4 3.6 M${f(7 * k)} 2.4 l-0.4 3.6 M${f(21 * k)} 0.8 l-1.2 3.6 M${f(35 * k)} -3.6 l-1.8 3.4" stroke="${TIGER}" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(${f(holdX)} ${f(holdY)}) scale(${f2(frontScaleX)} 1)">${MASU}</g>${tip(-1)}${tip(1)}`
 
     const hop = !calm && patActive ? Math.abs(Math.sin(patElapsed * 9)) * -9 : 0
-    const fly = (i: number) => (calm ? 0 : Math.sin(at * 1.5 + i * 1.9) * 3.6)
     const orbitFront = [
-      [10, 96, 6.2, -24],
-      [30, 58, 5, 18],
-      [228, 76, 5.6, 34],
-      [216, 40, 4.6, -12],
-      [2, 142, 4.8, 40],
+      [2, 74, 6.4, -20],
+      [-12, 150, 5.2, 34],
+      [236, 60, 5.4, 20],
+      [252, 128, 6.4, -30],
     ]
       .map(([x, y, r, rot], i) =>
-        bean(x! - s * 8, y! + fly(i) + hop, r!, rot! + (calm ? 0 : Math.sin(at + i) * 14)),
+        bean(
+          x! - s * 9,
+          y! + hop + (calm ? 0 : Math.sin(at * 1.5 + i * 1.9) * 3.6),
+          r!,
+          rot! + (calm ? 0 : Math.sin(at + i) * 14),
+        ),
       )
       .join('')
 
     return {
       aura,
-      auraFloor: floorRing(night, '#f0765d', '#ffd166'),
-      back,
-      ...body,
-      collarFront,
-      headFront,
+      auraFloor: floorRing(night, '#f98974', '#ffd166'),
       orbitFront,
+      ...body,
+      armOl: armL.ol + armR.ol,
+      armFar: (armL.isFar ? armL.fill : '') + (armR.isFar ? armR.fill : ''),
+      armNear: (armL.isFar ? '' : armL.fill) + (armR.isFar ? '' : armR.fill),
+      hoodBackOl,
+      headBack,
+      headFront,
+      hatCastShadow,
+      collarFront,
     }
   },
 }

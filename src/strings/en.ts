@@ -2840,7 +2840,7 @@ export const t: Strings = {
     },
     oni: {
       name: 'Little Oni',
-      line: 'Has horns and a club, but is scared of beans.',
+      line: 'Has horns and fangs, but is scared of beans.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 
