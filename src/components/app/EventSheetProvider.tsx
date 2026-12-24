@@ -6,18 +6,20 @@ import { useAppState } from '@/hooks/useAppState'
 import { EventSheetContext } from '@/hooks/useEventSheet'
 
 const SEEN_STORAGE_KEY = 'atum:event-seen'
+/** Komik event terakhir yang sudah dibaca di perangkat ini. */
+const STORY_STORAGE_KEY = 'atum:event-story'
 
-function readSeen(): string {
+function readKey(key: string): string {
   try {
-    return window.localStorage.getItem(SEEN_STORAGE_KEY) ?? ''
+    return window.localStorage.getItem(key) ?? ''
   } catch {
     return ''
   }
 }
 
-function writeSeen(stamp: string) {
+function writeKey(key: string, stamp: string) {
   try {
-    window.localStorage.setItem(SEEN_STORAGE_KEY, stamp)
+    window.localStorage.setItem(key, stamp)
   } catch {
     // Abaikan bila penyimpanan lokal tidak tersedia (misalnya mode privat ketat).
   }
@@ -28,7 +30,8 @@ export function EventSheetProvider({ children }: { children: ReactNode }) {
   const closet = useAppState().user?.closet
   const today = localDate()
   const progress = useMemo(() => eventProgress(closet, today), [closet, today])
-  const [seenStamp, setSeenStamp] = useState(readSeen)
+  const [seenStamp, setSeenStamp] = useState(() => readKey(SEEN_STORAGE_KEY))
+  const [storySeen, setStorySeen] = useState(() => readKey(STORY_STORAGE_KEY))
 
   const seenKey = progress ? `${progress.event.id}:${today}` : ''
   const hasNew = Boolean(
@@ -40,9 +43,15 @@ export function EventSheetProvider({ children }: { children: ReactNode }) {
 
   const markSeen = useCallback(() => {
     if (!seenKey) return
-    writeSeen(seenKey)
+    writeKey(SEEN_STORAGE_KEY, seenKey)
     setSeenStamp(seenKey)
   }, [seenKey])
+
+  const eventId = progress?.event.id ?? ''
+  const markStoryRead = useCallback(() => {
+    writeKey(STORY_STORAGE_KEY, eventId)
+    setStorySeen(eventId)
+  }, [eventId])
 
   const openEvent = useCallback(() => {
     markSeen()
@@ -50,8 +59,16 @@ export function EventSheetProvider({ children }: { children: ReactNode }) {
   }, [markSeen, navigate])
 
   const value = useMemo(
-    () => ({ progress, today, hasNew, openEvent, markSeen }),
-    [progress, today, hasNew, openEvent, markSeen],
+    () => ({
+      progress,
+      today,
+      hasNew,
+      openEvent,
+      markSeen,
+      storyRead: storySeen === eventId,
+      markStoryRead,
+    }),
+    [progress, today, hasNew, openEvent, markSeen, storySeen, eventId, markStoryRead],
   )
 
   return <EventSheetContext value={value}>{children}</EventSheetContext>

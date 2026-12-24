@@ -5,6 +5,11 @@ export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.
 
 export interface EventCopy {
   story?: string
+  /** Kalimat komik pembuka, satu per panel (gambarnya di `eventStories.ts`). */
+  comic?: readonly string[]
+  comicNext: string
+  comicDone: string
+  comicAgain: string
   /** Nama benda capnya di tema ini; tanpa ini tetap "cap". */
   unit?: string
   unitOne?: string
@@ -68,6 +73,7 @@ export interface EventCopy {
 interface EventThemeCopy {
   /** Cerita satu atau dua kalimat di panggung, menggantikan deskripsi set. */
   story?: string
+  comic?: readonly string[]
   /** Nama benda capnya di tema ini; tanpa ini tetap "cap". */
   unit?: string
   unitOne?: string
@@ -83,6 +89,11 @@ interface EventThemeCopy {
   returnsNote: string
   wardrobeStripTitle: string
 }
+
+const OSHOGATSU_PHRASE = [
+  ['明', 'あ'],
+  ['けましておめでとう', ''],
+] as const
 
 const ONI_PHRASE = [
   ['鬼', 'おに'],
@@ -113,11 +124,20 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     until: 'Sampai 25 Jan',
     untilShort: '25 Jan',
     stageKicker: 'Set Langka',
-    stampTitle: 'Kartu cap Tahun Baru',
+    stampTitle: 'Kumpulin 12 jeruk',
     stampRewardSlot: 'Hadiah set Boneka Salju',
     returnsNote:
       'Set ini balik lagi tiap Tahun Baru. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Tahun Baru',
+    story: 'Boneka saljunya mencair, jadi sekarang kucingmu yang jaga topi dan syalnya.',
+    comic: [
+      'Pagi tahun baru, halaman penuh salju.',
+      'Kucingmu bikin boneka salju.',
+      'Besoknya, bonekanya mencair.',
+      'Topinya dipakai, biar nggak pisah lagi.',
+    ],
+    unit: 'jeruk',
+    phrase: { parts: OSHOGATSU_PHRASE, meaning: 'Selamat tahun baru' },
   },
   'setsubun-2027': {
     titlePrefix: 'Event',
@@ -130,8 +150,13 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     returnsNote:
       'Set ini balik lagi tiap Februari. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Setsubun',
-    story:
-      'Awal Februari, orang Jepang lempar kacang buat ngusir oni. Yang ini malah minta ikut main.',
+    story: 'Bertaring dan bertanduk, tapi panik gara-gara satu kacang nyangkut di kepalanya.',
+    comic: [
+      'Malam Setsubun, oni diusir pakai kacang.',
+      'Oni kecil takut, terus ngumpet.',
+      'Kucingmu malah ngajak main.',
+      'Oni senang, kucingmu dikasih hoodie kembar.',
+    ],
     unit: 'kacang',
     phrase: { parts: ONI_PHRASE, meaning: 'Oni di luar, rezeki di dalam' },
   },
@@ -155,10 +180,19 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     until: 'Until Jan 25',
     untilShort: 'Jan 25',
     stageKicker: 'Rare set',
-    stampTitle: 'New Year stamp card',
+    stampTitle: 'Collect 12 mikan',
     stampRewardSlot: 'New Year Snowman set reward',
     returnsNote: 'This set comes back every New Year. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'New Year Event',
+    story: 'The snowman melted, so your cat looks after its hat and scarf now.',
+    comic: [
+      'New Year morning, snow everywhere.',
+      'Your cat builds a snowman.',
+      'The next day, it melts.',
+      'Your cat wears the hat to keep it close.',
+    ],
+    unit: 'mikan',
+    phrase: { parts: OSHOGATSU_PHRASE, meaning: 'Happy New Year' },
   },
   'setsubun-2027': {
     titlePrefix: 'Event',
@@ -170,8 +204,13 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     stampRewardSlot: 'Little Oni set reward',
     returnsNote: 'This set comes back every February. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'Setsubun Event',
-    story:
-      'In early February, people in Japan throw beans to chase oni away. This one just wants to join in.',
+    story: 'Fangs, horns, and total panic over one bean stuck on its head.',
+    comic: [
+      'On Setsubun, beans chase oni away.',
+      'A little oni gets scared and hides.',
+      'Your cat asks to play instead.',
+      'The oni gives your cat a lookalike hoodie.',
+    ],
     unit: 'beans',
     unitOne: 'bean',
     phrase: { parts: ONI_PHRASE, meaning: 'Oni out, good luck in' },
@@ -179,6 +218,9 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
 }
 
 const ID_BASE = {
+  comicNext: 'Lanjut',
+  comicDone: 'Lihat event',
+  comicAgain: 'Baca komiknya',
   kicker: 'Event',
   unlockedShort: 'Didapat',
   unlockedInCloset: 'Udah di Lemari',
@@ -235,6 +277,9 @@ const ID_BASE = {
 }
 
 const EN_BASE = {
+  comicNext: 'Next',
+  comicDone: 'See the event',
+  comicAgain: 'Read the comic',
   kicker: 'Event',
   unlockedShort: 'Unlocked',
   unlockedInCloset: 'In your Wardrobe',

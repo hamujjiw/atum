@@ -1,7 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { eventCopy } from '@/components/app/eventCopy'
 import { EVENT_SCENES, EVENT_STAMPS } from '@/components/app/eventScenes'
+import { EVENT_STORIES } from '@/components/app/eventStories'
+import { EventStory } from '@/components/app/EventStory'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton, Jp } from '@/components/ui'
 import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
@@ -77,6 +79,14 @@ export function EventPage() {
   const pawOpen = kanaPassed(state.progress.kana)
   const learnPath = pawOpen ? '/belajar' : '/kana'
 
+  const themeKey = progress?.event.id.replace(/-\d+$/, '')
+  const story = useMemo(() => (themeKey ? EVENT_STORIES[themeKey]?.() : undefined), [themeKey])
+  const [reading, setReading] = useState(!eventCtx?.storyRead)
+  const closeStory = () => {
+    eventCtx?.markStoryRead()
+    setReading(false)
+  }
+
   useEffect(() => {
     markSeen?.()
   }, [markSeen])
@@ -114,6 +124,16 @@ export function EventPage() {
 
     return (
       <div className={styles.screen} data-event-page="active">
+        {story && copy.comic && reading && (
+          <EventStory
+            title={t.sets[setId].name}
+            panels={story}
+            lines={copy.comic}
+            nextLabel={copy.comicNext}
+            doneLabel={copy.comicDone}
+            onDone={closeStory}
+          />
+        )}
         <header className={page.topBar}>
           <IconButton icon="chevronLeft" label={copy.back} onClick={goBack} />
           <h1 className={page.topTitle}>
@@ -161,6 +181,16 @@ export function EventPage() {
                 )}
               </h2>
               <p className={styles.setLine}>{copy.story ?? t.sets[setId].line}</p>
+              {story && copy.comic && (
+                <button
+                  type="button"
+                  className={styles.actionLink}
+                  onClick={() => setReading(true)}
+                >
+                  {copy.comicAgain}
+                  <Icon name="chevronRight" size={14} />
+                </button>
+              )}
               {copy.phrase && (
                 <div className={styles.phrase}>
                   <Jp className={styles.phraseJp}>
