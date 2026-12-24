@@ -716,7 +716,6 @@ export const t = {
       tokyo: 'Tokyo',
       sendai: 'Sendai',
     } as Record<string, string>,
-    sheet: (n: number, total: number) => `Lembar ${n} dari ${total}`,
     sheetDot: (n: number) => `Ke lembar ${n}`,
     next: 'Lanjut',
     listen: 'Dengarkan surat',

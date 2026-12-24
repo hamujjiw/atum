@@ -133,6 +133,7 @@ export function LetterOffer({ ready }: { ready: boolean }) {
           >
             <Envelope
               sender={target.sender}
+              place={target.place}
               opening={stage === 'opening'}
               float={stage === 'offer'}
             />

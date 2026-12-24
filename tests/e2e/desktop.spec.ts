@@ -106,7 +106,7 @@ test('desktop: Lemari dan Toko tampil di kolom tengah tanpa gulir ke samping', a
   await expectNoHorizontalScroll(page)
 })
 
-test('desktop: pembaca surat tampil sebagai kartu di tengah, lebar paling banyak 520 px', async ({
+test('desktop: pembaca surat satu lembar utuh di kartu tengah, lebar paling banyak 640 px', async ({
   page,
 }) => {
   await freshStart(page)
@@ -121,10 +121,12 @@ test('desktop: pembaca surat tampil sebagai kartu di tengah, lebar paling banyak
   const card = page.getByRole('dialog', { name: /Surat dari Atum/ })
   await expect(card).toBeVisible()
   const rect = await card.boundingBox()
-  expect(rect?.width ?? 0).toBeLessThanOrEqual(520)
-  expect(rect?.height ?? 0).toBeLessThanOrEqual(760)
+  expect(rect?.width ?? 0).toBeLessThanOrEqual(640)
+  expect(rect?.height ?? 0).toBeLessThanOrEqual(820)
   const centre = (rect?.x ?? 0) + (rect?.width ?? 0) / 2
   expect(Math.abs(centre - 720)).toBeLessThan(200)
+  await expect(card.getByRole('button', { name: 'Selesai membaca' })).toBeVisible()
+  await expect(card.getByRole('button', { name: 'Ke lembar 2' })).toHaveCount(0)
   await expectNoHorizontalScroll(page)
 })
 

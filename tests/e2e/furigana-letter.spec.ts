@@ -68,14 +68,14 @@ async function checkLetterPaper(page: Page): Promise<string[]> {
     const probe = root.querySelector('[data-probe]')?.getBoundingClientRect().bottom
     const textTop = root.getBoundingClientRect().top
     const shift = parseFloat(getComputedStyle(root).getPropertyValue('--rule-shift'))
-    const ruleGap = probe === undefined ? NaN : textTop + shift + (34 - 1.5) - probe
+    const ruleGap = probe === undefined ? NaN : textTop + shift + (lh - 1.5) - probe
     if (!(ruleGap >= 0 && ruleGap <= 3)) out.push('garis tidak menempel di bawah huruf')
     const paragraphs = [...root.querySelectorAll('p')].map((p) => p.getBoundingClientRect())
     if (
-      lh !== 34 ||
-      paragraphs.some(({ height }) => Math.abs(height - Math.round(height / 34) * 34) > 0.1)
+      ![36, 38, 44].includes(lh) ||
+      paragraphs.some(({ height }) => Math.abs(height - Math.round(height / lh) * lh) > 0.1)
     )
-      out.push('tinggi baris bukan 34 px')
+      out.push(`tinggi baris ${lh} px atau baris melar`)
     if (probe !== undefined) {
       const rowOffset = (rect: DOMRect) => {
         const center = (rect.top + rect.bottom) / 2 - probe
@@ -145,8 +145,9 @@ for (const size of SIZES)
             const dialog = page.getByRole('dialog').first()
             await expect(dialog).toBeVisible({ timeout: 8000 })
             if (index === 0) await expectLetterAccount(page, account)
-            for (let sheet = 0; sheet < sheets.length; sheet += 1) {
-              if (sheets.length > 1) {
+            const count = mobile ? sheets.length : 1 // Desktop menyatukan semua lembar.
+            for (let sheet = 0; sheet < count; sheet += 1) {
+              if (count > 1) {
                 const dot = dialog.getByRole('button', { name: `Ke lembar ${sheet + 1}` })
                 if (sheet > 0) await dot.click()
                 await expect(dot).toHaveAttribute('aria-current', 'true')
@@ -171,7 +172,8 @@ for (const size of SIZES)
                 expect(learnedWithRuby).toEqual([])
                 await expect(readings.first()).toHaveText('わたし')
               }
-              if (id === 'surat-h3' && sheet === 1) await expectGroupedUnscaledLetterRubies(page)
+              if (id === 'surat-h3' && sheet === count - 1)
+                await expectGroupedUnscaledLetterRubies(page)
               const annotations = await readings.count()
               expect(report.rubies, `${id} lembar ${sheet + 1}: semua furigana terukur`).toBe(
                 annotations,
