@@ -548,3 +548,19 @@
     animation: none;
   }
 }
+
+/* Kotak pengecekan bot sedang tampil di layar pendek: judul (tetap terbaca pembaca layar) dan petunjuk Google mengalah
+   supaya form tetap muat tanpa gulir. */
+@media (max-height: 700px), (min-width: 1024px) and (max-height: 820px) {
+  .body:has(.passwordRow):has([data-open]) .head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .body:has([data-open]) .googleHint {
+    display: none;
+  }
+}
