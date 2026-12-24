@@ -14,6 +14,7 @@ import type { Story } from '@/domain/story'
 import type { ExamQuestion, ExamSectionId, JftSample, SimulationContent } from '@/domain/examMode'
 import type { LatsolContent } from '@/domain/latsol'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
+import { tileDictionary } from '@/domain/fillReading'
 import { kanaToRomaji } from '@/domain/romaji'
 import { paw01, pawWordId } from '@/domain/paw01'
 import { paw02, paw02WordId } from '@/domain/paw02'
@@ -535,4 +536,21 @@ export const contentService: ContentService = {
     }
     return translator && dictReady ? letters.map(translator.letter) : letters
   },
+}
+
+const TILE_END = /[。？！?!]+$/
+
+/** Kamus ubin soal susun dari kalimat jawabannya, termasuk ubin yang tanda akhirnya dipindah ke garis jawaban. */
+export const sentenceTiles = (tokens: readonly string[]): ReadonlyMap<string, Gloss> =>
+  tileDictionary(
+    tokens.map((token) => token.replace(TILE_END, '')),
+    tileDictionary(tokens, displayGlossary, kanjiReadings),
+    kanjiReadings,
+  )
+
+/** Teks yang dibunyikan saat ubin diketuk: sama dengan furigananya, jadi 人 di 五人 berbunyi にん, bukan ひと. */
+export function tileSpeech(token: string, tiles: ReadonlyMap<string, Gloss>): string {
+  const bare = token.replace(TILE_END, '')
+  const kana = hasKanji(bare) ? tiles.get(bare)?.kana : undefined
+  return kana && kana !== kanaOf(bare) ? kana : token
 }

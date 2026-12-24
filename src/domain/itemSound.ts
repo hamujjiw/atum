@@ -1,5 +1,6 @@
 import type { Item } from './content'
 import { kanjiGlyphReading } from './kanjiGlyph'
+import { hasKanji } from './hints'
 import { isOneMora } from './voice'
 
 /**
@@ -12,3 +13,7 @@ export function itemSound(item: Item): { text: string; speaker?: 'kana' } {
   const text = item.kana ?? kanjiGlyphReading(item)
   return isOneMora(text) ? { text, speaker: 'kana' } : { text }
 }
+
+/** Suara satu kata yang diketuk di kalimat: 歯 (は) memakai klip hurufnya, bukan partikel は yang dibaca wa. */
+export const wordSound = (text: string, kana = text): { text: string; speaker?: 'kana' } =>
+  hasKanji(text) && isOneMora(kana) ? { text: kana, speaker: 'kana' } : { text: kana }

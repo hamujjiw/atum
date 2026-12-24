@@ -23,6 +23,9 @@ const { listenSteps } = await server.ssrLoadModule('/src/domain/examMode.ts')
 const { bucketsForCity, bucketsForLevel, bucketsForStage, bucketsForUnitOrPaw } =
   await server.ssrLoadModule('/src/domain/voiceBuckets.ts')
 const { itemSound } = await server.ssrLoadModule('/src/domain/itemSound.ts')
+const { sentenceTiles, tileSpeech } = await server.ssrLoadModule(
+  '/src/services/local/contentService.ts',
+)
 await server.close()
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
@@ -44,8 +47,12 @@ for (const paw of pawCourseFull) {
       // Isian yang menutup bagian pola (G47) tidak dibacakan saat diketuk, jadi pilihannya tidak butuh klip.
       if (speaksChoices(q))
         for (const choice of q.choices ?? []) add(`${q.type} pilihan`, choice, paw.id)
-      if (q.type === 'L06' && !('jp' in prompt))
-        for (const tile of [...q.tokens, ...(q.distractors ?? [])]) add('L06 ubin', tile, paw.id)
+      if (q.type === 'L06' && !('jp' in prompt)) {
+        const tiles = sentenceTiles(q.tokens)
+        for (const tile of [...q.tokens, ...(q.distractors ?? [])]) {
+          add('L06 ubin', tileSpeech(tile, tiles), paw.id)
+        }
+      }
       for (const pair of q.pairs ?? []) for (const side of pair) add('L05 pasangan', side, paw.id)
       for (const line of q.lines ?? []) add(`${q.type} baris`, line.audioText ?? line.jp, paw.id)
     }
