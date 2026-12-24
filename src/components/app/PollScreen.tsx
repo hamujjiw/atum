@@ -18,7 +18,7 @@ import { pollService } from '@/services/pollService'
 import { pollText as p } from '@/strings/poll'
 import styles from './PollScreen.module.css'
 
-/** Kucing pengguna dengan tampilan dan kostum yang sedang dipakai, di medalion matte seperti Feed Atum. */
+/** Kucing pengguna dengan tampilan dan kostum yang sedang dipakai, di medalion matte. */
 function PollCat({ small = false }: { small?: boolean }) {
   return (
     <div className={small ? styles.catSmall : styles.cat} aria-hidden="true">

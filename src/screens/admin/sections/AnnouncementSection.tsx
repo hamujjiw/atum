@@ -56,7 +56,6 @@ const PAGES: { path: string; label: string }[] = [
   { path: '/kata', label: 'Kata' },
   { path: '/event', label: 'Event' },
   { path: '/lemari?tab=toko', label: 'Toko' },
-  { path: '/feed-atum', label: 'Feed Atum' },
   { path: '/profil', label: 'Profil' },
 ]
 /** Judul dan isi untuk Riwayat dan versi aplikasi lama; versi baru menampilkan halamannya sendiri. */

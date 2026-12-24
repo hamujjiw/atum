@@ -1,5 +1,5 @@
 import { CitySignPicker } from '@/components/app/CitySignPicker'
-import { FeedSoonCard } from '@/components/app/FeedSoon'
+import { SoonCard } from '@/components/app/SoonCard'
 import { Segmented } from '@/components/app/Segmented'
 import type { useCollectionCity } from '@/hooks/useCollectionCity'
 import { t } from '@/strings'
@@ -27,7 +27,7 @@ export function CollectionPicker({
         />
       )}
       {upcomingLevel ? (
-        <FeedSoonCard
+        <SoonCard
           size="md"
           title={t.city.levelSoon(upcomingLevel)}
           aria-label={t.city.levelSoon(upcomingLevel)}

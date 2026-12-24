@@ -1,4 +1,4 @@
-import { FeedSoonCard } from '@/components/app/FeedSoon'
+import { SoonCard } from '@/components/app/SoonCard'
 import page from '@/components/app/Page.module.css'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
@@ -28,7 +28,7 @@ type JlptLevel = (typeof LEVELS)[number]
 /**
  * Simulasi JLPT: pilih level (`?level=` dari tab Ujian), penjelasan singkat, mulai, dan contoh soal. Latihan soal ada di tab Ujian. Level yang kotanya belum rilis
  * (`simulationReleased`) hanya untuk admin. Level yang kotanya belum dibuat (N2, `UPCOMING_LEVELS`) terkunci untuk semua
- * orang dan berisi ajakan Feed Atum.
+ * orang.
  */
 export function JlptRoute() {
   const navigate = useNavigate()
@@ -65,7 +65,7 @@ export function JlptRoute() {
           </div>
         ) : (
           <div className={hub.soon}>
-            <FeedSoonCard size="lg" title={t.exam.jlptSoon(level)} />
+            <SoonCard size="lg" title={t.exam.jlptSoon(level)} />
           </div>
         )}
       </main>

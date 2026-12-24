@@ -15,7 +15,6 @@ import { NewPassword } from '@/screens/login/NewPassword'
 import { Login } from '@/screens/login/Login'
 import { Onboarding } from '@/screens/onboarding/Onboarding'
 import { Profile } from '@/screens/profile/Profile'
-import { FeedAtum } from '@/screens/feed/FeedAtum'
 import { Review } from '@/screens/review/Review'
 import { KanaMarksLesson } from '@/screens/kana/KanaMarksLesson'
 import { Settings } from '@/screens/settings/Settings'
@@ -93,8 +92,8 @@ const routes: RouteObject[] = [
       { path: 'masuk', element: <Login /> },
       { path: 'masuk/lanjut', element: <AuthCallback /> },
       { path: 'masuk/sandi-baru', element: <NewPassword /> },
-      // Publik agar tombol Feed Atum di /buku-paw, /tentang, atau tautan bio bisa langsung dibuka tanpa login.
-      { path: 'feed-atum', element: <FeedAtum /> },
+      // Feed Atum sudah ditutup; tautan lama di luar aplikasi pulang ke awal.
+      { path: 'feed-atum', element: <Navigate to="/" replace /> },
       // Publik: harga harus bisa dibaca tanpa akun, termasuk oleh penyedia pembayaran.
       {
         path: 'beli',

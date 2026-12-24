@@ -11,7 +11,6 @@ import { useAdminQuery } from '../useAdminQuery'
 const KINDS: Record<PlanKind, string> = {
   pass: 'atum Pass',
   maneki: 'Maneki',
-  'maneki-donatur': 'Maneki Donatur',
 }
 
 /** Alasan penolakan dari server (`_access_grant`, `_access_account`). */
@@ -252,7 +251,6 @@ export function PlanSection() {
               value: `${fmtNum(data.maneki)} dari ${fmtNum(data.slots)}`,
               featured: true,
             },
-            { label: 'Maneki Donatur', value: fmtNum(data.donatur), icon: 'heart', tone: 'streak' },
             { label: 'Pass aktif', value: fmtNum(data.pass), icon: 'ticket', tone: 'success' },
           ]}
         />

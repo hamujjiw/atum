@@ -1,5 +1,3 @@
-import { FeedNote } from '@/components/app/FeedNote'
-import { FeedSoon } from '@/components/app/FeedSoon'
 import { useState } from 'react'
 import { useNavigate, useOutletContext } from 'react-router'
 import { Icon } from '@/components/ui'
@@ -9,7 +7,6 @@ import {
   readDownloadedBukuPaws,
   watermarkText,
 } from '@/domain/bukuPaw'
-import { UPCOMING_LEVELS } from '@/domain/city'
 import { pawCityOf } from '@/domain/pawMap'
 import { usePaidLock } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
@@ -53,7 +50,6 @@ export function BukuPawScreen() {
   const [downloaded, setDownloaded] = useState<Set<string>>(() => readDownloadedBukuPaws())
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [feedBanner, setFeedBanner] = useState<'idle' | 'open' | 'dismissed'>('idle')
 
   const locale = localeService.locale
 
@@ -70,7 +66,6 @@ export function BukuPawScreen() {
       const label = watermarkText(user?.displayName, user?.email)
       await downloadBukuPdf(bukuPawUrl(pawId), label)
       setDownloaded(markBukuPawDownloaded(pawId))
-      setFeedBanner((current) => (current === 'idle' ? 'open' : current))
       void reportService.recordBukuPawDownload(pawId)
     } catch {
       setError(t.bukuPaw.downloadError)
@@ -95,14 +90,6 @@ export function BukuPawScreen() {
         <p className={styles.error} role="alert">
           {error}
         </p>
-      )}
-
-      {feedBanner === 'open' && (
-        <FeedNote
-          source="buku-paw"
-          text={t.bukuPaw.downloadFeed}
-          onDismiss={() => setFeedBanner('dismissed')}
-        />
       )}
 
       {groups.map((group) => (
@@ -143,7 +130,6 @@ export function BukuPawScreen() {
           </ul>
         </section>
       ))}
-      {UPCOMING_LEVELS.length > 0 && <FeedSoon variant="banner" text={t.bukuPaw.moreSoon} />}
     </>
   )
 }
