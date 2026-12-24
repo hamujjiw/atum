@@ -9,8 +9,10 @@ import { MANEKI_PRICE, MANEKI_SLOTS, PASS_OPTIONS } from '@/domain/plans'
 import { useAccess } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
 import { accessStore } from '@/services/accessStore'
+import { purchaseService } from '@/services/purchaseService'
 import { t } from '@/strings'
 import { planTexts as copy } from '@/strings/plans'
+import { useShopOpen } from './useShopOpen'
 import styles from './Plans.module.css'
 
 const longest = PASS_OPTIONS[PASS_OPTIONS.length - 1]!
@@ -46,11 +48,16 @@ export function Plans() {
   const { key } = useLocation()
   const { auth } = useAppState()
   const access = useAccess()
+  const open = useShopOpen()
   const [now] = useState(() => Date.now())
-  const guest = auth.status === 'guest'
+  const visitor = auth.status !== 'linked'
   useEffect(() => {
-    if (guest) void accessStore.askAsGuest()
-  }, [guest])
+    if (visitor) void accessStore.askAsGuest()
+  }, [visitor])
+  // Pembayaran yang selesai di tempat lain langsung terlihat di sini.
+  useEffect(() => {
+    if (open) void purchaseService.refreshAccess().catch(() => undefined)
+  }, [open])
   const plan = activePlan(access, now)
   const selling = access?.shop === true
   // Sebelum dijual belum ada slot yang terpakai, jadi garisnya tetap bisa tampil tanpa jawaban server.
@@ -140,10 +147,13 @@ export function Plans() {
         </fieldset>
 
         <div className={styles.buy}>
-          {selling ? (
-            <Button block disabled>
-              {copy.soon}
-            </Button>
+          {open ? (
+            // Paket selamanya tidak perlu membeli lagi.
+            plan?.endsAt !== null && (
+              <Button block onClick={() => navigate(`/beli/bayar?paket=${choice}`)}>
+                {copy.next}
+              </Button>
+            )
           ) : (
             <p className={styles.notYet}>
               <Icon name="info" size={22} />
@@ -153,9 +163,16 @@ export function Plans() {
               </span>
             </p>
           )}
-          <Link to="/tentang/syarat" className={styles.termsLink}>
-            {copy.termsTitle}
-          </Link>
+          <nav className={styles.links}>
+            <Link to="/tentang/syarat" className={styles.termsLink}>
+              {copy.termsTitle}
+            </Link>
+            {open && auth.status === 'linked' && (
+              <Link to="/beli/riwayat" className={styles.termsLink}>
+                {copy.history.title}
+              </Link>
+            )}
+          </nav>
         </div>
       </main>
     </div>

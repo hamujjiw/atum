@@ -4,6 +4,7 @@ import { PLAN_NOTE_PREFIX } from '@/domain/announcement'
 import type { PlanKind } from '@/domain/plans'
 import type {
   AccessOverview,
+  PurchaseOverview,
   RankOverview,
   AdminAuthResult,
   AdminDashboardService,
@@ -304,6 +305,17 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
       })
       if (error) throw error
       return data ?? 0
+    },
+
+    async getPurchases(invoice?: string): Promise<PurchaseOverview> {
+      const { data, error } = await supabase.rpc('admin_purchases', { p_invoice: invoice ?? null })
+      if (error || !data) throw error ?? new Error('Data pembelian tidak tersedia')
+      return data as unknown as PurchaseOverview
+    },
+
+    async refundPurchase(invoice: string) {
+      const { error } = await supabase.rpc('admin_purchase_refund', { p_invoice: invoice })
+      if (error) throw error
     },
 
     async getHealth(query: TableQuery): Promise<HealthData> {

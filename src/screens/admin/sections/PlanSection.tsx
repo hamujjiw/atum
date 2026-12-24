@@ -7,6 +7,7 @@ import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { KpiGrid } from '../components/KpiCard'
 import { fmtNum } from '../format'
 import { useAdminQuery } from '../useAdminQuery'
+import { PurchasePanel } from './PurchasePanel'
 
 const KINDS: Record<PlanKind, string> = {
   pass: 'atum Pass',
@@ -81,7 +82,7 @@ function SettingsForm({ data, onSaved }: { data: AccessOverview; onSaved: () => 
               setConfirming(false)
             }}
           >
-            <option value="admin">Segera dibuka (tanpa tombol di aplikasi)</option>
+            <option value="admin">Belum dijual (hanya admin bisa mencoba)</option>
             <option value="tampil">Dibuka</option>
           </select>
         </label>
@@ -263,6 +264,7 @@ export function PlanSection() {
         <h2 className={form.heading}>Hak akses</h2>
         <GrantForm onDone={reload} />
       </section>
+      <PurchasePanel onChanged={reload} />
     </>
   )
 }

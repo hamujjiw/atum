@@ -292,6 +292,7 @@ export function AboutPrivacy() {
 export function AboutTerms() {
   return (
     <AboutLayout title={planTexts.termsTitle}>
+      <p className={page.small}>{planTexts.termsSince}</p>
       <dl className={styles.entries}>
         {planTexts.terms.map((entry) => (
           <div key={entry.title} className={styles.entry}>

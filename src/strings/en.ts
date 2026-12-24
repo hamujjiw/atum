@@ -2395,6 +2395,10 @@ export const t: Strings = {
         body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. One-time poll answers are stored in Supabase with the account ID, level, last Paw, streak, language, and app version; the account ID is cleared when the account is deleted. Closed announcements and the poll answers in them are recorded per account so they don’t show twice, and are deleted with the account. For admin statistics, Supabase also records account sign-in times, Paw Book downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version).',
       },
       {
+        title: 'Buying a plan',
+        body: 'Payments are processed by DOKU. atum sends the purchase number, amount, and payment page language, and never receives or stores card, bank account, or e-wallet details. What we keep in Supabase is the plan, price, time, status, and your agreement to the terms. Your receipt is emailed to your account address through Resend. If you delete your account, the transaction record stays for bookkeeping without your identity.',
+      },
+      {
         title: 'Cat Race',
         body: 'Only accounts that choose a display name take part in Cat Race. That name, your cat’s name and look, your study level, this week’s XP, and a plan tag are visible to up to 30 other users in the same group. Your account name, email, and account ID are never shown. You can stop taking part at any time from the Cat Race page, and the data is deleted with your account.',
       },
@@ -2423,7 +2427,7 @@ export const t: Strings = {
         body: 'If the way atum stores or uses your data changes, this page will be updated first, along with the date the change takes effect.',
       },
     ],
-    privacyEffective: 'Updated December 24, 2026',
+    privacyEffective: 'Updated December 25, 2026',
   },
 
   look: {

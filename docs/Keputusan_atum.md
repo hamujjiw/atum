@@ -565,7 +565,7 @@ Keputusan pemilik 22 Desember 2026, menggantikan bagian "Jalur belajar tidak per
 - Maneki: sekali bayar, selamanya, Rp49.000, 50 slot. Tidak ada jatah khusus untuk donatur lama. Satu akun hanya punya satu paket selamanya.
 - Ketiganya membuka semua Paw yang sudah rilis. N2 tetap mengikuti `HIDDEN_CITIES` dan `UPCOMING_LEVELS`.
 - Batas koban harian 25 selama paket berlaku, 15 untuk akun gratis (`dailyCapOf` di `src/domain/access.ts`). Saat Pass habis batasnya kembali 15; koban dan kostum yang sudah didapat tetap. XP tidak ikut naik, jadi Balap Kucing tetap adil. Belum ditulis di halaman harga sampai peninjauan penyedia pembayaran selesai.
-- Penyedia pembayaran belum dipilih. Admin memberi dan mencabut hak akses lewat email sesudah pembayarannya masuk.
+- Penyedia pembayaran: DOKU (keputusan pemilik 24 Desember 2026), lihat Pembayaran di bawah. Admin tetap bisa memberi dan mencabut hak akses lewat email.
 
 Aturan kuncinya satu fungsi murni, `canOpenPaw` di `src/domain/access.ts`, dipakai peta (`buildPawMap`), penjaga rute (`PaidGate` di `guards.tsx`, lewat `canOpenPath` yang memetakan alamat ke Paw-nya), daftar di tab, dan tes penempatan (`capPlacement`, supaya tes tidak menandai Paw terkunci sebagai selesai). Hak akses, tanggal akun dibuat, dan pengaturan kunci ikut jawaban `sync_pull`, lalu disimpan di perangkat per akun (`accessStore`, kunci `atum:akses`) supaya yang sudah bayar tetap terbuka saat offline. Selama server belum pernah menjawab, tidak ada yang terkunci. Tamu tidak ikut sinkron, jadi pengaturannya ditanya sekali lewat `access_public`, tanpa data apa pun, hanya saat membuka materi di atas Paw 24.
 
@@ -582,6 +582,21 @@ Selain Paw di peta, kunci yang sama berlaku di tempat lain yang memuat isinya. Y
 Simulasi JLPT tidak butuh kunci sendiri karena baru terbuka sesudah semua Paw levelnya lulus. Contoh soal simulasi (4 sampai 5 soal) tetap terbuka untuk semua. Ulangan, latihan, dan tantangan kilat hanya memakai materi yang sudah dipelajari, jadi tidak pernah dikunci.
 
 Di server (`20261222140000_paket_berbayar.sql`) akun hanya bisa membaca haknya sendiri; semua tulisan lewat RPC yang memeriksa admin. Batas 50 slot dihitung sesudah baris pengaturan dikunci, jadi dua permintaan bersamaan antre dan slot ke-51 ditolak. Penyedia pembayaran nanti cukup memanggil `_access_grant` dari server. Kunci ini ada di aplikasi: isi pelajaran tetap berkas publik.
+
+#### Pembayaran
+
+Keputusan pemilik 24 Desember 2026: pembayaran lewat DOKU, uang kembali penuh tanpa alasan dalam 7 hari sesudah membayar (sekali untuk tiap akun), dan tanggal mulai dijual mengikuti selesainya verifikasi DOKU. Sebelum dijual, hanya akun admin yang bisa mencoba membeli.
+
+Alurnya: `/beli` (pilih paket) ke `/beli/bayar` (paket, masa aktif, akun, total, dan kotak setuju yang kosong di awal; tombol bayar baru aktif sesudah dicentang), lalu halaman bayar DOKU, lalu `/beli/selesai` yang menunggu kabarnya masuk, dan `/beli/riwayat` untuk bukti pembelian dan permintaan uang kembali. Pembelian butuh akun; yang belum masuk diarahkan masuk dulu lalu kembali ke pesanannya. Aplikasi dari toko tidak menampilkan tombol beli.
+
+- Harga selalu ditentukan server (`_purchase_price`), sama dengan `src/domain/plans.ts` (dijaga `tests/e2e/payment-functions.spec.ts`). Aplikasi hanya mengirim pilihan paket dan versi syarat yang disetujui; versi dan waktunya disimpan bersama pembelian. Naikkan `TERMS_VERSION` setiap kali isi syaratnya berubah.
+- Dua Edge Function: `bayar` (membuat tagihan dan mengecek status) dan `bayar-notifikasi` (kabar dari DOKU, diperiksa tanda tangannya). Kabar yang sama boleh datang berkali-kali; paketnya hanya aktif sekali.
+- Tagihan berlaku 60 menit dan memesan satu slot Maneki selama itu.
+- Uang yang masuk tetapi paketnya tidak bisa diaktifkan (slot habis, sudah punya Maneki, nominal tidak cocok, akun terhapus) berstatus `attention` dan muncul paling atas di Dashboard bagian Paket untuk dikembalikan.
+- Pengembalian dana dilakukan pemilik lewat DOKU atau transfer, lalu dicatat di Dashboard; paketnya langsung dicabut dan Pass berikutnya maju.
+- Bukti pembelian dikirim database lewat Resend, sama seperti ringkasan harian saran, dan selalu tersimpan di riwayat walau emailnya gagal. Akun yang dihapus meninggalkan catatan transaksi tanpa identitas untuk pembukuan.
+
+Menyalakannya: jalankan migrasi `20261222140000_paket_berbayar.sql` lalu `20261225090000_pembayaran.sql`; pemilik mengisi secret `DOKU_CLIENT_ID`, `DOKU_SECRET_KEY`, dan `DOKU_ENV` (`sandbox` atau `production`), dan bila perlu `DOKU_METHODS` (bawaan `QRIS`), di Supabase; pasang `bayar` dan `bayar-notifikasi` (yang kedua dengan `--no-verify-jwt`); coba satu pembelian dengan akun admin; baru buka penjualan dan isi tanggal kunci di hari yang sama. Tanpa ketiga secret itu, pembayaran mati.
 
 ### Popup pengumuman admin
 
