@@ -1,3 +1,4 @@
+import { N2_RELEASED } from '../../src/domain/city.ts'
 import { expect, test, type Page } from './base.ts'
 import { accountState, passedKana, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
@@ -268,7 +269,7 @@ test('rute belajarmu: muat tanpa gulir di 360x640 & 375x660 dengan kota dan Atum
       /JLPT N5.*Fukuoka, Hiroshima/,
       /JLPT N4.*Okayama, Kobe/,
       /JLPT N3.*Osaka, Kyoto, Nagoya/,
-      /Segera hadir.*N2/,
+      N2_RELEASED ? /JLPT N2.*Shizuoka, Yokohama/ : /Segera hadir.*N2/,
     ])
     await expect(next).toBeInViewport({ ratio: 1 })
     const fits = await page.evaluate(() => ({

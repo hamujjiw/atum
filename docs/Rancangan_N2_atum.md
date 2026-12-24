@@ -1,6 +1,6 @@
 # Rancangan N2 96 Paw (Shizuoka, Yokohama, Tokyo, dan Sendai)
 
-Status: **selesai disusun, masih terkunci** (`HIDDEN_CITIES = ['shizuoka', 'yokohama', 'tokyo', 'sendai']` dan `UPCOMING_LEVELS = ['N2']`), menunggu persetujuan eksplisit pemilik sebelum dibuka ke publik di Fase F.
+Status: **selesai disusun, masih terkunci** (saklar `N2_RELEASED` di `src/domain/city.ts`, langkahnya di `docs/Rilis_N2_atum.md`), menunggu persetujuan eksplisit pemilik sebelum dibuka ke publik di Fase F.
 
 ## 1. Struktur Level N2
 

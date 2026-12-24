@@ -1,8 +1,10 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
-import { isUpcomingLevel, UPCOMING_LEVELS } from '../../src/domain/city.ts'
+import { isUpcomingLevel, N2_RELEASED, UPCOMING_LEVELS } from '../../src/domain/city.ts'
 import { resolveCollectionCity } from '../../src/domain/collectionCity.ts'
+
+test.skip(N2_RELEASED, 'N2 sudah dirilis; lihat n2-release.spec.ts')
 
 // N2 disembunyikan sementara (menuju ekspansi 4 kota / 96 Paw), sehingga kembali menjadi slot terkunci
 // "Segera hadir" berisi ajakan Feed Atum (komponen FeedSoon) di Pilih Kota, JLPT, Latsol, dan koleksi.

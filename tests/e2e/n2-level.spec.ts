@@ -1,7 +1,7 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { expectNoHorizontalScroll } from './helpers.ts'
-import { HIDDEN_CITIES } from '../../src/domain/city.ts'
+import { HIDDEN_CITIES, N2_RELEASED } from '../../src/domain/city.ts'
 import type { Item } from '../../src/domain/content.ts'
 import {
   SIMULATIONS,
@@ -21,7 +21,7 @@ const dictionary: Record<string, Item> = Object.fromEntries(
 )
 
 test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kesiapan internal tetap utuh', () => {
-  expect(HIDDEN_CITIES).toEqual(['shizuoka', 'yokohama', 'tokyo', 'sendai'])
+  expect(HIDDEN_CITIES).toEqual(N2_RELEASED ? [] : ['shizuoka', 'yokohama', 'tokyo', 'sendai'])
   expect(SIMULATIONS.N2).toEqual({
     first: 169,
     last: 264,
@@ -29,11 +29,11 @@ test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kes
     badge: 'lulus-simulasi-n2',
     path: 'simulasi-n2',
   })
-  expect(simulationReleased('N2')).toBe(false)
+  expect(simulationReleased('N2')).toBe(N2_RELEASED)
 
   const progress = emptyProgress()
   const pawProg = simulationPawProgress(progress, 'N2')
-  expect(pawProg).toEqual({ done: 0, total: 96, released: false, unlocked: false })
+  expect(pawProg).toEqual({ done: 0, total: 96, released: N2_RELEASED, unlocked: false })
 
   const n2Paws = [
     ...pawsOfCity('shizuoka'),
@@ -74,7 +74,7 @@ test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kes
 
   // Pengguna biasa tidak menghitung kota tersembunyi; mode admin (`includeHidden = true`) memverifikasi data N2 utuh.
   const hidden = levelReadinessOf('N2', progress, srs, dictionary, undefined, false)
-  expect(hidden.pawsTotal).toBe(0)
+  expect(hidden.pawsTotal).toBe(N2_RELEASED ? 96 : 0)
   const full = levelReadinessOf('N2', progress, srs, dictionary, undefined, true)
   expect(full.pawsDone).toBe(96)
   expect(full.pawsTotal).toBe(96)
@@ -87,6 +87,7 @@ test('domain: N2 tersembunyi sementara selama ekspansi 4 kota namun materi & kes
 test('pengguna biasa tidak dapat mengakses rute langsung Simulasi N2, Latsol N2, tiket, atau Paw N2', async ({
   page,
 }) => {
+  test.skip(N2_RELEASED, 'N2 sudah dirilis')
   await page.setViewportSize({ width: 375, height: 660 })
   await seedAccount(page, accountState('new'))
 
@@ -97,7 +98,7 @@ test('pengguna biasa tidak dapat mengakses rute langsung Simulasi N2, Latsol N2,
   await expect(page).toHaveURL(/\/ujian\/jlpt$/)
 
   await page.goto('/ujian/latsol/n2/kosakata')
-  await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+  await expect(page).toHaveURL(/\/ulangan\?bagian=ujian$/)
 
   await page.goto('/tiket/shizuoka')
   await expect(page.getByText('Tes tiket ke Shizuoka', { exact: true })).toHaveCount(0)

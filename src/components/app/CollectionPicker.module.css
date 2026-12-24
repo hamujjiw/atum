@@ -6,7 +6,7 @@
   width: 100%;
 }
 
-/* Deret papan stasiun mini (ekimeihyō): mewarisi karakter papan kota di tab Belajar, ringkas untuk 2 sampai 3 kota. */
+/* Deret papan stasiun mini (ekimeihyō): mewarisi karakter papan kota di tab Belajar, ringkas untuk 2 sampai 4 kota. */
 .signs {
   display: flex;
   flex-wrap: wrap;
@@ -125,6 +125,14 @@
 .sign:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/* Level berisi empat kota (N2): dua baris berisi dua, supaya kota terakhir tidak sendirian di baris bawah. */
+@media (max-width: 1023px) {
+  .sign:first-child:nth-last-child(4),
+  .sign:first-child:nth-last-child(4) ~ .sign {
+    flex-basis: calc(50% - var(--space-2));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

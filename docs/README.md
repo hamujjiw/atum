@@ -68,6 +68,7 @@ Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, acuan y
 
 | Dokumen | Isi |
 | --- | --- |
+| [`Rilis_N2_atum.md`](Rilis_N2_atum.md) | Langkah membuka N2: satu saklar dan pemindahan 96 PDF. |
 | [`Rilis_atum.md`](Rilis_atum.md) | Catatan rilis per calon deploy. |
 | [`Rencana_Mobile_atum.md`](Rencana_Mobile_atum.md) | Rencana dan log pengerjaan aplikasi mobile Capacitor (Android dan iOS). |
 | [`Backup_Supabase.md`](Backup_Supabase.md) | Prosedur ekspor dan pemulihan data Supabase. |

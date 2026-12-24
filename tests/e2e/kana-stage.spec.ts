@@ -1,3 +1,4 @@
+import { N2_RELEASED } from '../../src/domain/city.ts'
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { DONT_KNOW, freshStart, playUntil } from './helpers.ts'
@@ -345,7 +346,7 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
     /JLPT N5.*Fukuoka, Hiroshima/,
     /JLPT N4.*Okayama, Kobe/,
     /JLPT N3.*Osaka, Kyoto, Nagoya/,
-    /Segera hadir.*N2/,
+    N2_RELEASED ? /JLPT N2.*Shizuoka, Yokohama/ : /Segera hadir.*N2/,
   ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)
   await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })
