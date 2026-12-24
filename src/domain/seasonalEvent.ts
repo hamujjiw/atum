@@ -7,7 +7,7 @@ export type EventTaskId = 'sesi' | 'target' | 'ulangan'
 
 export const EVENT_TASKS: readonly EventTaskId[] = ['sesi', 'target', 'ulangan']
 
-export type SeasonalEventId = 'santa-2026' | 'oshogatsu-2027'
+export type SeasonalEventId = 'santa-2026' | 'oshogatsu-2027' | 'setsubun-2027'
 
 /** Skala kostum hadiah event bulanan (4 bulan Langka + 8 bulan Spesial per tahun). */
 export type EventRewardScale = 'spesial' | 'langka'
@@ -45,7 +45,21 @@ export const OSHOGATSU_EVENT: SeasonalEvent = {
   rewardScale: 'langka',
 }
 
-export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [SANTA_EVENT, OSHOGATSU_EVENT]
+export const SETSUBUN_EVENT: SeasonalEvent = {
+  id: 'setsubun-2027',
+  claimPrefix: 'ev:setsubun2027',
+  start: '2027-02-01',
+  end: '2027-02-25',
+  target: 12,
+  rewardSet: 'oni',
+  rewardScale: 'spesial',
+}
+
+export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
+  SANTA_EVENT,
+  OSHOGATSU_EVENT,
+  SETSUBUN_EVENT,
+]
 
 const EVENT_TASK_SET: ReadonlySet<string> = new Set(EVENT_TASKS)
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/

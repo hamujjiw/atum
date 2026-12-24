@@ -2838,6 +2838,10 @@ export const t: Strings = {
       name: 'New Year Snowman',
       line: 'Chubby snowman with a red scarf and a mikan bucket hat.',
     },
+    oni: {
+      name: 'Little Oni',
+      line: 'Has horns and a club, but is scared of beans.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {

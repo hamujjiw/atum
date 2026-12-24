@@ -299,3 +299,52 @@
   line-height: var(--type-caption-leading);
   text-align: center;
 }
+
+.stage:has(.stageScene) {
+  padding: 0;
+}
+
+.stageScene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.sceneArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stageScene > :last-child {
+  position: relative;
+  align-self: flex-end;
+  margin-bottom: -4px;
+}
+
+.phrase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.phraseJp {
+  color: var(--color-text);
+  font-size: var(--jp-md);
+  line-height: 1.7;
+}
+
+.stampArt {
+  width: 74%;
+}

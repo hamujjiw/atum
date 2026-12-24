@@ -4,6 +4,12 @@ import { localeService } from '@/services/local/localeService'
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 
 export interface EventCopy {
+  story?: string
+  /** Nama benda capnya di tema ini; tanpa ini tetap "cap". */
+  unit?: string
+  unitOne?: string
+  /** Tiap potong: tulisan dan furigananya (kosong untuk kana). Ditulis tangan karena bacaannya khas ungkapan ini. */
+  phrase?: { parts: readonly (readonly [string, string])[]; meaning: string }
   kicker: string
   titlePrefix: string
   titleJp: string
@@ -60,6 +66,13 @@ export interface EventCopy {
 }
 
 interface EventThemeCopy {
+  /** Cerita satu atau dua kalimat di panggung, menggantikan deskripsi set. */
+  story?: string
+  /** Nama benda capnya di tema ini; tanpa ini tetap "cap". */
+  unit?: string
+  unitOne?: string
+  /** Tiap potong: tulisan dan furigananya (kosong untuk kana). Ditulis tangan karena bacaannya khas ungkapan ini. */
+  phrase?: { parts: readonly (readonly [string, string])[]; meaning: string }
   titlePrefix: string
   titleJp: string
   until: string
@@ -70,6 +83,16 @@ interface EventThemeCopy {
   returnsNote: string
   wardrobeStripTitle: string
 }
+
+const ONI_PHRASE = [
+  ['鬼', 'おに'],
+  ['は', ''],
+  ['外', 'そと'],
+  ['、', ''],
+  ['福', 'ふく'],
+  ['は', ''],
+  ['内', 'うち'],
+] as const
 
 const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
   'santa-2026': {
@@ -96,6 +119,21 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
       'Set ini balik lagi tiap Tahun Baru. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Tahun Baru',
   },
+  'setsubun-2027': {
+    titlePrefix: 'Event',
+    titleJp: '節分',
+    until: 'Sampai 25 Feb',
+    untilShort: '25 Feb',
+    stageKicker: 'Set Spesial',
+    stampTitle: 'Kumpulin 12 kacang',
+    stampRewardSlot: 'Hadiah set Oni Mungil',
+    returnsNote:
+      'Set ini balik lagi tiap Februari. Yang udah kamu dapat tetap di Lemari selamanya.',
+    wardrobeStripTitle: 'Event Setsubun',
+    story: 'Awal Februari, orang Jepang lempar kacang buat ngusir oni. Yang ini malah minta ikut main.',
+    unit: 'kacang',
+    phrase: { parts: ONI_PHRASE, meaning: 'Oni di luar, rezeki di dalam' },
+  },
 }
 
 const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
@@ -120,6 +158,22 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     stampRewardSlot: 'New Year Snowman set reward',
     returnsNote: 'This set comes back every New Year. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'New Year Event',
+  },
+  'setsubun-2027': {
+    titlePrefix: 'Event',
+    titleJp: '節分',
+    until: 'Until Feb 25',
+    untilShort: 'Feb 25',
+    stageKicker: 'Special set',
+    stampTitle: 'Collect 12 beans',
+    stampRewardSlot: 'Little Oni set reward',
+    returnsNote: 'This set comes back every February. Once you get it, it’s yours to keep.',
+    wardrobeStripTitle: 'Setsubun Event',
+    story:
+      'In early February, people in Japan throw beans to chase oni away. This one just wants to join in.',
+    unit: 'beans',
+    unitOne: 'bean',
+    phrase: { parts: ONI_PHRASE, meaning: 'Oni out, good luck in' },
   },
 }
 
@@ -237,7 +291,28 @@ const EN_BASE = {
 
 export function eventCopy(eventId: SeasonalEventId = 'santa-2026'): EventCopy {
   if (localeService.locale === 'en') {
-    return { ...EN_BASE, ...(EN_THEMES[eventId] ?? EN_THEMES['santa-2026']) }
+    const theme = EN_THEMES[eventId] ?? EN_THEMES['santa-2026']
+    const unit = theme.unit
+    return {
+      ...EN_BASE,
+      ...theme,
+      ...(unit && {
+        pointReward: `+1 ${theme.unitOne ?? unit}`,
+        stampSub: (points: number, target: number) => `${points}/${target} ${unit}, up to 3 a day`,
+        pointsLabel: (points: number, target: number) => `${points} of ${target} ${unit}`,
+      }),
+    }
   }
-  return { ...ID_BASE, ...(ID_THEMES[eventId] ?? ID_THEMES['santa-2026']) }
+  const theme = ID_THEMES[eventId] ?? ID_THEMES['santa-2026']
+  const unit = theme.unit
+  return {
+    ...ID_BASE,
+    ...theme,
+    ...(unit && {
+      pointReward: `+1 ${unit}`,
+      stampSub: (points: number, target: number) =>
+        `${points}/${target} ${unit}, paling banyak 3 sehari`,
+      pointsLabel: (points: number, target: number) => `${points} dari ${target} ${unit}`,
+    }),
+  }
 }
