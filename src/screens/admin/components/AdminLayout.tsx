@@ -112,10 +112,7 @@ export function AdminLayout({
                 end={item.to === '/'}
                 className={({ isActive }) => cx(styles.navTab, isActive && styles.navTabActive)}
               >
-                <span className={cx(styles.tabIcon, TONE_CLASS[item.tone])} aria-hidden="true">
-                  <Icon name={item.icon} size={15} />
-                </span>
-                <span>{item.label}</span>
+                {item.label}
               </NavLink>
             ))}
           </nav>

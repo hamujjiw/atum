@@ -354,8 +354,8 @@
   .top {
     width: 100%;
     max-width: 680px;
-    margin-inline: auto;
-    padding-top: var(--space-4);
+    margin: auto auto 0;
+    padding-block: var(--space-6);
   }
 
   .scene {
@@ -363,6 +363,16 @@
     transform: scale(var(--scene-scale));
     transform-origin: center;
     margin-block: calc(130px * (var(--scene-scale) - 1));
+  }
+
+  /* Adegan huruf lebih pendek dari adegan lain: kotaknya ikut pendek supaya tidak ada rongga di atas judul. */
+  .scene:has(> .tiles) {
+    min-height: 180px;
+    margin-block: calc(90px * (var(--scene-scale) - 1));
+  }
+
+  .buddy {
+    --buddy-size: 230px;
   }
 
   .text {
@@ -411,10 +421,9 @@
     margin-block: 0;
   }
 
-  /* Isi dan tombol utama satu blok di tengah layar. */
+  /* Bar atas, isi, dan tombol utama satu blok di tengah layar. */
   .screen > :not(.top):not(.foot) {
     flex: 0 0 auto;
-    margin-top: auto;
   }
 
   .screen > .foot {
@@ -602,4 +611,10 @@
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
   text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .creatorTop {
+    max-width: 880px;
+  }
 }
