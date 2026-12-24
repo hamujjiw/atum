@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { WordRuby } from '@/components/ui/KanjiRuby'
 import { furiganaParts, hasKanji, type Gloss } from '@/domain/hints'
+import { wordSound } from '@/domain/itemSound'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import {
   readingLetters,
@@ -310,7 +311,8 @@ export function HintText({
               onClick={() => {
                 setShift(0)
                 if (!isOpen && aidAudio && autoAudio) {
-                  audioService.play(gloss.kana ?? word.segment.text)
+                  const sound = wordSound(word.segment.text, gloss.kana)
+                  audioService.play(sound.text, sound)
                 }
                 setOpen(isOpen ? null : index)
               }}
