@@ -57,6 +57,11 @@ export interface EventCopy {
   taskShort: Record<EventTaskId, string>
   taskFull: Record<EventTaskId, string>
   taskKanaReviewFull: string
+  /** Bonus Pass dan Maneki: mengejar kostum event yang kelewat. */
+  missedTitle: string
+  missedNow: string
+  missedLater: string
+  missedPick: (name: string, points: number, target: number) => string
   wardrobeTab: string
   wardrobeStripTitle: string
   wardrobeStripAction: string
@@ -307,6 +312,11 @@ const ID_BASE = {
     ulangan: 'Ulang 5 item yang udah siap',
   },
   taskKanaReviewFull: 'Latihan Kana 5 soal tanpa salah',
+  missedTitle: 'Kostum yang kelewat',
+  missedNow: 'Cap dari misi hari ini masuk ke sini.',
+  missedLater: 'Kebuka kalau kartu bulan ini penuh.',
+  missedPick: (name: string, points: number, target: number) =>
+    `Kejar ${name}, ${points} dari ${target} cap`,
   wardrobeTab: 'Event',
   wardrobeStripAction: 'Misi',
   wardrobeStripEmpty: 'Belum ada event aktif',
@@ -369,6 +379,11 @@ const EN_BASE = {
     ulangan: 'Review 5 ready items',
   },
   taskKanaReviewFull: 'Practice 5 Kana with no mistakes',
+  missedTitle: 'Costumes you missed',
+  missedNow: 'Today’s mission stamps go here.',
+  missedLater: 'Opens once this month’s card is full.',
+  missedPick: (name: string, points: number, target: number) =>
+    `Go for ${name}, ${points} of ${target} stamps`,
   wardrobeTab: 'Event',
   wardrobeStripAction: 'Missions',
   wardrobeStripEmpty: 'No active event',

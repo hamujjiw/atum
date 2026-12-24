@@ -22,7 +22,12 @@ import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
-import { awardEventTasks, recordDailyTasks, type EventTaskId } from '@/domain/seasonalEvent'
+import {
+  awardCatchUp,
+  awardEventTasks,
+  recordDailyTasks,
+  type EventTaskId,
+} from '@/domain/seasonalEvent'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import { MATCH_PAIRS } from '@/domain/matchPairs'
 import {
@@ -36,7 +41,7 @@ import {
 import { cpm, letterKey, READ_MAX_MS } from '@/domain/letters'
 import { storyKey } from '@/domain/story'
 import { FIRST_UNIT, ticketId } from '@/domain/city'
-import { accessFor, dailyCapOf } from '@/domain/access'
+import { accessFor, activePlan, dailyCapOf } from '@/domain/access'
 import { localDate } from '@/domain/dates'
 import {
   awardKoban,
@@ -65,6 +70,7 @@ import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
 import { activeSrs } from '@/domain/taught'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
 import { accessStore } from '../accessStore'
+import { catchUpChoice } from '../catchUpChoice'
 import { eventSwitch } from '../eventSwitch'
 import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
@@ -236,13 +242,13 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   const eventTasks: EventTaskId[] = [...(activity.eventTasks ?? [])]
   if (reachedNow) eventTasks.push('target')
   const withDaily = recordDailyTasks(withKana, eventTasks, today)
-  const eventAward = awardEventTasks(
-    withDaily,
-    eventTasks,
-    today,
-    now,
-    eventSwitch.pausedFor(state.auth),
-  )
+  const paused = eventSwitch.pausedFor(state.auth)
+  const monthly = awardEventTasks(withDaily, eventTasks, today, now, paused)
+  const catchUp =
+    !paused && activePlan(accessFor(accessStore.get(), state.auth), now)
+      ? awardCatchUp(withDaily, monthly.closet, eventTasks, today, now, catchUpChoice.get())
+      : null
+  const eventAward = catchUp ?? monthly
   const nextCloset = eventAward.closet
 
   const nextState: AppState = {

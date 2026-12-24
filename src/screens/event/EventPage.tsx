@@ -20,10 +20,12 @@ import { useDailyCap } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
 import { useEventPaused } from '@/hooks/useEventPaused'
 import { useEventSheet } from '@/hooks/useEventSheet'
+import { useMissedEvents } from '@/hooks/useMissedEvents'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { t } from '@/strings'
+import { MissedSets } from './MissedSets'
 import styles from './EventPage.module.css'
 
 function PawStampGlyph() {
@@ -77,6 +79,7 @@ export function EventPage() {
   const progress = eventCtx?.progress ?? eventProgress(closet, today, paused)
   const copy = eventCopy(progress?.event)
   const markSeen = eventCtx?.markSeen
+  const { missed, chased, choose } = useMissedEvents(today)
 
   const pawOpen = kanaPassed(state.progress.kana)
   const learnPath = pawOpen ? '/belajar' : '/kana'
@@ -299,6 +302,14 @@ export function EventPage() {
               ))}
           </section>
 
+          <MissedSets
+            missed={missed}
+            chased={chased}
+            waiting={!progress.unlocked}
+            copy={copy}
+            onChoose={choose}
+          />
+
           <p className={styles.footnote}>
             {forKoban ? copy.kobanNote(EVENT_REPEAT_KOBAN) : copy.returnsNote}
           </p>
@@ -361,7 +372,7 @@ export function EventPage() {
                     <span className="sr-only">, {done ? copy.statusDone : copy.statusTodo}</span>
                   </span>
                   <span className={cx(styles.reward, done && styles.rewardDone)}>
-                    {done ? copy.dailyRewardDone : copy.dailyRewardTodo}
+                    {done ? copy.dailyRewardDone : chased ? copy.pointReward : copy.dailyRewardTodo}
                   </span>
                   {!done && (
                     <button
@@ -378,6 +389,8 @@ export function EventPage() {
             })}
           </ul>
         </section>
+
+        <MissedSets missed={missed} chased={chased} waiting={false} copy={copy} onChoose={choose} />
 
         <p className={styles.footnote}>{copy.dailyFootnote}</p>
       </main>

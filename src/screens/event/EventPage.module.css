@@ -290,6 +290,48 @@
   background: var(--color-primary-soft);
 }
 
+.missedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.missedTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-1);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-cell);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.missedOn {
+  border-color: var(--color-primary);
+  background: var(--color-primary-faint);
+}
+
+.missedName {
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.missedCount {
+  margin-top: auto;
+  color: var(--color-done-text);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--type-label-leading);
+  font-variant-numeric: tabular-nums;
+}
+
 .footnote {
   margin: 0;
   padding: 0 var(--space-2);

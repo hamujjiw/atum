@@ -7,6 +7,7 @@ import {
   EVENT_REPEAT_KOBAN,
   EVENT_TASKS,
   eventOf,
+  isEventActive,
   isEventRewardSet,
   type EventTaskId,
   type SeasonalEvent,
@@ -74,6 +75,48 @@ export function eventTodayTasks(
     target: Boolean(claims?.[eventClaimKey(event, 'target', today)]),
     ulangan: Boolean(claims?.[eventClaimKey(event, 'ulangan', today)]),
   }
+}
+
+/** Awalan cap susulan sebuah tema. Tidak memakai tahun, supaya kartunya berlanjut sampai penuh. */
+const catchUpPrefix = (event: SeasonalEvent) => `kejar:${event.theme}:`
+
+/** Cap kostum yang kelewat: cap saat eventnya terakhir jalan ditambah cap susulan. */
+export function catchUpPoints(closet: Closet, event: SeasonalEvent): number {
+  const prefix = catchUpPrefix(event)
+  const late = Object.keys(closet.claims).filter((key) => {
+    const [task = '', date = ''] = key.startsWith(prefix) ? key.slice(prefix.length).split(':') : []
+    return EVENT_TASK_SET.has(task) && DATE_RE.test(date)
+  }).length
+  return Math.min(eventPoints(closet, event) + late, event.target)
+}
+
+export interface MissedEvent {
+  event: SeasonalEvent
+  points: number
+}
+
+/** Event yang sudah lewat dan kostumnya belum dimiliki, yang terbaru di depan. */
+export function missedEvents(closet: Closet | undefined, today: string): MissedEvent[] {
+  if (!closet) return []
+  const year = Number(today.slice(0, 4))
+  return EVENT_PLANS.flatMap((plan) => {
+    if (closet.owned[plan.rewardSet]) return []
+    const runs = [eventOf(plan.theme, year), eventOf(plan.theme, year - 1)]
+    if (runs[0] && isEventActive(runs[0], today)) return []
+    const event = runs.find((run) => run && run.end < today)
+    return event ? [{ event, points: catchUpPoints(closet, event) }] : []
+  }).sort((a, b) => (a.event.end < b.event.end ? 1 : -1))
+}
+
+/** Kostum yang sedang dikejar: pilihan pengguna, atau yang capnya paling banyak, lalu yang terbaru. */
+export function chasedEvent(missed: readonly MissedEvent[], choice: string): MissedEvent | null {
+  return (
+    missed.find(({ event }) => event.theme === choice) ??
+    missed.reduce<MissedEvent | null>(
+      (best, entry) => (!best || entry.points > best.points ? entry : best),
+      null,
+    )
+  )
 }
 
 /** Kostumnya sudah dimiliki sejak sebelum event ini mulai, jadi hadiah tahun ini koban. */
@@ -152,6 +195,9 @@ export function grantEarnedEventSets(closet: Closet, now: number): Closet {
   }
   let next = closet
   for (const event of events.values()) next = grantReward(next, event, now).closet
+  if (Object.keys(closet.claims).some((key) => key.startsWith('kejar:')))
+    for (const { event, points } of missedEvents(next, localDate(now)))
+      if (points >= event.target) next = grantAchievement(next, [event.rewardSet], now)
   return next
 }
 
@@ -202,6 +248,42 @@ export function awardEventTasks(
     target: event.target,
     unlockedSet: reward.unlockedSet,
     koban: reward.koban,
+  }
+}
+
+/**
+ * Bonus Pass dan Maneki: cap masuk ke kostum yang kelewat setelah kartu bulan ini penuh atau saat tidak ada event.
+ * Satu tugas sehari tetap satu cap, jadi `before` (lemari sebelum misi ini dicatat) menentukan mana yang masih baru.
+ */
+export function awardCatchUp(
+  before: Closet,
+  closet: Closet,
+  tasks: readonly EventTaskId[],
+  today: string,
+  now: number,
+  choice: string,
+): EventAwardResult | null {
+  const current = eventProgress(before, today)
+  if (current && !current.unlocked) return null
+  const chased = chasedEvent(missedEvents(closet, today), choice)
+  if (!chased) return null
+  const { event } = chased
+  const claims = { ...closet.claims }
+  for (const task of tasks)
+    if (!current || !before.claims[eventClaimKey(current.event, task, today)])
+      claims[`${catchUpPrefix(event)}${task}:${today}`] = 1
+  const withClaims = { ...closet, claims }
+  const points = catchUpPoints(withClaims, event)
+  if (points === chased.points) return null
+  const done = points >= event.target
+  return {
+    closet: done ? grantAchievement(withClaims, [event.rewardSet], now) : withClaims,
+    eventId: event.id,
+    gained: points - chased.points,
+    points,
+    target: event.target,
+    unlockedSet: done ? event.rewardSet : null,
+    koban: 0,
   }
 }
 

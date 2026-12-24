@@ -26,7 +26,9 @@ import {
   grantEarnedEventSets,
   isEventRewardSet,
   isSetVisible,
+  missedEvents,
   visibleEventSets,
+  awardCatchUp,
 } from '../../src/domain/seasonalEvent'
 import { mergeAccountState } from '../../src/domain/syncMerge'
 import { kanaProgress } from '../../src/domain/kanaGate'
@@ -1008,4 +1010,60 @@ test.describe('event bulanan: alur progressService dan Lemari', () => {
       true,
     )
   })
+})
+
+test('bonus Pass: cap mengejar kostum yang kelewat, satu cap per tugas per hari', () => {
+  const start = emptyCloset(CLOSET_VERSION)
+  const at = (date: string) => Date.parse(`${date}T12:00:00`)
+
+  // Yang kelewat: terbaru di depan, tanpa bulan yang sedang jalan dan tanpa kostum yang sudah dimiliki.
+  expect(missedEvents(start, '2026-12-25')).toEqual([])
+  expect(missedEvents(start, '2027-03-10').map(({ event }) => event.id)).toEqual([
+    'setsubun-2027',
+    'oshogatsu-2027',
+    'santa-2026',
+  ])
+  expect(missedEvents(start, '2028-01-10').map(({ event }) => event.id)[0]).toBe('santa-2027')
+
+  // Kartu bulan ini belum penuh: cap tidak ke mana-mana selain ke kartu itu.
+  expect(awardCatchUp(start, start, ['sesi'], '2027-03-10', at('2027-03-10'), '')).toBeNull()
+
+  // Cap lama ikut dihitung, pilihan pengguna didahulukan, dan tugas yang sama tidak dobel.
+  const half = {
+    ...start,
+    claims: Object.fromEntries(
+      ['01', '02', '03'].flatMap((day) =>
+        ['sesi', 'target', 'ulangan'].map((task) => [`ev:setsubun2027:${task}:2027-02-${day}`, 1]),
+      ),
+    ) as Record<string, 1>,
+  }
+  const day = '2027-03-28'
+  const first = awardCatchUp(half, half, ['sesi'], day, at(day), '')!
+  expect(first).toMatchObject({ eventId: 'setsubun-2027', gained: 1, points: 10, target: 12 })
+  expect(awardCatchUp(first.closet, first.closet, ['sesi'], day, at(day), '')).toBeNull()
+  expect(awardCatchUp(half, half, ['sesi'], day, at(day), 'santa')?.eventId).toBe('santa-2026')
+  const full = awardCatchUp(first.closet, first.closet, ['target', 'ulangan'], day, at(day), '')!
+  expect(full).toMatchObject({ points: 12, unlockedSet: 'oni' })
+  expect(full.closet.owned.oni).toBeTruthy()
+
+  // Dua perangkat yang masing-masing belum penuh: kostumnya terbuka setelah digabung.
+  const merged = grantEarnedEventSets({ ...half, claims: full.closet.claims }, at(day))
+  expect(merged.owned.oni).toBeTruthy()
+
+  // Hari kartu bulan ini penuh: tugas yang capnya sudah masuk ke sana tidak dihitung lagi.
+  const marchDay = '2027-03-10'
+  const march = {
+    ...start,
+    claims: Object.fromEntries(
+      ['07', '08', '09', '10'].flatMap((date) =>
+        ['sesi', 'target', 'ulangan'].map((task) => [
+          `ev:hinamatsuri2027:${task}:2027-03-${date}`,
+          1,
+        ]),
+      ),
+    ) as Record<string, 1>,
+  }
+  expect(awardCatchUp(march, march, ['sesi'], marchDay, at(marchDay), '')).toBeNull()
+  const next = '2027-03-11'
+  expect(awardCatchUp(march, march, ['sesi'], next, at(next), '')).toMatchObject({ gained: 1 })
 })
