@@ -101,6 +101,7 @@ tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/
 
 ## Cara kerja
 
+- Keputusan pemilik dicatat di `docs/Keputusan_atum.md` di hari yang sama, termasuk yang belum ada kodenya. Angka uang tidak ditulis di repo karena repo ini publik.
 - Ikuti urutan PRD Bagian 15. Setelah setiap langkah: commit, beri ringkasan singkat dan cara mencobanya, lalu tunggu persetujuan sebelum lanjut.
 - `BottomSheet` dan `Modal` memakai elemen `<dialog>` bawaan lewat `useModalDialog`: fokus dan tombol Esc ditangani browser, animasi keluar lewat atribut `data-closing`.
 
