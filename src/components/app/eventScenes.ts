@@ -1,7 +1,6 @@
 /**
- * Panggung halaman event: satu pemandangan per bulan, digambar kode dengan garis tepi cokelat tipis dan warna rata
- * seperti latar musim. Warnanya bagian dari gambar (seperti `setArtData.ts`), bukan warna antarmuka. Kanvas 560 x 250;
- * di HP hanya x 108 sampai 452 yang tampil, jadi benda penting harus ada di dalamnya.
+ * Tempat di komik pembuka event, digambar kode dengan garis tepi cokelat tipis dan warna rata seperti latar musim.
+ * Warnanya bagian dari gambar (seperti `setArtData.ts`), bukan warna antarmuka. Kanvas 560 x 250.
  */
 const LINE = '#5d4550'
 const EDGE = `stroke="${LINE}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`
@@ -127,9 +126,3 @@ const oshogatsu = () =>
     .join('')}`
 
 export const EVENT_SCENES: Partial<Record<string, () => string>> = { oshogatsu, setsubun }
-
-/** Isi kotak cap yang sudah terkumpul, satu benda per tema. Kanvas 32 x 32. */
-export const EVENT_STAMPS: Partial<Record<string, string>> = {
-  oshogatsu: `<ellipse cx="16" cy="18" rx="11" ry="9.6" fill="#ffa53c" stroke="${LINE}" stroke-width="2"/><path d="M9.6 14.6Q11 11.8 14 11.2" fill="none" stroke="#ffdca6" stroke-width="2.2" stroke-linecap="round"/><path d="M16 9.4Q17.6 3.4 24 4.2Q23 9.6 16 9.4Z" fill="#7fae95" stroke="${LINE}" stroke-width="1.8" stroke-linejoin="round"/>`,
-  setsubun: `<ellipse cx="16" cy="16.5" rx="12" ry="9.8" transform="rotate(-18 16 16.5)" fill="#f6d596" stroke="${LINE}" stroke-width="2"/><path d="M10 18.6Q16 22.6 21.6 16.4" fill="none" stroke="#b27a35" stroke-width="2" stroke-linecap="round"/><path d="M9.5 12.8Q12 9.8 15.6 9.4" fill="none" stroke="#fff6dc" stroke-width="2.2" stroke-linecap="round"/>`,
-}

@@ -2873,7 +2873,7 @@ export const t = {
     },
     oni: {
       name: 'Oni Mungil',
-      line: 'Bertanduk dan bertaring, tapi paling takut sama kacang.',
+      line: 'Mukanya galak, tapi takut kacang.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 

@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { eventCopy } from '@/components/app/eventCopy'
-import { EVENT_SCENES, EVENT_STAMPS } from '@/components/app/eventScenes'
 import { EVENT_STORIES } from '@/components/app/eventStories'
 import { EventStory } from '@/components/app/EventStory'
 import page from '@/components/app/Page.module.css'
-import { Button, Cat, Icon, IconButton, Jp } from '@/components/ui'
+import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
 import { emptyCloset, kobanToday, CLOSET_VERSION } from '@/domain/closet'
 import { localDate } from '@/domain/dates'
@@ -110,9 +109,6 @@ export function EventPage() {
 
   if (progress) {
     const setId = progress.event.rewardSet
-    const theme = progress.event.id.replace(/-\d+$/, '')
-    const scene = EVENT_SCENES[theme]?.()
-    const stampArt = EVENT_STAMPS[theme]
     const isWearing = closet.wear === setId
     const progressText = progress.unlocked
       ? copy.pointsUnlocked(progress.points, progress.target)
@@ -139,26 +135,21 @@ export function EventPage() {
           <h1 className={page.topTitle}>
             {copy.titlePrefix} <span lang="ja">{copy.titleJp}</span>
           </h1>
-          <span aria-hidden="true" />
+          {story && copy.comic ? (
+            <IconButton icon="book" label={copy.comicAgain} onClick={() => setReading(true)} />
+          ) : (
+            <span aria-hidden="true" />
+          )}
         </header>
 
         <main className={styles.body}>
           <section className={styles.stage}>
-            <div className={scene ? styles.stageScene : styles.stageHalo}>
-              {scene && (
-                <svg
-                  className={styles.sceneArt}
-                  viewBox="0 0 560 250"
-                  preserveAspectRatio="xMidYMax slice"
-                  aria-hidden="true"
-                  dangerouslySetInnerHTML={{ __html: scene }}
-                />
-              )}
+            <div className={styles.stageHalo}>
               <Cat
                 wear={setId}
                 mood="happy"
                 expression="starry"
-                size={scene ? 208 : 156}
+                size={156}
                 interactive
                 label={t.sets[setId].name}
               />
@@ -172,44 +163,9 @@ export function EventPage() {
                 <span className={styles.kicker}>{copy.stageKicker}</span>
               </span>
               <h2 className={styles.setName}>
-                {t.sets[setId].name}
-                {!scene && (
-                  <>
-                    {' '}
-                    (<span lang="ja">{copy.titleJp}</span>)
-                  </>
-                )}
+                {t.sets[setId].name} (<span lang="ja">{copy.titleJp}</span>)
               </h2>
-              <p className={styles.setLine}>{copy.story ?? t.sets[setId].line}</p>
-              {story && copy.comic && (
-                <button
-                  type="button"
-                  className={styles.actionLink}
-                  onClick={() => setReading(true)}
-                >
-                  {copy.comicAgain}
-                  <Icon name="chevronRight" size={14} />
-                </button>
-              )}
-              {copy.phrase && (
-                <div className={styles.phrase}>
-                  <Jp className={styles.phraseJp}>
-                    <>
-                      {copy.phrase.parts.map(([text, reading], i) =>
-                        reading ? (
-                          <ruby key={i}>
-                            {text}
-                            <rt>{reading}</rt>
-                          </ruby>
-                        ) : (
-                          text
-                        ),
-                      )}
-                    </>
-                  </Jp>
-                  <span>{copy.phrase.meaning}</span>
-                </div>
-              )}
+              <p className={styles.setLine}>{t.sets[setId].line}</p>
             </div>
           </section>
 
@@ -301,13 +257,6 @@ export function EventPage() {
                     {stamped ? (
                       isFinal ? (
                         <Icon name="star" size={18} />
-                      ) : stampArt ? (
-                        <svg
-                          className={styles.stampArt}
-                          viewBox="0 0 32 32"
-                          aria-hidden="true"
-                          dangerouslySetInnerHTML={{ __html: stampArt }}
-                        />
                       ) : (
                         <PawStampGlyph />
                       )

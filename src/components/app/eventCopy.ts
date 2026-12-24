@@ -4,17 +4,11 @@ import { localeService } from '@/services/local/localeService'
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 
 export interface EventCopy {
-  story?: string
   /** Kalimat komik pembuka, satu per panel (gambarnya di `eventStories.ts`). */
   comic?: readonly string[]
   comicNext: string
   comicDone: string
   comicAgain: string
-  /** Nama benda capnya di tema ini; tanpa ini tetap "cap". */
-  unit?: string
-  unitOne?: string
-  /** Tiap potong: tulisan dan furigananya (kosong untuk kana). Ditulis tangan karena bacaannya khas ungkapan ini. */
-  phrase?: { parts: readonly (readonly [string, string])[]; meaning: string }
   kicker: string
   titlePrefix: string
   titleJp: string
@@ -71,14 +65,7 @@ export interface EventCopy {
 }
 
 interface EventThemeCopy {
-  /** Cerita satu atau dua kalimat di panggung, menggantikan deskripsi set. */
-  story?: string
   comic?: readonly string[]
-  /** Nama benda capnya di tema ini; tanpa ini tetap "cap". */
-  unit?: string
-  unitOne?: string
-  /** Tiap potong: tulisan dan furigananya (kosong untuk kana). Ditulis tangan karena bacaannya khas ungkapan ini. */
-  phrase?: { parts: readonly (readonly [string, string])[]; meaning: string }
   titlePrefix: string
   titleJp: string
   until: string
@@ -89,21 +76,6 @@ interface EventThemeCopy {
   returnsNote: string
   wardrobeStripTitle: string
 }
-
-const OSHOGATSU_PHRASE = [
-  ['明', 'あ'],
-  ['けましておめでとう', ''],
-] as const
-
-const ONI_PHRASE = [
-  ['鬼', 'おに'],
-  ['は', ''],
-  ['外', 'そと'],
-  ['、', ''],
-  ['福', 'ふく'],
-  ['は', ''],
-  ['内', 'うち'],
-] as const
 
 const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
   'santa-2026': {
@@ -124,20 +96,17 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     until: 'Sampai 25 Jan',
     untilShort: '25 Jan',
     stageKicker: 'Set Langka',
-    stampTitle: 'Kumpulin 12 jeruk',
+    stampTitle: 'Kartu cap Tahun Baru',
     stampRewardSlot: 'Hadiah set Boneka Salju',
     returnsNote:
       'Set ini balik lagi tiap Tahun Baru. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Tahun Baru',
-    story: 'Boneka saljunya mencair, jadi sekarang kucingmu yang jaga topi dan syalnya.',
     comic: [
-      'Pagi tahun baru, halaman penuh salju.',
-      'Kucingmu bikin boneka salju.',
-      'Besoknya, bonekanya mencair.',
-      'Topinya dipakai, biar nggak pisah lagi.',
+      'Tahun baru, salju di mana-mana!',
+      'Kucingmu bikin teman dari salju.',
+      'Besoknya, tinggal topi sama syalnya.',
+      'Ya udah, kucingmu aja yang jadi bonekanya.',
     ],
-    unit: 'jeruk',
-    phrase: { parts: OSHOGATSU_PHRASE, meaning: 'Selamat tahun baru' },
   },
   'setsubun-2027': {
     titlePrefix: 'Event',
@@ -145,20 +114,17 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     until: 'Sampai 25 Feb',
     untilShort: '25 Feb',
     stageKicker: 'Set Spesial',
-    stampTitle: 'Kumpulin 12 kacang',
+    stampTitle: 'Kartu cap Setsubun',
     stampRewardSlot: 'Hadiah set Oni Mungil',
     returnsNote:
       'Set ini balik lagi tiap Februari. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Setsubun',
-    story: 'Bertaring dan bertanduk, tapi panik gara-gara satu kacang nyangkut di kepalanya.',
     comic: [
-      'Malam Setsubun, oni diusir pakai kacang.',
-      'Oni kecil takut, terus ngumpet.',
-      'Kucingmu malah ngajak main.',
-      'Oni senang, kucingmu dikasih hoodie kembar.',
+      'Tiap Setsubun, oni pasti dilempari kacang.',
+      'Padahal oni yang satu ini penakut.',
+      'Kucingmu malah ngajak dia main.',
+      'Sejak hari itu, mereka jadi kembaran.',
     ],
-    unit: 'kacang',
-    phrase: { parts: ONI_PHRASE, meaning: 'Oni di luar, rezeki di dalam' },
   },
 }
 
@@ -180,19 +146,16 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     until: 'Until Jan 25',
     untilShort: 'Jan 25',
     stageKicker: 'Rare set',
-    stampTitle: 'Collect 12 mikan',
+    stampTitle: 'New Year stamp card',
     stampRewardSlot: 'New Year Snowman set reward',
     returnsNote: 'This set comes back every New Year. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'New Year Event',
-    story: 'The snowman melted, so your cat looks after its hat and scarf now.',
     comic: [
-      'New Year morning, snow everywhere.',
-      'Your cat builds a snowman.',
-      'The next day, it melts.',
-      'Your cat wears the hat to keep it close.',
+      'New Year, and snow everywhere!',
+      'Your cat makes a friend out of snow.',
+      'By morning, just a hat and scarf.',
+      'Fine, your cat will be the snowman.',
     ],
-    unit: 'mikan',
-    phrase: { parts: OSHOGATSU_PHRASE, meaning: 'Happy New Year' },
   },
   'setsubun-2027': {
     titlePrefix: 'Event',
@@ -200,20 +163,16 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     until: 'Until Feb 25',
     untilShort: 'Feb 25',
     stageKicker: 'Special set',
-    stampTitle: 'Collect 12 beans',
+    stampTitle: 'Setsubun stamp card',
     stampRewardSlot: 'Little Oni set reward',
     returnsNote: 'This set comes back every February. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'Setsubun Event',
-    story: 'Fangs, horns, and total panic over one bean stuck on its head.',
     comic: [
-      'On Setsubun, beans chase oni away.',
-      'A little oni gets scared and hides.',
-      'Your cat asks to play instead.',
-      'The oni gives your cat a lookalike hoodie.',
+      'Every Setsubun, oni get pelted with beans.',
+      'But this oni is a total scaredy-cat.',
+      'So your cat asks it to play.',
+      'They’ve been twins ever since.',
     ],
-    unit: 'beans',
-    unitOne: 'bean',
-    phrase: { parts: ONI_PHRASE, meaning: 'Oni out, good luck in' },
   },
 }
 
@@ -337,28 +296,7 @@ const EN_BASE = {
 
 export function eventCopy(eventId: SeasonalEventId = 'santa-2026'): EventCopy {
   if (localeService.locale === 'en') {
-    const theme = EN_THEMES[eventId] ?? EN_THEMES['santa-2026']
-    const unit = theme.unit
-    return {
-      ...EN_BASE,
-      ...theme,
-      ...(unit && {
-        pointReward: `+1 ${theme.unitOne ?? unit}`,
-        stampSub: (points: number, target: number) => `${points}/${target} ${unit}, up to 3 a day`,
-        pointsLabel: (points: number, target: number) => `${points} of ${target} ${unit}`,
-      }),
-    }
+    return { ...EN_BASE, ...(EN_THEMES[eventId] ?? EN_THEMES['santa-2026']) }
   }
-  const theme = ID_THEMES[eventId] ?? ID_THEMES['santa-2026']
-  const unit = theme.unit
-  return {
-    ...ID_BASE,
-    ...theme,
-    ...(unit && {
-      pointReward: `+1 ${unit}`,
-      stampSub: (points: number, target: number) =>
-        `${points}/${target} ${unit}, paling banyak 3 sehari`,
-      pointsLabel: (points: number, target: number) => `${points} dari ${target} ${unit}`,
-    }),
-  }
+  return { ...ID_BASE, ...(ID_THEMES[eventId] ?? ID_THEMES['santa-2026']) }
 }
