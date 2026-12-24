@@ -2385,7 +2385,7 @@ test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak',
   expect(wordConfusableAvailable(shortProgress, shortPair)).toBe(false)
 })
 
-test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat lvl > 0', async () => {
+test('kanji mirip dan kilat kanji: kelompok pilot dan syarat lvl > 0', async () => {
   const { KANJI_GROUPS } = await import('../../src/domain/confusable.ts')
   const {
     kanjiOrder,
@@ -2411,39 +2411,24 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   }
 
   // Kelompok dengan kurang dari 3 kanji tersedia tidak ikut, supaya soalnya selalu tiga pilihan.
-  const singleAvailable = new Set(['kanji:人', 'kanji:大', 'kanji:名'])
-  expect(confusableKanjiGroups(dictionary, singleAvailable)).toEqual([])
-  expect(kanjiConfusableAvailable(dictionary, singleAvailable)).toBe(false)
-  expect(planKanjiConfusableSession({}, dictionary, singleAvailable).questions).toEqual([])
+  const srsOf = (ids: Iterable<string>, lvl = 1) =>
+    Object.fromEntries([...ids].map((id) => [id, { lvl, due: 0, ok: lvl, ng: 0, last: 1 }]))
+  const single = ['kanji:人', 'kanji:大', 'kanji:名']
+  expect(confusableKanjiGroups(dictionary, new Set(single))).toEqual([])
+  expect(kanjiConfusableAvailable(dictionary, srsOf(single))).toBe(false)
+  expect(planKanjiConfusableSession(srsOf(single), dictionary).questions).toEqual([])
 
-  // Kobe sudah rilis: kanji Kobe terbuka untuk pengguna biasa sama seperti untuk admin.
-  const kobeOnly = ordered.filter(
-    (item) => item.paw !== undefined && item.paw > 60 && item.paw <= 168,
-  )
-  const kobeCourse = { stages: [] } as unknown as Course
-  const kobeAvailable = availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], false)
-  expect([...kobeAvailable]).toEqual([
-    ...availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], true),
-  ])
-  expect(kanjiConfusableAvailable(dictionary, kobeAvailable)).toBe(
-    kanjiConfusableAvailable(
-      dictionary,
-      availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], true),
-    ),
-  )
+  // Akun baru belum punya kanji, jadi latihannya terkunci.
+  expect(kanjiConfusableAvailable(dictionary, {})).toBe(false)
+  expect(planKanjiConfusableSession({}, dictionary).questions).toEqual([])
 
-  // Hanya 人入八 yang lengkap tersedia (大犬 tanpa 天 tidak ikut): setiap soal L04 menampilkan bacaan+arti dan dua
+  // Hanya 人入八 yang lengkap dipelajari (大犬 tanpa 天 tidak ikut): setiap soal L04 menampilkan bacaan+arti dan dua
   // pengecoh dari kelompok yang sama.
-  const available = new Set([
-    'kanji:人',
-    'kanji:入',
-    'kanji:八',
-    'kanji:大',
-    'kanji:犬',
-    'kanji:名',
-  ])
-  expect(kanjiConfusableAvailable(dictionary, available)).toBe(true)
-  const plan = planKanjiConfusableSession({}, dictionary, available)
+  const some = srsOf(['kanji:人', 'kanji:入', 'kanji:八', 'kanji:大', 'kanji:犬', 'kanji:名'])
+  expect(kanjiConfusableAvailable(dictionary, some)).toBe(true)
+  // Kanji yang pernah dilihat tetapi belum dipelajari (lvl 0) belum ikut.
+  expect(kanjiConfusableAvailable(dictionary, { ...some, ...srsOf(['kanji:八'], 0) })).toBe(false)
+  const plan = planKanjiConfusableSession(some, dictionary)
   expect(plan.questions.length).toBe(3)
   for (const q of plan.questions) {
     expect(q.type).toBe('L04')
@@ -2481,6 +2466,43 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   expect(deck.length).toBeGreaterThanOrEqual(40)
   expect(deck.some((q) => q.type === 'L03' && q.bare === true)).toBe(true)
   expect(deck.some((q) => q.type === 'L04' && q.reading === true)).toBe(true)
+})
+
+test('latihan kanji (mirip, biasa, kilat) hanya memakai kanji yang sudah dipelajari di tiap tahap', async () => {
+  const { kanjiOrder, planKanjiConfusableSession, planKanjiSession, buildKanjiFlashDeck } =
+    await import('../../src/domain/kanjiSession.ts')
+  const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
+  const { readFileSync } = await import('node:fs')
+  const signs = JSON.parse(readFileSync('content/signs.json', 'utf8')).signs as CitySign[]
+  const glyphs = (text: string) => [...text].filter((char) => /[\u4e00-\u9fff]/.test(char))
+  for (const lastPaw of [2, 3, 6, 12, 24, 48, 96]) {
+    const learned = kanjiOrder(dictionary).filter((item) => (item.paw ?? 999) <= lastPaw)
+    const known = new Set(learned.map((item) => item.jp))
+    const srs = Object.fromEntries(
+      learned.map((item) => [item.id, { lvl: 1, due: 0, ok: 1, ng: 0, last: 1 }]),
+    )
+    for (let round = 0; round < 6; round += 1) {
+      const questions = [
+        ...planKanjiConfusableSession(srs, dictionary).questions,
+        ...planKanjiSession('practice', srs, dictionary, signs).questions,
+        ...buildKanjiFlashDeck(dictionary, srs),
+      ]
+      for (const question of questions) {
+        const shown = [
+          'prompt' in question && question.prompt && 'jp' in question.prompt
+            ? (question.prompt.jp ?? '')
+            : '',
+          ...('choices' in question ? question.choices : []),
+          ...('tokens' in question ? question.tokens : []),
+          ...('pairs' in question ? question.pairs.flat() : []),
+        ].join('')
+        expect(
+          glyphs(shown).filter((char) => !known.has(char)),
+          `Paw ${lastPaw}: ${shown}`,
+        ).toEqual([])
+      }
+    }
+  }
 })
 
 test('latihan mirip (hiragana, katakana, kanji, kotoba): berotasi antar sesi tanpa pengulangan kaku dan Fukuoka punya variasi luas', async () => {
@@ -2534,8 +2556,8 @@ test('latihan mirip (hiragana, katakana, kanji, kotoba): berotasi antar sesi tan
     orderedKanji.filter((item) => (item.paw ?? 999) <= 48).map((item) => item.id),
   )
   const n5KanjiSrs = Object.fromEntries([...n5Kanji].map((id) => [id, { ...known }]))
-  const k1 = planKanjiConfusableSession(n5KanjiSrs, dictionary, n5Kanji)
-  const k2 = planKanjiConfusableSession(n5KanjiSrs, dictionary, n5Kanji)
+  const k1 = planKanjiConfusableSession(n5KanjiSrs, dictionary)
+  const k2 = planKanjiConfusableSession(n5KanjiSrs, dictionary)
   expect(k1.questions.length).toBe(10)
   expect(k2.questions.length).toBe(10)
   const k1Ids = new Set(k1.questions.map((q) => q.items[0]!))
