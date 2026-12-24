@@ -153,14 +153,57 @@
 .sheetBody {
   position: relative;
   flex: 1;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  padding: var(--space-5) var(--space-4) var(--space-3);
+  padding: var(--space-4) var(--space-4) 0;
   overflow-y: auto;
+}
+
+.stamp {
+  float: right;
+  margin: 0 0 var(--space-1) var(--space-3);
+}
+
+/* Pemandangan memakai sisa kertas di bawah tulisan; kalau sisanya terlalu tipis, tidak tampil. */
+.scene {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-inline: calc(-1 * var(--space-4));
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sceneArt {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+}
+
+.sceneCat {
+  position: absolute;
+  right: 6%;
+  bottom: 4px;
+  transform: scale(0.78);
+  transform-origin: 80% 100%;
+}
+
+@container (max-height: 124px) {
+  .sceneArt,
+  .sceneCat {
+    display: none;
+  }
 }
 
 @media (max-width: 400px) {
   .sheetBody {
-    padding: var(--space-3);
+    padding: var(--space-3) var(--space-3) 0;
+  }
+
+  .scene {
+    margin-inline: calc(-1 * var(--space-3));
   }
 }
 
@@ -174,15 +217,15 @@
 }
 
 .text {
-  --lh: 34px;
-  --rule-shift: -6px;
+  --lh: 38px;
+  --rule-shift: -7px;
   position: relative;
-  min-height: 100%;
+  flex: none;
   font-family: var(--font-jp);
-  font-size: 17px;
+  font-size: var(--jp-base);
   font-weight: 500;
   line-height: var(--lh);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--letter-ink);
   background-image: linear-gradient(
     to bottom,
@@ -240,7 +283,7 @@
 
 /* Seperti HintText, tiap ruby satu kolom utuh dengan penjajaran jukugo JIS X 4051. */
 .text ruby {
-  --base-line: 22px;
+  --base-line: 25px;
   --reading-size: var(--furigana-size);
   --ruby-inset: calc((var(--lh) - var(--base-line)) / 2);
   display: inline-flex;
@@ -317,7 +360,7 @@
 
 .heard {
   background: var(--letter-hover);
-  border-radius: var(--radius-small);
+  border-radius: 0;
 }
 
 .wSaved {
@@ -330,11 +373,14 @@
   outline-offset: 1px;
 }
 
+.dots[hidden] {
+  display: none;
+}
+
 .dots {
   display: flex;
   justify-content: center;
-  gap: 2px;
-  padding-top: 0;
+  margin-block: -14px -18px;
 }
 
 .dot {
@@ -364,7 +410,7 @@
 }
 
 .foot {
-  padding: var(--space-1) var(--space-3) var(--space-3);
+  padding: var(--space-3);
 }
 
 /* Arti ketuk, gaya tooltip pelajaran dengan panah ke kata. */
@@ -562,12 +608,42 @@
 
 @media (min-width: 1024px) {
   .card {
-    max-width: 520px;
+    max-width: 640px;
     max-height: 760px;
   }
 
   .text {
-    font-size: 18px;
+    --lh: 44px;
+    --rule-shift: -8px;
+    font-size: var(--jp-md);
+  }
+
+  .text ruby {
+    --base-line: 28px;
+  }
+
+  .sheetBody {
+    padding: var(--space-6) var(--space-6) 0;
+  }
+
+  .scene {
+    margin-inline: calc(-1 * var(--space-6));
+  }
+
+  .sceneCat {
+    bottom: 8px;
+    transform: none;
+  }
+
+  .stamp {
+    --stamp-w: 68px;
+  }
+}
+
+@media (max-width: 374px) {
+  .text {
+    --lh: 36px;
+    font-size: var(--jp-sm);
   }
 }
 
