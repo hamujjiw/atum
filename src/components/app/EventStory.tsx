@@ -49,7 +49,6 @@ function Art({ html }: { html: string }) {
 
 function Panel({ panel, line }: { panel: StoryPanel; line: string }) {
   const { cat, bubble, note } = panel
-  const [cry, rest] = line.split('\n')
   const clip = `polygon(${panel.shape.map(([x, y]) => `${px(x)} ${py(y)}`).join(', ')})`
   const figures = (
     <>
@@ -113,14 +112,7 @@ function Panel({ panel, line }: { panel: StoryPanel; line: string }) {
         data-align={note.align}
         style={{ left: px(note.x), top: py(note.y) }}
       >
-        {rest ? (
-          <>
-            <strong>{cry}</strong>
-            {`\n${rest}`}
-          </>
-        ) : (
-          <strong>{cry}</strong>
-        )}
+        {line}
       </figcaption>
     </figure>
   )

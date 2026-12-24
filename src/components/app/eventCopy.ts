@@ -4,7 +4,7 @@ import { localeService } from '@/services/local/localeService'
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 
 export interface EventCopy {
-  /** Kalimat komik pembuka, diucapkan tokohnya sendiri, satu per panel dengan patah barisnya (gambarnya di `eventStories.ts`). */
+  /** Kalimat komik pembuka, satu per panel dengan patah barisnya (gambarnya di `eventStories.ts`). */
   comic?: readonly string[]
   comicNext: string
   comicDone: string
@@ -102,10 +102,10 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
       'Set ini balik lagi tiap Tahun Baru. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Tahun Baru',
     comic: [
-      'Yeay, tahun baru!\nSaljunya tebal banget!',
-      'Tadaa!\nIni teman baruku!',
-      'Lho?!\nKok tinggal topi?',
-      'Ya udah, aku aja bonekanya!',
+      'Tahun baru,\nsalju di mana-mana!',
+      'Kucingmu bikin\nteman dari salju!',
+      'Lho, besoknya\ntinggal topinya?!',
+      'Ya udah, dia aja yang jadi bonekanya!',
     ],
   },
   'setsubun-2027': {
@@ -120,10 +120,10 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
       'Set ini balik lagi tiap Februari. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Setsubun',
     comic: [
-      'Setsubun lagi?!\nAmpun, stop kacangnya!',
-      'Huhu!\nAku kan penakut.',
-      'Eh, jangan nangis!\nMain yuk!',
-      'Horeee, kita kembaran!',
+      'Tiap Setsubun,\noni dilempari kacang!',
+      'Padahal dia\npenakut, huhu...',
+      'Eh, kucingmu\nmalah ngajak main!',
+      'Sejak hari itu, mereka jadi kembaran!',
     ],
   },
 }
@@ -151,10 +151,10 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     returnsNote: 'This set comes back every New Year. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'New Year Event',
     comic: [
-      'Yay, New Year!\nLook at all this snow!',
-      'Ta-da!\nMeet my new friend!',
-      'Huh?!\nJust the hat?',
-      'Fine, I’ll be the snowman then!',
+      'New Year, and\nsnow everywhere!',
+      'Your cat makes\na snow friend!',
+      'Wait, now it’s\njust a hat?!',
+      'Fine, your cat will be the snowman!',
     ],
   },
   'setsubun-2027': {
@@ -168,10 +168,10 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     returnsNote: 'This set comes back every February. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'Setsubun Event',
     comic: [
-      'Setsubun again?!\nNo more beans, please!',
-      'Eek!\nI scare so easily.',
-      'Hey, don’t cry!\nWanna play?',
-      'Yay, we’re twins now!',
+      'Every Setsubun,\nbeans fly at oni!',
+      'But this one\nis so timid, sob...',
+      'So your cat\nasks it to play!',
+      'They’ve been twins ever since!',
     ],
   },
 }
