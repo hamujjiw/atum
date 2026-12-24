@@ -8,6 +8,7 @@ import { paw02, paw02Words } from '@/domain/paw02'
 import { coursePawWords } from '@/domain/pawCourse'
 import { pawCourseFull as pawCourse } from '@/domain/pawCourseFull'
 import { pawExams } from '@/screens/lesson/pawExam'
+import { sentenceTiles, tileSpeech } from '@/services/local/contentService'
 import { coursePawQuestions, paw01Questions, paw02Questions } from '@/screens/lesson/pawQuestions'
 
 export interface PlayedText {
@@ -41,9 +42,12 @@ export function pawPlayedTexts(): PlayedText[] {
         say(paw, q.prompt.audioText ?? q.prompt.jp, true)
       }
       // Ubin susun kalimat Jepang (L06) dibacakan saat diketuk, termasuk ubin pengecoh.
-      if (q.type === 'L06')
+      if (q.type === 'L06') {
+        const tiles = sentenceTiles(q.tokens)
         for (const token of [...q.tokens, ...(q.distractors ?? [])])
-          if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(token)) say(paw, token)
+          if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(token))
+            say(paw, tileSpeech(token, tiles))
+      }
       if ('choices' in q && Array.isArray(q.choices) && speaksChoices(q))
         for (const choice of q.choices) if (typeof choice === 'string') say(paw, choice)
     }

@@ -10,6 +10,7 @@ import {
 import { Button, Cat, Icon, IconButton, Paw } from '@/components/ui'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
+import { wordSound } from '@/domain/itemSound'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import {
   letterAddressee,
@@ -367,8 +368,8 @@ export function LetterReader({
       if (!autoAudio) audioService.stop()
     }
     if (autoAudio && segment.gloss) {
-      const item = segment.gloss.id ? itemsById[segment.gloss.id] : undefined
-      audioService.play(item?.audioText ?? segment.gloss.kana ?? segment.text)
+      const sound = wordSound(segment.text, segment.gloss.kana)
+      audioService.play(sound.text, sound)
     }
     const holder = cssRect(wrap.current)
     const rect = cssRect(element)
@@ -411,7 +412,6 @@ export function LetterReader({
 
   const popGloss = pop?.segment.gloss
   const popId = popGloss?.id
-  const popItem = popId ? itemsById[popId] : undefined
   const popIsNew = popId !== undefined && newIds.has(popId)
   const popOrigin = popId && !popIsNew ? originOf(popId) : null
   const popSaveable = popId !== undefined
@@ -580,7 +580,8 @@ export function LetterReader({
             </div>
             <div className={styles.popActs}>
               <ListenButton
-                text={popItem?.audioText ?? popGloss.kana ?? pop.segment.text}
+                text={wordSound(pop.segment.text, popGloss.kana).text}
+                options={wordSound(pop.segment.text, popGloss.kana)}
                 label={t.letters.listenWord}
                 required
               />
