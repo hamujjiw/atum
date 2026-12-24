@@ -57,7 +57,6 @@ export function BooksLayout() {
           ) : (
             <>
               <Segmented
-                variant="chips"
                 label={t.bukuPaw.levelLabel}
                 value={books.activeLevel}
                 options={books.levels.map((level) => ({
