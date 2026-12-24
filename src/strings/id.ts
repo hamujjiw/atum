@@ -65,6 +65,7 @@ export const t = {
     productionRetry: 'Coba lagi tugas ketiknya.',
     clarify: 'Tulis satu kalimat pendek.',
     almost: 'Cek lagi ejaannya.',
+    polite: 'Bentuk sopannya:',
     particle: ({ right, wrong }: { right: string; wrong: string }) =>
       `Tulis ${right}, bukan ${wrong}.`,
   },

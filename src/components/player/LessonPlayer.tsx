@@ -566,7 +566,7 @@ export function LessonPlayer({
         )}
       </span>
     ) : undefined
-    if (lastCorrect && typedGrade?.almost) return typedGrade.detail
+    if (lastCorrect && typedGrade?.detail) return typedGrade.detail
     if (lastCorrect) return meaningLine ?? (combo >= 3 ? t.lesson.combo(combo) : undefined)
     if (typedGrade) return typedGrade.detail
     // Semua soal pilihan: pilihan tetap tampil dengan jawaban benar hijau dan pilihan salah merah, jadi lembar

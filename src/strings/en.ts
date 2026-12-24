@@ -50,6 +50,7 @@ export const t: Strings = {
     productionRetry: 'Try the typing tasks again.',
     clarify: 'Write one short sentence.',
     almost: 'Check the spelling.',
+    polite: 'The polite form:',
     particle: ({ right, wrong }: { right: string; wrong: string }) =>
       `Write ${right}, not ${wrong}.`,
   },
