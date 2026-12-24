@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { eventCopy } from '@/components/app/eventCopy'
+import { EVENT_STORIES } from '@/components/app/eventStories'
+import { EventStory } from '@/components/app/EventStory'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
@@ -9,12 +11,14 @@ import { localDate } from '@/domain/dates'
 import { kanaPassed } from '@/domain/kanaGate'
 import {
   dailyTodayTasks,
+  EVENT_REPEAT_KOBAN,
   EVENT_TASKS,
   eventProgress,
   type EventTaskId,
 } from '@/domain/seasonalEvent'
 import { useDailyCap } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
+import { useEventPaused } from '@/hooks/useEventPaused'
 import { useEventSheet } from '@/hooks/useEventSheet'
 import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
@@ -67,14 +71,22 @@ export function EventPage() {
   const state = useAppState()
   const stats = useStats()
   const eventCtx = useEventSheet()
+  const paused = useEventPaused()
   const today = eventCtx?.today ?? localDate()
   const closet = state.user?.closet ?? emptyCloset(CLOSET_VERSION)
-  const progress = eventCtx?.progress ?? eventProgress(closet, today)
-  const copy = eventCopy(progress?.event.id)
+  const progress = eventCtx?.progress ?? eventProgress(closet, today, paused)
+  const copy = eventCopy(progress?.event)
   const markSeen = eventCtx?.markSeen
 
   const pawOpen = kanaPassed(state.progress.kana)
   const learnPath = pawOpen ? '/belajar' : '/kana'
+
+  const story = progress ? EVENT_STORIES[progress.event.theme] : undefined
+  const [reading, setReading] = useState(!eventCtx?.storyRead)
+  const closeStory = () => {
+    eventCtx?.markStoryRead()
+    setReading(false)
+  }
 
   useEffect(() => {
     markSeen?.()
@@ -100,8 +112,11 @@ export function EventPage() {
   if (progress) {
     const setId = progress.event.rewardSet
     const isWearing = closet.wear === setId
+    const forKoban = progress.reward === 'koban'
     const progressText = progress.unlocked
-      ? copy.pointsUnlocked(progress.points, progress.target)
+      ? forKoban
+        ? copy.stampKobanDone(EVENT_REPEAT_KOBAN)
+        : copy.pointsUnlocked(progress.points, progress.target)
       : copy.pointsLabel(progress.points, progress.target)
 
     const wearNow = async () => {
@@ -110,12 +125,26 @@ export function EventPage() {
 
     return (
       <div className={styles.screen} data-event-page="active">
+        {story && copy.comic && reading && (
+          <EventStory
+            title={t.sets[setId].name}
+            panels={story()}
+            lines={copy.comic}
+            nextLabel={copy.comicNext}
+            doneLabel={copy.comicDone}
+            onDone={closeStory}
+          />
+        )}
         <header className={page.topBar}>
           <IconButton icon="chevronLeft" label={copy.back} onClick={goBack} />
           <h1 className={page.topTitle}>
             {copy.titlePrefix} <span lang="ja">{copy.titleJp}</span>
           </h1>
-          <span aria-hidden="true" />
+          {story && copy.comic ? (
+            <IconButton icon="book" label={copy.comicAgain} onClick={() => setReading(true)} />
+          ) : (
+            <span aria-hidden="true" />
+          )}
         </header>
 
         <main className={styles.body}>
@@ -191,7 +220,9 @@ export function EventPage() {
                 <h2 className={styles.cardTitle}>{copy.stampTitle}</h2>
                 <p className={styles.cardSub}>
                   {progress.unlocked
-                    ? copy.stampUnlockedSub
+                    ? forKoban
+                      ? copy.stampKobanDone(EVENT_REPEAT_KOBAN)
+                      : copy.stampUnlockedSub
                     : copy.stampSub(progress.points, progress.target)}
                 </p>
               </div>
@@ -224,7 +255,9 @@ export function EventPage() {
                     data-stamped={stamped || undefined}
                     aria-label={
                       isFinal
-                        ? copy.stampRewardSlot
+                        ? forKoban
+                          ? copy.stampKobanSlot(EVENT_REPEAT_KOBAN)
+                          : copy.stampRewardSlot
                         : stamped
                           ? copy.stampFilledSlot(n)
                           : copy.stampEmptySlot(n)
@@ -266,7 +299,9 @@ export function EventPage() {
               ))}
           </section>
 
-          <p className={styles.footnote}>{copy.returnsNote}</p>
+          <p className={styles.footnote}>
+            {forKoban ? copy.kobanNote(EVENT_REPEAT_KOBAN) : copy.returnsNote}
+          </p>
         </main>
       </div>
     )

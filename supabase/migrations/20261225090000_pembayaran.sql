@@ -1,7 +1,7 @@
 -- Pembayaran paket lewat DOKU (keputusan pemilik, 24 dan 25 Desember 2026). Mati selama `access_settings.shop` false:
 -- sebelum itu hanya admin yang bisa membeli, untuk uji coba. Harga dan slot ditentukan di sini, tidak pernah dari
 -- aplikasi. Ditulis Edge Function `bayar` dan `bayar-notifikasi` dengan kunci service_role.
--- Butuh 20261222140000_paket_berbayar.sql.
+-- Butuh 20261224130000_paket_berbayar.sql.
 
 create table public.purchases (
   id uuid primary key default gen_random_uuid(),

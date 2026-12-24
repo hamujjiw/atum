@@ -541,7 +541,7 @@ export function Summary({
   useScrollTop()
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
   const event = outcome.event
-  const hasEvent = Boolean(event && (event.gained > 0 || event.unlockedSet))
+  const hasEvent = Boolean(event && (event.gained > 0 || event.unlockedSet || event.koban))
   // Jumlah soal saja tidak cukup jadi layar sendiri; tanpa koban, event, atau tambahan, ringkasan berhenti di layar sebelumnya.
   const rewards = koban || hasEvent || extra
   const habit = hasHabitStep(outcome) ? (outcome.streak.increased ? 'streak' : 'goal') : null
@@ -712,7 +712,9 @@ export function Summary({
                   <span>
                     {event.unlockedSet
                       ? t.event.unlocked(t.sets[event.unlockedSet].name)
-                      : t.event.gained(event.gained, event.points, event.target)}
+                      : event.koban
+                        ? t.event.koban(event.koban)
+                        : t.event.gained(event.gained, event.points, event.target)}
                   </span>
                 </div>
               )}

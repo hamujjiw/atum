@@ -110,6 +110,7 @@ export const SETS = [
   'kaligrafer-kana',
   'santa',
   'oshogatsu',
+  'oni',
 ] as const
 export type SetId = (typeof SETS)[number]
 

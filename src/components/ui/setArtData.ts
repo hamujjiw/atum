@@ -18,7 +18,7 @@ export interface SetArt {
   top: number
 }
 
-const BASE_SET_ART: Record<Exclude<SetId, 'santa' | 'oshogatsu'>, SetArt> = {
+const BASE_SET_ART: Record<Exclude<SetId, 'santa' | 'oshogatsu' | 'oni'>, SetArt> = {
   kerja: {
     top: 31,
     head: '<path d="M98 56 C98 40 108 34 120 34 C132 34 142 40 142 56 Z" fill="#D4B392" stroke="#4B4146" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 49 Q120 54 142 49 L142 55 Q120 60 98 55 Z" fill="#F7B2A5" stroke="#4B4146" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 56 Q120 50 154 56 Q158 63 150 64 Q120 60 90 64 Q82 63 86 56 Z" fill="#D4B392" stroke="#4B4146" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="110" cy="41" rx="4.5" ry="2.4" fill="#FFFFFF" opacity=".55" transform="rotate(-20 110 41)"/>',
@@ -246,6 +246,17 @@ const SANTA_BODY = BASE_SET_ART.kerja.body
   .replaceAll('#F7B2A5', '#1E293B')
   .replaceAll('#FCE3A0', '#FDE047')
 
+const ONI_HEAD =
+  '<g transform="translate(120 58)"><path d="M-23 -10 C-25 -22 -21 -31 -13 -36 C-9 -28 -8 -20 -8 -12 Z M23 -10 C25 -22 21 -31 13 -36 C9 -28 8 -20 8 -12 Z" fill="#FFE9B0" stroke="#4B4146" stroke-width="2.8" stroke-linejoin="round"/><path d="M-24 -20 Q-16 -17 -9 -21 M24 -20 Q16 -17 9 -21" fill="none" stroke="#E0A032" stroke-width="2.4" stroke-linecap="round"/><path d="M-33 5 C-40 -1 -36 -11 -28 -10 C-28 -19 -15 -21 -11 -14 C-7 -21 7 -21 11 -14 C15 -21 28 -19 28 -10 C36 -11 40 -1 33 5 C28 11 20 9 17 5 C12 11 4 11 0 6 C-4 11 -12 11 -17 5 C-20 9 -28 11 -33 5 Z" fill="#EE6F57" stroke="#4B4146" stroke-width="2.8" stroke-linejoin="round"/></g>'
+
+const ONI_BODY = BASE_SET_ART.kerja.body
+  .replaceAll('#E8D2BC', '#F0826A')
+  .replaceAll('#D4B392', '#FFD166')
+  .replaceAll('#DCC3A8', '#D9604A')
+  .replaceAll('#C7A584', '#B8452F')
+  .replaceAll('#F7B2A5', '#5B3A2E')
+  .replaceAll('#FCE3A0', '#FFF1C9')
+
 export const SET_ART: Record<SetId, SetArt> = {
   ...BASE_SET_ART,
   santa: {
@@ -257,5 +268,10 @@ export const SET_ART: Record<SetId, SetArt> = {
     top: 12,
     head: OSHOGATSU_HEAD,
     body: OSHOGATSU_BODY,
+  },
+  oni: {
+    top: 22,
+    head: ONI_HEAD,
+    body: ONI_BODY,
   },
 }

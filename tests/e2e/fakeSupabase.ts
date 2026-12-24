@@ -120,6 +120,8 @@ export async function fakeSupabase(
   const announcementsDone: Row[] = []
   /** Hak akses paket di jawaban `sync_pull`; undefined berarti migrasinya belum dijalankan. */
   let access: Row | undefined
+  /** Tombol darurat event; undefined berarti migrasinya belum dijalankan. */
+  let eventPaused: boolean | undefined
   /** Pembelian akun yang sedang masuk (`purchase_mine`), dan jawaban fungsi `bayar`. */
   let purchases: Row[] = []
   let payAnswer: { status: number; body: Row } = { status: 503, body: { error: 'unavailable' } }
@@ -363,6 +365,7 @@ export async function fakeSupabase(
               ? announcement
               : null,
           ...(access && { access }),
+          ...(eventPaused !== undefined && { eventPaused }),
         })
       }
       const body = request.postDataJSON() as { p_profile: Row; p_progress: Row; p_srs: Row }
@@ -502,6 +505,9 @@ export async function fakeSupabase(
     announcementsDone,
     setAccess(row: Row | undefined) {
       access = row
+    },
+    pauseEvent(paused: boolean) {
+      eventPaused = paused
     },
     setPurchases(rows: Row[]) {
       purchases = rows

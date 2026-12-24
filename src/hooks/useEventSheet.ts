@@ -7,6 +7,9 @@ export interface EventSheetValue {
   hasNew: boolean
   openEvent: () => void
   markSeen: () => void
+  /** Komik pembuka event ini sudah pernah dibuka di perangkat ini. */
+  storyRead: boolean
+  markStoryRead: () => void
 }
 
 export const EventSheetContext = createContext<EventSheetValue | null>(null)

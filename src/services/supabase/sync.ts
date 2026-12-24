@@ -13,6 +13,7 @@ import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
 import { accessStore } from '../accessStore'
 import { announcementInbox } from '../announcementInbox'
+import { eventSwitch } from '../eventSwitch'
 import type { AppState, Provider, SrsDoc, UserDoc } from '../types'
 import type { SupabaseClient } from './client'
 import { reportSyncError } from './errorReport'
@@ -407,12 +408,14 @@ export function createSync(supabase: SupabaseClient) {
       return null
     }
     if (error) throw error
-    const { announcement, access, ...snapshot } = data as unknown as Snapshot & {
+    const { announcement, access, eventPaused, ...snapshot } = data as unknown as Snapshot & {
       announcement?: unknown
       access?: unknown
+      eventPaused?: unknown
     }
     announcementInbox.put(uid, announcement)
     accessStore.put(uid, access)
+    eventSwitch.put(uid, eventPaused)
     return snapshot
   }
 

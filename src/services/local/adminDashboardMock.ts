@@ -147,6 +147,7 @@ function paginateAndSort<T>(
 
 /** Implementasi simulasi lokal untuk pengembangan (`npm run dev`) dan tes Playwright tanpa Supabase. */
 export function createLocalAdminDashboard(): AdminDashboardService {
+  let eventPaused = false
   const sold = (index: number, row: Partial<PurchaseRow>): PurchaseRow => {
     const at = new Date(BASE_UTC - index * 5 * 3600_000).toISOString()
     return {
@@ -771,6 +772,14 @@ export function createLocalAdminDashboard(): AdminDashboardService {
     async hideRankPlayer(ref: string, hidden: boolean) {
       const rows = rank.rows.map((row) => (row.ref === ref ? { ...row, hidden } : row))
       rank = { ...rank, rows, hidden: rows.filter((row) => row.hidden).length }
+    },
+
+    async getEventPaused() {
+      return eventPaused
+    },
+
+    async setEventPaused(paused: boolean) {
+      eventPaused = paused
     },
 
     async getAccess() {

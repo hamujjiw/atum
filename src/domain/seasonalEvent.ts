@@ -1,82 +1,42 @@
-import { grantAchievement, type Closet } from './closet'
+import { awardKoban, grantAchievement, type Closet } from './closet'
 import type { SetId } from './costume'
+import { localDate } from './dates'
+import {
+  activeEvent,
+  EVENT_PLANS,
+  EVENT_REPEAT_KOBAN,
+  EVENT_TASKS,
+  eventOf,
+  isEventRewardSet,
+  type EventTaskId,
+  type SeasonalEvent,
+  type SeasonalEventId,
+} from './eventCalendar'
+
+export * from './eventCalendar'
 
 /** Logika murni event musiman (tanpa React). Klaim poin disimpan di `closet.claims` agar aman lintas tab dan sinkron. */
-
-export type EventTaskId = 'sesi' | 'target' | 'ulangan'
-
-export const EVENT_TASKS: readonly EventTaskId[] = ['sesi', 'target', 'ulangan']
-
-export type SeasonalEventId = 'santa-2026' | 'oshogatsu-2027'
-
-/** Skala kostum hadiah event bulanan (4 bulan Langka + 8 bulan Spesial per tahun). */
-export type EventRewardScale = 'spesial' | 'langka'
-
-export interface SeasonalEvent {
-  id: SeasonalEventId
-  claimPrefix: string
-  /** Tanggal mulai inklusif (YYYY-MM-DD, waktu lokal perangkat). */
-  start: string
-  /** Tanggal selesai inklusif (YYYY-MM-DD, waktu lokal perangkat). */
-  end: string
-  /** Jumlah cap yang dibutuhkan untuk membuka set hadiah. */
-  target: number
-  rewardSet: SetId
-  rewardScale: EventRewardScale
-}
-
-export const SANTA_EVENT: SeasonalEvent = {
-  id: 'santa-2026',
-  claimPrefix: 'ev:santa2026',
-  start: '2026-12-20',
-  end: '2026-12-31',
-  target: 10,
-  rewardSet: 'santa',
-  rewardScale: 'langka',
-}
-
-export const OSHOGATSU_EVENT: SeasonalEvent = {
-  id: 'oshogatsu-2027',
-  claimPrefix: 'ev:oshogatsu2027',
-  start: '2027-01-01',
-  end: '2027-01-25',
-  target: 12,
-  rewardSet: 'oshogatsu',
-  rewardScale: 'langka',
-}
-
-export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [SANTA_EVENT, OSHOGATSU_EVENT]
 
 const EVENT_TASK_SET: ReadonlySet<string> = new Set(EVENT_TASKS)
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
-export const isEventActive = (event: SeasonalEvent, today: string): boolean =>
-  today >= event.start && today <= event.end
-
-export const activeEvent = (today: string): SeasonalEvent | null =>
-  SEASONAL_EVENTS.find((event) => isEventActive(event, today)) ?? null
-
-export const eventForReward = (setId: SetId): SeasonalEvent | undefined =>
-  SEASONAL_EVENTS.find((event) => event.rewardSet === setId)
-
-export const isEventRewardSet = (setId: SetId): boolean => eventForReward(setId) !== undefined
-
 /** Set hadiah event disembunyikan sepenuhnya untuk non-pemilik di luar masa event (tanpa siluet terkunci). */
 export function isSetVisible(setId: SetId, closet: Closet | undefined, today: string): boolean {
-  if (closet?.owned[setId]) return true
-  const event = eventForReward(setId)
-  return !event || isEventActive(event, today)
+  if (closet?.owned[setId] || !isEventRewardSet(setId)) return true
+  return activeEvent(today)?.rewardSet === setId
 }
 
 /** Urutan set event yang tampil di Tab Event Lemari: hadiah event aktif di depan, lalu koleksi event milik pengguna. */
-export function visibleEventSets(closet: Closet | undefined, today: string): SetId[] {
-  const current = activeEvent(today)
+export function visibleEventSets(
+  closet: Closet | undefined,
+  today: string,
+  paused = false,
+): SetId[] {
+  const current = activeEvent(today, paused)
   const list: SetId[] = []
   if (current) list.push(current.rewardSet)
-  for (const event of SEASONAL_EVENTS) {
-    if (closet?.owned[event.rewardSet] && !list.includes(event.rewardSet)) {
-      list.push(event.rewardSet)
-    }
+  for (const { rewardSet } of EVENT_PLANS) {
+    if (closet?.owned[rewardSet] && !list.includes(rewardSet)) list.push(rewardSet)
   }
   return list
 }
@@ -116,8 +76,36 @@ export function eventTodayTasks(
   }
 }
 
+/** Kostumnya sudah dimiliki sejak sebelum event ini mulai, jadi hadiah tahun ini koban. */
+const ownedBefore = (closet: Closet | undefined, event: SeasonalEvent): boolean => {
+  const owned = closet?.owned[event.rewardSet]
+  return owned !== undefined && localDate(owned.at) < event.start
+}
+
+/** Hadiah kartu cap yang sudah penuh, sekali per event: kostumnya, atau koban untuk yang sudah punya. */
+function grantReward(
+  closet: Closet,
+  event: SeasonalEvent,
+  now: number,
+): { closet: Closet; unlockedSet: SetId | null; koban: number } {
+  const none = { closet, unlockedSet: null, koban: 0 }
+  if (eventPoints(closet, event) < event.target) return none
+  if (!closet.owned[event.rewardSet])
+    return {
+      closet: grantAchievement(closet, [event.rewardSet], now),
+      unlockedSet: event.rewardSet,
+      koban: 0,
+    }
+  if (!ownedBefore(closet, event)) return none
+  const award = { key: `${event.claimPrefix}:koban`, amount: EVENT_REPEAT_KOBAN, daily: false }
+  const given = awardKoban(closet, [award], localDate(now))
+  return { closet: given.closet, unlockedSet: null, koban: given.gained }
+}
+
 export interface EventProgress {
   event: SeasonalEvent
+  /** Hadiah kartu cap tahun ini untuk lemari ini. */
+  reward: 'set' | 'koban'
   points: number
   target: number
   unlocked: boolean
@@ -126,15 +114,22 @@ export interface EventProgress {
   todayTotal: number
 }
 
-export function eventProgress(closet: Closet | undefined, today: string): EventProgress | null {
-  const event = activeEvent(today)
+export function eventProgress(
+  closet: Closet | undefined,
+  today: string,
+  paused = false,
+): EventProgress | null {
+  const event = activeEvent(today, paused)
   if (!event) return null
   const points = eventPoints(closet, event)
-  const unlocked = Boolean(closet?.owned[event.rewardSet]) || points >= event.target
+  const reward = ownedBefore(closet, event) ? 'koban' : 'set'
+  const unlocked =
+    points >= event.target || (reward === 'set' && Boolean(closet?.owned[event.rewardSet]))
   const todayTasks = eventTodayTasks(closet, event, today)
   const todayDone = EVENT_TASKS.filter((task) => todayTasks[task]).length
   return {
     event,
+    reward,
     points,
     target: event.target,
     unlocked,
@@ -144,15 +139,20 @@ export function eventProgress(closet: Closet | undefined, today: string): EventP
   }
 }
 
-/** Memberi set hadiah otomatis bila gabungan klaim (misalnya setelah sinkron dua perangkat) sudah mencapai target. */
+const CLAIM_RE = /^ev:([a-z]+)(\d{4}):/
+
+/** Memberi hadiah otomatis bila gabungan klaim (misalnya setelah sinkron dua perangkat) sudah mencapai target. */
 export function grantEarnedEventSets(closet: Closet, now: number): Closet {
-  const earned: SetId[] = []
-  for (const event of SEASONAL_EVENTS) {
-    if (!closet.owned[event.rewardSet] && eventPoints(closet, event) >= event.target) {
-      earned.push(event.rewardSet)
-    }
+  const events = new Map<string, SeasonalEvent>()
+  for (const key of Object.keys(closet.claims)) {
+    const match = CLAIM_RE.exec(key)
+    if (!match || events.has(match[0])) continue
+    const event = eventOf(match[1]!, Number(match[2]))
+    if (event) events.set(match[0], event)
   }
-  return earned.length ? grantAchievement(closet, earned, now) : closet
+  let next = closet
+  for (const event of events.values()) next = grantReward(next, event, now).closet
+  return next
 }
 
 export interface EventAwardResult {
@@ -162,11 +162,13 @@ export interface EventAwardResult {
   points: number
   target: number
   unlockedSet: SetId | null
+  /** Koban hadiah kartu cap untuk yang sudah punya kostumnya. */
+  koban: number
 }
 
 /**
  * Mencatat tugas event hari ini secara idempoten (maksimal 1 poin per tugas per hari).
- * Setelah target tercapai, set hadiah langsung masuk lemari agar tidak hangus bila pengguna lupa menekan klaim,
+ * Setelah target tercapai, hadiahnya langsung diberikan agar tidak hangus bila pengguna lupa menekan klaim,
  * sementara klaim harian tetap dicatat agar 3 centang harian tetap terisi dan kartu bisa meringkas.
  */
 export function awardEventTasks(
@@ -174,10 +176,11 @@ export function awardEventTasks(
   tasks: readonly EventTaskId[],
   today: string,
   now: number,
+  paused = false,
 ): EventAwardResult {
-  const event = activeEvent(today)
+  const event = activeEvent(today, paused)
   if (!event || tasks.length === 0) {
-    return { closet, eventId: null, gained: 0, points: 0, target: 0, unlockedSet: null }
+    return { closet, eventId: null, gained: 0, points: 0, target: 0, unlockedSet: null, koban: 0 }
   }
   const beforePoints = eventPoints(closet, event)
   let claims: Closet['claims'] | undefined
@@ -190,18 +193,15 @@ export function awardEventTasks(
   const withClaims = claims ? { ...closet, claims } : closet
   const afterPoints = claims ? eventPoints(withClaims, event) : beforePoints
   const gained = Math.max(0, afterPoints - beforePoints)
-  const hadSet = Boolean(withClaims.owned[event.rewardSet])
-  const nextCloset =
-    !hadSet && afterPoints >= event.target
-      ? grantAchievement(withClaims, [event.rewardSet], now)
-      : withClaims
+  const reward = grantReward(withClaims, event, now)
   return {
-    closet: nextCloset,
+    closet: reward.closet,
     eventId: event.id,
     gained,
     points: afterPoints,
     target: event.target,
-    unlockedSet: !hadSet && nextCloset.owned[event.rewardSet] ? event.rewardSet : null,
+    unlockedSet: reward.unlockedSet,
+    koban: reward.koban,
   }
 }
 

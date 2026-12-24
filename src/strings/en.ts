@@ -2812,6 +2812,10 @@ export const t: Strings = {
       name: 'New Year Snowman',
       line: 'Chubby snowman with a red scarf and a mikan bucket hat.',
     },
+    oni: {
+      name: 'Little Oni',
+      line: 'Looks fierce, but scared of beans.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {
@@ -2876,6 +2880,7 @@ export const t: Strings = {
     gained: (gained: number, points: number, target: number) =>
       `+${gained} event stamp${gained === 1 ? '' : 's'} (${points}/${target})`,
     unlocked: (name: string) => `${name} set unlocked!`,
+    koban: (koban: number) => `Stamp card full, you got ${koban} koban!`,
   },
 
   costumeReward: {

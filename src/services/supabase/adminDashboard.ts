@@ -278,6 +278,17 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
       if (error) throw error
     },
 
+    async getEventPaused(): Promise<boolean> {
+      const { data, error } = await supabase.rpc('admin_event_paused')
+      if (error || data === null) throw error ?? new Error('Saklar event tidak tersedia')
+      return data
+    },
+
+    async setEventPaused(paused: boolean) {
+      const { error } = await supabase.rpc('admin_event_pause', { p_paused: paused })
+      if (error) throw error
+    },
+
     async getAccess(): Promise<AccessOverview> {
       const { data, error } = await supabase.rpc('admin_access')
       if (error || !data) throw error ?? new Error('Data paket tidak tersedia')

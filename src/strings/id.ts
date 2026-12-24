@@ -2845,6 +2845,10 @@ export const t = {
       name: 'Boneka Salju',
       line: 'Boneka salju gembul bersyal merah dan topi ember mikan.',
     },
+    oni: {
+      name: 'Oni Mungil',
+      line: 'Mukanya galak, tapi takut kacang.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {
@@ -2909,6 +2913,7 @@ export const t = {
     gained: (gained: number, points: number, target: number) =>
       `+${gained} cap event (${points}/${target})`,
     unlocked: (name: string) => `Set ${name} terbuka!`,
+    koban: (koban: number) => `Kartu cap penuh, dapat ${koban} koban!`,
   },
 
   costumeReward: {

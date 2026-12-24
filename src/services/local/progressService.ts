@@ -65,6 +65,7 @@ import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
 import { activeSrs } from '@/domain/taught'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
 import { accessStore } from '../accessStore'
+import { eventSwitch } from '../eventSwitch'
 import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
 import { store } from './store'
@@ -235,7 +236,13 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   const eventTasks: EventTaskId[] = [...(activity.eventTasks ?? [])]
   if (reachedNow) eventTasks.push('target')
   const withDaily = recordDailyTasks(withKana, eventTasks, today)
-  const eventAward = awardEventTasks(withDaily, eventTasks, today, now)
+  const eventAward = awardEventTasks(
+    withDaily,
+    eventTasks,
+    today,
+    now,
+    eventSwitch.pausedFor(state.auth),
+  )
   const nextCloset = eventAward.closet
 
   const nextState: AppState = {
@@ -261,11 +268,12 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     goal: { before: day.lessons, done: nextDay.lessons, target, reachedNow },
     streak: { current: streakAfter, increased: streakAfter > streakBefore },
     badges: newBadges,
-    kobanGained: given.gained,
+    kobanGained: given.gained + eventAward.koban,
     kobanCapped: given.capped,
     kobanToday: kobanToday(nextCloset, today),
     kobanBefore: kobanToday(closetNow, today),
-    ...(eventAward.eventId && (eventAward.gained > 0 || eventAward.unlockedSet)
+    ...(eventAward.eventId &&
+    (eventAward.gained > 0 || eventAward.unlockedSet || eventAward.koban > 0)
       ? {
           event: {
             eventId: eventAward.eventId,
@@ -273,6 +281,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
             points: eventAward.points,
             target: eventAward.target,
             ...(eventAward.unlockedSet ? { unlockedSet: eventAward.unlockedSet } : {}),
+            ...(eventAward.koban > 0 ? { koban: eventAward.koban } : {}),
           },
         }
       : {}),

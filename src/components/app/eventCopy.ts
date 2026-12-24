@@ -1,9 +1,14 @@
-import type { EventTaskId, SeasonalEventId } from '@/domain/seasonalEvent'
+import type { EventTaskId, EventTheme, SeasonalEvent } from '@/domain/seasonalEvent'
 import { localeService } from '@/services/local/localeService'
 
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 
 export interface EventCopy {
+  /** Kalimat komik pembuka, satu per panel dengan patah barisnya (gambarnya di `eventStories.ts`). */
+  comic?: readonly string[]
+  comicNext: string
+  comicDone: string
+  comicAgain: string
   kicker: string
   titlePrefix: string
   titleJp: string
@@ -25,6 +30,10 @@ export interface EventCopy {
   pointsLabel: (points: number, target: number) => string
   pointsUnlocked: (points: number, target: number) => string
   returnsNote: string
+  /** Kalimat untuk yang kostumnya sudah dimiliki sejak tahun lalu. */
+  kobanNote: (koban: number) => string
+  stampKobanSlot: (koban: number) => string
+  stampKobanDone: (koban: number) => string
   todayHeading: string
   todayDoneSub: (done: number, total: number) => string
   pointReward: string
@@ -60,10 +69,9 @@ export interface EventCopy {
 }
 
 interface EventThemeCopy {
+  comic?: readonly string[]
   titlePrefix: string
   titleJp: string
-  until: string
-  untilShort: string
   stageKicker: string
   stampTitle: string
   stampRewardSlot: string
@@ -71,12 +79,10 @@ interface EventThemeCopy {
   wardrobeStripTitle: string
 }
 
-const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
-  'santa-2026': {
+const ID_THEMES: Record<EventTheme, EventThemeCopy> = {
+  santa: {
     titlePrefix: 'Event',
     titleJp: 'そりサンタ',
-    until: 'Sampai 31 Des',
-    untilShort: '31 Des',
     stageKicker: 'Set Langka',
     stampTitle: 'Kartu cap Desember',
     stampRewardSlot: 'Hadiah set Santa Kereta Salju',
@@ -84,46 +90,86 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
       'Set ini balik lagi tiap Desember. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Desember',
   },
-  'oshogatsu-2027': {
+  oshogatsu: {
     titlePrefix: 'Event',
     titleJp: 'お正月',
-    until: 'Sampai 25 Jan',
-    untilShort: '25 Jan',
     stageKicker: 'Set Langka',
     stampTitle: 'Kartu cap Tahun Baru',
     stampRewardSlot: 'Hadiah set Boneka Salju',
     returnsNote:
       'Set ini balik lagi tiap Tahun Baru. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Tahun Baru',
+    comic: [
+      'Tahun baru,\nsalju di mana-mana!',
+      'Kucingmu bikin\nteman dari salju!',
+      'Lho, besoknya\ntinggal topinya?!',
+      'Ya udah, dia aja yang jadi bonekanya!',
+    ],
+  },
+  setsubun: {
+    titlePrefix: 'Event',
+    titleJp: '節分',
+    stageKicker: 'Set Spesial',
+    stampTitle: 'Kartu cap Setsubun',
+    stampRewardSlot: 'Hadiah set Oni Mungil',
+    returnsNote:
+      'Set ini balik lagi tiap Februari. Yang udah kamu dapat tetap di Lemari selamanya.',
+    wardrobeStripTitle: 'Event Setsubun',
+    comic: [
+      'Tiap Setsubun,\noni dilempari kacang!',
+      'Padahal dia\npenakut, huhu...',
+      'Eh, kucingmu\nmalah ngajak main!',
+      'Sejak hari itu, mereka jadi kembaran!',
+    ],
   },
 }
 
-const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
-  'santa-2026': {
+const EN_THEMES: Record<EventTheme, EventThemeCopy> = {
+  santa: {
     titlePrefix: 'Event',
     titleJp: 'そりサンタ',
-    until: 'Until Dec 31',
-    untilShort: 'Dec 31',
     stageKicker: 'Rare set',
     stampTitle: 'December stamp card',
     stampRewardSlot: 'Santa Sleigh set reward',
     returnsNote: 'This set comes back every December. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'December Event',
   },
-  'oshogatsu-2027': {
+  oshogatsu: {
     titlePrefix: 'Event',
     titleJp: 'お正月',
-    until: 'Until Jan 25',
-    untilShort: 'Jan 25',
     stageKicker: 'Rare set',
     stampTitle: 'New Year stamp card',
     stampRewardSlot: 'New Year Snowman set reward',
     returnsNote: 'This set comes back every New Year. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'New Year Event',
+    comic: [
+      'New Year, and\nsnow everywhere!',
+      'Your cat makes\na snow friend!',
+      'Wait, now it’s\njust a hat?!',
+      'Fine, your cat will be the snowman!',
+    ],
+  },
+  setsubun: {
+    titlePrefix: 'Event',
+    titleJp: '節分',
+    stageKicker: 'Special set',
+    stampTitle: 'Setsubun stamp card',
+    stampRewardSlot: 'Little Oni set reward',
+    returnsNote: 'This set comes back every February. Once you get it, it’s yours to keep.',
+    wardrobeStripTitle: 'Setsubun Event',
+    comic: [
+      'Every Setsubun,\nbeans fly at oni!',
+      'But this one\nis so timid, sob...',
+      'So your cat\nasks it to play!',
+      'They’ve been twins ever since!',
+    ],
   },
 }
 
 const ID_BASE = {
+  comicNext: 'Lanjut',
+  comicDone: 'Lihat event',
+  comicAgain: 'Baca komiknya',
   kicker: 'Event',
   unlockedShort: 'Didapat',
   unlockedInCloset: 'Udah di Lemari',
@@ -133,6 +179,9 @@ const ID_BASE = {
   back: 'Kembali',
   stampSub: (points: number, target: number) => `${points}/${target} cap, paling banyak 3 sehari`,
   stampUnlockedSub: 'Setnya udah masuk Lemari.',
+  kobanNote: (koban: number) => `Setnya udah kamu punya, jadi hadiah tahun ini ${koban} koban.`,
+  stampKobanSlot: (koban: number) => `Hadiah ${koban} koban`,
+  stampKobanDone: (koban: number) => `${koban} koban udah masuk.`,
   stampFilledSlot: (n: number) => `Cap ${n}, terisi`,
   stampEmptySlot: (n: number) => `Cap ${n}, kosong`,
   pointsLabel: (points: number, target: number) => `${points} dari ${target} cap`,
@@ -180,6 +229,9 @@ const ID_BASE = {
 }
 
 const EN_BASE = {
+  comicNext: 'Next',
+  comicDone: 'See the event',
+  comicAgain: 'Read the comic',
   kicker: 'Event',
   unlockedShort: 'Unlocked',
   unlockedInCloset: 'In your Wardrobe',
@@ -189,6 +241,9 @@ const EN_BASE = {
   back: 'Back',
   stampSub: (points: number, target: number) => `${points}/${target} stamps, up to 3 a day`,
   stampUnlockedSub: 'The set is in your Wardrobe.',
+  kobanNote: (koban: number) => `You already have this set, so this year’s gift is ${koban} koban.`,
+  stampKobanSlot: (koban: number) => `${koban} koban reward`,
+  stampKobanDone: (koban: number) => `You got ${koban} koban.`,
   stampFilledSlot: (n: number) => `Stamp ${n}, collected`,
   stampEmptySlot: (n: number) => `Stamp ${n}, empty`,
   pointsLabel: (points: number, target: number) => `${points} of ${target} stamps`,
@@ -235,9 +290,21 @@ const EN_BASE = {
     `${points}/${target} stamps, ${lowerFirst(until)}`,
 }
 
-export function eventCopy(eventId: SeasonalEventId = 'santa-2026'): EventCopy {
+const MONTHS = {
+  id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+}
+
+const FALLBACK: Pick<SeasonalEvent, 'theme' | 'end'> = { theme: 'santa', end: '2026-12-31' }
+
+/** Teks event yang sedang jalan; tanggal akhirnya ikut kalender event, bukan ditulis per tema. */
+export function eventCopy(event: Pick<SeasonalEvent, 'theme' | 'end'> = FALLBACK): EventCopy {
+  const day = Number(event.end.slice(8))
+  const month = Number(event.end.slice(5, 7)) - 1
   if (localeService.locale === 'en') {
-    return { ...EN_BASE, ...(EN_THEMES[eventId] ?? EN_THEMES['santa-2026']) }
+    const untilShort = `${MONTHS.en[month]} ${day}`
+    return { ...EN_BASE, ...EN_THEMES[event.theme], until: `Until ${untilShort}`, untilShort }
   }
-  return { ...ID_BASE, ...(ID_THEMES[eventId] ?? ID_THEMES['santa-2026']) }
+  const untilShort = `${day} ${MONTHS.id[month]}`
+  return { ...ID_BASE, ...ID_THEMES[event.theme], until: `Sampai ${untilShort}`, untilShort }
 }
