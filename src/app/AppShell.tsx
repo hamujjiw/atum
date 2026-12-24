@@ -9,6 +9,8 @@ import { useTheme } from '@/hooks/useTheme'
 import { flushStaleVoiceReload } from '@/lib/staleVoiceReload'
 import { announcementInbox } from '@/services/announcementInbox'
 import { isWideRoute } from './desktopLayout'
+import { localeService } from '@/services'
+import { homeTitle, pageTitles } from '@/strings/pageMeta'
 import styles from './AppShell.module.css'
 
 const PollGate = lazy(() => import('@/components/app/PollGate'))
@@ -30,6 +32,15 @@ function AnnouncementSlot() {
   )
 }
 
+/** Pengunjung yang belum memilih bahasa (termasuk mesin pencari) tetap melihat judul beranda berbahasa Indonesia. */
+function tabTitle(pathname: string): string {
+  const { locale, explicitLocale } = localeService
+  if (pathname === '/' || pathname === '/mulai') {
+    return homeTitle[explicitLocale === null ? 'id' : locale]
+  }
+  return pageTitles[pathname]?.[locale] ?? 'atum'
+}
+
 export function AppShell() {
   const { pathname } = useLocation()
   useTheme()
@@ -39,6 +50,7 @@ export function AppShell() {
   useLayoutEffect(() => {
     flushStaleVoiceReload(pathname)
     window.scrollTo(0, 0)
+    document.title = tabTitle(pathname)
   }, [pathname])
 
   return (

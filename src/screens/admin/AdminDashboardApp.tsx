@@ -36,6 +36,15 @@ function DashboardShellRoute() {
     adminDashboardService.writeTheme(theme)
   }, [theme])
 
+  // Dasbor memakai HTML yang sama dengan atum.pet, jadi larangan masuk hasil pencarian dipasang di sini.
+  useEffect(() => {
+    const robots = document.createElement('meta')
+    robots.name = 'robots'
+    robots.content = 'noindex'
+    document.head.append(robots)
+    return () => robots.remove()
+  }, [])
+
   useEffect(() => {
     let active = true
     void adminDashboardService.getSession().then((state) => {

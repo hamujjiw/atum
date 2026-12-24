@@ -1,3 +1,5 @@
+import { pageTitles } from '@/strings/pageMeta'
+
 /** Bahasa antarmuka dan isi pelajaran. Disimpan per perangkat, terpisah dari progres, supaya bisa dipilih sebelum ada akun. */
 export type Locale = 'id' | 'en'
 
@@ -15,6 +17,10 @@ const isLocale = (value: unknown): value is Locale => value === 'id' || value ==
 const isIndonesianBookRoute = (): boolean =>
   typeof window !== 'undefined' && window.location.pathname.startsWith('/dengar/')
 
+/** Halaman publik yang judul dan deskripsinya di mesin pencari berbahasa Indonesia (`src/strings/pageMeta.ts`). */
+const isIndonesianLanding = (): boolean =>
+  typeof window !== 'undefined' && pageTitles[window.location.pathname] !== undefined
+
 /** Bawaan bahasa Inggris. Pengguna lama (sudah ada progres tapi belum ada pilihan bahasa) tetap Indonesia dan itu disimpan sekali. */
 function read(): { locale: Locale; explicit: Locale | null } {
   try {
@@ -24,6 +30,8 @@ function read(): { locale: Locale; explicit: Locale | null } {
       window.localStorage.setItem(KEY, 'id')
       return { locale: 'id', explicit: 'id' }
     }
+    // Datang langsung ke halaman publik, misalnya dari hasil pencarian: Indonesia tanpa mengunci pilihan.
+    if (isIndonesianLanding()) return { locale: 'id', explicit: null }
     // Pengunjung baru: simpan juga, supaya progres yang tercatat sesudahnya tidak dikira pengguna lama.
     // Khusus rute publik /dengar/* dari QR buku Indonesia, biarkan kosong agar kunjungan ulang tetap berbahasa Indonesia.
     if (!isIndonesianBookRoute()) {

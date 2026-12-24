@@ -6,6 +6,7 @@ import { isAbsolute, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { collectContentBuckets, type EnDictBucketName } from './scripts/i18n/strings.mjs'
+import { pageDescriptions, pageTitles } from './src/strings/pageMeta.ts'
 import {
   classifyVoiceClip,
   VOICE_BUCKET_SET,
@@ -562,6 +563,64 @@ function mobileBundle(mode: string): Plugin {
   }
 }
 
+const SITE = 'https://atum.pet'
+/** Belum ditawarkan ke mesin pencari: paketnya belum dijual. */
+const NOT_IN_SITEMAP = new Set(['/beli', '/tentang/syarat'])
+
+/**
+ * Satu HTML per halaman publik dengan judul, deskripsi, dan alamat kanoniknya sendiri, plus sitemap.xml. Perayap dan
+ * pratinjau tautan membaca HTML mentah, jadi judul yang dipasang React saja tidak cukup. Isinya selain itu sama persis
+ * dengan index.html, jadi aplikasi berjalan seperti biasa.
+ */
+function publicPages(): Plugin {
+  let outDir = 'dist'
+  const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+  return {
+    name: 'atum-public-pages',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir
+    },
+    closeBundle() {
+      const indexPath = join(outDir, 'index.html')
+      if (!existsSync(indexPath)) return
+      const html = readFileSync(indexPath, 'utf8')
+      for (const [path, title] of Object.entries(pageTitles)) {
+        const description = pageDescriptions[path]
+        if (!description) throw new Error(`Deskripsi ${path} belum ada di src/strings/pageMeta.ts`)
+        let page = html
+        const swap = (pattern: RegExp, value: string) => {
+          if (!pattern.test(page)) throw new Error(`Tag ${pattern} tidak ada di index.html`)
+          page = page.replace(pattern, (_all, before: string, after: string) =>
+            [before, escape(value), after].join(''),
+          )
+        }
+        swap(/(<html lang=")en(")/, 'id')
+        swap(/(<title>)[^<]*(<\/title>)/, title.id)
+        swap(/(<meta\s+name="description"\s+content=")[^"]*(")/, description)
+        swap(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, title.id)
+        swap(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, description)
+        swap(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `${SITE}${path}`)
+        swap(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `${SITE}${path}`)
+        const file = join(outDir, `${path.slice(1)}.html`)
+        mkdirSync(join(file, '..'), { recursive: true })
+        writeFileSync(file, page)
+      }
+      const urls = ['/', ...Object.keys(pageTitles).filter((path) => !NOT_IN_SITEMAP.has(path))]
+      writeFileSync(
+        join(outDir, 'sitemap.xml'),
+        [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ...urls.map((path) => `  <url><loc>${SITE}${path}</loc></url>`),
+          '</urlset>',
+          '',
+        ].join('\n'),
+      )
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const isMobile = mode === 'mobile'
   const modeEnv =
@@ -601,7 +660,7 @@ export default defineConfig(({ mode }) => {
       storyTitles(),
       voiceIndexSplit(mode),
       emitBuildInfo(mode),
-      ...(mode === 'artifact' || isMobile ? [] : [chunkGraph(), swPrecache()]),
+      ...(mode === 'artifact' || isMobile ? [] : [chunkGraph(), swPrecache(), publicPages()]),
       ...(isMobile ? [mobileBundle(mode)] : []),
     ],
     define: {
