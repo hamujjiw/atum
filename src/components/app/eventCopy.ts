@@ -4,7 +4,7 @@ import { localeService } from '@/services/local/localeService'
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 
 export interface EventCopy {
-  /** Kalimat komik pembuka, satu per panel (gambarnya di `eventStories.ts`). */
+  /** Kalimat komik pembuka, satu per panel dengan patah barisnya (gambarnya di `eventStories.ts`). */
   comic?: readonly string[]
   comicNext: string
   comicDone: string
@@ -102,10 +102,10 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
       'Set ini balik lagi tiap Tahun Baru. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Tahun Baru',
     comic: [
-      'Tahun baru, salju di mana-mana!',
-      'Kucingmu bikin teman dari salju.',
-      'Besoknya, tinggal topi sama syalnya.',
-      'Ya udah, kucingmu aja yang jadi bonekanya.',
+      'Tahun baru,\nsalju di mana-mana!',
+      'Kucingmu bikin\nteman dari salju.',
+      'Besoknya,\ntinggal topinya.',
+      'Ya udah, dia aja yang jadi bonekanya.',
     ],
   },
   'setsubun-2027': {
@@ -120,9 +120,9 @@ const ID_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
       'Set ini balik lagi tiap Februari. Yang udah kamu dapat tetap di Lemari selamanya.',
     wardrobeStripTitle: 'Event Setsubun',
     comic: [
-      'Tiap Setsubun, oni pasti dilempari kacang.',
-      'Padahal oni yang satu ini penakut.',
-      'Kucingmu malah ngajak dia main.',
+      'Tiap Setsubun,\noni dilempari kacang.',
+      'Padahal dia\npenakut.',
+      'Kucingmu malah\nngajak main.',
       'Sejak hari itu, mereka jadi kembaran.',
     ],
   },
@@ -151,9 +151,9 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     returnsNote: 'This set comes back every New Year. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'New Year Event',
     comic: [
-      'New Year, and snow everywhere!',
-      'Your cat makes a friend out of snow.',
-      'By morning, just a hat and scarf.',
+      'New Year, and\nsnow everywhere!',
+      'Your cat makes\na snow friend.',
+      'By morning,\njust a hat.',
       'Fine, your cat will be the snowman.',
     ],
   },
@@ -168,9 +168,9 @@ const EN_THEMES: Record<SeasonalEventId, EventThemeCopy> = {
     returnsNote: 'This set comes back every February. Once you get it, it’s yours to keep.',
     wardrobeStripTitle: 'Setsubun Event',
     comic: [
-      'Every Setsubun, oni get pelted with beans.',
-      'But this oni is a total scaredy-cat.',
-      'So your cat asks it to play.',
+      'Every Setsubun,\nbeans fly at oni.',
+      'But this one\nis so timid.',
+      'So your cat\nasks it to play.',
       'They’ve been twins ever since.',
     ],
   },
