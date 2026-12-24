@@ -22,6 +22,26 @@ const ukur = async (nama) => {
     document.documentElement.scrollHeight - innerHeight,
   ])
   if (x > 0 || y > 0) console.log('meluap', nama, x, y)
+  // Lembar jawaban tidak menutupi pilihan, ubin, atau kotak tulis; di desktop bloknya di tengah layar.
+  const [tutup, geser] = await page.evaluate(() => {
+    const kotak = (e) => e.getBoundingClientRect()
+    const isi = [
+      ...document.querySelectorAll(
+        'button[class*="choice"], [class*="_line"], svg[class*="traceCanvas"]',
+      ),
+    ]
+    const lembar = document.querySelector('section[class*="feedback"]')
+    const bilah = document.querySelector('main > [class*="top"], main > [class*="_end"]')
+    const bawah = document.querySelector('main > [class*="dock"], main > [class*="foot"]')
+    return [
+      lembar ? Math.max(0, ...isi.map((e) => kotak(e).bottom - kotak(lembar).top)) : 0,
+      bilah && bawah && innerWidth >= 1024
+        ? Math.abs(kotak(bilah).top - (innerHeight - kotak(bawah).bottom))
+        : 0,
+    ]
+  })
+  if (tutup > 0) console.log('tertutup', nama, Math.round(tutup))
+  if (geser > 12) console.log('tidak di tengah', nama, Math.round(geser))
   await page.screenshot({ path: `${folder}/${nama}.png` })
 }
 await ukur('00-awal')

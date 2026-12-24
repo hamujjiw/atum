@@ -368,6 +368,21 @@
   padding-bottom: 0;
 }
 
+/* Lembar jawaban ringkas: penjelasan di samping kucing, bukan di baris sendiri, supaya pilihan tidak tertutup. */
+.room + div [class*='fbMascot'] {
+  width: 56px;
+  height: 56px;
+}
+
+.room + div [class*='fbCorrection'] > [class*='fbText'] {
+  display: flex;
+}
+
+.room + div [class*='fbTitle'] {
+  font-size: var(--type-heading);
+  line-height: var(--type-heading-leading);
+}
+
 .held {
   visibility: hidden;
 }
@@ -379,7 +394,7 @@
 
   .room {
     gap: var(--space-3);
-    padding-block: var(--space-2) 108px;
+    padding-block: var(--space-2) 120px;
   }
 
   .answers {
@@ -424,8 +439,39 @@
 }
 
 @media (min-width: 1024px) {
+  /* Sama dengan aplikasi: satu blok di tengah, tombol tepat di bawah isi, tanpa ruang cadangan versi HP. */
+  .room {
+    padding-bottom: 0;
+  }
+
+  main > .room + [class*='dock'] > [class*='foot'] {
+    padding-top: calc(var(--space-8) + var(--space-5));
+  }
+
+  .end {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding-bottom: 0;
+  }
+
+  /* Lembar jawaban setinggi sel tombol Periksa. */
+  .room + div > section {
+    padding-block: var(--space-2);
+  }
+
+  .cardFoot {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: 0 18px;
+  }
+
+  .cardFoot > button {
+    width: 100%;
+  }
+
   .home {
-    max-width: 640px;
+    max-width: 560px;
     width: 100%;
     margin-inline: auto;
   }
@@ -436,6 +482,10 @@
 
   .grid[data-tiga] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid[data-tiga] .tile:last-child {
+    grid-column: auto;
   }
 }
 

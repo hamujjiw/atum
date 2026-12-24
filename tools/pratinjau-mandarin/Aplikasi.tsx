@@ -180,7 +180,7 @@ function Kartu({
         </span>
         <div className={cx(teach.card, teach.raisedCard)}>{children}</div>
       </div>
-      <div className={player.foot}>
+      <div className={cx(player.foot, g.cardFoot)}>
         <Button block onClick={onLanjut}>
           {tombol}
         </Button>
@@ -232,7 +232,7 @@ function Pilih({
       <div className={cx(player.body, g.room)}>
         <h1 className={exercise.title}>{judul}</h1>
         {atas}
-        <div className={kolom ? g.toneChoice : g.answers}>
+        <div className={kolom && opsi.length === 4 ? g.toneChoice : g.answers}>
           {urutan.map((i) => (
             <ChoiceButton key={i} align="center" state={keadaan(i)} onClick={() => setPilih(i)}>
               {opsi[i]}
@@ -730,8 +730,9 @@ function Pemutar({
         </div>
       </main>
     )
+  const pilihan = ['pilihNada', 'pilihBunyi', 'pilih'].includes(kini.l.k)
   return (
-    <main className={player.screen}>
+    <main className={cx(player.screen, pilihan && player.choiceLocked)}>
       <div className={player.top}>
         <IconButton icon="close" label="Tutup" onClick={onTutup} />
         <div className={player.barWrap}>
@@ -828,7 +829,7 @@ export function Aplikasi() {
             ? 'Lanjut belajar'
             : 'Mulai belajar'}
       </Button>
-      <div className={g.grid} data-tiga={daftar.length === 3 || daftar.length === 5 || undefined}>
+      <div className={g.grid} data-tiga={daftar.length === 3 || undefined}>
         {daftar.map((s) => (
           <button
             key={s.id}
