@@ -2811,6 +2811,18 @@ export const t: Strings = {
       name: 'Little Oni',
       line: 'Looks fierce, but scared of beans.',
     },
+    hina: {
+      name: 'Hina Doll',
+      line: 'Sitting pretty on a lantern-lit stage.',
+    },
+    sanshoku: {
+      name: 'Hanami Dango',
+      line: 'Came for sakura, left as dango.',
+    },
+    koinobori: {
+      name: 'Koi Rider',
+      line: 'Up in the sky on a giant koi.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {

@@ -2844,6 +2844,18 @@ export const t = {
       name: 'Oni Mungil',
       line: 'Mukanya galak, tapi takut kacang.',
     },
+    hina: {
+      name: 'Boneka Hina',
+      line: 'Duduk manis di panggung berlentera.',
+    },
+    sanshoku: {
+      name: 'Dango Tiga Warna',
+      line: 'Datang buat sakura, pulang jadi dango.',
+    },
+    koinobori: {
+      name: 'Penunggang Koi',
+      line: 'Terbang naik koi raksasa.',
+    },
   } satisfies Record<SetId, { name: string; line: string }>,
 
   wardrobe: {
