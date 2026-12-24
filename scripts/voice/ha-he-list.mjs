@@ -4,14 +4,17 @@ import { pathToFileURL } from 'node:url'
 import {
   haHeReading,
   katakanaHaHeTopic,
+  nadaReading,
   needsKatakanaHaHe,
   particleReading,
   voiceOf,
 } from './shared.mjs'
 
-export const haHeList = () =>
+/** Klip bertulisan kanji dari nada.json didengar tools/voice/nada.py, jadi hanya ikut kalau `all`. */
+export const haHeList = (all = false) =>
   JSON.parse(readFileSync('scripts/voice/texts.json', 'utf8'))
-    .filter((entry) => entry.speaker !== 'kana' && /[はへ一-龯々]/.test(entry.key))
+    .filter((entry) => entry.speaker !== 'kana')
+    .filter((entry) => all || (/[はへ一-龯々]/.test(entry.key) && !nadaReading(entry)))
     .map((entry) => ({
       key: entry.key,
       text: entry.text,
@@ -25,4 +28,4 @@ export const haHeList = () =>
     }))
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href)
-  process.stdout.write(JSON.stringify(haHeList()))
+  process.stdout.write(JSON.stringify(haHeList(process.argv.includes('--semua'))))
