@@ -1,0 +1,211 @@
+.map {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  border-radius: var(--radius-sheet);
+  background: var(--asagi-100);
+  overflow: hidden;
+}
+
+.map > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map ol {
+  list-style: none;
+}
+
+.land {
+  fill: color-mix(in srgb, var(--koke) 14%, var(--koke-100));
+}
+
+.ferry,
+.bed,
+.rail,
+.sleepers,
+.soonLine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ferry,
+.soonLine {
+  stroke: var(--color-primary);
+  stroke-width: 4;
+  stroke-dasharray: 0.5 9;
+}
+
+.soonLine {
+  stroke: var(--color-text-muted);
+  stroke-width: 3.5;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.soonLine[data-on='true'] {
+  opacity: 1;
+}
+
+.bed {
+  stroke: var(--color-surface);
+  stroke-width: 6;
+}
+
+.rail {
+  stroke: var(--color-primary);
+  stroke-width: 7;
+}
+
+/* Belang putih di tengah garis, seperti lambang rel di peta Jepang; hilang saat peta mundur supaya tidak ramai. */
+.sleepers {
+  stroke: var(--color-surface);
+  stroke-width: 2.6;
+  stroke-dasharray: 7 7;
+  stroke-linecap: butt;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.map[data-wide='true'] .sleepers {
+  opacity: 0;
+}
+
+.train {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trainBody {
+  fill: var(--color-surface);
+  stroke: var(--color-primary-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.trainRoof {
+  fill: var(--color-primary-border);
+}
+
+.trainGlass {
+  fill: var(--color-primary-ink);
+}
+
+.dot,
+.stop,
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Stasiun: cincin yang menyala saat keretanya sampai. */
+.dot::before {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border: 4px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface);
+  content: '';
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+.dot[data-on='false']::before {
+  border-color: var(--color-border-strong);
+  transform: scale(0.62);
+}
+
+/* Peta sudah mundur: hanya batas level yang tetap bertitik. */
+.map[data-wide='true'] .dot::before {
+  transform: scale(0);
+}
+
+.map[data-wide='true'] .dot[data-border='true']::before {
+  transform: scale(0.85);
+}
+
+.dot.dotSoon::before {
+  border-color: var(--color-text-muted);
+  transform: scale(0);
+}
+
+.map[data-wide='true'] .dotSoon[data-on='true']::before {
+  transform: scale(0.85);
+}
+
+.stopCard,
+.pill {
+  position: absolute;
+  left: 0;
+  width: max-content;
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-heavy);
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px) scale(0.6);
+  transition:
+    transform var(--duration-slow) var(--ease-spring),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+[data-on='true'] > .stopCard,
+[data-on='true'] > .pill {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.stopCard {
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  transform-origin: 50% 100%;
+}
+
+.stopName {
+  position: relative;
+  margin-top: -8px;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-color);
+}
+
+.stopCard .stamp {
+  --stamp-w: 68px;
+}
+
+.pill {
+  bottom: -14px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-primary-ink);
+  line-height: 1.35;
+}
+
+.kana {
+  background: var(--color-primary);
+  color: var(--color-on-color);
+}
+
+.pillSoon {
+  background: none;
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+}

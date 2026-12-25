@@ -52,10 +52,8 @@ async function seedKanjiTraceOnly(page: Page) {
 async function onboard(page: Page, kana: RegExp) {
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
-  // Sapaan, lalu pilihan bahasa (bahasa Indonesia sudah terpilih).
+  // Pilihan bahasa (bahasa Indonesia sudah terpilih).
   await button(page, 'Lanjut').click()
-  await button(page, 'Lanjut').click()
-  await button(page, 'Lewati').click()
   await button(page, /^Adopsi /).click()
   await page.getByRole('radio', { name: /Budaya/ }).click()
   await button(page, 'Lanjut').click()
@@ -68,7 +66,7 @@ async function onboard(page: Page, kana: RegExp) {
 }
 
 async function beginPlacement(page: Page) {
-  await onboard(page, /^Hiragana\s+Lanjut belajar/)
+  await onboard(page, /^Hiragana$/)
   await seedVerifiedKana(page)
   await page.goto('/tes')
   await expect(page).toHaveURL(/\/tes$/)
@@ -489,7 +487,7 @@ test('tes penempatan: bank setiap kota menguji semua Paw kota itu saja', async (
 })
 
 test('tes penempatan: merasa bisa hiragana belum cukup untuk membuka paw', async ({ page }) => {
-  await onboard(page, /^Hiragana\s+Lanjut belajar/)
+  await onboard(page, /^Hiragana$/)
   await expect(page).toHaveURL(/\/kana$/)
   await page.goto('/pelajaran/paw-01')
   await expect(page).toHaveURL(/\/kana$/)
@@ -939,15 +937,12 @@ test('profil: kucing bisa dielus dengan menggeser, hatinya tidak tertutup gelemb
   await expect(page.getByText('Sayang kamu!').first()).toBeVisible()
 })
 
-test('kenalan: cerita singkat lalu adopsi kucing', async ({ page }) => {
+test('kenalan: pilih bahasa lalu adopsi kucing', async ({ page }) => {
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
-  await expect(page.getByRole('heading', { name: 'Halo, ini atum!' })).toBeVisible()
-  await expect(button(page, 'Lewati')).toHaveCount(0)
-  await button(page, 'Lanjut').click()
-  await expect(page.getByRole('heading', { name: 'Mau belajar pakai bahasa apa?' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Pilih bahasa aplikasi' })).toBeVisible()
   await expect(page.getByRole('radio', { name: /Bahasa Indonesia/ })).toBeChecked()
-  for (let step = 0; step < 4; step += 1) await button(page, 'Lanjut').click()
+  await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
   // Empat kartu karakter sudah tidak ada: yang dipilih sifatnya, dan nama kucing wajib diisi.
   await expect(page.getByRole('radio', { name: /^Ace/ })).toHaveCount(0)
@@ -968,9 +963,8 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
   await page.setViewportSize({ width: 375, height: 660 })
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
+  // Pilihan bahasa (bahasa Indonesia sudah terpilih).
   await button(page, 'Lanjut').click()
-  await button(page, 'Lanjut').click()
-  await button(page, 'Lewati').click()
   await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
   for (const trait of ['Rajin', 'Mager', 'Lincah', 'Manja']) {
     await expect(page.getByRole('radio', { name: new RegExp(`^${trait}`) })).toBeInViewport({
@@ -1113,9 +1107,8 @@ test('onboarding: pilihan alasan muat satu layar di HP kecil', async ({ page }) 
   await page.setViewportSize({ width: 375, height: 660 })
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
+  // Pilihan bahasa (bahasa Indonesia sudah terpilih).
   await button(page, 'Lanjut').click()
-  await button(page, 'Lanjut').click()
-  await button(page, 'Lewati').click()
   await button(page, /^Adopsi /).click()
   await page.getByRole('radio', { name: /Budaya/ }).waitFor()
   await settled(page)

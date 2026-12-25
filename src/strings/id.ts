@@ -1,6 +1,7 @@
 import type { CatMood } from '@/domain/mascot'
 import type { LessonKind } from '@/domain/content'
 import type { SetId } from '@/domain/costume'
+import { OPEN_CITIES, OPEN_PAWS, TOP_LEVEL } from '@/domain/city'
 import type { DayPart } from '@/domain/dates'
 import type { CoatId, ColorId, EarId, EyeId, PatternId, TailId } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
@@ -15,13 +16,6 @@ export interface BubbleLine {
   jp: string
   romaji: string
   id: string
-}
-
-interface IntroSlide {
-  title: string
-  body: string
-  /** Sorotan kecil di atas judul. */
-  badge?: string
 }
 
 export const t = {
@@ -214,8 +208,8 @@ export const t = {
     /** Pilihan bahasa di Pengaturan, sependek pilihan lainnya. */
     setting: { id: 'Indonesia', en: 'English' },
     question: {
-      id: 'Mau belajar pakai bahasa apa?',
-      en: 'Which language do you want to learn in?',
+      id: 'Pilih bahasa aplikasi',
+      en: 'Choose your app language',
     },
   },
 
@@ -231,40 +225,17 @@ export const t = {
   },
 
   intro: {
-    skip: 'Lewati',
-    back: 'Kembali',
     next: 'Lanjut',
-    progress: (current: number, total: number) => `Bagian ${current} dari ${total}`,
-    slides: [
-      {
-        title: 'Halo, ini atum!',
-        body: 'Belajar bahasa Jepang dari nol sampai tingkat JLPT N3.',
-      },
-      {
-        title: 'Sedikit, tapi tiap hari',
-        body: 'Mulai dari huruf dan kata sehari-hari, lewat sesi singkat sesuai waktumu.',
-      },
-      {
-        title: 'Ikuti jejaknya',
-        body: 'Tiap Paw satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 sampai N3.',
-      },
-      {
-        title: 'Ada yang menemanimu',
-        body: 'Setiap kamu belajar, kucingmu ikut senang. Jangan lupa dielus juga.',
-      },
-    ] as IntroSlide[],
     adopt: (name: string) => `Adopsi ${name}`,
-    wordMeaning: 'air',
-    goal: 'できた！',
   },
 
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Kurikulumnya ikut JLPT N5 sampai N3',
+    jlpt: (top: string) => `Ikut JLPT N5 sampai ${top}`,
     reasons: {
       budaya: 'Budaya dan hiburan',
-      kerja: 'Kerja atau magang di Jepang',
+      kerja: 'Kerja atau magang',
       studi: 'Studi',
       penasaran: 'Cuma penasaran',
     },
@@ -279,19 +250,13 @@ export const t = {
     kanaTitle: 'Kana apa yang sudah kamu bisa?',
     routeTitle: 'Rute belajarmu',
     routeKana: 'Kana',
-    routeBasics: 'Dasar',
-    routeKanaTest: 'Tes singkat',
-    routeComingSoon: 'Segera hadir',
+    routeKanaTest: 'Tes kana',
+    routeSoon: (level: string) => `${level} segera hadir`,
     levelTitle: 'Mau mulai dari mana?',
     kana: {
       none: 'Belum sama sekali',
       hiragana: 'Hiragana',
       both: 'Hiragana dan katakana',
-    },
-    kanaDetail: {
-      none: 'Mulai pelan dari huruf dasar',
-      hiragana: 'Lanjut belajar, atau tes kapan saja',
-      both: 'Langsung tes singkat lewati kana',
     },
   },
 
@@ -407,6 +372,9 @@ export const t = {
       earlyN3: 'Setara N3 awal',
       midN3: 'Setara N3 menengah',
       N3: 'Setara N3',
+      earlyN2: 'Setara N2 awal',
+      midN2: 'Setara N2 menengah',
+      N2: 'Setara N2',
     },
     dontKnow: 'Aku belum tahu',
     exit: 'Tutup tes',
@@ -2285,7 +2253,7 @@ export const t = {
     title: 'Tentang atum',
     whatTitle: 'Apa itu atum',
     whatBody: [
-      'atum adalah aplikasi web belajar bahasa Jepang yang mengikuti tingkat JLPT N5 sampai N3, tersedia dalam bahasa Indonesia dan Inggris.',
+      `atum adalah aplikasi web belajar bahasa Jepang yang mengikuti tingkat JLPT N5 sampai ${TOP_LEVEL}, tersedia dalam bahasa Indonesia dan Inggris.`,
       'Belajar huruf, kata, dan pola kalimat melalui sesi singkat bersama Atum, Miko, Ace, dan Mochi.',
     ],
     howTitle: 'Cara belajarnya',
@@ -2317,7 +2285,7 @@ export const t = {
       'Kana dan Fukuoka gratis selamanya, tanpa iklan. Saat ini semua materi lain yang sudah rilis juga masih gratis.',
     releaseTitle: 'Isi versi ini',
     release: [
-      '168 Paw di 7 kota (JLPT N5 sampai N3), beserta ulangan dan ujian.',
+      `${OPEN_PAWS} Paw di ${OPEN_CITIES} kota (JLPT N5 sampai ${TOP_LEVEL}), beserta ulangan dan ujian.`,
       'Hiragana, katakana, kanji, dan koleksi kata yang mengikuti progres belajar.',
       'Buku Paw dalam PDF beserta audionya, dan latihan Kotoba N3.',
       'Obrolan kucing, cerita, surat Tegami, serta rekaman suara bahasa Jepang.',

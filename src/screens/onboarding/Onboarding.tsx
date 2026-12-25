@@ -1,14 +1,16 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { Button, Icon, IconButton, Jp, type IconName } from '@/components/ui'
+import { Button, Cat, Icon, Jp, type IconName } from '@/components/ui'
 import { KANA_STAGE_PATH } from '@/domain/kanaGate'
+import { TOP_LEVEL } from '@/domain/city'
 import { SUGGESTED_GOAL } from '@/domain/focus'
 import type { DailyGoal } from '@/domain/goals'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import type { KanaKnowledge, Reason } from '@/services/types'
 import { t } from '@/strings'
-import { OnboardingRoute } from './OnboardingRoute'
+import { FLOW_STEPS, FlowHero } from './FlowHero'
+import { RouteMap } from './RouteMap'
 import styles from './Onboarding.module.css'
 
 const reasons: { value: Reason; icon: IconName }[] = [
@@ -17,6 +19,12 @@ const reasons: { value: Reason; icon: IconName }[] = [
   { value: 'studi', icon: 'book' },
   { value: 'penasaran', icon: 'eye' },
 ]
+const titles = {
+  reason: t.onboarding.reasonTitle,
+  goal: t.onboarding.goalTitle,
+  kana: t.onboarding.kanaTitle,
+  route: t.onboarding.routeTitle,
+}
 const goals: DailyGoal[] = [1, 2, 4]
 const steps = ['reason', 'goal', 'kana', 'route'] as const
 const kanaOptions: { value: KanaKnowledge; glyph: string }[] = [
@@ -76,6 +84,8 @@ export function Onboarding() {
   const current = steps[step]
   const ready = [reason, goal, kana, true][step] !== null
 
+  const picked = [reason, goal, kana][step] !== null
+
   const next = async () => {
     if (busy) return
     if (current !== 'route') {
@@ -98,38 +108,29 @@ export function Onboarding() {
 
   return (
     <main className={styles.screen}>
-      <div className={styles.top}>
-        <IconButton
-          icon="chevronLeft"
-          label={t.common.back}
-          onClick={() => (step === 0 ? navigate('/kenalan') : setStep(step - 1))}
+      <FlowHero
+        step={FLOW_STEPS - steps.length + step + 1}
+        onBack={() => (step === 0 ? navigate('/kenalan') : setStep(step - 1))}
+        title={titles[current ?? 'reason']}
+        note={current === 'route' ? t.onboarding.jlpt(TOP_LEVEL) : undefined}
+      >
+        <Cat
+          mood={current === 'route' ? 'happy' : 'idle'}
+          expression={current !== 'route' && picked ? 'happy' : undefined}
+          size="var(--flow-cat)"
+          tight
+          label=""
         />
-        <div
-          className={styles.steps}
-          role="img"
-          aria-label={t.onboarding.step(step + 1, steps.length)}
-        >
-          {steps.map((key, index) => (
-            <span key={key} className={cx(index <= step && styles.stepOn)} />
-          ))}
-        </div>
-        <span className={styles.stepText}>
-          {step + 1}/{steps.length}
-        </span>
-      </div>
+      </FlowHero>
 
       <div
         className={styles.body}
         role={current === 'route' ? undefined : 'radiogroup'}
         aria-labelledby="judul-langkah"
-        data-grid={current === 'reason' || undefined}
+        data-step={current}
       >
         {current === 'reason' && (
           <>
-            <h1 id="judul-langkah" className={styles.title}>
-              {t.onboarding.reasonTitle}
-            </h1>
-            <p className={cx(styles.hint, styles.jlpt)}>{t.onboarding.jlpt}</p>
             {reasons.map((item) => (
               <Option
                 key={item.value}
@@ -143,9 +144,6 @@ export function Onboarding() {
         )}
         {current === 'goal' && (
           <>
-            <h1 id="judul-langkah" className={styles.title}>
-              {t.onboarding.goalTitle}
-            </h1>
             {goals.map((value) => (
               <Option
                 key={value}
@@ -166,9 +164,6 @@ export function Onboarding() {
         )}
         {current === 'kana' && (
           <>
-            <h1 id="judul-langkah" className={styles.title}>
-              {t.onboarding.kanaTitle}
-            </h1>
             {kanaOptions.map((item) => (
               <Option
                 key={item.value}
@@ -176,15 +171,14 @@ export function Onboarding() {
                 onSelect={() => setKana(item.value)}
                 icon={<Jp>{item.glyph}</Jp>}
                 title={t.onboarding.kana[item.value]}
-                detail={t.onboarding.kanaDetail[item.value]}
               />
             ))}
           </>
         )}
-        {current === 'route' && <OnboardingRoute skipKana={kana === 'both'} />}
+        {current === 'route' && <RouteMap skipKana={kana === 'both'} />}
       </div>
 
-      <div className={cx(styles.foot, current === 'route' && styles.routeFoot)}>
+      <div className={styles.foot}>
         <Button block disabled={!ready || busy} loading={busy} onClick={() => void next()}>
           {t.common.continue}
         </Button>

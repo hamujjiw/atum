@@ -246,7 +246,7 @@ test('tur gerbang kana: pengguna belum buka Paw tetap bisa putar ulang dari Peng
   await expect(page.locator('[data-tour-card]')).toHaveCount(0)
 })
 
-test('rute belajarmu: muat tanpa gulir di 360x640 & 375x660 dengan kota dan Atum utuh', async ({
+test('rute belajarmu: muat tanpa gulir di 360x640 & 375x660 dengan semua kota', async ({
   page,
 }) => {
   for (const [width, height] of [
@@ -265,11 +265,11 @@ test('rute belajarmu: muat tanpa gulir di 360x640 & 375x660 dengan kota dan Atum
 
     const route = page.getByRole('list', { name: 'Rute belajarmu' })
     await expect(route.getByRole('listitem')).toHaveText([
-      /Kana.*Dasar/,
-      /JLPT N5.*Fukuoka, Hiroshima/,
-      /JLPT N4.*Okayama, Kobe/,
-      /JLPT N3.*Osaka, Kyoto, Nagoya/,
-      N2_RELEASED ? /JLPT N2.*Shizuoka, Yokohama/ : /Segera hadir.*N2/,
+      /Kana/,
+      /N5.*Fukuoka, Hiroshima/,
+      /N4.*Okayama, Kobe/,
+      /N3.*Osaka, Kyoto, Nagoya/,
+      N2_RELEASED ? /N2.*Shizuoka, Yokohama, Tokyo, Sendai/ : /N2 segera hadir/,
     ])
     await expect(next).toBeInViewport({ ratio: 1 })
     const fits = await page.evaluate(() => ({

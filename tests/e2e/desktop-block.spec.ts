@@ -121,13 +121,19 @@ for (const [width, height] of [
       await page.goto('/mulai')
       await page.getByRole('button', { name: 'Mulai belajar' }).click()
       const next = page.getByRole('button', { name: /^(Lanjut|Adopsi)/ })
-      for (let step = 0; step < 6; step += 1) {
+      for (let step = 0; step < 2; step += 1) {
         await expect(next).toBeEnabled()
         await expectOneBlock(page, `kenalan ${step + 1}`)
         await next.click()
       }
       await expect(page).toHaveURL(/\/onboarding$/)
-      await expectOneBlock(page, 'onboarding')
+      for (const step of ['alasan', 'target', 'kana']) {
+        await expectOneBlock(page, step)
+        await page.getByRole('radio').first().click()
+        await next.click()
+      }
+      await expect(page.getByRole('heading', { name: 'Rute belajarmu' })).toBeVisible()
+      await expectOneBlock(page, 'rute')
     })
   })
 }

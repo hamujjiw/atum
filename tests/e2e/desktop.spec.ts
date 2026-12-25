@@ -25,10 +25,8 @@ test('desktop: layar pembuka sampai onboarding memakai lebar layar', async ({ pa
   await expectNoHorizontalScroll(page)
 
   await button(page, 'Mulai belajar').click()
-  // Sapaan, lalu pilihan bahasa (bahasa Indonesia sudah terpilih).
+  // Pilihan bahasa (bahasa Indonesia sudah terpilih).
   await button(page, 'Lanjut').click()
-  await button(page, 'Lanjut').click()
-  await button(page, 'Lewati').click()
   await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
   await expectNoHorizontalScroll(page)
   await button(page, /^Adopsi /).click()

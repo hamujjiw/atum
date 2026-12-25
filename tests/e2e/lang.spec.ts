@@ -30,7 +30,6 @@ test('pengguna lama dengan progres tanpa atum:lang tetap Indonesia', async ({ pa
 test('memilih Indonesia di /kenalan mengganti bahasa', async ({ page }) => {
   await page.goto('/')
   await button(page, 'Start learning').click()
-  await button(page, 'Next').click()
   const english = page.getByRole('radio', { name: /English/ })
   const indonesian = page.getByRole('radio', { name: /Bahasa Indonesia/ })
   await expect(english).toBeChecked()
@@ -39,20 +38,7 @@ test('memilih Indonesia di /kenalan mengganti bahasa', async ({ page }) => {
   await button(page, 'Next').click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'id')
   expect(await page.evaluate(() => localStorage.getItem('atum:lang'))).toBe('id')
-  await expect(page.getByText('みず', { exact: true })).toBeVisible()
-  await expect(page.getByText('air', { exact: true })).toBeVisible()
-  await expect(page.getByText(/mizu/i)).toHaveCount(0)
-})
-
-test('slide 2 /kenalan mode Inggris menampilkan みず dan water tanpa romaji', async ({ page }) => {
-  await page.goto('/')
-  await button(page, 'Start learning').click()
-  await button(page, 'Next').click()
-  await button(page, 'Next').click()
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByText('みず', { exact: true })).toBeVisible()
-  await expect(page.getByText('water', { exact: true })).toBeVisible()
-  await expect(page.getByText(/mizu/i)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
 })
 
 test('halaman dan papan kana menonaktifkan terjemahan otomatis browser', async ({ page }) => {

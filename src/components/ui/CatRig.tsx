@@ -110,9 +110,10 @@ export function CatRig({
 }: CatRigProps) {
   const allow2DEngine = !face && !outfit && !host && look?.coat !== 'panjang'
   const costume25D = useCostume25D(wear, allow2DEngine)
-  // Selama kostumnya dimuat, kucing bergerak tampil polos dengan mesin yang sama, bukan gambar lama.
-  const use2DEngine =
-    allow2DEngine && (Boolean(costume25D) || (!still && (!wear || HAS_COSTUME_25D.has(wear))))
+  // Selama kostumnya dimuat, kucing bergerak tampil polos dengan mesin yang sama, bukan gambar lama. Contoh diam di
+  // pembuat kucing (`tight`) juga memakai mesin ini.
+  const plain2D = still ? tight && !wear : !wear || HAS_COSTUME_25D.has(wear)
+  const use2DEngine = allow2DEngine && (Boolean(costume25D) || plain2D)
   const prefix = `c${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const html = useMemo(() => {
     if (use2DEngine) return ''

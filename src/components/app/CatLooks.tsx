@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { Cat, ChoiceButton, Icon } from '@/components/ui'
+import { SeasonalBackdrop } from './SeasonalBackdrop'
 import { colorLabel, patternLabel } from './catLookLabels'
 import {
   CAT_NAME_MAX,
@@ -221,12 +222,9 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
     <div className={styles.shell}>
       <div className={styles.root}>
         <div className={styles.stage}>
-          <span
-            className={cx(styles.stageHint, !canInteractStage && styles.stageHintHidden)}
-            aria-hidden={!canInteractStage || undefined}
-          >
-            {t.wardrobe.stageHint}
-          </span>
+          <div className={styles.stageScene} aria-hidden="true">
+            <SeasonalBackdrop variant="profile" />
+          </div>
           <div
             className={styles.stageFrame}
             onPointerUp={resetStageYaw}

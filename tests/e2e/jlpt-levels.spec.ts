@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test } from './base.ts'
 import type { Course, ExamContent } from '../../src/domain/content.ts'
-import { HIDDEN_CITIES, N2_RELEASED } from '../../src/domain/city.ts'
+import { HIDDEN_CITIES, N2_RELEASED, TOP_LEVEL } from '../../src/domain/city.ts'
 import { levelProgressOf } from '../../src/domain/journey.ts'
 import { levelExamOf, levelExamQuestions } from '../../src/domain/levelExam.ts'
 
@@ -198,9 +198,6 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
   for (const width of [375, 360]) {
     await page.setViewportSize({ width, height: width === 375 ? 660 : 640 })
     await page.goto('/onboarding')
-    await expect(
-      page.getByText('Kurikulumnya ikut JLPT N5 sampai N3', { exact: true }),
-    ).toBeVisible()
     await expect(page.getByRole('radio')).toHaveCount(4)
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
@@ -227,21 +224,13 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     await next.click()
     const route = page.getByRole('list', { name: 'Rute belajarmu' })
     await expect(route.getByRole('listitem')).toHaveCount(5)
-    await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N5' })).toHaveCount(1)
-    await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N4' })).toHaveCount(1)
-    await expect(route.getByRole('listitem').filter({ hasText: 'JLPT N3' })).toHaveCount(1)
-    const comingSoon = route.getByRole('listitem').filter({ hasText: 'Segera hadir' })
+    await expect(route.getByRole('listitem').filter({ hasText: 'N5' })).toHaveCount(1)
+    await expect(route.getByRole('listitem').filter({ hasText: 'N4' })).toHaveCount(1)
+    await expect(route.getByRole('listitem').filter({ hasText: 'N3' })).toHaveCount(1)
+    const comingSoon = route.getByRole('listitem').filter({ hasText: 'segera hadir' })
     await expect(comingSoon).toHaveCount(N2_RELEASED ? 0 : 1)
     await expect(route.getByRole('listitem').last()).toContainText('N2')
-    for (const stop of await comingSoon.all()) {
-      const atum = stop.locator('[aria-hidden="true"] [data-cat="atum"][data-face]')
-      await expect(atum).toBeVisible()
-      await expect(atum.locator('.crown')).toBeVisible()
-      const gaze = atum.locator('.eyes-open .eyes-look')
-      await expect(gaze).toHaveCSS('transform', 'matrix(1, 0, 0, 1, -2.5, 0)')
-      await expect(gaze.locator('.eye > ellipse')).toHaveCount(2)
-      await expect(gaze.locator('.eye > circle:visible')).toHaveCount(6)
-    }
+    await expect(page.getByText(`Ikut JLPT N5 sampai ${TOP_LEVEL}`, { exact: true })).toBeVisible()
     await expect(route.getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
     await expect(next).toBeInViewport({ ratio: 1 })
     const size = await page.evaluate(() => [

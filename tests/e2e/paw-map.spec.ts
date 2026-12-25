@@ -3,6 +3,7 @@ import { accountState, seedAccount, type Account } from './accounts.ts'
 import stages from '../../content/stages.json' with { type: 'json' }
 import type { Course, ExamContent } from '../../src/domain/content.ts'
 import { REASONS, SUGGESTED_GOAL } from '../../src/domain/focus.ts'
+import { N2_RELEASED } from '../../src/domain/city.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
 import {
   allPawStageExams,
@@ -510,17 +511,57 @@ test('ujian kota menguji kata, pola, dan kanji tiap Paw kotanya, berurutan per k
   }
 })
 
+// Kota N2 belum terbuka, tetapi tes kotanya harus sudah lengkap sebelum `N2_RELEASED` menyala.
+test('ujian kota N2 menguji dua kalimat berpola dari tiap Paw tanpa kalimat kembar', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const cities = await page.evaluate(
+    async ([examPath, mapPath]) => {
+      const { pawExams, patternsOfQuestion } = await import(/* @vite-ignore */ examPath!)
+      const { pawsOfCity } = await import(/* @vite-ignore */ mapPath!)
+      return ['shizuoka', 'yokohama', 'tokyo', 'sendai'].map((city) => ({
+        city,
+        paws: (pawsOfCity(city) as { id: string }[]).map((paw) => paw.id),
+        questions: (pawExams[`paw-${city}-ujian`] as ExamContent).questions
+          .filter((question) => !question.items.some((id) => id.startsWith('kanji:')))
+          .map((question) => ({
+            paw: question.id.split(':')[0]!,
+            text:
+              question.type === 'L02'
+                ? question.audioText
+                : question.type === 'L03'
+                  ? question.prompt.jp
+                  : '',
+            patterns: (patternsOfQuestion(question.id) as string[]).length,
+          })),
+      }))
+    },
+    ['/src/screens/lesson/pawExam.ts', '/src/domain/pawMap.ts'],
+  )
+  for (const { city, paws, questions } of cities) {
+    expect(paws, city).toHaveLength(24)
+    expect(new Set(questions.map(({ text }) => text)).size, city).toBe(questions.length)
+    for (const paw of paws) {
+      const own = questions.filter((question) => question.paw === paw)
+      expect(own, paw).toHaveLength(2)
+      for (const question of own)
+        expect(question.patterns, `${paw}: ${question.text}`).toBeGreaterThan(0)
+    }
+  }
+})
+
 test('tes penempatan: bank Kyoto/Nagoya mengisi soal dengar dari rekaman dan applyPlacement tidak menghapus review menunggu', async ({
   page,
 }) => {
   await page.goto('/')
   const counts = await page.evaluate(
-    async ([examPath, voicePath]) => {
+    async ([examPath, voicePath, cityPath]) => {
       const { ensureVoiceIndex } = await import(/* @vite-ignore */ voicePath!)
       await ensureVoiceIndex()
       const { placementExam, pawExams } = await import(/* @vite-ignore */ examPath!)
       const out: Record<string, { before: number; after: number; sameOrder: boolean }> = {}
-      for (const city of ['fukuoka', 'hiroshima', 'okayama', 'kobe', 'osaka', 'kyoto', 'nagoya']) {
+      for (const city of (await import(/* @vite-ignore */ cityPath!)).CITY_IDS) {
         const id = `paw-${city}-ujian`
         const raw = pawExams[id] as ExamContent
         const built = placementExam(id) as ExamContent
@@ -534,7 +575,7 @@ test('tes penempatan: bank Kyoto/Nagoya mengisi soal dengar dari rekaman dan app
       }
       return out
     },
-    ['/src/screens/lesson/pawExam.ts', '/src/services/local/voicePack.ts'],
+    ['/src/screens/lesson/pawExam.ts', '/src/services/local/voicePack.ts', '/src/domain/city.ts'],
   )
   for (const [city, stat] of Object.entries(counts)) {
     expect(stat.sameOrder, city).toBe(true)
@@ -604,7 +645,8 @@ test('tes penempatan: Paw terbuka sampai sebelum kelompok pertama yang banyak sa
   expect(partial.skippedUnitIds).toHaveLength(28)
   expect(cityPlacementOutcome(0, true, 0).startUnit).toBe('paw-25')
   expect(cityPlacementOutcome(0, false, 24).startUnit).toBe('paw-24')
-  // Keputusan pemilik 19 Desember 2026 (Paket 1): semua 7 kota aktif (N5..N3) masuk tes penempatan; N2 tetap terkunci.
+  // Keputusan pemilik 19 Desember 2026 (Paket 1): semua 7 kota aktif (N5..N3) masuk tes penempatan; kota N2 ikut begitu
+  // `N2_RELEASED` menyala.
   expect(placementCities.map((c) => c.id)).toEqual([
     'fukuoka',
     'hiroshima',
@@ -613,25 +655,28 @@ test('tes penempatan: Paw terbuka sampai sebelum kelompok pertama yang banyak sa
     'osaka',
     'kyoto',
     'nagoya',
+    ...(N2_RELEASED ? ['shizuoka', 'yokohama', 'tokyo', 'sendai'] : []),
   ])
   expect(cityPlacementOutcome(2, true, 0)).toMatchObject({
     startUnit: 'paw-73',
     arrivePath: '/pelajaran/paw-73',
   })
   expect(cityPlacementOutcome(3, true, 0).startUnit).toBe('paw-97')
-  const finishAll = cityPlacementOutcome(6, true, 0)
-  expect(finishAll).toMatchObject({ startUnit: 'paw-168', arrivePath: '/belajar' })
-  expect(finishAll.skippedUnitIds).toHaveLength(168)
+  const last = placementCities.length * 24
+  const finishAll = cityPlacementOutcome(placementCities.length - 1, true, 0)
+  expect(finishAll).toMatchObject({ startUnit: `paw-${last}`, arrivePath: '/belajar' })
+  expect(finishAll.skippedUnitIds).toHaveLength(last)
   expect(firstOpenPlacementIndex(() => false)).toBe(0)
   expect(firstOpenPlacementIndex((id) => Number(id.slice(4)) <= 24)).toBe(1)
-  expect(firstOpenPlacementIndex((id) => Number(id.slice(4)) <= 168)).toBe(-1)
+  expect(firstOpenPlacementIndex((id) => Number(id.slice(4)) <= last)).toBe(-1)
   // Pilihan level: tiap level mulai dari kota pertamanya yang belum tuntas, dan level yang tuntas tidak ditawarkan.
   const levels = (done: (paw: number) => boolean) =>
     openPlacementLevels((id) => done(Number(id.slice(4)))).map((e) => `${e.level}:${e.cityIndex}`)
-  expect(levels(() => false)).toEqual(['N5:0', 'N4:2', 'N3:4'])
-  expect(levels((paw) => paw <= 24)).toEqual(['N5:1', 'N4:2', 'N3:4'])
-  expect(levels((paw) => paw <= 72)).toEqual(['N4:3', 'N3:4'])
-  expect(levels((paw) => paw > 48 && paw <= 144)).toEqual(['N5:0', 'N3:6'])
+  const n2 = N2_RELEASED ? ['N2:7'] : []
+  expect(levels(() => false)).toEqual(['N5:0', 'N4:2', 'N3:4', ...n2])
+  expect(levels((paw) => paw <= 24)).toEqual(['N5:1', 'N4:2', 'N3:4', ...n2])
+  expect(levels((paw) => paw <= 72)).toEqual(['N4:3', 'N3:4', ...n2])
+  expect(levels((paw) => paw > 48 && paw <= 144)).toEqual(['N5:0', 'N3:6', ...n2])
   expect(levels(() => true)).toEqual([])
 })
 
@@ -778,7 +823,7 @@ for (const admin of [false, true])
 // menyarankan target harian.
 const reasonLabel = {
   budaya: 'Budaya dan hiburan',
-  kerja: 'Kerja atau magang di Jepang',
+  kerja: 'Kerja atau magang',
   studi: 'Studi',
   penasaran: 'Cuma penasaran',
 } as const
@@ -800,12 +845,9 @@ for (const reason of REASONS)
     await expect(recommended).toContainText(goalLabel[SUGGESTED_GOAL[reason]])
     await expect(recommended).toHaveAttribute('aria-checked', 'true')
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-    await expect(
-      page.getByRole('radio', { name: /Langsung tes singkat lewati kana/ }),
-    ).toBeVisible()
     await page.getByRole('radio', { name: 'Hiragana dan katakana' }).click()
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-    await expect(page.getByText('Tes singkat', { exact: true })).toBeVisible()
+    await expect(page.getByRole('list', { name: 'Rute belajarmu' })).toContainText('Tes kana')
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
     await expect(page).not.toHaveURL(/\/onboarding/)
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))

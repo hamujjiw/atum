@@ -5,26 +5,23 @@ import { applyPreset, expectNoHorizontalScroll, freshStart } from './helpers.ts'
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
 
-test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa Inggris', async ({
+test('bahasa Inggris: dipilih di layar pertama, pelajaran pertama ikut berbahasa Inggris', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 760 })
   await freshStart(page)
   await expect(button(page, 'English')).toHaveCount(0)
   await button(page, 'Mulai belajar').click()
-  await expect(page.getByRole('heading', { name: 'Halo, ini atum!' })).toBeVisible()
-  await button(page, 'Lanjut').click()
-  await expect(page.getByText('Which language do you want to learn in?')).toBeVisible()
+  await expect(page.getByText('Choose your app language')).toBeVisible()
   await page.getByRole('radio', { name: /English/ }).click()
   await button(page, 'Lanjut').click()
 
-  // Halaman dimuat ulang dalam bahasa Inggris dan perkenalan berlanjut ke bagian berikutnya.
-  await expect(page.getByRole('heading', { name: 'A little, every day' })).toBeVisible()
+  // Halaman dimuat ulang dalam bahasa Inggris dan perkenalan berlanjut ke buat kucing.
+  await expect(page.getByRole('heading', { name: 'Make your cat' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await button(page, 'Back').click()
   await expect(page.getByRole('radio', { name: /English/ })).toBeChecked()
   await button(page, 'Next').click()
-  await button(page, 'Skip').click()
   await expect(page.getByRole('heading', { name: 'Make your cat' })).toBeVisible()
   await button(page, /^Adopt /).click()
   await page.getByRole('radio', { name: /Culture/ }).click()
