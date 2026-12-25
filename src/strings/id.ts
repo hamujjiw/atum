@@ -591,7 +591,8 @@ export const t = {
   },
 
   skipStage: {
-    button: (stage: number) => `Lompat ke Tahap ${stage}`,
+    button: 'Lompat ke sini',
+    buttonLabel: (stage: number) => `Lompat ke sini, Tahap ${stage}`,
     title: (stage: number) => `Lompat ke Tahap ${stage}?`,
     body: (from: number, to: number) =>
       from === to

@@ -325,8 +325,13 @@ function StageHeading({ stage, onSkip }: { stage: StageView; onSkip: (stage: Sta
       <span className={styles.stageChip}>{t.home.stageBanner(stageNumber(stage.meta))}</span>
       <span className={styles.stageTitle}>{stage.meta.title}</span>
       {canSkipTo(stage) && (
-        <button type="button" className={styles.skipStage} onClick={() => onSkip(stage)}>
-          {t.skipStage.button(stageNumber(stage.meta))}
+        <button
+          type="button"
+          className={styles.skipStage}
+          aria-label={t.skipStage.buttonLabel(stageNumber(stage.meta))}
+          onClick={() => onSkip(stage)}
+        >
+          {t.skipStage.button}
           <Icon name="chevronRight" size={16} strokeWidth={2.6} />
         </button>
       )}

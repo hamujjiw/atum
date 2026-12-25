@@ -574,7 +574,8 @@ export const t: Strings = {
   },
 
   skipStage: {
-    button: (stage: number) => `Jump to Stage ${stage}`,
+    button: 'Jump here',
+    buttonLabel: (stage: number) => `Jump here, Stage ${stage}`,
     title: (stage: number) => `Jump to Stage ${stage}?`,
     body: (from: number, to: number) =>
       from === to ? `Take a test on Stage ${from}.` : `Take a test on Stages ${from} to ${to}.`,

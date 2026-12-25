@@ -30,19 +30,43 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   width: 100%;
   text-align: center;
 }
 
+/* Label kecil berbintik mizutama seperti kartu unit. Tanpa tepi bawah tebal supaya tidak dikira tombol, dan
+   bintiknya hanya di kedua ujung supaya tidak menabrak tulisan. */
 .stageChip {
-  padding: var(--space-1) var(--space-3);
+  position: relative;
+  padding: 6px var(--space-6);
+  overflow: hidden;
   border-radius: var(--radius-pill);
   background: var(--tahap);
   color: var(--color-on-color);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
+}
+
+.stageChip::before,
+.stageChip::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26px;
+  background-image:
+    radial-gradient(circle at 7px 24px, var(--color-on-color) 0 7px, transparent 7.5px),
+    radial-gradient(circle at 17px 5px, var(--color-on-color) 0 3.5px, transparent 4px);
+  opacity: 0.18;
+  content: '';
+}
+
+.stageChip::after {
+  right: 0;
+  left: auto;
+  transform: rotate(180deg);
 }
 
 .stageTitle {
@@ -60,11 +84,10 @@
   gap: 2px;
   min-height: var(--tap-min);
   padding: 0 var(--space-3) 0 var(--space-4);
-  border: 2px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  box-shadow: 0 3px 0 var(--color-border);
-  color: var(--tahap-ink, var(--tahap));
+  background: var(--tahap-soft);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tahap) 35%, var(--tahap-soft));
+  color: var(--tahap-ink);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
@@ -73,7 +96,7 @@
 
 .skipStage:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--color-border);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--tahap) 35%, var(--tahap-soft));
 }
 
 .unitBlock {
