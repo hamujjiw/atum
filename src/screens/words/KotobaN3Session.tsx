@@ -90,7 +90,7 @@ function KotobaN3Player({
         questions={plan.questions}
         items={dict}
         mode={mode === 'learn' ? 'lesson' : 'review'}
-        label={theme ? theme.title : t.words.n3Title}
+        label={t.words.n3Title}
         onExit={back}
         onFinish={finish}
       />

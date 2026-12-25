@@ -108,6 +108,11 @@ test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota'
   page,
 }) => {
   await applyPreset(page, /^Mulai Okayama/)
+  // Ajakan surat pertama menutup peta sampai dijawab.
+  await page
+    .getByRole('dialog', { name: 'Surat dari teman-temanmu' })
+    .getByRole('button', { name: 'Nanti saja' })
+    .click()
   const documentStart = await page.evaluate(() => performance.timeOrigin)
   await page.getByRole('link', { name: 'Kata', exact: true }).click()
   await expect(page).toHaveURL(/\/kata$/)

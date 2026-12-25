@@ -5,6 +5,7 @@ import { paw02Questions } from '../../src/screens/lesson/pawQuestions'
 import { dialogName } from './dialogName.ts'
 import { answerDrill, leaveSummary } from './pawDrill'
 import { expect, test, type Page } from './base'
+import { passMemoryHint } from './helpers'
 import { accountState } from './accounts'
 import {
   gradePaw02Write,
@@ -142,6 +143,7 @@ test('Paw 02 omits ruby on a carrier the learner already knows', async ({ page }
       } else if (unit.kind === 'carrier' && paw02Carriers[unit.carrier]!.char !== '国') {
         await expect(page.locator('ruby rt').first()).toHaveText(/\S/)
         await button(page, 'Lanjut').click()
+        await passMemoryHint(page)
       } else if (unit.kind === 'carrier') {
         await expect(page.getByText('国', { exact: true })).toBeVisible()
         await expect(page.locator('ruby rt')).toHaveCount(0)
@@ -312,6 +314,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
             }
             await capture(`10-kanji-${unit.carrier}`)
             await next()
+            await passMemoryHint(page)
           }
         }
       }

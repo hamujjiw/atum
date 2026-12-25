@@ -349,7 +349,7 @@ for (const { paw, lang, title, flagLabel, nextLabel, progressName } of [
   {
     paw: 'paw-25',
     lang: 'id' as const,
-    title: 'Ceritakan kesukaan dan kesan kota',
+    title: 'Paw 25',
     flagLabel: 'Laporkan soal',
     nextLabel: 'Lanjut',
     progressName: 'Progres pelajaran',
@@ -357,7 +357,7 @@ for (const { paw, lang, title, flagLabel, nextLabel, progressName } of [
   {
     paw: 'paw-45',
     lang: 'id' as const,
-    title: 'Ceritakan waktu kejadian dan sebab-akibat mesin/jalan',
+    title: 'Paw 45',
     flagLabel: 'Laporkan soal',
     nextLabel: 'Lanjut',
     progressName: 'Progres pelajaran',
@@ -365,13 +365,13 @@ for (const { paw, lang, title, flagLabel, nextLabel, progressName } of [
   {
     paw: 'paw-23',
     lang: 'en' as const,
-    title: 'Talk about what you did not do and where you came from',
+    title: 'Paw 23',
     flagLabel: 'Report question',
     nextLabel: 'Continue',
     progressName: 'Lesson progress',
   },
 ]) {
-  test(`bilah progres tetap proporsional dengan judul panjang (${paw} ${lang})`, async ({
+  test(`bilah progres tetap lebar dan judul Paw utuh satu baris (${paw} ${lang})`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })

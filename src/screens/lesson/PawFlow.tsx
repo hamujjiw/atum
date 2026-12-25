@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
 import { pawEvidence, pawReviewReady, pawSessionsDone } from '@/domain/paw01'
+import { pawNumberOf } from '@/domain/homeCheck'
 import { missedPawCards } from '@/domain/pawMissed'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -235,7 +236,7 @@ export function PawFlow({
       fixedTeaching
       interleaveCards
       centerExercises
-      label={title}
+      label={t.lesson.pawLabel(pawNumberOf(id))}
       retryMistakes={step.key !== 'palm' && step.key !== 'review'}
       gradeTyped={(question, value) => gradeTyped(current.stepIndex, question, value)}
       onExit={exit}
