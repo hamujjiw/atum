@@ -701,7 +701,7 @@ Deploy (sejak 2 Desember 2026, keputusan pemilik): Cloudflare Workers dengan ase
 
 ### Repo dan menit GitHub
 
-Keputusan pemilik 25 Desember 2026. Repo ini akan dibuat privat sebelum kunci paket dinyalakan. Urutannya: hemat menit dulu, pastikan Cloudflare tetap bisa mengambil kode, baru pemilik mengubahnya sekali klik. Sampai itu selesai, anggap semua isi repo bisa dibaca siapa saja.
+Keputusan pemilik 26 Desember 2026. Repo ini dibuat privat sesudah pembayaran QRIS di DOKU terbukti jalan, sebelum 4 Januari 2027. Antrean kerja lain tetap jalan dulu. Urutannya: hemat menit, pastikan Cloudflare tetap bisa mengambil kode, baru pemilik mengubahnya sekali klik. Sampai itu selesai, anggap semua isi repo bisa dibaca siapa saja.
 
 - Akun GitHub gratis cukup. Repo privat mendapat 2.000 menit Actions sebulan, sedangkan satu pemeriksaan PR memakan sekitar 6 menit.
 - Pemeriksaan otomatis (`ci-artifact.yml`) dijalankan sekali saat PR siap, bukan di setiap dorongan. Periksa di komputer kerja dulu, dorong sesedikit mungkin.
