@@ -612,6 +612,10 @@ test('dashboard: Pengumuman live menampilkan kartu hasil, isian bebas, dan tombo
   const dates = page.getByRole('region', { name: 'Enaknya paket mulai kapan?' })
   await expect(dates.getByRole('region', { name: 'Paket yang dipilih' })).toContainText('Maneki')
   await expect(dates.getByRole('region', { name: 'Jawaban' })).toContainText('1 Januari')
+  await expect(dates.locator('article', { hasText: 'Isian bebas' })).toContainText('2')
+  await expect(dates.getByRole('region', { name: 'Isian bebas' })).toContainText(
+    'Semoga ada paket pelajar.',
+  )
   await page.screenshot({ path: testInfo.outputPath('live.png'), fullPage: true })
   await page.getByRole('radio', { name: 'Gelap' }).click()
   await page.screenshot({ path: testInfo.outputPath('live-gelap.png'), fullPage: true })

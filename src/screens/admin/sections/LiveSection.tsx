@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { DATE_POLL_PLANS, PLAN_INTRO_TITLE } from '@/domain/announcement'
+import { DATE_POLL_PLANS, DATE_POLL_TITLE, PLAN_INTRO_TITLE } from '@/domain/announcement'
 import {
   adminDashboardService,
   type AnnouncementRow,
@@ -16,6 +16,8 @@ import { useAdminQuery } from '../useAdminQuery'
 
 const REFRESH_MS = 60_000
 const NOTES_STEP = 6
+/** Popup yang punya isian bebas. */
+const NOTE_TITLES: string[] = [PLAN_INTRO_TITLE.id, DATE_POLL_TITLE.id]
 
 interface Share {
   label: string
@@ -123,7 +125,7 @@ function LiveAnnouncement({
   onStop,
 }: {
   row: AnnouncementRow
-  /** Hanya popup paket yang punya isian bebas. */
+  /** Null kalau popupnya tidak punya isian bebas. */
   notes: PlanNote[] | null
   busy: boolean
   onRefresh: () => void
@@ -193,7 +195,7 @@ function LiveAnnouncement({
       </div>
       <div className={notes || row.options ? styles.bento : undefined}>
         <KpiGrid items={items} />
-        {notes && <Notes notes={notes} />}
+        {notes && !row.options && <Notes notes={notes} />}
         {row.options && (
           <div className={live.answers}>
             <Answers title="Jawaban" shares={shares} total={row.seen} />
@@ -203,6 +205,7 @@ function LiveAnnouncement({
           </div>
         )}
       </div>
+      {notes && row.options && <Notes notes={notes} />}
     </section>
   )
 }
@@ -274,7 +277,12 @@ export function LiveSection() {
         <LiveAnnouncement
           key={row.id}
           row={row}
-          notes={row.titleId === PLAN_INTRO_TITLE.id ? notes.data : null}
+          notes={
+            NOTE_TITLES.includes(row.titleId)
+              ? (notes.data?.filter((note) => new Date(note.createdAt) >= new Date(row.startsAt)) ??
+                null)
+              : null
+          }
           busy={list.loading || notes.loading}
           onRefresh={refresh}
           onStop={() => void stop(row.id)}
