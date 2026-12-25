@@ -412,10 +412,12 @@ export function LessonPlayer({
           question.script === 'kata' || (!question.script && typedScriptRef.current === 'kata'),
         preserveKana: !question.script,
       })
-      const finalized = restoreSpelling(kana, (text) => {
-        const result = gradeTyped?.(question, text)
-        return result ? result.correct && !result.almost : isTypedCorrect(question, text)
-      })
+      const finalized = question.freeAnswer
+        ? kana
+        : restoreSpelling(kana, (text) => {
+            const result = gradeTyped?.(question, text)
+            return result ? result.correct && !result.almost : isTypedCorrect(question, text)
+          })
       if (finalized !== typed) setTyped(finalized)
       const result = gradeTyped?.(question, finalized)
       setTypedGrade(result)

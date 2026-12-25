@@ -445,6 +445,7 @@ export const t: Strings = {
     L07Polite: 'Write the polite form',
     cannotListen: 'Can’t listen right now',
     canListen: 'I can listen now',
+    seePattern: 'See pattern',
     L07Kata: 'Turn into katakana',
     L07Listen: 'Listen, then type',
     L09: 'Fill in the blank',

@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { useMixedKanaInput, useTypeToFocus, type KanaScriptMode } from '@/hooks/useKanaInput'
 import { useShortScreen, useViewport } from '@/hooks/useLayoutScale'
-import { Jp } from '@/components/ui'
+import { BottomSheet, Icon, Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
@@ -14,6 +14,10 @@ import { ListenButton } from './ListenButton'
 import { Speech } from './Speech'
 import { Utterance } from './Utterance'
 import styles from './Exercises.module.css'
+
+const loadPatternNote = () =>
+  import('@/components/app/PatternNote').then((module) => ({ default: module.PatternNote }))
+const PatternNote = lazy(loadPatternNote)
 
 interface TypeExerciseProps {
   question: TypeQuestion
@@ -125,9 +129,15 @@ export function TypeExercise({
   })
   useTypeToFocus(input, !checked)
   const katakana = kana.katakana
+  const { note } = question
+  const [noteOpen, setNoteOpen] = useState(false)
   const preview = checked ? null : kana.preview
   const [audioFailedFor, setAudioFailedFor] = useState<string | null>(null)
   const audioHint = Boolean(question.audioText) && audioFailedFor === question.id
+
+  useEffect(() => {
+    if (note) void loadPatternNote()
+  }, [note])
 
   useEffect(() => {
     onScriptChange?.(kana.mode)
@@ -205,6 +215,21 @@ export function TypeExercise({
       )}
       {intro}
       <div className={styles.typeField}>
+        {note && !checked && (
+          <button
+            type="button"
+            className={styles.noteButton}
+            aria-haspopup="dialog"
+            onClick={() => {
+              // Dialog mengembalikan fokus ke elemen sebelumnya, jadi sesudah ditutup pengguna langsung mengetik lagi.
+              input.current?.focus({ preventScroll: true })
+              setNoteOpen(true)
+            }}
+          >
+            <Icon name="pattern" size={18} />
+            <span>{t.questions.seePattern}</span>
+          </button>
+        )}
         {fragment || (checked && annotateSubmitted && /[\p{Script=Han}々]/u.test(value)) ? (
           <MarkedAnswer
             value={value}
@@ -267,6 +292,15 @@ export function TypeExercise({
           </div>
         )}
       </div>
+      {note && (
+        <BottomSheet
+          open={noteOpen && !checked}
+          onClose={() => setNoteOpen(false)}
+          title={<Jp>{note.title}</Jp>}
+        >
+          <Suspense>{noteOpen && <PatternNote note={note} />}</Suspense>
+        </BottomSheet>
+      )}
     </>
   )
 }

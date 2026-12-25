@@ -957,11 +957,40 @@
   --exercise-prompt-gap: var(--space-1);
 
   gap: var(--space-1);
-  padding-block: var(--space-1);
+  padding-block: 0;
 }
 
 .screen[data-keyboard='task'] [class*='typeInput'] {
   height: 48px;
+}
+
+/* Tombol Lihat pola pindah ke ujung kolom ketik sebagai ikon, supaya tidak mendorong kolomnya ke bawah tombol Periksa. */
+.screen[data-keyboard='task'] [class*='typeField'] {
+  position: relative;
+}
+
+.screen[data-keyboard='task'] [class*='noteButton'] {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  justify-content: center;
+  width: var(--tap-min);
+  padding: 0;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+.screen[data-keyboard='task'] [class*='noteButton'] > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.screen[data-keyboard='task'] [class*='noteButton'] ~ [class*='typeInput'] {
+  padding-right: calc(var(--tap-min) + var(--space-1));
 }
 
 .screen[data-keyboard='label'] > .body h1 {

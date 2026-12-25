@@ -458,6 +458,7 @@ export const t = {
     L07Polite: 'Tulis bentuk sopannya',
     cannotListen: 'Lagi nggak bisa dengar',
     canListen: 'Sudah bisa dengar',
+    seePattern: 'Lihat pola',
     L07Kata: 'Ubah ke katakana',
     L07Listen: 'Dengar, lalu ketik',
     L09: 'Isi bagian yang kosong',

@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router'
 import { paw02 } from '@/domain/paw02'
 import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
 import { Jp } from '@/components/ui'
-import type { Card, TypeQuestion } from '@/domain/content'
+import type { Card, PatternNoteRef, TypeQuestion } from '@/domain/content'
 import {
   gradePawWrite,
   paw01,
@@ -17,10 +17,13 @@ import { sessionQuestions, stepSessions } from '@/domain/pawDrill'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { PawFlow } from './PawFlow'
-import { paw01Questions, pawMeaning } from './pawQuestions'
+import { paw01Questions, pawMeaning, withPatternNotes } from './pawQuestions'
 
 const copy = t.paw01
 const local = (text: { id: string; en: string }) => text[localeService.locale]
+
+const patternTitle = (key: 'identity' | 'deny') =>
+  key === 'identity' ? '〜は〜です' : '〜じゃないです'
 
 function cardsFor(step: PawStep): Card[] {
   return step.cards.flatMap<Card>((card) =>
@@ -29,7 +32,7 @@ function cardsFor(step: PawStep): Card[] {
       : [
           {
             kind: 'pattern',
-            title: card.pattern === 'identity' ? '〜は〜です' : '〜じゃないです',
+            title: patternTitle(card.pattern),
             body: local(card.body),
             inline: true,
             examples: card.examples.map((line) => ({
@@ -42,8 +45,27 @@ function cardsFor(step: PawStep): Card[] {
   )
 }
 
+const patterns = paw01.steps.flatMap((step) =>
+  step.cards.flatMap((card) => ('pattern' in card ? [card] : [])),
+)
+
+function noteFor(key: string): PatternNoteRef | undefined {
+  const entry = paw01.steps.flatMap((step) => step.exercises).find((other) => other.key === key)
+  if (entry?.kind !== 'write') return undefined
+  const pattern = entry.target === 'deny' ? 'deny' : 'identity'
+  return {
+    pawId: paw01.id,
+    pattern,
+    title: patternTitle(pattern),
+    prompt: entry.prompt,
+    answers: patterns
+      .flatMap((card) => card.examples.map(pawLine))
+      .filter((line) => gradePawWrite(entry, line).status === 'correct'),
+  }
+}
+
 const sessions = paw01.steps.map((step) => {
-  const questions = paw01Questions(step)
+  const questions = withPatternNotes(paw01Questions(step), step.key, noteFor)
   return stepSessions(step).map(({ cards, exercises }) => ({
     cards: cardsFor({ ...step, cards }),
     questions: sessionQuestions(questions, exercises),

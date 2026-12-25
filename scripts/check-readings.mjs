@@ -11,6 +11,7 @@ const OK_PATH = 'scripts/readings-ok.json'
 const SHOWN = /^(paw-\d|chats|letters|stories|tiket|placement|units\/|exams\/)/
 // signs.json menulis kananya sendiri, jadi tidak dibaca dari kamus.
 const KANJI = /[一-龯々]/
+const JAPANESE = /[ぁ-ヿ一-龯々〇0-9]+/g
 // Bukan teks yang tampil dengan bacaan dari kamus: ejaan yang diterima, kunci kurasi, potongan rumpang (diperiksa
 // check-fill-reading.mjs), dan bacaan on/kun kanji.
 const SKIP = new Set([
@@ -70,6 +71,10 @@ export async function readingRows() {
     else if (value && typeof value === 'object') {
       if (typeof value.before === 'string' && typeof value.after === 'string' && value.choices)
         add(value.before + value.choices[value.answer] + value.after, at)
+      // Penjelasan pola mencampur label Latin, sorotan `[ ]`, dan panah, jadi potongan Jepangnya diperiksa sendiri.
+      if (value.pattern && value.body)
+        for (const body of [value.body.id, value.body.en])
+          for (const [part] of body.replace(/[[\]]/g, '').matchAll(JAPANESE)) add(part, at)
       for (const [key, item] of Object.entries(value)) if (!SKIP.has(key)) walk(item, key, at)
     }
   }
