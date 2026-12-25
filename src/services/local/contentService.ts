@@ -328,13 +328,20 @@ export function loneKanjiReading(text: string): string | undefined {
 
 /**
  * Kamus untuk suara: ditambah bacaan kana kata berkanji (かようび untuk 火曜日) supaya teks kana di
- * `audioText` tidak dipotong jadi partikel. Bacaan satu huruf dilewati karena bentrok dengan partikel.
+ * `audioText` tidak dipotong jadi partikel. Bacaan satu huruf dilewati karena bentrok dengan partikel. Entri `display`
+ * hanya untuk furigana: kalau ikut memotong, rekaman suara pelan yang sudah diperiksa jadi tidak cocok lagi.
  */
+const displayOnly = new Set(
+  (glossaryJson as { jp: string; display?: boolean }[])
+    .filter((entry) => entry.display)
+    .map((entry) => entry.jp),
+)
+const spokenGlossary = [...glossary].filter(([jp]) => !displayOnly.has(jp))
 export const speechGlossary = new Map<string, Gloss>([
-  ...[...glossary.values()].flatMap((gloss): [string, Gloss][] =>
+  ...spokenGlossary.flatMap(([, gloss]): [string, Gloss][] =>
     gloss.kana && gloss.kana.length > 1 && !glossary.has(gloss.kana) ? [[gloss.kana, gloss]] : [],
   ),
-  ...glossary,
+  ...spokenGlossary,
 ])
 
 /** Kanji yang diajarkan, dari huruf ke id butir SRS-nya. */

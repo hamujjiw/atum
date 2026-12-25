@@ -1,4 +1,4 @@
-"""Katalog kanji N3 Kota 6 Kyoto: Paw 109–132, 120 kanji (5 per Paw, `docs/Rancangan_N3_atum.md`).
+"""Katalog kanji N3 Kota 6 Kyoto: Paw 109–132, 120 kanji (5 per Paw, `docs/arsip/Rancangan_N3_atum.md`).
 
 Format baris sama dengan `n3/kanji_osaka.py`. Kata pembawanya kata lama (N5–N3 Osaka) atau kata baru Kyoto di Paw
 sumbernya; `split24(word_first=True)` menaruh tiap kanji di Paw tempat katanya sudah dikenal. Nomor Paw ditulis ulang

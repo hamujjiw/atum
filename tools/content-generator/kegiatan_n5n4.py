@@ -2,7 +2,7 @@
 
 Obrolan, cerita, dan surat lama tetap utuh pada unit/tahap lamanya. Tambahan di sini mengisi tahap peta Paw yang
 belum terisi sehingga keempat kota mencapai 12 obrolan dan 12 cerita per kota, Okayama & Kobe mencapai 12 surat,
-Hiroshima mencapai 10 surat (Tahap 3..12), dan Fukuoka tetap 0 surat (selaras docs/PRD_Tegami_atum.md:54-55).
+Hiroshima mencapai 10 surat (Tahap 3..12), dan Fukuoka tetap 0 surat (selaras docs/arsip/PRD_Tegami_atum.md:54-55).
 """
 from contextlib import contextmanager
 import json

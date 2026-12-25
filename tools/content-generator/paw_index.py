@@ -42,15 +42,18 @@ def write_index(root):
     return len(paws)
 
 
-PAW01_USES = {
-    'identity': {'id': 'Buat bilang siapa atau apa itu', 'en': 'To say who or what something is'},
-    'deny': {'id': 'Buat bilang “bukan …”', 'en': 'To say “is not …”'},
+EARLY_USES = {
+    'paw-01:identity': {'id': 'Buat bilang siapa atau apa itu', 'en': 'To say who or what something is'},
+    'paw-01:deny': {'id': 'Buat bilang “bukan …”', 'en': 'To say “is not …”'},
+    'paw-02:ask': {'id': 'Buat nanya “apakah …?”', 'en': 'To ask “is it …?”'},
+    'paw-02:relation': {'id': 'Buat bilang punya siapa', 'en': 'To say whose it is'},
+    'paw-02:also': {'id': 'Buat bilang “juga”', 'en': 'To say “too”'},
 }
 
 
 def write_pattern_uses(root):
     """Kegunaan tiap pola (content/pattern-uses.json), baris pertama di daftar Pola; dimuat bersama layarnya."""
-    uses = {f'paw-01:{key}': use for key, use in PAW01_USES.items()}
+    uses = dict(EARLY_USES)
     names = sorted((name for name in os.listdir(root) if re.fullmatch(r'paw-\d+\.json', name)),
                    key=lambda name: int(name[4:-5]))
     for name in names:

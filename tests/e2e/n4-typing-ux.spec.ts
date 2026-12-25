@@ -1,3 +1,5 @@
+import paw04 from '../../content/paw-04.json' with { type: 'json' }
+import paw05 from '../../content/paw-05.json' with { type: 'json' }
 import paw06 from '../../content/paw-06.json' with { type: 'json' }
 import paw10 from '../../content/paw-10.json' with { type: 'json' }
 import paw13 from '../../content/paw-13.json' with { type: 'json' }
@@ -672,6 +674,55 @@ test('paw-25 and paw-43 write grading accept natural variations and wrapping quo
   expect(pendingKanaPreview('koe')).toBe('こえ')
   expect(pendingKanaPreview('ほn')).toBe('ほん')
   expect(pendingKanaPreview('ペnn', true)).toBe('ペン')
+})
+
+test('soal jumlah menerima pencacah lain yang sama benarnya dan bentuk あります', () => {
+  // Laporan 25 Desember 2026: さらは五枚です ditolak padahal lazim untuk piring.
+  const byExample = (
+    paw: { steps: readonly { exercises: readonly unknown[] }[] },
+    example: string,
+  ) =>
+    (paw.steps.flatMap((step) => step.exercises) as CoursePawWrite[]).find(
+      (entry) => entry.kind === 'write' && entry.example === example,
+    )!
+  const sara = byExample(paw04, 'さらは五つです')
+  const saraAsk = byExample(paw04, 'さらはいくつですか')
+  const hako = byExample(paw04, 'はこは三つです')
+  const kami = byExample(paw05, 'かみは二まいです')
+  const tomodachi = byExample(paw05, '友だちは二人です')
+  const juice = byExample(paw06, 'ジュースを二つください')
+  const pan = byExample(paw06, 'パンを三つください')
+  const good: [CoursePawWrite, string][] = [
+    [sara, 'さらは五枚です'],
+    [sara, 'お皿はごまいです'],
+    [sara, 'さらは５枚です。'],
+    [sara, 'お皿が五枚あります'],
+    [sara, 'さらが五つあります'],
+    [saraAsk, 'お皿は何枚ですか'],
+    [saraAsk, 'さらはいくつありますか'],
+    [hako, 'はこは三個です'],
+    [hako, 'はこは3こです'],
+    [hako, '箱が三つあります'],
+    [kami, '紙が二枚あります'],
+    [tomodachi, '友だちが二人います'],
+    [juice, 'ジュースを二杯ください'],
+    [juice, 'ジュースをにほんください'],
+    [pan, 'パンを三個ください'],
+  ]
+  for (const [question, answer] of good)
+    expect(gradeCoursePawWrite(question, answer), answer).toBe('correct')
+  const wrong: [CoursePawWrite, string][] = [
+    [sara, 'さらは四枚です'],
+    [sara, 'お皿は五杯です'],
+    [sara, 'お皿は十五枚です'],
+    [saraAsk, 'お皿は何杯ですか'],
+    [hako, '箱は三枚です'],
+    [hako, '箱は四個です'],
+    [juice, 'ジュースを三杯ください'],
+    [tomodachi, '友だちが二人あります'],
+  ]
+  for (const [question, answer] of wrong)
+    expect(gradeCoursePawWrite(question, answer), answer).not.toBe('correct')
 })
 
 test('mobile composition preview, blur recovery, cafe submit, and audio fallback hint', async ({

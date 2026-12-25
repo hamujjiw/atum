@@ -64,7 +64,7 @@ import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
 import { activeSrs } from '@/domain/taught'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
-import { accessStore } from '../accessStore'
+import { accessStore, serverNow } from '../accessStore'
 import { eventSwitch } from '../eventSwitch'
 import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
@@ -230,7 +230,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     closetNow,
     awards,
     today,
-    dailyCapOf(accessFor(accessStore.get(), state.auth), now),
+    dailyCapOf(accessFor(accessStore.get(), state.auth), serverNow()),
   )
   const withKana = grantKanaMasterySet(given.closet, Boolean(badges['penakluk-kana']), now)
   const eventTasks: EventTaskId[] = [...(activity.eventTasks ?? [])]
@@ -526,7 +526,7 @@ export const progressService: ProgressService = {
     })
   },
 
-  async applyPlacement({ startUnit, skippedUnitIds, knownScripts, knownKanaIds }) {
+  async applyPlacement({ startUnit, skippedUnitIds, openCity, knownScripts, knownKanaIds }) {
     const now = Date.now()
     const learned = await unitItemIds(skippedUnitIds)
     const skippedPaws = skippedUnitIds.filter(isPawId)
@@ -534,6 +534,8 @@ export const progressService: ProgressService = {
       const user = state.user ?? newUser(now)
       const units = { ...state.progress.units }
       for (const id of skippedUnitIds) units[id] = { status: 'completed' }
+      if (openCity)
+        units[ticketId(openCity)] = { ...units[ticketId(openCity)], status: 'completed' }
       // Jangan timpa ulangan esok hari yang masih menunggu pada Paw yang telapaknya sudah lulus sebelumnya.
       const newlySkippedPaws = skippedPaws.filter((id) => !pawEvidence(state.progress, 'palm', id))
       const lessons = markPawsCompleted(state.progress.lessons, newlySkippedPaws, now)

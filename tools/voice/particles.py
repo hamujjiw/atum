@@ -360,6 +360,8 @@ CHECKED = """
 大阪え引越すことにしました
 大阪にきたからにわたこやきをたべたいです
 大阪にきたからにわたこ焼きをたべたいです
+えきのあたりわこんでいるみたいです
+まつりのひわこんでいるにきまっています
 """.split()
 
 
@@ -374,9 +376,13 @@ def checked_reading(entry, base):
     line = CHECKED_BY_KANA.get(fold(strip_punct(base))) or CHECKED_BY_KANA.get(fold(strip_punct(entry['text'])))
     if not line or len(line) != len(strip_punct(entry['text'])):
         return None
+    text = entry['text']
+    if entry.get('slow'):
+        written = strip_punct(text)
+        text = close_particles(text, {n for n, sound in enumerate(line) if sound in 'わえ' and written[n] in 'はへ'})
     letters_left = iter(line)
     out = []
-    for ch in entry['text']:
+    for ch in text:
         if not strip_punct(ch):
             out.append(ch)
             continue

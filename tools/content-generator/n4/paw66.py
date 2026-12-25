@@ -1,6 +1,6 @@
 """Paw 66 (Kota 4 Kobe · Tahap 3 · Di Klinik): (Vる／Vない + ことがある / 〜がする / 〜ないで).
 
-Mengikuti `docs/Pemetaan_Kobe_N4_atum.md` (paw-58, kini paw-66) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
+Mengikuti `docs/arsip/Pemetaan_Kobe_N4_atum.md` (paw-58, kini paw-66) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
 - 3 pola tata bahasa: `koto-ga-aru`, `ga-suru`, `naide` (てばかりいる dan varian ずに ditunda ke N3).
 - 6 kanji N4 baru: 医 者 (医者), 痛 (痛い), 悪 (悪い), 元 (元気), 心 (心配).
 """

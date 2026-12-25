@@ -76,9 +76,14 @@ function meaningPrompt(question: ChoiceQuestionL03): { audio?: string; kana?: st
 
   return kanjiMeaningPrompt(item, displayGlossary.get(jp)?.kana, hasRecordedVoice)
 }
-/** Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. */
+/**
+ * Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. Kata satu huruf (ご, に) tetap soal kata:
+ * yang ditanyakan artinya, bukan bunyinya.
+ */
 const isKanaPick = (question: ChoiceQuestion) =>
-  question.type === 'L04' && question.choices.every((choice) => kanaTexts.has(choice))
+  question.type === 'L04' &&
+  question.choices.every((choice) => kanaTexts.has(choice)) &&
+  !question.items.some((id) => id.startsWith('vocab:'))
 
 function questionTitle(question: ChoiceQuestion): string {
   if (question.instruction) return question.instruction
@@ -103,9 +108,7 @@ function questionTitle(question: ChoiceQuestion): string {
   if (question.type === 'L01' && !kanaTexts.has(question.prompt.jp)) return t.questions.L01Word
   if (question.type === 'L02') {
     if (question.choices.every((choice) => kanaTexts.has(choice))) return t.questions.L02
-    return question.choices.some((choice) => /[。、？]/.test(choice))
-      ? t.questions.L02Sentence
-      : t.questions.L02Word
+    return question.choices.some(isJapanese) ? t.questions.L02Heard : t.questions.L02Meaning
   }
   return t.questions[question.type]
 }
@@ -125,7 +128,8 @@ export function ChoiceExercise({
   intro,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
-  const choices = useMemo(() => shuffle(question.choices), [question])
+  const { choices: options } = question
+  const choices = useMemo(() => shuffle(options), [options])
   const isFill = question.type === 'L09'
   const fillGrid = isFill && choices.every((choice) => [...choice].length <= 7)
   const picture = question.type === 'L04' && question.layout === 'picture'

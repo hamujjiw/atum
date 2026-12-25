@@ -61,7 +61,14 @@ export function drillQuestion(
   const meaning = drill.meaning ? local(drill.meaning) : ''
   switch (drill.type) {
     case 'L02':
-      return { ...base, type: 'L02', audioText: drill.jp!, choices, answer }
+      return {
+        ...base,
+        type: 'L02',
+        audioText: drill.jp!,
+        choices,
+        answer,
+        ...(meaning && { meaning }),
+      }
     case 'L03':
       return { ...base, type: 'L03', prompt: { jp: drill.jp! }, choices, answer }
     case 'L04':

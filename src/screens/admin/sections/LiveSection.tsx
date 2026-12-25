@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { PLAN_INTRO_TITLE } from '@/domain/announcement'
+import { DATE_POLL_PLANS, DATE_POLL_TITLE, PLAN_INTRO_TITLE } from '@/domain/announcement'
 import {
   adminDashboardService,
   type AnnouncementRow,
@@ -16,11 +16,25 @@ import { useAdminQuery } from '../useAdminQuery'
 
 const REFRESH_MS = 60_000
 const NOTES_STEP = 6
+/** Popup yang punya isian bebas. */
+const NOTE_TITLES: string[] = [PLAN_INTRO_TITLE.id, DATE_POLL_TITLE.id]
 
 interface Share {
   label: string
   count: number
 }
+
+const withRest = (shares: Share[], seen: number): Share[] => {
+  const answered = shares.reduce((sum, share) => sum + share.count, 0)
+  return [...shares, { label: 'Tidak menjawab', count: Math.max(0, seen - answered) }]
+}
+
+/** Polling tanggal mulai paket: paket yang bakal dipilih. */
+const planShares = (row: AnnouncementRow) =>
+  withRest(
+    DATE_POLL_PLANS.map((label, index) => ({ label, count: row.plans?.[String(index)] ?? 0 })),
+    row.seen,
+  )
 
 /** Pilihan pembaca dari hasil yang tersimpan; sisanya menutup popup tanpa memilih. */
 function sharesOf(row: AnnouncementRow): Share[] {
@@ -29,8 +43,7 @@ function sharesOf(row: AnnouncementRow): Share[] {
       label: option.id,
       count: row.answers[String(index)] ?? 0,
     }))
-    const answered = shares.reduce((sum, share) => sum + share.count, 0)
-    return [...shares, { label: 'Tidak menjawab', count: Math.max(0, row.seen - answered) }]
+    return withRest(shares, row.seen)
   }
   const plan = row.titleId === PLAN_INTRO_TITLE.id
   return [
@@ -77,6 +90,33 @@ function Notes({ notes }: { notes: PlanNote[] }) {
   )
 }
 
+/** Pilihan terakhir selalu sisa yang tidak menjawab. */
+function Answers({ title, shares, total }: { title: string; shares: Share[]; total: number }) {
+  return (
+    <section className={form.panel} aria-label={title}>
+      <h2 className={form.heading}>{title}</h2>
+      <ul className={live.shares}>
+        {shares.map((share, index) => (
+          <li key={share.label}>
+            <span className={live.shareLabel}>
+              <span>{share.label}</span>
+              <span>
+                {fmtNum(share.count)} ({fmtRatioPct(share.count, total)})
+              </span>
+            </span>
+            <span className={live.track} aria-hidden="true">
+              <span
+                data-rest={index === shares.length - 1 || undefined}
+                style={{ width: `${total > 0 ? (share.count / total) * 100 : 0}%` }}
+              />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function LiveAnnouncement({
   row,
   notes,
@@ -85,7 +125,7 @@ function LiveAnnouncement({
   onStop,
 }: {
   row: AnnouncementRow
-  /** Hanya popup paket yang punya isian bebas. */
+  /** Null kalau popupnya tidak punya isian bebas. */
   notes: PlanNote[] | null
   busy: boolean
   onRefresh: () => void
@@ -155,31 +195,17 @@ function LiveAnnouncement({
       </div>
       <div className={notes || row.options ? styles.bento : undefined}>
         <KpiGrid items={items} />
-        {notes && <Notes notes={notes} />}
+        {notes && !row.options && <Notes notes={notes} />}
         {row.options && (
-          <section className={form.panel} aria-label="Jawaban">
-            <h2 className={form.heading}>Jawaban</h2>
-            <ul className={live.shares}>
-              {shares.map((share, index) => (
-                <li key={share.label}>
-                  <span className={live.shareLabel}>
-                    <span>{share.label}</span>
-                    <span>
-                      {fmtNum(share.count)} ({fmtRatioPct(share.count, row.seen)})
-                    </span>
-                  </span>
-                  <span className={live.track} aria-hidden="true">
-                    <span
-                      data-rest={index === shares.length - 1 || undefined}
-                      style={{ width: `${row.seen > 0 ? (share.count / row.seen) * 100 : 0}%` }}
-                    />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <div className={live.answers}>
+            <Answers title="Jawaban" shares={shares} total={row.seen} />
+            {row.plans && (
+              <Answers title="Paket yang dipilih" shares={planShares(row)} total={row.seen} />
+            )}
+          </div>
         )}
       </div>
+      {notes && row.options && <Notes notes={notes} />}
     </section>
   )
 }
@@ -251,7 +277,12 @@ export function LiveSection() {
         <LiveAnnouncement
           key={row.id}
           row={row}
-          notes={row.titleId === PLAN_INTRO_TITLE.id ? notes.data : null}
+          notes={
+            NOTE_TITLES.includes(row.titleId)
+              ? (notes.data?.filter((note) => new Date(note.createdAt) >= new Date(row.startsAt)) ??
+                null)
+              : null
+          }
           busy={list.loading || notes.loading}
           onRefresh={refresh}
           onStop={() => void stop(row.id)}

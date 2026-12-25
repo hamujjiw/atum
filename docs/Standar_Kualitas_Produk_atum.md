@@ -17,7 +17,7 @@ Dokumen ini adalah **acuan wajib satu pintu** yang melengkapi `docs/Pedoman_Kuri
 
 Berlaku seragam untuk **Paw, Ulangan SRS, Latihan Huruf (Kana dan Kanji), Latihan Kata, Tantangan Kilat, Kilat Huruf, Latsol JLPT, Cerita, Surat, dan Obrolan**:
 
-1. **Bar atas selalu menempel di atas (tidak pernah anjlok ke tengah layar di desktop).**
+1. **Bar atas: menempel di atas di HP, ikut di dalam blok di desktop.** Di lebar 1024 px ke atas, layar satu langkah adalah satu blok di tengah layar, dan bar atasnya bagian dari blok itu (`docs/Pedoman_Tata_Letak_Soal_atum.md` bagian 11, dijaga `tests/e2e/desktop-block.spec.ts`).
    - Kiri: tombol tutup (`X`).
    - Tengah: bilah kemajuan (`ProgressBar`) yang jelas dan proporsional (bukan ikon mungil 12 px yang mengambang di ruang kosong).
    - Kanan: indikator ringkas sesuai mode (sisa detik untuk Kilat, nomor soal atau pill timer untuk Latsol/Ujian, tombol lapor untuk Paw).
@@ -82,14 +82,14 @@ Berlaku seragam untuk **Paw, Ulangan SRS, Latihan Huruf (Kana dan Kanji), Latiha
 3. **Grafik Tingkat Hafalan (`BarChart`) di posisi utama:** Ditampilkan di atas daftar kosakata agar kesehatan hafalan langsung terbaca saat membuka tab.
 4. **Daftar Kosakata ringkas dan bisa dicari:** Dilengkapi kolom cari cepat agar pengguna mudah mencari butir tertentu tanpa menggulir ribuan baris.
 
-### Segmen `Ujian` dan Halaman `/ujian/jlpt`
+### Segmen `Ujian` dan halaman `/ujian/jlpt`
 
-1. **Ringkasan kesiapan langsung terbaca:** Di Segmen `Ujian`, kartu JLPT menampilkan status kesiapan level (N5, N4, N3) dan akses Buku Paw bila tersedia.
-2. **Layout desktop `/ujian/jlpt` lega (`760` sampai `840 px`):** Memisahkan secara jelas antara **Simulasi Resmi Berwaktu** dan **Latihan Soal (Latsol) 4 Jenis** (disertai info singkat jumlah soal/riwayat), tidak lagi terjepit di lebar `480 px` seperti layar HP.
+1. **Segmen `Ujian` berisi latihan dan pintu ke simulasi:** kartu JLPT dengan Latihan soal per level (empat jenis) dan tombol ke simulasi, kartu JFT, Buku Paw, dan riwayat ujian.
+2. **`/ujian/jlpt` hanya untuk simulasi:** pilih level, penjelasan singkat, tombol mulai, dan contoh soal. Di desktop layar ini satu blok di tengah, paling lebar 560 px.
 
 ### Layar Simulasi JLPT (`ExamMode`)
 
-1. **Header sejajar area ujian (maks. `900 px`):** Berisi tombol tutup (`X`), nama bagian aktif (misalnya `Bagian 3 · Mendengar`), bilah progres yang jelas dan terbaca (menggantikan deretan paw 12 px yang terlalu kecil), serta **pill timer berbingkai** yang menonjol (berubah merah saat sisa `<3 menit`).
+1. **Header sejajar area ujian (maks. `900 px`):** Berisi tombol tutup (`X`), nama bagian aktif (misalnya "Bagian 3, Mendengar"), bilah progres yang jelas dan terbaca (menggantikan deretan paw 12 px yang terlalu kecil), serta **pill timer berbingkai** yang menonjol (berubah merah saat sisa `<3 menit`).
 2. **Layout adaptif sesuai jenis bagian:**
    - **Bagian Kosakata, Tata Bahasa, Membaca:** 2 kolom sejajar di desktop (soal di kiri + panel `NumberGrid` dan ringkasan terjawab/ditandai di kanan).
    - **Bagian Mendengar (Listening):** **1 kolom terpusat yang fokus** (`max-width: 560px`) tanpa kartu samping kosong yang janggal, kartu status audio yang jelas, 3 kartu pilihan angka `1 / 2 / 3` yang proporsional, tombol utama solid, dan tombol `Lewati` berjenis ghost yang tenang di bawahnya.
@@ -98,7 +98,7 @@ Berlaku seragam untuk **Paw, Ulangan SRS, Latihan Huruf (Kana dan Kanji), Latiha
 
 ## 6. Standar Kurikulum (Penyelarasan G21, G36, dan G3)
 
-1. **G3 ketat di seluruh 156 Paw (Fukuoka sampai Nagoya):** Tidak ada kata lama yang dikenalkan ulang tanpa penanda `newSense: true`, tanpa pengecualian lama (`LEGACY_N5_G3_ALLOW` dihapus).
+1. **G3 ketat di semua Paw (1 sampai 168, dan 96 Paw N2 yang belum rilis):** tidak ada kata lama yang dikenalkan ulang tanpa penanda `newSense: true`, tanpa pengecualian.
 2. **G21 selaras dengan PR #270:** Lembar salah soal pilihan dibuat ringkas (pilihan benar hijau dan pilihan salah merah tetap terkunci di tempat, tanpa kartu jawaban benar terpisah), soal yang salah tetap diulang sekali di sesi yang sama (G16).
 3. **G36 selaras dengan aplikasi sekarang dan G45:** Saat Furigana Nyala, furigana tampil sejajar per kanji (jukugo ruby JIS X 4051) untuk kanji yang belum dipelajari, dan **otomatis hilang pada kanji yang sudah dipelajari** agar kemampuan baca terasah. Saat Mati, seluruh furigana tersembunyi (tetap bisa diketuk).
 
@@ -107,11 +107,11 @@ Berlaku seragam untuk **Paw, Ulangan SRS, Latihan Huruf (Kana dan Kanji), Latiha
 ## 7. Standar Performa, Kode, dan Daftar Periksa Wajib Sebelum PR
 
 1. **Nol komputasi O(N²) sinkron saat pindah tab.** Pencarian pasangan kata mirip (`findConfusableWordPairs`) memakai indeks `Map` O(N) dan status tombol (`wordConfusableAvailable`) langsung berhenti pada pasangan valid pertama (`<2 ms` saat klik Tab Kata).
-2. **Keamanan dan kebersihan repo:** Nol berkas `.env*` di git, tidak pernah mengubah data pengguna, pembayaran, `vercel.json`, `wrangler.jsonc`, atau `MAINTENANCE_LOCK` tanpa persetujuan pemilik.
+2. **Keamanan dan kebersihan repo:** Nol berkas `.env*` di git, tidak pernah mengubah data pengguna, pembayaran, `wrangler.jsonc`, atau pengaturan Cloudflare dan Supabase tanpa persetujuan pemilik.
 3. **Daftar Periksa Wajib Sebelum PR (PR Gate):**
    - [ ] `npm run typecheck` lulus
    - [ ] `npm run lint` lulus (termasuk `Semua token CSS terdefinisi.`)
-   - [ ] `npm run format:check` lulus
+   - [ ] `npx prettier --check --ignore-unknown` lulus untuk berkas yang berubah
    - [ ] `npm run check:content` lulus (`Konten valid`, 0 pelanggaran G3/G10/G44/G45/G46/G47/Cetak Biru, 0 klip diputar hilang)
    - [ ] `npm run build` dan `npm run check:load` lulus
    - [ ] Untuk perubahan UI: diuji visual di **desktop 1280 × 800** dan **HP 375 × 660 / 360 × 640** (mode terang dan gelap), cek bunyi/haptic cue, cek tidak ada overflow maupun indikator dobel, dan perbarui tes E2E terkait.

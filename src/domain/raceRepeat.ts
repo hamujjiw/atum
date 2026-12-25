@@ -1,6 +1,6 @@
-import { ticketPassed } from './city'
+import { cityPassedOver } from './city'
 import { reviewXp } from './goals'
-import { PAW_MAP_CITIES, pawCityOf } from './pawMap'
+import { pawCityOf } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
@@ -12,10 +12,7 @@ import type { SrsItem } from './srs'
 /** Paw di kota sebelum kota yang tiketnya sudah lulus: dilompati, jadi dihitung sudah lulus walau belum dimainkan. */
 export function pawSkipped(progress: ProgressDoc, pawId: string): boolean {
   const city = pawCityOf(pawId)
-  if (!city) return false
-  return PAW_MAP_CITIES.slice(PAW_MAP_CITIES.indexOf(city) + 1).some((later) =>
-    ticketPassed(progress, later),
-  )
+  return city !== null && cityPassedOver(progress, city)
 }
 
 const ready = (item: SrsItem | undefined, now: number) => !item || item.due <= now

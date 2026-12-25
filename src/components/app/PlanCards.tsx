@@ -60,7 +60,12 @@ export function ManekiPrice({ slots, price }: { slots: string; price: string }) 
         <Icon name="crown" size={22} />
       </span>
       <span className={styles.price}>{price}</span>
-      <span className={styles.slots}>{slots}</span>
+      <SlotTag>{slots}</SlotTag>
     </div>
   )
+}
+
+/** Label emas jumlah slot Maneki. */
+export function SlotTag({ children }: { children: string }) {
+  return <span className={styles.slots}>{children}</span>
 }

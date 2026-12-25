@@ -1,12 +1,16 @@
 # Penyelarasan pola N4 atum
 
-**Usulan disetujui pemilik pada 29 November 2026** dan sudah dicatat di [Pemetaan Kobe](Pemetaan_Kobe_N4_atum.md). Okayama, konten, dan aturan kurikulum tidak berubah. JLPT tidak menerbitkan daftar resmi pola per level. Label di sini adalah hasil perbandingan materi persiapan, bukan jaminan cakupan ujian atau alasan untuk mengganti tujuan komunikasi tiap Paw.
+**Cara membaca nomornya:** tabel di sini memakai nomor Paw rancangan pertama (Okayama 37–52, Kobe 53–68). Setelah itu N4 dipecah menjadi 48 Paw dan N5 menjadi 48 Paw, sehingga susunan yang berlaku adalah Okayama 49–72 dan Kobe 73–96 di [Rancangan N4 48 Paw](Rancangan_N4_48_Paw_atum.md). Dokumen ini tetap dipakai untuk label level tiap pola, bukan untuk nomor Paw.
+
+**Pola yang masih kurang (diperiksa 25 Desember 2026):** 〜たり〜たりする belum diajarkan di Paw mana pun, padahal termasuk pola N5 sampai N4. Pemilik setuju ditambahkan (26 Desember 2026), di Paw 41 bersama bentuk た, sesudah kunci paket selesai.
+
+**Usulan disetujui pemilik pada 29 November 2026** dan sudah dicatat di [Pemetaan Kobe](arsip/Pemetaan_Kobe_N4_atum.md). JLPT tidak menerbitkan daftar resmi pola per level. Label di sini adalah hasil perbandingan materi persiapan, bukan jaminan cakupan ujian atau alasan untuk mengganti tujuan komunikasi tiap Paw.
 
 ## Cara membaca
 
 - **Sensei:** JLPT Sensei, daftar [N5](https://jlptsensei.com/jlpt-n5-grammar-list/), [N4](https://jlptsensei.com/jlpt-n4-grammar-list/), dan [N3](https://jlptsensei.com/jlpt-n3-grammar-list/). Saat diperiksa pada 29 November 2026, halaman 4 N4 dan halaman 2–3 N5 tidak memuat daftar (HTTP 202); halaman lainnya bisa dibaca.
 - **Bunpro:** Bunpro Grammar Library, daftar [N5](https://bunpro.jp/grammar_points?level=N5), [N4](https://bunpro.jp/grammar_points?level=N4), dan [N3](https://bunpro.jp/grammar_points?level=N3). Level mengikuti label pada tiap entri di pustaka yang sama, termasuk satu temuan N2. Diperiksa pada 29 November 2026.
-- **Sumber atum:** pola Paw 1–36 dari spesifikasi `tools/content-generator/paw01.py` sampai `paw36.py`, pola Okayama dari `tools/content-generator/n4/paw37.py` sampai `paw52.py`, dan pola Kobe dari bagian 3 [Pemetaan Kobe](https://github.com/hamujjiw/atum/blob/21ac607fb259e3391f87557b1ca28d870037873c/docs/Pemetaan_Kobe_N4_atum.md). Cakupan berarti **diajarkan sebagai pola dengan fungsi yang sama**, bukan sekadar muncul sebagai kata, ungkapan tetap, atau contoh. Misalnya, kontrastif のに (Paw 68) tidak sama dengan のに untuk kegunaan alat (Paw 44).
+- **Sumber atum:** pola Paw 1–36 dari spesifikasi `tools/content-generator/paw01.py` sampai `paw36.py`, pola Okayama dari `tools/content-generator/n4/paw37.py` sampai `paw52.py`, dan pola Kobe dari bagian 3 [Pemetaan Kobe](https://github.com/hamujjiw/atum/blob/21ac607fb259e3391f87557b1ca28d870037873c/docs/arsip/Pemetaan_Kobe_N4_atum.md). Cakupan berarti **diajarkan sebagai pola dengan fungsi yang sama**, bukan sekadar muncul sebagai kata, ungkapan tetap, atau contoh. Misalnya, kontrastif のに (Paw 68) tidak sama dengan のに untuk kegunaan alat (Paw 44).
 - **—** berarti padanan sefungsi belum ditemukan di sumber yang bisa dibaca, bukan bukti bahwa sumber itu tidak punya entri. **≈** berarti sumber memberi level pada bentuk dasar atau konstruksi terdekat, bukan pada varian persisnya. **≠** berarti level berbeda untuk fungsi yang sepadan. Garis miring dalam kolom level mengikuti urutan varian di kolom pola.
 
 ## 1. Inventaris Okayama dan rancangan Kobe

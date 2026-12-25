@@ -10,8 +10,8 @@ import {
 } from '@/domain/letters'
 import { contentService } from '@/services'
 import { course } from '@/services/local/contentService'
+import { useOwnedProgress } from './useAccess'
 import { useAdmin } from './useAdmin'
-import { useAppState } from './useAppState'
 import { useAsync } from './useAsync'
 
 const allCities = citiesOf(course)
@@ -24,7 +24,7 @@ export function useLetters(): {
   fresh: LetterScript[]
   offer: LetterScript | null
 } {
-  const progress = useAppState().progress
+  const progress = useOwnedProgress()
   const admin = useAdmin()
   const letters = useAsync(() => contentService.getLetters(), []).data
   return useMemo(() => {

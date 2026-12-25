@@ -56,6 +56,15 @@ export function pawEvidence(progress: ProgressDoc, step: string, id = paw01.id) 
   return evidence?.completedAt != null ? evidence : undefined
 }
 
+/**
+ * Paw yang telapaknya benar-benar dikerjakan, bukan hanya ditandai selesai oleh tes. Langkah yang dimainkan selalu
+ * mencatat `xpEarned`; mengulang telapak Paw yang ditandai menambah `timesCompleted`.
+ */
+export function pawLearned(progress: ProgressDoc, id: string): boolean {
+  const palm = pawEvidence(progress, 'palm', id)
+  return palm !== undefined && (palm.xpEarned !== undefined || palm.timesCompleted > 1)
+}
+
 /** Jumlah sesi langkah Paw yang sudah dimainkan; langkah yang selesai dihitung semua sesinya. */
 export function pawSessionsDone(progress: ProgressDoc, step: string, id = paw01.id) {
   const evidence = progress.lessons[pawStepId(step, id)]

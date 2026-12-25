@@ -1,6 +1,6 @@
 # Tambahan 3 set narasi Hiroshima (N5, tahap peta Paw 4, 7, 10; Paws 25..48, BASE=2000).
 # Format mengikuti n3/obrolan_osaka.py, n3/cerita_osaka.py, dan tegami/naskah_osaka.py.
-# Sesuai docs/PRD_Tegami_atum.md:54-55, Hiroshima T1-T2 tetap tanpa surat.
+# Sesuai docs/arsip/PRD_Tegami_atum.md:54-55, Hiroshima T1-T2 tetap tanpa surat.
 
 EXTRA_CHATS = [
     ('paw-31', 'stasiun',

@@ -30,7 +30,7 @@ export function Placement() {
   const navigate = useNavigate()
   const location = useLocation()
   const { progress } = useAppState()
-  const { canOpen } = usePaidLock()
+  const { canBrowse } = usePaidLock()
   const rawReturn = location.state?.returnTo
   const returnTo = rawReturn === '/kota' || rawReturn === '/pengaturan' ? rawReturn : undefined
   const shortcutLevel = location.state?.kanaShortcut
@@ -90,10 +90,10 @@ export function Placement() {
     Boolean(returnTo) &&
     !passed &&
     ((reach === 0 && cityIndex === startIndex) || outcome.skippedUnitIds.every(pawDone))
-  // Materi yang butuh paket tidak ikut ditandai selesai.
-  const applied = capPlacement(outcome, canOpen)
-  const startCode = outcome.startUnit.slice('paw-'.length)
-  const partial = !passed && reach > 0
+  // Materi yang butuh paket tidak ikut ditandai selesai, dan kotanya dimulai dari Paw contoh.
+  const applied = capPlacement(outcome, canBrowse, pawDone)
+  const startCode = applied.startUnit.slice('paw-'.length)
+  const partial = !passed && reach > 0 && !applied.openCity
   const startCity = fallback?.name ?? city.name
   const leave = () => {
     if (returnTo) {
@@ -113,6 +113,7 @@ export function Placement() {
       await progressService.applyPlacement({
         startUnit: applied.startUnit,
         skippedUnitIds: applied.skippedUnitIds,
+        openCity: applied.openCity,
         knownScripts: [],
         knownKanaIds: [],
       })
@@ -121,7 +122,7 @@ export function Placement() {
       if (rare) {
         setGift(rare)
         setStep('celebrate')
-      } else navigate(outcome.arrivePath, { replace: true })
+      } else navigate(applied.arrivePath, { replace: true })
     } finally {
       setBusy(false)
     }
@@ -209,11 +210,11 @@ export function Placement() {
     return (
       <SkipCelebration
         item={gift}
-        unit={{ code: outcome.startUnit.slice(4) }}
+        unit={{ code: applied.startUnit.slice(4) }}
         title={passed && !nextCity ? t.placement.cityPassed(city.name) : undefined}
         onStart={async (wear) => {
           if (wear) await progressService.setWear(gift)
-          navigate(outcome.arrivePath, { replace: true })
+          navigate(applied.arrivePath, { replace: true })
         }}
       />
     )

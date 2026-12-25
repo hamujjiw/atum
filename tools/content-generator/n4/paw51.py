@@ -1,6 +1,6 @@
 """Paw 51 (Kota 3 Okayama · Tahap 8 · Rendah Hati dan Pamitan): Bahasa Rendah Hati (Kenjougo — 申します / 参ります / お〜します / 〜ていただけませんか).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-51 ← k2-u15):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-51 ← k2-u15):
 - 3 pola tata bahasa: `kenjougo-tokushu`, `o-shimasu`, `te-itadakemasenka`.
 - 6 kanji N4 baru: 申 (申します), 参 (参ります), 届 (届ける), 送 (送る), 助 (助ける), 礼 (お礼).
 - 26 kosakata kunci blueprint (24 kata baru + 2 kata sebelumnya yang dirujuk silang:
@@ -98,6 +98,11 @@ def _build():
     ORIMASU_LINE = L('{self}は{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}',
                      'Saya tinggal di Okayama. Mohon bantuannya.',
                      'I reside in Okayama. Pleased to meet you.', 'kenjougo-tokushu')
+    ORI_OKAYAMA = L('{self}は{okayama}に{orimasu}', 'Saya tinggal di Okayama.', 'I reside in Okayama.', 'kenjougo-tokushu')
+    ORI_HIROSHIMA = L('{self}は{hiroshima}に{orimasu}', 'Saya tinggal di Hiroshima.', 'I reside in Hiroshima.',
+                      'kenjougo-tokushu')
+    MAIRU_OKAYAMA = L('{self}は{okayama}から{mairimashita}', 'Saya datang dari Okayama.', 'I came from Okayama.',
+                      'kenjougo-tokushu')
     ITADAKIMASU_LINE = L('{orei}に{kibidango}を{itadakimasu-n4}。{makotoni}{thanks}ございます',
                          'Saya terima kibidango ini. Terima kasih banyak.',
                          'I humbly accept the kibidango. Thank you very much.', 'kenjougo-tokushu')
@@ -178,6 +183,8 @@ def _build():
             ],
             [
                 understand('s1-listen-mousu', 'listen', [MOUSHIMASU_LINE], [ORIMASU_LINE], [ITADAKIMASU_LINE]),
+                understand('s1-read-orimasu', 'read', [ORI_OKAYAMA], [ORI_HIROSHIMA], [MAIRU_OKAYAMA]),
+                understand('s1-listen-mairu', 'listen', [MAIRU_OKAYAMA], [ORI_OKAYAMA], [ORI_HIROSHIMA]),
                 understand('s1-read-ukagau', 'read', [UKAGAU_LINE], [AISATSU_MAIRU], [MOUSHIMASU_LINE]),
                 p.carrier_q('s1-carrier-mousu', 'moushimasu', ['moushimasu', 'mairimasu', 'itashimasu']),
                 p.carrier_q('s1-carrier-mairu', 'mairimasu', ['mairimasu', 'moushimasu', 'orimasu']),
@@ -185,7 +192,8 @@ def _build():
                 p.write(
                     's1-write-orimasu',
                     'kenjougo-tokushu',
-                    ['{self}は{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}', '{self}は{okayama}に{orimasu}。{douzoyoroshiku}おねがい{itashimasu}'],
+                    ['{self}は{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}', '{self}は{okayama}に{orimasu}。{douzoyoroshiku}おねがい{itashimasu}',
+                     '{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}', '{okayama}に{orimasu}。{douzoyoroshiku}おねがい{itashimasu}'],
                     'Kenalkan diri rendah hati: saya tinggal di Okayama. Mohon bantuannya.',
                     'Introduce yourself humbly: I reside in Okayama. Pleased to meet you.',
                 ),
@@ -311,7 +319,8 @@ def _build():
                 p.write(
                     'palm-kenjougo',
                     'kenjougo-tokushu',
-                    ['{self}は{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}', '{self}は{okayama}に{orimasu}。{douzoyoroshiku}おねがい{itashimasu}'],
+                    ['{self}は{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}', '{self}は{okayama}に{orimasu}。{douzoyoroshiku}おねがい{itashimasu}',
+                     '{okayama}に{orimasu}。{douzoyoroshiku}{onegaishimasu}', '{okayama}に{orimasu}。{douzoyoroshiku}おねがい{itashimasu}'],
                     'Kenalkan diri rendah hati: saya tinggal di Okayama. Mohon bantuannya.',
                     'Introduce yourself humbly: I reside in Okayama. Pleased to meet you.',
                 ),

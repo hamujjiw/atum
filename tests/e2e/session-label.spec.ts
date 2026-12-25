@@ -26,3 +26,23 @@ for (const lang of ['id', 'en'] as const)
     if (process.env.SHOT_DIR)
       await page.screenshot({ path: `${process.env.SHOT_DIR}/l-${lang}.png` })
   })
+
+for (const lang of ['id', 'en'] as const)
+  test(`bar atas Paw menulis nomornya saja, tidak terpotong, ${lang}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 })
+    await page.addInitScript((value) => localStorage.setItem('atum:lang', value), lang)
+    const state = accountState('new')
+    state.demo.admin = true
+    await seedAccount(page, state)
+    await page.goto('/pelajaran/paw-23?langkah=two&sesi=1')
+    const label = page.locator('[class*=topLabel]')
+    await expect(label).toHaveText('Paw 23')
+    expect(
+      await label.evaluate((el) => ({
+        lines: Math.round(
+          el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight),
+        ),
+        side: document.documentElement.scrollWidth - innerWidth,
+      })),
+    ).toEqual({ lines: 1, side: 0 })
+  })

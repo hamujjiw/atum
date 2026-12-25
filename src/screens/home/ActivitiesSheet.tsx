@@ -7,6 +7,7 @@ import { chatCityOf, chatFor, chatKey, isChatUnlocked } from '@/domain/chat'
 import { cityOfStage, FIRST_CITY } from '@/domain/city'
 import { allMapPaws, inPawMapCity, isPawId, pawCityOf, unitDone } from '@/domain/pawMap'
 import { storyKey } from '@/domain/story'
+import { useOwnedProgress } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -34,6 +35,7 @@ export function ActivitiesSheet({
   city: string
 }) {
   const { progress } = useAppState()
+  const owned = useOwnedProgress()
   const mascot = useMascot()
   const now = useNow()
   const navigate = useNavigate()
@@ -51,7 +53,7 @@ export function ActivitiesSheet({
         (script) =>
           inPawMapCity(course, script.unit) &&
           chatCityOf(course, script.unit) === city &&
-          (admin || isChatUnlocked(course, progress, script.unit)),
+          (admin || isChatUnlocked(course, owned, script.unit)),
       )
       .map((script, index) => {
         const place = t.scenes[script.scene] ?? script.scene
@@ -66,7 +68,7 @@ export function ActivitiesSheet({
           done: progress.lessons[chatKey(script.unit)] !== undefined,
         }
       })
-  }, [admin, chatScripts.data, city, mascot, progress])
+  }, [admin, chatScripts.data, city, mascot, owned, progress])
 
   const stories = useMemo(
     () =>
@@ -75,11 +77,11 @@ export function ActivitiesSheet({
         return title !== undefined &&
           inPawMapCity(course, id) &&
           storyCityOf(id) === city &&
-          (admin || unitDone(course, progress, id))
+          (admin || unitDone(course, owned, id) || progress.lessons[storyKey(id)] !== undefined)
           ? [{ unit: id, title }]
           : []
       }),
-    [admin, city, progress],
+    [admin, city, owned, progress],
   )
 
   // Isi cerita diambil begitu daftarnya terlihat, supaya cerita langsung terbuka saat diketuk.

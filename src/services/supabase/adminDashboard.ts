@@ -80,7 +80,7 @@ async function fetchBuildInfo(): Promise<BuildInfo | null> {
  * Layanan Dashboard Admin berbasis Supabase yang ketat baca saja:
  * - Tidak menjalankan sync progres siswa (`createSync`).
  * - Hanya membaca `public.admins` dan memanggil fungsi RPC `admin_dash_*` (`STABLE SECURITY DEFINER`).
- * - Mutasinya hanya jadwal polling, pengumuman, dan paket, lewat RPC yang memeriksa admin di server.
+ * - Mutasinya hanya pengumuman dan paket, lewat RPC yang memeriksa admin di server.
  */
 export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashboardService {
   async function resolveSession(session: Session | null): Promise<AdminSessionState> {
@@ -217,15 +217,6 @@ export function createCloudAdminDashboard(supabase: SupabaseClient): AdminDashbo
       const { data, error } = await supabase.rpc('admin_dash_poll', { p_slug: slug })
       if (error || !data) throw error ?? new Error('Data polling tidak tersedia')
       return data as unknown as PollData
-    },
-
-    async setPollWindow(slug: string, startsAt: string | null, endsAt: string | null) {
-      const { error } = await supabase.rpc('admin_set_poll_window', {
-        p_slug: slug,
-        p_starts_at: startsAt,
-        p_ends_at: endsAt,
-      })
-      if (error) throw error
     },
 
     async getAnnouncements(): Promise<AnnouncementRow[]> {

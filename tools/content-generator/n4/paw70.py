@@ -1,6 +1,6 @@
 """Paw 70 (Kota 4 Kobe · Pemetaan tahap 5 · Hampir ketinggalan kereta): てよかった / おかげで、せいで / Vて、Nで (sebab).
 
-Spesifikasi sumber Pemetaan Kobe Paw 62 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
+Spesifikasi sumber Pemetaan Kobe Paw 62 (`docs/arsip/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
 Keputusan pemilik 3 Desember 2026 (pilihan B): slot てすみません diganti おかげで、せいで dari Tabel 4 Penyelarasan.
 - 3 pola: `te-yokatta`, `okage-sei`, `te-de-riyuu`.
 - 6 kanji: 事 故 (事故), 合 (間に合う), 転 自 (自転車), 走 (走る).

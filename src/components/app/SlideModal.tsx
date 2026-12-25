@@ -10,6 +10,10 @@ export interface Slide {
   content: ReactNode
   /** Kosong berarti kucing pengguna. */
   mascot?: MascotId
+  /** Halaman yang harus dijawab dulu sebelum lanjut. */
+  nextDisabled?: boolean
+  /** Kucing tetap kecil di halaman pertama dan terakhir, untuk halaman yang isinya banyak. */
+  dense?: boolean
 }
 
 /** Popup beberapa halaman, satu pesan per halaman; hanya bisa ditutup di halaman terakhir. */
@@ -46,7 +50,10 @@ export function SlideModal({
       className={styles.modal}
       title={<span lang={locale}>{current.title}</span>}
       illustration={
-        <MedallionCat size={page === 0 || last ? 'large' : 'medium'} mascot={current.mascot} />
+        <MedallionCat
+          size={(page === 0 || last) && !current.dense ? 'large' : 'medium'}
+          mascot={current.mascot}
+        />
       }
       actions={
         <>
@@ -58,7 +65,11 @@ export function SlideModal({
           {last ? (
             actions
           ) : (
-            <Button block onClick={(event) => go(page + 1, event.currentTarget)}>
+            <Button
+              block
+              disabled={current.nextDisabled}
+              onClick={(event) => go(page + 1, event.currentTarget)}
+            >
               {p.next}
             </Button>
           )}

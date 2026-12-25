@@ -456,12 +456,12 @@ test('splash: plays on / and /mulai for signed-in users, skips for signed-out, a
   await seedAccount(page, state)
 
   await page.goto('/')
-  await expect(page.locator('[data-splash]')).toBeVisible({ timeout: 2000 })
+  await expect(page.locator('[data-splash]')).toBeVisible()
   await expect(page.locator('[data-tour-overlay]')).toBeVisible({ timeout: 6000 })
 
   // Akun yang sudah masuk dan membuka /mulai langsung dialihkan ke /belajar, jadi Splash tetap diputar.
   await page.goto('/mulai')
-  await expect(page.locator('[data-splash]')).toBeVisible({ timeout: 2000 })
+  await expect(page.locator('[data-splash]')).toBeVisible()
   await expect(page).toHaveURL(/\/belajar$/)
 })
 

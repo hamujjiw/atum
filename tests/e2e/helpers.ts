@@ -245,3 +245,21 @@ export async function passMemoryHint(page: Page) {
   if (await page.getByRole('heading', { name: /^(Cara ingat|How to remember)$/ }).isVisible())
     await page.getByRole('button', { name: /^(Lanjut|Continue)$/ }).click()
 }
+
+/** Ulangan berisi satu kata saja, yang ditanyakan sebagai soal ketik. */
+export async function openTypedReview(page: Page, word: string) {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await applyPreset(page, /^Pelajar aktif/)
+  // Dipasang sebelum aplikasi menyala di halaman berikutnya, supaya tidak ketimpa simpanan halaman ini.
+  await page.addInitScript((id) => {
+    Math.random = () => 0.999
+    if (sessionStorage.getItem('uji:ulangan')) return
+    sessionStorage.setItem('uji:ulangan', '1')
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    state.user.settings.autoAudio = false
+    state.srs.items = {}
+    state.srs.words = { [id]: { lvl: 4, due: 1, last: 1, ok: 8, ng: 0 } }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  }, word)
+  await page.goto('/ulangan/sesi')
+}

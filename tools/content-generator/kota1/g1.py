@@ -1,5 +1,5 @@
 # Kota 1 (Fukuoka) baru, Tahap 1 "Hari Pertama": Unit 1 (salam) dan Unit 2 (kalau bingung).
-# Rancangan: docs/Restrukturisasi_Kurikulum_atum.md 2.5 dan 2.6, aturan docs/Pedoman_Kurikulum_atum.md.
+# Rancangan: docs/arsip/Restrukturisasi_Kurikulum_atum.md 2.5 dan 2.6, aturan docs/Pedoman_Kurikulum_atum.md.
 # Kota strict: penyusun sesi (core.strict_sesi) memilih bentuk soal sesuai kuota G19 dan batas G16; spesifikasi
 # cukup memberi kata baru, kartu pola, kalimat, dan soal tugas (R untuk balasan, SC untuk situasi) per sesi.
 # Huruf tidak menentukan kata: kalimat boleh memuat huruf yang belum dikenalkan (romaji dan suara tetap tampil).

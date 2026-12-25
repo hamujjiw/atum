@@ -334,9 +334,10 @@ export type Database = {
       email_signup_open: { Args: never; Returns: boolean }
       sync_pull: { Args: { p_uid: string }; Returns: Json }
       announcement_done: {
-        Args: { p_id: string; p_cta?: boolean; p_answer?: number | null }
+        Args: { p_id: string; p_cta?: boolean; p_answer?: number | null; p_plan?: number }
         Returns: undefined
       }
+      announcement_votes: { Args: { p_id: string }; Returns: Json }
       admin_announcements: { Args: never; Returns: Json }
       admin_create_announcement: { Args: { p: Json; p_emails?: string[] }; Returns: number }
       admin_set_announcement_active: {

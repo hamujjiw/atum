@@ -66,7 +66,7 @@ function InstallInvitation() {
               {mode === 'prompt' ? t.tour.installStep.action : t.tour.installStep.guideAction}
             </Button>
             <Button block variant="ghost" onClick={() => setOpen(false)}>
-              {t.share.introLater}
+              {t.tour.installStep.later}
             </Button>
           </>
         }

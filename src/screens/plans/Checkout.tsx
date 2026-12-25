@@ -5,7 +5,7 @@ import page from '@/components/app/Page.module.css'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { activePlan, nextPassStart } from '@/domain/access'
 import { addMonths, planChoice } from '@/domain/plans'
-import { useAccess } from '@/hooks/useAccess'
+import { useAccess, useServerNow } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
 import { purchaseService } from '@/services/purchaseService'
 import { t } from '@/strings'
@@ -23,7 +23,7 @@ export function Checkout() {
   const { auth, user } = useAppState()
   const access = useAccess()
   const shop = useShopOpen()
-  const [now] = useState(() => Date.now())
+  const now = useServerNow()
   const [agreed, setAgreed] = useState(false)
   const [paying, setPaying] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -63,6 +63,8 @@ export function Checkout() {
     if ('url' in result) return purchaseService.open(result.url)
     setError(copy.errors[result.error as keyof typeof copy.errors] ?? copy.errors.other)
     setPaying(false)
+    // Slot yang baru habis ikut terlihat waktu kembali ke pilihan paket.
+    void purchaseService.refreshAccess().catch(() => undefined)
   }
 
   return (

@@ -4,7 +4,7 @@ Meniru pola ``tools/content-generator/n5/kanji.py``:
 - Tepat 6 kanji baru per paw (16 paw x 6 = 96 kanji unik).
 - 0 duplikasi internal dan 0 bentrok dengan 100 kanji N5 di ``n5/kanji.py``.
 - Seluruh 6 kanji bentrok lama (聞 年 朝 多 外 国) dan kanji salah kota (広)
-  telah dihapus; seluruh kata pembawa selaras dengan ``docs/Pemetaan_Okayama_N4_atum.md``.
+  telah dihapus; seluruh kata pembawa selaras dengan ``docs/arsip/Pemetaan_Okayama_N4_atum.md``.
 """
 import re
 

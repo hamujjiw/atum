@@ -5,6 +5,7 @@
 
 Setelah itu jalankan `npm run format` dan `npm run check:content`.
 """
+import glob
 import importlib
 import json
 import os
@@ -76,6 +77,7 @@ from paw34 import PAW34  # noqa: E402
 from paw35 import PAW35  # noqa: E402
 from paw36 import PAW36  # noqa: E402
 from paw_index import write_index as write_paw_index, write_pattern_uses  # noqa: E402
+from pola_dulu import practise_all  # noqa: E402
 from sessions import add_sessions, build_share, trim_to_ranges, type_ranges, type_share  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 from n5.split_n5_24 import build_n5_48, write_v13_migration  # noqa: E402
@@ -117,7 +119,7 @@ from pattern_markers import mislabeled  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
 KOTA1 = [f'g{n}' for n in range(1, 9)]
-# Kota 2 (Hiroshima) baru: 18 unit dalam 9 tahap, satu berkas per tahap (docs/Pemetaan_Hiroshima_atum.md).
+# Kota 2 (Hiroshima) baru: 18 unit dalam 9 tahap, satu berkas per tahap (docs/arsip/Pemetaan_Hiroshima_atum.md).
 # mnn1/t2.py sampai t8.py tinggal penerus nama untuk Okayama dan Kobe.
 KOTA2H = [f'h{n}' for n in range(1, 10)]
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
@@ -144,7 +146,7 @@ def run_specs():
     # Obrolan dan cerita Fukuoka: satu obrolan di unit pertama dan satu cerita di unit kedua tiap tahap (R3).
     importlib.import_module('chats1')
     importlib.import_module('stories1')
-    # Obrolan dan cerita Hiroshima, ritme yang sama (docs/Naskah_Cerita_Hiroshima_atum.md).
+    # Obrolan dan cerita Hiroshima, ritme yang sama (docs/arsip/Naskah_Cerita_Hiroshima_atum.md).
     importlib.import_module('chats2h')
     importlib.import_module('stories2h')
     importlib.import_module('signs')
@@ -363,6 +365,49 @@ def rendered():
     return units, focus, exams, checkpoints, chats, stories
 
 
+def listen_meanings(root):
+    """Soal dengar berpilihan kalimat Jepang yang artinya tidak ditemukan aplikasi di Paw-nya sendiri (sentenceMeaning
+    di pawQuestions.ts, tidak dipakai Paw 1 dan 2): artinya ditulis di soalnya, supaya mode tanpa suara
+    (src/domain/quietMode.ts) bisa mengubahnya jadi soal baca."""
+    def meanings(paw):
+        for step in paw['steps']:
+            for card in step['cards']:
+                yield from ((line['jp'], line['meaning']) for line in card.get('examples', []) if 'jp' in line)
+            for entry in step['exercises']:
+                if entry['kind'] in ('read', 'listen'):
+                    yield from ((line['jp'], line['meaning']) for line in entry['lines'] if 'jp' in line)
+                if entry['kind'] != 'drill':
+                    continue
+                answer = (entry.get('choices') or [None])[entry.get('answer') or 0]
+                if entry.get('jp') and isinstance(answer, dict):
+                    yield entry['jp'], answer
+                if entry.get('meaning'):
+                    said = entry.get('jp') or ''.join(entry.get('tokens') or [])
+                    yield said or f"{entry.get('before', '')}{answer}{entry.get('after', '')}", entry['meaning']
+
+    def plain(text):
+        return re.sub('[。？?]', '', text)
+
+    known = {}
+    paws = [json.load(open(path, encoding='utf-8')) for path in sorted(glob.glob(f'{root}/paw-[0-9]*.json'))]
+    for paw in paws:
+        for jp, meaning in meanings(paw):
+            known.setdefault(plain(jp), meaning)
+    for paw in paws:
+        own = set() if paw['id'] in ('paw-01', 'paw-02') else {plain(jp) for jp, _ in meanings(paw)}
+        changed = False
+        for step in paw['steps']:
+            for entry in step['exercises']:
+                if entry.get('type') != 'L02' or not isinstance(entry['choices'][0], str):
+                    continue
+                jp = plain(entry['jp'])
+                if jp not in own and jp in known:
+                    entry['meaning'] = known[jp]
+                    changed = True
+        if changed:
+            dump(f"{root}/{paw['id']}.json", paw)
+
+
 def write(root):
     raw_n5 = [PAW01, PAW02, PAW03, PAW04, PAW05, PAW06, PAW07, PAW08, PAW09, PAW10, PAW11, PAW12, PAW13, PAW14,
               PAW15, PAW16, PAW17, PAW18, PAW19, PAW20, PAW21, PAW22, PAW23, PAW24, PAW25, PAW26, PAW27, PAW28,
@@ -380,12 +425,14 @@ def write(root):
     global OKAYAMA24_KANJI_PAW
     OKAYAMA24_KANJI_PAW = {c['char']: int(p['id'][4:]) for p in okayama_paws for c in p['carriers']}
     # Soal yang dibuang G44 tidak boleh membuat proporsi jenis soal Okayama keluar rentang pengecualiannya.
-    build_max = max(build_share(paw) for paw in paws)
+    # Tidak melewati batas proporsi L06/L07 tersempit di Cetak Biru (Okayama 36,4%).
+    build_max = min(0.364, max(build_share(paw) for paw in paws))
     l07_bounds = (min(type_share(paw, 'L07') for paw in paws), max(type_share(paw, 'L07') for paw in paws))
     okayama_ranges = {**type_ranges('okayama')}
     okayama_ranges.setdefault('L07', l07_bounds)
     for paw in okayama_paws:
         trim_to_ranges(paw, okayama_ranges, build_max=build_max)
+    practise_all([*paws, *okayama_paws])
     bad = [(paw['id'], *item) for paw in [*paws, *okayama_paws] for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -398,16 +445,18 @@ def write(root):
     kobe_ranges.setdefault('L07', l07_bounds)
     for paw in kobe_paws:
         trim_to_ranges(paw, kobe_ranges, build_max=build_max)
+    practise_all(kobe_paws)
     bad = [(paw['id'], *item) for paw in kobe_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in kobe_paws:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
-    # Osaka (N3) 24 Paw, disusun seperti Kobe (docs/Rancangan_N3_atum.md).
+    # Osaka (N3) 24 Paw, disusun seperti Kobe (docs/arsip/Rancangan_N3_atum.md).
     osaka_paws = build_osaka24(with_sessions=True, assume_clips=True, prior=kobe_paws)
     osaka_ranges = type_ranges('osaka')
     for paw in osaka_paws:
         trim_to_ranges(paw, osaka_ranges, build_max=build_max)
+    practise_all(osaka_paws)
     bad = [(paw['id'], *item) for paw in osaka_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -418,6 +467,7 @@ def write(root):
     kyoto_ranges = type_ranges('kyoto')
     for paw in kyoto_paws:
         trim_to_ranges(paw, kyoto_ranges, build_max=build_max)
+    practise_all(kyoto_paws)
     bad = [(paw['id'], *item) for paw in kyoto_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -430,6 +480,7 @@ def write(root):
     nagoya_ranges = type_ranges('nagoya')
     for paw in nagoya_paws:
         trim_to_ranges(paw, nagoya_ranges, build_max=build_max)
+    practise_all(nagoya_paws)
     bad = [(paw['id'], *item) for paw in nagoya_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -486,6 +537,7 @@ def write(root):
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in sendai_paws:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
+    listen_meanings(root)
     # Indeks ringkas untuk peta dan kata; isi soal lengkap tiap Paw dimuat aplikasi saat dibuka.
     write_paw_index(root)
     write_pattern_uses(root)
@@ -773,9 +825,82 @@ def write(root):
         ('電気をつけるべき', 'でんきをつけるべき', 'denki o tsukeru beki', 'seharusnya menyalakan lampu', 'should turn on the light'),
     ]
     existing_jp = {g.get('jp') for g in glossary}
+    # Kata di contoh penjelasan pola (kartu pola dan Lihat pola). `display`: hanya untuk furigana, tidak ikut memotong
+    # teks suara, supaya rekaman suara pelan yang sudah diperiksa tidak berubah.
+    _NOTE_GLOSS = [
+        ('嫌いな', 'きらいな', 'kiraina', 'yang tidak disukai', 'disliked'),
+        ('何だった', 'なんだった', 'nan datta', 'apa (lampau)', 'what was'),
+        ('怖がる', 'こわがる', 'kowagaru', 'merasa takut', 'be scared'),
+        ('日によって', 'ひによって', 'hi ni yotte', 'tergantung harinya', 'depending on the day'),
+        ('優しい', 'やさしい', 'yasashii', 'baik hati, lembut', 'kind, gentle'),
+        ('連絡', 'れんらく', 'renraku', 'kabar, kontak', 'word, contact'),
+        ('急がない', 'いそがない', 'isoganai', 'tidak buru-buru', 'do not hurry'),
+        ('始めた', 'はじめた', 'hajimeta', 'memulai (lampau)', 'start (something) (past)'),
+        ('以来', 'いらい', 'irai', 'sejak saat itu', 'since then'),
+        ('払わず', 'はらわず', 'harawazu', 'tanpa membayar', 'without paying'),
+        ('払って', 'はらって', 'haratte', 'membayar (bentuk て)', 'paying'),
+        ('若者', 'わかもの', 'wakamono', 'anak muda', 'young people'),
+        ('飲めば', 'のめば', 'nomeba', 'kalau minum', 'if you drink'),
+        ('年をとる', 'としをとる', 'toshi o toru', 'bertambah usia', 'get older'),
+        ('三日間', 'みっかかん', 'mikkakan', 'selama tiga hari', 'for three days'),
+        ('使いきる', 'つかいきる', 'tsukaikiru', 'memakai sampai habis', 'use up'),
+        ('疲れきる', 'つかれきる', 'tsukarekiru', 'lelah sekali', 'be worn out'),
+        ('上る', 'のぼる', 'noboru', 'naik (ke atas)', 'go up'),
+        ('気がする', 'きがする', 'ki ga suru', 'rasanya, merasa', 'feel like'),
+        ('洪水', 'こうずい', 'kōzui', 'banjir', 'flood'),
+        ('風邪ぎみ', 'かぜぎみ', 'kaze gimi', 'agak masuk angin', 'slightly under the weather'),
+        ('話しあう', 'はなしあう', 'hanashiau', 'saling bicara, berunding', 'talk it over'),
+        ('年齢', 'ねんれい', 'nenrei', 'usia', 'age'),
+        ('面接', 'めんせつ', 'mensetsu', 'wawancara kerja', 'job interview'),
+        ('飛ぶ', 'とぶ', 'tobu', 'terbang, melompat', 'fly, jump'),
+        ('飛びこむ', 'とびこむ', 'tobikomu', 'melompat ke dalam', 'jump in'),
+        ('遅れかねない', 'おくれかねない', 'okurekanenai', 'bisa-bisa terlambat', 'might be late'),
+        ('転ぶ', 'ころぶ', 'korobu', 'jatuh (tersandung)', 'fall over'),
+        ('鍵をかけた', 'かぎをかけた', 'kagi o kaketa', 'mengunci (lampau)', 'locked'),
+        ('缶なら', 'かんなら', 'kan nara', 'kalau kaleng', 'if it is a can'),
+        ('働けば', 'はたらけば', 'hatarakeba', 'kalau bekerja', 'if you work'),
+        ('勝って', 'かって', 'katte', 'menang (bentuk て)', 'winning'),
+        ('降りおくれる', 'おりおくれる', 'oriokureru', 'terlambat turun', 'miss getting off'),
+        ('起きてから', 'おきてから', 'okite kara', 'setelah terjadi', 'after it happens'),
+        ('直さない', 'なおさない', 'naosanai', 'tidak memperbaiki', 'do not fix'),
+        ('二日という', 'ふつかという', 'futsuka to iu', 'yang dua hari', 'of two days'),
+        ('早ければ', 'はやければ', 'hayakereba', 'kalau cepat', 'if it is early'),
+        ('悲しくて', 'かなしくて', 'kanashikute', 'sedih (bentuk て)', 'sad and'),
+        ('望んで', 'のぞんで', 'nozonde', 'berharap (bentuk て)', 'wishing'),
+        ('変えず', 'かえず', 'kaezu', 'tanpa mengubah', 'without changing'),
+        ('知りつつ', 'しりつつ', 'shiritsutsu', 'sambil tahu', 'while knowing'),
+        ('書こう', 'かこう', 'kakō', 'mau menulis', 'try to write'),
+        ('書けない', 'かけない', 'kakenai', 'tidak bisa menulis', "can't write"),
+        ('数えきれない', 'かぞえきれない', 'kazoekirenai', 'tak terhitung', 'countless'),
+        ('楽しげ', 'たのしげ', 'tanoshige', 'kelihatan senang', 'looking happy'),
+        ('撮る', 'とる', 'toru', 'memotret', 'take a photo'),
+        ('実力', 'じつりょく', 'jitsuryoku', 'kemampuan nyata', 'real ability'),
+        ('着かないか', 'つかないか', 'tsukanai ka', 'belum juga tiba', 'not yet arrived'),
+        ('降っては', 'ふっては', 'futte wa', 'kalau turun (hujan)', 'if it rains'),
+        ('守りとおす', 'まもりとおす', 'mamoritōsu', 'menjaga sampai akhir', 'protect to the end'),
+        ('十人', 'じゅうにん', 'jūnin', 'sepuluh orang', 'ten people'),
+        ('壊して', 'こわして', 'kowashite', 'merusak (bentuk て)', 'breaking'),
+        ('知っていません', 'しっていません', 'shitte imasen', 'tidak tahu (keadaan)', 'am not knowing'),
+        ('集める事', 'あつめること', 'atsumeru koto', 'mengumpulkan (hal)', 'collecting'),
+        ('雨の時', 'あめのとき', 'ame no toki', 'saat hujan', 'when it rains'),
+        ('褒めます', 'ほめます', 'homemasu', 'memuji', 'praise'),
+        ('運ばせます', 'はこばせます', 'hakobasemasu', 'menyuruh membawa', 'make someone carry'),
+        ('選びます', 'えらびます', 'erabimasu', 'memilih', 'choose, select'),
+        ('買わない', 'かわない', 'kawanai', 'tidak membeli', "don't buy"),
+        ('買わずに', 'かわずに', 'kawazu ni', 'tanpa membeli', 'without buying'),
+        ('疲れぎみ', 'つかれぎみ', 'tsukare gimi', 'agak lelah', 'a little tired'),
+        ('疲れている', 'つかれている', 'tsukarete iru', 'sedang lelah', 'be tired'),
+        ('降って', 'ふって', 'futte', 'turun (hujan)', 'raining'),
+        ('客として', 'きゃくとして', 'kyaku to shite', 'sebagai tamu', 'as a guest'),
+    ]
     for jp, kana, romaji, mid, men in _EXTRA_GLOSS:
         if jp not in existing_jp:
             glossary.append({'jp': jp, 'kana': kana, 'romaji': romaji, 'meaning': mid})
+            existing_jp.add(jp)
+        core.EN.setdefault(mid, men)
+    for jp, kana, romaji, mid, men in _NOTE_GLOSS:
+        if jp not in existing_jp:
+            glossary.append({'jp': jp, 'kana': kana, 'romaji': romaji, 'meaning': mid, 'display': True})
             existing_jp.add(jp)
         core.EN.setdefault(mid, men)
     _GLOSS_MEANING_FIX = {
@@ -935,7 +1060,7 @@ def write(root):
                     'Kata koleksi tidak dihitung sebagai butir yang diajarkan.', BADGES_NEW)
     migration_table(root, 'hiroshima', 'hiroshima-v11.json', r'u\d+b?',
                     'Butir per unit Hiroshima lama (u3 sampai u16) dan baru (h-u*), untuk remapHiroshima '
-                    '(docs/Pemetaan_Hiroshima_atum.md bagian 8). Kata koleksi tidak dihitung sebagai butir yang '
+                    '(docs/arsip/Pemetaan_Hiroshima_atum.md bagian 8). Kata koleksi tidak dihitung sebagai butir yang '
                     'diajarkan. Id tahap tetap, lencana tidak berubah.', {})
 
     # Simulasi N5, N4, N3, dan N2 (Rancangan Ujian): dibaca dari paw-*.json yang baru ditulis di atas.

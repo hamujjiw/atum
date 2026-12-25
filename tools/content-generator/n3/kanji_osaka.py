@@ -1,4 +1,4 @@
-"""Katalog kanji N3 Kota 5 Osaka: Paw 85–108, 120 kanji (5 per Paw, `docs/Rancangan_N3_atum.md`).
+"""Katalog kanji N3 Kota 5 Osaka: Paw 85–108, 120 kanji (5 per Paw, `docs/arsip/Rancangan_N3_atum.md`).
 
 Format baris sama dengan `n4/kanji_kobe.py`. Semua kata pembawa sudah dikenal sejak N5/N4 (G31–G33), jadi urutan
 kanji tetap urutan katalog ini. Nomor Paw ditulis ulang `build.py` dari susunan 24 Paw.

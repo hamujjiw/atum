@@ -239,6 +239,8 @@ export interface AnnouncementRow {
   seen: number
   taps: number
   answers: Record<string, number>
+  /** Paket yang bakal dipilih; hanya polling tanggal mulai paket. */
+  plans?: Record<string, number> | null
 }
 
 /** Isian bebas dari popup paket, tanpa ID atau email akun. */
@@ -369,8 +371,6 @@ export interface AdminDashboardService {
   getBukuPaw(days: DaysRange): Promise<BukuPawData>
   getHealth(query: TableQuery): Promise<HealthData>
   getPoll(slug: string): Promise<PollData>
-  /** Mengatur jendela buka polling (null menutupnya). */
-  setPollWindow(slug: string, startsAt: string | null, endsAt: string | null): Promise<void>
   getAnnouncements(): Promise<AnnouncementRow[]>
   /** 500 isian terbaru. */
   getPlanNotes(): Promise<PlanNote[]>

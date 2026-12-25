@@ -4,7 +4,7 @@ Memverifikasi:
 1. Struktur JSON/schema seragam 100% dengan `paw01`–`paw18` & Batch 1 (`id`, `prev`, `title`,
    `words`, `carriers`, `patterns`, `steps` dengan 6 langkah + `sessions`).
 2. Jumlah Paw = 6 (`paw-43`..`paw-48`), jumlah pola tata bahasa = 18 (3 per Paw),
-   jumlah kanji unik baru = 36 (6 per Paw, tepat sesuai `docs/Pemetaan_Okayama_N4_atum.md`),
+   jumlah kanji unik baru = 36 (6 per Paw, tepat sesuai `docs/arsip/Pemetaan_Okayama_N4_atum.md`),
    0 bentrok dengan 100 kanji N5 (`n5/kanji.py`) maupun 36 kanji Batch 1 (`paw-37`..`paw-42`),
    sehingga total akumulasi Batch 1 + Batch 2 = 72 kanji N4 unik.
 3. Validasi carrier words (kanji target benar-benar muncul pada kata pembawa `jp` maupun `example`),

@@ -60,7 +60,7 @@ function HomeHead({ verdicts }: { verdicts: Verdicts }) {
 }
 
 /**
- * Belajar di rumah, kerangka tanpa Buku Paw (docs/Rancangan_Belajar_di_Rumah_atum.md): pilih level, centang Paw yang
+ * Belajar di rumah, kerangka tanpa Buku Paw (docs/arsip/Rancangan_Belajar_di_Rumah_atum.md): pilih level, centang Paw yang
  * sudah dipelajari, lalu tes singkat bermode ujian. Paw yang lolos tercatat selesai dan butirnya masuk SRS.
  */
 export function HomeCheckRoute() {

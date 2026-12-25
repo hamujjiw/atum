@@ -399,6 +399,7 @@ export const t = {
     exitStay: 'Lanjut belajar',
     exitLeave: 'Keluar',
     exitLabel: 'Keluar dari pelajaran',
+    pawLabel: (paw: number) => `Paw ${paw}`,
     progressLabel: 'Progres pelajaran',
     reviewTitle: 'Ulangan',
     combo: (count: number) => `${count} benar berturut-turut`,
@@ -435,8 +436,8 @@ export const t = {
     L01: 'Pilih bunyi yang benar',
     L01Word: 'Baca kata ini',
     L02: 'Dengarkan, lalu pilih hurufnya',
-    L02Sentence: 'Dengarkan, lalu pilih kalimatnya',
-    L02Word: 'Dengarkan, lalu pilih katanya',
+    L02Heard: 'Dengarkan, lalu pilih yang kamu dengar',
+    L02Meaning: 'Dengarkan, lalu pilih artinya',
     L03: 'Apa artinya?',
     L04: 'Pilih terjemahan yang benar',
     kanaPick: 'Mana huruf untuk bunyi ini?',
@@ -455,6 +456,9 @@ export const t = {
     L07Kana: 'Ubah ke hiragana',
     L07StartsWith: 'Diawali',
     L07Polite: 'Tulis bentuk sopannya',
+    cannotListen: 'Lagi nggak bisa dengar',
+    canListen: 'Sudah bisa dengar',
+    seePattern: 'Lihat pola',
     L07Kata: 'Ubah ke katakana',
     L07Listen: 'Dengar, lalu ketik',
     L09: 'Isi bagian yang kosong',
@@ -2398,7 +2402,7 @@ export const t = {
       },
       {
         title: 'Tempat penyimpanan',
-        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Jawaban polling sekali isi disimpan di Supabase bersama ID akun, level, Paw terakhir, streak, bahasa, dan versi aplikasi; ID akun dikosongkan saat akun dihapus. Pengumuman yang sudah ditutup dan jawaban polling di dalamnya dicatat per akun supaya tidak tampil dua kali, dan ikut terhapus bersama akun. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi).',
+        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres dan pengaturan (termasuk bahasa) juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan atau dari ajakan yang tampil sekali di aplikasi disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend. Jawaban polling sekali isi disimpan di Supabase bersama ID akun, level, Paw terakhir, streak, bahasa, dan versi aplikasi; ID akun dikosongkan saat akun dihapus. Pengumuman yang sudah ditutup dan jawaban polling di dalamnya dicatat per akun supaya tidak tampil dua kali, dan ikut terhapus bersama akun. Untuk statistik admin, Supabase juga mencatat waktu masuk akun, unduhan Buku Paw per akun, dan error aplikasi tanpa identitas dari akun yang masuk (jenis, pesan singkat, halaman, dan versi).',
       },
       {
         title: 'Pembelian paket',
@@ -2935,6 +2939,7 @@ export const t = {
         'Buka atum di Safari atau Chrome agar bisa dipasang di layar utama seperti aplikasi.',
       action: 'Pasang sekarang',
       guideAction: 'Lihat cara pasang',
+      later: 'Nanti saja',
     },
     tabs: {
       home: [
@@ -3004,10 +3009,6 @@ export const t = {
     streakShort: 'Hari',
     previewAlt: (name: string) => `Pratinjau kartu ${name}`,
     fileTitle: 'Progres belajar atum',
-    introTitle: 'Sekarang bisa bagikan!',
-    introBody: 'Buat kartu profil, streak, atau kostum kucingmu langsung dari atum.',
-    introAction: 'Coba bagikan',
-    introLater: 'Nanti saja',
   },
 } as const
 

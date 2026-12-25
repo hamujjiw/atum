@@ -3,7 +3,7 @@
 Isi Jepang diambil dari content/paw-*.json, tidak dikarang di sini. Spesifikasi tiap Paw (paw/pawNN.py) hanya
 memilih kalimat dan kata dari materi, lalu menambahkan teks Indonesia: penjelasan, "Sering keliru", soal, budaya.
 Pemeriksa (`check`) menolak buku kalau ada kalimat di luar materi, kanji yang belum dipelajari, atau kunci
-jawaban yang tidak cocok. Kalimat tanpa rekaman Azure hanya diperingatkan (npm run voice). Panduan lengkap: docs/Panduan_Buku_Paw_atum.md.
+jawaban yang tidak cocok. Kalimat tanpa rekaman Azure hanya diperingatkan (npm run voice).
 
 Teks Indonesia di spesifikasi memakai tanda kecil:
 - *tebal*                 huruf tebal
@@ -409,6 +409,15 @@ def _extract_paw(n, words_so_far):
     return extracted
 
 
+# Arti kalimat yang di Paw hanya jadi contoh jawaban soal tulis (perintahnya bukan terjemahan kalimat itu).
+WRITE_MEANINGS = {
+    'サービスもよいし、親切だし': {
+        'id': 'Pelayanannya bagus, ramah pula.',
+        'en': 'The service is good, and the staff are kind too.',
+    },
+}
+
+
 class Material:
     """Semua yang sudah dikenalkan sampai Paw `number`."""
 
@@ -434,6 +443,9 @@ class Material:
                 else:
                     self.sentences.setdefault(sk, sm)
             self.pattern_titles.extend(pt)
+        for jp, meaning in WRITE_MEANINGS.items():
+            if norm(jp) in self.sentences and self.sentences[norm(jp)] is None:
+                self.sentences[norm(jp)] = meaning
         self.own_words = [w['key'] for w in self.paw.get('words', [])]
         self.clips = _get_clips()
         self.strokes = _get_strokes()

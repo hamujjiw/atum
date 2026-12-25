@@ -86,7 +86,6 @@ for (const [lang, width, height] of [
         localStorage.setItem(
           'atum:prefs',
           JSON.stringify({
-            shareIntroSeen: true,
             toursSeen: 'home,kana,letters,review,words,rank,profile',
           }),
         )

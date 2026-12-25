@@ -344,6 +344,106 @@
       ],
       "exercises": [
         {
+          "key": "s1-read-orimasu",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "kenjougo-tokushu",
+              "words": ["self", "okayama", "orimasu"],
+              "jp": "私は岡山におります",
+              "meaning": {
+                "id": "Saya tinggal di Okayama.",
+                "en": "I reside in Okayama."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "orimasu"],
+                "jp": "私は岡山におります",
+                "meaning": {
+                  "id": "Saya tinggal di Okayama.",
+                  "en": "I reside in Okayama."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "hiroshima", "orimasu"],
+                "jp": "私はひろしまにおります",
+                "meaning": {
+                  "id": "Saya tinggal di Hiroshima.",
+                  "en": "I reside in Hiroshima."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "mairimashita"],
+                "jp": "私は岡山から参りました",
+                "meaning": {
+                  "id": "Saya datang dari Okayama.",
+                  "en": "I came from Okayama."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "s1-listen-mairu",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "kenjougo-tokushu",
+              "words": ["self", "okayama", "mairimashita"],
+              "jp": "私は岡山から参りました",
+              "meaning": {
+                "id": "Saya datang dari Okayama.",
+                "en": "I came from Okayama."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "mairimashita"],
+                "jp": "私は岡山から参りました",
+                "meaning": {
+                  "id": "Saya datang dari Okayama.",
+                  "en": "I came from Okayama."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "orimasu"],
+                "jp": "私は岡山におります",
+                "meaning": {
+                  "id": "Saya tinggal di Okayama.",
+                  "en": "I reside in Okayama."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "hiroshima", "orimasu"],
+                "jp": "私はひろしまにおります",
+                "meaning": {
+                  "id": "Saya tinggal di Hiroshima.",
+                  "en": "I reside in Hiroshima."
+                }
+              }
+            ]
+          ]
+        },
+        {
           "key": "s1-write-orimasu",
           "kind": "write",
           "target": "kenjougo-tokushu",
@@ -353,7 +453,9 @@
           },
           "accept": [
             "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)(?:おねがいします|お願いします)$",
-            "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$"
+            "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$",
+            "^(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)(?:おねがいします|お願いします)$",
+            "^(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$"
           ],
           "example": "私は岡山におります。どうぞよろしくおねがいします",
           "words": ["self", "okayama", "orimasu", "douzoyoroshiku", "onegaishimasu", "itashimasu"]
@@ -374,28 +476,6 @@
           "key": "s1-match-intro",
           "kind": "match",
           "words": ["aisatsu", "jikoshoukai", "makotoni", "douzoyoroshiku", "orei"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jikoshoukai"],
-          "jp": "じこしょうかい",
-          "choices": [
-            {
-              "id": "perkenalan diri",
-              "en": "self-introduction"
-            },
-            {
-              "id": "mohon kerja sama dan bantuannya",
-              "en": "pleased to meet you / best regards"
-            },
-            {
-              "id": "sarapan (formal/penginapan)",
-              "en": "breakfast (formal)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-01-l03"
         },
         {
           "kind": "drill",
@@ -562,7 +642,7 @@
           "key": "one-25-l02"
         },
         {
-          "key": "one-30-l05",
+          "key": "one-32-l05",
           "kind": "match",
           "words": ["jikoshoukai", "douzoyoroshiku", "mairimashita", "orimasu"]
         },
@@ -591,45 +671,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["furonto", "shoushou", "omachikudasai"],
-          "trains": "o-kudasai",
+          "words": ["self", "okayama", "orimasu"],
+          "trains": "kenjougo-tokushu",
           "meaning": {
-            "id": "Mohon tunggu sebentar di meja resepsionis.",
-            "en": "Please wait a moment at the front desk."
+            "id": "Saya tinggal di Okayama.",
+            "en": "I reside in Okayama."
           },
-          "tokens": ["フロント", "で", "しょうしょう", "お待ちください"],
-          "distractors": ["じこしょうかい"],
-          "key": "one-35-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["orimasu"],
-          "meaning": {
-            "id": "ada / tinggal (rendah hati sopan)",
-            "en": "am / stay (humble)"
-          },
-          "choices": ["おります", "いたします", "聞けます"],
-          "answer": 0,
-          "key": "one-24-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yuushoku", "room", "oyasumininarimasu"],
-          "trains": "o-ni-narimasu",
-          "jp": "ゆうしょくのあと、部屋でお休みになります",
-          "meaning": {
-            "id": "Setelah makan malam, beliau beristirahat di kamar.",
-            "en": "After dinner, they rest in the room."
-          },
-          "decoys": [
-            {
-              "id": "perkenalan diri",
-              "en": "self-introduction"
-            }
-          ],
-          "key": "one-36-l06j"
+          "tokens": ["私", "は", "岡山", "に", "おります"],
+          "distractors": ["褒められました"],
+          "key": "one-24-l06"
         },
         {
           "kind": "drill",
@@ -642,6 +692,19 @@
           "choices": ["いたします", "おります", "お休みになります"],
           "answer": 0,
           "key": "one-26-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "okayama", "mairimashita"],
+          "trains": "kenjougo-tokushu",
+          "meaning": {
+            "id": "Saya datang dari Okayama.",
+            "en": "I came from Okayama."
+          },
+          "tokens": ["私", "は", "岡山", "から", "参りました"],
+          "distractors": ["じこしょうかい"],
+          "key": "one-28-l06"
         },
         {
           "kind": "drill",
@@ -663,42 +726,19 @@
             }
           ],
           "answer": 0,
-          "key": "one-28-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mairimashita"],
-          "jp": "参りました",
-          "choices": [
-            {
-              "id": "telah datang / pergi (rendah hati lampau)",
-              "en": "came / went (humble)"
-            },
-            {
-              "id": "menulis (hormat lampau)",
-              "en": "wrote (honorific)"
-            },
-            {
-              "id": "dibuat menunggu (kausatif-pasif)",
-              "en": "was made to wait"
-            }
-          ],
-          "answer": 0,
-          "key": "one-29-l02"
+          "key": "one-30-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["boss", "tomorrow", "okaerininarimasu"],
-          "trains": "o-ni-narimasu",
+          "words": ["furonto", "shoushou", "omachikudasai"],
+          "trains": "o-kudasai",
           "meaning": {
-            "id": "Pak Direktur akan pulang besok.",
-            "en": "The company president will return home tomorrow."
+            "id": "Mohon tunggu sebentar di meja resepsionis.",
+            "en": "Please wait a moment at the front desk."
           },
-          "tokens": ["しゃちょう", "は", "明日", "お帰りになります"],
-          "distractors": ["参りました"],
-          "alternatives": [["明日", "しゃちょう", "は", "お帰りになります"]],
+          "tokens": ["フロント", "で", "しょうしょう", "お待ちください"],
+          "distractors": ["じこしょうかい"],
           "key": "one-37-l06"
         },
         {
@@ -721,7 +761,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-56-l03"
+          "key": "one-58-l03"
         },
         {
           "kind": "drill",
@@ -743,7 +783,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-57-l02"
+          "key": "one-59-l02"
         },
         {
           "kind": "drill",
@@ -765,7 +805,21 @@
             }
           ],
           "answer": 0,
-          "key": "one-58-l03"
+          "key": "one-60-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boss", "tomorrow", "okaerininarimasu"],
+          "trains": "o-ni-narimasu",
+          "meaning": {
+            "id": "Pak Direktur akan pulang besok.",
+            "en": "The company president will return home tomorrow."
+          },
+          "tokens": ["しゃちょう", "は", "明日", "お帰りになります"],
+          "distractors": ["参りました"],
+          "alternatives": [["明日", "しゃちょう", "は", "お帰りになります"]],
+          "key": "one-76-l06"
         },
         {
           "kind": "drill",
@@ -778,19 +832,116 @@
           },
           "tokens": ["先生", "は", "旅館", "の", "案内", "を", "お読みになります"],
           "distractors": ["参りました"],
-          "key": "one-72-l06"
+          "key": "one-77-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["moushimasu"],
+          "jp": "申します",
+          "choices": [
+            {
+              "id": "bernama / berkata (rendah hati sopan)",
+              "en": "am called / say (humble)"
+            },
+            {
+              "id": "bertanya, berkunjung (rendah hati sopan)",
+              "en": "ask, visit (humble polite)"
+            },
+            {
+              "id": "ada / tinggal (rendah hati sopan)",
+              "en": "am / stay (humble)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-100-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mairimasu"],
+          "jp": "参ります",
+          "choices": [
+            {
+              "id": "pergi / datang (rendah hati sopan)",
+              "en": "go / come (humble)"
+            },
+            {
+              "id": "bertanya, berkunjung (rendah hati sopan)",
+              "en": "ask, visit (humble polite)"
+            },
+            {
+              "id": "ada / tinggal (rendah hati sopan)",
+              "en": "am / stay (humble)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-102-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ukagaimasu"],
+          "jp": "うかがいます",
+          "choices": [
+            {
+              "id": "bertanya, berkunjung (rendah hati sopan)",
+              "en": "ask, visit (humble polite)"
+            },
+            {
+              "id": "pergi / datang (rendah hati sopan)",
+              "en": "go / come (humble)"
+            },
+            {
+              "id": "ada / tinggal (rendah hati sopan)",
+              "en": "am / stay (humble)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-104-l03"
+        },
+        {
+          "key": "one-107-l05",
+          "kind": "match",
+          "words": ["douzoyoroshiku", "mairimashita", "orimasu", "itashimasu"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["aisatsu"],
+          "words": ["moushimasu"],
           "meaning": {
-            "id": "salam, sambutan",
-            "en": "greeting, address"
+            "id": "bernama / berkata (rendah hati sopan)",
+            "en": "am called / say (humble)"
           },
-          "choices": ["あいさつ", "お礼", "どうぞよろしく"],
+          "choices": ["申します", "うかがいます", "おります"],
           "answer": 0,
-          "key": "one-61-l04"
+          "key": "one-101-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "teacher", "house", "ukagaimasu"],
+          "trains": "kenjougo-tokushu",
+          "meaning": {
+            "id": "Besok saya akan berkunjung ke rumah guru.",
+            "en": "Tomorrow I will humbly visit the teacher's home."
+          },
+          "tokens": ["明日、", "先生", "の", "家", "へ", "うかがいます"],
+          "distractors": ["おります"],
+          "alternatives": [["先生", "の", "家", "へ", "明日、", "うかがいます"]],
+          "key": "one-105-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mairimasu"],
+          "meaning": {
+            "id": "pergi / datang (rendah hati sopan)",
+            "en": "go / come (humble)"
+          },
+          "choices": ["参ります", "うかがいます", "おります"],
+          "answer": 0,
+          "key": "one-103-l04"
         },
         {
           "kind": "drill",
@@ -814,165 +965,7 @@
           "alternatives": [
             ["お客様", "は", "朝食", "のあと、", "チェックアウト", "して", "お帰りになります"]
           ],
-          "key": "one-73-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["orimasu"],
-          "jp": "おります",
-          "choices": [
-            {
-              "id": "ada / tinggal (rendah hati sopan)",
-              "en": "am / stay (humble)"
-            },
-            {
-              "id": "melakukan (rendah hati sopan)",
-              "en": "do (humble)"
-            },
-            {
-              "id": "bisa mendengarkan",
-              "en": "can listen to"
-            }
-          ],
-          "answer": 0,
-          "key": "one-62-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["please", "slowly", "onsen", "ohairikudasai"],
-          "trains": "o-kudasai",
-          "meaning": {
-            "id": "Silakan nikmati pemandian air panas dengan santai.",
-            "en": "Please relax and enjoy the hot spring."
-          },
-          "tokens": ["どうぞ、", "ゆっくり", "おんせん", "に", "お入りください"],
-          "distractors": ["どうぞよろしく"],
-          "alternatives": [["どうぞ、", "おんせん", "に", "ゆっくり", "お入りください"]],
-          "key": "one-74-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["moushimasu"],
-          "jp": "申します",
-          "choices": [
-            {
-              "id": "bernama / berkata (rendah hati sopan)",
-              "en": "am called / say (humble)"
-            },
-            {
-              "id": "bertanya, berkunjung (rendah hati sopan)",
-              "en": "ask, visit (humble polite)"
-            },
-            {
-              "id": "ada / tinggal (rendah hati sopan)",
-              "en": "am / stay (humble)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-96-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mairimasu"],
-          "jp": "参ります",
-          "choices": [
-            {
-              "id": "pergi / datang (rendah hati sopan)",
-              "en": "go / come (humble)"
-            },
-            {
-              "id": "bertanya, berkunjung (rendah hati sopan)",
-              "en": "ask, visit (humble polite)"
-            },
-            {
-              "id": "ada / tinggal (rendah hati sopan)",
-              "en": "am / stay (humble)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-98-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ukagaimasu"],
-          "jp": "うかがいます",
-          "choices": [
-            {
-              "id": "bertanya, berkunjung (rendah hati sopan)",
-              "en": "ask, visit (humble polite)"
-            },
-            {
-              "id": "pergi / datang (rendah hati sopan)",
-              "en": "go / come (humble)"
-            },
-            {
-              "id": "ada / tinggal (rendah hati sopan)",
-              "en": "am / stay (humble)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-100-l03"
-        },
-        {
-          "key": "one-103-l05",
-          "kind": "match",
-          "words": ["douzoyoroshiku", "mairimashita", "orimasu", "itashimasu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["moushimasu"],
-          "meaning": {
-            "id": "bernama / berkata (rendah hati sopan)",
-            "en": "am called / say (humble)"
-          },
-          "choices": ["申します", "うかがいます", "おります"],
-          "answer": 0,
-          "key": "one-97-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "teacher", "house", "ukagaimasu"],
-          "trains": "kenjougo-tokushu",
-          "meaning": {
-            "id": "Besok saya akan berkunjung ke rumah guru.",
-            "en": "Tomorrow I will humbly visit the teacher's home."
-          },
-          "tokens": ["明日、", "先生", "の", "家", "へ", "うかがいます"],
-          "distractors": ["おります"],
-          "alternatives": [["先生", "の", "家", "へ", "明日、", "うかがいます"]],
-          "key": "one-101-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mairimasu"],
-          "meaning": {
-            "id": "pergi / datang (rendah hati sopan)",
-            "en": "go / come (humble)"
-          },
-          "choices": ["参ります", "うかがいます", "おります"],
-          "answer": 0,
-          "key": "one-99-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yuushoku", "room", "oyasumininarimasu"],
-          "trains": "o-ni-narimasu",
-          "meaning": {
-            "id": "Setelah makan malam, beliau beristirahat di kamar.",
-            "en": "After dinner, they rest in the room."
-          },
-          "tokens": ["ゆうしょく", "のあと、", "部屋", "で", "お休みになります"],
-          "distractors": ["じこしょうかい"],
-          "key": "one-120-l06"
+          "key": "one-126-l06"
         }
       ],
       "sessions": [
@@ -983,7 +976,6 @@
             }
           ],
           "exercises": [
-            "one-01-l03",
             "one-03-l02",
             "one-06-l04",
             "one-07-l05",
@@ -1035,15 +1027,15 @@
           "exercises": [
             "one-23-l03",
             "one-25-l02",
-            "one-30-l05",
+            "one-32-l05",
             "one-27-l02",
+            "s1-read-orimasu",
+            "s1-listen-mairu",
             "s1-write-orimasu",
-            "one-35-l06",
-            "one-24-l04",
-            "one-36-l06j",
+            "one-24-l06",
             "one-26-l04",
-            "one-28-l03",
-            "one-29-l02",
+            "one-28-l06",
+            "one-30-l03",
             "one-37-l06"
           ]
         },
@@ -1054,15 +1046,12 @@
             }
           ],
           "exercises": [
-            "one-56-l03",
-            "one-57-l02",
             "one-58-l03",
+            "one-59-l02",
+            "one-60-l03",
+            "one-76-l06",
             "s1-match-intro",
-            "one-72-l06",
-            "one-61-l04",
-            "one-73-l06",
-            "one-62-l02",
-            "one-74-l06"
+            "one-77-l06"
           ]
         },
         {
@@ -1072,15 +1061,15 @@
             }
           ],
           "exercises": [
-            "one-96-l03",
-            "one-98-l02",
             "one-100-l03",
-            "one-103-l05",
+            "one-102-l02",
+            "one-104-l03",
+            "one-107-l05",
             "s1-write-ukagau",
-            "one-97-l04",
-            "one-101-l06",
-            "one-99-l04",
-            "one-120-l06"
+            "one-101-l04",
+            "one-105-l06",
+            "one-103-l04",
+            "one-126-l06"
           ]
         }
       ]
@@ -1168,30 +1157,38 @@
           "words": ["mousu-v", "ukagau-v", "goenryonaku", "todoku-v", "todokeru-v", "tasukeru-v"]
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["omochishimasu"],
-          "jp": "お持ちします",
-          "choices": [
-            {
-              "id": "biar saya bawakan (rendah hati)",
-              "en": "I will carry it for you (humble)"
-            },
-            {
-              "id": "biar saya pandu (rendah hati)",
-              "en": "I will guide you (humble)"
-            },
-            {
-              "id": "pergi / datang (rendah hati sopan)",
-              "en": "go / come (humble)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-144-l03"
+          "key": "two-155-l05",
+          "kind": "match",
+          "words": ["mairimashita", "orimasu", "itashimasu", "aisatsu"]
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L06",
+          "words": ["kochira", "room", "goannaishimasu"],
+          "trains": "o-shimasu",
+          "meaning": {
+            "id": "Biar saya pandu Anda ke kamar sebelah sini.",
+            "en": "Let me show you to the room this way."
+          },
+          "tokens": ["こちら", "の", "部屋", "へ", "ご案内します"],
+          "distractors": ["参りました"],
+          "key": "two-153-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["omochishimasu"],
+          "meaning": {
+            "id": "biar saya bawakan (rendah hati)",
+            "en": "I will carry it for you (humble)"
+          },
+          "choices": ["お持ちします", "ご案内します", "参ります"],
+          "answer": 0,
+          "key": "two-172-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["goannaishimasu"],
           "jp": "ご案内します",
           "choices": [
@@ -1209,81 +1206,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-146-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["itashimasu"],
-          "jp": "いたします",
-          "choices": [
-            {
-              "id": "melakukan (rendah hati sopan)",
-              "en": "do (humble)"
-            },
-            {
-              "id": "biar saya pandu (rendah hati)",
-              "en": "I will guide you (humble)"
-            },
-            {
-              "id": "biar saya bawakan (rendah hati)",
-              "en": "I will carry it for you (humble)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-148-l03"
-        },
-        {
-          "key": "two-149-l05",
-          "kind": "match",
-          "words": ["mairimashita", "orimasu", "itashimasu", "aisatsu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kochira", "room", "goannaishimasu"],
-          "trains": "o-shimasu",
-          "meaning": {
-            "id": "Biar saya pandu Anda ke kamar sebelah sini.",
-            "en": "Let me show you to the room this way."
-          },
-          "tokens": ["こちら", "の", "部屋", "へ", "ご案内します"],
-          "distractors": ["参りました"],
-          "key": "two-147-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["omochishimasu"],
-          "meaning": {
-            "id": "biar saya bawakan (rendah hati)",
-            "en": "I will carry it for you (humble)"
-          },
-          "choices": ["お持ちします", "ご案内します", "参ります"],
-          "answer": 0,
-          "key": "two-164-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["aisatsu"],
-          "jp": "あいさつ",
-          "choices": [
-            {
-              "id": "salam, sambutan",
-              "en": "greeting, address"
-            },
-            {
-              "id": "ucapan terima kasih, tanda terima kasih",
-              "en": "thanks, expression of gratitude"
-            },
-            {
-              "id": "mohon kerja sama dan bantuannya",
-              "en": "pleased to meet you / best regards"
-            }
-          ],
-          "answer": 0,
-          "key": "two-155-l02"
+          "key": "two-157-l03"
         },
         {
           "kind": "drill",
@@ -1296,41 +1219,29 @@
           },
           "tokens": ["お客様", "の", "荷物", "を", "お持ちします"],
           "distractors": ["どうぞよろしく"],
-          "key": "two-145-l06"
+          "key": "two-151-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["goannaishimasu"],
-          "meaning": {
-            "id": "biar saya pandu (rendah hati)",
-            "en": "I will guide you (humble)"
-          },
-          "choices": ["ご案内します", "お持ちします", "申します"],
-          "answer": 0,
-          "key": "two-166-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["makotoni"],
-          "jp": "まことに",
+          "type": "L02",
+          "words": ["orimasu"],
+          "jp": "おります",
           "choices": [
             {
-              "id": "sungguh-sungguh, dengan tulus (formal)",
-              "en": "truly, sincerely (formal)"
+              "id": "ada / tinggal (rendah hati sopan)",
+              "en": "am / stay (humble)"
             },
             {
-              "id": "ucapan terima kasih, tanda terima kasih",
-              "en": "thanks, expression of gratitude"
+              "id": "biar saya pandu (rendah hati)",
+              "en": "I will guide you (humble)"
             },
             {
-              "id": "perkenalan diri",
-              "en": "self-introduction"
+              "id": "melakukan (rendah hati sopan)",
+              "en": "do (humble)"
             }
           ],
           "answer": 0,
-          "key": "two-154-l03"
+          "key": "two-161-l02"
         },
         {
           "kind": "drill",
@@ -1352,24 +1263,24 @@
             }
           ],
           "answer": 0,
-          "key": "two-180-l03"
+          "key": "two-188-l03"
         },
         {
-          "key": "two-182-l05",
+          "key": "two-190-l05",
           "kind": "match",
           "words": ["mousu-v", "ukagau-v", "jikoshoukai", "douzoyoroshiku"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["makotoni"],
+          "words": ["goannaishimasu"],
           "meaning": {
-            "id": "sungguh-sungguh, dengan tulus (formal)",
-            "en": "truly, sincerely (formal)"
+            "id": "biar saya pandu (rendah hati)",
+            "en": "I will guide you (humble)"
           },
-          "choices": ["まことに", "ごえんりょなく", "どうぞよろしく"],
+          "choices": ["ご案内します", "お持ちします", "申します"],
           "answer": 0,
-          "key": "two-186-l04"
+          "key": "two-194-l04"
         },
         {
           "kind": "drill",
@@ -1391,7 +1302,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-190-l02"
+          "key": "two-201-l02"
         },
         {
           "kind": "drill",
@@ -1409,7 +1320,7 @@
               "en": "pleased to meet you / best regards"
             }
           ],
-          "key": "two-183-l06j"
+          "key": "two-191-l06j"
         },
         {
           "kind": "drill",
@@ -1421,7 +1332,7 @@
           },
           "choices": ["ごえんりょなく", "お礼", "どうぞよろしく"],
           "answer": 0,
-          "key": "two-181-l04"
+          "key": "two-189-l04"
         },
         {
           "kind": "drill",
@@ -1439,29 +1350,29 @@
               "en": "greeting, address"
             }
           ],
-          "key": "two-184-l06j"
+          "key": "two-192-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["goannaishimasu"],
-          "jp": "ご案内します",
+          "words": ["makotoni"],
+          "jp": "まことに",
           "choices": [
             {
-              "id": "biar saya pandu (rendah hati)",
-              "en": "I will guide you (humble)"
+              "id": "sungguh-sungguh, dengan tulus (formal)",
+              "en": "truly, sincerely (formal)"
             },
             {
-              "id": "biar saya bawakan (rendah hati)",
-              "en": "I will carry it for you (humble)"
+              "id": "jangan sungkan, silakan tanpa ragu",
+              "en": "without hesitation, please feel free"
             },
             {
-              "id": "bernama / berkata (rendah hati sopan)",
-              "en": "am called / say (humble)"
+              "id": "mohon kerja sama dan bantuannya",
+              "en": "pleased to meet you / best regards"
             }
           ],
           "answer": 0,
-          "key": "two-189-l03"
+          "key": "two-200-l03"
         },
         {
           "kind": "drill",
@@ -1479,54 +1390,55 @@
               "en": "greeting, address"
             }
           ],
-          "key": "two-185-l06j"
+          "key": "two-193-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["orei"],
-          "jp": "お礼",
+          "words": ["aisatsu"],
+          "jp": "あいさつ",
           "choices": [
             {
-              "id": "ucapan terima kasih, tanda terima kasih",
-              "en": "thanks, expression of gratitude"
+              "id": "salam, sambutan",
+              "en": "greeting, address"
             },
             {
               "id": "jangan sungkan, silakan tanpa ragu",
               "en": "without hesitation, please feel free"
             },
             {
-              "id": "salam, sambutan",
-              "en": "greeting, address"
+              "id": "sungguh-sungguh, dengan tulus (formal)",
+              "en": "truly, sincerely (formal)"
             }
           ],
           "answer": 0,
-          "key": "two-195-l02"
+          "key": "two-206-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rain", "oohara", "come-mashita"],
-          "trains": "node",
+          "words": ["please", "slowly", "onsen", "ohairikudasai"],
+          "trains": "o-kudasai",
           "meaning": {
-            "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
-            "en": "Since it is raining, I came to the Ohara Museum of Art."
+            "id": "Silakan nikmati pemandian air panas dengan santai.",
+            "en": "Please relax and enjoy the hot spring."
           },
-          "tokens": ["雨", "なので、", "おおはらびじゅつかん", "へ", "来ました"],
-          "distractors": ["うかがう"],
-          "key": "two-204-l06"
+          "tokens": ["どうぞ、", "ゆっくり", "おんせん", "に", "お入りください"],
+          "distractors": ["ご案内します"],
+          "alternatives": [["どうぞ、", "おんせん", "に", "ゆっくり", "お入りください"]],
+          "key": "two-215-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ukagaimasu"],
+          "words": ["orimasu"],
           "meaning": {
-            "id": "bertanya, berkunjung (rendah hati sopan)",
-            "en": "ask, visit (humble polite)"
+            "id": "ada / tinggal (rendah hati sopan)",
+            "en": "am / stay (humble)"
           },
-          "choices": ["うかがいます", "ご案内します", "申します"],
+          "choices": ["おります", "ご案内します", "いたします"],
           "answer": 0,
-          "key": "two-188-l04"
+          "key": "two-195-l04"
         },
         {
           "kind": "drill",
@@ -1548,7 +1460,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-224-l03"
+          "key": "two-235-l03"
         },
         {
           "kind": "drill",
@@ -1570,7 +1482,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-225-l02"
+          "key": "two-236-l02"
         },
         {
           "kind": "drill",
@@ -1592,7 +1504,130 @@
             }
           ],
           "answer": 0,
-          "key": "two-226-l03"
+          "key": "two-237-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yuushoku", "room", "oyasumininarimasu"],
+          "trains": "o-ni-narimasu",
+          "meaning": {
+            "id": "Setelah makan malam, beliau beristirahat di kamar.",
+            "en": "After dinner, they rest in the room."
+          },
+          "tokens": ["ゆうしょく", "のあと、", "部屋", "で", "お休みになります"],
+          "distractors": ["お持ちします"],
+          "key": "two-264-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rain", "oohara", "come-mashita"],
+          "trains": "node",
+          "meaning": {
+            "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
+            "en": "Since it is raining, I came to the Ohara Museum of Art."
+          },
+          "tokens": ["雨", "なので、", "おおはらびじゅつかん", "へ", "来ました"],
+          "distractors": ["うかがう"],
+          "key": "two-265-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["renrakusaki"],
+          "jp": "れんらくさき",
+          "choices": [
+            {
+              "id": "info kontak",
+              "en": "contact details"
+            },
+            {
+              "id": "jangan sungkan, silakan tanpa ragu",
+              "en": "without hesitation, please feel free"
+            },
+            {
+              "id": "mohon kerja sama dan bantuannya",
+              "en": "pleased to meet you / best regards"
+            }
+          ],
+          "answer": 0,
+          "key": "two-288-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ookurishimasu"],
+          "jp": "お送りします",
+          "choices": [
+            {
+              "id": "biar saya kirimkan / antarkan (rendah hati)",
+              "en": "I will send / escort you (humble)"
+            },
+            {
+              "id": "biar saya antarkan (rendah hati)",
+              "en": "I will deliver it (humble)"
+            },
+            {
+              "id": "pergi / datang (rendah hati sopan)",
+              "en": "go / come (humble)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-290-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["otodokeshimasu"],
+          "jp": "お届けします",
+          "choices": [
+            {
+              "id": "biar saya antarkan (rendah hati)",
+              "en": "I will deliver it (humble)"
+            },
+            {
+              "id": "biar saya kirimkan / antarkan (rendah hati)",
+              "en": "I will send / escort you (humble)"
+            },
+            {
+              "id": "bertanya, berkunjung (rendah hati sopan)",
+              "en": "ask, visit (humble polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-292-l03"
+        },
+        {
+          "key": "two-295-l05",
+          "kind": "match",
+          "words": ["omochishimasu", "goannaishimasu", "mousu-v", "ukagau-v"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["email", "renrakusaki", "ookurishimasu"],
+          "trains": "o-shimasu",
+          "meaning": {
+            "id": "Saya akan mengirimkan info kontak lewat email.",
+            "en": "I will send the contact details by email."
+          },
+          "tokens": ["メール", "で", "れんらくさき", "を", "お送りします"],
+          "distractors": ["届く"],
+          "alternatives": [["れんらくさき", "を", "メール", "で", "お送りします"]],
+          "key": "two-289-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ookurishimasu"],
+          "meaning": {
+            "id": "biar saya kirimkan / antarkan (rendah hati)",
+            "en": "I will send / escort you (humble)"
+          },
+          "choices": ["お送りします", "お届けします", "参ります"],
+          "answer": 0,
+          "key": "two-291-l04"
         },
         {
           "kind": "drill",
@@ -1615,7 +1650,19 @@
             "来ました"
           ],
           "distractors": ["うかがう"],
-          "key": "two-250-l06"
+          "key": "two-314-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["otodokeshimasu"],
+          "meaning": {
+            "id": "biar saya antarkan (rendah hati)",
+            "en": "I will deliver it (humble)"
+          },
+          "choices": ["お届けします", "お送りします", "うかがいます"],
+          "answer": 0,
+          "key": "two-293-l04"
         },
         {
           "kind": "drill",
@@ -1632,142 +1679,40 @@
             ["明日", "先生", "は", "岡山", "へ", "いらっしゃいます"],
             ["先生", "は", "岡山", "へ", "明日", "いらっしゃいます"]
           ],
-          "key": "two-251-l06"
+          "key": "two-315-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["renrakusaki"],
-          "jp": "れんらくさき",
-          "choices": [
-            {
-              "id": "info kontak",
-              "en": "contact details"
-            },
-            {
-              "id": "jangan sungkan, silakan tanpa ragu",
-              "en": "without hesitation, please feel free"
-            },
-            {
-              "id": "mohon kerja sama dan bantuannya",
-              "en": "pleased to meet you / best regards"
-            }
-          ],
+          "type": "L09",
+          "words": ["okyakusama", "luggage", "omochishimasu"],
+          "trains": "o-shimasu",
+          "meaning": {
+            "id": "Biar saya bawakan barang bawaan Anda.",
+            "en": "Let me carry your luggage for you."
+          },
+          "before": "お客様の荷物を",
+          "after": "",
+          "choices": ["おもちします", "おもちください", "おもちでした"],
           "answer": 0,
-          "key": "two-274-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ookurishimasu"],
-          "jp": "お送りします",
-          "choices": [
-            {
-              "id": "biar saya kirimkan / antarkan (rendah hati)",
-              "en": "I will send / escort you (humble)"
-            },
-            {
-              "id": "biar saya antarkan (rendah hati)",
-              "en": "I will deliver it (humble)"
-            },
-            {
-              "id": "pergi / datang (rendah hati sopan)",
-              "en": "go / come (humble)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-276-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["otodokeshimasu"],
-          "jp": "お届けします",
-          "choices": [
-            {
-              "id": "biar saya antarkan (rendah hati)",
-              "en": "I will deliver it (humble)"
-            },
-            {
-              "id": "biar saya kirimkan / antarkan (rendah hati)",
-              "en": "I will send / escort you (humble)"
-            },
-            {
-              "id": "bertanya, berkunjung (rendah hati sopan)",
-              "en": "ask, visit (humble polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-278-l03"
-        },
-        {
-          "key": "two-281-l05",
-          "kind": "match",
-          "words": ["omochishimasu", "goannaishimasu", "mousu-v", "ukagau-v"]
+          "key": "two-338-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["email", "renrakusaki", "ookurishimasu"],
           "trains": "o-shimasu",
+          "jp": "メールでれんらくさきをお送りします",
           "meaning": {
             "id": "Saya akan mengirimkan info kontak lewat email.",
             "en": "I will send the contact details by email."
           },
-          "tokens": ["メール", "で", "れんらくさき", "を", "お送りします"],
-          "distractors": ["届く"],
-          "alternatives": [["れんらくさき", "を", "メール", "で", "お送りします"]],
-          "key": "two-275-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ookurishimasu"],
-          "meaning": {
-            "id": "biar saya kirimkan / antarkan (rendah hati)",
-            "en": "I will send / escort you (humble)"
-          },
-          "choices": ["お送りします", "お届けします", "参ります"],
-          "answer": 0,
-          "key": "two-277-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okyakusama", "tea", "meshiagarimasuka"],
-          "trains": "sonkeigo-tokushu",
-          "meaning": {
-            "id": "Permisi, apakah Anda ingin minum teh?",
-            "en": "Excuse me, would you like some tea?"
-          },
-          "tokens": ["お客様、", "お茶", "を", "めしあがりますか"],
-          "distractors": ["ご案内します"],
-          "key": "two-300-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["otodokeshimasu"],
-          "meaning": {
-            "id": "biar saya antarkan (rendah hati)",
-            "en": "I will deliver it (humble)"
-          },
-          "choices": ["お届けします", "お送りします", "うかがいます"],
-          "answer": 0,
-          "key": "two-279-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "kibidango", "osshaimashita"],
-          "trains": "sonkeigo-tokushu",
-          "meaning": {
-            "id": "Guru berkata bahwa kibidango itu enak.",
-            "en": "The teacher said that kibidango is delicious."
-          },
-          "tokens": ["先生", "は", "きびだんご", "がおいしいと", "おっしゃいました"],
-          "distractors": ["うかがう"],
-          "key": "two-301-l06"
+          "decoys": [
+            {
+              "id": "salam, sambutan",
+              "en": "greeting, address"
+            }
+          ],
+          "key": "two-339-l06j"
         }
       ],
       "sessions": [
@@ -1810,18 +1755,14 @@
             }
           ],
           "exercises": [
-            "two-144-l03",
-            "two-146-l02",
-            "two-148-l03",
-            "two-149-l05",
+            "two-155-l05",
+            "two-161-l02",
+            "two-153-l06",
+            "two-172-l04",
+            "two-151-l06",
             "s2-write-omochi",
-            "two-147-l06",
-            "two-164-l04",
-            "two-155-l02",
-            "two-145-l06",
-            "s3-write-goannai",
-            "two-166-l04",
-            "two-154-l03"
+            "two-157-l03",
+            "s3-write-goannai"
           ]
         },
         {
@@ -1831,18 +1772,18 @@
             }
           ],
           "exercises": [
-            "two-180-l03",
-            "two-182-l05",
-            "two-186-l04",
-            "two-190-l02",
-            "two-183-l06j",
-            "two-181-l04",
-            "two-184-l06j",
-            "two-189-l03",
-            "two-185-l06j",
-            "two-195-l02",
-            "two-204-l06",
-            "two-188-l04"
+            "two-188-l03",
+            "two-190-l05",
+            "two-194-l04",
+            "two-201-l02",
+            "two-191-l06j",
+            "two-189-l04",
+            "two-192-l06j",
+            "two-200-l03",
+            "two-193-l06j",
+            "two-206-l02",
+            "two-215-l06",
+            "two-195-l04"
           ]
         },
         {
@@ -1852,12 +1793,12 @@
             }
           ],
           "exercises": [
-            "two-224-l03",
-            "two-225-l02",
-            "two-226-l03",
-            "two-250-l06",
+            "two-235-l03",
+            "two-236-l02",
+            "two-237-l03",
+            "two-264-l06",
             "s2-match-send-help",
-            "two-251-l06"
+            "two-265-l06"
           ]
         },
         {
@@ -1867,15 +1808,17 @@
             }
           ],
           "exercises": [
-            "two-274-l03",
-            "two-276-l02",
-            "two-278-l03",
-            "two-281-l05",
-            "two-275-l06",
-            "two-277-l04",
-            "two-300-l06",
-            "two-279-l04",
-            "two-301-l06"
+            "two-288-l03",
+            "two-290-l02",
+            "two-292-l03",
+            "two-295-l05",
+            "two-289-l06",
+            "two-291-l04",
+            "two-314-l06",
+            "two-293-l04",
+            "two-315-l06",
+            "two-338-l09",
+            "two-339-l06j"
           ]
         }
       ]
@@ -1997,41 +1940,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-324-l03"
+          "key": "three-340-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["moushimasu"],
-          "jp": "申します",
+          "words": ["orei"],
+          "jp": "お礼",
           "choices": [
             {
-              "id": "bernama / berkata (rendah hati sopan)",
-              "en": "am called / say (humble)"
+              "id": "ucapan terima kasih, tanda terima kasih",
+              "en": "thanks, expression of gratitude"
             },
             {
-              "id": "menerima / makan / minum (rendah hati)",
-              "en": "receive / eat / drink (humble)"
+              "id": "info kontak",
+              "en": "contact details"
             },
             {
-              "id": "biar saya pandu (rendah hati)",
-              "en": "I will guide you (humble)"
+              "id": "sungguh-sungguh, dengan tulus (formal)",
+              "en": "truly, sincerely (formal)"
             }
           ],
           "answer": 0,
-          "key": "three-331-l02"
+          "key": "three-347-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["orei"],
+          "words": ["aisatsu"],
           "meaning": {
-            "id": "ucapan terima kasih, tanda terima kasih",
-            "en": "thanks, expression of gratitude"
+            "id": "salam, sambutan",
+            "en": "greeting, address"
           },
-          "choices": ["お礼", "れんらくさき", "まことに"],
+          "choices": ["あいさつ", "れんらくさき", "お礼"],
           "answer": 0,
-          "key": "three-337-l04"
+          "key": "three-353-l04"
         },
         {
           "kind": "drill",
@@ -2043,19 +1986,19 @@
           },
           "choices": ["いただきます", "お届けします", "参ります"],
           "answer": 0,
-          "key": "three-325-l04"
+          "key": "three-341-l04"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["todoku-v"],
+          "words": ["makotoni"],
           "meaning": {
-            "id": "tiba, sampai (paket/pesan)",
-            "en": "to arrive, to reach (package/message)"
+            "id": "sungguh-sungguh, dengan tulus (formal)",
+            "en": "truly, sincerely (formal)"
           },
-          "choices": ["届く", "届ける", "気づく"],
+          "choices": ["まことに", "れんらくさき", "あいさつ"],
           "answer": 0,
-          "key": "three-353-l04"
+          "key": "three-368-l04"
         },
         {
           "kind": "drill",
@@ -2077,30 +2020,50 @@
             }
           ],
           "answer": 0,
-          "key": "three-358-l02"
+          "key": "three-376-l02"
         },
         {
-          "key": "three-359-l05",
+          "key": "three-377-l05",
           "kind": "match",
           "words": ["orimasu", "itashimasu", "aisatsu", "makotoni"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["email", "renrakusaki", "ookurishimasu"],
-          "trains": "o-shimasu",
-          "jp": "メールでれんらくさきをお送りします",
+          "words": ["okyakusama", "tea", "meshiagarimasuka"],
+          "trains": "sonkeigo-tokushu",
           "meaning": {
-            "id": "Saya akan mengirimkan info kontak lewat email.",
-            "en": "I will send the contact details by email."
+            "id": "Permisi, apakah Anda ingin minum teh?",
+            "en": "Excuse me, would you like some tea?"
           },
-          "decoys": [
-            {
-              "id": "mengantarkan, menyampaikan",
-              "en": "to deliver, to hand over"
-            }
-          ],
-          "key": "three-352-l06j"
+          "tokens": ["お客様、", "お茶", "を", "めしあがりますか"],
+          "distractors": ["じこしょうかい"],
+          "key": "three-392-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["teacher", "kibidango", "osshaimashita"],
+          "trains": "sonkeigo-tokushu",
+          "meaning": {
+            "id": "Guru berkata bahwa kibidango itu enak.",
+            "en": "The teacher said that kibidango is delicious."
+          },
+          "tokens": ["先生", "は", "きびだんご", "がおいしいと", "おっしゃいました"],
+          "distractors": ["参りました"],
+          "key": "three-393-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["orei"],
+          "meaning": {
+            "id": "ucapan terima kasih, tanda terima kasih",
+            "en": "thanks, expression of gratitude"
+          },
+          "choices": ["お礼", "れんらくさき", "まことに"],
+          "answer": 0,
+          "key": "three-369-l04"
         },
         {
           "kind": "drill",
@@ -2113,19 +2076,12 @@
           },
           "tokens": ["さつえい", "は", "きんし", "なので、", "写真", "をとりません"],
           "distractors": ["じこしょうかい"],
-          "key": "three-375-l06"
+          "key": "three-440-l06"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["todokeru-v"],
-          "meaning": {
-            "id": "mengantarkan, menyampaikan",
-            "en": "to deliver, to hand over"
-          },
-          "choices": ["届ける", "助ける", "めしあがる"],
-          "answer": 0,
-          "key": "three-354-l04"
+          "key": "three-410-l05",
+          "kind": "match",
+          "words": ["itashimasu", "aisatsu", "makotoni", "orei"]
         },
         {
           "kind": "drill",
@@ -2138,76 +2094,7 @@
           },
           "tokens": ["しゃちょう", "は", "旅館", "に", "いらっしゃいました"],
           "distractors": ["参りました"],
-          "key": "three-376-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ukagaimasu"],
-          "jp": "うかがいます",
-          "choices": [
-            {
-              "id": "bertanya, berkunjung (rendah hati sopan)",
-              "en": "ask, visit (humble polite)"
-            },
-            {
-              "id": "menerima / makan / minum (rendah hati)",
-              "en": "receive / eat / drink (humble)"
-            },
-            {
-              "id": "biar saya pandu (rendah hati)",
-              "en": "I will guide you (humble)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-361-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tasukeru-v"],
-          "meaning": {
-            "id": "menolong, menyelamatkan",
-            "en": "to help, to rescue"
-          },
-          "choices": ["助ける", "届ける", "いらっしゃる"],
-          "answer": 0,
-          "key": "three-355-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["boat", "what", "hour-o", "leave-v", "shitteimasuka"],
-          "trains": "ka-dou-ka",
-          "meaning": {
-            "id": "Apakah kamu tahu kapalnya berangkat jam berapa?",
-            "en": "Do you know what time the boat leaves?"
-          },
-          "tokens": ["船", "が", "何", "時", "に", "出る", "か、", "知っていますか"],
-          "distractors": ["おります"],
-          "alternatives": [["何", "時", "に", "船", "が", "出る", "か、", "知っていますか"]],
-          "key": "three-417-l06"
-        },
-        {
-          "key": "three-393-l05",
-          "kind": "match",
-          "words": ["itashimasu", "aisatsu", "makotoni", "orei"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "bijutsukan", "aiteiru", "shirabemasu"],
-          "trains": "ka-dou-ka",
-          "meaning": {
-            "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
-            "en": "I will check whether the art museum is open tomorrow."
-          },
-          "tokens": ["明日、", "びじゅつかん", "が", "開いている", "かどうか、", "調べます"],
-          "distractors": ["いたします"],
-          "alternatives": [
-            ["びじゅつかん", "が", "明日、", "開いている", "かどうか、", "調べます"]
-          ],
-          "key": "three-418-l06"
+          "key": "three-441-l06"
         },
         {
           "kind": "drill",
@@ -2229,99 +2116,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-394-l03"
+          "key": "three-411-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["renrakusaki"],
+          "words": ["ukagaimasu"],
           "meaning": {
-            "id": "info kontak",
-            "en": "contact details"
+            "id": "bertanya, berkunjung (rendah hati sopan)",
+            "en": "ask, visit (humble polite)"
           },
-          "choices": ["れんらくさき", "ごえんりょなく", "どうぞよろしく"],
+          "choices": ["うかがいます", "いただきます", "ご案内します"],
           "answer": 0,
-          "key": "three-395-l04"
+          "key": "three-412-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["goenryonaku"],
-          "jp": "ごえんりょなく",
+          "words": ["moushimasu"],
+          "jp": "申します",
           "choices": [
             {
-              "id": "jangan sungkan, silakan tanpa ragu",
-              "en": "without hesitation, please feel free"
+              "id": "bernama / berkata (rendah hati sopan)",
+              "en": "am called / say (humble)"
             },
             {
-              "id": "info kontak",
-              "en": "contact details"
+              "id": "menerima / makan / minum (rendah hati)",
+              "en": "receive / eat / drink (humble)"
             },
             {
-              "id": "salam, sambutan",
-              "en": "greeting, address"
+              "id": "biar saya pandu (rendah hati)",
+              "en": "I will guide you (humble)"
             }
           ],
           "answer": 0,
-          "key": "three-396-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["todokeru-v"],
-          "jp": "届ける",
-          "choices": [
-            {
-              "id": "mengantarkan, menyampaikan",
-              "en": "to deliver, to hand over"
-            },
-            {
-              "id": "menolong, menyelamatkan",
-              "en": "to help, to rescue"
-            },
-            {
-              "id": "makan, minum (hormat)",
-              "en": "to eat, to drink (honorific)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-398-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["todoku-v"],
-          "jp": "届く",
-          "choices": [
-            {
-              "id": "tiba, sampai (paket/pesan)",
-              "en": "to arrive, to reach (package/message)"
-            },
-            {
-              "id": "mengantarkan, menyampaikan",
-              "en": "to deliver, to hand over"
-            },
-            {
-              "id": "menyadari",
-              "en": "to notice, to realize"
-            }
-          ],
-          "answer": 0,
-          "key": "three-399-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bijutsukan", "picture-n", "watch-v", "like-na"],
-          "trains": "no-wa-ga",
-          "meaning": {
-            "id": "Saya suka melihat lukisan di museum seni.",
-            "en": "I like looking at paintings at the art museum."
-          },
-          "tokens": ["びじゅつかん", "で", "え", "を", "見る", "のが", "すき", "です"],
-          "distractors": ["参りました"],
-          "alternatives": [["え", "を", "びじゅつかん", "で", "見る", "のが", "すき", "です"]],
-          "key": "three-419-l06"
+          "key": "three-413-l02"
         }
       ],
       "sessions": [
@@ -2338,15 +2167,15 @@
             }
           ],
           "exercises": [
-            "three-324-l03",
+            "three-340-l03",
             "s3-match-1",
-            "three-331-l02",
-            "three-337-l04",
+            "three-347-l02",
+            "three-353-l04",
             "s3-write-a",
             "s3-carrier-申",
             "s3-write-b",
             "s3-carrier-参",
-            "three-325-l04"
+            "three-341-l04"
           ]
         },
         {
@@ -2360,31 +2189,25 @@
           ],
           "exercises": [
             "s3-carrier-届",
-            "three-353-l04",
-            "three-358-l02",
-            "three-359-l05",
+            "three-368-l04",
+            "three-376-l02",
+            "three-377-l05",
             "s3-write-a2",
-            "three-352-l06j",
+            "three-392-l06",
             "s3-carrier-送",
-            "three-375-l06",
-            "three-354-l04",
-            "three-376-l06",
-            "three-361-l02",
-            "three-355-l04"
+            "three-393-l06",
+            "three-369-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-417-l06",
-            "three-393-l05",
-            "three-418-l06",
-            "three-394-l03",
-            "three-395-l04",
-            "three-396-l02",
-            "three-398-l03",
-            "three-399-l02",
-            "three-419-l06"
+            "three-440-l06",
+            "three-410-l05",
+            "three-441-l06",
+            "three-411-l03",
+            "three-412-l04",
+            "three-413-l02"
           ]
         }
       ]
@@ -2398,6 +2221,56 @@
       "cards": [],
       "exercises": [
         {
+          "key": "s4-listen-mix",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "kenjougo-tokushu",
+              "words": ["self", "okayama", "orimasu"],
+              "jp": "私は岡山におります",
+              "meaning": {
+                "id": "Saya tinggal di Okayama.",
+                "en": "I reside in Okayama."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "orimasu"],
+                "jp": "私は岡山におります",
+                "meaning": {
+                  "id": "Saya tinggal di Okayama.",
+                  "en": "I reside in Okayama."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "mairimashita", "jikoshoukai", "itashimasu"],
+                "jp": "私は岡山から参りました。じこしょうかいをいたします",
+                "meaning": {
+                  "id": "Saya datang dari Okayama. Izinkan saya memperkenalkan diri.",
+                  "en": "I came from Okayama. Allow me to introduce myself."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "hiroshima", "orimasu"],
+                "jp": "私はひろしまにおります",
+                "meaning": {
+                  "id": "Saya tinggal di Hiroshima.",
+                  "en": "I reside in Hiroshima."
+                }
+              }
+            ]
+          ]
+        },
+        {
           "key": "s4-write-a",
           "kind": "write",
           "target": "kenjougo-tokushu",
@@ -2407,7 +2280,9 @@
           },
           "accept": [
             "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)(?:おねがいします|お願いします)$",
-            "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$"
+            "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$",
+            "^(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)(?:おねがいします|お願いします)$",
+            "^(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$"
           ],
           "example": "私は岡山におります。どうぞよろしくおねがいします",
           "words": ["self", "okayama", "orimasu", "douzoyoroshiku", "onegaishimasu", "itashimasu"]
@@ -2423,6 +2298,56 @@
           "accept": ["^(?:おきゃくさま|お客様)の(?:にもつ|荷物)を(?:おもちします|お持ちします)$"],
           "example": "お客様の荷物をお持ちします",
           "words": ["okyakusama", "luggage", "omochishimasu"]
+        },
+        {
+          "key": "s4-read-mix",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "kenjougo-tokushu",
+              "words": ["self", "okayama", "orimasu"],
+              "jp": "私は岡山におります",
+              "meaning": {
+                "id": "Saya tinggal di Okayama.",
+                "en": "I reside in Okayama."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "orimasu"],
+                "jp": "私は岡山におります",
+                "meaning": {
+                  "id": "Saya tinggal di Okayama.",
+                  "en": "I reside in Okayama."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "mairimashita", "jikoshoukai", "itashimasu"],
+                "jp": "私は岡山から参りました。じこしょうかいをいたします",
+                "meaning": {
+                  "id": "Saya datang dari Okayama. Izinkan saya memperkenalkan diri.",
+                  "en": "I came from Okayama. Allow me to introduce myself."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "hiroshima", "orimasu"],
+                "jp": "私はひろしまにおります",
+                "meaning": {
+                  "id": "Saya tinggal di Hiroshima.",
+                  "en": "I reside in Hiroshima."
+                }
+              }
+            ]
+          ]
         },
         {
           "key": "s4-write-a2",
@@ -2465,47 +2390,95 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L04",
+          "words": ["todoku-v"],
+          "meaning": {
+            "id": "tiba, sampai (paket/pesan)",
+            "en": "to arrive, to reach (package/message)"
+          },
+          "choices": ["届く", "届ける", "気づく"],
+          "answer": 0,
+          "key": "four-476-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["todokeru-v"],
+          "meaning": {
+            "id": "mengantarkan, menyampaikan",
+            "en": "to deliver, to hand over"
+          },
+          "choices": ["届ける", "助ける", "めしあがる"],
+          "answer": 0,
+          "key": "four-479-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["tasukeru-v"],
-          "jp": "助ける",
+          "meaning": {
+            "id": "menolong, menyelamatkan",
+            "en": "to help, to rescue"
+          },
+          "choices": ["助ける", "届ける", "いらっしゃる"],
+          "answer": 0,
+          "key": "four-493-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["todokeru-v"],
+          "jp": "届ける",
           "choices": [
-            {
-              "id": "menolong, menyelamatkan",
-              "en": "to help, to rescue"
-            },
             {
               "id": "mengantarkan, menyampaikan",
               "en": "to deliver, to hand over"
             },
             {
-              "id": "ada, datang, pergi (hormat)",
-              "en": "to be, to come, to go (honorific)"
+              "id": "menolong, menyelamatkan",
+              "en": "to help, to rescue"
+            },
+            {
+              "id": "makan, minum (hormat)",
+              "en": "to eat, to drink (honorific)"
             }
           ],
           "answer": 0,
-          "key": "four-443-l02"
+          "key": "four-495-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["renrakusaki"],
-          "jp": "れんらくさき",
+          "words": ["goenryonaku"],
+          "jp": "ごえんりょなく",
           "choices": [
-            {
-              "id": "info kontak",
-              "en": "contact details"
-            },
             {
               "id": "jangan sungkan, silakan tanpa ragu",
               "en": "without hesitation, please feel free"
             },
             {
-              "id": "mohon kerja sama dan bantuannya",
-              "en": "pleased to meet you / best regards"
+              "id": "info kontak",
+              "en": "contact details"
+            },
+            {
+              "id": "salam, sambutan",
+              "en": "greeting, address"
             }
           ],
           "answer": 0,
-          "key": "four-445-l02"
+          "key": "four-496-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["renrakusaki"],
+          "meaning": {
+            "id": "info kontak",
+            "en": "contact details"
+          },
+          "choices": ["れんらくさき", "ごえんりょなく", "どうぞよろしく"],
+          "answer": 0,
+          "key": "four-494-l04"
         },
         {
           "kind": "drill",
@@ -2527,7 +2500,99 @@
             }
           ],
           "answer": 0,
-          "key": "four-442-l03"
+          "key": "four-498-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["todoku-v"],
+          "jp": "届く",
+          "choices": [
+            {
+              "id": "tiba, sampai (paket/pesan)",
+              "en": "to arrive, to reach (package/message)"
+            },
+            {
+              "id": "mengantarkan, menyampaikan",
+              "en": "to deliver, to hand over"
+            },
+            {
+              "id": "menyadari",
+              "en": "to notice, to realize"
+            }
+          ],
+          "answer": 0,
+          "key": "four-499-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boat", "what", "hour-o", "leave-v", "shitteimasuka"],
+          "trains": "ka-dou-ka",
+          "meaning": {
+            "id": "Apakah kamu tahu kapalnya berangkat jam berapa?",
+            "en": "Do you know what time the boat leaves?"
+          },
+          "tokens": ["船", "が", "何", "時", "に", "出る", "か、", "知っていますか"],
+          "distractors": ["いたします"],
+          "alternatives": [["何", "時", "に", "船", "が", "出る", "か、", "知っていますか"]],
+          "key": "four-512-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tasukeru-v"],
+          "jp": "助ける",
+          "choices": [
+            {
+              "id": "menolong, menyelamatkan",
+              "en": "to help, to rescue"
+            },
+            {
+              "id": "mengantarkan, menyampaikan",
+              "en": "to deliver, to hand over"
+            },
+            {
+              "id": "ada, datang, pergi (hormat)",
+              "en": "to be, to come, to go (honorific)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-501-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["furonto"],
+          "meaning": {
+            "id": "meja resepsionis penginapan",
+            "en": "front desk"
+          },
+          "choices": ["フロント", "れんらくさき", "ごえんりょなく"],
+          "answer": 0,
+          "key": "four-513-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["renrakusaki"],
+          "jp": "れんらくさき",
+          "choices": [
+            {
+              "id": "info kontak",
+              "en": "contact details"
+            },
+            {
+              "id": "jangan sungkan, silakan tanpa ragu",
+              "en": "without hesitation, please feel free"
+            },
+            {
+              "id": "mohon kerja sama dan bantuannya",
+              "en": "pleased to meet you / best regards"
+            }
+          ],
+          "answer": 0,
+          "key": "four-503-l02"
         },
         {
           "kind": "drill",
@@ -2549,45 +2614,23 @@
             }
           ],
           "answer": 0,
-          "key": "four-447-l02"
+          "key": "four-525-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
-          "trains": "no-wa-ga",
+          "words": ["tomorrow", "bijutsukan", "aiteiru", "shirabemasu"],
+          "trains": "ka-dou-ka",
           "meaning": {
-            "id": "Melihat karya di Museum Ohara menyenangkan.",
-            "en": "Viewing artworks at the Ohara Museum of Art is fun."
+            "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
+            "en": "I will check whether the art museum is open tomorrow."
           },
-          "tokens": ["おおはらびじゅつかん", "の", "作品", "を", "見る", "のは", "楽しい", "です"],
-          "distractors": ["いたします"],
-          "key": "four-456-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sakuhin", "riyuu", "kizuku-v", "interesting"],
-          "trains": "no-wa-ga",
-          "meaning": {
-            "id": "Menyadari alasan di balik karya seni itu menarik.",
-            "en": "Noticing the reason behind an artwork is interesting."
-          },
-          "tokens": ["作品", "の", "りゆう", "に", "気づく", "のは", "おもしろい", "です"],
-          "distractors": ["参りました"],
-          "key": "four-478-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["furonto"],
-          "meaning": {
-            "id": "meja resepsionis penginapan",
-            "en": "front desk"
-          },
-          "choices": ["フロント", "れんらくさき", "ごえんりょなく"],
-          "answer": 0,
-          "key": "four-479-l04"
+          "tokens": ["明日、", "びじゅつかん", "が", "開いている", "かどうか、", "調べます"],
+          "distractors": ["あいさつ"],
+          "alternatives": [
+            ["びじゅつかん", "が", "明日、", "開いている", "かどうか、", "調べます"]
+          ],
+          "key": "four-539-l06"
         },
         {
           "kind": "drill",
@@ -2609,96 +2652,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-485-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teacher", "homeraremashita"],
-          "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "先生に褒められました",
-          "choices": [
-            "先生に褒められました",
-            "しゅくだいを忘れて、先生にしかられました",
-            "友だちに祭りへさそわれました"
-          ],
-          "answer": 0,
-          "key": "four-489-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaijou", "photo", "toreru-n4", "uketsuke", "tashikamemasu"],
-          "trains": "ka-dou-ka",
-          "meaning": {
-            "id": "Saya akan memastikan di resepsionis apakah boleh memotret di aula.",
-            "en": "I will confirm at reception whether photos can be taken in the venue."
-          },
-          "tokens": [
-            "会場",
-            "で",
-            "写真",
-            "が",
-            "とれる",
-            "かどうか、",
-            "うけつけ",
-            "で",
-            "たしかめます"
-          ],
-          "distractors": ["じこしょうかい"],
-          "alternatives": [
-            ["写真", "が", "会場", "で", "とれる", "かどうか、", "うけつけ", "で", "たしかめます"],
-            ["うけつけ", "で", "会場", "で", "写真", "が", "とれる", "かどうか、", "たしかめます"]
-          ],
-          "key": "four-480-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gaido", "setsumei", "when-q", "understand-masen"],
-          "trains": "ka-dou-ka",
-          "meaning": {
-            "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-            "en": "I do not know when the guide explanation is."
-          },
-          "tokens": ["ガイド", "の", "説明", "が", "いつ", "か、", "分かりません"],
-          "distractors": ["じこしょうかい"],
-          "key": "four-504-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shoushou"],
-          "jp": "しょうしょう",
-          "choices": [
-            {
-              "id": "sebentar, sedikit (sopan)",
-              "en": "a moment, a little (polite)"
-            },
-            {
-              "id": "info kontak",
-              "en": "contact details"
-            },
-            {
-              "id": "sungguh-sungguh, dengan tulus (formal)",
-              "en": "truly, sincerely (formal)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-505-l03"
+          "key": "four-540-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kochira"],
+          "words": ["shoushou"],
           "meaning": {
-            "id": "sebelah sini (sopan)",
-            "en": "this way, here (polite)"
+            "id": "sebentar, sedikit (sopan)",
+            "en": "a moment, a little (polite)"
           },
-          "choices": ["こちら", "れんらくさき", "お礼"],
+          "choices": ["しょうしょう", "れんらくさき", "まことに"],
           "answer": 0,
-          "key": "four-506-l04"
+          "key": "four-546-l04"
         },
         {
           "kind": "drill",
@@ -2720,59 +2686,49 @@
             }
           ],
           "answer": 0,
-          "key": "four-507-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gaido", "tenji", "setsumei", "skilled"],
-          "trains": "no-wa-ga",
-          "meaning": {
-            "id": "Pemandunya pandai menjelaskan pameran.",
-            "en": "The guide is good at explaining the exhibition."
-          },
-          "tokens": ["ガイド", "は", "てんじ", "を", "説明", "するのが", "上手", "です"],
-          "distractors": ["じこしょうかい"],
-          "alternatives": [["てんじ", "を", "説明", "するのが", "ガイド", "は", "上手", "です"]],
-          "key": "four-509-l06"
+          "key": "four-542-l02"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
+            "s4-listen-mix",
             "s4-write-a",
             "s4-match-1",
-            "four-443-l02",
             "s4-write-b",
-            "four-445-l02",
+            "four-476-l04",
             "s4-write-a2",
-            "four-442-l03",
+            "s4-read-mix",
             "s4-write-b2",
-            "four-447-l02",
-            "four-456-l06"
+            "four-479-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s4-match-2",
-            "four-478-l06",
-            "four-479-l04",
-            "four-485-l03",
-            "four-489-l02j",
-            "four-480-l06"
+            "four-493-l04",
+            "four-495-l03",
+            "four-496-l02",
+            "four-494-l04",
+            "four-498-l03",
+            "four-499-l02",
+            "four-512-l06",
+            "four-501-l02",
+            "four-513-l04",
+            "four-503-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s4-match-3",
-            "four-504-l06",
-            "four-505-l03",
-            "four-506-l04",
-            "four-507-l02",
-            "four-509-l06"
+            "four-525-l02",
+            "four-539-l06",
+            "four-540-l03",
+            "four-546-l04",
+            "four-542-l02"
           ]
         }
       ]
@@ -2838,52 +2794,90 @@
           "words": ["station", "ookurishimasu", "goenryonaku", "please"]
         },
         {
+          "key": "palm-listen",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "kenjougo-tokushu",
+              "words": ["self", "okayama", "orimasu"],
+              "jp": "私は岡山におります",
+              "meaning": {
+                "id": "Saya tinggal di Okayama.",
+                "en": "I reside in Okayama."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "orimasu"],
+                "jp": "私は岡山におります",
+                "meaning": {
+                  "id": "Saya tinggal di Okayama.",
+                  "en": "I reside in Okayama."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "mairimashita", "jikoshoukai", "itashimasu"],
+                "jp": "私は岡山から参りました。じこしょうかいをいたします",
+                "meaning": {
+                  "id": "Saya datang dari Okayama. Izinkan saya memperkenalkan diri.",
+                  "en": "I came from Okayama. Allow me to introduce myself."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "hiroshima", "orimasu"],
+                "jp": "私はひろしまにおります",
+                "meaning": {
+                  "id": "Saya tinggal di Hiroshima.",
+                  "en": "I reside in Hiroshima."
+                }
+              }
+            ]
+          ]
+        },
+        {
           "kind": "drill",
           "type": "L06",
-          "words": ["manager", "sutaffu", "little", "yasumasemashita"],
-          "trains": "shieki-kyoka",
+          "words": ["bijutsukan", "picture-n", "watch-v", "like-na"],
+          "trains": "no-wa-ga",
           "meaning": {
-            "id": "Manajer toko mengizinkan staf beristirahat sebentar.",
-            "en": "The shop manager let the staff rest for a bit."
+            "id": "Saya suka melihat lukisan di museum seni.",
+            "en": "I like looking at paintings at the art museum."
           },
-          "tokens": ["店長", "は", "スタッフ", "を", "少し", "休ませました"],
-          "distractors": ["どうぞよろしく"],
-          "alternatives": [["店長", "は", "少し", "スタッフ", "を", "休ませました"]],
-          "key": "palm-515-l06"
+          "tokens": ["びじゅつかん", "で", "え", "を", "見る", "のが", "すき", "です"],
+          "distractors": ["おります"],
+          "alternatives": [["え", "を", "びじゅつかん", "で", "見る", "のが", "すき", "です"]],
+          "key": "palm-550-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["osuwarikudasai"],
-          "jp": "お座りください",
+          "words": ["shoushou"],
+          "jp": "しょうしょう",
           "choices": [
             {
-              "id": "silakan duduk (sopan hormat)",
-              "en": "please have a seat (honorific)"
+              "id": "sebentar, sedikit (sopan)",
+              "en": "a moment, a little (polite)"
             },
             {
-              "id": "silakan masuk (sopan hormat)",
-              "en": "please come in (honorific)"
+              "id": "info kontak",
+              "en": "contact details"
             },
             {
-              "id": "mohon tunggu (sopan hormat)",
-              "en": "please wait (honorific)"
+              "id": "sungguh-sungguh, dengan tulus (formal)",
+              "en": "truly, sincerely (formal)"
             }
           ],
           "answer": 0,
-          "key": "palm-519-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shoushou"],
-          "meaning": {
-            "id": "sebentar, sedikit (sopan)",
-            "en": "a moment, a little (polite)"
-          },
-          "choices": ["しょうしょう", "れんらくさき", "まことに"],
-          "answer": 0,
-          "key": "palm-520-l04"
+          "key": "palm-554-l03"
         }
       ],
       "sessions": [
@@ -2891,11 +2885,11 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-515-l06",
+            "palm-listen",
             "palm-write-b",
-            "palm-519-l03",
+            "palm-550-l06",
             "palm-write-a2",
-            "palm-520-l04",
+            "palm-554-l03",
             "palm-write-b2"
           ]
         }
@@ -2947,7 +2941,9 @@
           },
           "accept": [
             "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)(?:おねがいします|お願いします)$",
-            "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$"
+            "^(?:わたし|ぼく|僕|私)は(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$",
+            "^(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)(?:おねがいします|お願いします)$",
+            "^(?:おかやま|岡山)に(?:おります)(?:どうぞよろしく)おねがい(?:いたします|致します)$"
           ],
           "example": "私は岡山におります。どうぞよろしくおねがいします",
           "words": ["self", "okayama", "orimasu", "douzoyoroshiku", "onegaishimasu", "itashimasu"]
@@ -2963,6 +2959,56 @@
           "accept": ["^(?:おきゃくさま|お客様)の(?:にもつ|荷物)を(?:おもちします|お持ちします)$"],
           "example": "お客様の荷物をお持ちします",
           "words": ["okyakusama", "luggage", "omochishimasu"]
+        },
+        {
+          "key": "rev-listen",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "kenjougo-tokushu",
+              "words": ["self", "okayama", "orimasu"],
+              "jp": "私は岡山におります",
+              "meaning": {
+                "id": "Saya tinggal di Okayama.",
+                "en": "I reside in Okayama."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "orimasu"],
+                "jp": "私は岡山におります",
+                "meaning": {
+                  "id": "Saya tinggal di Okayama.",
+                  "en": "I reside in Okayama."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "okayama", "mairimashita", "jikoshoukai", "itashimasu"],
+                "jp": "私は岡山から参りました。じこしょうかいをいたします",
+                "meaning": {
+                  "id": "Saya datang dari Okayama. Izinkan saya memperkenalkan diri.",
+                  "en": "I came from Okayama. Allow me to introduce myself."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "kenjougo-tokushu",
+                "words": ["self", "hiroshima", "orimasu"],
+                "jp": "私はひろしまにおります",
+                "meaning": {
+                  "id": "Saya tinggal di Hiroshima.",
+                  "en": "I reside in Hiroshima."
+                }
+              }
+            ]
+          ]
         },
         {
           "key": "rev-match-1",
@@ -2997,52 +3043,46 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-          "trains": "shieki-kyoka",
+          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+          "trains": "no-wa-ga",
           "meaning": {
-            "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-            "en": "The manager lets the staff choose their shifts freely."
+            "id": "Melihat karya di Museum Ohara menyenangkan.",
+            "en": "Viewing artworks at the Ohara Museum of Art is fun."
           },
-          "tokens": ["店長", "は", "スタッフ", "に", "じゆうに", "シフト", "を", "選ばせます"],
-          "distractors": ["あいさつ"],
-          "alternatives": [
-            ["店長", "は", "じゆうに", "シフト", "を", "スタッフ", "に", "選ばせます"],
-            ["店長", "は", "じゆうに", "スタッフ", "に", "シフト", "を", "選ばせます"],
-            ["店長", "は", "シフト", "を", "スタッフ", "に", "じゆうに", "選ばせます"],
-            ["店長", "は", "シフト", "を", "じゆうに", "スタッフ", "に", "選ばせます"],
-            ["店長", "は", "スタッフ", "に", "シフト", "を", "じゆうに", "選ばせます"]
-          ],
-          "key": "review-527-l06"
+          "tokens": ["おおはらびじゅつかん", "の", "作品", "を", "見る", "のは", "楽しい", "です"],
+          "distractors": ["いたします"],
+          "key": "review-562-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["osuwarikudasai"],
+          "words": ["kochira"],
           "meaning": {
-            "id": "silakan duduk (sopan hormat)",
-            "en": "please have a seat (honorific)"
+            "id": "sebelah sini (sopan)",
+            "en": "this way, here (polite)"
           },
-          "choices": ["お座りください", "お入りください", "お待ちください"],
+          "choices": ["こちら", "れんらくさき", "お礼"],
           "answer": 0,
-          "key": "review-528-l04"
+          "key": "review-563-l04"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "rev-match-1",
             "rev-write-a",
+            "rev-match-1",
+            "rev-listen",
             "rev-match-2",
             "rev-write-b",
             "rev-match-3",
             "rev-write-a2",
             "rev-match-4",
-            "rev-write-b2",
+            "review-562-l06",
             "rev-match-5",
-            "review-527-l06",
+            "rev-write-b2",
             "rev-match-6",
-            "review-528-l04"
+            "review-563-l04"
           ]
         }
       ]

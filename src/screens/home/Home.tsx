@@ -24,7 +24,7 @@ import {
 import { skippedStagesFrom } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
-import { usePaidLock } from '@/hooks/useAccess'
+import { useOwnedProgress, usePaidLock } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useMascot } from '@/hooks/useMascot'
 import { useSplashDone } from '@/hooks/useSplashDone'
@@ -89,7 +89,7 @@ export function Home() {
 function HomeMap() {
   const state = useAppState()
   const mascot = useMascot()
-  const chatOffer = nextChat(course, state.progress, mascot, chatUnitIds)
+  const chatOffer = nextChat(course, useOwnedProgress(), mascot, chatUnitIds)
   const view = useCourseView()
   const stats = useStats()
   const showCafeCheck =

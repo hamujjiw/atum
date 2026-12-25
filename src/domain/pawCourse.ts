@@ -1,6 +1,6 @@
 import pawIndex from '../../content/paw-index.json' with { type: 'json' }
 import type { PawDrill, PawSession } from './pawDrill'
-import { ticketPassed } from './city'
+import { cityPassedOver, ticketPassed } from './city'
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
@@ -212,6 +212,18 @@ export const tokyoPawUnlocked = (progress: ProgressDoc) =>
 export const sendaiPawUnlocked = (progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', tokyoPawCourse.at(-1)?.id ?? 'paw-240')) ||
   ticketPassed(progress, 'sendai')
+const FIRST_PAWS = [
+  ['hiroshima', HIROSHIMA_FIRST_PAW],
+  ['okayama', OKAYAMA_FIRST_PAW],
+  ['kobe', KOBE_FIRST_PAW],
+  ['osaka', OSAKA_FIRST_PAW],
+  ['kyoto', KYOTO_FIRST_PAW],
+  ['nagoya', NAGOYA_FIRST_PAW],
+  ['shizuoka', SHIZUOKA_FIRST_PAW],
+  ['yokohama', YOKOHAMA_FIRST_PAW],
+  ['tokyo', TOKYO_FIRST_PAW],
+  ['sendai', SENDAI_FIRST_PAW],
+] as const
 export const coursePawReady = (paw: { id: string; prev: string }, progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', paw.prev)) ||
   (paw.id === HIROSHIMA_FIRST_PAW && hiroshimaPawUnlocked(progress)) ||
@@ -223,7 +235,8 @@ export const coursePawReady = (paw: { id: string; prev: string }, progress: Prog
   (paw.id === SHIZUOKA_FIRST_PAW && shizuokaPawUnlocked(progress)) ||
   (paw.id === YOKOHAMA_FIRST_PAW && yokohamaPawUnlocked(progress)) ||
   (paw.id === TOKYO_FIRST_PAW && tokyoPawUnlocked(progress)) ||
-  (paw.id === SENDAI_FIRST_PAW && sendaiPawUnlocked(progress))
+  (paw.id === SENDAI_FIRST_PAW && sendaiPawUnlocked(progress)) ||
+  FIRST_PAWS.some(([city, id]) => id === paw.id && cityPassedOver(progress, city))
 export const coursePawStepItemIds = (step: { cards: readonly (Card | CoursePawCardSummary)[] }) =>
   step.cards.flatMap((card) => {
     if ('words' in card) return card.words.map(coursePawWordId)
@@ -348,6 +361,65 @@ const SYNONYM_RULES: readonly { test: RegExp; skip?: RegExp; pattern: RegExp; re
     },
     { test: /もみじ/u, pattern: /紅葉(?=饅頭|まんじゅう)/gu, replace: 'もみじ' },
   ]
+/** Pencacah lain yang sama benarnya dengan ～つ untuk benda ini (お皿は五枚です = お皿は五つです). */
+const COUNTER_CHOICES: readonly { test: RegExp; counters: readonly string[] }[] = [
+  { test: /さら|皿/u, counters: ['枚'] },
+  { test: /はこ|箱|こっぷ|ぱん/u, counters: ['個'] },
+  { test: /じゅーす/u, counters: ['杯', '本'] },
+]
+/** Bacaan angka 1 sampai 10 dengan tiap pencacah; bacaan kedua yang juga lazim dipisah garis miring. */
+const COUNTER_READINGS: Record<string, readonly string[]> = {
+  枚: 'いちまい にまい さんまい よんまい/よまい ごまい ろくまい ななまい/しちまい はちまい きゅうまい じゅうまい'.split(
+    ' ',
+  ),
+  個: 'いっこ にこ さんこ よんこ ごこ ろっこ ななこ はっこ/はちこ きゅうこ じゅっこ/じっこ'.split(
+    ' ',
+  ),
+  杯: 'いっぱい にはい さんばい よんはい ごはい ろっぱい ななはい はっぱい/はちはい きゅうはい じゅっぱい/じっぱい'.split(
+    ' ',
+  ),
+  本: 'いっぽん にほん さんぼん よんほん ごほん ろっぽん ななほん はっぽん/はちほん きゅうほん じゅっぽん/じっぽん'.split(
+    ' ',
+  ),
+}
+/** Pencacah yang juga lazim ditulis dalam kana sesudah angka kanji atau Arab (五まい, 3こ). */
+const COUNTER_KANA: Record<string, string> = {
+  枚: 'まい',
+  個: '[こ箇ヶケ]',
+  杯: '[はばぱ]い',
+  本: '[ほぼぽ]ん',
+}
+const COUNTER_QUESTION: Record<string, string> = {
+  枚: 'なんまい',
+  個: 'なんこ',
+  杯: 'なんばい',
+  本: 'なんぼん',
+}
+const TSU_ANSWER = /[一二三四五六七八九]つ|いくつ/u
+const TSU_KANA = 'ひとつ ふたつ みっつ よっつ いつつ むっつ ななつ やっつ ここのつ とお'.split(' ')
+/** Bentuk "ada" untuk kalimat jumlah: お皿が五枚あります = お皿は五枚です. */
+const COUNT_EXISTS: Record<string, RegExp> = {
+  tsu: /^(.+?)[はが](.+)あります(か?)$/u,
+  counter: /^(.+?)[はが](.+)あります(か?)$/u,
+  people: /^(.+?)[はが](.+)います(か?)$/u,
+}
+
+function tsuForm(counter: string, text: string) {
+  let out = text.replace(new RegExp(`何${counter}|${COUNTER_QUESTION[counter]}`, 'u'), 'いくつ')
+  COUNTER_READINGS[counter]!.forEach((readings, index) => {
+    const digit = index === 9 ? '十' : KANJI_DIGITS[index + 1]!
+    const written = `(?:${digit}|${index + 1})(?:${counter}|${COUNTER_KANA[counter]})`
+    out = out.replace(
+      new RegExp(
+        `(^|[はがをも])(?:${written}|${readings.replaceAll('/', '|')})(?=です|くだ|しか|$)`,
+        'u',
+      ),
+      `$1${TSU_KANA[index]}`,
+    )
+  })
+  return out
+}
+
 const FIRST_PERSON_PREFIX = /^(?:わたし|私|ぼく|僕)は(.+)$/u
 const TIME_TOKEN =
   '(?:きょう|今日|あした|明日|きのう|昨日|こんしゅう|今週|らいしゅう|来週|せんしゅう|先週|まいにち|毎日|まいあさ|毎朝|まいばん|毎晩|らいねん|来年|きょねん|去年|ことし|今年)'
@@ -458,6 +530,21 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
       }
       return out
     })
+  }
+
+  const exists = COUNT_EXISTS[question.target]
+  if (exists && question.accept.some((source) => /ですか?\$$/u.test(source))) {
+    expand((item) => {
+      const match = exists.exec(item)
+      return match ? [`${match[1]}は${match[2]}です${match[3]}`] : []
+    })
+  }
+
+  if (TSU_ANSWER.test(acceptJoined)) {
+    const counters = COUNTER_CHOICES.filter(({ test }) => test.test(acceptJoined)).flatMap(
+      (choice) => choice.counters,
+    )
+    expand((item) => counters.map((counter) => tsuForm(counter, item)))
   }
 
   if (question.accept.some((source) => ACCEPT_STANDALONE_TIME.test(source))) {

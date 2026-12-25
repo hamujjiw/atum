@@ -10,21 +10,40 @@ const KEY = 'atum:akses'
 interface Saved {
   uid: string | null
   access: Access
+  /** Jam server saat jawaban terakhir datang (`seen`) dan selisihnya dari jam perangkat waktu itu. */
+  clock?: { seen: number; offset: number }
 }
+
+const CLOCK_SLACK_MS = 60_000
 
 function read(): Saved | null {
   try {
     const saved = JSON.parse(window.localStorage.getItem(KEY) ?? 'null') as Saved | null
     const access = parseAccess(saved?.access)
-    return access ? { uid: saved?.uid ?? null, access } : null
+    if (!access) return null
+    const { seen, offset } = saved?.clock ?? {}
+    const clock =
+      Number.isFinite(seen) && Number.isFinite(offset)
+        ? { seen: seen as number, offset: offset as number }
+        : undefined
+    return { uid: saved?.uid ?? null, access, ...(clock && { clock }) }
   } catch {
     return null
   }
 }
 
 let current = read()
+/** Jam server terakhir; terpisah dari `current` supaya jawaban yang isinya sama tidak menggambar ulang layar. */
+let latest = current?.clock
 let guestAsked: Promise<void> | null = null
 const listeners = new Set<() => void>()
+
+/**
+ * Waktu menurut server, dipakai semua tanggal paket. Dihitung dari jawaban server terakhir dan tidak pernah mundur dari
+ * situ. Sebelum server pernah mengirim jamnya, waktu perangkat yang dipakai.
+ */
+export const serverNow = (): number =>
+  latest ? Math.max(latest.seen, Date.now() + latest.offset) : Date.now()
 
 export const accessStore = {
   get: () => current,
@@ -32,19 +51,33 @@ export const accessStore = {
   put(uid: string | null, value: unknown) {
     const access = parseAccess(value)
     if (!access) return
-    const next = { uid, access }
-    const text = JSON.stringify(next)
-    if (text === JSON.stringify(current)) return
-    current = next
+    const seen = Date.parse(String((value as { now?: unknown }).now))
+    const clock = Number.isFinite(seen) ? { seen, offset: seen - Date.now() } : latest
+    const same =
+      uid === current?.uid &&
+      JSON.stringify(access) === JSON.stringify(current?.access) &&
+      Math.abs((clock?.offset ?? 0) - (latest?.offset ?? 0)) < CLOCK_SLACK_MS
+    const next: Saved = { uid, access, ...(clock && { clock }) }
+    if (same && clock === latest) return
     try {
-      window.localStorage.setItem(KEY, text)
+      window.localStorage.setItem(KEY, JSON.stringify(next))
     } catch {
       // Penyimpanan diblokir: hanya berlaku selama halaman ini terbuka.
     }
+    if (same) {
+      latest = clock
+      return
+    }
+    current = next
+    latest = clock
     listeners.forEach((listener) => listener())
   },
-  /** Tamu tidak ikut sinkron, jadi pengaturan kuncinya ditanya sekali, hanya saat membuka materi di luar Paw gratis. */
-  askAsGuest(): Promise<void> {
+  /**
+   * Tamu tidak ikut sinkron, jadi pengaturan kuncinya ditanya sekali, hanya saat membuka materi di luar Paw gratis.
+   * `again` menanyakannya ulang, untuk sisa slot di halaman beli.
+   */
+  askAsGuest(again = false): Promise<void> {
+    if (again) guestAsked = null
     guestAsked ??= (async () => {
       const answer = await supabase?.rpc('access_public')
       accessStore.put(null, answer?.data)

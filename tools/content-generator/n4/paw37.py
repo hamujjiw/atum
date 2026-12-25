@@ -1,6 +1,6 @@
 """Paw 37 (Kota 3 Okayama · Tahap 1 · Jalan-jalan di Kota): Ada Apa? (〜んです / 〜んですか / 〜んですが).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-37 ← k2-u1):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-37 ← k2-u1):
 - 3 pola tata bahasa: `ndesu`, `ndesuka`, `ndesuga`.
 - 6 kanji N4 baru: 岡 (岡山), 道 (道), 近 (近い), 遠 (遠い), 乗 (乗る), 降 (降りる).
 - 28 kosakata kunci blueprint (18 kata baru + referensi silang 10 kata dasar N5 yang sudah

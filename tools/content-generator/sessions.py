@@ -30,6 +30,10 @@ MAX_NEW_WITH_PATTERN = 2
 MAX_TOE_SESSIONS = 4
 MAX_MATCH_SESSIONS = 4
 MIN_SESSION = 6
+# G7: soal yang melatih pola baru sebelum soal tulis pertamanya (scripts/check-paw-sessions.mjs).
+PRACTICE = 2
+STAND_INS = 3
+FIRST_N3_PAW = 97
 # Penyeimbangan porsi materi baru/lama hanya aktif untuk Paw 1-168 (N5-N3); Paw 169-264 (N2 terkunci) tetap utuh.
 ACTIVE_MAX_PAW = 168
 # G17: batas sisipan drill materi Paw lama (age=2) per sesi sebelum berhenti lebih pendek (minimal MIN_SESSION).
@@ -716,6 +720,20 @@ def at_paw(line, number):
     return {**line, 'jp': jp}
 
 
+def old_spelling(line, number):
+    """Kalimat Paw N3 lama yang masih menulis kana kata yang kanjinya sudah diajarkan (とうきょう sesudah 東京; G45)."""
+    if not FIRST_N3_PAW <= number <= ACTIVE_MAX_PAW:
+        return False
+    for key in line['words']:
+        word = KNOWN.get(key)
+        if not word or word['jp'] not in line['jp']:
+            continue
+        spelling = display(word, number, KNOWN_SPELLINGS.get(key, []))
+        if spelling != word['jp'] and spelling not in DEFAULT_READING and spelling not in line['jp']:
+            return True
+    return False
+
+
 def shown(word, pool):
     """Ejaan kata di soal sesi Paw yang sedang disusun (Pedoman G45), sama dengan ejaannya di kalimat. Kanji berbacaan
     ganda (時 じ/とき) yang berdiri sendiri tetap kana, karena bacaannya baru pasti di dalam kalimat."""
@@ -889,6 +907,8 @@ class Builder:
         self.local = set()
         self.paw_patterns = set()
         self.failed = set()
+        self.earlier = {}
+        self.practised, self.written, self.stood = {}, set(), {}
 
     def build(self):
         pool = Pool()
@@ -907,6 +927,7 @@ class Builder:
             self.local.add(signature(exercise))
         self.counter = 0
         self.failed = set()
+        self.practised, self.written, self.stood = {}, set(), {}
         for step in paw['steps']:
             pool.age(1)
             self.step(paw, step, pool)
@@ -1043,8 +1064,11 @@ class Builder:
         if flawed:
             # G44: soal tanpa pengecoh yang layak dibuang; sesinya jadi lebih pendek.
             step['exercises'] = [e for e in step['exercises'] if id(e) not in flawed]
-            for session in sessions:
+            for index, session in enumerate(sessions):
                 left = [e for e in session['exercises'] if id(e) not in flawed]
+                if balanced:
+                    dropped = [e for e in session['exercises'] if id(e) in flawed]
+                    left = self.stand_ins(dropped, left, session['cards'], session_pools[index], paw, step)
                 # Soal yang dibuang tidak boleh membuat dua L05 atau dua L06 berdampingan atau kalimat drill
                 # berulang terlalu rapat (G19), jadi urutan sisanya disusun ulang seperlunya.
                 left = reorder_safely(left, has_cards=bool(session['cards']), cards=session['cards'])
@@ -1055,6 +1079,7 @@ class Builder:
             self.balance_build(sessions, known)
         if balanced:
             self.top_up_sessions(sessions, session_pools, paw, step)
+            self.practise_new(sessions, session_pools, paw, step)
         for session in sessions:
             # Soal yang tidak bisa dibuat (G44 poin 3) bisa membuat dua jenis soal sama berdampingan.
             session['exercises'] = reorder_safely(session['exercises'], has_cards=bool(session['cards']),
@@ -1067,6 +1092,69 @@ class Builder:
             step['exercises'] += [e for e in session['exercises'] if e not in step['exercises']]
             session['exercises'] = [e['key'] for e in session['exercises']]
         step['sessions'] = sessions
+
+    def stand_ins(self, dropped, left, cards, pool, paw, step):
+        """G7 langkah 2: soal baca dan dengar karangan yang dibuang G44 melatih pola baru Paw ini, jadi kalimatnya tetap
+        dilatih lewat soal tanpa pengecoh kalimat: susun arti, isian pola, atau susun kalimat. Tanpa ini pola itu hanya
+        punya soal tulis. Paling banyak `STAND_INS` per pola, supaya porsi jenis soal lain tetap di rentang Cetak Biru."""
+        own = {card['pattern'] for st in paw['steps'] for card in st['cards'] if 'pattern' in card}
+        turn = ['L06j', 'L09', 'L06']
+        for exercise in dropped:
+            for line in exercise.get('lines', []):
+                known = pool.lines.get(line.get('jp'), (None,))[0]
+                if not known or known.get('pattern') not in own or known['pattern'] not in pool.patterns:
+                    continue
+                if sum(sentence(e) == known['jp'] for e in left) >= 2 or self.stood.get(known['pattern'], 0) >= STAND_INS:
+                    continue
+                for kind in list(turn):
+                    drill = self.drill(kind, known, False, pool, paw, step)
+                    if not drill or drill['sig'] in self.local or drill['variant'] in self.used:
+                        continue
+                    trial = reorder_safely([*left, drill], has_cards=bool(cards), cards=cards)
+                    if not _valid_order(trial, cards):
+                        continue
+                    self.used.add(drill['variant'])
+                    self.local.add(drill['sig'])
+                    self.counter += 1
+                    drill['key'] = f"{step['key']}-{self.counter:02d}-{kind.lower()}"
+                    left = trial
+                    self.stood[known['pattern']] = self.stood.get(known['pattern'], 0) + 1
+                    turn.append(turn.pop(turn.index(kind)))
+                    break
+        return left
+
+    def practise_new(self, sessions, session_pools, paw, step):
+        """G7: soal tulis pertama pola baru butuh `PRACTICE` soal lain yang melatih pola itu sebelumnya, di sesi yang sama
+        atau sebelumnya. Kalau belum ada, sesinya ditambah susun arti, isian, atau susun kalimat pola itu; urutannya
+        ditata `pola_dulu.py`."""
+        own = {card['pattern'] for st in paw['steps'] for card in st['cards'] if 'pattern' in card}
+
+        def count(exercises, pattern):
+            return sum(pattern in trained(e) for e in exercises if e['kind'] != 'write')
+
+        for index, session in enumerate(sessions):
+            exs, cards = session['exercises'], session['cards']
+            fresh = {e['target'] for e in exs if e['kind'] == 'write' and e['target'] in own} - self.written
+            for pattern in sorted(fresh):
+                lines = [line for line, _ in session_pools[index].lines.values()
+                         if line and line.get('pattern') == pattern]
+                for kind, line in itertools.product(('L06j', 'L09', 'L06'), lines):
+                    if self.practised.get(pattern, 0) + count(exs, pattern) >= PRACTICE:
+                        break
+                    drill = self.drill(kind, line, False, session_pools[index], paw, step)
+                    if not drill or drill['sig'] in self.local or drill['variant'] in self.used:
+                        continue
+                    trial = reorder_safely([*exs, drill], has_cards=bool(cards), cards=cards)
+                    if len(trial) > 18 or not _valid_order(trial, cards):
+                        continue
+                    self.used.add(drill['variant'])
+                    self.local.add(drill['sig'])
+                    self.counter += 1
+                    drill['key'] = f"{step['key']}-{self.counter:02d}-{kind.lower()}"
+                    exs[:] = trial
+            self.written |= fresh
+            for pattern in own:
+                self.practised[pattern] = self.practised.get(pattern, 0) + count(exs, pattern)
 
     def similar_choices(self, step, pool):
         """G44: pengecoh soal baca dan dengar karangan yang tidak mirip jawabannya diganti kalimat lain yang sudah
@@ -1828,14 +1916,23 @@ class Builder:
             chars = {'kanji:' + c for c in exercise.get('chars', [])}
             if not ('kanji:' + exercise['target'] in known or chars and chars <= known):
                 return False
-        return item_ids(exercise) <= known and patterns & own <= self.paw_patterns
+        return item_ids(exercise) - self.earlier_words(paw, pool) <= known and patterns & own <= self.paw_patterns
+
+    def earlier_words(self, paw, pool):
+        """Kata dari kota sebelumnya yang tidak ada di pool kota ini (歴史 dari Okayama di Paw Kyoto). Kalimat karangan yang
+        memakainya tetap boleh dilatih; kata Paw ini sendiri tetap menunggu kartunya. Paw N2 terkunci tidak berubah."""
+        if (pool.current or 0) > ACTIVE_MAX_PAW:
+            return frozenset()
+        if paw['id'] not in self.earlier:
+            self.earlier[paw['id']] = frozenset(KNOWN) - {w['key'] for w in paw['words']}
+        return self.earlier[paw['id']]
 
     def taught(self, line, pool, paw):
         own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
         if line['pattern'] in own and line['pattern'] not in pool.patterns:
             return False
-        return all(k in pool.words or k not in KNOWN for k in line['words']) and \
-            all(k in pool.words for k in line['words'] if k in KNOWN)
+        earlier = self.earlier_words(paw, pool)
+        return all(k in pool.words or k not in KNOWN or k in earlier for k in line['words'])
 
     def fill(self, role, pool, count, paw, step, skip=(), ranks=None):
         if count <= 0:
@@ -1949,7 +2046,7 @@ class Builder:
     def question(self, kind, item, is_word, pool, paw, step, shift):
         if not is_word:
             item = at_paw(item, pool.current or 0)
-            if '2つ' in item['jp']:
+            if '2つ' in item['jp'] or old_spelling(item, pool.current or 0):
                 return None
         jp, meaning = (shown(item, pool) if is_word else item['jp']), item['meaning']
         if is_word and 1 <= (pool.current or 0) <= WINDOW and _ambiguous_shown(item, pool, jp):
@@ -2204,6 +2301,14 @@ class Builder:
         res = picks if is_word else [at_paw(o, pool.current or 0) for o in picks]
         pool._cache[cache_key] = res
         return res
+
+
+def trained(exercise):
+    """Pola yang dilatih soal ini: pola yang ditulis, pola drill, atau pola kalimat baca dan dengar. Paw 01 menamai jenis
+    salah soal tulisnya, bukan polanya: `topic` menulis kalimat AはBです."""
+    kind = exercise['kind']
+    named = exercise.get('target') if kind == 'write' else exercise.get('trains') if kind == 'drill' else None
+    return {'identity' if named == 'topic' else named, *(line.get('pattern') for line in exercise.get('lines', []))} - {None}
 
 
 def practice_ids(exercise):
@@ -2606,6 +2711,27 @@ def type_share(paw, kind):
     return hit / total if total else 0
 
 
+def practice_needed(paw):
+    """Soal (sesi, kunci) yang tidak boleh dibuang karena pola barunya pas-pasan dilatih sebelum soal tulis pertama (G7)."""
+    own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
+    seen, done, needed = {}, set(), set()
+    for step in paw['steps']:
+        by_key = {e['key']: e for e in step['exercises']}
+        for sidx, session in enumerate(step.get('sessions', [])):
+            written = set()
+            for key in session['exercises']:
+                for pattern in (trained(by_key[key]) & own) - done:
+                    if by_key[key]['kind'] == 'write':
+                        written.add(pattern)
+                    else:
+                        seen.setdefault(pattern, []).append((step['key'], sidx, key))
+            for pattern in written:
+                if len(seen.get(pattern, [])) <= PRACTICE:
+                    needed |= set(seen.get(pattern, []))
+            done |= written
+    return needed
+
+
 def trim_to_ranges(paw, ranges, limit=40, build_max=None):
     """Soal pilih yang dibuang (G44) bisa menggeser proporsi jenis soal satu Paw keluar rentang Cetak Biru. Buang
     seperlunya drill hasil generator (jenis yang kelebihan, atau jenis terbanyak kalau ada jenis yang kurang) dari sesi
@@ -2617,6 +2743,7 @@ def trim_to_ranges(paw, ranges, limit=40, build_max=None):
     for _ in range(limit):
         counts, total, where = {}, 0, []
         built, build_total = 0, 0
+        needed = practice_needed(paw) if guard_order else set()
         for step in paw['steps']:
             by_key = {e['key']: e for e in step['exercises']}
             for sidx, session in enumerate(step.get('sessions', [])):
@@ -2635,6 +2762,7 @@ def trim_to_ranges(paw, ranges, limit=40, build_max=None):
                     if step['key'] in ('one', 'two', 'three'):
                         build_total += 1
                         built += kind in ('L06', 'L07')
+                    sole = sole or (step['key'], sidx, key) in needed
                     if not sole and (exercise['kind'] == 'drill' or (key.startswith('d') and key[1:].isdigit())):
                         where.append((len(session['exercises']), kind, step, session, key, sidx))
         share = {k: counts.get(k, 0) / total for k in ranges}
@@ -2643,10 +2771,10 @@ def trim_to_ranges(paw, ranges, limit=40, build_max=None):
         too_built = build_max is not None and build_total and built / build_total > build_max
         if not over and not under and not too_built:
             return
-        def keeps_build(w):
+        def keeps_build(w, floor=8):
             # Jari 1–3 sesi kedua ke atas tetap minimal sepertiga L06/L07 (Cetak Biru); sesi 1 bebas dikurangi.
             _, kind, step, session, key, sidx = w
-            if len(session['exercises']) <= 8:
+            if len(session['exercises']) <= floor:
                 return False
             by_key = {e['key']: e for e in step['exercises']}
             if sidx > 0 and kind in ('L06', 'L07') and step['key'] in ('one', 'two', 'three'):
@@ -2663,10 +2791,20 @@ def trim_to_ranges(paw, ranges, limit=40, build_max=None):
                     return False
             return True
 
+        def harms(kind):
+            """Membuang satu soal jenis ini membuat jenis lain yang tadinya di rentang jadi keluar rentang."""
+            for k, (lo, hi) in ranges.items():
+                after = (counts.get(k, 0) - (k == kind)) / (total - 1)
+                if k not in over and k not in under and not lo <= after <= hi:
+                    return True
+            return False
+
         def first_valid(opts):
             if not guard_order:
                 return opts[0] if opts else None
             for w in opts:
+                if harms(w[1]):
+                    continue
                 _, _, step, session, key, _ = w
                 by_key = {e['key']: e for e in step['exercises']}
                 rem = [by_key[k] for k in session['exercises'] if k != key]
@@ -2675,36 +2813,32 @@ def trim_to_ranges(paw, ranges, limit=40, build_max=None):
                     return w
             return None
 
-        pick = None
-        for kind in over:
-            opts = sorted(
-                (w for w in where if w[1] == kind and keeps_build(w)),
-                key=lambda w: (0 if w[5] == 0 else 1, -w[0]),
-            )
-            pick = first_valid(opts)
-            if pick:
-                break
-        if pick is None and too_built:
-            finger_where = [w for w in where if w[2]['key'] in ('one', 'two', 'three')]
-            for kind in ('L06', 'L07'):
-                opts = sorted(
-                    (w for w in finger_where if w[1] == kind and keeps_build(w)),
-                    key=lambda w: (0 if w[5] == 0 else 1, -w[0]),
-                )
-                pick = first_valid(opts)
+        def choose(floor):
+            def options(pool, kind):
+                return sorted((w for w in pool if w[1] == kind and keeps_build(w, floor)),
+                              key=lambda w: (0 if w[5] == 0 else 1, -w[0]))
+
+            for kind in over:
+                pick = first_valid(options(where, kind))
                 if pick:
-                    break
-        if pick is None and under:
-            spare = [k for k, (lo, hi) in ranges.items() if k not in under
-                     and (counts.get(k, 0) - 1) / (total - 1) >= lo]
-            for kind in sorted(spare, key=lambda k: -(share[k] - ranges[k][0])):
-                opts = sorted(
-                    (w for w in where if w[1] == kind and keeps_build(w)),
-                    key=lambda w: (0 if w[5] == 0 else 1, -w[0]),
-                )
-                pick = first_valid(opts)
-                if pick:
-                    break
+                    return pick
+            if too_built:
+                finger_where = [w for w in where if w[2]['key'] in ('one', 'two', 'three')]
+                for kind in ('L06', 'L07'):
+                    pick = first_valid(options(finger_where, kind))
+                    if pick:
+                        return pick
+            if under:
+                spare = [k for k, (lo, hi) in ranges.items() if k not in under
+                         and (counts.get(k, 0) - 1) / (total - 1) >= lo]
+                for kind in sorted(spare, key=lambda k: -(share[k] - ranges[k][0])):
+                    pick = first_valid(options(where, kind))
+                    if pick:
+                        return pick
+            return None
+
+        # Sesi di atas 8 soal dulu; kalau tidak ada yang bisa dipangkas, sesi yang lebih pendek sampai MIN_SESSION.
+        pick = choose(8) or (choose(MIN_SESSION) if guard_order else None)
         if pick is None:
             return
         _, _, step, session, key, _ = pick

@@ -85,8 +85,8 @@ export function KanjiBoard() {
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
   const wordLevel = (jp: string) => srs.kanji?.[kanjiWordId(jp)]?.lvl ?? 0
-  const { canOpen } = usePaidLock()
-  const isOpen = kanjiOpener(srs.items, canOpen)
+  const { canBrowse } = usePaidLock()
+  const isOpen = kanjiOpener(srs.items, canBrowse)
   const available = availableKanji(
     kanji,
     course,
@@ -239,7 +239,12 @@ export function KanjiBoard() {
         <div className={styles.section}>
           {shelf.paws.map((paw) => (
             <div key={paw.paw ?? 'later'} className={styles.section}>
-              {paw.paw !== undefined && <h2 className={page.micro}>{t.kana.paw(paw.paw)}</h2>}
+              {paw.paw !== undefined && (
+                <h2 className={cx(page.micro, styles.pawHeading)}>
+                  {t.kana.paw(paw.paw)}
+                  {!paw.kanji.some(isOpen) && <Icon name="lock" size={16} />}
+                </h2>
+              )}
               <div className={styles.grid}>
                 {paw.kanji.map((item) => {
                   const state = stateOf(item)

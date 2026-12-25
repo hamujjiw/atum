@@ -104,6 +104,8 @@ for (const kind of ['baru', 'srsPenuh'] as const) {
       const intro = page
         .getByText(/^(?:(?:Kata|Huruf) baru|Pola baru(?: \(\d+ \/ \d+\))?)$/i)
         .or(page.getByRole('button', { name: 'Oke, sudah kenal' }))
+        // Huruf diajarkan di tahap kana, jadi soal huruf boleh datang lebih dulu tanpa kartu.
+        .or(page.getByRole('heading', { name: /^Dengarkan, lalu pilih hurufnya$/ }))
       await expect(intro.first(), `f-u${unit}-l1`).toBeVisible({ timeout: 8000 })
     }
   })

@@ -93,7 +93,7 @@ test('Paw 01 menyelingi 2 kata awal -> 2 soal pengenalan -> kata ke-3 dan jarak 
 
   // Soal #2 pengenalan dengar (がくせい = mahasiswa).
   await expect(
-    page.getByRole('heading', { name: 'Dengarkan, lalu pilih katanya', exact: true }),
+    page.getByRole('heading', { name: 'Dengarkan, lalu pilih artinya', exact: true }),
   ).toBeVisible()
   await page.getByRole('button', { name: 'mahasiswa', exact: true }).click()
   await page.getByRole('button', { name: 'Periksa', exact: true }).click()

@@ -1,4 +1,11 @@
 import { isNativeApp, remoteAssetUrl } from '../platform'
+import { supabase } from '../supabase/client'
+
+/** Tanda masuk akun, supaya server bisa memeriksa hak unduhnya (pdfGuard.mjs). */
+async function accountHeaders(): Promise<Record<string, string>> {
+  const token = (await supabase?.auth.getSession())?.data.session?.access_token
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
 
 /**
  * Menempelkan watermark nama/email dan tanggal unduh pada setiap halaman PDF secara lokal di browser.
@@ -52,14 +59,15 @@ export async function stampBukuPawPdf(
 export async function downloadBukuPdf(url: string, watermark: string): Promise<void> {
   const name = url.slice(url.lastIndexOf('/') + 1)
   const assetUrl = remoteAssetUrl(url)
+  const headers = await accountHeaders()
   let raw: Uint8Array
   if (import.meta.env.MODE === 'mobile' && isNativeApp() && /^https?:\/\//i.test(assetUrl)) {
     const { nativeFetchBytes } = await import('../native/http')
-    const response = await nativeFetchBytes(assetUrl)
+    const response = await nativeFetchBytes(assetUrl, headers)
     if (!response.ok) throw new Error(`Gagal memuat ${name} (${response.status})`)
     raw = new Uint8Array(await response.arrayBuffer())
   } else {
-    const response = await fetch(assetUrl)
+    const response = await fetch(assetUrl, { headers })
     if (!response.ok) throw new Error(`Gagal memuat ${name} (${response.status})`)
     raw = new Uint8Array(await response.arrayBuffer())
   }

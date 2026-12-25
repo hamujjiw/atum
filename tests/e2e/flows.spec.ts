@@ -409,6 +409,51 @@ test('tes penempatan per level: sebagian N3 dikuasai membuka sampai Paw itu', as
   expect(paws((await read()).units)).toHaveLength(98)
 })
 
+// Keputusan pemilik 25 Desember 2026: tertempat di N3 tanpa paket hanya membuka Paw contoh N3, N4 tetap terkunci.
+test('tes penempatan per level: tanpa paket, N3 dimulai dari Paw contoh dan kota yang dilewati tetap terkunci', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const uid = JSON.parse(localStorage.getItem('atum:v1') ?? '{}').auth?.uid ?? null
+    const access = { lockAt: Date.now() - 86_400_000, createdAt: Date.now(), plans: [] }
+    localStorage.setItem('atum:akses', JSON.stringify({ uid, access }))
+  })
+  const { read } = await levelTest(page, 5, /^N3:/)
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /^Mulai dari awal Osaka$/, await cityAnswers(page, 'osaka', 5))
+  await button(page, 'Mulai Osaka').click()
+  await button(page, 'Mulai tanpa aksesori').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-97$/)
+  await expect(page.getByRole('progressbar').first()).toBeVisible()
+  const { units } = (await read()) as { units: Record<string, unknown> }
+  expect(paws(units)).toHaveLength(24)
+  expect(Object.keys(units).filter((id) => id.startsWith('tiket-'))).toEqual(['tiket-osaka'])
+
+  await page.goto('/kota')
+  await page.getByRole('radio', { name: /N4/ }).first().click()
+  for (const name of ['Okayama', 'Kobe'])
+    await expect(page.getByRole('button', { name: `Masuk ke ${name}` })).toHaveCount(0)
+  // Paw N4, Paw N3 sesudah contohnya, Latihan soal, dan Kotoba N3 semuanya tetap butuh paket.
+  for (const path of [
+    '/pelajaran/paw-50',
+    '/pelajaran/paw-98',
+    '/ujian/latsol/n4/kosakata',
+    '/ujian/latsol/n3/kosakata',
+    '/kata/n3',
+  ]) {
+    await page.goto(path)
+    await expect(
+      page.getByRole('heading', { name: 'Lanjutannya ada di Atum Pass' }),
+      path,
+    ).toBeVisible()
+  }
+  // Simulasi JLPT baru terbuka sesudah semua Paw levelnya lulus, jadi tes penempatan tidak membukanya.
+  for (const level of ['n4', 'n3']) {
+    await page.goto(`/ujian/simulasi-${level}`)
+    await expect(page).not.toHaveURL(/simulasi/)
+  }
+})
+
 test('tes penempatan per level: yang sudah lebih jauh tidak dikirim mundur', async ({ page }) => {
   const { before, read } = await levelTest(page, 40, /^N5:/)
   await button(page, 'Lanjut').click()

@@ -233,19 +233,27 @@ function fallbackStepOf(pawIndex: number): PoolStep {
     const shared = cand.words.filter((word) => target.words.includes(word)).length
     return (target.pattern && cand.pattern === target.pattern ? 2 : 0) + shared
   }
-  const pickDistractors = (target: RawSentence): RawSentence[] => {
+  const sharedKanji = (target: RawSentence, cand: RawSentence) =>
+    [...new Set(target.jp.match(/\p{Script=Han}/gu))].filter((char) => cand.jp.includes(char))
+      .length
+  const pickDistractors = (
+    target: RawSentence,
+    nearby: RawSentence[],
+    draw: () => number,
+    likeness = similarity,
+  ): RawSentence[] => {
     const picked: RawSentence[] = []
     const seenId = new Set([target.meaning.id])
     const seenEn = new Set([target.meaning.en])
     const targetLen = Math.max(1, target.meaning.id.length)
-    const ranked = [...own, ...neighbors]
+    const ranked = [...own, ...nearby]
       .filter((cand) => cand.jp !== target.jp && isAsk(cand) === isAsk(target))
       .filter((cand) => {
         const ratio =
           Math.max(cand.meaning.id.length, targetLen) / Math.min(cand.meaning.id.length, targetLen)
         return ratio <= 1.5
       })
-      .map((cand) => ({ cand, score: similarity(target, cand), tie: random() }))
+      .map((cand) => ({ cand, score: likeness(target, cand), tie: draw() }))
       .filter(({ score }) => score > 0)
       .sort((a, b) => b.score - a.score || a.tie - b.tie)
     for (const { cand } of ranked) {
@@ -259,8 +267,45 @@ function fallbackStepOf(pawIndex: number): PoolStep {
   }
   const questions: Question[] = []
   const exercises: object[] = []
+  const picks = own.map((entry) => pickDistractors(entry, neighbors, random))
+  // Pola (dan kata baru Paw) yang semua kalimatnya kekurangan pengecoh di Paw sekitar mencari ke Paw lain di kursus,
+  // supaya ujian kota tidak pernah melewatkan satu pola Paw. Pengecohnya hanya arti, jadi tidak membocorkan materi
+  // yang belum dipelajari.
+  const newWords = new Set(paw.words.map(({ key }) => key))
+  const teaches = (entry: { words: readonly string[] }) =>
+    entry.words.some((word) => newWords.has(word))
+  const ready = [
+    ...own.filter((_, index) => picks[index]!.length >= 2),
+    ...paw.steps.flatMap((step) =>
+      step.exercises.flatMap((exercise) =>
+        (exercise.kind === 'listen' || exercise.kind === 'read') &&
+        exercise.lines.every(({ pattern }) => pattern && pattern in paw.patterns)
+          ? exercise.lines
+          : [],
+      ),
+    ),
+  ]
+  const covered = new Set(ready.map(({ pattern }) => pattern))
+  const taught = ready.some(teaches)
   own.forEach((entry, index) => {
-    const distractors = pickDistractors(entry)
+    if (!entry.pattern || !(entry.pattern in paw.patterns) || picks[index]!.length >= 2) return
+    if (covered.has(entry.pattern) && (taught || !teaches(entry))) return
+    const wider = [...rawSentencesByPaw.keys()]
+      .filter((other) => other !== pawIndex)
+      .sort((a, b) => Math.abs(a - pawIndex) - Math.abs(b - pawIndex))
+      .flatMap((other) => rawSentencesByPaw[other]!)
+    const draw = seededRandom(`exam-wide:${paw.id}:${index}`)
+    picks[index] = pickDistractors(entry, wider, draw)
+    if (picks[index].length < 2)
+      picks[index] = pickDistractors(
+        entry,
+        wider,
+        draw,
+        (target, cand) => similarity(target, cand) + sharedKanji(target, cand),
+      )
+  })
+  own.forEach((entry, index) => {
+    const distractors = picks[index]!
     if (distractors.length < 2) return
     const choices = [entry, ...distractors].map((item) => local(item.meaning))
     questions.push({
@@ -982,7 +1027,7 @@ export function phaseExam(
 const HOME_PER_PAW = { dengar: 1, baca: 2, tulis: 1 } as const
 
 /**
- * Tes Belajar di rumah (docs/Rancangan_Belajar_di_Rumah_atum.md): 3 sampai 4 soal per Paw yang dicentang, dalam
+ * Tes Belajar di rumah (docs/arsip/Rancangan_Belajar_di_Rumah_atum.md): 3 sampai 4 soal per Paw yang dicentang, dalam
  * mode ujian tiga fase. Paw tanpa soal tulis mendapat satu soal baca lagi. `attempt` memilih set soal.
  */
 export function homeCheckExam(pawIds: readonly string[], attempt: number): ExamSection[] {

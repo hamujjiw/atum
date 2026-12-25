@@ -1,6 +1,6 @@
 """Paw 41 (Kota 3 Okayama · Tahap 3 · Rencana dan Saran): Ayo dan Niat (〜よう / 〜つもり / 〜てみる).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-41 ← k2-u5):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-41 ← k2-u5):
 - 3 pola tata bahasa: `ikou`, `tsumori`, `te-mimasu`.
 - 6 kanji N4 baru: 決 (決める), 計 (計画), 画 (計画), 島 (島), 船 (船), 試 (試す).
 - 27 kosakata kunci blueprint (23 kata baru + 4 kata dasar N5 yang sudah dikenal, ditambah

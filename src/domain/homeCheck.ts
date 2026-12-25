@@ -1,5 +1,5 @@
 /**
- * Belajar di rumah (docs/Rancangan_Belajar_di_Rumah_atum.md): pengguna belajar sendiri, lalu membuktikannya lewat tes
+ * Belajar di rumah (docs/arsip/Rancangan_Belajar_di_Rumah_atum.md): pengguna belajar sendiri, lalu membuktikannya lewat tes
  * singkat bermode ujian per Paw. Paw yang lolos tercatat selesai di peta dan butirnya masuk SRS; yang belum lolos
  * bisa dites lagi besok.
  */
