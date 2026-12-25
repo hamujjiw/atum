@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import {
   DATE_POLL_PATH,
@@ -6,6 +6,7 @@ import {
   PLAN_NOTE_PREFIX,
   type Announcement,
 } from '@/domain/announcement'
+import { useLiveRefresh } from '@/hooks/useLiveRefresh'
 import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
 import { useSplashDone } from '@/hooks/useSplashDone'
@@ -14,6 +15,9 @@ import { announcementService } from '@/services/announcementService'
 import { announcementLocale, announcementTexts } from '@/strings/announcement'
 import { AnnouncementModal } from './AnnouncementModal'
 import { useToast } from './Toast'
+
+/** Jeda pembaruan jumlah suara selama popup polling terbuka. */
+const VOTES_REFRESH_MS = 10_000
 
 /** Popup pengumuman admin: hanya di tab utama pada saat tenang, tidak pernah di tengah pelajaran. */
 export default function AnnouncementPrompt({
@@ -41,16 +45,12 @@ export default function AnnouncementPrompt({
     [key, announcement.id],
   )
 
-  useEffect(() => {
-    if (!open || !datePoll) return
-    let live = true
+  // Jumlah suara ikut bergerak selama popupnya terbuka. Gagal sekali tidak menghapus angka yang sudah tampil.
+  useLiveRefresh(open && datePoll, VOTES_REFRESH_MS, () => {
     void announcementService
       .votes(announcement.id, announcement.options?.length ?? 0)
-      .then((counts) => live && setVotes(counts))
-    return () => {
-      live = false
-    }
-  }, [open, datePoll, announcement])
+      .then((counts) => counts && setVotes(counts))
+  })
 
   const finish = (cta: boolean, answer: number | null, plan: number | null = null) => {
     if (finished) return

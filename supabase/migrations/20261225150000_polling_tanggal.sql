@@ -1,4 +1,4 @@
--- Polling tanggal mulai paket berbayar (keputusan pemilik, 25 Desember 2026): popup empat halaman yang menanyakan
+-- Polling tanggal mulai paket berbayar (keputusan pemilik, 25 Desember 2026): popup lima halaman yang menanyakan
 -- tanggal dan paket sekaligus, dengan jumlah pilihan pengguna lain sesudah memilih tanggal. Pilihan paket hanya
 -- terlihat di Dashboard admin. Versi aplikasi lama tetap memanggil announcement_done dengan tiga isian.
 -- Butuh 20261223120000_pengumuman_baca_paket.sql.

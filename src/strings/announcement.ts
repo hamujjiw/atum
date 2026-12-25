@@ -64,6 +64,7 @@ const id = {
       rows: ['Kana dan N5', 'N4 dan N3', 'N2 begitu rilis', 'Simulasi JFT', 'Kostum Maneki'],
       note: 'N5 penuh itu bonus buat akun yang daftar sebelum paket dibuka.',
     },
+    note: { title: 'Ada kritik atau saran buat Atum?', field: 'Tulis di sini (opsional)' },
     plan: {
       title: 'Kamu bakal pilih yang mana?',
       body: 'Ini cuma polling, belum bayar apa pun.',
@@ -186,6 +187,7 @@ const en: AnnouncementStrings = {
       rows: ['Kana and N5', 'N4 and N3', 'N2 on release', 'JFT simulation', 'Maneki costume'],
       note: 'Full N5 is a bonus for accounts created before plans open.',
     },
+    note: { title: 'Any feedback for Atum?', field: 'Write it here (optional)' },
     plan: {
       title: 'Which one would you pick?',
       body: 'Just a poll, you won’t pay anything now.',

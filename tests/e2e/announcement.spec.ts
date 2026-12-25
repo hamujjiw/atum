@@ -106,7 +106,9 @@ const DATE_POLL = {
       'Enaknya mulai kapan?',
       'Dapetnya apa aja?',
       'Kamu bakal pilih yang mana?',
+      'Ada kritik atau saran buat Atum?',
     ],
+    note: 'Tulis di sini (opsional)',
     next: 'Lanjut',
     back: 'Kembali',
     done: 'Selesai',
@@ -119,7 +121,9 @@ const DATE_POLL = {
       'When should we start?',
       'What do you get?',
       'Which one would you pick?',
+      'Any feedback for Atum?',
     ],
+    note: 'Write it here (optional)',
     next: 'Next',
     back: 'Back',
     done: 'Done',
@@ -366,7 +370,7 @@ test.describe('popup pengumuman', () => {
     })
 
   for (const lang of ['id', 'en'] as const)
-    test(`polling tanggal: empat halaman muat, hasil tanggal tampil, dan dua jawaban tercatat (${lang})`, async ({
+    test(`polling tanggal: lima halaman muat, hasil tanggal tampil, dua jawaban dan sarannya tercatat (${lang})`, async ({
       page,
     }, testInfo) => {
       const server = await signedIn(page, lang)
@@ -406,6 +410,18 @@ test.describe('popup pengumuman', () => {
             await expect(popup(page).getByRole('status')).toHaveText(p.voted)
             await shot('2-hasil')
           }
+          if (index === 3) {
+            if (size.width === 360)
+              await expect(popup(page).getByRole('button', { name: p.next })).toBeDisabled()
+            await popup(page).getByRole('radio', { name: 'Atum Pass' }).click()
+            await expect(popup(page)).not.toContainText('97')
+          }
+          if (index === 4) {
+            await popup(page)
+              .getByRole('textbox', { name: p.note })
+              .fill('  Tambah latihan bicara, sama contoh kalimat yang lebih santai ya. Makasih!  ')
+            await shot('5-isi')
+          }
           if (index < p.titles.length - 1)
             await popup(page).getByRole('button', { name: p.next }).click()
         }
@@ -413,16 +429,40 @@ test.describe('popup pengumuman', () => {
           for (let step = 0; step < p.titles.length - 1; step++)
             await popup(page).getByRole('button', { name: p.back }).click()
       }
-      const done = popup(page).getByRole('button', { name: p.done })
-      await expect(done).toBeDisabled()
-      await popup(page).getByRole('radio', { name: 'Atum Pass' }).click()
-      await expect(popup(page)).not.toContainText('97')
-      await done.click()
+      await popup(page).getByRole('button', { name: p.done }).click()
       await expect(popup(page)).toHaveCount(0)
       await expect
         .poll(() => server.announcementsDone)
         .toEqual([{ p_id: 'umum-polling', p_cta: true, p_answer: 1, p_plan: 1 }])
+      await expect
+        .poll(() => server.feedbacks.map((row) => row.note))
+        .toEqual([
+          '[Paket] Tambah latihan bicara, sama contoh kalimat yang lebih santai ya. Makasih!',
+        ])
     })
+
+  test('polling tanggal: jumlah suara bergerak sendiri selama popupnya terbuka', async ({
+    page,
+  }) => {
+    await page.clock.install()
+    const server = await signedIn(page)
+    server.announce(DATE_NOTICE)
+    server.setVotes({ '0': 97, '1': 1240 })
+    await page.goto('/belajar')
+    await expect(popup(page)).toBeVisible({ timeout: 15_000 })
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    const picked = popup(page).getByRole('radio', { name: /1 Januari/ })
+    await picked.click()
+    await expect(picked).toContainText('1.241')
+    server.setVotes({ '0': 98, '1': 1250 })
+    await page.clock.fastForward(11_000)
+    await expect(picked).toContainText('1.251')
+    await expect(picked).toBeChecked()
+    // Gagal sekali: angka terakhir tetap tampil.
+    server.setVotes(null)
+    await page.clock.fastForward(11_000)
+    await expect(picked).toContainText('1.251')
+  })
 
   test('polling tanggal tetap bisa dijawab saat jumlah suaranya gagal dimuat', async ({ page }) => {
     const server = await signedIn(page)
@@ -436,10 +476,13 @@ test.describe('popup pengumuman', () => {
     await popup(page).getByRole('button', { name: 'Lanjut' }).click()
     await popup(page).getByRole('button', { name: 'Lanjut' }).click()
     await popup(page).getByRole('radio', { name: 'Gratis dulu' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
     await popup(page).getByRole('button', { name: 'Selesai' }).click()
     await expect
       .poll(() => server.announcementsDone)
       .toEqual([{ p_id: 'umum-polling', p_cta: true, p_answer: 1, p_plan: 2 }])
+    // Isian dibiarkan kosong: tidak ada saran kosong yang terkirim.
+    expect(server.feedbacks).toEqual([])
   })
 })
 

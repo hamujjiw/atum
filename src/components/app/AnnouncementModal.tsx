@@ -82,6 +82,7 @@ export function AnnouncementModal({
         dates={options}
         votes={votes}
         onDone={onAnswer}
+        onNote={onNote}
         inline={inline}
       />
     )

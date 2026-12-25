@@ -4,6 +4,7 @@ import type { Bilingual } from '@/domain/announcement'
 import { cx } from '@/lib/cx'
 import { announcementTexts } from '@/strings/announcement'
 import styles from './DatePollModal.module.css'
+import { NoteField } from './NoteField'
 import { PlanPerks } from './PlanCards'
 import { SlideModal } from './SlideModal'
 
@@ -17,13 +18,14 @@ const ACCESS = [
   [false, false, true],
 ] as const
 
-/** Polling tanggal mulai paket: penjelasan, pilih tanggal, isi tiap paket, lalu paket yang bakal dipilih. */
+/** Polling tanggal mulai paket: penjelasan, pilih tanggal, isi tiap paket, paket yang bakal dipilih, lalu isian bebas. */
 export function DatePollModal({
   locale,
   open,
   dates,
   votes,
   onDone,
+  onNote,
   inline,
 }: {
   locale: 'id' | 'en'
@@ -32,10 +34,13 @@ export function DatePollModal({
   /** Jumlah pilihan pengguna lain per tanggal; null berarti belum ada datanya, jadi hasilnya tidak ditampilkan. */
   votes: readonly number[] | null
   onDone: (date: number, plan: number) => void
+  /** Isian bebas di halaman terakhir; tidak dipanggil kalau kosong. */
+  onNote?: (note: string) => void
   inline?: boolean
 }) {
   const [date, setDate] = useState<number | null>(null)
   const [plan, setPlan] = useState<number | null>(null)
+  const [note, setNote] = useState('')
   const p = announcementTexts[locale].datePoll
 
   const counts =
@@ -163,6 +168,7 @@ export function DatePollModal({
           title: p.plan.title,
           mascot: 'mochi',
           dense: true,
+          nextDisabled: plan === null,
           content: (
             <>
               <p>{p.plan.body}</p>
@@ -178,12 +184,22 @@ export function DatePollModal({
             </>
           ),
         },
+        {
+          title: p.note.title,
+          mascot: 'miko',
+          dense: true,
+          content: <NoteField label={p.note.field} value={note} onChange={setNote} />,
+        },
       ]}
       actions={
         <Button
           block
           disabled={date === null || plan === null}
-          onClick={() => date !== null && plan !== null && onDone(date, plan)}
+          onClick={() => {
+            if (date === null || plan === null) return
+            if (note.trim()) onNote?.(note.trim())
+            onDone(date, plan)
+          }}
         >
           {p.done}
         </Button>
