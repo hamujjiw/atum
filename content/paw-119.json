@@ -279,28 +279,6 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["umai"],
-          "jp": "うまい",
-          "choices": [
-            {
-              "id": "jago",
-              "en": "good at"
-            },
-            {
-              "id": "pemula",
-              "en": "beginner"
-            },
-            {
-              "id": "modis",
-              "en": "stylish"
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
           "words": ["kousuiryou"],
           "meaning": {
@@ -325,30 +303,21 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shoshinsha"],
-          "jp": "初心者",
-          "choices": [
-            {
-              "id": "pemula",
-              "en": "beginner"
-            },
-            {
-              "id": "jago",
-              "en": "good at"
-            },
-            {
-              "id": "proporsi, rasio",
-              "en": "ratio, proportion"
-            }
-          ],
-          "answer": 0,
-          "key": "one-09-l02"
+          "type": "L06",
+          "words": ["shoshinsha", "umai"],
+          "trains": "nishitewa",
+          "meaning": {
+            "id": "Untuk ukuran pemula, dia jago.",
+            "en": "For a beginner, they are good."
+          },
+          "tokens": ["初心者", "にしては、", "うまい", "です"],
+          "distractors": ["調べよう"],
+          "key": "one-02-l06"
         },
         {
           "key": "one-11-l05",
           "kind": "match",
-          "words": ["bukka", "heru-v", "henka", "masumasu"]
+          "words": ["nattoku", "ippou", "kankoukyaku", "bukka"]
         },
         {
           "kind": "drill",
@@ -364,6 +333,21 @@
           "choices": ["にくらべて", "にそって", "にかぎって"],
           "answer": 0,
           "key": "one-13-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["foreigner", "japanese-lang", "skilled"],
+          "trains": "nishitewa",
+          "meaning": {
+            "id": "Untuk ukuran orang asing, bahasa Jepangnya jago.",
+            "en": "For a foreigner, their Japanese is good."
+          },
+          "before": "外国人",
+          "after": "、日本語が上手です",
+          "choices": ["にしては", "にわたって", "にとって"],
+          "answer": 0,
+          "key": "one-93-l09"
         },
         {
           "kind": "drill",
@@ -641,16 +625,20 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["last-year", "kurabete", "kankoukyaku", "fuemashita"],
+          "words": ["kobe", "kurabete", "osaka", "jinkou", "many-a"],
           "trains": "nikurabete",
+          "jp": "神戸にくらべて、おおさかは人口が多いです",
           "meaning": {
-            "id": "Dibanding tahun lalu, turisnya bertambah.",
-            "en": "Compared to last year, there are more tourists."
+            "id": "Dibanding Kobe, penduduk Osaka banyak.",
+            "en": "Compared to Kobe, Osaka has a large population."
           },
-          "tokens": ["去年", "に", "くらべて、", "かんこうきゃく", "が", "増えました"],
-          "distractors": ["さいてん"],
-          "alternatives": [["かんこうきゃく", "が", "去年", "に", "くらべて、", "増えました"]],
-          "key": "one-70-l06"
+          "decoys": [
+            {
+              "id": "cara memperbaiki",
+              "en": "way to fix"
+            }
+          ],
+          "key": "one-70-l06j"
         },
         {
           "kind": "drill",
@@ -699,6 +687,35 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["last-year", "kurabete", "kankoukyaku", "fuemashita"],
+          "trains": "nikurabete",
+          "meaning": {
+            "id": "Dibanding tahun lalu, turisnya bertambah.",
+            "en": "Compared to last year, there are more tourists."
+          },
+          "tokens": ["去年", "に", "くらべて、", "かんこうきゃく", "が", "増えました"],
+          "distractors": ["さいてん"],
+          "alternatives": [["かんこうきゃく", "が", "去年", "に", "くらべて、", "増えました"]],
+          "key": "one-71-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["outside", "deta", "rain", "furidashimashita"],
+          "trains": "totan",
+          "meaning": {
+            "id": "Begitu keluar, hujan turun.",
+            "en": "The moment I stepped out, it started to rain."
+          },
+          "before": "外に出た",
+          "after": "、雨が降り出しました",
+          "choices": ["とたん", "ついでに", "うえで"],
+          "answer": 0,
+          "key": "one-83-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["this-n", "shop", "price-n", "ryou", "many-a"],
           "trains": "wari-ni",
           "meaning": {
@@ -711,34 +728,6 @@
             ["ねだん", "のわりに", "この", "店", "は", "りょう", "が", "多い", "です"],
             ["この", "店", "は", "りょう", "が", "ねだん", "のわりに", "多い", "です"]
           ],
-          "key": "one-71-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["nomikai", "go-nai"],
-          "trains": "wake-ni-wa-ikanai",
-          "meaning": {
-            "id": "Saya tidak bisa tidak datang ke acara minum.",
-            "en": "I cannot skip the drinking party."
-          },
-          "before": "飲み会に行かない",
-          "after": "いきません",
-          "choices": ["わけには", "ばかりには", "ことには"],
-          "answer": 0,
-          "key": "one-83-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nenrei", "wakai"],
-          "trains": "wari-ni",
-          "meaning": {
-            "id": "Dia kelihatan muda untuk ukuran usianya.",
-            "en": "They look young for their age."
-          },
-          "tokens": ["ねんれい", "のわりに", "わかい", "です"],
-          "distractors": ["初心者"],
           "key": "one-72-l06"
         }
       ],
@@ -783,11 +772,11 @@
           ],
           "exercises": [
             "one-01-l03",
-            "one-03-l02",
             "one-05-l04",
+            "one-02-l06",
+            "one-93-l09",
             "s3-write-1",
             "one-04-l04",
-            "one-09-l02",
             "one-11-l05",
             "one-13-l09",
             "s3-write-2"
@@ -827,7 +816,7 @@
             "one-62-l03",
             "one-69-l06",
             "one-63-l04",
-            "one-70-l06",
+            "one-70-l06j",
             "one-67-l02",
             "one-66-l03",
             "one-71-l06",
@@ -952,10 +941,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-93-l03"
+          "key": "two-94-l03"
         },
         {
-          "key": "two-95-l05",
+          "key": "two-96-l05",
           "kind": "match",
           "words": ["hanaretemo", "wasuremasen", "shoshinsha", "umai"]
         },
@@ -979,20 +968,20 @@
             }
           ],
           "answer": 0,
-          "key": "two-99-l02"
+          "key": "two-100-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japanese-lang", "skilled", "every-day", "tsuzukeru-v"],
-          "trains": "koto-da",
+          "words": ["nenrei", "wakai"],
+          "trains": "wari-ni",
           "meaning": {
-            "id": "Kalau mau jago bahasa Jepang, kuncinya terus belajar tiap hari.",
-            "en": "If you want to get good at Japanese, the key is to keep at it every day."
+            "id": "Dia kelihatan muda untuk ukuran usianya.",
+            "en": "They look young for their age."
           },
-          "tokens": ["日本語", "が", "上手", "になりたいなら、", "毎日", "続ける", "ことです"],
-          "distractors": ["忘れません"],
-          "key": "two-104-l06"
+          "tokens": ["ねんれい", "のわりに", "わかい", "です"],
+          "distractors": ["たとえ"],
+          "key": "two-105-l06"
         },
         {
           "kind": "drill",
@@ -1004,22 +993,22 @@
           },
           "choices": ["たとえ", "さいてん", "たんじゅん"],
           "answer": 0,
-          "key": "two-94-l04"
+          "key": "two-95-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["outside", "deta", "rain", "furidashimashita"],
-          "trains": "totan",
+          "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
+          "trains": "saichuu",
           "meaning": {
-            "id": "Begitu keluar, hujan turun.",
-            "en": "The moment I stepped out, it started to rain."
+            "id": "Di tengah rapat, ada telepon masuk.",
+            "en": "A call came in in the middle of the meeting."
           },
-          "before": "外に出た",
-          "after": "、雨が降り出しました",
-          "choices": ["とたん", "ついでに", "うえで"],
+          "before": "会議の",
+          "after": "電話がかかってきました",
+          "choices": ["さいちゅうに", "わりに", "ついでに"],
           "answer": 0,
-          "key": "two-105-l09"
+          "key": "two-106-l09"
         },
         {
           "kind": "drill",
@@ -1041,7 +1030,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-116-l03"
         },
         {
           "kind": "drill",
@@ -1063,10 +1052,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-117-l02"
+          "key": "two-118-l02"
         },
         {
-          "key": "two-127-l05",
+          "key": "two-128-l05",
           "kind": "match",
           "words": ["tatoe", "hanaretemo", "wasuremasen", "wakare"]
         },
@@ -1090,21 +1079,25 @@
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-120-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["tatoe", "rain", "rain-temo", "festival", "go-masu"],
           "trains": "tatoe-temo",
+          "jp": "たとえ雨が降っても、お祭りに行きます",
           "meaning": {
             "id": "Sekalipun hujan, saya pergi ke festival.",
             "en": "Even if it rains, I will go to the festival."
           },
-          "tokens": ["たとえ", "雨", "が", "降っても、", "お祭り", "に", "行きます"],
-          "distractors": ["初心者"],
-          "alternatives": [["お祭り", "に", "たとえ", "雨", "が", "降っても、", "行きます"]],
-          "key": "two-122-l06"
+          "decoys": [
+            {
+              "id": "pemula",
+              "en": "beginner"
+            }
+          ],
+          "key": "two-188-l06j"
         },
         {
           "kind": "drill",
@@ -1116,19 +1109,32 @@
           },
           "choices": ["別れ", "出会い", "たんじゅん"],
           "answer": 0,
-          "key": "two-116-l04"
+          "key": "two-117-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shippai", "do-ta", "seikou", "dekimashita"],
-          "trains": "karakoso",
+          "words": ["benkyou", "do-ta", "exam-n", "dame-na"],
+          "trains": "wari-ni",
           "meaning": {
-            "id": "Justru karena pernah gagal, saya bisa berhasil.",
-            "en": "It is precisely because I failed that I could succeed."
+            "id": "Untuk ukuran sudah belajar, ujiannya jelek.",
+            "en": "For all my studying, the exam went badly."
           },
-          "tokens": ["しっぱい", "した", "からこそ、", "せいこう", "できました"],
-          "distractors": ["出会い"],
+          "tokens": ["勉強", "した", "わりに", "試験", "が", "だめ", "で", "した"],
+          "distractors": ["はなれても"],
+          "key": "two-132-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kobe", "kurabete", "osaka", "jinkou", "many-a"],
+          "trains": "nikurabete",
+          "meaning": {
+            "id": "Dibanding Kobe, penduduk Osaka banyak.",
+            "en": "Compared to Kobe, Osaka has a large population."
+          },
+          "tokens": ["神戸", "に", "くらべて、", "おおさか", "は", "人口", "が", "多い", "です"],
+          "distractors": ["初心者"],
           "key": "two-131-l06"
         },
         {
@@ -1141,22 +1147,25 @@
           },
           "choices": ["出会い", "別れ", "さいてん"],
           "answer": 0,
-          "key": "two-118-l04"
+          "key": "two-119-l04"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["meeting-n", "saichuu", "phone-n", "kakattekimashita"],
-          "trains": "saichuu",
+          "type": "L06",
+          "words": ["tatoe", "osaka", "hanaretemo", "wasuremasen"],
+          "trains": "tatoe-temo",
+          "jp": "たとえおおさかをはなれても、忘れません",
           "meaning": {
-            "id": "Di tengah rapat, ada telepon masuk.",
-            "en": "A call came in in the middle of the meeting."
+            "id": "Sekalipun meninggalkan Osaka, saya tidak akan lupa.",
+            "en": "Even if I leave Osaka, I will not forget it."
           },
-          "before": "会議の",
-          "after": "電話がかかってきました",
-          "choices": ["さいちゅうに", "わりに", "ついでに"],
-          "answer": 0,
-          "key": "two-144-l09"
+          "decoys": [
+            {
+              "id": "jago",
+              "en": "good at"
+            }
+          ],
+          "key": "two-189-l06j"
         },
         {
           "kind": "drill",
@@ -1178,7 +1187,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-150-l03"
+          "key": "two-149-l03"
         },
         {
           "kind": "drill",
@@ -1226,6 +1235,19 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["tatoe", "osaka", "hanaretemo", "wasuremasen"],
+          "trains": "tatoe-temo",
+          "meaning": {
+            "id": "Sekalipun meninggalkan Osaka, saya tidak akan lupa.",
+            "en": "Even if I leave Osaka, I will not forget it."
+          },
+          "tokens": ["たとえ", "おおさか", "を", "はなれても、", "忘れません"],
+          "distractors": ["初心者"],
+          "key": "two-150-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["saikai"],
           "meaning": {
@@ -1241,22 +1263,18 @@
           "type": "L06",
           "words": ["tatoe", "rain", "rain-temo", "festival", "go-masu"],
           "trains": "tatoe-temo",
-          "jp": "たとえ雨が降っても、お祭りに行きます",
           "meaning": {
             "id": "Sekalipun hujan, saya pergi ke festival.",
             "en": "Even if it rains, I will go to the festival."
           },
-          "decoys": [
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            }
-          ],
-          "key": "two-153-l06j"
+          "tokens": ["たとえ", "雨", "が", "降っても、", "お祭り", "に", "行きます"],
+          "distractors": ["さいかい"],
+          "alternatives": [["お祭り", "に", "たとえ", "雨", "が", "降っても、", "行きます"]],
+          "key": "two-152-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["kousuiryou"],
           "jp": "こうすいりょう",
           "choices": [
@@ -1274,19 +1292,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-178-l03"
+          "key": "two-180-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kanji-n", "kurikaeshite", "write-v"],
+          "words": ["japanese-lang", "skilled", "every-day", "tsuzukeru-v"],
           "trains": "koto-da",
           "meaning": {
-            "id": "Untuk kanji, kuncinya menulis berulang-ulang.",
-            "en": "With kanji, the key is to write them over and over."
+            "id": "Kalau mau jago bahasa Jepang, kuncinya terus belajar tiap hari.",
+            "en": "If you want to get good at Japanese, the key is to keep at it every day."
           },
-          "tokens": ["かんじ", "は", "くりかえして", "書く", "ことです"],
-          "distractors": ["たとえ"],
+          "tokens": ["日本語", "が", "上手", "になりたいなら、", "毎日", "続ける", "ことです"],
+          "distractors": ["忘れません"],
           "key": "two-164-l06"
         }
       ],
@@ -1298,12 +1316,12 @@
             }
           ],
           "exercises": [
-            "two-93-l03",
-            "two-95-l05",
-            "two-99-l02",
-            "two-104-l06",
-            "two-94-l04",
-            "two-105-l09"
+            "two-94-l03",
+            "two-96-l05",
+            "two-100-l02",
+            "two-105-l06",
+            "two-95-l04",
+            "two-106-l09"
           ]
         },
         {
@@ -1345,17 +1363,18 @@
             }
           ],
           "exercises": [
-            "two-115-l03",
-            "two-117-l02",
-            "two-127-l05",
-            "two-119-l02",
+            "two-116-l03",
+            "two-118-l02",
+            "two-128-l05",
+            "two-120-l02",
+            "two-188-l06j",
+            "two-117-l04",
+            "two-189-l06j",
             "s1-write-1",
-            "two-122-l06",
-            "two-116-l04",
-            "two-131-l06",
+            "two-132-l06",
             "s1-write-2",
-            "two-118-l04",
-            "two-144-l09"
+            "two-131-l06",
+            "two-119-l04"
           ]
         },
         {
@@ -1365,14 +1384,15 @@
             }
           ],
           "exercises": [
-            "two-150-l03",
+            "two-149-l03",
             "s1-match-1",
             "two-157-l02",
             "two-155-l03",
             "s1-write-3",
+            "two-150-l06",
             "two-156-l04",
-            "two-153-l06j",
-            "two-178-l03",
+            "two-152-l06",
+            "two-180-l02",
             "two-164-l06"
           ]
         }
@@ -1468,42 +1488,20 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["saikai"],
-          "jp": "さいかい",
-          "choices": [
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "pertemuan",
-              "en": "encounter"
-            },
-            {
-              "id": "sederhana, simpel",
-              "en": "simple"
-            }
-          ],
-          "answer": 0,
-          "key": "three-189-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["nakama", "together", "effort-masu"],
-          "trains": "karakoso",
+          "words": ["tsukareta", "toki", "hayane", "do-v"],
+          "trains": "koto-da",
           "meaning": {
-            "id": "Justru karena bersama teman-teman, saya bisa berjuang.",
-            "en": "It is because I am with my buddies that I can keep going."
+            "id": "Kalau capek, sebaiknya tidur cepat.",
+            "en": "When you are tired, the best thing is to go to bed early."
           },
-          "tokens": ["なかま", "と", "一緒", "だからこそ、", "がんばります"],
-          "distractors": ["りゅうちょう"],
-          "key": "three-195-l06"
+          "tokens": ["つかれた", "時", "は", "早寝", "する", "ことです"],
+          "distractors": ["たんじゅん"],
+          "key": "three-197-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["jinkou"],
           "jp": "人口",
           "choices": [
@@ -1521,30 +1519,25 @@
             }
           ],
           "answer": 0,
-          "key": "three-196-l03"
+          "key": "three-199-l02"
         },
         {
-          "key": "three-207-l05",
+          "key": "three-208-l05",
           "kind": "match",
           "words": ["ryuuchou", "fukuzatsu", "tanjun", "saiten"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tatoe", "osaka", "hanaretemo", "wasuremasen"],
-          "trains": "tatoe-temo",
-          "jp": "たとえおおさかをはなれても、忘れません",
+          "words": ["kurou", "do-ta", "goukaku", "ureshii"],
+          "trains": "karakoso",
           "meaning": {
-            "id": "Sekalipun meninggalkan Osaka, saya tidak akan lupa.",
-            "en": "Even if I leave Osaka, I will not forget it."
+            "id": "Justru karena susah payah, lulusnya terasa senang.",
+            "en": "Precisely because it was hard, passing feels so good."
           },
-          "decoys": [
-            {
-              "id": "sederhana, simpel",
-              "en": "simple"
-            }
-          ],
-          "key": "three-206-l06j"
+          "tokens": ["くろう", "した", "からこそ、", "合格", "が", "うれしい", "です"],
+          "distractors": ["たんじゅん"],
+          "key": "three-213-l06"
         },
         {
           "kind": "drill",
@@ -1556,20 +1549,73 @@
           },
           "choices": ["人口", "さいかい", "出会い"],
           "answer": 0,
-          "key": "three-225-l04"
+          "key": "three-226-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["boss", "tanomi", "kotowaru-v"],
-          "trains": "wake-ni-wa-ikanai",
+          "words": ["shippai", "do-ta", "seikou", "dekimashita"],
+          "trains": "karakoso",
           "meaning": {
-            "id": "Saya tidak bisa menolak permintaan direktur.",
-            "en": "I cannot turn down the president's request."
+            "id": "Justru karena pernah gagal, saya bisa berhasil.",
+            "en": "It is precisely because I failed that I could succeed."
           },
-          "tokens": ["社長", "の", "頼み", "を", "ことわる", "わけにはいきません"],
+          "tokens": ["しっぱい", "した", "からこそ、", "せいこう", "できました"],
+          "distractors": ["たんじゅん"],
+          "key": "three-214-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanji-n", "kurikaeshite", "write-v"],
+          "trains": "koto-da",
+          "meaning": {
+            "id": "Untuk kanji, kuncinya menulis berulang-ulang.",
+            "en": "With kanji, the key is to write them over and over."
+          },
+          "tokens": ["かんじ", "は", "くりかえして", "書く", "ことです"],
           "distractors": ["初心者"],
-          "key": "three-212-l06"
+          "key": "three-235-l06"
+        },
+        {
+          "key": "three-231-l05",
+          "kind": "match",
+          "words": ["fukuzatsu", "tanjun", "saiten", "tatoe"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nakama", "together", "effort-masu"],
+          "trains": "karakoso",
+          "meaning": {
+            "id": "Justru karena bersama teman-teman, saya bisa berjuang.",
+            "en": "It is because I am with my buddies that I can keep going."
+          },
+          "tokens": ["なかま", "と", "一緒", "だからこそ、", "がんばります"],
+          "distractors": ["りゅうちょう"],
+          "key": "three-236-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kousuiryou"],
+          "jp": "こうすいりょう",
+          "choices": [
+            {
+              "id": "curah hujan",
+              "en": "rainfall"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "sederhana, simpel",
+              "en": "simple"
+            }
+          ],
+          "answer": 0,
+          "key": "three-249-l03"
         },
         {
           "kind": "drill",
@@ -1581,86 +1627,29 @@
           },
           "choices": ["ことなる", "ことわる", "へる"],
           "answer": 0,
-          "key": "three-227-l04"
+          "key": "three-250-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "exam-n", "rest-v"],
-          "trains": "wake-ni-wa-ikanai",
-          "meaning": {
-            "id": "Besok ujian, jadi saya tidak bisa bolos.",
-            "en": "There is an exam tomorrow, so I cannot take the day off."
-          },
-          "tokens": ["明日", "は", "試験", "だから、", "休む", "わけにはいきません"],
-          "distractors": ["初心者"],
-          "alternatives": [["試験", "だから、", "明日", "は", "休む", "わけにはいきません"]],
-          "key": "three-213-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kodomonokoro", "often", "river", "asonda"],
-          "trains": "mono-da",
-          "meaning": {
-            "id": "Waktu kecil, saya dulu sering main di sungai.",
-            "en": "As a kid, I used to play in the river a lot."
-          },
-          "tokens": ["こどものころ", "は", "よく", "川", "で", "遊んだ", "ものです"],
-          "distractors": ["さいてん"],
-          "alternatives": [
-            ["こどものころ", "は", "川", "で", "よく", "遊んだ", "ものです"],
-            ["よく", "こどものころ", "は", "川", "で", "遊んだ", "ものです"]
+          "type": "L02",
+          "words": ["hitoshii"],
+          "jp": "ひとしい",
+          "choices": [
+            {
+              "id": "sama, setara",
+              "en": "equal"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "pertemuan",
+              "en": "encounter"
+            }
           ],
-          "key": "three-234-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osananajimi", "often", "kenkashita"],
-          "trains": "mono-da",
-          "meaning": {
-            "id": "Dulu saya sering bertengkar dengan teman masa kecil.",
-            "en": "I used to fight a lot with my childhood friend."
-          },
-          "tokens": ["おさななじみ", "とは", "よく", "けんかした", "ものです"],
-          "distractors": ["うまい"],
-          "alternatives": [["よく", "おさななじみ", "とは", "けんかした", "ものです"]],
-          "key": "three-235-l06"
-        },
-        {
-          "key": "three-230-l05",
-          "kind": "match",
-          "words": ["fukuzatsu", "tanjun", "saiten", "tatoe"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nomikai", "go-nai"],
-          "trains": "wake-ni-wa-ikanai",
-          "meaning": {
-            "id": "Saya tidak bisa tidak datang ke acara minum.",
-            "en": "I cannot skip the drinking party."
-          },
-          "tokens": ["飲み会", "に", "行かない", "わけにはいきません"],
-          "distractors": ["初心者"],
-          "key": "three-236-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["student", "toki", "every-day", "udon", "eat-ta"],
-          "trains": "mono-da",
-          "meaning": {
-            "id": "Waktu pelajar, dulu saya makan udon tiap hari.",
-            "en": "As a student, I used to eat udon every day."
-          },
-          "tokens": ["学生", "の", "時", "は", "毎日", "うどん", "を", "食べた", "ものです"],
-          "distractors": ["りゅうちょう"],
-          "alternatives": [
-            ["学生", "の", "時", "は", "うどん", "を", "毎日", "食べた", "ものです"]
-          ],
-          "key": "three-237-l06"
+          "answer": 0,
+          "key": "three-256-l02"
         }
       ],
       "sessions": [
@@ -1677,12 +1666,14 @@
             }
           ],
           "exercises": [
+            "s3-carrier-束",
             "s3-match-1-2",
+            "s3-carrier-列",
             "s3-write-a",
-            "three-189-l02",
+            "s3-carrier-遊",
             "s3-write-b",
-            "three-195-l06",
-            "three-196-l03"
+            "three-197-l06",
+            "three-199-l02"
           ]
         },
         {
@@ -1695,27 +1686,23 @@
             }
           ],
           "exercises": [
-            "three-207-l05",
-            "three-206-l06j",
-            "three-225-l04",
-            "three-212-l06",
-            "three-227-l04",
-            "three-213-l06"
+            "s3-carrier-迷",
+            "three-208-l05",
+            "s3-carrier-夢",
+            "three-213-l06",
+            "three-226-l04",
+            "three-214-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s3-carrier-列",
-            "three-234-l06",
-            "s3-carrier-束",
             "three-235-l06",
-            "s3-carrier-遊",
-            "three-230-l05",
-            "s3-carrier-迷",
+            "three-231-l05",
             "three-236-l06",
-            "s3-carrier-夢",
-            "three-237-l06"
+            "three-249-l03",
+            "three-250-l04",
+            "three-256-l02"
           ]
         }
       ]
@@ -1888,6 +1875,34 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["boss", "tanomi", "kotowaru-v"],
+          "trains": "wake-ni-wa-ikanai",
+          "meaning": {
+            "id": "Saya tidak bisa menolak permintaan direktur.",
+            "en": "I cannot turn down the president's request."
+          },
+          "tokens": ["社長", "の", "頼み", "を", "ことわる", "わけにはいきません"],
+          "distractors": ["初心者"],
+          "key": "four-264-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tatoe", "rain", "rain-temo", "festival", "go-masu"],
+          "trains": "tatoe-temo",
+          "meaning": {
+            "id": "Sekalipun hujan, saya pergi ke festival.",
+            "en": "Even if it rains, I will go to the festival."
+          },
+          "before": "たとえ雨が",
+          "after": "、お祭りに行きます",
+          "choices": ["降っても", "降るから", "降るので"],
+          "answer": 0,
+          "key": "four-291-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["tatoe", "difficult-temo", "tsuzukeru-v"],
           "trains": "tatoe-temo",
           "meaning": {
@@ -1896,82 +1911,12 @@
           },
           "tokens": ["たとえ", "難しくても、", "続ける", "つもりです"],
           "distractors": ["ふくざつ"],
-          "key": "four-259-l06"
+          "key": "four-275-l06"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kousuiryou"],
-          "jp": "こうすいりょう",
-          "choices": [
-            {
-              "id": "curah hujan",
-              "en": "rainfall"
-            },
-            {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
-            },
-            {
-              "id": "sederhana, simpel",
-              "en": "simple"
-            }
-          ],
-          "answer": 0,
-          "key": "four-265-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["forget-nai", "memo"],
-          "trains": "youni-mokuteki",
-          "meaning": {
-            "id": "Saya mencatat supaya tidak lupa.",
-            "en": "I take notes so I will not forget."
-          },
-          "tokens": ["忘れない", "ように", "メモ", "をします"],
-          "distractors": ["たんじゅん"],
-          "key": "four-263-l06"
-        },
-        {
-          "key": "four-274-l05",
+          "key": "four-276-l05",
           "kind": "match",
           "words": ["saiten", "tatoe", "hanaretemo", "wasuremasen"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bicycle", "ikenai"],
-          "trains": "nai-koto-wa-nai",
-          "meaning": {
-            "id": "Bukannya tidak bisa pergi naik sepeda.",
-            "en": "It is not impossible to go by bike."
-          },
-          "tokens": ["自転車", "で", "行けない", "ことはないです"],
-          "distractors": ["りゅうちょう"],
-          "key": "four-277-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kotonaru"],
-          "jp": "ことなる",
-          "choices": [
-            {
-              "id": "berbeda",
-              "en": "to differ"
-            },
-            {
-              "id": "menolak",
-              "en": "to turn down"
-            },
-            {
-              "id": "berkurang",
-              "en": "to decrease"
-            }
-          ],
-          "answer": 0,
-          "key": "four-284-l03"
         },
         {
           "kind": "drill",
@@ -1983,32 +1928,91 @@
           },
           "choices": ["ひとしい", "さいかい", "出会い"],
           "answer": 0,
-          "key": "four-278-l04"
+          "key": "four-280-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["jinkou"],
+          "jp": "人口",
+          "choices": [
+            {
+              "id": "jumlah penduduk",
+              "en": "population"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "pertemuan",
+              "en": "encounter"
+            }
+          ],
+          "answer": 0,
+          "key": "four-286-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["heikin"],
+          "jp": "へいきん",
+          "choices": [
+            {
+              "id": "rata-rata",
+              "en": "average"
+            },
+            {
+              "id": "bertemu kembali, reuni",
+              "en": "reunion"
+            },
+            {
+              "id": "sederhana, simpel",
+              "en": "simple"
+            }
+          ],
+          "answer": 0,
+          "key": "four-288-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "exam-n", "rest-v"],
+          "trains": "wake-ni-wa-ikanai",
+          "meaning": {
+            "id": "Besok ujian, jadi saya tidak bisa bolos.",
+            "en": "There is an exam tomorrow, so I cannot take the day off."
+          },
+          "tokens": ["明日", "は", "試験", "だから、", "休む", "わけにはいきません"],
+          "distractors": ["初心者"],
+          "alternatives": [["試験", "だから、", "明日", "は", "休む", "わけにはいきません"]],
+          "key": "four-279-l06"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
+            "s4-listen-mix",
             "s4-write-b",
             "s4-match-1",
             "s4-write-a2",
-            "four-259-l06",
+            "s4-read-mix",
             "s4-write-a",
-            "four-265-l02",
-            "four-263-l06",
-            "s4-write-b2"
+            "four-264-l06",
+            "s4-write-b2",
+            "four-291-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
-            "four-274-l05",
-            "four-277-l06",
-            "four-284-l03",
-            "four-278-l04",
-            "s4-read-mix"
+            "four-275-l06",
+            "four-276-l05",
+            "four-280-l04",
+            "four-286-l03",
+            "four-288-l02",
+            "four-279-l06"
           ]
         }
       ]
@@ -2112,37 +2116,41 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kanji-n", "yomenai"],
-          "trains": "nai-koto-wa-nai",
+          "words": ["kodomonokoro", "often", "river", "asonda"],
+          "trains": "mono-da",
           "meaning": {
-            "id": "Kanji bukannya tidak bisa saya baca.",
-            "en": "It is not that I cannot read kanji."
+            "id": "Waktu kecil, saya dulu sering main di sungai.",
+            "en": "As a kid, I used to play in the river a lot."
           },
-          "tokens": ["かんじ", "は", "読めない", "ことはないです"],
-          "distractors": ["うまい"],
-          "key": "palm-289-l06"
+          "tokens": ["こどものころ", "は", "よく", "川", "で", "遊んだ", "ものです"],
+          "distractors": ["さいてん"],
+          "alternatives": [
+            ["こどものころ", "は", "川", "で", "よく", "遊んだ", "ものです"],
+            ["よく", "こどものころ", "は", "川", "で", "遊んだ", "ものです"]
+          ],
+          "key": "palm-292-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hitoshii"],
-          "jp": "ひとしい",
+          "words": ["kotonaru"],
+          "jp": "ことなる",
           "choices": [
             {
-              "id": "sama, setara",
-              "en": "equal"
+              "id": "berbeda",
+              "en": "to differ"
             },
             {
-              "id": "bertemu kembali, reuni",
-              "en": "reunion"
+              "id": "menolak",
+              "en": "to turn down"
             },
             {
-              "id": "pertemuan",
-              "en": "encounter"
+              "id": "berkurang",
+              "en": "to decrease"
             }
           ],
           "answer": 0,
-          "key": "palm-293-l03"
+          "key": "palm-296-l03"
         }
       ],
       "sessions": [
@@ -2152,8 +2160,8 @@
             "palm-write-a",
             "palm-listen",
             "palm-write-b",
-            "palm-289-l06",
-            "palm-293-l03",
+            "palm-292-l06",
+            "palm-296-l03",
             "palm-write-b2"
           ]
         }
@@ -2285,15 +2293,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["outside", "deta", "rain", "furidashimashita"],
-          "trains": "totan",
+          "words": ["osananajimi", "often", "kenkashita"],
+          "trains": "mono-da",
           "meaning": {
-            "id": "Begitu keluar, hujan turun.",
-            "en": "The moment I stepped out, it started to rain."
+            "id": "Dulu saya sering bertengkar dengan teman masa kecil.",
+            "en": "I used to fight a lot with my childhood friend."
           },
-          "tokens": ["外", "に", "出た", "とたん、", "雨", "が", "降り出しました"],
-          "distractors": ["さいてん"],
-          "key": "review-302-l06"
+          "tokens": ["おさななじみ", "とは", "よく", "けんかした", "ものです"],
+          "distractors": ["うまい"],
+          "alternatives": [["よく", "おさななじみ", "とは", "けんかした", "ものです"]],
+          "key": "review-305-l06"
         },
         {
           "kind": "drill",
@@ -2305,7 +2314,25 @@
           },
           "choices": ["へいきん", "さいかい", "たんじゅん"],
           "answer": 0,
-          "key": "review-303-l04"
+          "key": "review-306-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["winter", "warm"],
+          "trains": "nishitewa",
+          "jp": "冬にしては、あたたかいです",
+          "meaning": {
+            "id": "Untuk ukuran musim dingin, cuacanya hangat.",
+            "en": "It is warm for winter."
+          },
+          "decoys": [
+            {
+              "id": "jago",
+              "en": "good at"
+            }
+          ],
+          "key": "review-317-l06j"
         }
       ],
       "sessions": [
@@ -2320,8 +2347,9 @@
             "rev-write-b2",
             "rev-match-3",
             "rev-write-b",
-            "review-302-l06",
-            "review-303-l04"
+            "review-305-l06",
+            "review-306-l04",
+            "review-317-l06j"
           ]
         }
       ]

@@ -93,6 +93,14 @@ Hampir benar (feedback pengguna 20 Desember 2026, "terjemahin rada mirip tapi di
 
 Laporan pengguna 24 Desember 2026: jawaban bentuk biasa (わけじゃない untuk わけではありません) ditolak padahal benar. Mulai Paw 49 (N4, saat bentuk biasa sudah diajarkan), jawaban soal tulis Paw yang hanya beda kesopanan di akhir kalimat dihitung benar penuh, dan lembar umpan balik menampilkan bentuk sopannya. Tidak berlaku kalau soalnya sendiri meminta bentuk sopan, dan tidak berlaku di ujian maupun tiket. Aturannya di `src/domain/casualWrite.ts`, dijaga `tests/e2e/casual-write.spec.ts`.
 
+### Pencacah lain di soal jumlah
+
+Laporan pengguna 25 Desember 2026: さらは五枚です ditolak padahal lazim untuk piring. Soal jumlah Paw 4 sampai 6 menerima pencacah lain yang sama benarnya (さら dengan 枚, はこ, コップ, dan パン dengan 個, ジュース dengan 杯 atau 本) serta bentuk "ada" (お皿が五枚あります, 友だちが二人います). Jumlah dan pencacah yang salah tetap disalahkan. Daftarnya di `COUNTER_CHOICES` (`src/domain/pawCourse.ts`).
+
+### Pola dilatih dulu, baru ditulis
+
+Laporan pengguna 25 Desember 2026: pola baru terasa tiba-tiba karena langsung diminta menulis kalimat. Sebelumnya 280 dari 338 pola baru di Paw 3 sampai 168 bertemu soal tulis tanpa satu pun latihan. Sekarang soal tulis pertama sebuah pola menunggu minimal dua soal lain yang melatihnya (Pedoman G7 langkah 3): `practise_new` di `sessions.py` menambah latihan yang kurang, soal baca dan dengar yang gugur karena G44 diganti soal susun atau isian kalimat yang sama (`stand_ins`), dan `pola_dulu.py` menata urutannya. Generator dan `check:content` gagal kalau ada yang lolos.
+
 ## 2. Kurikulum dan konten
 
 ### Informasi JLPT
