@@ -68,7 +68,7 @@ const id = {
     maneki: {
       title: 'Maneki: sekali bayar, buka selamanya',
       price: 'Rp49.000',
-      slots: 'Cuma 50 slot',
+      slots: 'Cuma 100 slot',
       perks: [
         'Akses N4 & N3 langsung aktif',
         'Akses N2 begitu rilis',
@@ -153,7 +153,7 @@ const en: AnnouncementStrings = {
     maneki: {
       title: 'Maneki: pay once, unlock forever',
       price: 'Rp49,000',
-      slots: 'Only 50 slots',
+      slots: 'Only 100 slots',
       perks: ['Instant access to N4 & N3', 'N2 access on release', 'Maneki costume, badge, & tag'],
     },
     closing: {

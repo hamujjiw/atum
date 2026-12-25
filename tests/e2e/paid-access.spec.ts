@@ -680,7 +680,7 @@ test.describe('kunci paket', () => {
     await expect(page.getByText(/Paket belum dijual/)).toBeVisible()
     await expect(page.getByText('Masih gratis, paket belum dibuka')).toBeVisible()
     await expect(page.getByText('Rp228.000')).toBeVisible()
-    await expect(page.getByText('Cuma 50 slot')).toBeVisible()
+    await expect(page.getByText('Cuma 100 slot')).toBeVisible()
     await page.getByRole('link', { name: 'Syarat pembelian' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Syarat pembelian' })).toBeVisible()
     await expect(page.getByText('Pengembalian dana')).toBeVisible()
@@ -697,7 +697,7 @@ test.describe('kunci paket', () => {
   test('Garis slot Maneki mengikuti jumlah yang terpakai', async ({ page }, testInfo) => {
     await signedIn(page, rights({ lockAt: null, shop: true, manekiTaken: 23 }))
     await page.goto('/beli')
-    await expect(page.getByText('Sisa 27 dari 50 slot')).toBeVisible()
+    await expect(page.getByText('Sisa 77 dari 100 slot')).toBeVisible()
     await expect(page.getByRole('radio', { name: /Pass 1 bulan.*snack kucing/ })).toBeVisible()
     await expect(page.getByRole('radio', { name: /Maneki/ })).toBeChecked()
     await page.waitForTimeout(600)
@@ -707,13 +707,13 @@ test.describe('kunci paket', () => {
   test('Slot Maneki habis: pilihannya mati dan Pass 12 bulan terpilih', async ({
     page,
   }, testInfo) => {
-    await signedIn(page, rights({ lockAt: null, shop: true, manekiTaken: 50 }))
+    await signedIn(page, rights({ lockAt: null, shop: true, manekiTaken: 100 }))
     await page.goto('/beli')
     await expect(page.getByText('Slot habis')).toBeVisible()
     await expect(page.getByRole('radio', { name: /Maneki/ })).toBeDisabled()
     await expect(page.getByRole('radio', { name: /Pass 12 bulan/ })).toBeChecked()
     await page.waitForTimeout(600)
-    await page.screenshot({ path: testInfo.outputPath('slot-50.png'), fullPage: true })
+    await page.screenshot({ path: testInfo.outputPath('slot-habis.png'), fullPage: true })
   })
 
   test('Profil: baris Paket kamu menampilkan paket aktif dan membuka halaman beli', async ({
@@ -787,7 +787,7 @@ test('dashboard Paket: tanggal kunci, halaman beli, slot, beri, dan cabut', asyn
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/admin/dashboard/paket')
   await expect(page.getByRole('heading', { level: 1, name: 'Paket' })).toBeVisible()
-  await expect(page.getByText('12 dari 50')).toBeVisible()
+  await expect(page.getByText('12 dari 100')).toBeVisible()
   await expect(page.getByText('Tersimpan: kunci mati.')).toBeVisible()
   await page.getByLabel('Tanggal kunci').fill('2027-01-15')
   await page.getByLabel('Halaman beli').selectOption('tampil')
@@ -802,11 +802,11 @@ test('dashboard Paket: tanggal kunci, halaman beli, slot, beri, dan cabut', asyn
   await grant.click()
   await page.getByRole('button', { name: 'Ya, beri' }).click()
   await expect(page.getByText('Maneki aktif selamanya.')).toBeVisible()
-  await expect(page.getByText('13 dari 50')).toBeVisible()
+  await expect(page.getByText('13 dari 100')).toBeVisible()
   await page.getByLabel('Email akun').fill('rina@contoh.com')
   await page.getByRole('button', { name: 'Cabut akses' }).click()
   await page.getByRole('button', { name: 'Ya, cabut' }).click()
-  await expect(page.getByText('12 dari 50')).toBeVisible()
+  await expect(page.getByText('12 dari 100')).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath('paket.png'), fullPage: true })
   await page.setViewportSize({ width: 375, height: 660 })
   await expectNoHorizontalScroll(page)

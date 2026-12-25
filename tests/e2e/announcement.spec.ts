@@ -253,7 +253,7 @@ test.describe('popup pengumuman', () => {
           if (index === 3)
             expect(
               await popup(page)
-                .getByText(/^(Cuma 50 slot|Only 50 slots)$/)
+                .getByText(/^(Cuma 100 slot|Only 100 slots)$/)
                 .evaluate(
                   (node) =>
                     node.parentElement!.getBoundingClientRect().right -
