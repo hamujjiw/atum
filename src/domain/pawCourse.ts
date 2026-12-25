@@ -1,6 +1,6 @@
 import pawIndex from '../../content/paw-index.json' with { type: 'json' }
 import type { PawDrill, PawSession } from './pawDrill'
-import { ticketPassed } from './city'
+import { cityPassedOver, ticketPassed } from './city'
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
@@ -212,6 +212,18 @@ export const tokyoPawUnlocked = (progress: ProgressDoc) =>
 export const sendaiPawUnlocked = (progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', tokyoPawCourse.at(-1)?.id ?? 'paw-240')) ||
   ticketPassed(progress, 'sendai')
+const FIRST_PAWS = [
+  ['hiroshima', HIROSHIMA_FIRST_PAW],
+  ['okayama', OKAYAMA_FIRST_PAW],
+  ['kobe', KOBE_FIRST_PAW],
+  ['osaka', OSAKA_FIRST_PAW],
+  ['kyoto', KYOTO_FIRST_PAW],
+  ['nagoya', NAGOYA_FIRST_PAW],
+  ['shizuoka', SHIZUOKA_FIRST_PAW],
+  ['yokohama', YOKOHAMA_FIRST_PAW],
+  ['tokyo', TOKYO_FIRST_PAW],
+  ['sendai', SENDAI_FIRST_PAW],
+] as const
 export const coursePawReady = (paw: { id: string; prev: string }, progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', paw.prev)) ||
   (paw.id === HIROSHIMA_FIRST_PAW && hiroshimaPawUnlocked(progress)) ||
@@ -223,7 +235,8 @@ export const coursePawReady = (paw: { id: string; prev: string }, progress: Prog
   (paw.id === SHIZUOKA_FIRST_PAW && shizuokaPawUnlocked(progress)) ||
   (paw.id === YOKOHAMA_FIRST_PAW && yokohamaPawUnlocked(progress)) ||
   (paw.id === TOKYO_FIRST_PAW && tokyoPawUnlocked(progress)) ||
-  (paw.id === SENDAI_FIRST_PAW && sendaiPawUnlocked(progress))
+  (paw.id === SENDAI_FIRST_PAW && sendaiPawUnlocked(progress)) ||
+  FIRST_PAWS.some(([city, id]) => id === paw.id && cityPassedOver(progress, city))
 export const coursePawStepItemIds = (step: { cards: readonly (Card | CoursePawCardSummary)[] }) =>
   step.cards.flatMap((card) => {
     if ('words' in card) return card.words.map(coursePawWordId)

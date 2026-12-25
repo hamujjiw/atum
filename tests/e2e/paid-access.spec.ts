@@ -4,18 +4,24 @@ import {
   canOpenPaw,
   capPlacement,
   dailyCapOf,
+  ownedProgress,
   parseAccess,
 } from '../../src/domain/access.ts'
 import { cityPlacementOutcome } from '../../src/domain/cityPlacement.ts'
-import { allMapPaws, markPawsCompleted } from '../../src/domain/pawMap.ts'
-import { CURRICULUM_VERSION, emptyProgress } from '../../src/domain/progressModel.ts'
+import { buildCourseView } from '../../src/domain/courseView.ts'
+import { allMapPaws, markPawsCompleted, unitDone } from '../../src/domain/pawMap.ts'
+import {
+  CURRICULUM_VERSION,
+  emptyProgress,
+  type LessonProgress,
+} from '../../src/domain/progressModel.ts'
 import { accountState, passedKana, seedAccount } from './accounts.ts'
 import { FAKE_SUPABASE, fakeSupabase } from './fakeSupabase.ts'
 import { expectNoHorizontalScroll, toMap } from './helpers.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import { canOpenPath, isPaidPath } from '../../src/domain/access.ts'
 import type { Course } from '../../src/domain/content.ts'
-import { pawCourse } from '../../src/domain/pawCourse.ts'
+import { coursePawReady, pawCourse } from '../../src/domain/pawCourse.ts'
 import { visiblePawWordSections } from '../../src/domain/pawWords.ts'
 
 const RINA = {
@@ -33,6 +39,14 @@ const NEW = day(-5)
 const paw = (number: number) => `paw-${String(number).padStart(2, '0')}`
 const range = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, index) => paw(from + index))
+/** Paw yang dikerjakan sendiri sampai lulus; `markPawsCompleted` saja berarti Paw yang ditandai selesai oleh tes. */
+const learned = (lessons: Record<string, LessonProgress>, ids: string[], at: number) =>
+  Object.fromEntries(
+    Object.entries(markPawsCompleted(lessons, ids, at)).map(([id, entry]) => [
+      id,
+      { ...entry, xpEarned: 20 },
+    ]),
+  )
 const plan = (kind: string, from: number, to: number | null) => ({
   kind,
   startsAt: day(from),
@@ -58,7 +72,14 @@ const lesson = (page: Page) =>
 async function signedIn(
   page: Page,
   access: Record<string, unknown> | undefined,
-  { done = range(1, 24), city = 'hiroshima', admin = false, steps = [] as string[] } = {},
+  {
+    done = range(1, 24),
+    skipped = [] as string[],
+    tickets = [] as string[],
+    city = 'hiroshima',
+    admin = false,
+    steps = [] as string[],
+  } = {},
 ) {
   await page.setViewportSize({ width: 375, height: 660 })
   const server = await fakeSupabase(page, [{ ...RINA }])
@@ -95,7 +116,8 @@ async function signedIn(
   server.seed('progress', {
     user_id: RINA.id,
     lessons: {
-      ...markPawsCompleted({}, done, Date.now() - 10 * DAY),
+      ...markPawsCompleted({}, skipped, Date.now() - 10 * DAY),
+      ...learned({}, done, Date.now() - 10 * DAY),
       ...Object.fromEntries(
         steps.map((step) => [
           step,
@@ -108,7 +130,7 @@ async function signedIn(
         ]),
       ),
     },
-    units: {},
+    units: Object.fromEntries(tickets.map((id) => [`tiket-${id}`, { status: 'completed' }])),
     placement: { kana: passedKana() },
     guest_lesson_used: false,
   })
@@ -155,7 +177,7 @@ test('aturan: satu fungsi untuk kunci mati, akun lama, akun baru, paket, dan Paw
   expect(open(rights(), 60, emptyProgress(), true)).toBe(true)
   const progress = {
     ...emptyProgress(),
-    lessons: markPawsCompleted({}, [paw(60)], now),
+    lessons: learned({}, [paw(60)], now),
   }
   expect(open(rights(), 60, progress)).toBe(true)
   expect(open(rights(), 61, progress)).toBe(false)
@@ -165,7 +187,7 @@ test('aturan: Paw pertama tiap kota bisa dimainkan tanpa paket, isinya di tab la
   const samples = [25, 49, 73, 97, 121, 145]
   const check = (access: unknown, done: string[] = []) => ({
     access: parseAccess(access),
-    progress: { ...emptyProgress(), lessons: markPawsCompleted({}, done, 1) },
+    progress: { ...emptyProgress(), lessons: learned({}, done, 1) },
     now: Date.now(),
     admin: false,
   })
@@ -188,6 +210,101 @@ test('aturan: Paw pertama tiap kota bisa dimainkan tanpa paket, isinya di tab la
   expect(canOpenPath(course, '/tiket/osaka', check(rights()))).toBe(true)
 })
 
+test('aturan: Paw yang ditandai selesai oleh tes mengikuti paketnya, yang dikerjakan sendiri tetap milik pengguna', () => {
+  const course = stagesJson as unknown as Course
+  const skipped = markPawsCompleted({}, range(1, 168), 1)
+  const check = (access: unknown, lessons = skipped, units = {}) => ({
+    access: parseAccess(access),
+    progress: { ...emptyProgress(), lessons, units },
+    now: Date.now(),
+    admin: false,
+  })
+  const browse = (access: unknown, lessons = skipped) =>
+    range(1, 168).filter((id) => canBrowsePaw(id, check(access, lessons)))
+  expect(browse(null)).toHaveLength(168)
+  expect(browse(rights({ lockAt: day(1) }))).toHaveLength(168)
+  expect(browse(rights())).toEqual(range(1, 24))
+  expect(browse(rights({ createdAt: EARLY }))).toEqual(range(1, 48))
+  expect(browse(rights({ plans: [plan('pass', -40, -1)] }))).toEqual(range(1, 24))
+  expect(browse(rights({ plans: [plan('pass', -5, 25)] }))).toHaveLength(168)
+  // Dikerjakan sendiri, dan telapak yang ditandai lalu benar-benar dimainkan.
+  const palm = `${paw(60)}:palm`
+  expect(browse(rights(), { ...skipped, ...learned({}, [paw(59)], 1) })).toEqual([
+    ...range(1, 24),
+    paw(59),
+  ])
+  expect(
+    browse(rights(), { ...skipped, [palm]: { ...skipped[palm]!, timesCompleted: 2 } }),
+  ).toEqual([...range(1, 24), paw(60)])
+  for (const path of [
+    '/pelajaran/paw-60',
+    '/dengar/paw-60',
+    '/ujian/latsol/n3/kosakata',
+    '/ujian/simulasi-n4',
+    '/ujian/simulasi-n3',
+    '/ujian-jlpt/N4',
+    '/ujian/simulasi-jft',
+    '/kata/n3',
+  ]) {
+    expect(canOpenPath(course, path, check(rights())), path).toBe(false)
+    expect(canOpenPath(course, path, check(rights({ plans: [plan('maneki', -5, null)] })))).toBe(
+      true,
+    )
+  }
+  // Ujian tahap yang dilewati lewat lompat tahap tidak punya nilai; yang dikerjakan sendiri punya.
+  const exam = (unit: object) =>
+    canOpenPath(
+      course,
+      '/ujian-tahap/3012',
+      check(rights(), skipped, { 'paw-okayama-ujian': unit }),
+    )
+  expect(exam({ status: 'completed' })).toBe(false)
+})
+
+test('aturan: obrolan, cerita, dan surat dari Paw yang ditandai selesai ikut tertutup, progresnya utuh', () => {
+  const course = stagesJson as unknown as Course
+  const lessons = markPawsCompleted(learned({}, range(1, 49), 1), range(50, 72), 1)
+  const progress = {
+    ...emptyProgress(),
+    lessons,
+    units: {
+      'tahap-9-ujian': { status: 'completed' as const },
+      'tahap-10-ujian': { status: 'completed' as const, testScore: 0.9 },
+    },
+  }
+  const owned = (access: unknown) =>
+    ownedProgress(course, { access: parseAccess(access), progress, now: Date.now(), admin: false })
+  expect(owned(null)).toBe(progress)
+  expect(owned(rights({ plans: [plan('pass', -5, 25)] }))).toBe(progress)
+  const locked = owned(rights())
+  expect(unitDone(course, locked, paw(49))).toBe(true)
+  expect(unitDone(course, locked, paw(50))).toBe(false)
+  expect(Object.keys(locked.units)).toEqual(['tahap-10-ujian'])
+  expect(Object.keys(progress.units)).toHaveLength(2)
+  expect(unitDone(course, progress, paw(50))).toBe(true)
+})
+
+test('aturan: kota yang dilompati lewat tes baru terbuka saat paketnya aktif', () => {
+  const course = stagesJson as unknown as Course
+  const progress = {
+    ...emptyProgress(),
+    lessons: markPawsCompleted({}, range(1, 24), 1),
+    units: { 'tiket-osaka': { status: 'completed' as const } },
+  }
+  const open = (planned: boolean) =>
+    buildCourseView(course, progress, true, false, planned)
+      .cities.filter((city) => city.unlocked)
+      .map((city) => city.meta.id)
+  expect(open(false)).toEqual(['fukuoka', 'hiroshima', 'osaka'])
+  expect(open(true)).toEqual(['fukuoka', 'hiroshima', 'okayama', 'kobe', 'osaka'])
+  for (const [id, prev] of [
+    [paw(49), paw(48)],
+    [paw(73), paw(72)],
+  ] as const)
+    expect(coursePawReady({ id, prev }, progress), id).toBe(true)
+  expect(coursePawReady({ id: paw(121), prev: paw(120) }, progress)).toBe(false)
+})
+
 test('aturan: batas koban harian 25 selama paket berlaku, 15 untuk yang lain', () => {
   const cap = (plans: unknown[]) => dailyCapOf(parseAccess(rights({ plans })), Date.now())
   expect(dailyCapOf(null, Date.now())).toBe(15)
@@ -204,31 +321,36 @@ test('aturan: tes penempatan tidak menandai Paw terkunci sebagai selesai', () =>
     (id: string) =>
       canBrowsePaw(id, {
         access: parseAccess(access),
-        progress: { ...emptyProgress(), lessons: markPawsCompleted({}, done, 1) },
+        progress: { ...emptyProgress(), lessons: learned({}, done, 1) },
         now: Date.now(),
         admin: false,
       })
+  const none = () => false
   const free = allMapPaws.slice(0, 24).map(({ id }) => id)
   const osaka = cityPlacementOutcome(4, false)
-  expect(capPlacement(osaka, check(null))).toBe(osaka)
+  expect(capPlacement(osaka, check(null), none)).toBe(osaka)
   // Tertempat di N3 tanpa paket: mulai dari Paw contoh Osaka, sedangkan Hiroshima, Okayama, dan Kobe tidak ikut.
-  expect(capPlacement(osaka, check(rights()))).toEqual({
+  expect(capPlacement(osaka, check(rights()), none)).toEqual({
     startUnit: 'paw-97',
     skippedUnitIds: free,
     openCity: 'osaka',
     arrivePath: '/pelajaran/paw-97',
   })
-  expect(capPlacement(osaka, check(rights({ createdAt: EARLY }))).skippedUnitIds).toHaveLength(48)
+  expect(
+    capPlacement(osaka, check(rights({ createdAt: EARLY })), none).skippedUnitIds,
+  ).toHaveLength(48)
   // Sebagian kota dikuasai tetap mulai dari Paw contohnya, dan yang sudah lulus tidak diulang.
-  expect(capPlacement(cityPlacementOutcome(4, false, 6), check(rights())).startUnit).toBe('paw-97')
-  expect(capPlacement(osaka, check(rights(), [paw(97)])).arrivePath).toBe('/belajar')
-  expect(capPlacement(cityPlacementOutcome(6, true), check(rights()))).toMatchObject({
+  expect(capPlacement(cityPlacementOutcome(4, false, 6), check(rights()), none).startUnit).toBe(
+    'paw-97',
+  )
+  expect(capPlacement(osaka, check(rights()), (id) => id === paw(97)).arrivePath).toBe('/belajar')
+  expect(capPlacement(cityPlacementOutcome(6, true), check(rights()), none)).toMatchObject({
     startUnit: 'paw-145',
     openCity: 'nagoya',
     arrivePath: '/pelajaran/paw-145',
   })
   const hiroshima = cityPlacementOutcome(0, true)
-  expect(capPlacement(hiroshima, check(rights()))).toBe(hiroshima)
+  expect(capPlacement(hiroshima, check(rights()), none)).toBe(hiroshima)
 })
 
 test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', () => {
@@ -236,7 +358,7 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
   const open = (path: string, access: unknown, done: string[] = []) =>
     canOpenPath(course, path, {
       access: parseAccess(access),
-      progress: { ...emptyProgress(), lessons: markPawsCompleted({}, done, 1) },
+      progress: { ...emptyProgress(), lessons: learned({}, done, 1) },
       now: Date.now(),
       admin: false,
     })
@@ -292,7 +414,7 @@ test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', 
 })
 
 test('aturan: tab Kata menyembunyikan kata Paw berbayar yang belum dikenalkan', () => {
-  const progress = { ...emptyProgress(), lessons: markPawsCompleted({}, range(1, 24), 1) }
+  const progress = { ...emptyProgress(), lessons: learned({}, range(1, 24), 1) }
   const none = () => false
   const free = visiblePawWordSections(progress, none, 'hiroshima', true)
   expect(free.shown).toHaveLength(24)
@@ -407,6 +529,86 @@ test.describe('kunci paket', () => {
       expect(today).toBe(after)
       await page.goto('/lemari?tab=toko')
       await expect(page.getByText(`Hari ini: ${after} dari ${cap} koban harian`)).toBeVisible()
+    })
+
+  test('Pass habis: Paw, simulasi JLPT, dan obrolan dari materi yang hanya dilompati terkunci, kotanya terbuka lagi saat paket aktif', async ({
+    page,
+  }) => {
+    const server = await signedIn(page, rights({ plans: [plan('pass', -40, -1)] }), {
+      done: range(1, 24),
+      skipped: range(25, 96),
+      tickets: ['osaka'],
+      city: 'osaka',
+    })
+    for (const path of [
+      '/pelajaran/paw-50',
+      '/ujian/simulasi-n4',
+      '/ujian-jlpt/N4',
+      '/ujian/latsol/n4/kosakata',
+    ])
+      await expectLocked(page, path)
+    await expectOpen(page, '/pelajaran/paw-97')
+    await page.goto('/cerita/paw-50')
+    await expect(page).toHaveURL(/\/belajar$/)
+    server.setAccess(rights({ plans: [plan('pass', -5, 25)] }))
+    const pulled = page.waitForResponse(`${FAKE_SUPABASE}/rest/v1/rpc/sync_pull`)
+    await page.evaluate(() => window.dispatchEvent(new Event('online')))
+    await pulled
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('atum:akses')))
+      .toContain('"kind":"pass"')
+    await expectOpen(page, '/pelajaran/paw-50')
+    await page.goto('/ujian/simulasi-n4')
+    await expect(locked(page)).toHaveCount(0)
+    await expect(page).toHaveURL(/simulasi-n4$/)
+  })
+
+  test('akun baru yang tertempat di Osaka: kota sebelumnya langsung bisa dimasuki begitu paketnya aktif', async ({
+    page,
+  }) => {
+    const server = await signedIn(page, rights(), { tickets: ['osaka'], city: 'osaka' })
+    const enter = async (name: string) => {
+      await page.goto('/kota')
+      await page.getByRole('radio', { name: 'N4', exact: true }).click()
+      await page
+        .getByRole('button', { name: new RegExp(name) })
+        .first()
+        .click()
+      return page.getByRole('button', { name: `Masuk ke ${name}` })
+    }
+    await expect(await enter('Okayama')).toHaveCount(0)
+    server.setAccess(rights({ plans: [plan('maneki', -1, null)] }))
+    const pulled = page.waitForResponse(`${FAKE_SUPABASE}/rest/v1/rpc/sync_pull`)
+    await page.evaluate(() => window.dispatchEvent(new Event('online')))
+    await pulled
+    await (await enter('Okayama')).click()
+    await expect(page).toHaveURL(/\/belajar$/)
+    await expectOpen(page, '/pelajaran/paw-49')
+  })
+
+  test('tanggal paket mengikuti jam server, bukan jam perangkat', async ({ page }) => {
+    const now = new Date().toISOString()
+    await page.clock.setFixedTime(Date.now() - 45 * DAY)
+    await signedIn(page, rights({ now }))
+    await expectLocked(page, '/pelajaran/paw-26')
+    await page.route(`${FAKE_SUPABASE}/**`, (route) => route.abort('internetdisconnected'))
+    await expectLocked(page, '/pelajaran/paw-26')
+  })
+
+  for (const lang of ['id', 'en'] as const)
+    test(`simulasi N4 terkunci di 375 x 660 (${lang})`, async ({ page }, testInfo) => {
+      await signedIn(page, rights())
+      if (lang === 'en') await page.evaluate(() => localStorage.setItem('atum:lang', 'en'))
+      await page.goto('/ujian/jlpt?level=N4')
+      const start = page.getByRole('button', {
+        name: lang === 'id' ? /^Simulasi N4 terkunci/ : /N4.*(locked|needs)/i,
+      })
+      await expect(start).toBeVisible()
+      await expectNoHorizontalScroll(page)
+      await page.screenshot({ path: testInfo.outputPath(`simulasi-n4-${lang}.png`) })
+      await start.click()
+      await expect(page).toHaveURL(/\/ujian\/simulasi-n4$/)
+      if (lang === 'id') await expect(locked(page)).toBeVisible()
     })
 
   test('Pass habis: progres utuh dan materi berbayar terkunci lagi', async ({ page }) => {
@@ -731,7 +933,7 @@ test.describe('kunci paket', () => {
     await page.setViewportSize({ width: 375, height: 660 })
     const server = await fakeSupabase(page, [])
     const state = accountState('new')
-    state.progress.lessons = markPawsCompleted({}, range(1, 25), Date.now() - DAY)
+    state.progress.lessons = learned({}, range(1, 25), Date.now() - DAY)
     state.user!.settings.arrivals = ['fukuoka', 'hiroshima']
     await seedAccount(page, state)
     await expectOpen(page, '/pelajaran/paw-24')

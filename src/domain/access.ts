@@ -1,8 +1,10 @@
 import { citiesOf, cityOfStage } from './city'
 import { DAILY_CAP, PLAN_DAILY_CAP } from './closet'
 import type { Course } from './content'
-import { pawEvidence } from './paw01'
+import { SIMULATIONS } from './examMode'
+import { pawEvidence, pawLearned, pawStepId } from './paw01'
 import {
+  allMapPaws,
   isPawId,
   isPawMapCity,
   PAW_MAP_CITIES,
@@ -109,8 +111,8 @@ const isSamplePaw = (pawId: string): boolean =>
   PAW_MAP_CITIES.some((city) => pawsOfCity(city)[0]?.id === pawId)
 
 /**
- * Isi Paw boleh dilihat dari tab Kata, Kanji, dan Pola sebelum dipelajari. Paw yang telapaknya sudah lulus tetap
- * milik pengguna. Paw contoh tidak ikut: isinya baru terbuka sesudah dipelajari. Paw yang belum rilis bukan urusan
+ * Isi Paw boleh dilihat dari tab Kata, Kanji, dan Pola sebelum dipelajari. Paw yang telapaknya dikerjakan sendiri
+ * sampai lulus tetap milik pengguna; Paw yang hanya ditandai selesai oleh tes mengikuti paketnya. Paw contoh tidak ikut: isinya baru terbuka sesudah dipelajari. Paw yang belum rilis bukan urusan
  * paket; penjaganya sendiri (`pawReleased`) yang menutupnya.
  */
 export function canBrowsePaw(
@@ -118,8 +120,7 @@ export function canBrowsePaw(
   { access, progress, now, admin }: AccessCheck,
 ): boolean {
   if (admin || access?.lockAt == null || now < access.lockAt) return true
-  if (!pawReleased(pawId) || pawEvidence(progress, 'palm', pawId) || activePlan(access, now))
-    return true
+  if (!pawReleased(pawId) || pawLearned(progress, pawId) || activePlan(access, now)) return true
   const early = access.createdAt !== null && access.createdAt < access.lockAt
   return pawIndexOf(pawId) < (early ? EARLY_FREE_PAWS : FREE_PAWS)
 }
@@ -127,6 +128,41 @@ export function canBrowsePaw(
 /** Satu-satunya aturan kunci paket untuk memainkan sebuah Paw. */
 export const canOpenPaw = (pawId: string, check: AccessCheck): boolean =>
   isSamplePaw(pawId) || canBrowsePaw(pawId, check)
+
+/**
+ * Progres tanpa materi yang terkunci: Paw, unit, dan ujian yang ditandai selesai oleh tes lalu tidak lagi termasuk
+ * paketnya. Dipakai untuk menentukan obrolan, cerita, dan surat mana yang terbuka. Progres aslinya tidak berubah, dan
+ * yang sudah pernah dibuka tetap terbuka karena punya catatannya sendiri.
+ */
+export function ownedProgress(course: Course, check: AccessCheck): ProgressDoc {
+  const { progress } = check
+  const lost = allMapPaws.filter(
+    ({ id }) => pawEvidence(progress, 'palm', id) && !canBrowsePaw(id, check),
+  )
+  if (lost.length === 0) return progress
+  const lessons = { ...progress.lessons }
+  for (const { id } of lost) delete lessons[pawStepId('palm', id)]
+  const cities = new Set<string>(lost.map(({ id }) => pawCityOf(id) ?? ''))
+  const units = { ...progress.units }
+  const drop = (id: string) => {
+    if (units[id] && !passedByTest(progress, id)) delete units[id]
+  }
+  for (const stage of course.stages) {
+    if (!cities.has(cityOfStage(course, stage))) continue
+    for (const unit of stage.units) drop(unit.id)
+    if (stage.exam) drop(stage.exam.id)
+  }
+  for (const city of PAW_MAP_CITIES) {
+    if (!cities.has(city)) continue
+    for (const exam of pawStageExamsOf(city)) drop(exam.id)
+    drop(pawCityExamId(city))
+  }
+  return { ...progress, lessons, units }
+}
+
+/** Unit atau ujian yang dikerjakan sendiri sampai lulus; yang dilewati lewat tes lain tidak punya nilai. */
+const passedByTest = (progress: ProgressDoc, id: string): boolean =>
+  progress.units[id]?.status === 'completed' && progress.units[id].testScore !== undefined
 
 interface Material {
   paws: string[]
@@ -154,6 +190,17 @@ const jftMaterial = (): Material => ({
   paws: N4_CITIES.flatMap((city) => ids(pawsOfCity(city))),
   owned: [],
 })
+
+/** Level JLPT yang seluruh materinya dipakai alamat ini: latihan soal, simulasi, dan ujian level. */
+function levelOf(root: string, first: string, second: string): string | null {
+  if (root === 'ujian-jlpt') return first.toUpperCase()
+  if (root !== 'ujian') return null
+  if (first.toLowerCase() === 'latsol') return second.toUpperCase()
+  const simulation = Object.entries(SIMULATIONS).find(
+    ([, { path }]) => path === first.toLowerCase(),
+  )
+  return simulation?.[0] ?? null
+}
 
 function materialOf(course: Course, pathname: string): Material {
   // Router mencocokkan alamat tanpa membedakan huruf besar dan sesudah %xx dibaca, jadi di sini juga.
@@ -184,9 +231,9 @@ function materialOf(course: Course, pathname: string): Material {
   if (root === 'ujian' && first.toLowerCase() === 'simulasi-jft') return jftMaterial()
   if (root === 'tiket') return { paws: ids(pawsOfCity(first).slice(0, 1)), owned: [] }
 
-  // Latihan soal mencampur seluruh materi satu level, jadi butuh semua Paw level itu. N5 tetap gratis.
-  if (root === 'ujian' && first.toLowerCase() === 'latsol') {
-    const level = second.toUpperCase()
+  // Latihan soal dan simulasi JLPT mencampur seluruh materi satu level, jadi butuh semua Paw level itu. N5 tetap gratis.
+  const level = levelOf(root, first, second)
+  if (level !== null) {
     if (level === 'N5') return none
     const cities = citiesOf(course).filter((city) => city.jlptLevel === level)
     return { paws: cities.flatMap(({ id }) => cityMaterial(id, []).paws), owned: [] }
@@ -221,7 +268,7 @@ export function canOpenPath(course: Course, pathname: string, check: AccessCheck
   const { paws, owned } = materialOf(course, pathname)
   return (
     paws.every((id) => canOpenPaw(id, check)) ||
-    owned.some((id) => check.progress.units[id]?.status === 'completed')
+    owned.some((id) => passedByTest(check.progress, id))
   )
 }
 
@@ -233,7 +280,11 @@ export function canOpenPath(course: Course, pathname: string, check: AccessCheck
  */
 export function capPlacement<
   T extends { startUnit: string; skippedUnitIds: string[]; arrivePath: string },
->(outcome: T, canBrowse: (pawId: string) => boolean): T & { openCity?: string } {
+>(
+  outcome: T,
+  canBrowse: (pawId: string) => boolean,
+  done: (pawId: string) => boolean,
+): T & { openCity?: string } {
   const blocked = outcome.skippedUnitIds.filter((id) => isPawId(id) && !canBrowse(id))
   const openCity = pawCityOf(outcome.startUnit)
   if (blocked.length === 0 || !openCity) return outcome
@@ -244,6 +295,6 @@ export function capPlacement<
     skippedUnitIds: outcome.skippedUnitIds.filter((id) => !blocked.includes(id)),
     openCity,
     // Paw contoh yang sudah pernah lulus tidak dimainkan ulang.
-    arrivePath: canBrowse(sample) ? '/belajar' : `/pelajaran/${sample}`,
+    arrivePath: done(sample) ? '/belajar' : `/pelajaran/${sample}`,
   }
 }

@@ -155,6 +155,8 @@ export function unlockedLetters(
     const loc = letterLocation(course, letter)
     if (!loc) return false
     if (!includeHidden && HIDDEN_CITIES.includes(loc.city)) return false
+    // Surat yang sudah pernah dibuka tetap bisa dibaca lagi.
+    if (progress.lessons[letterKey(letter.id)]?.openedAt !== undefined) return true
     const examId = loc.stage?.exam?.id
     if (examId !== undefined && progress.units[examId]?.status === 'completed') return true
     return isPawMapCity(loc.city) && pawStageDone(progress, loc.city, loc.pawStage)

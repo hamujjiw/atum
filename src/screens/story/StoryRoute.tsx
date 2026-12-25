@@ -20,7 +20,9 @@ import { isJapaneseChoice } from '@/domain/exerciseAudio'
 import { isWearable } from '@/domain/outfit'
 import { shuffle } from '@/domain/shuffle'
 import { unitDone } from '@/domain/pawMap'
+import type { ProgressDoc } from '@/domain/progressModel'
 import { storyKey, type StoryLine } from '@/domain/story'
+import { useOwnedProgress } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAdminPending } from '@/hooks/useAdminPending'
 import { useAppState } from '@/hooks/useAppState'
@@ -35,14 +37,20 @@ import { LoadFailed, Loading } from '../lesson/NotReady'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import styles from './Story.module.css'
 
+/** Terbuka sesudah unitnya selesai; cerita yang sudah pernah dibaca tetap terbuka. */
+const isStoryOpen = (progress: ProgressDoc, unitId: string) =>
+  unitDone(course, progress, unitId) || progress.lessons[storyKey(unitId)] !== undefined
+
 /** Cerita bergambar unit (tugas 22): panel bergambar, lalu 2-3 pertanyaan pemahaman. */
 export function StoryRoute() {
   const { unitId = '' } = useParams()
   const navigate = useNavigate()
-  const { progress } = useAppState()
+  const owned = useOwnedProgress()
   const admin = useAdmin()
   const story = storyOf(unitId)
-  const passed = unitDone(course, progress, unitId)
+  // Paket yang habis saat cerita dibaca baru berlaku di cerita berikutnya.
+  const [kept] = useState(() => (isStoryOpen(owned, unitId) ? unitId : null))
+  const passed = kept === unitId || isStoryOpen(owned, unitId)
   if (useAdminPending(Boolean(story) && !passed && !admin)) return <BootSplash overlay />
   if (!story || (!passed && !admin)) return <Navigate to="/belajar" replace />
   return (

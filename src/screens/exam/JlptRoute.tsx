@@ -13,6 +13,8 @@ import {
 } from '@/domain/examMode'
 import { isUpcomingLevel } from '@/domain/city'
 import { useGuestGate } from '@/hooks/useGuestGate'
+import { usePaidLock } from '@/hooks/useAccess'
+import { useAskLock } from '@/hooks/useAskLock'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
@@ -79,6 +81,9 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
   const admin = useAdmin()
   const content = useAsync(() => contentService.getSimulation(level), [level])
   const paws = simulationPawProgress(progress, level)
+  const path = `/ujian/${SIMULATIONS[level].path}`
+  const paid = !usePaidLock().canOpenPath(path)
+  useAskLock(level !== 'N5')
   const open = admin || paws.unlocked
   const [now] = useState(() => Date.now())
   const sim = simulationState(progress.units[SIMULATIONS[level].unit], now)
@@ -108,7 +113,7 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
             {t.exam.simMeta(minutes)}
           </span>
         )}
-        {!open ? (
+        {paid ? null : !open ? (
           <>
             <span
               className={hub.bar}
@@ -168,13 +173,24 @@ function SimulationPanel({ level }: { level: SimulationLevel }) {
         )}
       </section>
       <div className={hub.n5Foot}>
-        {open && (
-          <Button block onClick={() => go(`/ujian/${SIMULATIONS[level].path}`)}>
-            {sim.official ? t.exam.simStart : t.exam.practiceStart}
+        {paid ? (
+          <Button
+            block
+            aria-label={t.latsol.paidAction(t.exam.simTitle(level))}
+            icon={<Icon name="lock" size={18} />}
+            onClick={() => go(path)}
+          >
+            {t.exam.simStart}
           </Button>
+        ) : (
+          open && (
+            <Button block onClick={() => go(path)}>
+              {sim.official ? t.exam.simStart : t.exam.practiceStart}
+            </Button>
+          )
         )}
         <Button
-          variant={open ? 'ghost' : 'secondary'}
+          variant={paid || open ? 'ghost' : 'secondary'}
           block
           onClick={() =>
             go(level === 'N5' ? '/ujian/contoh' : `/ujian/contoh-${level.toLowerCase()}`)

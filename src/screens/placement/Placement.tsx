@@ -91,7 +91,7 @@ export function Placement() {
     !passed &&
     ((reach === 0 && cityIndex === startIndex) || outcome.skippedUnitIds.every(pawDone))
   // Materi yang butuh paket tidak ikut ditandai selesai, dan kotanya dimulai dari Paw contoh.
-  const applied = capPlacement(outcome, canBrowse)
+  const applied = capPlacement(outcome, canBrowse, pawDone)
   const startCode = applied.startUnit.slice('paw-'.length)
   const partial = !passed && reach > 0 && !applied.openCity
   const startCity = fallback?.name ?? city.name

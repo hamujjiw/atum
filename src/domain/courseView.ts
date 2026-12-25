@@ -1,4 +1,4 @@
-import { citiesOf, cityOfStage, ticketPassed } from './city'
+import { citiesOf, cityOfStage, cityPassedOver, ticketPassed } from './city'
 import type { CityMeta, Course, LessonMeta, StageMeta, UnitMeta } from './content'
 import { isPawMapCity, pawMapDone } from './pawMap'
 import type { ProgressDoc } from './progressModel'
@@ -104,6 +104,8 @@ export function buildCourseView(
   progress: ProgressDoc,
   kanaReady = false,
   openAll = false,
+  /** Paket aktif: kota yang dilompati lewat tes ikut terbuka. */
+  openPassedOver = false,
 ): CourseView {
   let previousCompleted = true
   // Unit yang sedang berjalan per kota; yang dipakai adalah kota terbuka paling jauh (lewat tiket atau tamat).
@@ -112,6 +114,7 @@ export function buildCourseView(
   const cityList = citiesOf(course)
   const firstStage = new Map(cityList.map((city) => [city.stages[0], city.id]))
   const prevCityOf = new Map(cityList.slice(1).map((city, index) => [city.id, cityList[index]!.id]))
+  const passedOver = (city: string) => openPassedOver && cityPassedOver(progress, city)
   let cityOpen = true
 
   const stages = course.stages.map((stage): StageView => {
@@ -122,6 +125,7 @@ export function buildCourseView(
       cityOpen =
         previousCompleted ||
         ticketPassed(progress, entering) ||
+        passedOver(entering) ||
         (prevCity !== undefined && isPawMapCity(prevCity) && pawMapDone(progress, prevCity))
       previousCompleted = cityOpen
     }
@@ -202,6 +206,7 @@ export function buildCourseView(
     const reached =
       index === 0 ||
       ticket ||
+      passedOver(city.id) ||
       (open && ((units[0]?.status ?? 'locked') !== 'locked' || prevPawDone))
     open = reached
     return {

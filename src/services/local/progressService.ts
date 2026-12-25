@@ -64,7 +64,7 @@ import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
 import { activeSrs } from '@/domain/taught'
 import type { AppState, NewItemCount, Outcome, ProgressService, UserDoc } from '../types'
-import { accessStore } from '../accessStore'
+import { accessStore, serverNow } from '../accessStore'
 import { eventSwitch } from '../eventSwitch'
 import { contentService, course, kanaTable } from './contentService'
 import { newUser } from './defaults'
@@ -230,7 +230,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     closetNow,
     awards,
     today,
-    dailyCapOf(accessFor(accessStore.get(), state.auth), now),
+    dailyCapOf(accessFor(accessStore.get(), state.auth), serverNow()),
   )
   const withKana = grantKanaMasterySet(given.closet, Boolean(badges['penakluk-kana']), now)
   const eventTasks: EventTaskId[] = [...(activity.eventTasks ?? [])]
