@@ -29,6 +29,21 @@ export function firstOpenPlacementIndex(isPawDone: (pawId: string) => boolean): 
   )
 }
 
+export type PlacementLevel = 'N5' | 'N4' | 'N3'
+
+/** Level yang masih bisa dites, masing-masing dengan indeks kota pertamanya yang belum tuntas. */
+export function openPlacementLevels(
+  isPawDone: (pawId: string) => boolean,
+): { level: PlacementLevel; cityIndex: number }[] {
+  const open: { level: PlacementLevel; cityIndex: number }[] = []
+  placementCities.forEach((city, cityIndex) => {
+    const level = city.level.slice(-2) as PlacementLevel
+    if (open.some((entry) => entry.level === level)) return
+    if (pawsOfCity(city.id).some((paw) => !isPawDone(paw.id))) open.push({ level, cityIndex })
+  })
+  return open
+}
+
 /** Salah sebanyak ini di satu kelompok Paw menghentikan Paw yang dibuka tes penempatan. */
 export const PLACEMENT_GROUP_MISTAKES = 2
 

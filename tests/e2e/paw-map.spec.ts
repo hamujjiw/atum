@@ -15,6 +15,7 @@ import {
 import {
   cityPlacementOutcome,
   firstOpenPlacementIndex,
+  openPlacementLevels,
   placementCities,
   placementReach,
 } from '../../src/domain/cityPlacement.ts'
@@ -624,6 +625,14 @@ test('tes penempatan: Paw terbuka sampai sebelum kelompok pertama yang banyak sa
   expect(firstOpenPlacementIndex(() => false)).toBe(0)
   expect(firstOpenPlacementIndex((id) => Number(id.slice(4)) <= 24)).toBe(1)
   expect(firstOpenPlacementIndex((id) => Number(id.slice(4)) <= 168)).toBe(-1)
+  // Pilihan level: tiap level mulai dari kota pertamanya yang belum tuntas, dan level yang tuntas tidak ditawarkan.
+  const levels = (done: (paw: number) => boolean) =>
+    openPlacementLevels((id) => done(Number(id.slice(4)))).map((e) => `${e.level}:${e.cityIndex}`)
+  expect(levels(() => false)).toEqual(['N5:0', 'N4:2', 'N3:4'])
+  expect(levels((paw) => paw <= 24)).toEqual(['N5:1', 'N4:2', 'N3:4'])
+  expect(levels((paw) => paw <= 72)).toEqual(['N4:3', 'N3:4'])
+  expect(levels((paw) => paw > 48 && paw <= 144)).toEqual(['N5:0', 'N3:6'])
+  expect(levels(() => true)).toEqual([])
 })
 
 test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () => {
