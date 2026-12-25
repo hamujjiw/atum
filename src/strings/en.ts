@@ -2906,6 +2906,7 @@ export const t: Strings = {
       inAppBody: 'Open atum in Safari or Chrome to add it to your home screen like an app.',
       action: 'Install now',
       guideAction: 'See how to install',
+      later: 'Not now',
     },
     tabs: {
       home: [
@@ -2967,9 +2968,5 @@ export const t: Strings = {
     streakShort: 'Days',
     previewAlt: (name: string) => `${name} share card preview`,
     fileTitle: 'atum progress',
-    introTitle: 'You can share now!',
-    introBody: 'Create a profile, streak, or costume card right inside atum.',
-    introAction: 'Try sharing',
-    introLater: 'Not now',
   },
 }

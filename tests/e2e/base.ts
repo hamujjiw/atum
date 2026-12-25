@@ -9,30 +9,22 @@ export * from '@playwright/test'
  */
 export const test = base.extend<{
   defaultLang: 'id' | 'en' | null
-  shareIntroSeen: boolean
 }>({
   defaultLang: ['id', { option: true }],
-  shareIntroSeen: [true, { option: true }],
-  context: async ({ context, defaultLang, shareIntroSeen }, provide) => {
-    if (defaultLang || shareIntroSeen) {
-      await context.addInitScript(
-        ({ lang, introSeen }) => {
-          if (lang) {
-            ;(window as unknown as { __atumDefaultLang?: string }).__atumDefaultLang = lang
+  context: async ({ context, defaultLang }, provide) => {
+    if (defaultLang) {
+      await context.addInitScript((lang) => {
+        if (lang) {
+          ;(window as unknown as { __atumDefaultLang?: string }).__atumDefaultLang = lang
+        }
+        try {
+          if (lang && localStorage.getItem('atum:lang') === null) {
+            localStorage.setItem('atum:lang', lang)
           }
-          try {
-            if (lang && localStorage.getItem('atum:lang') === null) {
-              localStorage.setItem('atum:lang', lang)
-            }
-            if (introSeen && localStorage.getItem('atum:prefs') === null) {
-              localStorage.setItem('atum:prefs', JSON.stringify({ shareIntroSeen: true }))
-            }
-          } catch {
-            // Penyimpanan diblokir: tidak ada yang bisa dipasang.
-          }
-        },
-        { lang: defaultLang, introSeen: shareIntroSeen },
-      )
+        } catch {
+          // Penyimpanan diblokir: tidak ada yang bisa dipasang.
+        }
+      }, defaultLang)
     }
     await provide(context)
   },

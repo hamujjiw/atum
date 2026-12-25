@@ -123,10 +123,7 @@ async function open(
   await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
   await toMap(page)
   await page.evaluate((locale) => {
-    localStorage.setItem(
-      'atum:prefs',
-      JSON.stringify({ shareIntroSeen: true, toursSeen: 'home,rank,words' }),
-    )
+    localStorage.setItem('atum:prefs', JSON.stringify({ toursSeen: 'home,rank,words' }))
     localStorage.setItem('atum:lang', locale)
   }, lang)
   await page.goto('/peringkat')

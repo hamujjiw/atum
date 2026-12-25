@@ -68,9 +68,6 @@ async function newContext(
   })
   await context.addInitScript(() => {
     if (localStorage.getItem('atum:lang') === null) localStorage.setItem('atum:lang', 'id')
-    // Pengumuman Bagikan menutupi tombol; punya tes sendiri di share-progress.spec.ts.
-    if (localStorage.getItem('atum:prefs') === null)
-      localStorage.setItem('atum:prefs', JSON.stringify({ shareIntroSeen: true }))
   })
   return context
 }
@@ -275,7 +272,7 @@ test('sinkron: preset demo admin tidak terkirim, tidak tertimpa, dan progres aku
   await hp.context.close()
 })
 
-test('hemat permintaan: polling tutup dan target dukungan ditanya sekali sehari, bukan tiap aplikasi dibuka', async ({
+test('hemat permintaan: polling lama tidak ditanya lagi dan target dukungan sekali sehari', async ({
   browser,
 }) => {
   const { context, page, server } = await device(browser, HP)
@@ -283,14 +280,13 @@ test('hemat permintaan: polling tutup dan target dukungan ditanya sekali sehari,
   const profile = server.tables.profiles.get(RINA.id) as Row
   profile.stats = { ...profile.stats, lessonsCompleted: 3 }
   const asked = { poll: 0, target: 0 }
-  let open = false
   await page.route('**/rest/v1/rpc/poll_pending', (route) => {
     if (route.request().method() === 'POST') asked.poll += 1
     return route.fulfill({
       status: 200,
       headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' },
       contentType: 'application/json',
-      body: JSON.stringify(open),
+      body: 'false',
     })
   })
   await page.route('**/rest/v1/support_milestone_public*', (route) => {
@@ -310,7 +306,6 @@ test('hemat permintaan: polling tutup dan target dukungan ditanya sekali sehari,
     })
   })
   await signIn(page)
-  await expect.poll(() => asked.poll).toBe(1)
   for (let i = 0; i < 3; i += 1) {
     await page.goto('/profil')
     await expect.poll(() => asked.target).toBe(1)
@@ -319,12 +314,6 @@ test('hemat permintaan: polling tutup dan target dukungan ditanya sekali sehari,
     await toMap(page)
     await page.waitForTimeout(800)
   }
-  expect(asked).toEqual({ poll: 1, target: 1 })
-
-  // Besoknya ditanya lagi, jadi polling yang dibuka kembali tetap sampai.
-  open = true
-  await page.clock.setFixedTime(new Date(Date.now() + 86_400_000))
-  await page.goto('/belajar')
-  await expect.poll(() => asked.poll).toBe(2)
+  expect(asked).toEqual({ poll: 0, target: 1 })
   await context.close()
 })

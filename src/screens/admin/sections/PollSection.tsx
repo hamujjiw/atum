@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { POLL_LEVELS, POLL_SLUG } from '@/domain/poll'
 import {
   adminDashboardService,
@@ -87,80 +86,6 @@ function optionRows(data: PollData, question: Question, labels: Record<string, s
   })
 }
 
-/** Tanggal WIB (YYYY-MM-DD) dari waktu ISO. */
-const wibDate = (iso: string | null, shiftDays = 0) =>
-  iso
-    ? new Date(new Date(iso).getTime() + 7 * 3600_000 + shiftDays * 86_400_000)
-        .toISOString()
-        .slice(0, 10)
-    : ''
-/** Awal hari WIB dari tanggal, digeser beberapa hari. */
-const wibStart = (date: string, shiftDays = 0) =>
-  new Date(new Date(`${date}T00:00:00+07:00`).getTime() + shiftDays * 86_400_000).toISOString()
-
-function WindowForm({ data, onSaved }: { data: PollData; onSaved: () => void }) {
-  const [start, setStart] = useState(wibDate(data.startsAt))
-  // Tanggal akhir inklusif: tersimpan sebagai awal hari sesudahnya.
-  const [end, setEnd] = useState(wibDate(data.endsAt, -1))
-  const [status, setStatus] = useState<'idle' | 'saving' | 'failed'>('idle')
-  const save = async (startsAt: string | null, endsAt: string | null) => {
-    setStatus('saving')
-    try {
-      await adminDashboardService.setPollWindow(POLL_SLUG, startsAt, endsAt)
-      setStatus('idle')
-      onSaved()
-    } catch {
-      setStatus('failed')
-    }
-  }
-  return (
-    <form
-      className={form.form}
-      onSubmit={(event) => {
-        event.preventDefault()
-        if (start && end && end >= start) void save(wibStart(start), wibStart(end, 1))
-      }}
-    >
-      <div className={form.pair}>
-        <label className={form.field}>
-          <span>Mulai (WIB)</span>
-          <input
-            type="date"
-            value={start}
-            onChange={(event) => {
-              const value = event.target.value
-              setStart(value)
-              if (value && !end) setEnd(wibDate(wibStart(value, 13)))
-            }}
-          />
-        </label>
-        <label className={form.field}>
-          <span>Selesai (WIB, ikut dihitung)</span>
-          <input type="date" value={end} onChange={(event) => setEnd(event.target.value)} />
-        </label>
-      </div>
-      <div className={form.actions}>
-        <button
-          type="submit"
-          className={form.primary}
-          disabled={status === 'saving' || !start || !end || end < start}
-        >
-          Simpan jadwal
-        </button>
-        <button
-          type="button"
-          className={form.secondary}
-          disabled={status === 'saving'}
-          onClick={() => void save(null, null)}
-        >
-          Tutup polling
-        </button>
-      </div>
-      {status === 'failed' && <p role="alert">Gagal menyimpan jadwal.</p>}
-    </form>
-  )
-}
-
 export function PollSection() {
   const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(
     `poll:${POLL_SLUG}`,
@@ -217,9 +142,12 @@ export function PollSection() {
             },
           ]}
         />
-        <section className={form.panel} aria-label="Jadwal polling">
-          <h2 className={form.heading}>Jadwal</h2>
-          <WindowForm key={`${data.startsAt}:${data.endsAt}`} data={data} onSaved={reload} />
+        <section className={form.panel} aria-label="Status polling">
+          <h2 className={form.heading}>Polling ini sudah selesai</h2>
+          <p className={form.note}>
+            Layarnya sudah dilepas dari aplikasi, hasilnya tetap di sini. Polling baru dibuat di
+            halaman Pengumuman.
+          </p>
         </section>
       </div>
       {QUESTIONS.map((question) => (
