@@ -67,6 +67,15 @@ export const glyphs = {
       {line('M12 7.6V12l3 2')}
     </>
   ),
+  // Lonceng bertelinga kucing: hanya untuk pengingat belajar.
+  bell: (
+    <>
+      {fill('M9 18.6h6a3 3 0 0 1-6 0z', true)}
+      {siluet(
+        'M6.4 2.8l3.2 2.6h4.8l3.2-2.6v8.4c0 2.4.9 3.8 2.6 5.2v.8H3.8v-.8c1.7-1.4 2.6-2.8 2.6-5.2z',
+      )}
+    </>
+  ),
   spinner: (
     <>
       {line('M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z', true)}

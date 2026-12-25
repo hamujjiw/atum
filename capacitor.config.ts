@@ -32,6 +32,12 @@ const config: CapacitorConfig = {
       insetsHandling: 'native',
       style: 'LIGHT',
     },
+    LocalNotifications: {
+      smallIcon: 'ic_stat_atum',
+      iconColor: '#3A5BC7',
+      // iOS: tidak menyela selagi aplikasinya sedang dibuka.
+      presentationOptions: [],
+    },
     SocialLogin: {
       providers: {
         google: true,

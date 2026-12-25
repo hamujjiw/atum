@@ -8,6 +8,7 @@ import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
 import { useSplashDone } from '@/hooks/useSplashDone'
 import { prefService } from '@/services'
+import { reminderService } from '@/services/reminderService'
 import { t } from '@/strings'
 
 const ShareProgressSheet = lazy(() =>
@@ -48,8 +49,13 @@ function ShareIntroInvitation() {
 
   useQuietPrompt(
     !open && !sheetOpen,
-    // Jangan menyusul ajakan pasang di hari yang sama.
-    () => !prefService.get('shareIntroSeen') && prefService.get('installIntroDay') !== localDate(),
+    // Jangan menyusul ajakan pasang di hari yang sama; di aplikasi toko ajakan pengingat selalu lebih dulu.
+    () =>
+      !prefService.get('shareIntroSeen') &&
+      prefService.get('installIntroDay') !== localDate() &&
+      (!reminderService.available ||
+        prefService.get('reminderOn') ||
+        !['', localDate()].includes(prefService.get('reminderAskedDay'))),
     () => setOpen(true),
     [],
   )

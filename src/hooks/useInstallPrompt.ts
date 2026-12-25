@@ -21,6 +21,8 @@ function emit() {
 }
 
 function isStandalone(): boolean {
+  // Di aplikasi toko tidak ada yang perlu dipasang lagi.
+  if (import.meta.env.MODE === 'mobile') return true
   if (typeof window === 'undefined') return false
   const nav = navigator as Navigator & { standalone?: boolean }
   return nav.standalone === true || window.matchMedia('(display-mode: standalone)').matches

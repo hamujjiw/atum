@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented, Switch } from '@/components/app/Segmented'
@@ -34,11 +34,14 @@ import {
   progressService,
   type Locale,
 } from '@/services'
+import { reminderService } from '@/services/reminderService'
 import type { ThemeMode } from '@/services/types'
 import { t } from '@/strings'
 import { AdminRetention } from './AdminRetention'
 import { ChangeEmailSheet } from './ChangeEmailSheet'
 import styles from './Settings.module.css'
+
+const ReminderRows = import.meta.env.MODE === 'mobile' ? lazy(() => import('./ReminderRows')) : null
 
 const THEME_OPTIONS: ThemeMode[] = ['system', 'light', 'dark']
 
@@ -177,6 +180,11 @@ export function Settings() {
               onChange={(value) => void progressService.setDailyGoal(value)}
             />
           </div>
+          {ReminderRows && reminderService.available && (
+            <Suspense fallback={null}>
+              <ReminderRows />
+            </Suspense>
+          )}
           {reason && (
             <div className={cx(page.row, page.stack)}>
               <span className={page.grow}>{t.focus.settingTitle}</span>

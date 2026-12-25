@@ -4,6 +4,7 @@ import { SplashScreen } from '@capacitor/splash-screen'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { handleAndroidBack } from '@/lib/nativeBack'
 import { nativePlatform } from '../platform'
+import { reminderService } from '../reminderService'
 
 const DARK_MEDIA = '(prefers-color-scheme: dark)'
 const FALLBACK_LIGHT_BG = '#FAF7F0'
@@ -117,6 +118,8 @@ export async function initNativeShell(): Promise<void> {
   void App.getLaunchUrl()
     .then((launch) => routeFromUrl(launch?.url))
     .catch(() => {})
+
+  reminderService.start()
 
   void SplashScreen.hide({ fadeOutDuration: 200 }).catch(() => {})
 }

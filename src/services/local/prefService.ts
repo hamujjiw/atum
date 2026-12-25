@@ -1,3 +1,5 @@
+import { parseReminderTime, REMINDER_DEFAULT_TIME } from '@/domain/reminder'
+
 /** Pilihan tampilan yang hanya berlaku di perangkat ini (tidak ikut akun), misalnya segmen tab Ulangan. */
 export interface DevicePrefs {
   reviewSegment: 'ulangan' | 'pola' | 'ujian'
@@ -9,6 +11,12 @@ export interface DevicePrefs {
   toursSeen: string
   /** Tanggal ajakan pasang ke layar utama tampil di perangkat ini; kosong berarti belum pernah. */
   installIntroDay: string
+  /** Aplikasi toko: pengingat belajar menyala di perangkat ini. */
+  reminderOn: boolean
+  /** Jam pengingat belajar, `HH:MM` waktu setempat. */
+  reminderTime: string
+  /** Tanggal ajakan menyalakan pengingat tampil di perangkat ini; kosong berarti belum pernah. */
+  reminderAskedDay: string
 }
 
 const KEY = 'atum:prefs'
@@ -19,13 +27,19 @@ const DEFAULTS: DevicePrefs = {
   shareIntroSeen: false,
   toursSeen: '',
   installIntroDay: '',
+  reminderOn: false,
+  reminderTime: REMINDER_DEFAULT_TIME,
+  reminderAskedDay: '',
 }
 
 const REVIEW_SEGMENTS = new Set<DevicePrefs['reviewSegment']>(['ulangan', 'pola', 'ujian'])
 
 function validPref<K extends keyof DevicePrefs>(key: K, value: unknown): value is DevicePrefs[K] {
-  if (key === 'adminAllLearned' || key === 'shareIntroSeen') return typeof value === 'boolean'
-  if (key === 'toursSeen' || key === 'installIntroDay') return typeof value === 'string'
+  if (key === 'adminAllLearned' || key === 'shareIntroSeen' || key === 'reminderOn')
+    return typeof value === 'boolean'
+  if (key === 'toursSeen' || key === 'installIntroDay' || key === 'reminderAskedDay')
+    return typeof value === 'string'
+  if (key === 'reminderTime') return parseReminderTime(value) !== null
   if (key === 'reviewSegment')
     return typeof value === 'string' && REVIEW_SEGMENTS.has(value as DevicePrefs['reviewSegment'])
   return false

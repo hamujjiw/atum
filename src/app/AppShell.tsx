@@ -15,6 +15,8 @@ import { localeService } from '@/services'
 import { homeTitle, pageTitles } from '@/strings/pageMeta'
 import styles from './AppShell.module.css'
 
+const ReminderPrompt =
+  import.meta.env.MODE === 'mobile' ? lazy(() => import('@/components/app/ReminderPrompt')) : null
 const PollGate = lazy(() => import('@/components/app/PollGate'))
 const AnnouncementPrompt = lazy(() => import('@/components/app/AnnouncementPrompt'))
 
@@ -72,6 +74,11 @@ export function AppShell() {
           <AnnouncementSlot />
           <FeedbackAsk />
           <InstallIntroPrompt />
+          {ReminderPrompt && (
+            <Suspense fallback={null}>
+              <ReminderPrompt />
+            </Suspense>
+          )}
           <ShareIntroPrompt />
         </>
       )}
