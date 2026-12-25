@@ -5,7 +5,7 @@ import { cx } from '@/lib/cx'
 import { announcementTexts } from '@/strings/announcement'
 import styles from './DatePollModal.module.css'
 import { NoteField } from './NoteField'
-import { PlanPerks } from './PlanCards'
+import { PlanPerks, SlotTag } from './PlanCards'
 import { SlideModal } from './SlideModal'
 
 const PLAN_ICONS = ['maneki', 'plan', 'unlock'] as const satisfies readonly IconName[]
@@ -53,6 +53,7 @@ export function DatePollModal({
     pick: () => void,
     [name, note]: readonly string[],
     count?: number,
+    slots?: string,
   ) => (
     <button
       key={name}
@@ -74,7 +75,14 @@ export function DatePollModal({
         <Icon name={picked ? 'check' : icon} size={20} />
       </span>
       <span className={styles.name}>
-        {name}
+        {slots ? (
+          <span className={styles.limited}>
+            {name}
+            <SlotTag>{slots}</SlotTag>
+          </span>
+        ) : (
+          name
+        )}
         {note && <small>{note}</small>}
       </span>
       {count !== undefined && <span className={styles.count}>{count.toLocaleString(locale)}</span>}
@@ -157,7 +165,16 @@ export function DatePollModal({
                 aria-label={p.plan.title}
               >
                 {p.plan.options.map((entry, index) =>
-                  option(plan === index, PLAN_ICONS[index]!, () => setPlan(index), entry),
+                  option(
+                    plan === index,
+                    PLAN_ICONS[index]!,
+                    () => setPlan(index),
+                    entry,
+                    undefined,
+                    PLAN_ICONS[index] === 'maneki'
+                      ? announcementTexts[locale].plan.maneki.slots
+                      : undefined,
+                  ),
                 )}
               </div>
             </>

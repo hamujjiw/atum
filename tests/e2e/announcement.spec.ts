@@ -413,6 +413,9 @@ test.describe('popup pengumuman', () => {
           if (index === 2) {
             if (size.width === 360)
               await expect(popup(page).getByRole('button', { name: p.next })).toBeDisabled()
+            await expect(popup(page).getByRole('radio', { name: /Maneki/ })).toContainText(
+              /(Cuma|Only) \d+ slot/,
+            )
             await popup(page).getByRole('radio', { name: 'Atum Pass' }).click()
             await expect(popup(page)).not.toContainText('97')
           }
