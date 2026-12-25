@@ -59,7 +59,7 @@ Paw yang dilompati lewat tes tidak sama dengan Paw yang dipelajari; bedanya mene
 
 ### Lompat tahap
 
-`src/domain/stageSkip.ts`, `StageSkipRoute`: spanduk tahap yang masih terkunci punya tombol "Lompat ke Tahap N" dengan lembar konfirmasi (`SkipStageSheet`), lalu tes di `/lompat-tahap/:tahap` berisi materi semua tahap yang dilewati (sekitar 30 soal, dipilih ulang tiap percobaan). Lulus 80% (`completeStageSkip`): semua Paw dan ujian tahap yang dilewati ditandai selesai, lencananya diberikan, butirnya masuk ulangan di level 3, koban ujian tahap diberikan sekali, dan pengguna mulai di Paw pertama tahap tujuan. Gagal: tidak ada yang berubah selain jawaban di SRS.
+`src/domain/stageSkip.ts`, `StageSkipRoute`: judul tahap yang masih terkunci punya tombol "Lompat ke sini" dengan lembar konfirmasi (`SkipStageSheet`), lalu tes di `/lompat-tahap/:tahap` berisi materi semua tahap yang dilewati (sekitar 30 soal, dipilih ulang tiap percobaan). Lulus 80% (`completeStageSkip`): semua Paw dan ujian tahap yang dilewati ditandai selesai, lencananya diberikan, butirnya masuk ulangan di level 3, koban ujian tahap diberikan sekali, dan pengguna mulai di Paw pertama tahap tujuan. Gagal: tidak ada yang berubah selain jawaban di SRS.
 
 ### Bantuan romaji
 
@@ -499,12 +499,12 @@ Kartu **Pola baru** menampilkan pola besar di tengah, satu arti ringkas dari but
 
 ### Peta jejak
 
-Peta berjalan per Paw (`PawMap.tsx`). Tiap tahap diawali banner tahap (hanya "Tahap N", judulnya, dan tombol Lompat), lalu dua Paw. Satu Paw berisi empat jari (kiri ke kanan: jari 1 sampai 3 materi, jari 4 praktik) dan telapak untuk tes Paw. Paw yang aktif berlabel topiknya. Kartu Paw (`UnitBar`) menempel di bawah bar atas, berisi nomor tahap dan Paw, judul, kemampuan yang dituju, dan tombol panduan; isinya mengikuti Paw yang sedang lewat.
+Peta berjalan per Paw (`PawMap.tsx`). Tiap tahap diawali judul tahap (hanya "Tahap N", judulnya, dan tombol Lompat), lalu dua Paw. Satu Paw berisi empat jari (kiri ke kanan: jari 1 sampai 3 materi, jari 4 praktik) dan telapak untuk tes Paw. Paw yang aktif berlabel topiknya. Kartu Paw (`UnitBar`) menempel di bawah bar atas, berisi nomor tahap dan Paw, judul, kemampuan yang dituju, dan tombol panduan; isinya mengikuti Paw yang sedang lewat.
 
 - **Guliran:** saat dibuka, jari aktif ditaruh di tengah kalau tidak terlihat, dihitung sebelum peta tampil. Posisi yang digulir pengguna dipulihkan saat kembali ke tab Belajar, dan dilupakan saat pelajaran dimulai (`mapScrollPlan` di `mapLayout.ts`). Tombol panah di pojok muncul kalau jari aktif keluar layar.
 - **Satu tujuan berjalan:** hanya satu jari atau telapak yang bertanda berjalan di seluruh peta (`[data-current]`), juga untuk admin yang semua Pawnya terbuka.
 - **Ketukan:** satu ketukan selalu membuka kartu pelajaran (`LessonPopover`), berwarna tahap dengan satu atau dua contoh kata dan tombol mulai putih. Ketukan di luar kartu menutupnya, dan mengetuk jari lain langsung membuka pelajarannya. Kartu yang terbuka digulir halus sampai tombol Mulai terlihat.
-- **Papan judul tahap** masih memakai bentuk sekarang. Rancangan bentuk baru ditahan pemilik (25 Desember 2026).
+- **Judul tahap** (pilihan pemilik dari tiga pratinjau, 26 Desember 2026): judul berdiri di antara dua landmark kota itu (`CitySkyline`, gambar yang sama dengan papan kota) di atas garis tanah berwarna tahap, tanpa papan. Judul boleh dua baris dan tidak pernah menyentuh landmark; judul di atas 22 huruf memakai ukuran di bawahnya. Papan warna lama dibuang karena menyatu dengan kartu Paw yang menempel di atas saat digulir.
 
 ### Beranda
 

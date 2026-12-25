@@ -25,6 +25,7 @@ Satu halaman untuk bentuk tampilan yang berlaku sekarang. Layar baru memakai ben
 | Paket | `MedallionCat` dan `PlanCards`: medalion matte, biru untuk sorotan, emas untuk Maneki |
 | Pengguna baru | `FlowHero` dan `FlowProgress`: pemandangan musim, satu pertanyaan, lalu pilihan |
 | Rak buku | `BooksLayout`: satu kolom, satu kartu per tahap, sampul dua per baris |
+| Judul tahap di peta | Judul di antara dua landmark kota (`CitySkyline`) di atas garis berwarna tahap, tanpa papan |
 | Latar pemandangan | `SeasonalBackdrop` empat musim, tanpa semak, Gunung Fuji, pagoda, atau torii |
 | Ikon | `Icon` (Siluet Atum, dua lapis satu warna). Satu ikon satu makna |
 
@@ -43,5 +44,3 @@ Titik tengah, teks terpotong titik tiga, teks bertumpuk, popup bertumpuk, gradas
 1. Tunjukkan pratinjau lengkap ke pemilik: semua layarnya, HP dan desktop, bahasa Indonesia dan Inggris.
 2. Sesudah disetujui, bangun dari bentuk di atas.
 3. Bentuk baru yang disetujui ditambahkan ke halaman ini di hari yang sama.
-
-Papan judul tahap di peta masih memakai bentuk lama; rancangan barunya ditahan pemilik.

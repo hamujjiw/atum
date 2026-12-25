@@ -876,8 +876,8 @@ test('lompat tahap: tes peta Paw memuat bank ujian Paw tahap yang dilewati', asy
   const loaded: string[] = []
   page.on('request', (request) => loaded.push(request.url()))
   await applyPreset(page, /^Pelajar aktif/)
-  await expect(button(page, 'Lompat ke Tahap 1')).toHaveCount(0)
-  await button(page, 'Lompat ke Tahap 3').click()
+  await expect(button(page, 'Lompat ke sini, Tahap 1')).toHaveCount(0)
+  await button(page, 'Lompat ke sini, Tahap 3').click()
   await expect(page.getByText('Kerjakan tes berisi materi Tahap 1 sampai 2.')).toBeVisible()
   await button(page, 'Mulai tes').click()
   await expect(page).toHaveURL(/\/lompat-tahap\/2003/)

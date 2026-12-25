@@ -27,7 +27,7 @@ Halaman ini tidak memuat harga yang belum diumumkan, hitungan uang, atau data pe
 
 ## Ditahan pemilik
 
-Papan judul tahap di peta, kostum Juni sampai November, singgasana Maneki, bahasa Mandarin, dan widget. Jangan dilanjutkan tanpa diminta.
+Kostum Juni sampai November, singgasana Maneki, bahasa Mandarin, dan widget. Jangan dilanjutkan tanpa diminta.
 
 ## Aturan keras
 

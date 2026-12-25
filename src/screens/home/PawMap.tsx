@@ -19,6 +19,7 @@ import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
+import { CitySkyline } from './CityBoard'
 import { toePosition } from './mapLayout'
 import styles from './PawMap.module.css'
 import { cssRect, pageZoom, viewportHeight } from '@/lib/zoom'
@@ -322,8 +323,13 @@ function UnitBar({
 function StageHeading({ stage, onSkip }: { stage: StageView; onSkip: (stage: StageView) => void }) {
   return (
     <div className={styles.stageHeading} data-stage-heading>
-      <span className={styles.stageChip}>{t.home.stageBanner(stageNumber(stage.meta))}</span>
-      <span className={styles.stageTitle}>{stage.meta.title}</span>
+      <span className={styles.stageScene}>
+        <CitySkyline city={stage.city} />
+        <span className={styles.stageLabel}>{t.home.stageBanner(stageNumber(stage.meta))}</span>
+        <span className={styles.stageTitle} data-long={stage.meta.title.length > 22 || undefined}>
+          {stage.meta.title}
+        </span>
+      </span>
       {canSkipTo(stage) && (
         <button
           type="button"
