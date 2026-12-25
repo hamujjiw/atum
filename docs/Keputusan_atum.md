@@ -168,7 +168,9 @@ N5 gratis. N4 dan N3 ikut kunci paket.
 
 Pola yang hanya berlabel N2 atau N1 (34 dari 144, kelas F) sudah dikeluarkan dari Latihan soal N3 pada 12 Desember 2026. Di Paw ia masih diajarkan sebagai jembatan ke N2.
 
-**〜たり〜たりする akan ditambahkan** (keputusan pemilik 26 Desember 2026), karena belum diajarkan di Paw mana pun. Tempatnya Paw 41: bentuk た diajarkan di situ dan polanya baru satu, jadi tidak perlu Paw baru atau geser nomor. Yang sudah lewat Paw 41 harus tetap mendapat jalan untuk mempelajarinya. Dikerjakan sesudah kunci paket, dengan contoh kalimat yang ditunjukkan dulu.
+**〜たり〜たりする diajarkan di Paw 41** (keputusan pemilik 26 Desember 2026), jari tengah, bersama bentuk た: enam kata bentuk たり, satu kartu pola, dan soalnya di sesi, telapak, serta ulasan. Tidak ada Paw baru atau nomor yang bergeser. Paw 45 ikut mengulangnya, begitu juga Latihan soal N5, tab Kata, halaman Dengar, dan Buku Paw 41 (spesifikasi `tools/content-generator/n5/tari41.py`).
+
+**Pola susulan:** pola yang ditambahkan ke Paw yang sudah tayang didaftarkan bersama kata barunya di `src/domain/pawAdded.ts`. Yang sudah melewati langkahnya melihat kartu "Pola baru" di Ulangan > Pola, yang membuka sesi pertama yang masih berisi kata belum dikenal dan hilang sesudah semuanya dipelajari. Katanya tidak masuk Ulangan sebelum dikenalkan. Yang sedang di tengah jari mendapat kartu kata dan kartu polanya di sesi berikutnya (`src/domain/pawMissed.ts`). Tidak ada progres yang dibuka lagi atau diulang paksa.
 
 ### Soal isian dari tabel kurasi
 

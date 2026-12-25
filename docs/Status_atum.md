@@ -47,7 +47,6 @@ Papan judul tahap di peta, kostum Juni sampai November, singgasana Maneki, bahas
 
 ## Sudah diputuskan, belum dikerjakan
 
-- 〜たり〜たりする ditambahkan ke Paw 41, sesudah kunci paket selesai.
 - Semua kostum event setara epic. Februari di kode disamakan bersama event Maret sampai Mei, sebelum 1 Februari.
 
 ## Menunggu pendapat pemilik

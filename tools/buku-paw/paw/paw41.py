@@ -7,6 +7,7 @@ BOOK = Book(
         'mengubah kata kerja ke bentuk た dengan aturan yang sejajar dengan bentuk て',
         'menceritakan pengalaman ("pernah ...") memakai Vたことがあります',
         'menyebut frekuensi pengalaman dengan いちど dan なんかいも',
+        'menyebut beberapa kegiatan sebagai contoh memakai Vたり、Vたりします',
         'membaca dan menulis kanji 空',
     ],
     warmup=[
@@ -18,6 +19,7 @@ BOOK = Book(
         ('Wisata dan budaya Jepang', ['kimono', 'mt-fuji', 'onsen', 'festival', 'fireworks', 'temple', 'castle', 'peace-park']),
         ('Pengalaman dan frekuensi', ['experience', 'once-t', 'many-times']),
         ('Bentuk た kata kerja', ['go-ta', 'wear-ta', 'eat-ta', 'see-ta', 'climb-ta', 'enter-ta', 'make-ta', 'read-ta']),
+        ('Bentuk たり kata kerja', ['read-tari', 'see-tari', 'climb-tari', 'enter-tari', 'eat-tari', 'wear-tari']),
     ],
     trace=['go-ta', 'experience', 'onsen'],
     spell=['kimono', 'festival', 'fireworks', 'peace-park'],
@@ -40,13 +42,34 @@ BOOK = Book(
             tips=[
                 'Pakai Vたことがあります untuk pengalaman hidup secara umum, bukan kejadian rutin seperti "kemarin makan nasi".',
                 'Jangan memakai ました di depan ことがあります: bukan ✗{行きましたことがあります}, melainkan 行ったことがあります.',
-                'Dalam tulisan Jepang modern, こと pada pola ことがあります lazim ditulis dalam hiragana.',
             ],
             exercise=[
                 fill('みやじまへ行ったことがあります', '行った', hint='pergi (bentuk た)'),
                 fill('おんせんに入ったことがあります', 'ことがあります', hint='pernah'),
                 order('ふじさんに登ったことがありますか', ['ふじさんに', '登った', 'ことが', 'ありますか']),
                 write('Tulis: "Saya pernah membuat okonomiyaki."', 'おこのみやきを作ったことがあります'),
+            ],
+        ),
+        Pattern(
+            'tari-tari',
+            'Vたり、Vたりします: menyebut beberapa kegiatan sebagai contoh',
+            'V bentuk た + り、V bentuk た + り + します',
+            examples=[
+                '日曜日は本を読んだり、映画を見たりします',
+                '旅行で山に登ったり、おんせんに入ったりしました',
+            ],
+            body='Tambahkan *り* di belakang bentuk た: 読んだ → *読んだり*, 見た → *見たり*. Pola ini menyebut dua atau '
+                 'lebih kegiatan sebagai contoh, jadi masih ada kegiatan lain yang tidak disebut. Kalimatnya selalu ditutup '
+                 'dengan *します*, atau *しました* untuk kejadian yang sudah lewat.',
+            tips=[
+                'Kegiatan terakhir juga memakai たり, lalu ditutup します: bukan ✗{本を読んだり、映画を見ます}, melainkan '
+                '本を読んだり、映画を見たりします.',
+            ],
+            exercise=[
+                fill('日曜日は本を読んだり、映画を見たりします', '読んだり', hint='membaca dan lain-lain'),
+                fill('旅行で山に登ったり、おんせんに入ったりしました', 'しました', hint='penutup, lampau'),
+                order('休みはサッカーを見たり、本を読んだりします', ['休みは', 'サッカーを', '見たり、', '本を', '読んだり', 'します']),
+                write('Tulis: "Di festival saya melihat kembang api, makan okonomiyaki, dan lain-lain."', 'お祭りで花火を見たり、おこのみやきを食べたりしました'),
             ],
         ),
     ],
@@ -83,8 +106,8 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('このまんがを読んだことがあります'),
         read('着物を着たことがあります'),
+        read('日曜日は本を読んだり、映画を見たりします'),
         write('Tulis: "Saya pernah membuat okonomiyaki."', 'おこのみやきを作ったことがあります'),
         kanji_write(('そら', '空')),
     ],
@@ -92,7 +115,8 @@ BOOK = Book(
         'mengubah kata kerja ke bentuk た dari bentuk て',
         'bertanya dan menceritakan pengalaman memakai Vたことがあります',
         'menyebut frekuensi pengalaman dengan いちど dan なんかいも',
+        'menyebut beberapa kegiatan sebagai contoh memakai Vたり、Vたりします',
         'membaca dan menulis kanji 空',
     ],
-    minutes=35,
+    minutes=45,
 )

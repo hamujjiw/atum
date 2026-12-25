@@ -8,6 +8,7 @@ import { HintText } from '@/components/exercises/HintText'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import {
   isPatternLearned,
+  addedPatternSession,
   loadPatternDetail,
   pawPatternCount,
   pawPatternSections,
@@ -36,7 +37,7 @@ const uses = patternUses as Record<string, { id: string; en: string } | undefine
  */
 export function PatternBoard() {
   const navigate = useNavigate()
-  const { user, progress } = useAppState()
+  const { user, progress, srs } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
   const admin = useAdmin()
   const { canBrowse } = usePaidLock()
@@ -75,6 +76,19 @@ export function PatternBoard() {
     [activeCity, progress, allLearned],
   )
 
+  const added = useMemo(
+    () =>
+      allLearned
+        ? []
+        : pawPatternSections
+            .flatMap((section) => section.patterns)
+            .flatMap((entry) => {
+              const session = addedPatternSession(progress, srs, entry)
+              return session === null ? [] : [{ entry, session }]
+            }),
+    [allLearned, progress, srs],
+  )
+
   useEffect(() => {
     if (!open) return
     let alive = true
@@ -111,6 +125,7 @@ export function PatternBoard() {
             ? t.paw01.title
             : (section.title?.[locale] ?? `Paw ${section.number}`)
         const matched = section.patterns.filter((entry) => {
+          if (!needle && added.some((item) => item.entry === entry)) return false
           const isLearned = isPatternLearned(progress, entry, allLearned)
           if (!showUpcoming && !needle && !isLearned) return false
           if (!needle) return true
@@ -126,7 +141,7 @@ export function PatternBoard() {
         return { ...section, pawTitle, matched }
       })
       .filter((section) => section.matched.length > 0)
-  }, [activeCity, allLearned, locale, needle, progress, showUpcoming])
+  }, [activeCity, allLearned, locale, needle, progress, showUpcoming, added])
 
   const upcomingCount = Math.max(0, total - learned)
   const filtering = !needle && upcomingCount > 0
@@ -199,6 +214,37 @@ export function PatternBoard() {
           </>
         )}
       </section>
+
+      {!needle && added.length > 0 && (
+        <section className={styles.pawCard} aria-labelledby="pat-new">
+          <header className={styles.pawHead}>
+            <h2 id="pat-new" className={styles.sectionTitle}>
+              {t.teach.newPattern}
+            </h2>
+          </header>
+          <ul className={styles.rows}>
+            {added.map(({ entry, session }) => (
+              <li key={entry.id} className={styles.rowItem}>
+                <button
+                  type="button"
+                  className={styles.row}
+                  onClick={() =>
+                    navigate(`/pelajaran/${entry.pawId}?langkah=${entry.stepKey}&sesi=${session}`)
+                  }
+                >
+                  <span className={styles.rowMain}>
+                    <span className={styles.use}>{(uses[entry.id] ?? entry.reason)[locale]}</span>
+                    <Jp className={styles.formula}>{entry.title}</Jp>
+                  </span>
+                  <span className={styles.rowEnd} aria-hidden="true">
+                    <Icon name="chevronRight" size={18} />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {!upcomingLevel &&
         (sections.length === 0 ? (

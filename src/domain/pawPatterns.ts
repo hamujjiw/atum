@@ -1,8 +1,11 @@
 import { paw01, pawEvidence, pawLine, pawWords } from './paw01'
 import { paw02 } from './paw02'
+import { ADDED_PATTERNS } from './pawAdded'
 import { pawCourse } from './pawCourse'
 import { loadCoursePaw } from './pawCourseLoad'
 import { pawCityOf, type PawMapCity } from './pawMap'
+import { pawTeaching } from './pawSteps'
+import type { SrsDoc } from '@/services/types'
 import type { ProgressDoc } from './progressModel'
 
 type Text = { id: string; en: string }
@@ -150,6 +153,27 @@ export function isPatternLearned(
     pawEvidence(progress, pattern.stepKey, pattern.pawId) ||
     pawEvidence(progress, 'palm', pattern.pawId),
   )
+}
+
+/**
+ * Sesi (mulai dari 1) yang mengenalkan sisa pola susulan ke pengguna yang sudah pernah memainkan langkahnya. Null
+ * kalau pola ini bukan susulan, langkahnya belum pernah dimainkan, atau semua katanya sudah dikenalkan.
+ */
+export function addedPatternSession(
+  progress: ProgressDoc,
+  srs: SrsDoc,
+  pattern: PawPattern,
+): number | null {
+  const words = ADDED_PATTERNS[pattern.id]
+  if (!words || pawEvidence(progress, pattern.stepKey, pattern.pawId)?.xpEarned === undefined)
+    return null
+  const next = pawTeaching.find(
+    ({ id, key, items }) =>
+      id === pattern.pawId &&
+      key === pattern.stepKey &&
+      items.some((item) => words.includes(item) && !srs.items[item]),
+  )
+  return next ? next.session + 1 : null
 }
 
 /** Hitungan pola yang sudah dipelajari dan total pola di kota tertentu. */

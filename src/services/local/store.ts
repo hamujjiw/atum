@@ -20,6 +20,7 @@ import kanaJson from '../../../content/kana.json' with { type: 'json' }
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { migrateN524Paw, type V13MigrationTable } from '@/domain/migrateV13'
 import { pawEvidence } from '@/domain/paw01'
+import { ADDED_WORDS } from '@/domain/pawAdded'
 import { pawReleased } from '@/domain/pawMap'
 import v13MigrationJson from '../../../content/migrations/n5-24paw-v13.json' with { type: 'json' }
 import { pawTeaching } from '@/domain/pawSteps'
@@ -171,10 +172,12 @@ export function backfillPawSrs(state: AppState): AppState {
   let items = state.srs.items
   for (const { id, key, items: taughtItems } of pawTeaching) {
     if (!pawReleased(id, includeHidden)) continue
-    const completedAt = pawEvidence(state.progress, key, id)?.completedAt
-    if (completedAt == null) continue
+    const evidence = pawEvidence(state.progress, key, id)
+    if (evidence?.completedAt == null) continue
+    const { completedAt, xpEarned } = evidence
     for (const id of taughtItems) {
-      if (items[id]) continue
+      // Kata susulan dikenalkan dulu ke yang memainkan langkahnya; yang melompatinya dianggap sudah tahu semua.
+      if (items[id] || (xpEarned !== undefined && ADDED_WORDS.has(id))) continue
       if (items === state.srs.items) items = { ...items }
       items[id] = newSrsItem(completedAt)
     }

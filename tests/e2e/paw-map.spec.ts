@@ -1,8 +1,9 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount, type Account } from './accounts.ts'
 import stages from '../../content/stages.json' with { type: 'json' }
-import type { Course, ExamContent } from '../../src/domain/content.ts'
+import type { Card, Course, ExamContent } from '../../src/domain/content.ts'
 import { REASONS, SUGGESTED_GOAL } from '../../src/domain/focus.ts'
+import { missedPawCards } from '../../src/domain/pawMissed.ts'
 import { N2_RELEASED } from '../../src/domain/city.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
 import {
@@ -913,4 +914,66 @@ test('akun migrasi: kata sesi sebelumnya yang belum pernah dilihat tampil sebaga
   await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
   const jp = paw.words.find((word) => word.key === missed)!.jp
   await expect(page.getByText(jp, { exact: true }).first()).toBeVisible()
+})
+
+/** Akun yang sudah menuntaskan Paw 1 sampai 41, dengan kata Paw 41 yang lolos `seen` sudah dikenalkan. */
+function pastPaw41(seen: (key: string) => boolean) {
+  const paw = JSON.parse(readFileSync('content/paw-41.json', 'utf8')) as {
+    words: { key: string }[]
+  }
+  const now = Date.now()
+  const state = accountState('new', now)
+  for (let number = 1; number <= 41; number++)
+    for (const key of ['one', 'two', 'three', 'four', 'palm', 'review'])
+      state.progress.lessons[`paw-${String(number).padStart(2, '0')}:${key}`] = {
+        completedAt: now,
+        bestAccuracy: 1,
+        timesCompleted: 1,
+        sessionsDone: 3,
+        xpEarned: 10,
+      }
+  for (const { key } of paw.words)
+    if (seen(key))
+      state.srs.items[`vocab:paw-41:${key}`] = { lvl: 1, due: now, ok: 1, ng: 0, last: now }
+  return state
+}
+
+// Vたり、Vたりします menyusul ke Paw 41 sesudah banyak pelajar melewatinya (Keputusan bagian 2).
+const TARI = 'V1たり、V2たりします'
+const isTari = (key: string) => key.endsWith('-tari')
+for (const { name, seen, session } of [
+  { name: 'belum kenal', seen: (key: string) => !isTari(key), session: 1 },
+  {
+    name: 'baru sesi pertama',
+    seen: (key: string) => !isTari(key) || key === 'read-tari' || key === 'see-tari',
+    session: 2,
+  },
+  { name: 'sudah kenal', seen: () => true, session: null },
+])
+  test(`pola susulan Paw 41 di Ulangan: ${name}`, async ({ page }) => {
+    await seedAccount(page, pastPaw41(seen))
+    await page.goto('/ulangan')
+    await page.getByText('Pola', { exact: true }).first().click()
+    await expect(page.getByRole('searchbox')).toBeVisible()
+    const added = page.locator('section[aria-labelledby="pat-new"]')
+    await expect(page.getByText(TARI, { exact: true })).toHaveCount(1)
+    if (session === null) {
+      await expect(added).toHaveCount(0)
+      return
+    }
+    await added.getByRole('button').click()
+    await expect(page).toHaveURL(new RegExp(`paw-41\\?langkah=three&sesi=${session}$`))
+    await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
+  })
+
+test('kartu pola sesi sebelumnya ikut tampil kalau seluruh katanya belum pernah dikenalkan', () => {
+  // Pelajar di tengah jari saat Paw 41 bertambah pola langsung masuk sesi 2, yang soalnya sudah memakai polanya.
+  const word = (itemId: string) => ({ kind: 'word', itemId }) as Card
+  const pattern = { kind: 'pattern', title: TARI } as Card
+  const earlier = [{ cards: [word('a'), pattern], taught: ['a'] }]
+  const session = (...ids: string[]) => ({ cards: ids.map(word), taught: ids })
+  const none = () => false
+  expect(missedPawCards(earlier, session('b', 'c'), none)).toEqual([word('a'), pattern])
+  expect(missedPawCards(earlier, session('b', 'c', 'd'), none)).toEqual([pattern])
+  expect(missedPawCards(earlier, session('b'), (id) => id === 'a')).toEqual([])
 })

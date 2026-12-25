@@ -764,6 +764,11 @@ class Book:
 
 # ---------- render HTML ----------
 
+def joined(text):
+    """Kata ulang ("lain-lain") tidak pernah dipotong di tanda hubungnya."""
+    return re.sub(r'\b[a-z]+-[a-z]+\b', lambda m: f'<span style="white-space:nowrap">{m.group(0)}</span>', text)
+
+
 def esc(value):
     return html.escape(value, quote=False)
 
@@ -1197,7 +1202,7 @@ class Renderer:
             kana_fit = ' fit' if len(word['jp']) <= 6 else ' long'
             kanji_fit = '' if not kanji else ' fit' if len(kanji) <= 6 else ' long'
             rows.append(f'<tr><td class="kana{kana_fit}">{ja(word["jp"])}</td><td class="kanji{kanji_fit}">{ja(kanji)}</td>'
-                        f'<td>{esc(word["meaning"]["id"])}</td></tr>')
+                        f'<td>{joined(esc(word["meaning"]["id"]))}</td></tr>')
         return (f'<div class="vgroup"><h4>{esc(title)}</h4><table class="vocab"><thead><tr><th>Kata</th><th>Kanji</th>'
                 f'<th>Arti</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
