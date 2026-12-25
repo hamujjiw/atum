@@ -88,6 +88,8 @@ test('aturan: hak unduh PDF di server sama dengan kunci di aplikasi untuk semua 
       })),
     }
     for (const [name, lessons] of Object.entries(progresses)) {
+      // Mengunduh butuh akun, jadi server tidak punya progres tamu; di aplikasi pun tamu diminta masuk dulu.
+      if (account === 'tamu' && name !== 'kosong') continue
       const check = {
         access: { shop: true, manekiTaken: 0, ...access },
         progress: { ...emptyProgress(), lessons },
