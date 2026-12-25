@@ -7,7 +7,6 @@ import {
 } from '@/services/adminDashboard'
 import { pollTextId } from '@/strings/poll'
 import styles from '../AdminSection.module.css'
-import form from '../AdminForm.module.css'
 import { AdminErrorBanner } from '../components/AdminErrorBanner'
 import { DataTable, type DataColumn } from '../components/DataTable'
 import { KpiGrid } from '../components/KpiCard'
@@ -86,6 +85,7 @@ function optionRows(data: PollData, question: Question, labels: Record<string, s
   })
 }
 
+/** Hasil polling yang sudah selesai; polling baru dibuat di halaman Pengumuman. */
 export function PollSection() {
   const { data, loading, error, errorCode, errorMessage, reload } = useAdminQuery(
     `poll:${POLL_SLUG}`,
@@ -111,45 +111,19 @@ export function PollSection() {
     )
   }
 
-  // Waktu acuan dari server saat data dibuat, bukan jam saat render.
-  const now = new Date(data.generated).getTime()
-  const open =
-    data.startsAt !== null &&
-    data.endsAt !== null &&
-    new Date(data.startsAt).getTime() <= now &&
-    now < new Date(data.endsAt).getTime()
-
   return (
     <>
-      <div className={styles.bento}>
-        <KpiGrid
-          items={[
-            { label: 'Jawaban', value: fmtNum(data.total), icon: 'user', featured: true },
-            ...POLL_LEVELS.map((level) => ({
-              label: `Jawaban ${level}`,
-              value: fmtNum(data.byLevel[level] ?? 0),
-              icon: 'book' as const,
-            })),
-            {
-              label: 'Status',
-              value: open ? 'Buka' : 'Tutup',
-              sub:
-                data.startsAt && data.endsAt
-                  ? `${fmtWib(data.startsAt)} sampai ${fmtWib(data.endsAt)}`
-                  : 'Belum dijadwalkan',
-              icon: 'clock',
-              tone: open ? 'success' : 'warn',
-            },
-          ]}
-        />
-        <section className={form.panel} aria-label="Status polling">
-          <h2 className={form.heading}>Polling ini sudah selesai</h2>
-          <p className={form.note}>
-            Layarnya sudah dilepas dari aplikasi, hasilnya tetap di sini. Polling baru dibuat di
-            halaman Pengumuman.
-          </p>
-        </section>
-      </div>
+      <KpiGrid
+        items={[
+          { label: 'Jawaban', value: fmtNum(data.total), icon: 'user', featured: true },
+          ...POLL_LEVELS.map((level) => ({
+            label: `Jawaban ${level}`,
+            value: fmtNum(data.byLevel[level] ?? 0),
+            icon: 'book' as const,
+          })),
+          { label: 'Status', value: 'Selesai', icon: 'seal', tone: 'success' },
+        ]}
+      />
       {QUESTIONS.map((question) => (
         <DataTable
           key={question.key}
