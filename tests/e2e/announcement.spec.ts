@@ -506,6 +506,7 @@ test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu me
 
   // Polling tanggal: teksnya sudah jadi, hanya tanggalnya yang diisi.
   await page.getByRole('combobox', { name: 'Popup' }).selectOption('tanggal')
+  await expect(page.getByLabel('Untuk siapa')).toHaveValue('semua')
   await expect(page.getByLabel('Judul Indonesia')).toHaveCount(0)
   await expect(publish).toBeDisabled()
   await page.getByLabel('Pilihan 1 Indonesia').fill('30 Desember')

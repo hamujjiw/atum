@@ -94,6 +94,7 @@ const datePollFields = () => {
   const { id, en } = announcementTexts
   return {
     kind: 'polling' as const,
+    audience: 'semua' as const,
     titleId: DATE_POLL_TITLE.id,
     titleEn: DATE_POLL_TITLE.en,
     bodyId: id.datePoll.date.body,
