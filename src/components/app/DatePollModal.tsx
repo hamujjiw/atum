@@ -188,7 +188,7 @@ export function DatePollModal({
           title: p.note.title,
           mascot: 'miko',
           dense: true,
-          content: <NoteField label={p.note.field} value={note} onChange={setNote} />,
+          content: <NoteField tall label={p.note.field} value={note} onChange={setNote} />,
         },
       ]}
       actions={
