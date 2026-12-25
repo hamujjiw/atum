@@ -1132,7 +1132,8 @@ export const t = {
       'Sehat & Ekonomi',
       'Tanabata & Puncak',
     ],
-    unitBarKicker: (stage: number, code: string) => `Tahap ${stage}, Unit ${code}`,
+    unitBarKicker: (stage: number, code: string, paw: boolean) =>
+      `Tahap ${stage}, ${paw ? 'Paw' : 'Unit'} ${code}`,
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
     jumpToCurrent: 'Kembali ke pelajaranmu',
     guide: (code: string) => `Panduan unit ${code}`,

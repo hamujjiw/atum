@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: 40px;
-  padding: var(--space-3) var(--space-4) var(--space-8);
+  padding: var(--space-5) var(--space-4) var(--space-8);
 }
 
 .stage {
@@ -20,80 +20,51 @@
   gap: 40px;
 }
 
-/* Jarak lebih lebar antartahap supaya ujian tahap tidak menempel ke banner tahap berikutnya. */
+/* Jarak lebih lebar antartahap supaya ujian tahap tidak menempel ke judul tahap berikutnya. */
 .stage + .stage {
   margin-top: 40px;
 }
 
-.stageBanner {
-  position: relative;
+/* Judul tahap sengaja tanpa papan: satu-satunya papan berwarna di peta adalah kartu unit yang menempel di atas. */
+.stageHeading {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  padding: 14px 14px 14px 18px;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background-color: var(--tahap);
-  box-shadow: 0 5px 0 var(--tahap-edge);
-  color: var(--color-on-color);
-}
-
-.stageBanner::before {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle, var(--color-on-color) 0 5px, transparent 5.5px),
-    radial-gradient(circle, var(--color-on-color) 0 2.5px, transparent 3px);
-  background-position:
-    0 0,
-    22px 22px;
-  background-size:
-    44px 44px,
-    44px 44px;
-  opacity: 0.14;
-  mask-image: linear-gradient(90deg, transparent 30%, var(--color-text));
-  content: '';
-}
-
-.stageBanner > * {
-  position: relative;
-}
-
-.stageText {
-  display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  text-align: center;
 }
 
-.stageSub {
+.stageChip {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--tahap);
+  color: var(--color-on-color);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  opacity: 0.9;
 }
 
 .stageTitle {
-  font-size: var(--type-heading);
-  font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-leading);
+  color: var(--color-text);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  text-wrap: balance;
 }
 
-/* Tombol lompat tahap di spanduk tahap yang masih terkunci. */
+/* Tombol lompat tahap di bawah judul tahap yang masih terkunci. */
 .skipStage {
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
-  margin-top: var(--space-2);
   gap: 2px;
   min-height: var(--tap-min);
-  padding: 0 var(--space-2) 0 var(--space-3);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-on-color) 22%, transparent);
-  color: inherit;
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-border);
+  color: var(--tahap-ink, var(--tahap));
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
@@ -101,7 +72,8 @@
 }
 
 .skipStage:active {
-  background: color-mix(in srgb, var(--color-on-color) 32%, transparent);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-border);
 }
 
 .unitBlock {
@@ -157,21 +129,31 @@
   margin: 0 calc(-1 * var(--space-4)) -40px;
 }
 
-.barWrap[data-hidden] {
-  visibility: hidden;
-}
-
 /* Pita latar di atas kartu menutup peta yang lewat di celah antara bar atas dan kartu. */
 .barInner {
   padding: var(--space-2) var(--space-4) 0;
   background: linear-gradient(var(--color-background) 60%, transparent);
-  animation: bar-drop var(--duration-slow) var(--ease-out);
+}
+
+.barWrap[data-animate] .barInner {
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    visibility 0s;
+}
+
+.barWrap[data-hidden] .barInner {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.barWrap[data-animate][data-hidden] .barInner {
+  transition-delay: 0s, 0s, var(--duration-base);
 }
 
 /* Kartu bergerak masuk hanya kalau berganti karena peta digulir, tidak saat peta baru dibuka. */
-.barWrap:not([data-animate]) .barInner,
-.barWrap:not([data-animate]) .barText,
-.barWrap[data-hidden] .barInner {
+.barWrap:not([data-animate]) .barText {
   animation: none;
 }
 
@@ -273,13 +255,6 @@
   background: color-mix(in srgb, var(--color-on-color) 30%, transparent);
 }
 
-@keyframes bar-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-}
-
 @keyframes bar-in {
   from {
     opacity: 0;
@@ -328,11 +303,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .unitBar {
+  .unitBar,
+  .barWrap[data-animate] .barInner {
     transition: none;
   }
 
-  .barInner,
   .barText,
   .jump,
   .toeCurrent,

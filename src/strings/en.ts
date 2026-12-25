@@ -1105,7 +1105,8 @@ export const t: Strings = {
       'Health & Economy',
       'Tanabata & Finale',
     ],
-    unitBarKicker: (stage: number, code: string) => `Stage ${stage}, Unit ${code}`,
+    unitBarKicker: (stage: number, code: string, paw: boolean) =>
+      `Stage ${stage}, ${paw ? 'Paw' : 'Unit'} ${code}`,
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
     jumpToCurrent: 'Back to your lesson',
     guide: (code: string) => `Unit ${code} guide`,
