@@ -2937,6 +2937,7 @@ export const t = {
         'Buka atum di Safari atau Chrome agar bisa dipasang di layar utama seperti aplikasi.',
       action: 'Pasang sekarang',
       guideAction: 'Lihat cara pasang',
+      later: 'Nanti saja',
     },
     tabs: {
       home: [
@@ -3006,10 +3007,6 @@ export const t = {
     streakShort: 'Hari',
     previewAlt: (name: string) => `Pratinjau kartu ${name}`,
     fileTitle: 'Progres belajar atum',
-    introTitle: 'Sekarang bisa bagikan!',
-    introBody: 'Buat kartu profil, streak, atau kostum kucingmu langsung dari atum.',
-    introAction: 'Coba bagikan',
-    introLater: 'Nanti saja',
   },
 } as const
 

@@ -744,8 +744,6 @@ export function createLocalAdminDashboard(): AdminDashboardService {
       }
     },
 
-    async setPollWindow() {},
-
     async getPlanNotes() {
       return [
         {

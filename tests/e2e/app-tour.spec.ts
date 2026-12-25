@@ -519,10 +519,7 @@ for (const [label, width, height] of [
     await seedAccount(page, accountState('new'))
     await page.goto('/belajar')
     await page.evaluate(() =>
-      localStorage.setItem(
-        'atum:prefs',
-        JSON.stringify({ shareIntroSeen: true, toursSeen: 'home' }),
-      ),
+      localStorage.setItem('atum:prefs', JSON.stringify({ toursSeen: 'home' })),
     )
     for (const { path, titles } of TAB_STEPS) {
       await page.goto(path)
