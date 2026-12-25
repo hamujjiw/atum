@@ -564,6 +564,9 @@ test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu me
   await page.getByLabel('Pilihan 2 Inggris').fill('January 1')
   await expect(publish).toBeEnabled()
   await preview.getByRole('button', { name: 'Lanjut' }).click()
+  await preview.getByRole('button', { name: 'Lanjut' }).click()
+  await preview.getByRole('radio', { name: 'Atum Pass' }).click()
+  await preview.getByRole('button', { name: 'Lanjut' }).click()
   await expect(preview.getByRole('radio', { name: '1 Januari' })).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath('dashboard-tanggal.png'), fullPage: true })
 
