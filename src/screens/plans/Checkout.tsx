@@ -63,6 +63,8 @@ export function Checkout() {
     if ('url' in result) return purchaseService.open(result.url)
     setError(copy.errors[result.error as keyof typeof copy.errors] ?? copy.errors.other)
     setPaying(false)
+    // Slot yang baru habis ikut terlihat waktu kembali ke pilihan paket.
+    void purchaseService.refreshAccess().catch(() => undefined)
   }
 
   return (

@@ -249,15 +249,24 @@ export const clipHash = (entry) =>
 export const escapeXml = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
+/**
+ * Huruf Katakana tunggal yang salah dibaca Azure (デ jadi "di", ダ berakhir "e", シュ tanpa vokal; laporan 25 Desember
+ * 2026): dikirim dalam hiragana, bunyinya sama.
+ */
+const LETTER_AS_HIRAGANA = { デ: 'で', ダ: 'だ', シュ: 'しゅ' }
+
 /** Isi SSML satu teks: tanda baca di tengah diganti break eksplisit (？ dan ！ tetap ditulis demi intonasi). */
 export function spoken(entry) {
-  const source = needsKatakanaHaHe(entry)
-    ? toKatakana(entry.text)
-    : (nadaReading(entry) ??
-      haHeReading(entry) ??
-      particleReading(entry) ??
-      katakanaHaHeTopic(entry) ??
-      entry.text)
+  const source =
+    entry.speaker === 'kana' && LETTER_AS_HIRAGANA[entry.text]
+      ? LETTER_AS_HIRAGANA[entry.text]
+      : needsKatakanaHaHe(entry)
+        ? toKatakana(entry.text)
+        : (nadaReading(entry) ??
+          haHeReading(entry) ??
+          particleReading(entry) ??
+          katakanaHaHeTopic(entry) ??
+          entry.text)
   const trail = source.match(TRAILING)?.[0] ?? ''
   const lead = source.match(LEADING)?.[0] ?? ''
   const body = source.slice(lead.length, source.length - trail.length)

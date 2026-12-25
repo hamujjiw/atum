@@ -18,6 +18,7 @@ import { itemSound } from '@/domain/itemSound'
 import { dialogLines, isDialog } from '@/domain/dialog'
 import { capitalFirst } from '@/domain/layoutScale'
 import { kanaListeningQuestion, readingWordMeaning } from '@/domain/exerciseDisplay'
+import { readingVersion } from '@/domain/quietMode'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
@@ -29,7 +30,7 @@ import { comboPageFor, type ComboPage } from '@/domain/combo'
 import type { Card, Item, Question, RomajiMode, TypeQuestion } from '@/domain/content'
 import { isChoiceQuestion } from '@/domain/content'
 import { describeQuestion } from '@/domain/questionReport'
-import { toKana } from '@/domain/romaji'
+import { restoreSpelling, toKana } from '@/domain/romaji'
 import {
   createRun,
   currentEntry,
@@ -44,6 +45,7 @@ import { buildInterleavedCards } from '@/domain/pawInterleave'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { typeTitleRole, useKeyboardInset } from '@/hooks/useKeyboardInset'
+import { useQuietMode } from '@/hooks/useQuietMode'
 import { AidContext, EXERCISE_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { isJapaneseChoice, mixedParts } from '@/domain/exerciseAudio'
 import { cx } from '@/lib/cx'
@@ -164,14 +166,12 @@ export function LessonPlayer({
   )
   const { user, srs } = useAppState()
   const active = useActiveSrs()
-  const autoAudio = user?.settings.autoAudio ?? true
+  // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
+  const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const repeatable = retryMistakes && (mode === 'lesson' || mode === 'learn' || mode === 'review')
   const teaches = !fixedTeaching && (mode === 'lesson' || mode === 'learn')
   const silent = mode === 'placement'
-  const cardAutoAudio = !silent && autoAudio
   const aid = fixedTeaching ? { ...EXERCISE_AID, taps: false } : EXERCISE_AID
-  // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
-  const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
   const [known] = useState(
     () =>
       new Set(
@@ -203,6 +203,12 @@ export function LessonPlayer({
   const [phase, setPhase] = useState<Phase>(() =>
     (cardSchedule.get(0)?.length ?? 0) > 0 ? 'cards' : 'answering',
   )
+  // Tes, sesi huruf, dan latihan khusus mendengar tetap memakai suara; di sana bunyinya yang sedang diuji.
+  const canQuiet = comboPages && !kanaStage && questions.some((question) => question.type !== 'L02')
+  const { quiet: quietNow, setQuiet, checkQuiet } = useQuietMode()
+  const quiet = canQuiet && quietNow
+  const autoAudio = (user?.settings.autoAudio ?? true) && !quiet
+  const cardAutoAudio = !silent && autoAudio
   const [cardIndex, setCardIndex] = useState(0)
   const [choice, setChoice] = useState<string | null>(null)
   const [picked, setPicked] = useState<number[]>([])
@@ -273,7 +279,12 @@ export function LessonPlayer({
   }, [run.entries, run.position, cardSchedule, questions, items])
 
   const entry = currentEntry(run)
-  const question = entry ? questions[entry.index] : undefined
+  const asked = entry ? questions[entry.index] : undefined
+  const readable = useMemo(
+    () => (canQuiet && asked ? readingVersion(asked, items) : null),
+    [asked, canQuiet, items],
+  )
+  const question = quiet && readable ? readable : asked
   const choiceLocked = Boolean(question && isChoiceQuestion(question))
   const reviewingCorrection = phase === 'checked' && lastCorrect === false
   const kanjiQuestion = question?.items.some(
@@ -351,6 +362,7 @@ export function LessonPlayer({
         // ("beberapa soal terakhir") tidak cocok di sana.
         !silent
       setRun(nextRun)
+      checkQuiet()
       setPraise(randomPraise())
       const nextCards =
         next !== null && !next.retry && !shownCardSlots.current.has(next.index)
@@ -363,7 +375,7 @@ export function LessonPlayer({
         setPhase(isFirstRetry(nextRun) || startsBare ? 'marker' : 'answering')
       }
     },
-    [cardSchedule, finish, questions, silent],
+    [cardSchedule, checkQuiet, finish, questions, silent],
   )
 
   const grade = (correct: boolean, almost?: boolean) => {
@@ -394,12 +406,18 @@ export function LessonPlayer({
     if (isChoiceQuestion(question)) grade(isChoiceCorrect(question, choice))
     else if (question.type === 'L06') grade(isOrderCorrect(question, words))
     else if (question.type === 'L07') {
-      const finalized = toKana(typed, {
+      const kana = toKana(typed, {
         final: true,
         katakana:
           question.script === 'kata' || (!question.script && typedScriptRef.current === 'kata'),
         preserveKana: !question.script,
       })
+      const finalized = question.freeAnswer
+        ? kana
+        : restoreSpelling(kana, (text) => {
+            const result = gradeTyped?.(question, text)
+            return result ? result.correct && !result.almost : isTypedCorrect(question, text)
+          })
       if (finalized !== typed) setTyped(finalized)
       const result = gradeTyped?.(question, finalized)
       setTypedGrade(result)
@@ -736,7 +754,7 @@ export function LessonPlayer({
                         selected={choice}
                         onSelect={(value) => phase === 'answering' && setChoice(value)}
                         autoAudio={autoAudio}
-                        muteChoiceAudio={muteChoiceAudio}
+                        muteChoiceAudio={muteChoiceAudio || quiet}
                         hintIds={hintIds}
                         newIds={newWordIds}
                         openIds={freshWordIds}
@@ -748,7 +766,7 @@ export function LessonPlayer({
                       <MatchExercise
                         question={question}
                         showHint={!fixedTeaching}
-                        muteChoiceAudio={muteChoiceAudio}
+                        muteChoiceAudio={muteChoiceAudio || quiet}
                         onDone={(hadMistake, itemResults) =>
                           onMatchDone(hadMistake, false, fixedTeaching ? itemResults : undefined)
                         }
@@ -775,7 +793,7 @@ export function LessonPlayer({
                           setWords(nextWords)
                         }}
                         autoAudio={autoAudio}
-                        muteChoiceAudio={muteChoiceAudio}
+                        muteChoiceAudio={muteChoiceAudio || quiet}
                         newIds={newWordIds}
                         openIds={freshWordIds}
                         intro={intro}
@@ -838,6 +856,19 @@ export function LessonPlayer({
                       className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
                       aria-hidden={phase === 'checked' || undefined}
                     >
+                      {readable && (
+                        <button
+                          type="button"
+                          className={styles.quietToggle}
+                          onClick={() => {
+                            audioService.stop()
+                            setChoice(null)
+                            setQuiet(!quiet)
+                          }}
+                        >
+                          {quiet ? t.questions.canListen : t.questions.cannotListen}
+                        </button>
+                      )}
                       <Button block disabled={!canCheck} onClick={check}>
                         {silent ? t.common.continue : t.common.check}
                       </Button>

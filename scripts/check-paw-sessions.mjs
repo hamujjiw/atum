@@ -4,7 +4,19 @@ import { buildInterleavedCards } from '../src/domain/pawInterleave.ts'
 
 const latin = /[A-Za-z]/
 const FINGERS = ['one', 'two', 'three']
+const ACTIVE_MAX_PAW = 168
 const PRODUCTION = ['L06', 'L06j', 'L07', 'L09']
+// G7: soal tulis pertama sebuah pola baru menunggu paling sedikit dua soal lain yang melatih pola itu, supaya pengguna
+// tidak langsung menulis kalimat begitu kartunya tampil (tools/content-generator/pola_dulu.py).
+export const PRACTICE_BEFORE_WRITE = 2
+// Paw 01 menamai jenis salah soal tulisnya, bukan polanya: `topic` menulis kalimat AはBです.
+const TARGETS = { topic: 'identity' }
+const patternsOf = (q) =>
+  [
+    ...(q.kind === 'write' ? [TARGETS[q.target] ?? q.target] : []),
+    ...(q.kind === 'drill' ? [q.trains] : []),
+    ...(q.lines ?? []).map((line) => line.pattern),
+  ].filter(Boolean)
 const typeOf = (q) =>
   q.kind === 'drill'
     ? q.type
@@ -40,6 +52,36 @@ export function cardSlots(cards, questions) {
   return buildInterleavedCards(playerCards(cards), questions.map(playerQuestion))
 }
 
+/** Pola baru Paw ini yang ditulis sebelum cukup dilatih. */
+export function writesBeforePractice(paw) {
+  const own = new Set(
+    paw.steps.flatMap((step) => step.cards.flatMap((card) => (card.pattern ? [card.pattern] : []))),
+  )
+  const practised = new Map()
+  const written = new Set()
+  const early = []
+  for (const step of paw.steps) {
+    const byKey = new Map(step.exercises.map((q) => [q.key, q]))
+    const sessions = step.sessions ?? [{ exercises: [...byKey.keys()] }]
+    for (const [index, { exercises }] of sessions.entries())
+      for (const key of exercises) {
+        const q = byKey.get(key)
+        if (!q) continue
+        for (const pattern of new Set(patternsOf(q))) {
+          if (!own.has(pattern)) continue
+          if (q.kind !== 'write') practised.set(pattern, (practised.get(pattern) ?? 0) + 1)
+          else if (!written.has(pattern)) {
+            written.add(pattern)
+            const times = practised.get(pattern) ?? 0
+            if (times < PRACTICE_BEFORE_WRITE)
+              early.push({ at: `${step.key} sesi ${index + 1}`, key, pattern, times })
+          }
+        }
+      }
+  }
+  return early
+}
+
 export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
   const problems = []
   const need = (ok, message) => {
@@ -47,6 +89,13 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
   }
   const taught = new Set(priorWords)
   const seen = new Set()
+  // Paw N2 terkunci (169 ke atas) menyusul bersama rilis N2.
+  if (Number(paw.id.slice(4)) <= ACTIVE_MAX_PAW)
+    for (const { at, key, pattern, times } of writesBeforePractice(paw))
+      need(
+        false,
+        `${at}: G7 pola baru ${pattern} langsung ditulis (${key}) sesudah ${times} latihan (minimal ${PRACTICE_BEFORE_WRITE})`,
+      )
   for (const step of paw.steps) {
     const sessions = step.sessions ?? [
       { cards: step.cards, exercises: step.exercises.map((q) => q.key) },

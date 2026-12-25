@@ -1,4 +1,4 @@
-import { PLAN_INTRO_TITLE } from '@/domain/announcement'
+import { DATE_POLL_TITLE, PLAN_INTRO_TITLE } from '@/domain/announcement'
 import type { PlanKind } from '@/domain/plans'
 import type {
   AccessOverview,
@@ -174,7 +174,7 @@ export function createLocalAdminDashboard(): AdminDashboardService {
   let access: AccessOverview = {
     lockAt: null,
     shop: false,
-    slots: 50,
+    slots: 100,
     maneki: 12,
     pass: 31,
   }
@@ -216,6 +216,26 @@ export function createLocalAdminDashboard(): AdminDashboardService {
       seen: 53,
       taps: 17,
       answers: {},
+    },
+    {
+      id: 'contoh-tanggal',
+      kind: 'polling',
+      titleId: DATE_POLL_TITLE.id,
+      audience: 'semua',
+      startsAt: new Date(BASE_UTC).toISOString(),
+      endsAt: new Date(BASE_UTC + 14 * DAY_MS).toISOString(),
+      active: true,
+      createdAt: new Date(BASE_UTC + DAY_MS).toISOString(),
+      options: [
+        { id: '30 Desember', en: 'December 30' },
+        { id: '1 Januari', en: 'January 1' },
+      ],
+      status: 'tayang',
+      targets: 0,
+      seen: 338,
+      taps: 338,
+      answers: { '0': 97, '1': 241 },
+      plans: { '0': 84, '1': 61, '2': 193 },
     },
     {
       id: 'contoh-1',
@@ -723,8 +743,6 @@ export function createLocalAdminDashboard(): AdminDashboardService {
         ],
       }
     },
-
-    async setPollWindow() {},
 
     async getPlanNotes() {
       return [

@@ -59,8 +59,10 @@ export function Intro() {
   }
 
   const chooseLanguage = () => {
-    if (locale === localeService.locale) setIndex(ADOPT)
-    else localeService.set(locale, RESUME)
+    if (locale === localeService.locale) {
+      localeService.confirm()
+      setIndex(ADOPT)
+    } else localeService.set(locale, RESUME)
   }
 
   return (

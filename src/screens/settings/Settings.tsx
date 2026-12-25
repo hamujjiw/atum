@@ -248,7 +248,11 @@ export function Settings() {
               label={t.language.label}
               value={localeService.locale}
               options={LOCALES.map((value) => ({ value, label: t.language.setting[value] }))}
-              onChange={(value) => localeService.set(value)}
+              onChange={(value) => {
+                void progressService
+                  .updateSettings({ locale: value })
+                  .then(() => localeService.set(value))
+              }}
             />
           </div>
           <div className={cx(page.row, page.stack)}>

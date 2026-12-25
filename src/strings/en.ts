@@ -387,6 +387,7 @@ export const t: Strings = {
     exitStay: 'Keep learning',
     exitLeave: 'Leave',
     exitLabel: 'Leave lesson',
+    pawLabel: (paw: number) => `Paw ${paw}`,
     progressLabel: 'Lesson progress',
     reviewTitle: 'Review',
     combo: (count: number) => `${count} correct in a row`,
@@ -422,8 +423,8 @@ export const t: Strings = {
     L01: 'Pick the right sound',
     L01Word: 'Read this word',
     L02: 'Listen, then pick the character',
-    L02Sentence: 'Listen, then pick the sentence',
-    L02Word: 'Listen, then pick the word',
+    L02Heard: 'Listen, then pick what you hear',
+    L02Meaning: 'Listen, then pick the meaning',
     L03: 'What does it mean?',
     L04: 'Pick the right translation',
     kanaPick: 'Which character makes this sound?',
@@ -442,6 +443,9 @@ export const t: Strings = {
     L07Kana: 'Turn into hiragana',
     L07StartsWith: 'Starts with',
     L07Polite: 'Write the polite form',
+    cannotListen: 'Can’t listen right now',
+    canListen: 'I can listen now',
+    seePattern: 'See pattern',
     L07Kata: 'Turn into katakana',
     L07Listen: 'Listen, then type',
     L09: 'Fill in the blank',
@@ -2373,7 +2377,7 @@ export const t: Strings = {
       },
       {
         title: 'Where it’s stored',
-        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. One-time poll answers are stored in Supabase with the account ID, level, last Paw, streak, language, and app version; the account ID is cleared when the account is deleted. Closed announcements and the poll answers in them are recorded per account so they don’t show twice, and are deleted with the account. For admin statistics, Supabase also records account sign-in times, Paw Book downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version).',
+        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress and settings (including language) are also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings or from the one-time invitation in the app is stored in Supabase with the app version and language, plus the account ID when the sender is signed in, and summarized once a day to atum’s inbox through Resend. One-time poll answers are stored in Supabase with the account ID, level, last Paw, streak, language, and app version; the account ID is cleared when the account is deleted. Closed announcements and the poll answers in them are recorded per account so they don’t show twice, and are deleted with the account. For admin statistics, Supabase also records account sign-in times, Paw Book downloads per account, and app errors without identity from signed-in accounts (type, short message, page, and version).',
       },
       {
         title: 'Buying a plan',
@@ -2906,6 +2910,7 @@ export const t: Strings = {
       inAppBody: 'Open atum in Safari or Chrome to add it to your home screen like an app.',
       action: 'Install now',
       guideAction: 'See how to install',
+      later: 'Not now',
     },
     tabs: {
       home: [
@@ -2967,9 +2972,5 @@ export const t: Strings = {
     streakShort: 'Days',
     previewAlt: (name: string) => `${name} share card preview`,
     fileTitle: 'atum progress',
-    introTitle: 'You can share now!',
-    introBody: 'Create a profile, streak, or costume card right inside atum.',
-    introAction: 'Try sharing',
-    introLater: 'Not now',
   },
 }

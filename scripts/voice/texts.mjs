@@ -575,7 +575,12 @@ if (existsSync('content/kotoba-n3.json')) {
   })
 }
 // Glosarium hanya untuk arti ketuk, jadi kata yang tidak muncul di tempat lain cukup masuk paket 1.
-walk(read('content/glossary.json'), undefined, 1, true)
+walk(
+  read('content/glossary.json').filter((entry) => !entry.display),
+  undefined,
+  1,
+  true,
+)
 
 const list = [...texts.values()].sort((a, b) => a.key.localeCompare(b.key, 'ja'))
 writeFileSync('scripts/voice/texts.json', `${JSON.stringify(list, null, 1)}\n`)

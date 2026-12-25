@@ -75,6 +75,10 @@ export interface ChoiceQuestionL02 extends QuestionBase {
   type: 'L02'
   audioText: string
   audioParts?: { text: string; label: string }[]
+  /** Arti kalimatnya, untuk bentuk baca soal yang pilihannya kalimat Jepang. */
+  meaning?: string
+  /** Yang ditanyakan hanya kalimat pertama dialognya. */
+  firstLine?: boolean
   choices: string[]
   answer: string
 }
@@ -124,8 +128,23 @@ export interface OrderQuestion extends QuestionBase {
   kana?: boolean
 }
 
+/** Pola yang diuji soal tulis Paw, beserta jawabannya supaya catatan pola tidak membocorkannya. */
+export interface PatternNoteRef {
+  pawId: string
+  pattern: string
+  title: string
+  prompt: { id: string; en: string }
+  answers: string[]
+}
+
 export interface TypeQuestion extends QuestionBase {
   type: 'L07'
+  note?: PatternNoteRef
+  /**
+   * Jawabannya bebas (nama atau peran apa saja), jadi ejaan romaji tidak ditebak: huruf yang diganti selalu cocok, dan
+   * jawaban salah jadi terbaca benar.
+   */
+  freeAnswer?: boolean
   /**
    * `startsWith`: awal bacaan kana, membedakan kata yang artinya sama dengan kata lain. `polite`: yang diminta
    * bentuk sopan, karena artinya saja juga cocok untuk bentuk santainya (行かなかった).

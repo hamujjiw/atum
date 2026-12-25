@@ -33,7 +33,6 @@ import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SavedFrom, SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
 import type { FeedbackAskState } from '@/domain/feedback'
-import type { PollAnswer } from '@/domain/poll'
 
 export type { ProgressDoc } from '@/domain/progressModel'
 export type { Reason } from '@/domain/focus'
@@ -55,6 +54,8 @@ export interface Settings {
   /** Pemberitahuan bahwa romaji berhenti di kalimat (setelah kana tamat) sudah ditampilkan. */
   romajiNotice?: boolean
   theme?: ThemeMode
+  /** Bahasa yang dipilih, supaya perangkat baru memakainya sesudah masuk. Perangkat sendiri tetap `atum:lang`. */
+  locale?: 'id' | 'en'
   autoAudio: boolean
   sfx: boolean
   haptics: boolean
@@ -414,23 +415,6 @@ export interface FeedbackItem {
 export interface FeedbackPage {
   items: FeedbackItem[]
   hasMore: boolean
-}
-
-/** Polling sekali isi untuk akun yang masuk (keputusan pemilik, 20 Desember 2026). */
-export interface PollService {
-  /** Jawaban dikirim ke Supabase; tanpa itu (dev, pratinjau) akun simulasi dipakai. */
-  readonly cloud: boolean
-  /** Polling buka dan akun ini belum menjawab (jam server). */
-  pending(account: string): Promise<boolean>
-  /** Mengirim jawaban dan memberi koban hadiah bila baru diterima; gagal disimpan di perangkat dan dicoba lagi lewat `retry`, `closed` bila polling sudah tutup. */
-  submit(
-    account: string,
-    answer: PollAnswer,
-  ): Promise<{ status: 'ok' | 'closed' | 'failed'; reward: number }>
-  /** Mengirim ulang jawaban yang tertunda; mengembalikan koban hadiah yang didapat (sekali per akun). */
-  retry(account: string): Promise<number>
-  /** Sudah menjawab dari perangkat ini. */
-  answered(account: string): boolean
 }
 
 export interface ReportService {

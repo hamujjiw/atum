@@ -15,7 +15,12 @@ const { voiceSource } = await server.ssrLoadModule('/src/services/local/audioSer
 const { coursePawWords } = await server.ssrLoadModule('/src/domain/pawCourse.ts')
 const { pawCourseFull } = await server.ssrLoadModule('/src/domain/pawCourseFull.ts')
 const { pawExams } = await server.ssrLoadModule('/src/screens/lesson/pawExam.ts')
-const { coursePawQuestions } = await server.ssrLoadModule('/src/screens/lesson/pawQuestions.ts')
+const { coursePawQuestions, paw01Questions, paw02Questions } = await server.ssrLoadModule(
+  '/src/screens/lesson/pawQuestions.ts',
+)
+const { paw01 } = await server.ssrLoadModule('/src/domain/paw01.ts')
+const { paw02 } = await server.ssrLoadModule('/src/domain/paw02.ts')
+const { readingVersion } = await server.ssrLoadModule('/src/domain/quietMode.ts')
 const { speaksChoices } = await server.ssrLoadModule('/src/domain/exerciseAudio.ts')
 const { isOneMora, isSilent, moraLetter, voiceKey } =
   await server.ssrLoadModule('/src/domain/voice.ts')
@@ -38,9 +43,20 @@ const add = (where, text, from, speaker) => {
   if (voiceSource(text, speaker) === 'missing') missing.set(`${where}: ${text}`, from)
 }
 
+// Mode tanpa suara: setiap soal dengar di Paw harus punya bentuk bacanya.
+const soundOnly = []
+const checkReadable = (id, questions) => {
+  for (const q of questions)
+    if (q.type === 'L02' && !readingVersion(q, {})) soundOnly.push(`${id} ${q.id}: ${q.audioText}`)
+}
+for (const step of paw01.steps) checkReadable('paw-01', paw01Questions(step))
+for (const step of paw02.steps) checkReadable('paw-02', paw02Questions(step))
+
 for (const paw of pawCourseFull) {
   for (const step of paw.steps) {
-    for (const q of coursePawQuestions(paw, step)) {
+    const questions = coursePawQuestions(paw, step)
+    checkReadable(paw.id, questions)
+    for (const q of questions) {
       const prompt = q.prompt ?? {}
       add(`${q.type} soal`, prompt.audioText ?? prompt.jp, paw.id)
       add(`${q.type} audio`, q.audioText, paw.id)
@@ -323,6 +339,12 @@ if (unvoiced.length) {
 if (bucketMisses.length) {
   console.error(
     `Galat: ${bucketMisses.length} klip berada di luar ember rute (${bucketMisses.slice(0, 8).join(' | ')}). Tambahkan ke VOICE_CLIP_BUCKET_OVERRIDES di scripts/voice/buckets.mjs.`,
+  )
+  process.exitCode = 1
+}
+if (soundOnly.length) {
+  console.error(
+    `Galat: ${soundOnly.length} soal dengar tidak punya bentuk baca untuk mode tanpa suara (${soundOnly.slice(0, 8).join(' | ')}). Artinya diisi listen_meanings di tools/content-generator/build.py.`,
   )
   process.exitCode = 1
 }

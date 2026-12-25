@@ -6,6 +6,9 @@ import {
   ANNOUNCEMENT_KINDS,
   ANNOUNCEMENT_OPTIONS_MAX,
   ANNOUNCEMENT_TITLE_MAX,
+  DATE_POLL_PATH,
+  DATE_POLL_PLANS,
+  DATE_POLL_TITLE,
   NEWS_INTRO_PATH,
   NEWS_INTRO_TITLE,
   PLAN_INTRO_PATH,
@@ -86,6 +89,21 @@ const newsIntroFields = () => {
   }
 }
 
+/** Tanggalnya diisi admin; sisanya teks jadi di popupnya. */
+const datePollFields = () => {
+  const { id, en } = announcementTexts
+  return {
+    kind: 'polling' as const,
+    audience: 'semua' as const,
+    titleId: DATE_POLL_TITLE.id,
+    titleEn: DATE_POLL_TITLE.en,
+    bodyId: id.datePoll.date.body,
+    bodyEn: en.datePoll.date.body,
+    ctaId: id.datePoll.done,
+    ctaEn: en.datePoll.done,
+  }
+}
+
 interface Fields {
   kind: AnnouncementKind
   audience: AnnouncementAudience
@@ -144,7 +162,7 @@ function problem(f: Fields): string | null {
 
 function draftOf(f: Fields): AnnouncementDraft {
   const polling = f.kind === 'polling'
-  const cta = !polling && f.ctaPath !== ''
+  const cta = f.ctaPath !== '' && (!polling || f.ctaPath === DATE_POLL_PATH)
   return {
     kind: f.kind,
     audience: f.audience,
@@ -234,7 +252,13 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
   const missing = problem(f)
   const draft = draftOf(f)
   const ready =
-    f.ctaPath === PLAN_INTRO_PATH ? 'paket' : f.ctaPath === NEWS_INTRO_PATH ? 'kabar' : null
+    f.ctaPath === PLAN_INTRO_PATH
+      ? 'paket'
+      : f.ctaPath === NEWS_INTRO_PATH
+        ? 'kabar'
+        : f.ctaPath === DATE_POLL_PATH
+          ? 'tanggal'
+          : null
 
   const publish = async () => {
     setStatus('saving')
@@ -276,6 +300,51 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
     </label>
   )
 
+  const optionEditor = (
+    <>
+      <div className={form.pair}>
+        {f.options.flatMap((option, index) =>
+          (['id', 'en'] as const).map((lang) => (
+            <label key={`${index}:${lang}`} className={form.field}>
+              <span>
+                Pilihan {index + 1} {lang === 'id' ? 'Indonesia' : 'Inggris'}
+              </span>
+              <input
+                maxLength={ANNOUNCEMENT_CTA_MAX}
+                value={option[lang]}
+                onChange={(event) =>
+                  set({
+                    options: f.options.map((o, i) =>
+                      i === index ? { ...o, [lang]: event.target.value } : o,
+                    ),
+                  })
+                }
+              />
+            </label>
+          )),
+        )}
+      </div>
+      <div className={form.actions}>
+        <button
+          type="button"
+          className={form.secondary}
+          disabled={f.options.length >= ANNOUNCEMENT_OPTIONS_MAX}
+          onClick={() => set({ options: [...f.options, { id: '', en: '' }] })}
+        >
+          Tambah pilihan
+        </button>
+        <button
+          type="button"
+          className={form.secondary}
+          disabled={f.options.length <= 2}
+          onClick={() => set({ options: f.options.slice(0, -1) })}
+        >
+          Hapus pilihan terakhir
+        </button>
+      </div>
+    </>
+  )
+
   return (
     <div className={form.split}>
       <form
@@ -302,13 +371,16 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
                   ? { ctaPath: PLAN_INTRO_PATH, ...planIntroFields() }
                   : event.target.value === 'kabar'
                     ? { ctaPath: NEWS_INTRO_PATH, ...newsIntroFields() }
-                    : {}),
+                    : event.target.value === 'tanggal'
+                      ? { ctaPath: DATE_POLL_PATH, ...datePollFields() }
+                      : {}),
               })
             }
           >
             <option value="sendiri">Tulis sendiri</option>
             <option value="paket">Pengenalan paket (5 halaman, teksnya sudah jadi)</option>
             <option value="kabar">Kabar fitur baru (3 halaman, teksnya sudah jadi)</option>
+            <option value="tanggal">Polling tanggal paket (5 halaman, isi tanggalnya)</option>
           </select>
         </label>
         {!ready && (
@@ -336,48 +408,7 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
               {input('Isi Inggris', 'bodyEn', ANNOUNCEMENT_BODY_MAX)}
             </div>
             {f.kind === 'polling' ? (
-              <>
-                <div className={form.pair}>
-                  {f.options.flatMap((option, index) =>
-                    (['id', 'en'] as const).map((lang) => (
-                      <label key={`${index}:${lang}`} className={form.field}>
-                        <span>
-                          Pilihan {index + 1} {lang === 'id' ? 'Indonesia' : 'Inggris'}
-                        </span>
-                        <input
-                          maxLength={ANNOUNCEMENT_CTA_MAX}
-                          value={option[lang]}
-                          onChange={(event) =>
-                            set({
-                              options: f.options.map((o, i) =>
-                                i === index ? { ...o, [lang]: event.target.value } : o,
-                              ),
-                            })
-                          }
-                        />
-                      </label>
-                    )),
-                  )}
-                </div>
-                <div className={form.actions}>
-                  <button
-                    type="button"
-                    className={form.secondary}
-                    disabled={f.options.length >= ANNOUNCEMENT_OPTIONS_MAX}
-                    onClick={() => set({ options: [...f.options, { id: '', en: '' }] })}
-                  >
-                    Tambah pilihan
-                  </button>
-                  <button
-                    type="button"
-                    className={form.secondary}
-                    disabled={f.options.length <= 2}
-                    onClick={() => set({ options: f.options.slice(0, -1) })}
-                  >
-                    Hapus pilihan terakhir
-                  </button>
-                </div>
-              </>
+              optionEditor
             ) : (
               <div className={form.pair}>
                 <label className={form.field}>
@@ -400,6 +431,7 @@ function AnnouncementForm({ onCreated }: { onCreated: () => void }) {
             )}
           </>
         )}
+        {ready === 'tanggal' && optionEditor}
         <div className={form.pair}>
           <label className={form.field}>
             <span>Untuk siapa</span>
@@ -519,9 +551,16 @@ export function AnnouncementSection() {
       label: 'Hasil',
       render: (row) =>
         row.options
-          ? row.options
-              .map((option, index) => `${option.id}: ${fmtNum(row.answers[String(index)] ?? 0)}`)
-              .join(', ')
+          ? [
+              ...row.options.map(
+                (option, index) => `${option.id}: ${fmtNum(row.answers[String(index)] ?? 0)}`,
+              ),
+              ...(row.plans
+                ? DATE_POLL_PLANS.map(
+                    (plan, index) => `${plan}: ${fmtNum(row.plans?.[String(index)] ?? 0)}`,
+                  )
+                : []),
+            ].join(', ')
           : `${fmtNum(row.taps)} ketuk tombol${
               row.seen > 0 ? ` (${Math.round((row.taps / row.seen) * 100)}%)` : ''
             }`,

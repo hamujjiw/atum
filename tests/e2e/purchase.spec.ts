@@ -143,6 +143,37 @@ test('beli: alasan penolakan terbaca, dan alamat di luar DOKU tidak dibuka', asy
   await fits(page, 'pesan galat')
 })
 
+test('beli: slot yang habis terlihat tanpa memuat ulang halaman', async ({ page }) => {
+  await page.clock.install()
+  const fake = await signedIn(page, rights({ manekiTaken: 98 }))
+  await page.goto('/beli')
+  const maneki = page.getByRole('radio', { name: /Maneki/ })
+  await expect(page.getByText('Sisa 2 dari 100 slot')).toBeVisible()
+  await expect(maneki).toBeChecked()
+  fake.setAccess(rights({ manekiTaken: 99 }))
+  await page.clock.fastForward(31_000)
+  await expect(page.getByText('Sisa 1 dari 100 slot')).toBeVisible()
+  fake.setAccess(rights({ manekiTaken: 100 }))
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await expect(page.getByText('Slot habis')).toBeVisible()
+  await expect(maneki).toBeDisabled()
+})
+
+test('beli: ditolak karena slot habis, pilihan paketnya ikut diperbarui', async ({ page }) => {
+  const fake = await signedIn(page, rights({ manekiTaken: 99 }))
+  await page.goto('/beli/bayar?paket=maneki')
+  await page.getByRole('checkbox').check()
+  fake.setAccess(rights({ manekiTaken: 100 }))
+  fake.answerPayment(409, { error: 'slots full' })
+  await page.getByRole('button', { name: 'Bayar Rp49.000' }).click()
+  await expect(page.getByRole('alert')).toHaveText('Slot Maneki udah habis.')
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('atum:akses')))
+    .toContain('"manekiTaken":100')
+  await page.getByRole('button', { name: 'Kembali' }).click()
+  await expect(page.getByText('Slot habis')).toBeVisible()
+})
+
 test('beli: tamu masuk dulu lalu kembali ke pesanannya', async ({ page }) => {
   await server(page)
   await page.goto('/beli')

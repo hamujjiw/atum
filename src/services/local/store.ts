@@ -118,6 +118,7 @@ export function resetCurriculum(state: AppState, now = Date.now()): AppState {
 /** Pengaturan yang ikut tersimpan saat reset: tampilan, suara, dan kucing. */
 const KEPT_SETTINGS = [
   'theme',
+  'locale',
   'autoAudio',
   'sfx',
   'haptics',

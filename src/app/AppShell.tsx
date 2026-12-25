@@ -1,9 +1,8 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Splash } from '@/components/app/Splash'
 import { FeedbackAsk } from '@/components/app/FeedbackAsk'
 import { InstallIntroPrompt } from '@/components/app/InstallIntroPrompt'
-import { ShareIntroPrompt } from '@/components/app/ShareIntroPrompt'
 import { loadCostume25D } from '@/components/ui/costumes25d/registry'
 import { useAppState } from '@/hooks/useAppState'
 import { useWear } from '@/hooks/useMascot'
@@ -15,7 +14,6 @@ import { localeService } from '@/services'
 import { homeTitle, pageTitles } from '@/strings/pageMeta'
 import styles from './AppShell.module.css'
 
-const PollGate = lazy(() => import('@/components/app/PollGate'))
 const AnnouncementPrompt = lazy(() => import('@/components/app/AnnouncementPrompt'))
 
 /** Pengumuman admin untuk akun ini; popupnya baru dimuat kalau memang ada. */
@@ -51,10 +49,8 @@ export function AppShell() {
   useEffect(() => {
     if (wear) loadCostume25D(wear).catch(() => {})
   }, [wear])
-  // Polling dipasang gerbang malas; beranda (atau tab Kana, tempat sesi kana kembali) ditahan sampai polling diisi.
-  const [pollArmed, setPollArmed] = useState(false)
-  const pollHeld = pollArmed && (pathname === '/belajar' || pathname === '/kana')
   useLayoutEffect(() => {
+    localeService.reloadIfStale()
     flushStaleVoiceReload(pathname)
     window.scrollTo(0, 0)
     document.title = tabTitle(pathname)
@@ -63,18 +59,10 @@ export function AppShell() {
   return (
     <div className={styles.shell} data-wide={isWideRoute(pathname) || undefined}>
       <Splash />
-      <Suspense fallback={null}>
-        <PollGate held={pollHeld} onArmed={setPollArmed} />
-      </Suspense>
-      {!pollHeld && (
-        <>
-          <Outlet />
-          <AnnouncementSlot />
-          <FeedbackAsk />
-          <InstallIntroPrompt />
-          <ShareIntroPrompt />
-        </>
-      )}
+      <Outlet />
+      <AnnouncementSlot />
+      <FeedbackAsk />
+      <InstallIntroPrompt />
     </div>
   )
 }

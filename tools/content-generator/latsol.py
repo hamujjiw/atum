@@ -312,7 +312,8 @@ def paw_sentences(last):
     def walk(node):
         if isinstance(node, dict):
             if node.get('kind') == 'drill':
-                text = sentence_of(node)
+                # Susun arti tanpa `tokens`: kalimat Jepangnya tampil utuh di `jp`.
+                text = sentence_of(node) or node.get('jp')
                 if text and node['type'] in ('L06', 'L09') and isinstance(node.get('meaning'), dict):
                     drills.append((text, node.get('trains'), node['meaning']))
             elif node.get('kind') in ('listen', 'read'):

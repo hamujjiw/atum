@@ -1,4 +1,4 @@
-import type { Question } from '@/domain/content'
+import type { PatternNoteRef, Question } from '@/domain/content'
 import { pawLine, pawWordId, pawWords, type PawStep } from '@/domain/paw01'
 import { paw02, paw02Carriers, paw02WordId, paw02Words, type Paw02Step } from '@/domain/paw02'
 import {
@@ -44,6 +44,7 @@ export function paw01Questions(step: PawStep): Question[] {
         instruction: prompt,
         prompt: { id: prompt },
         speakerLine: question.npc && pawLine(question.npc),
+        freeAnswer: true,
         accept: [],
       }
     }
@@ -141,6 +142,7 @@ export function paw02Questions(step: Paw02Step): Question[] {
           ...common,
           type: 'L02',
           instruction: question.focus === 'first' ? t.paw02.listenFirst : t.paw01.listen,
+          firstLine: question.focus === 'first',
           audioText: joinLines(lines),
           audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
         }
@@ -153,15 +155,46 @@ export function paw02Questions(step: Paw02Step): Question[] {
   })
 }
 
+/** Arti tiap kalimat yang sudah punya arti di mana pun dalam Paw, dengan kalimatnya sebagai kunci. */
+const meaningsOf = new WeakMap<CoursePaw, Map<string, { id: string; en: string }>>()
+function sentenceMeaning(paw: CoursePaw, jp: string) {
+  let known = meaningsOf.get(paw)
+  if (!known) {
+    known = new Map()
+    for (const { cards, exercises } of paw.steps) {
+      for (const card of cards)
+        if ('examples' in card) for (const line of card.examples) known.set(line.jp, line.meaning)
+      for (const entry of exercises) {
+        if (entry.kind === 'read' || entry.kind === 'listen')
+          for (const line of entry.lines) known.set(line.jp, line.meaning)
+        if (entry.kind !== 'drill') continue
+        const answer = entry.choices?.[entry.answer ?? 0]
+        if (entry.jp && answer && typeof answer !== 'string') known.set(entry.jp, answer)
+        if (!entry.meaning) continue
+        const said =
+          entry.jp ??
+          entry.tokens?.join('') ??
+          (typeof answer === 'string' ? `${entry.before ?? ''}${answer}${entry.after ?? ''}` : '')
+        known.set(said, entry.meaning)
+      }
+    }
+    meaningsOf.set(paw, known)
+  }
+  return known.get(jp)
+}
+
 export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Question[] {
   return step.exercises.map((question): Question => {
     const id = question.key
-    if (question.kind === 'drill')
-      return drillQuestion(
+    if (question.kind === 'drill') {
+      const drill = drillQuestion(
         question,
         local,
         question.words.filter((key) => coursePawWords[key]).map(coursePawWordId),
       )
+      const meaning = drill.type === 'L02' && sentenceMeaning(paw, drill.audioText)
+      return meaning ? { ...drill, meaning: local(meaning) } : drill
+    }
     if (question.kind === 'write') {
       const instruction = local(question.prompt)
       return {
@@ -211,6 +244,7 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
           ...common,
           type: 'L02',
           instruction: question.focus === 'first' ? t.paw02.listenFirst : t.paw01.listen,
+          firstLine: question.focus === 'first',
           audioText: joinLines(lines),
           audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
         }
@@ -221,4 +255,19 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
           prompt: { jp: dialogText(lines) },
         }
   })
+}
+
+/**
+ * Soal tulis di langkah belajar membawa catatan polanya. Telapak dan ulangan besoknya tidak, karena di sana
+ * pengguna mengingat sendiri.
+ */
+export function withPatternNotes(
+  questions: Question[],
+  stepKey: string,
+  noteOf: (id: string) => PatternNoteRef | undefined,
+): Question[] {
+  if (stepKey === 'palm' || stepKey === 'review') return questions
+  return questions.map((question) =>
+    question.type === 'L07' ? { ...question, note: noteOf(question.id) } : question,
+  )
 }

@@ -1,0 +1,205 @@
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-strong);
+  text-align: left;
+  cursor: pointer;
+}
+
+.option[data-result] {
+  border-bottom-width: 2px;
+}
+
+.option[aria-checked='true'] {
+  border-color: var(--color-primary);
+}
+
+.option > span {
+  position: relative;
+}
+
+.option > .bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--color-primary-soft);
+}
+
+.tile,
+.freeTile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-small);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+}
+
+.option[data-result] .tile {
+  background: var(--color-surface);
+}
+
+.plans .tile {
+  background: var(--color-done-soft);
+}
+
+.name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.limited {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+}
+
+/* Setinggi baris namanya, supaya tidak menempel ke harga di bawahnya. */
+.limited > span {
+  padding-block: 0;
+  font-size: var(--type-label);
+}
+
+.name small,
+.count {
+  font-size: var(--type-label);
+  font-weight: var(--font-weight);
+}
+
+.name small {
+  color: var(--color-text-muted);
+}
+
+.count {
+  font-weight: var(--font-weight-strong);
+}
+
+.free {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius-card);
+  background: var(--color-success-soft);
+  color: var(--color-text);
+  font-size: var(--type-caption);
+  line-height: 1.35;
+  text-align: left;
+}
+
+.freeTile {
+  background: var(--color-surface);
+  color: var(--color-success-strong);
+}
+
+.free strong {
+  display: block;
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-heavy);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  overflow-wrap: normal;
+  color: var(--color-text);
+  font-size: var(--type-caption);
+}
+
+.table thead td {
+  width: 28.5%;
+}
+
+.table thead th {
+  padding-block: var(--space-2);
+  font-weight: var(--font-weight-heavy);
+  text-align: center;
+  vertical-align: top;
+}
+
+.table b,
+.table small {
+  display: block;
+  font-size: var(--type-label);
+  line-height: 1.25;
+}
+
+.table b {
+  color: var(--color-primary-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+.table small {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight);
+}
+
+.table tbody th,
+.table tbody td {
+  height: 38px;
+  border-top: 1px solid var(--color-border);
+}
+
+.table tbody th {
+  font-weight: var(--font-weight);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.table tbody td {
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.table tbody td[data-yes] {
+  color: var(--color-success-strong);
+}
+
+.table svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.table tr > :last-child {
+  background: var(--color-done-soft);
+}
+
+.table thead tr > :last-child {
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+}
+
+.table tbody tr:last-child > :last-child {
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+}
+
+.small {
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+}

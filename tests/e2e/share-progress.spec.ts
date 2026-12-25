@@ -203,41 +203,6 @@ test('lembar Bagikan dari Profil dan Lemari menghasilkan PNG 1080x1920 dan 1080x
   ).toBeVisible()
 })
 
-test.describe('pengumuman sekali fitur Bagikan', () => {
-  test.use({ shareIntroSeen: false })
-
-  test('popup pengumuman fitur Bagikan tampil sekali untuk akun lama tanpa tourSeen dan membuka lembar pratinjau', async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 375, height: 660 })
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    const now = Date.now()
-    const state = accountState('new', now)
-    // Simulasikan akun lama / admin yang sudah terhubung tanpa pernah melewati AppTour (`tourSeen` kosong).
-    state.auth = { status: 'linked', provider: 'email' }
-    delete state.user!.settings.tourSeen
-    state.user!.stats.streakCurrent = 3
-    state.user!.stats.lastGoalDate = localDate(now)
-    await seedAccount(page, state)
-
-    await page.goto('/profil')
-    const intro = page.getByRole('dialog', { name: 'Sekarang bisa bagikan!' })
-    await expect(intro).toBeVisible()
-
-    // Mengetuk "Coba bagikan" langsung membuka lembar pratinjau kartu Profil.
-    await intro.getByRole('button', { name: 'Coba bagikan', exact: true }).click()
-    await expect(
-      page.locator('[data-share-sheet][data-share-variant="profile"][data-share-ready="true"]'),
-    ).toBeVisible()
-    await page.locator('dialog[open]').getByRole('button', { name: 'Tutup', exact: true }).click()
-
-    // Muat ulang: pengumuman tidak muncul lagi karena sudah tercatat tampil sekali.
-    await page.reload()
-    await page.waitForTimeout(1400)
-    await expect(page.getByRole('dialog', { name: 'Sekarang bisa bagikan!' })).toHaveCount(0)
-  })
-})
-
 test('streak milestone setelah tiket kota menampilkan Bagikan dan Enter ditahan saat lembar terbuka', async ({
   page,
 }) => {

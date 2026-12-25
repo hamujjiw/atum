@@ -73,9 +73,9 @@ test('jawaban contoh setiap soal tidak pernah dianggap bentuk santai, dan soal s
     }
 })
 
-for (const [lang, next, check, answers, copy] of [
-  ['id', 'Lanjut', 'Periksa', 'Jawabanmu', 'Bentuk sopannya:'],
-  ['en', 'Continue', 'Check', 'Your answer', 'The polite form:'],
+for (const [lang, next, check, answers, bank, copy] of [
+  ['id', 'Lanjut', 'Periksa', 'Jawabanmu', 'Potongan kata', 'Bentuk sopannya:'],
+  ['en', 'Continue', 'Check', 'Your answer', 'Word bank', 'The polite form:'],
 ] as const)
   test(`soal ketik Paw 102 menerima bentuk santai dan menampilkan bentuk sopannya (${lang})`, async ({
     page,
@@ -90,12 +90,16 @@ for (const [lang, next, check, answers, copy] of [
     const forward = page.getByRole('button', { name: next, exact: true })
     const submit = page.getByRole('button', { name: check, exact: true })
     const typing = page.getByRole('textbox')
-    // Kartu dan soal pilihan sebelum soal ketik dilewati; jawabannya tidak diperiksa di sini.
+    const tiles = page.getByRole('group', { name: bank })
+    // Kartu, soal pilihan, dan soal susun sebelum soal ketik dilewati; jawabannya tidak diperiksa di sini.
     for (let step = 0; step < 20; step += 1) {
       await expect(forward.or(submit).first()).toBeVisible()
       if (await typing.isVisible()) break
       if (await submit.isVisible()) {
-        await page.getByRole('group', { name: answers }).getByRole('button').first().click()
+        const choices = (await tiles.isVisible())
+          ? tiles
+          : page.getByRole('group', { name: answers })
+        await choices.getByRole('button').first().click()
         await submit.click()
       }
       await forward.click()
