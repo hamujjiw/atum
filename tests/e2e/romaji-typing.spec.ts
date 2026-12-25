@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from './base'
-import { applyPreset } from './helpers'
+import { applyPreset, openTypedReview } from './helpers'
 
 async function expectCaret(field: Locator, position: number) {
   expect(await field.evaluate((input: HTMLInputElement) => input.selectionStart)).toBe(position)
@@ -50,21 +50,7 @@ async function checkTyping(page: Page, field: Locator) {
 }
 
 test('romaji typing preserves pending n and the editing caret in review', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await applyPreset(page, /^Pelajar aktif/)
-  await page.evaluate(() => {
-    const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    state.user.settings.autoAudio = false
-    state.srs.items = {}
-    state.srs.words = {
-      'vocab:ohayou': { lvl: 4, due: 1, last: 1, ok: 8, ng: 0 },
-    }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
-  await page.addInitScript(() => {
-    Math.random = () => 0.999
-  })
-  await page.goto('/ulangan/sesi')
+  await openTypedReview(page, 'vocab:ohayou')
   const input = page.getByRole('textbox', { name: 'Jawabanmu' })
   await expect(input).toBeVisible()
   await checkTyping(page, input)
@@ -88,19 +74,7 @@ test('romaji typing preserves pending n and the editing caret in NPC chat', asyn
 })
 
 test('keyboard HP yang mengirim ulang komposisi tidak menggandakan huruf', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await applyPreset(page, /^Pelajar aktif/)
-  await page.evaluate(() => {
-    const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    state.user.settings.autoAudio = false
-    state.srs.items = {}
-    state.srs.words = { 'vocab:ohayou': { lvl: 4, due: 1, last: 1, ok: 8, ng: 0 } }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
-  await page.addInitScript(() => {
-    Math.random = () => 0.999
-  })
-  await page.goto('/ulangan/sesi')
+  await openTypedReview(page, 'vocab:ohayou')
   const field = page.getByRole('textbox', { name: 'Jawabanmu' })
   const toggle = page.locator('[data-kana-toggle] button')
   const cdp = await page.context().newCDPSession(page)
@@ -182,19 +156,7 @@ test('keyboard HP yang mengirim ulang komposisi tidak menggandakan huruf', async
 })
 
 test('huruf tidak dobel di semua cara keyboard HP mengirim ketikan', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await applyPreset(page, /^Pelajar aktif/)
-  await page.evaluate(() => {
-    const state = JSON.parse(localStorage.getItem('atum:v1')!)
-    state.user.settings.autoAudio = false
-    state.srs.items = {}
-    state.srs.words = { 'vocab:ohayou': { lvl: 4, due: 1, last: 1, ok: 8, ng: 0 } }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
-  await page.addInitScript(() => {
-    Math.random = () => 0.999
-  })
-  await page.goto('/ulangan/sesi')
+  await openTypedReview(page, 'vocab:ohayou')
   const field = page.getByRole('textbox', { name: 'Jawabanmu' })
   await expect(field).toBeVisible()
   const cdp = await page.context().newCDPSession(page)

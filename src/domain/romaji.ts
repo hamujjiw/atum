@@ -105,6 +105,7 @@ const BASE: Record<string, string> = {
   xwa: 'ゎ',
   nn: 'ん',
   "n'": 'ん',
+  "nn'": 'ん',
   '-': 'ー',
   '.': '。',
   ',': '、',
@@ -117,11 +118,13 @@ const YOON_ROWS: Record<string, string> = {
   gy: 'ぎ',
   sy: 'し',
   sh: 'し',
+  shy: 'し',
   zy: 'じ',
   jy: 'じ',
   ty: 'ち',
   cy: 'ち',
   ch: 'ち',
+  chy: 'ち',
   dy: 'ぢ',
   ny: 'に',
   hy: 'ひ',
@@ -147,11 +150,14 @@ const CONSONANTS = new Set('bcdfghjklmpqrstvwxyz'.split(''))
 const PENDING_FOLLOW = /^[ぁ-ゖァ-ヶ\p{Script=Han}]/u
 const PENDING_NN = /^nn(?:$|[ぁ-ゖァ-ヶ\p{Script=Han}])/u
 
-/** Huruf Latin lebar dari keyboard Jepang (ｋａ) disamakan dengan huruf biasa; panjang teksnya tetap. */
+/**
+ * Huruf Latin lebar dari keyboard Jepang (ｋａ) dan petik melengkung dari iPhone (n’) disamakan dengan huruf biasa;
+ * panjang teksnya tetap.
+ */
 export function halfWidthLatin(text: string): string {
-  return text.replace(/[Ａ-Ｚａ-ｚ＇－]/g, (char) =>
-    String.fromCharCode(char.charCodeAt(0) - 0xfee0),
-  )
+  return text
+    .replace(/[‘’`´′]/g, "'")
+    .replace(/[Ａ-Ｚａ-ｚ＇－]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0xfee0))
 }
 
 export function hiraganaToKatakana(text: string): string {
@@ -239,6 +245,17 @@ export function toKana(
       i += 1
       continue
     }
+    // Ejaan Hepburn: shimbun, sampo, dan hamma dibaca ん; matcha dibaca まっちゃ.
+    if (char === 'm' && next !== undefined && 'bpm'.includes(next)) {
+      out += generated('ん')
+      i += 1
+      continue
+    }
+    if (char === 't' && next === 'c') {
+      out += generated('っ')
+      i += 1
+      continue
+    }
     if (CONSONANTS.has(char) && char === next && char !== 'n') {
       out += generated('っ')
       i += 1
@@ -261,6 +278,61 @@ export function toKana(
     }
   }
   return options.katakana && !options.preserveKana ? hiraganaToKatakana(out) : out
+}
+
+/** Huruf yang ejaan romajinya lazim dipakai untuk huruf lain, berpasangan dengan huruf yang mungkin dimaksud. */
+const MEANT: Record<string, string> = {
+  な: 'んあ',
+  に: 'んい',
+  ぬ: 'んう',
+  ね: 'んえ',
+  の: 'んお',
+  にゃ: 'んや',
+  にゅ: 'んゆ',
+  にょ: 'んよ',
+  ず: 'づ',
+  ち: 'てぃ',
+}
+const AMBIGUOUS =
+  /[んン]?(?:[にニ][ゃゅょャュョ]|[なにぬねのナニヌネノ])|[ずズ]|[ちチ](?![ゃゅょェぇャュョ])/gu
+/** Batas letak yang dicoba berpasangan, supaya kalimat panjang tidak dinilai ribuan kali. */
+const MAX_PAIRED = 12
+
+/**
+ * "kinyoubi" terbaca きにょうび karena n-nya menyatu dengan huruf sesudahnya, "tsuzuku" terbaca つずく, dan "paatii"
+ * terbaca ぱあちい. Ejaan itu lazim, jadi hurufnya dikembalikan (きんようび, つづく, ぱあてぃい), tetapi hanya kalau
+ * hasilnya memang jawaban yang diterima.
+ */
+export function restoreSpelling(text: string, accepted: (text: string) => boolean): string {
+  if (accepted(text)) return text
+  const spots = [...text.matchAll(AMBIGUOUS)].map((match) => {
+    const [found] = match
+    const start = match.index
+    const last = found.at(-1)!
+    const meant = MEANT[katakanaToHiragana(found).replace(/^ん/u, '')]!
+    return {
+      start,
+      end: start + found.length,
+      meant: last === katakanaToHiragana(last) ? meant : hiraganaToKatakana(meant),
+    }
+  })
+  for (const spot of spots) {
+    const one = text.slice(0, spot.start) + spot.meant + text.slice(spot.end)
+    if (accepted(one)) return one
+  }
+  if (spots.length > MAX_PAIRED) return text
+  for (const [at, first] of spots.entries()) {
+    for (const second of spots.slice(at + 1)) {
+      const two =
+        text.slice(0, first.start) +
+        first.meant +
+        text.slice(first.end, second.start) +
+        second.meant +
+        text.slice(second.end)
+      if (accepted(two)) return two
+    }
+  }
+  return text
 }
 
 const CANONICAL = [

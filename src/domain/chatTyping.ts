@@ -1,5 +1,5 @@
 import { hasKanji } from './hints'
-import { katakanaToHiragana } from './romaji'
+import { katakanaToHiragana, restoreSpelling } from './romaji'
 
 /** Hasil koreksi balasan yang diketik: tidak ada benar atau salah, hanya seberapa dekat. */
 export type ReplyLevel = 'exact' | 'almost' | 'far'
@@ -124,9 +124,12 @@ function gradeModel(typed: string, { text, reading }: { text: string; reading: s
 }
 
 export function gradeClosest(
-  typed: string,
+  reply: string,
   models: readonly { text: string; reading: string }[],
 ): ReplyGrade & { model: string } {
+  const typed = restoreSpelling(reply, (text) =>
+    models.some((entry) => gradeModel(text, entry).gap === 0),
+  )
   let best: (ReplyGrade & { model: string }) | undefined
   for (const entry of models) {
     const grade = gradeModel(typed, entry)

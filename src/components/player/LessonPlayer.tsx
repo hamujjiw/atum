@@ -29,7 +29,7 @@ import { comboPageFor, type ComboPage } from '@/domain/combo'
 import type { Card, Item, Question, RomajiMode, TypeQuestion } from '@/domain/content'
 import { isChoiceQuestion } from '@/domain/content'
 import { describeQuestion } from '@/domain/questionReport'
-import { toKana } from '@/domain/romaji'
+import { restoreSpelling, toKana } from '@/domain/romaji'
 import {
   createRun,
   currentEntry,
@@ -394,11 +394,15 @@ export function LessonPlayer({
     if (isChoiceQuestion(question)) grade(isChoiceCorrect(question, choice))
     else if (question.type === 'L06') grade(isOrderCorrect(question, words))
     else if (question.type === 'L07') {
-      const finalized = toKana(typed, {
+      const kana = toKana(typed, {
         final: true,
         katakana:
           question.script === 'kata' || (!question.script && typedScriptRef.current === 'kata'),
         preserveKana: !question.script,
+      })
+      const finalized = restoreSpelling(kana, (text) => {
+        const result = gradeTyped?.(question, text)
+        return result ? result.correct && !result.almost : isTypedCorrect(question, text)
       })
       if (finalized !== typed) setTyped(finalized)
       const result = gradeTyped?.(question, finalized)

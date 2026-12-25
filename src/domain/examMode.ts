@@ -3,6 +3,7 @@
  * waktu per bagian, dan hasil yang memisahkan salah dan dilewati. Dipakai ulang oleh simulasi N5, contoh soal, dan
  * nanti ujian kota, tahap, serta Belajar di rumah.
  */
+import { restoreSpelling } from './romaji'
 import type { Question } from './content'
 import type { MascotId } from './mascot'
 import { pawEvidence } from './paw01'
@@ -164,7 +165,9 @@ export const choose = (run: SectionRun, choice: number | string): SectionRun => 
 
 /** Benar: ketikan lolos penilai soal ketik, atau nomor pilihan sama dengan kunci. */
 export const isRight = (question: ExamQuestion, answer: ExamAnswer) =>
-  question.check ? typeof answer === 'string' && question.check(answer) : answer === question.answer
+  question.check
+    ? typeof answer === 'string' && question.check(restoreSpelling(answer, question.check))
+    : answer === question.answer
 
 export const toggleFlag = (run: SectionRun, at = run.index): SectionRun => ({
   ...run,
