@@ -10,7 +10,7 @@ Halaman ini tidak memuat harga yang belum diumumkan, hitungan uang, atau data pe
 | --- | --- |
 | Belajar | Kana, lalu 168 Paw dalam 7 kota: Fukuoka 1 sampai 24, Hiroshima 25 sampai 48, Okayama 49 sampai 72, Kobe 73 sampai 96, Osaka 97 sampai 120, Kyoto 121 sampai 144, Nagoya 145 sampai 168 |
 | Latihan | Ulangan, tab Kata, Kotoba N3, Latihan soal N5 sampai N3, simulasi JLPT N5 sampai N3, simulasi JFT |
-| Buku PDF | Buku Paw 1 sampai 168 dan Buku JFT |
+| Buku PDF | Buku Paw 1 sampai 168 dan Buku JFT, hak unduhnya diperiksa server |
 | Suasana | Balap Kucing mingguan, event bulanan dengan komik, surat, cerita, obrolan, Lemari |
 | Paket | Halaman harga dan syarat, pengumuman, dan polling tanggal. **Belum dijual dan belum ada yang dikunci** |
 
@@ -49,7 +49,4 @@ Papan judul tahap di peta, kostum Juni sampai November, singgasana Maneki, bahas
 
 - 〜たり〜たりする ditambahkan ke Paw 41, sesudah kunci paket selesai.
 - Semua kostum event setara epic. Februari di kode disamakan bersama event Maret sampai Mei, sebelum 1 Februari.
-
-## Menunggu pendapat pemilik
-
-- 34 pola setara N2 atau N1 sudah keluar dari Latihan soal N3, tetapi masih diajarkan di Paw. Usulan: dibiarkan sebagai jembatan ke N2.
+- 34 pola setara N2 atau N1 tetap diajarkan di Paw N3 sebagai jembatan ke N2, tetapi tidak diuji di Latihan soal N3.
