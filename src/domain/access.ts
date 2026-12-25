@@ -112,8 +112,9 @@ const isSamplePaw = (pawId: string): boolean =>
 
 /**
  * Isi Paw boleh dilihat dari tab Kata, Kanji, dan Pola sebelum dipelajari. Paw yang telapaknya dikerjakan sendiri
- * sampai lulus tetap milik pengguna; Paw yang hanya ditandai selesai oleh tes mengikuti paketnya. Paw contoh tidak ikut: isinya baru terbuka sesudah dipelajari. Paw yang belum rilis bukan urusan
- * paket; penjaganya sendiri (`pawReleased`) yang menutupnya.
+ * sampai lulus tetap milik pengguna; Paw yang hanya ditandai selesai oleh tes mengikuti paketnya. Paw contoh tidak
+ * ikut: isinya baru terbuka sesudah dipelajari. Paw yang belum rilis bukan urusan paket; penjaganya sendiri
+ * (`pawReleased`) yang menutupnya.
  */
 export function canBrowsePaw(
   pawId: string,

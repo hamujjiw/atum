@@ -570,10 +570,11 @@ test.describe('kunci paket', () => {
     const enter = async (name: string) => {
       await page.goto('/kota')
       await page.getByRole('radio', { name: 'N4', exact: true }).click()
-      await page
-        .getByRole('button', { name: new RegExp(name) })
-        .first()
-        .click()
+      // Kota pertama di tingkat yang dipilih terbuka dengan sendirinya.
+      await expect(page.getByRole('button', { name: new RegExp(name) }).first()).toHaveAttribute(
+        'aria-expanded',
+        'true',
+      )
       return page.getByRole('button', { name: `Masuk ke ${name}` })
     }
     await expect(await enter('Okayama')).toHaveCount(0)
