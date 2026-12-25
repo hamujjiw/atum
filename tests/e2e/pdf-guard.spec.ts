@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from './base'
 import { type Access, canOpenPath, canOpenPaw } from '../../src/domain/access.ts'
 import type { Course } from '../../src/domain/content.ts'
-import { emptyProgress } from '../../src/domain/progressModel.ts'
+import { emptyProgress, type ProgressDoc } from '../../src/domain/progressModel.ts'
 
 // PDF Buku Paw dan Buku JFT dijaga di server (pdfGuard.mjs, dipanggil worker.mjs), bukan hanya di aplikasi.
 
@@ -28,8 +28,8 @@ interface Worker {
 }
 const guard = () => import('../../pdfGuard.mjs' as string) as Promise<Guard>
 
-const played = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1, xpEarned: 20 }
-const skipped = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1 }
+const skipped = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1, sessionsDone: 0 }
+const played = { ...skipped, xpEarned: 20 }
 
 const accounts = {
   'kunci mati': { lockAt: null, createdAt: now - 5 * DAY, plans: [] },
@@ -59,7 +59,7 @@ const accounts = {
   },
 } satisfies Record<string, Pick<Access, 'lockAt' | 'createdAt' | 'plans'>>
 
-const progresses = {
+const progresses: Record<string, ProgressDoc['lessons']> = {
   kosong: {},
   // 60 dikerjakan sendiri, 61 hanya ditandai selesai oleh tes, 62 ditandai lalu dikerjakan ulang.
   campur: {
