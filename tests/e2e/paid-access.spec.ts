@@ -1,5 +1,11 @@
 import { expect, test, type Page } from './base.ts'
-import { canOpenPaw, capPlacement, dailyCapOf, parseAccess } from '../../src/domain/access.ts'
+import {
+  canBrowsePaw,
+  canOpenPaw,
+  capPlacement,
+  dailyCapOf,
+  parseAccess,
+} from '../../src/domain/access.ts'
 import { cityPlacementOutcome } from '../../src/domain/cityPlacement.ts'
 import { allMapPaws, markPawsCompleted } from '../../src/domain/pawMap.ts'
 import { CURRICULUM_VERSION, emptyProgress } from '../../src/domain/progressModel.ts'
@@ -131,15 +137,16 @@ test('aturan: satu fungsi untuk kunci mati, akun lama, akun baru, paket, dan Paw
   const now = Date.now()
   const open = (access: unknown, number: number, progress = emptyProgress(), admin = false) =>
     canOpenPaw(paw(number), { access: parseAccess(access), progress, now, admin })
-  const edge = (access: unknown) => [24, 25, 48, 49, 168].filter((number) => open(access, number))
-  const all = [24, 25, 48, 49, 168]
+  // Paw 25 dan 49 adalah Paw contoh, jadi batasnya diuji di Paw sesudahnya.
+  const all = [24, 26, 48, 50, 168]
+  const edge = (access: unknown) => all.filter((number) => open(access, number))
   expect(edge(null)).toEqual(all)
   expect(edge(rights({ lockAt: null }))).toEqual(all)
   expect(edge(rights({ lockAt: day(1) }))).toEqual(all)
   expect(edge(rights())).toEqual([24])
   expect(edge(rights({ createdAt: null }))).toEqual([24])
   expect(edge(rights({ createdAt: LOCK }))).toEqual([24])
-  expect(edge(rights({ createdAt: EARLY }))).toEqual([24, 25, 48])
+  expect(edge(rights({ createdAt: EARLY }))).toEqual([24, 26, 48])
   expect(edge(rights({ plans: [plan('pass', -5, 25)] }))).toEqual(all)
   expect(edge(rights({ plans: [plan('pass', -40, -1)] }))).toEqual([24])
   expect(edge(rights({ plans: [plan('pass', 5, 35)] }))).toEqual([24])
@@ -154,6 +161,33 @@ test('aturan: satu fungsi untuk kunci mati, akun lama, akun baru, paket, dan Paw
   expect(open(rights(), 61, progress)).toBe(false)
 })
 
+test('aturan: Paw pertama tiap kota bisa dimainkan tanpa paket, isinya di tab lain baru terbuka sesudah dipelajari', () => {
+  const samples = [25, 49, 73, 97, 121, 145]
+  const check = (access: unknown, done: string[] = []) => ({
+    access: parseAccess(access),
+    progress: { ...emptyProgress(), lessons: markPawsCompleted({}, done, 1) },
+    now: Date.now(),
+    admin: false,
+  })
+  const beyond = Array.from({ length: 144 }, (_, index) => index + 25)
+  const paths = (number: number) => [`/pelajaran/${paw(number)}`, `/dengar/${paw(number)}`]
+  const course = stagesJson as unknown as Course
+  expect(beyond.filter((number) => canOpenPaw(paw(number), check(rights())))).toEqual(samples)
+  expect(beyond.filter((number) => canBrowsePaw(paw(number), check(rights())))).toEqual([])
+  expect(canBrowsePaw(paw(49), check(rights(), [paw(49)]))).toBe(true)
+  expect(canBrowsePaw(paw(50), check(rights(), [paw(49)]))).toBe(false)
+  expect(canBrowsePaw(paw(25), check(rights({ createdAt: EARLY })))).toBe(true)
+  expect(canBrowsePaw(paw(49), check(rights({ createdAt: EARLY })))).toBe(false)
+  expect(canBrowsePaw(paw(49), check(rights({ plans: [plan('pass', -5, 25)] })))).toBe(true)
+  for (const number of samples) {
+    for (const path of paths(number)) expect(canOpenPath(course, path, check(rights()))).toBe(true)
+    for (const path of paths(number + 1))
+      expect(canOpenPath(course, path, check(rights()))).toBe(false)
+  }
+  // Tes tiket membuka kota yang Paw pertamanya memang bisa dimainkan.
+  expect(canOpenPath(course, '/tiket/osaka', check(rights()))).toBe(true)
+})
+
 test('aturan: batas koban harian 25 selama paket berlaku, 15 untuk yang lain', () => {
   const cap = (plans: unknown[]) => dailyCapOf(parseAccess(rights({ plans })), Date.now())
   expect(dailyCapOf(null, Date.now())).toBe(15)
@@ -165,18 +199,36 @@ test('aturan: batas koban harian 25 selama paket berlaku, 15 untuk yang lain', (
 })
 
 test('aturan: tes penempatan tidak menandai Paw terkunci sebagai selesai', () => {
+  const check =
+    (access: unknown, done: string[] = []) =>
+    (id: string) =>
+      canBrowsePaw(id, {
+        access: parseAccess(access),
+        progress: { ...emptyProgress(), lessons: markPawsCompleted({}, done, 1) },
+        now: Date.now(),
+        admin: false,
+      })
+  const free = allMapPaws.slice(0, 24).map(({ id }) => id)
   const osaka = cityPlacementOutcome(4, false)
-  const check = (access: unknown) => (id: string) =>
-    canOpenPaw(id, {
-      access: parseAccess(access),
-      progress: emptyProgress(),
-      now: Date.now(),
-      admin: false,
-    })
   expect(capPlacement(osaka, check(null))).toBe(osaka)
-  const capped = capPlacement(osaka, check(rights()))
-  expect(capped.startUnit).toBe('paw-25')
-  expect(capped.skippedUnitIds).toEqual(allMapPaws.slice(0, 24).map(({ id }) => id))
+  // Tertempat di N3 tanpa paket: mulai dari Paw contoh Osaka, sedangkan Hiroshima, Okayama, dan Kobe tidak ikut.
+  expect(capPlacement(osaka, check(rights()))).toEqual({
+    startUnit: 'paw-97',
+    skippedUnitIds: free,
+    openCity: 'osaka',
+    arrivePath: '/pelajaran/paw-97',
+  })
+  expect(capPlacement(osaka, check(rights({ createdAt: EARLY }))).skippedUnitIds).toHaveLength(48)
+  // Sebagian kota dikuasai tetap mulai dari Paw contohnya, dan yang sudah lulus tidak diulang.
+  expect(capPlacement(cityPlacementOutcome(4, false, 6), check(rights())).startUnit).toBe('paw-97')
+  expect(capPlacement(osaka, check(rights(), [paw(97)])).arrivePath).toBe('/belajar')
+  expect(capPlacement(cityPlacementOutcome(6, true), check(rights()))).toMatchObject({
+    startUnit: 'paw-145',
+    openCity: 'nagoya',
+    arrivePath: '/pelajaran/paw-145',
+  })
+  const hiroshima = cityPlacementOutcome(0, true)
+  expect(capPlacement(hiroshima, check(rights()))).toBe(hiroshima)
 })
 
 test('aturan: alamat lain yang memuat materi berbayar memakai kunci yang sama', () => {
@@ -295,17 +347,16 @@ test.describe('kunci paket', () => {
       '/ujian-tahap/2012',
       '/lompat-tahap/2002',
       '/ujian/latihan/2001',
-      '/tiket/okayama',
     ])
       await expectLocked(page, path)
     expect(server.requests).not.toContain('rpc/access_public')
   })
 
-  test('akun lama: Hiroshima terbuka, Okayama terkunci', async ({ page }) => {
+  test('akun lama: Hiroshima terbuka, Okayama terkunci sesudah Paw contohnya', async ({ page }) => {
     await signedIn(page, rights({ createdAt: EARLY }), { done: range(1, 48), city: 'okayama' })
     await expectOpen(page, '/pelajaran/paw-48')
-    await expectLocked(page, '/pelajaran/paw-49')
-    await expectLocked(page, '/tiket/okayama')
+    await expectOpen(page, '/pelajaran/paw-49')
+    await expectLocked(page, '/pelajaran/paw-50')
   })
 
   for (const [name, plans] of [
@@ -370,8 +421,10 @@ test.describe('kunci paket', () => {
   test('Pass habis di tengah pelajaran: pelajaran itu tidak terputus, yang berikutnya terkunci', async ({
     page,
   }) => {
-    const server = await signedIn(page, rights({ plans: [plan('pass', -5, 25)] }))
-    await expectOpen(page, '/pelajaran/paw-25')
+    const server = await signedIn(page, rights({ plans: [plan('pass', -5, 25)] }), {
+      done: range(1, 25),
+    })
+    await expectOpen(page, '/pelajaran/paw-26')
     server.setAccess(rights())
     const pulled = page.waitForResponse(`${FAKE_SUPABASE}/rest/v1/rpc/sync_pull`)
     await page.evaluate(() => window.dispatchEvent(new Event('online')))
@@ -380,7 +433,7 @@ test.describe('kunci paket', () => {
       .poll(() => page.evaluate(() => localStorage.getItem('atum:akses')))
       .toContain('"plans":[]')
     await expect(lesson(page)).toBeVisible()
-    await expectLocked(page, '/pelajaran/paw-25')
+    await expectLocked(page, '/pelajaran/paw-26')
   })
 
   const city = (page: Page, name: string) => page.getByRole('radio', { name, exact: true })
@@ -436,7 +489,7 @@ test.describe('kunci paket', () => {
       await expect(page.locator('#kosakata')).toBeVisible()
     })
 
-  test('akun baru: kata, pola, kanji, halaman dengar, dan alamat bersandi ikut terkunci', async ({
+  test('akun baru: kata, pola, dan kanji Paw contoh terkunci sampai dipelajari, Paw lain terkunci paket', async ({
     page,
   }) => {
     await signedIn(page, rights())
@@ -445,14 +498,14 @@ test.describe('kunci paket', () => {
     await expect(page.getByRole('heading', { level: 2, name: /^Paw \d+: / })).toHaveCount(0)
     await more(page).click()
     await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
-    await expect(locked(page)).toBeVisible()
+    await expect(lesson(page)).toBeVisible()
 
     await page.goto('/ulangan?bagian=pola')
     await city(page, 'Hiroshima').click()
     await page.getByRole('radio', { name: /^Semua \d+$/ }).click()
     await patternRow(page, 25).click()
     await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
-    await expect(locked(page)).toBeVisible()
+    await expect(lesson(page)).toBeVisible()
     await page.goto('/ulangan?bagian=pola')
     await city(page, 'Hiroshima').click()
     await page.getByRole('searchbox').fill('paw 26')
@@ -463,6 +516,15 @@ test.describe('kunci paket', () => {
     await expect(page.getByRole('button', { name: /^Pelajari \d+ kanji/ })).toHaveCount(0)
     await kanjiCell(page, 25).click()
     await expect(page).toHaveURL(/\/pelajaran\/paw-25$/)
+    await expect(lesson(page)).toBeVisible()
+
+    await kanjiBoard(page, 'Hiroshima')
+    const heading = (number: number) =>
+      page.getByRole('heading', { level: 2, name: `Paw ${number}`, exact: true })
+    await expect(heading(25).locator('svg')).toBeVisible()
+    await expect(heading(26).locator('svg')).toBeVisible()
+    await kanjiCell(page, 26).click()
+    await expect(page).toHaveURL(/\/pelajaran\/paw-26$/)
     await expect(locked(page)).toBeVisible()
 
     for (const path of ['/dengar/paw-26', '/PELAJARAN/paw-26', '/pelajaran/paw%2D26'])
@@ -546,6 +608,17 @@ test.describe('kunci paket', () => {
       await expectOpen(page, path)
     await page.goto('/ulangan/kilat')
     await expect(page.getByRole('button', { name: /^Mulai/ })).toBeVisible()
+  })
+
+  test('akun baru: kata dan kanji Paw contoh terbuka sesudah Pawnya lulus', async ({ page }) => {
+    await signedIn(page, rights(), { done: range(1, 25) })
+    await page.goto('/kata')
+    await city(page, 'Hiroshima').click()
+    await expect(page.getByRole('heading', { level: 2, name: /^Paw 25: / })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Lihat 23 Paw berikutnya' })).toBeVisible()
+    await kanjiBoard(page, 'Hiroshima')
+    await kanjiCell(page, 25).click()
+    await expect(page.getByRole('dialog').getByText('Dipakai di')).toBeVisible()
   })
 
   test('Pass habis: isi jari yang sudah dikerjakan tetap ada, sisanya terkunci', async ({
@@ -658,15 +731,15 @@ test.describe('kunci paket', () => {
     await page.setViewportSize({ width: 375, height: 660 })
     const server = await fakeSupabase(page, [])
     const state = accountState('new')
-    state.progress.lessons = markPawsCompleted({}, range(1, 24), Date.now() - DAY)
+    state.progress.lessons = markPawsCompleted({}, range(1, 25), Date.now() - DAY)
     state.user!.settings.arrivals = ['fukuoka', 'hiroshima']
     await seedAccount(page, state)
     await expectOpen(page, '/pelajaran/paw-24')
     expect(server.requests).not.toContain('rpc/access_public')
     server.setAccess(rights({ lockAt: null }))
-    await expectOpen(page, '/pelajaran/paw-25')
+    await expectOpen(page, '/pelajaran/paw-26')
     server.setAccess(rights({ shop: true }))
-    await expectLocked(page, '/pelajaran/paw-25')
+    await expectLocked(page, '/pelajaran/paw-26')
     await expect(page.getByRole('button', { name: 'Masuk ke akunku' })).toBeVisible()
     await page.getByRole('button', { name: 'Lihat paket' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Paket atum' })).toBeVisible()
@@ -760,7 +833,7 @@ test.describe('kunci paket', () => {
         ])
         expect(height, name).toBeLessThanOrEqual(view!)
       }
-      await page.goto('/pelajaran/paw-25')
+      await page.goto('/pelajaran/paw-26')
       const see = page.getByRole('button', { name: lang === 'id' ? 'Lihat paket' : 'See plans' })
       await expect(see).toBeVisible()
       await fits('terkunci')

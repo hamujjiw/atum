@@ -3,11 +3,12 @@ import { DAILY_CAP, PLAN_DAILY_CAP } from './closet'
 import type { Course } from './content'
 import { pawEvidence } from './paw01'
 import {
-  allMapPaws,
   isPawId,
   isPawMapCity,
+  PAW_MAP_CITIES,
   pawCityExamId,
   pawCityFinalStage,
+  pawCityOf,
   pawCityOfStage,
   pawIndexOf,
   pawReleased,
@@ -103,17 +104,29 @@ export interface AccessCheck {
   admin: boolean
 }
 
+/** Paw contoh: Paw pertama tiap kota, bisa dimainkan siapa saja tanpa paket. */
+const isSamplePaw = (pawId: string): boolean =>
+  PAW_MAP_CITIES.some((city) => pawsOfCity(city)[0]?.id === pawId)
+
 /**
- * Satu-satunya aturan kunci paket: boleh atau tidak membuka sebuah Paw. Paw yang telapaknya sudah lulus tetap milik
- * pengguna. Paw yang belum rilis bukan urusan paket; penjaganya sendiri (`pawReleased`) yang menutupnya.
+ * Isi Paw boleh dilihat dari tab Kata, Kanji, dan Pola sebelum dipelajari. Paw yang telapaknya sudah lulus tetap
+ * milik pengguna. Paw contoh tidak ikut: isinya baru terbuka sesudah dipelajari. Paw yang belum rilis bukan urusan
+ * paket; penjaganya sendiri (`pawReleased`) yang menutupnya.
  */
-export function canOpenPaw(pawId: string, { access, progress, now, admin }: AccessCheck): boolean {
+export function canBrowsePaw(
+  pawId: string,
+  { access, progress, now, admin }: AccessCheck,
+): boolean {
   if (admin || access?.lockAt == null || now < access.lockAt) return true
   if (!pawReleased(pawId) || pawEvidence(progress, 'palm', pawId) || activePlan(access, now))
     return true
   const early = access.createdAt !== null && access.createdAt < access.lockAt
   return pawIndexOf(pawId) < (early ? EARLY_FREE_PAWS : FREE_PAWS)
 }
+
+/** Satu-satunya aturan kunci paket untuk memainkan sebuah Paw. */
+export const canOpenPaw = (pawId: string, check: AccessCheck): boolean =>
+  isSamplePaw(pawId) || canBrowsePaw(pawId, check)
 
 interface Material {
   paws: string[]
@@ -214,18 +227,23 @@ export function canOpenPath(course: Course, pathname: string, check: AccessCheck
 
 /**
  * Hasil tes penempatan yang melompati materi terkunci: hanya Paw yang boleh dibuka yang ditandai selesai, supaya tes
- * tidak menjadi jalan membuka materi berbayar.
+ * tidak menjadi jalan membuka materi berbayar. Kota hasil tesnya tetap terbuka (`openCity`) dan dimulai dari Paw
+ * contohnya; kota berbayar yang dilewati tetap tertutup. Pakai `canBrowsePaw`, supaya Paw contoh tidak ikut
+ * ditandai selesai.
  */
-export function capPlacement<T extends { startUnit: string; skippedUnitIds: string[] }>(
-  outcome: T,
-  canOpen: (pawId: string) => boolean,
-): T {
-  const blocked = outcome.skippedUnitIds.filter((id) => isPawId(id) && !canOpen(id))
-  if (blocked.length === 0) return outcome
-  const start = allMapPaws.find((paw) => blocked.includes(paw.id))!.id
+export function capPlacement<
+  T extends { startUnit: string; skippedUnitIds: string[]; arrivePath: string },
+>(outcome: T, canBrowse: (pawId: string) => boolean): T & { openCity?: string } {
+  const blocked = outcome.skippedUnitIds.filter((id) => isPawId(id) && !canBrowse(id))
+  const openCity = pawCityOf(outcome.startUnit)
+  if (blocked.length === 0 || !openCity) return outcome
+  const sample = pawsOfCity(openCity)[0]!.id
   return {
     ...outcome,
-    startUnit: start,
+    startUnit: sample,
     skippedUnitIds: outcome.skippedUnitIds.filter((id) => !blocked.includes(id)),
+    openCity,
+    // Paw contoh yang sudah pernah lulus tidak dimainkan ulang.
+    arrivePath: canBrowse(sample) ? '/belajar' : `/pelajaran/${sample}`,
   }
 }

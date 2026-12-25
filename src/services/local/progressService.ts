@@ -526,7 +526,7 @@ export const progressService: ProgressService = {
     })
   },
 
-  async applyPlacement({ startUnit, skippedUnitIds, knownScripts, knownKanaIds }) {
+  async applyPlacement({ startUnit, skippedUnitIds, openCity, knownScripts, knownKanaIds }) {
     const now = Date.now()
     const learned = await unitItemIds(skippedUnitIds)
     const skippedPaws = skippedUnitIds.filter(isPawId)
@@ -534,6 +534,8 @@ export const progressService: ProgressService = {
       const user = state.user ?? newUser(now)
       const units = { ...state.progress.units }
       for (const id of skippedUnitIds) units[id] = { status: 'completed' }
+      if (openCity)
+        units[ticketId(openCity)] = { ...units[ticketId(openCity)], status: 'completed' }
       // Jangan timpa ulangan esok hari yang masih menunggu pada Paw yang telapaknya sudah lulus sebelumnya.
       const newlySkippedPaws = skippedPaws.filter((id) => !pawEvidence(state.progress, 'palm', id))
       const lessons = markPawsCompleted(state.progress.lessons, newlySkippedPaws, now)

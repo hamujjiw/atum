@@ -232,7 +232,7 @@ export function PatternBoard() {
   const { user, progress } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
   const admin = useAdmin()
-  const { canOpen } = usePaidLock()
+  const { canBrowse } = usePaidLock()
   const [adminAllLearned] = useDevicePref('adminAllLearned')
   const allLearned = admin && adminAllLearned
   const [query, setQuery] = useState('')
@@ -430,7 +430,7 @@ export function PatternBoard() {
                           type="button"
                           className={cx(styles.row, !done && styles.rowLocked)}
                           onClick={() =>
-                            done || canOpen(entry.pawId)
+                            done || canBrowse(entry.pawId)
                               ? setOpen(entry)
                               : navigate(`/pelajaran/${entry.pawId}`)
                           }

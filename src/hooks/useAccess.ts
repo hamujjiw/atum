@@ -1,6 +1,7 @@
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import {
   accessFor,
+  canBrowsePaw,
   canOpenPaw,
   canOpenPath,
   dailyCapOf,
@@ -39,6 +40,8 @@ export function usePaidLock() {
       /** Kunci belum berlaku: materi paket masih gratis dan diberi catatan halus. */
       preview: access?.lockAt == null || now < access.lockAt,
       canOpen: (pawId: string) => canOpenPaw(pawId, check),
+      /** Untuk daftar isi Paw di luar pelajarannya: Paw contoh tetap tertutup sampai dipelajari. */
+      canBrowse: (pawId: string) => canBrowsePaw(pawId, check),
       canOpenPath: (pathname: string) => canOpenPath(course, pathname, check),
     }
   }, [access, progress, now, admin])
