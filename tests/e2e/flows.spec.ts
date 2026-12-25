@@ -84,6 +84,7 @@ async function cityAnswers(page: Page, city: string, missFrom = Infinity): Promi
       fukuoka: 'paw-fukuoka-ujian',
       hiroshima: 'paw-hiroshima-ujian',
       okayama: 'paw-okayama-ujian',
+      osaka: 'paw-osaka-ujian',
     }
     const exam = pawExams[ids[city]!]
     return exam.questions.map((q: { answer: string }) => q.answer)
@@ -325,8 +326,13 @@ test('tes penempatan: pintu Cari levelmu di /kota dan /pengaturan kembali ke asa
   await expect(button(page, 'Cari levelmu')).toBeVisible()
   await button(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
+  await expect(page.getByRole('heading', { name: 'Mau tes level mana?' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^N5:/ })).toHaveAttribute('aria-pressed', 'true')
+  await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Tes Hiroshima' })).toBeVisible()
   await expect(page.getByText(/otomatis berhenti begitu levelmu ketemu/)).toBeVisible()
+  await button(page, 'Kembali').click()
+  await expect(page.getByRole('heading', { name: 'Mau tes level mana?' })).toBeVisible()
   await button(page, 'Kembali').click()
   await expect(page).toHaveURL(/\/kota$/)
 
@@ -337,7 +343,7 @@ test('tes penempatan: pintu Cari levelmu di /kota dan /pengaturan kembali ke asa
   await page.goto('/pengaturan')
   await page.getByRole('button', { name: /Cari levelmu/ }).click()
   await expect(page).toHaveURL(/\/tes$/)
-  await expect(page.getByRole('heading', { name: 'Tes Hiroshima' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Mau tes level mana?' })).toBeVisible()
   await button(page, 'Kembali').click()
   await expect(page).toHaveURL(/\/pengaturan$/)
 
@@ -353,6 +359,81 @@ test('tes penempatan: pintu Cari levelmu di /kota dan /pengaturan kembali ke asa
   await expect(page.getByRole('button', { name: /Cari levelmu/ })).toHaveCount(0)
   await page.goto('/kota')
   await expect(button(page, 'Cari levelmu')).toHaveCount(0)
+})
+
+async function levelTest(page: Page, done: number, level: RegExp, from = '/pengaturan') {
+  const state = accountState('new')
+  for (let i = 1; i <= done; i += 1)
+    state.progress.units[`paw-${String(i).padStart(2, '0')}`] = { status: 'completed' }
+  await seedAccount(page, state)
+  await page.goto(from)
+  await page.getByRole('button', { name: /Cari levelmu/ }).click()
+  await page.getByRole('button', { name: level }).click()
+  await button(page, 'Lanjut').click()
+  const read = () =>
+    page.evaluate(() => {
+      const { progress, srs } = JSON.parse(localStorage.getItem('atum:v1')!)
+      return { units: progress.units, placement: progress.placement, srs: srs.items }
+    })
+  return { before: await read(), read }
+}
+const paws = (units: object) => Object.keys(units).filter((id) => id.startsWith('paw-'))
+
+test('tes penempatan per level: gagal total di N3 tidak menandai Paw yang dilompati', async ({
+  page,
+}) => {
+  const { before, read } = await levelTest(page, 5, /^N3:/, '/kota')
+  await expect(page.getByRole('heading', { name: 'Tes Osaka' })).toBeVisible()
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Lanjut dari Paw kamu/, async () => DONT_KNOW)
+  await button(page, 'Pilih level lain').click()
+  await expect(page.getByRole('heading', { name: 'Mau tes level mana?' })).toBeVisible()
+  expect(await read()).toEqual(before)
+  await page.getByRole('button', { name: /^N4:/ }).click()
+  await button(page, 'Lanjut').click()
+  await expect(page.getByRole('heading', { name: 'Tes Okayama' })).toBeVisible()
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Lanjut dari Paw kamu/, async () => DONT_KNOW)
+  await button(page, 'Lanjut belajar').click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  expect(await read()).toEqual(before)
+})
+
+test('tes penempatan per level: sebagian N3 dikuasai membuka sampai Paw itu', async ({ page }) => {
+  const { read } = await levelTest(page, 5, /^N3:/)
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /^Mulai dari Paw 99$/, await cityAnswers(page, 'osaka', 5))
+  await button(page, 'Mulai Paw 99').click()
+  // Layar "Lanjut dari Paw kamu" tidak boleh muncul saat hasilnya disimpan.
+  await expect(page.getByRole('heading', { name: 'Lanjut dari Paw kamu' })).toHaveCount(0)
+  await button(page, 'Mulai tanpa aksesori').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-99$/)
+  expect(paws((await read()).units)).toHaveLength(98)
+})
+
+test('tes penempatan per level: yang sudah lebih jauh tidak dikirim mundur', async ({ page }) => {
+  const { before, read } = await levelTest(page, 40, /^N5:/)
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Lanjut dari Paw kamu/, await cityAnswers(page, 'hiroshima', 10))
+  await button(page, 'Lanjut belajar').click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  expect(await read()).toEqual(before)
+})
+
+test('tes penempatan per level: lulus Okayama lalu gagal Kobe tetap menyimpan Okayama', async ({
+  page,
+}) => {
+  test.slow()
+  const { read } = await levelTest(page, 5, /^N4:/)
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Kamu lulus Okayama!/, await cityAnswers(page, 'okayama'))
+  await button(page, 'Lanjut').click()
+  await button(page, 'Lanjut tes Kobe').click()
+  await playUntil(page, /Mulai dari awal Kobe/, async () => DONT_KNOW)
+  await button(page, 'Mulai Kobe').click()
+  await button(page, 'Mulai tanpa aksesori').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-73$/)
+  expect(paws((await read()).units)).toHaveLength(72)
 })
 
 test('tes penempatan: gagal Hiroshima pada admin menjaga progres lama dan mulai Paw 25', async ({

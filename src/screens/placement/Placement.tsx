@@ -6,6 +6,7 @@ import { Button } from '@/components/ui'
 import {
   cityPlacementOutcome,
   firstOpenPlacementIndex,
+  openPlacementLevels,
   placementCities,
   placementReach,
 } from '@/domain/cityPlacement'
@@ -20,6 +21,7 @@ import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import jlpt from '@/styles/Jlpt.module.css'
 import { placementExam } from '../lesson/pawExam'
+import { LevelChoice } from '../onboarding/OnboardingRoute'
 import { SkipCelebration } from './SkipCelebration'
 import { Milestone, MilestoneHandoff } from '../lesson/Milestone'
 import styles from './Placement.module.css'
@@ -38,16 +40,25 @@ export function Placement() {
     ? placementCities.findIndex(({ id }) => id === shortcutCityId)
     : -1
   const levelShortcut = shortcutIndex !== -1
+  // Keadaan saat tes dibuka: hasil yang sedang disimpan tidak boleh mengubah layar hasil.
+  const [pawDone] = useState(
+    () => (pawId: string) =>
+      progress.units[pawId]?.status === 'completed' ||
+      Boolean(pawEvidence(progress, 'palm', pawId)),
+  )
+  // Dari Pilih kota atau Pengaturan: pengguna yang sudah belajar memilih level tesnya sendiri.
+  const [openLevels] = useState(() => (returnTo ? openPlacementLevels(pawDone) : []))
+  const choosesLevel = openLevels.length > 1
   const [cityIndex, setCityIndex] = useState(() => {
     if (levelShortcut) return shortcutIndex
-    const firstOpen = firstOpenPlacementIndex(
-      (pawId) =>
-        progress.units[pawId]?.status === 'completed' ||
-        Boolean(pawEvidence(progress, 'palm', pawId)),
-    )
+    const firstOpen = firstOpenPlacementIndex(pawDone)
     return firstOpen === -1 ? Math.max(0, placementCities.length - 1) : firstOpen
   })
-  const [step, setStep] = useState<'bridge' | 'test' | 'result' | 'celebrate'>('bridge')
+  /** Kota pertama tes ini; gagal total di sini berarti belum ada yang terbukti. */
+  const [startIndex, setStartIndex] = useState(cityIndex)
+  const [step, setStep] = useState<'level' | 'bridge' | 'test' | 'result' | 'celebrate'>(
+    choosesLevel ? 'level' : 'bridge',
+  )
   const [result, setResult] = useState<PlayerResult | null>(null)
   const [gift, setGift] = useState<SetId | null>(null)
   const [busy, setBusy] = useState(false)
@@ -75,6 +86,12 @@ export function Placement() {
   const outcome = fallback
     ? cityPlacementOutcome(cityIndex - 1, false)
     : cityPlacementOutcome(cityIndex, passed, reach)
+  // Yang sudah punya progres tidak dipindahkan kalau tesnya belum membuktikan apa pun: Paw yang dilompati tetap belum
+  // selesai (pilih N3 lalu gagal), dan yang sudah lebih jauh tidak dikirim mundur.
+  const stays =
+    Boolean(returnTo) &&
+    !passed &&
+    ((reach === 0 && cityIndex === startIndex) || outcome.skippedUnitIds.every(pawDone))
   // Materi yang butuh paket tidak ikut ditandai selesai.
   const applied = capPlacement(outcome, canOpen)
   const startCode = outcome.startUnit.slice('paw-'.length)
@@ -131,6 +148,27 @@ export function Placement() {
     )
   }
 
+  if (step === 'level') {
+    return (
+      <LevelChoice
+        title={t.placement.levelTitle}
+        options={openLevels.map((entry) => entry.level)}
+        onContinue={(level) => {
+          const index = openLevels.find((entry) => entry.level === level)!.cityIndex
+          setStartIndex(index)
+          setCityIndex(index)
+          setResult(null)
+          setStep('bridge')
+        }}
+        secondary={() => (
+          <Button block variant="ghost" onClick={leave}>
+            {t.common.back}
+          </Button>
+        )}
+      />
+    )
+  }
+
   if (step === 'bridge') {
     return (
       <LearningHandoff
@@ -140,9 +178,31 @@ export function Placement() {
         <Button block autoFocus onClick={() => setStep('test')}>
           {t.common.continue}
         </Button>
-        <Button block variant="ghost" onClick={leave}>
+        <Button block variant="ghost" onClick={choosesLevel ? () => setStep('level') : leave}>
           {t.common.back}
         </Button>
+      </LearningHandoff>
+    )
+  }
+
+  if (step === 'result' && stays) {
+    return (
+      <LearningHandoff title={t.placement.stayTitle} detail={t.placement.stayDetail} mood="idle">
+        <Button
+          block
+          autoFocus
+          onClick={() => {
+            progressService.chooseKanaStart()
+            navigate('/belajar', { replace: true })
+          }}
+        >
+          {t.review.continueLearning}
+        </Button>
+        {choosesLevel && (
+          <Button block variant="ghost" onClick={() => setStep('level')}>
+            {t.placement.otherLevel}
+          </Button>
+        )}
       </LearningHandoff>
     )
   }

@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Card, Cat, ChoiceButton, Icon, Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
@@ -87,24 +87,29 @@ export function OnboardingRoute({ skipKana = false }: { skipKana?: boolean } = {
   )
 }
 
-export function KanaLevelChoice() {
-  const [selected, select] = useState<(typeof levels)[number]>('N5')
-  const navigate = useNavigate()
-  const placement = (shortcut?: 'N4' | 'N3') => {
-    if (!shortcut) progressService.chooseKanaStart()
-    navigate('/tes', {
-      replace: true,
-      state: { fromKanaLevelChoice: true, kanaShortcut: shortcut },
-    })
-  }
+type LevelName = (typeof levels)[number]
+
+/** Pilihan level satu layar, dipakai setelah lulus kana dan sebelum tes penempatan dari Pilih kota atau Pengaturan. */
+export function LevelChoice({
+  title,
+  options = levels,
+  onContinue,
+  secondary,
+}: {
+  title: string
+  options?: readonly LevelName[]
+  onContinue: (level: LevelName) => void
+  secondary?: (level: LevelName) => ReactNode
+}) {
+  const [selected, select] = useState<LevelName>(options[0] ?? 'N5')
   return (
     <main className={styles.screen}>
       <div className={styles.body}>
         <h1 className={styles.title} id="kana-level-title">
-          {t.onboarding.levelTitle}
+          {title}
         </h1>
         <div className={styles.levelChoices} role="group" aria-labelledby="kana-level-title">
-          {levels.map((level) => {
+          {options.map((level) => {
             const stops = routeCities.filter((city) => city.jlptLevel === level)
             if (!stops.length) return null
             return (
@@ -135,25 +140,42 @@ export function KanaLevelChoice() {
         </div>
       </div>
       <div className={cx(styles.foot, styles.levelFoot)}>
-        <Button
-          block
-          onClick={() => {
-            if (selected === 'N4' || selected === 'N3') {
-              placement(selected)
-            } else {
-              progressService.chooseKanaStart()
-              navigate(BEGINNER_PAW_PATH, { replace: true })
-            }
-          }}
-        >
+        <Button block onClick={() => onContinue(selected)}>
           {t.common.continue}
         </Button>
-        {selected === 'N5' && (
+        {secondary?.(selected)}
+      </div>
+    </main>
+  )
+}
+
+export function KanaLevelChoice() {
+  const navigate = useNavigate()
+  const placement = (shortcut?: 'N4' | 'N3') => {
+    if (!shortcut) progressService.chooseKanaStart()
+    navigate('/tes', {
+      replace: true,
+      state: { fromKanaLevelChoice: true, kanaShortcut: shortcut },
+    })
+  }
+  return (
+    <LevelChoice
+      title={t.onboarding.levelTitle}
+      onContinue={(level) => {
+        if (level !== 'N5') {
+          placement(level)
+          return
+        }
+        progressService.chooseKanaStart()
+        navigate(BEGINNER_PAW_PATH, { replace: true })
+      }}
+      secondary={(level) =>
+        level === 'N5' && (
           <Button block variant="ghost" onClick={() => placement()}>
             {t.kanaGate.findLevel}
           </Button>
-        )}
-      </div>
-    </main>
+        )
+      }
+    />
   )
 }

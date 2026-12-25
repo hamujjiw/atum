@@ -365,6 +365,10 @@ export const t: Strings = {
     },
   },
   placement: {
+    levelTitle: 'Which level do you want to test?',
+    otherLevel: 'Pick another level',
+    stayTitle: 'Continue from your Paw',
+    stayDetail: 'Your progress is safe.',
     cityTest: (city: string) => `${city} test`,
     cityTestDetail: (count: number) =>
       `Up to ${count} questions (±${Math.max(3, Math.ceil(count / 6))} min), stops automatically once we find your level.`,
@@ -1223,6 +1227,7 @@ export const t: Strings = {
     inHours: (hours: number) => (hours <= 1 ? 'within 1 hour' : `in ${hours} hours`),
     inDays: (days: number) => `in ${days} ${plural(days, 'day', 'days')}`,
     levels: 'Your memory',
+    levelsHint: 'Moves up when you review on time.',
     practiceDone: 'Practice done!',
     flash: {
       name: 'Speed challenge',

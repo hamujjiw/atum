@@ -100,6 +100,14 @@ for (const [width, height] of [
       expect(Math.abs(scoreBox!.x - choiceBox!.x)).toBeLessThanOrEqual(2)
     })
 
+    test('pilih level tes penempatan', async ({ page }) => {
+      await seedAccount(page, accountState('new'))
+      await page.goto('/pengaturan')
+      await page.getByRole('button', { name: /Cari levelmu/ }).click()
+      await expect(page.getByRole('heading', { name: 'Mau tes level mana?' })).toBeVisible()
+      await expectOneBlock(page, 'pilih level')
+    })
+
     test('huruf bertitik', async ({ page }) => {
       await seedAccount(page, graduate())
       await page.goto('/persiapan-kana/bertitik')

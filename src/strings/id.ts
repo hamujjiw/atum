@@ -383,6 +383,10 @@ export const t = {
     },
   },
   placement: {
+    levelTitle: 'Mau tes level mana?',
+    otherLevel: 'Pilih level lain',
+    stayTitle: 'Lanjut dari Paw kamu',
+    stayDetail: 'Progresmu tetap aman.',
     cityTest: (city: string) => `Tes ${city}`,
     cityTestDetail: (count: number) =>
       `Maks ${count} soal (±${Math.max(3, Math.ceil(count / 6))} menit), otomatis berhenti begitu levelmu ketemu.`,
@@ -1254,6 +1258,7 @@ export const t = {
     inHours: (hours: number) => (hours <= 1 ? 'dalam 1 jam' : `dalam ${hours} jam`),
     inDays: (days: number) => `dalam ${days} hari`,
     levels: 'Hafalanmu',
+    levelsHint: 'Naik tingkat kalau diulang pas waktunya.',
     practiceDone: 'Latihan selesai!',
     flash: {
       name: 'Tantangan kilat',

@@ -13,6 +13,7 @@ import { useDevicePref } from '@/hooks/useDevicePref'
 import { ExamHub } from '@/screens/exam/ExamHub'
 import { useStats } from '@/hooks/useStats'
 import { useSrsDictionary } from '@/hooks/useSrsDictionary'
+import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import { loadedPatternBoard, loadPatternBoard } from './patternBoardLoader'
 import { PracticeModes } from './PracticeModes'
@@ -163,6 +164,7 @@ function ReviewPanel() {
             </h2>
           </div>
           <BarChart bars={levels} caption={t.review.levels} />
+          <p className={cx(page.small, styles.levelsHint)}>{t.review.levelsHint}</p>
         </section>
       )}
 
