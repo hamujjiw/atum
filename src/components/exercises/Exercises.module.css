@@ -1300,11 +1300,11 @@
   margin-bottom: 6px;
 }
 
-.answerArea[data-fit='review'] {
+.answerArea:is([data-fit='review'], [data-fit='least']) {
   min-height: 0;
   padding-bottom: 4px;
 }
 
-.title:has(~ .answerArea[data-fit='review']) {
+.title:has(~ .answerArea:is([data-fit='review'], [data-fit='least'])) {
   display: none;
 }

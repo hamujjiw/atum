@@ -44,23 +44,25 @@ const rowsOf = (box: HTMLElement) =>
 
 /**
  * Soal susun yang panjang tetap muat tanpa gulir. Hanya kalau halaman melebihi layar: bekas ubin yang sudah terpakai
- * dilepas begitu jawabannya melewati garis yang disediakan, lalu area kosong, kucing, dan jaraknya dirapatkan. Rapat
- * bertahan sampai soalnya selesai supaya layar tidak berubah-ubah di tiap ketukan.
+ * dilepas begitu jawabannya melewati garis yang disediakan, lalu area kosong, kucing, dan jaraknya dirapatkan. Sesudah
+ * ubin pertama dipilih, rapat bertahan (`kept`) supaya layar tidak berubah-ubah di tiap ketukan. Hasilnya: rapat.
  */
-function fitToScreen(area: HTMLElement, tray: HTMLElement, review: boolean) {
+function fitToScreen(area: HTMLElement, tray: HTMLElement, review: boolean, kept: boolean) {
   const page = document.documentElement
   // Halaman pemeriksa menumpuk ratusan soal, tidak ada yang bisa dimuatkan.
-  if (page.scrollHeight > 3 * page.clientHeight) return
+  if (page.scrollHeight > 3 * page.clientHeight) return kept
   const over = () => page.scrollHeight > page.clientHeight
-  const release = () => {
+  const apply = (fit?: 'tight' | 'review' | 'least') => {
+    if (fit) area.dataset.fit = fit
+    else delete area.dataset.fit
     delete tray.dataset.fit
-    if (over() && rowsOf(area) > (area.dataset.fit ? 1 : 2)) tray.dataset.fit = 'left'
+    if (over() && rowsOf(area) > (fit ? 1 : 2)) tray.dataset.fit = 'left'
+    return !over()
   }
-  if (area.dataset.fit === 'review') delete area.dataset.fit
-  release()
-  if (!over()) return
-  area.dataset.fit = review ? 'review' : 'tight'
-  release()
+  if (apply(kept ? 'tight' : undefined)) return kept
+  if (!kept && apply('tight')) return true
+  if (review && !apply('review')) apply('least')
+  return true
 }
 
 export function OrderExercise({
@@ -126,24 +128,29 @@ export function OrderExercise({
   const lastPicked = useRef(picked)
   const areaRef = useRef<HTMLDivElement>(null)
   const bankRef = useRef<HTMLDivElement>(null)
-  const fitted = useRef<string[]>(undefined)
+  const fitted = useRef({ bank, tight: false })
 
   // Sebelum gerak ubin di bawah, supaya posisi akhirnya sudah benar.
   useLayoutEffect(() => {
     const area = areaRef.current
     const tray = bankRef.current
     if (!area || !tray) return
-    if (fitted.current !== bank) delete area.dataset.fit
-    fitted.current = bank
-    const fit = () => fitToScreen(area, tray, review)
+    if (fitted.current.bank !== bank) fitted.current = { bank, tight: false }
+    const state = fitted.current
+    const kept = state.tight && (picked.length > 0 || checked)
+    const fit = () => {
+      const tight = fitToScreen(area, tray, review, kept)
+      if (!checked) state.tight = tight
+    }
     fit()
-    // Furigana yang dimuat belakangan melebarkan ubin tanpa render ulang di sini.
+    // Furigana yang dimuat belakangan melebarkan ubin, dan lembar umpan balik berubah tinggi, tanpa render ulang di sini.
     let frame = 0
     const watch = new ResizeObserver(() => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(fit)
     })
-    for (const box of [area, tray, area.parentElement]) if (box) watch.observe(box)
+    for (let box: Element | null = tray; box && box !== document.body; box = box.parentElement)
+      for (const part of box.parentElement?.children ?? []) watch.observe(part)
     return () => {
       watch.disconnect()
       cancelAnimationFrame(frame)
