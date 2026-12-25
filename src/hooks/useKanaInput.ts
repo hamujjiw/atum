@@ -1,6 +1,7 @@
 import {
   useEffect,
   useLayoutEffect,
+  useReducer,
   useRef,
   useState,
   type ChangeEvent,
@@ -55,6 +56,25 @@ export function useTypeToFocus(input: RefObject<HTMLInputElement | null>, active
   }, [input, active])
 }
 
+/** Huruf Latin yang diketik berurutan, yang mungkin masih dipegang keyboard HP walau di kolom sudah jadi kana. */
+interface TypedRun {
+  input: HTMLInputElement
+  value: string
+  /** Isi kolom sesudah diubah jadi kana. */
+  shown: string
+  letters: string
+  /** Huruf sebelum kiriman terakhir. */
+  before: string
+  /** Letak di kolom: awal ketikan, awal kiriman terakhir, dan ujungnya. */
+  start: number
+  at: number
+  end: number
+  /** Keyboardnya sudah ketahuan mengirim ulang. */
+  repeats: boolean
+  /** Ada yang dihapus, jadi kana di kolom tidak lagi sepadan dengan `letters`. */
+  deleted: boolean
+}
+
 export function useKanaInput(
   onChange: (value: string) => void,
   katakana = false,
@@ -62,10 +82,8 @@ export function useKanaInput(
 ) {
   const internalComposing = useRef(false)
   const composing = options.composingRef ?? internalComposing
-  /** Teks yang sedang dipegang keyboard HP; `held` bila teks itu sudah diubah jadi kana di tengah komposisi. */
-  const composed = useRef('')
-  const held = useRef('')
-  const repeated = useRef('')
+  const run = useRef<TypedRun | null>(null)
+  const [, refresh] = useReducer((count: number) => count + 1, 0)
   const selection = useRef<{
     input: HTMLInputElement
     start: number
@@ -75,29 +93,98 @@ export function useKanaInput(
 
   useLayoutEffect(() => {
     const pending = selection.current
-    if (!pending) return
-    pending.input.setSelectionRange(pending.start, pending.end, pending.direction)
+    if (pending) pending.input.setSelectionRange(pending.start, pending.end, pending.direction)
     selection.current = null
+    // Hasil ketikan sendiri menggeser ujungnya; teks yang diganti dari luar memutus ketikannya.
+    const typed = run.current
+    if (!typed || typed.input.value === typed.value) return
+    if (!typed.input.value || typed.input.value !== typed.shown) {
+      run.current = null
+      return
+    }
+    typed.value = typed.shown
+    typed.end = typed.input.selectionStart ?? typed.value.length
   })
 
   const kana = (text: string) => toKana(text, { ...options, katakana })
 
   /**
-   * Keyboard yang belum tahu komposisinya diputus mengirim ulang huruf yang sudah jadi kana: "de" jadi で, lalu
-   * "desu" datang utuh dan terbaca でdesu. Huruf ulangan itu dibuang.
+   * Sebagian keyboard HP mengirim ulang kata yang sedang diketik alih-alih mengganti yang sudah masuk: "d" lalu "de"
+   * terbaca "dde", dan で lalu "desu" terbaca でdesu. Huruf ulangan itu dibuang. Ketikan biasa selalu datang satu
+   * huruf, atau mengganti huruf sebelumnya di tempat yang sama, jadi tidak pernah dianggap ulangan.
    */
-  const withoutRepeat = (raw: string, caret: number) => {
-    const repeat = repeated.current
-    repeated.current = ''
-    const at = caret - composed.current.length
-    return repeat && at >= 0 && raw.startsWith(repeat, at)
-      ? { raw: raw.slice(0, at) + raw.slice(at + repeat.length), caret: caret - repeat.length }
-      : { raw, caret }
+  const readTyping = (input: HTMLInputElement, { data, inputType }: Partial<InputEvent>) => {
+    const raw = input.value
+    const caret = input.selectionStart ?? raw.length
+    const letters = halfWidthLatin(data ?? '').toLowerCase()
+    const at = caret - letters.length
+    const last = run.current?.input === input ? run.current : null
+    run.current = null
+    if (inputType === 'deleteContentBackward' && last && caret > last.start && caret <= last.end) {
+      const kept = last.letters.slice(0, -1)
+      run.current = {
+        ...last,
+        value: raw,
+        letters: kept,
+        before: kept,
+        at: caret,
+        end: caret,
+        deleted: true,
+      }
+    }
+    if (!/^[a-z'-]+$/.test(letters) || at < 0) return { raw, caret, repeated: false }
+
+    const after = last !== null && at === last.end
+    const grown =
+      after &&
+      letters.length > 1 &&
+      letters.startsWith(last.letters) &&
+      (letters.length > last.letters.length || last.repeats)
+    const shrunk = after && last.repeats && letters === last.letters.slice(0, -1)
+    if (grown || shrunk) {
+      const rewrite = shrunk || last.deleted
+      const from = rewrite ? last.start : at
+      const added = rewrite ? letters : raw.slice(at + last.letters.length, caret)
+      const value = raw.slice(0, from) + added + raw.slice(caret)
+      const end = from + added.length
+      run.current = {
+        input,
+        value,
+        shown: value,
+        letters,
+        before: rewrite ? '' : last.letters,
+        start: last.start,
+        at: from,
+        end,
+        repeats: true,
+        deleted: false,
+      }
+      return { raw: value, caret: end, repeated: true }
+    }
+    const same = last !== null && at === last.at
+    const before = after ? last.letters : same ? last.before : ''
+    run.current = {
+      input,
+      value: raw,
+      shown: raw,
+      letters: before + letters,
+      before,
+      start: after || same ? last.start : at,
+      at,
+      end: caret,
+      repeats: (after || same) && last.repeats,
+      deleted: (after || same) && last.deleted,
+    }
+    return { raw, caret, repeated: false }
   }
 
-  const convert = (input: HTMLInputElement) => {
-    const { raw, caret } = withoutRepeat(input.value, input.selectionStart ?? input.value.length)
+  const convert = (
+    input: HTMLInputElement,
+    raw = input.value,
+    caret = input.selectionStart ?? input.value.length,
+  ) => {
     const next = kana(raw)
+    if (run.current) run.current.shown = next
     // Kursor hanya dipasang ulang kalau teksnya berubah: memindahkannya tanpa perlu membuat sebagian keyboard HP
     // mengirim ulang huruf yang baru diketik ("d" lalu "de" jadi "dde").
     if (next !== input.value) {
@@ -113,47 +200,43 @@ export function useKanaInput(
   }
 
   return {
-    /** Panggil saat aksara diganti di tengah komposisi; `changed` bila teksnya ikut berubah jadi kana. */
-    interrupt: (changed: boolean) => {
-      if (composing.current && changed) held.current = composed.current
+    /** Panggil saat aksara diganti di tengah komposisi. */
+    interrupt: (next: string) => {
       composing.current = false
+      if (run.current) run.current.shown = next
       selection.current = null
     },
     inputProps: {
       onCompositionStart: () => {
         composing.current = true
-        composed.current = ''
-        repeated.current = ''
         selection.current = null
-      },
-      onCompositionUpdate: (event: CompositionEvent<HTMLInputElement>) => {
-        const data = event.data
-        // Komposisi baru selalu mulai dari satu huruf; yang langsung berisi huruf lama adalah kiriman ulang.
-        if (held.current && data.length > 1 && data.startsWith(held.current))
-          repeated.current = held.current
-        if (data) held.current = ''
-        composed.current = data
       },
       onCompositionEnd: (event: CompositionEvent<HTMLInputElement>) => {
         composing.current = false
-        composed.current = event.data
         convert(event.currentTarget)
       },
       onBlur: (event: FocusEvent<HTMLInputElement>) => {
         // Beberapa WebView Android tidak selalu mengirim compositionend saat fokus berpindah; bersihkan statusnya
         // dan ubah sisa romaji tanpa memanggil setSelectionRange pada kolom yang sudah kehilangan fokus.
-        const input = event.currentTarget
-        const { raw } = withoutRepeat(input.value, input.selectionStart ?? input.value.length)
-        const next = kana(raw)
-        if (composing.current && next !== input.value) held.current = composed.current
+        const { value } = event.currentTarget
+        const next = kana(value)
         composing.current = false
         selection.current = null
-        if (next !== input.value) onChange(next)
+        if (run.current) run.current.shown = next
+        if (next !== value) onChange(next)
       },
       onChange: (event: ChangeEvent<HTMLInputElement>) => {
+        const input = event.currentTarget
         const native = event.nativeEvent as Partial<InputEvent>
-        if (composing.current || native.isComposing) onChange(event.currentTarget.value)
-        else convert(event.currentTarget)
+        const { raw, caret, repeated } = readTyping(input, native)
+        // Membuang ulangan memutus komposisi browser tanpa compositionend.
+        if (repeated) {
+          composing.current = false
+          // Isinya bisa kembali sama persis, dan kursornya tetap harus dipasang ulang.
+          refresh()
+        }
+        if (!repeated && (composing.current || native.isComposing)) onChange(raw)
+        else convert(input, raw, caret)
       },
     },
   }
@@ -190,7 +273,7 @@ export function useMixedKanaInput(
   const setMode = (next: KanaScriptMode) => {
     if (fixedScript || next === mode) return
     const finalized = toKana(value, { final: true, katakana, preserveKana: true })
-    interrupt(finalized !== value)
+    interrupt(finalized)
     if (finalized !== value) onChange(finalized)
     if (onModeChange) onModeChange(next)
     else setPicked({ key: resetKey, mode: next })
