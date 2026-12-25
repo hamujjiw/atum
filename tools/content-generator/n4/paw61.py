@@ -1,6 +1,6 @@
 """Paw 61 (Kota 4 Kobe · Tahap 1 · Mulai Tinggal di Kobe): Memutuskan & Jadwal (〜ことにする / 〜ことになる / 〜予定だ).
 
-Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-53, kini paw-61):
+Mengikuti rancangan `docs/arsip/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-53, kini paw-61):
 - 3 pola tata bahasa sesuai `docs/Penyelarasan_Pola_N4_atum.md` (PR #90): `koto-ni-suru`, `koto-ni-naru`, `yotei-da`
   (ことにしている ditunda ke N3).
 - 4 kanji N4 baru (Paw transisi paling ringan): 住 (住む), 家 (家), 部、屋 (部屋).

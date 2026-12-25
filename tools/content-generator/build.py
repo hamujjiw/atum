@@ -119,7 +119,7 @@ from pattern_markers import mislabeled  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
 KOTA1 = [f'g{n}' for n in range(1, 9)]
-# Kota 2 (Hiroshima) baru: 18 unit dalam 9 tahap, satu berkas per tahap (docs/Pemetaan_Hiroshima_atum.md).
+# Kota 2 (Hiroshima) baru: 18 unit dalam 9 tahap, satu berkas per tahap (docs/arsip/Pemetaan_Hiroshima_atum.md).
 # mnn1/t2.py sampai t8.py tinggal penerus nama untuk Okayama dan Kobe.
 KOTA2H = [f'h{n}' for n in range(1, 10)]
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
@@ -146,7 +146,7 @@ def run_specs():
     # Obrolan dan cerita Fukuoka: satu obrolan di unit pertama dan satu cerita di unit kedua tiap tahap (R3).
     importlib.import_module('chats1')
     importlib.import_module('stories1')
-    # Obrolan dan cerita Hiroshima, ritme yang sama (docs/Naskah_Cerita_Hiroshima_atum.md).
+    # Obrolan dan cerita Hiroshima, ritme yang sama (docs/arsip/Naskah_Cerita_Hiroshima_atum.md).
     importlib.import_module('chats2h')
     importlib.import_module('stories2h')
     importlib.import_module('signs')
@@ -451,7 +451,7 @@ def write(root):
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in kobe_paws:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
-    # Osaka (N3) 24 Paw, disusun seperti Kobe (docs/Rancangan_N3_atum.md).
+    # Osaka (N3) 24 Paw, disusun seperti Kobe (docs/arsip/Rancangan_N3_atum.md).
     osaka_paws = build_osaka24(with_sessions=True, assume_clips=True, prior=kobe_paws)
     osaka_ranges = type_ranges('osaka')
     for paw in osaka_paws:
@@ -1060,7 +1060,7 @@ def write(root):
                     'Kata koleksi tidak dihitung sebagai butir yang diajarkan.', BADGES_NEW)
     migration_table(root, 'hiroshima', 'hiroshima-v11.json', r'u\d+b?',
                     'Butir per unit Hiroshima lama (u3 sampai u16) dan baru (h-u*), untuk remapHiroshima '
-                    '(docs/Pemetaan_Hiroshima_atum.md bagian 8). Kata koleksi tidak dihitung sebagai butir yang '
+                    '(docs/arsip/Pemetaan_Hiroshima_atum.md bagian 8). Kata koleksi tidak dihitung sebagai butir yang '
                     'diajarkan. Id tahap tetap, lencana tidak berubah.', {})
 
     # Simulasi N5, N4, N3, dan N2 (Rancangan Ujian): dibaca dari paw-*.json yang baru ditulis di atas.

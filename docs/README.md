@@ -1,74 +1,48 @@
-# Indeks Dokumentasi atum
+# Dokumentasi atum
 
-Daftar isi seluruh dokumen di `docs/`. Jika ada perbedaan antar dokumen, acuan yang berlaku bergantung pada bidangnya:
+Mulai dari [`Status_atum.md`](Status_atum.md): satu halaman tentang keadaan sekarang dan aturan yang paling sering terlupa.
 
-- Alur kerja (cabang, PR, tes, hal terlarang): `AGENTS.md`.
-- Produk, bahasa, desain, dan struktur kode: `CLAUDE.md`. Untuk aturan produk, `CLAUDE.md` berlaku di atas `AGENTS.md`.
-- Kurikulum: `Pedoman_Kurikulum_atum.md`, di atas `Landasan_Kurikulum_atum.md` dan dokumen kurikulum per kota.
-- Keputusan produk dan teknis yang lebih rinci: `Keputusan_atum.md`, selama tidak bertentangan dengan ketiga acuan di atas.
+## Aturan utama
 
-## Acuan Utama (Source of Truth)
-
-| Dokumen | Peran |
+| Dokumen | Isinya |
 | --- | --- |
-| [`../AGENTS.md`](../AGENTS.md) | Aturan kerja agen: cabang, PR, tes, dan hal terlarang. |
-| [`../CLAUDE.md`](../CLAUDE.md) | Aturan produk, bahasa antarmuka, token desain, tipografi, dan struktur kode. |
-| [`Pedoman_Kurikulum_atum.md`](Pedoman_Kurikulum_atum.md) | **Acuan tertinggi kurikulum** (G1–G47, termasuk aturan selingan kartu G7 dan batas G10 merata untuk Paw 1–156). |
-| [`Keputusan_atum.md`](Keputusan_atum.md) | Daftar keputusan produk dan teknis yang berlaku, disusun per topik (Bagian 1–10). |
-| [`Cetak_Biru_Kota_atum.md`](Cetak_Biru_Kota_atum.md) | Patokan bentuk, kepadatan, dan alur setiap kota baru (diperiksa `check:content` dengan pengecualian di `scripts/city-blueprint-exceptions.json`). |
-| [`Pedoman_Tata_Letak_Soal_atum.md`](Pedoman_Tata_Letak_Soal_atum.md) | Skala tipografi dan aturan tata letak teks Jepang di layar belajar (`src/domain/layoutScale.ts`). |
-| [`Standar_Kualitas_Produk_atum.md`](Standar_Kualitas_Produk_atum.md) | **Standar kualitas produk satu pintu** untuk layar soal, suara/haptic, layar hasil, Tab Ulangan/Ujian, Rangkuman Pola, performa, dan daftar periksa PR. |
+| [`../CLAUDE.md`](../CLAUDE.md) dan [`../AGENTS.md`](../AGENTS.md) | Aturan proyek: perintah, struktur, gaya teks, git, dan pengecekan sebelum commit. |
+| [`Status_atum.md`](Status_atum.md) | Yang sudah live, yang ditahan, dan aturan keras dari pemilik. |
+| [`Keputusan_atum.md`](Keputusan_atum.md) | Semua keputusan produk dan teknis per topik. Keputusan baru dicatat di hari yang sama. |
+| [`Standar_Desain_atum.md`](Standar_Desain_atum.md) | Bentuk tampilan yang berlaku dan komponen yang harus dipakai. |
+| [`Standar_Kualitas_Produk_atum.md`](Standar_Kualitas_Produk_atum.md) | Standar layar soal, suara, layar hasil, tab Ulangan dan Ujian, dan daftar periksa PR. |
+| [`Pedoman_Tata_Letak_Soal_atum.md`](Pedoman_Tata_Letak_Soal_atum.md) | Ukuran huruf dan aturan tata letak di layar belajar, HP dan desktop. |
 
-## Kurikulum & Pemetaan Kota
+## Kurikulum dan konten
 
-| Dokumen | Isi |
+| Dokumen | Isinya |
 | --- | --- |
-| [`Landasan_Kurikulum_atum.md`](Landasan_Kurikulum_atum.md) | Landasan riset kurikulum. Jika bertentangan dengan `Pedoman_Kurikulum_atum.md`, Pedoman yang berlaku. |
-| [`Kerangka_Kurikulum_atum.md`](Kerangka_Kurikulum_atum.md) | Kerangka umum satu kota, satu tingkat. |
-| [`Restrukturisasi_Kurikulum_atum.md`](Restrukturisasi_Kurikulum_atum.md) | Catatan audit dan restrukturisasi kurikulum Fukuoka. |
-| [`Kurikulum_Kota1_atum.md`](Kurikulum_Kota1_atum.md) | Pemetaan Fukuoka (N5, Paw 1–18). |
-| [`Pemetaan_Hiroshima_atum.md`](Pemetaan_Hiroshima_atum.md) | Pemetaan Hiroshima (N5, Paw 19–36). |
-| [`Pemetaan_Okayama_N4_atum.md`](Pemetaan_Okayama_N4_atum.md) | Pemetaan Okayama (N4, Paw 37–60). |
-| [`Pemetaan_Kobe_N4_atum.md`](Pemetaan_Kobe_N4_atum.md) | Pemetaan Kobe (N4, Paw 61–84). |
-| [`Penyelarasan_Pola_N4_atum.md`](Penyelarasan_Pola_N4_atum.md) | Penyelarasan pola tata bahasa N4 antara Okayama dan Kobe. |
-| [`Penyelarasan_Pola_N3_atum.md`](Penyelarasan_Pola_N3_atum.md) | Penyelarasan pola tata bahasa N3 (Paw 85–156) dengan buku persiapan dan label level. |
-| [`Rancangan_N4_48_Paw_atum.md`](Rancangan_N4_48_Paw_atum.md) | Pemecahan N4 menjadi 48 Paw (Okayama 24 Paw + Kobe 24 Paw). |
-| [`Rancangan_N3_atum.md`](Rancangan_N3_atum.md) | Rancangan N3 72 Paw (Osaka, Kyoto, Nagoya; Paw 85–156). |
-| [`Pemetaan_Kota1_atum.md`](Pemetaan_Kota1_atum.md) | _Riwayat_: pemetaan awal Kota 1 (digantikan `Kurikulum_Kota1_atum.md` untuk Fukuoka). |
-| [`Kurikulum_Kota4_atum.md`](Kurikulum_Kota4_atum.md) | _Riwayat_: rancangan pilot awal Kobe (digantikan `Pemetaan_Kobe_N4_atum.md` dan `Rancangan_N4_48_Paw_atum.md`). |
+| [`Pedoman_Kurikulum_atum.md`](Pedoman_Kurikulum_atum.md) | **Acuan tertinggi kurikulum** (G1 sampai G47), termasuk batas G10 yang berlaku di Paw 1 sampai 168. |
+| [`Cetak_Biru_Kota_atum.md`](Cetak_Biru_Kota_atum.md) | Bentuk, kepadatan, dan alur kota (`scripts/city-metrics.mjs`), serta pengecualian bernama. |
+| [`Landasan_Kurikulum_atum.md`](Landasan_Kurikulum_atum.md) | Catatan riset di balik kurikulum. |
+| [`Penyelarasan_Pola_N4_atum.md`](Penyelarasan_Pola_N4_atum.md) | Pola N4 dicocokkan dengan daftar acuan. |
+| [`Penyelarasan_Pola_N3_atum.md`](Penyelarasan_Pola_N3_atum.md) | Pola N3 dicocokkan dengan daftar acuan. |
+| [`Rancangan_N4_48_Paw_atum.md`](Rancangan_N4_48_Paw_atum.md) | Pemetaan 48 Paw N4 (Okayama dan Kobe), sudah live. |
+| [`Rancangan_N2_atum.md`](Rancangan_N2_atum.md) | Rancangan 96 Paw N2 (Shizuoka, Yokohama, Tokyo, Sendai), belum rilis. |
 
-## Naskah Cerita, Obrolan & Surat (Tegami)
+## Fitur
 
-| Dokumen | Isi |
+| Dokumen | Isinya |
 | --- | --- |
-| [`PRD_Tegami_atum.md`](PRD_Tegami_atum.md) | Rancangan fitur surat Tegami dan ritme obrolan/cerita per tahap. |
-| [`Naskah_Surat_atum.md`](Naskah_Surat_atum.md) | Naskah surat Tegami dari teman kucing. |
-| [`Naskah_Cerita_Fukuoka_atum.md`](Naskah_Cerita_Fukuoka_atum.md) | Naskah obrolan dan cerita Fukuoka. |
-| [`Naskah_Cerita_Hiroshima_atum.md`](Naskah_Cerita_Hiroshima_atum.md) | Naskah obrolan, cerita, dan surat Hiroshima. |
-| [`Naskah_Cerita_Okayama_atum.md`](Naskah_Cerita_Okayama_atum.md) | Naskah cerita Okayama. |
-| [`Naskah_Cerita_Kobe_atum.md`](Naskah_Cerita_Kobe_atum.md) | Naskah obrolan dan cerita Kobe. |
+| [`Rancangan_JFT_atum.md`](Rancangan_JFT_atum.md) | Simulasi dan buku JFT Basic. |
+| [`Ekonomi_Koban_atum.md`](Ekonomi_Koban_atum.md) | Sumber koban, batas harian, dan harga set. |
+| [`PRD_Kostum_Set_atum.md`](PRD_Kostum_Set_atum.md) | Aturan gambar kostum (Bagian 4.1, 4.2, dan 4.7). |
+| [`Riset_Penampilan_Kucing_atum.md`](Riset_Penampilan_Kucing_atum.md) | Riset corak dan warna kucing. |
 
-## Fitur, Desain & Ekonomi
+## Rilis dan operasional
 
-| Dokumen | Isi |
+| Dokumen | Isinya |
 | --- | --- |
-| [`PRD_Tata_Letak_atum.md`](PRD_Tata_Letak_atum.md) | Audit dan rancangan tata letak, perataan tengah, bar tab, dan desktop. |
-| [`PRD_Kostum_Set_atum.md`](PRD_Kostum_Set_atum.md) | Rancangan aktif kostum satu set dan toko (menggantikan bagian 3–5 `PRD_Kostum_Aksesori_atum.md`). |
-| [`PRD_Kostum_atum.md`](PRD_Kostum_atum.md) | Rancangan awal kucing tetap, koban, dan toko kostum. |
-| [`PRD_Kostum_Aksesori_atum.md`](PRD_Kostum_Aksesori_atum.md) | Rancangan kostum v2 (tangan di samping; bagian aksesori diganti `PRD_Kostum_Set_atum.md`). |
-| [`Ekonomi_Koban_atum.md`](Ekonomi_Koban_atum.md) | Aturan perolehan dan harga koban (`CLOSET_VERSION`). |
-| [`Riset_Penampilan_Kucing_atum.md`](Riset_Penampilan_Kucing_atum.md) | Riset corak, warna bulu, dan warna mata kucing. |
-| [`Rancangan_Ujian_atum.md`](Rancangan_Ujian_atum.md) | Rancangan simulasi dan mode ujian N5/N4. |
-| [`Rancangan_JFT_atum.md`](Rancangan_JFT_atum.md) | Fakta dan sumber JFT-Basic, contoh soal gratis, dan rancangan simulasi lengkapnya. |
-| [`Rancangan_Belajar_di_Rumah_atum.md`](Rancangan_Belajar_di_Rumah_atum.md) | Rancangan fitur Belajar di rumah (uji mandiri per Paw). |
-| [`Rancangan_Buku_Paw_PDF_atum.md`](Rancangan_Buku_Paw_PDF_atum.md) | Rancangan Buku Paw PDF. |
-| [`Usulan_Pengganti_Streak_atum.md`](Usulan_Pengganti_Streak_atum.md) | Keputusan Konsep B: Hari Belajar & Hari Istirahat Kucing. |
+| [`Rilis_N2_atum.md`](Rilis_N2_atum.md) | Langkah membuka N2. |
+| [`Rencana_Mobile_atum.md`](Rencana_Mobile_atum.md) | Rencana aplikasi Android dan iOS, checklist pemilik, dan gerbang sebelum rilis. |
+| [`Rilis_Android_atum.md`](Rilis_Android_atum.md) | Teks dan formulir Google Play. |
+| [`Backup_Supabase.md`](Backup_Supabase.md) | Cara menyalakan dan memulihkan backup database. |
 
-## Operasional & Rilis
+## Arsip
 
-| Dokumen | Isi |
-| --- | --- |
-| [`Rilis_N2_atum.md`](Rilis_N2_atum.md) | Langkah membuka N2: satu saklar dan pemindahan 96 PDF. |
-| [`Rilis_atum.md`](Rilis_atum.md) | Catatan rilis per calon deploy. |
-| [`Rencana_Mobile_atum.md`](Rencana_Mobile_atum.md) | Rencana dan log pengerjaan aplikasi mobile Capacitor (Android dan iOS). |
-| [`Backup_Supabase.md`](Backup_Supabase.md) | Prosedur ekspor dan pemulihan data Supabase. |
+Dokumen lama ada di [`arsip/`](arsip/README.md), lengkap dengan penggantinya. Kalau sebuah dokumen sudah tidak dipakai, pindahkan ke sana dan perbarui daftar ini.

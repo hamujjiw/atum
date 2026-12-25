@@ -15,7 +15,7 @@ import simN2Json from '../../content/simulasi-n2.json' with { type: 'json' }
 import { fakeSupabase } from './fakeSupabase.ts'
 import { passedKana } from './accounts.ts'
 
-// Mode ujian (docs/Rancangan_Ujian_atum.md bagian 2a dan 6): segmen Ulangan | Ujian, contoh soal, dan simulasi N5
+// Mode ujian (docs/arsip/Rancangan_Ujian_atum.md bagian 2a dan 6): segmen Ulangan | Ujian, contoh soal, dan simulasi N5
 // bagian 1. Admin membuka simulasi, pengguna biasa melihatnya terkunci dengan progres Paw.
 test.use({ baseURL: 'http://localhost:5198' })
 

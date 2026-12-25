@@ -1,6 +1,6 @@
 """Paw 39 (Kota 3 Okayama · Tahap 2 · Sambil dan Persiapan): Sambil dan Juga (〜ながら / 〜し、〜し / それに).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-39 ← k2-u3):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-39 ← k2-u3):
 - 3 pola tata bahasa: `nagara`, `shi-shi`, `soreni-kara`.
 - 6 kanji N4 baru: 音 (音楽), 楽 (音楽), 静 (静か), 便 (便利), 利 (便利), 室 (教室).
 - 26 kosakata kunci blueprint (19 kata baru + 7 kata dasar N5 yang sudah dikenal, ditambah

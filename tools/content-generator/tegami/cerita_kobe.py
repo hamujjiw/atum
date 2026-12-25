@@ -2,7 +2,7 @@
 
 Hanya data: B14 memasangnya lewat tools/content-generator/kota4/stories4.py dengan story(), panel(), line(), dan ask()
 dari core.py, sama seperti cerita_okayama.py dan kota2/stories2.py. Tampilan bacanya di
-docs/Naskah_Cerita_Kobe_atum.md. Periksa dengan:
+docs/arsip/Naskah_Cerita_Kobe_atum.md. Periksa dengan:
 
     python3 tools/content-generator/tegami/check_cerita.py
 

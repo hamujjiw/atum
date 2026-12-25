@@ -1,6 +1,8 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: `content/stories.json`.
+
 # Naskah cerita Hiroshima atum
 
-Naskah obrolan kucing, cerita bergambar, dan surat Tegami untuk Hiroshima baru (18 unit, 9 tahap; `docs/Pemetaan_Hiroshima_atum.md`). Teks lengkapnya, dengan terjemahan Indonesia dan Inggris, ada di artifact "Naskah Hiroshima" (https://claude.ai/artifact/7qQ9LNFa1sD7GiVh9KXE1s).
+Naskah obrolan kucing, cerita bergambar, dan surat Tegami untuk Hiroshima baru (18 unit, 9 tahap; `docs/arsip/Pemetaan_Hiroshima_atum.md`). Teks lengkapnya, dengan terjemahan Indonesia dan Inggris, ada di artifact "Naskah Hiroshima" (https://claude.ai/artifact/7qQ9LNFa1sD7GiVh9KXE1s).
 
 ## Alur
 

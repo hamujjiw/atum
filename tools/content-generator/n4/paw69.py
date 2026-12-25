@@ -1,6 +1,6 @@
 """Paw 69 (Kota 4 Kobe · Pemetaan tahap 5 · Papan pengumuman balai warga): と言われている / ということ / 以外.
 
-Spesifikasi sumber Pemetaan Kobe Paw 61 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`
+Spesifikasi sumber Pemetaan Kobe Paw 61 (`docs/arsip/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`
 (`docs/Rancangan_N4_48_Paw_atum.md` bagian 4):
 - 3 pola: `to-iwarete-iru` (keterangan umum), `to-iu-koto` (isi pengumuman yang dibaca), `igai` (pengecualian).
 - 8 kanji: 案 内 (案内), 定 (予定), 説 明 (説明), 集 (集まる), 建 (建物), 公 (公園).

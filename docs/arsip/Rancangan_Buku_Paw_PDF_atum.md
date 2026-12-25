@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: generator `tools/buku-paw/` dan Keputusan bagian 9.
+
 # Rancangan Buku Paw PDF (Kuartal 1: Paw 1–9)
 
 Status: **draft contoh halaman 1 Paw 1 untuk persetujuan pemilik** (belum menghasilkan berkas PDF Paw 1–9 dan belum menambah kode unduh).

@@ -1,4 +1,4 @@
-"""Katalog kanji N4 Kota 4 Kobe yang sudah disiapkan: Paw 61–76 (96 kanji, `docs/Pemetaan_Kobe_N4_atum.md`).
+"""Katalog kanji N4 Kota 4 Kobe yang sudah disiapkan: Paw 61–76 (96 kanji, `docs/arsip/Pemetaan_Kobe_N4_atum.md`).
 
 Format baris sama dengan `kanji_okayama.py`. Setiap kanji punya kata pembawa yang sudah dikenal
 (N5, Okayama, atau dikenalkan lebih dulu di Paw yang sama) sesuai G31–G33.

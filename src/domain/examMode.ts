@@ -1,5 +1,5 @@
 /**
- * Mode ujian (docs/Rancangan_Ujian_atum.md bagian 2a): jawaban tersimpan saat dipilih, tandai, pindah lewat nomor,
+ * Mode ujian (docs/arsip/Rancangan_Ujian_atum.md bagian 2a): jawaban tersimpan saat dipilih, tandai, pindah lewat nomor,
  * waktu per bagian, dan hasil yang memisahkan salah dan dilewati. Dipakai ulang oleh simulasi N5, contoh soal, dan
  * nanti ujian kota, tahap, serta Belajar di rumah.
  */

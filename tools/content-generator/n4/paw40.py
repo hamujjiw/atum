@@ -1,6 +1,6 @@
 """Paw 40 (Kota 3 Okayama · Tahap 2 · Sambil dan Persiapan): Keadaan Barang & Persiapan (〜てある / 〜ておく / 〜てしまう).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-40 ← k2-u4):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-40 ← k2-u4):
 - 3 pola tata bahasa: `te-arimasu`, `te-okimasu`, `te-shimaimashita`.
 - 6 kanji N4 baru: 開 (開ける), 閉 (閉める), 旅 (旅館), 館 (旅館), 置 (置く), 忘 (忘れる).
 - 28 kosakata kunci blueprint (21 kata baru + 5 kata dasar N5 + 2 kata dari paw-37 yang dipakai ulang

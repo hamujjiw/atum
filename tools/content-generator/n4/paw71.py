@@ -1,6 +1,6 @@
 """Paw 71 (Kota 4 Kobe · Pemetaan tahap 6 · Latihan siaga bencana): 場合は / 必要がある / 命令形.
 
-Spesifikasi sumber Pemetaan Kobe Paw 63 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
+Spesifikasi sumber Pemetaan Kobe Paw 63 (`docs/arsip/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
 - 3 pola: `baai-wa`, `hitsuyou-ga-aru`, `meireikei`. Bentuk perintah hanya untuk mengenali seruan dan tanda darurat,
   bukan cara minta tolong ke tetangga.
 - 7 kanji: 全 (安全), 危 険 (危険), 逃 (逃げる), 立 (立つ), 要 (必要), 地 (地震).

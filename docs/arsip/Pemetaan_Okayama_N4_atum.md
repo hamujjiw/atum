@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Rancangan_N4_48_Paw_atum.md.
+
 # Pemetaan Kurikulum Kota 3: Okayama (N4 · Dasar Lanjut) — Paw 37–52
 
 Dokumen ini adalah **blueprint dan pemetaan kurikulum resmi Kota 3 (Okayama · Dasar Lanjut / JLPT N4 Bagian 1–2, CEFR A2)** dalam arsitektur **Paw-System baru** (`paw-37` s.d. `paw-52`, 8 Tahap × 2 Paw = 16 Paw), menyambung langsung dari akhir **Fukuoka** (`paw-01`–`paw-18`, pra-A1–A1 awal) dan **Hiroshima** (`paw-19`–`paw-36`, A1 penuh / JLPT N5 tuntas).
@@ -5,10 +7,10 @@ Dokumen ini adalah **blueprint dan pemetaan kurikulum resmi Kota 3 (Okayama · D
 Status: **Blueprint Siap Eksekusi** (branch `ag/n4-kota3-okayama-blueprint`).  
 Acuan utama:
 - `docs/Pedoman_Kurikulum_atum.md` (aturan G1–G43)
-- `docs/Kerangka_Kurikulum_atum.md` (prinsip satu kota = satu tingkat, tanpa reset progres)
-- `docs/Restrukturisasi_Kurikulum_atum.md` (ritme 6 langkah Paw, anti-pengulangan bertumpuk)
-- `docs/Pemetaan_Hiroshima_atum.md` (batas akhir N5 & prasyarat masuk Okayama)
-- `docs/Naskah_Cerita_Okayama_atum.md` & `docs/Naskah_Surat_atum.md` (keselarasan narasi 8 cerita & 8 surat Tegami)
+- `docs/arsip/Kerangka_Kurikulum_atum.md` (prinsip satu kota = satu tingkat, tanpa reset progres)
+- `docs/arsip/Restrukturisasi_Kurikulum_atum.md` (ritme 6 langkah Paw, anti-pengulangan bertumpuk)
+- `docs/arsip/Pemetaan_Hiroshima_atum.md` (batas akhir N5 & prasyarat masuk Okayama)
+- `docs/arsip/Naskah_Cerita_Okayama_atum.md` & `docs/arsip/Naskah_Surat_atum.md` (keselarasan narasi 8 cerita & 8 surat Tegami)
 - `tools/content-generator/pawkit.py`, `paw01.py`–`paw18.py`, `n5/kanji.py` (100 kanji N5), dan audit `tools/content-generator/kota2/k1.py`–`k8.py`.
 
 ---
@@ -489,7 +491,7 @@ Ketika rancangan `kota2/` awalnya dibuat untuk Hiroshima lalu digeser menjadi **
 | `kota2/k1.py`–`k8.py` | Daftar `kanji()` lama | Total hanya 43 kanji (terlalu sedikit untuk N4), tidak rata (k8 cuma 1 kanji), 6 kanji bentrok N5 (`聞 年 朝 多 外 国`) + `広` | Naikkan ke **96 kanji N4 baru** yang merata persis **6 kanji/paw** (`paw-37`–`paw-52`), 0 bentrok N5 |
 | `kota2/k1.py`–`k8.py` | Penamaan folder & ID | Folder masih bernama `kota2/` padahal sekarang **Kota 3 (Okayama)**, sementara Hiroshima ada di `kota2h/` | Di era Paw-System baru, generator tinggal di modul `tools/content-generator/paw37.py`–`paw52.py` (atau subfolder `tools/content-generator/okayama/paw37.py`..`paw52.py`); `kota2/` dipertahankan *read-only* sampai migrasi selesai lalu diarsipkan |
 
-> **Temuan positif:** `docs/Naskah_Cerita_Okayama_atum.md` (`tegami/cerita_okayama.py`), `docs/Naskah_Surat_atum.md` (`tegami/naskah.py`), dan `kota2/chats2.py` unit `k2-u3`–`k2-u16` **sudah bersih dan autentik Okayama** (menyebut Stasiun Okayama, Korakuen, Kurashiki, kibidango, buah persik, dan museum seni). Cerita `k2-u2` bahkan secara eksplisit menghindari kalimat Hiroshima dari `k1.py` (lihat catatan baris 36 `Naskah_Cerita_Okayama_atum.md`).
+> **Temuan positif:** `docs/arsip/Naskah_Cerita_Okayama_atum.md` (`tegami/cerita_okayama.py`), `docs/arsip/Naskah_Surat_atum.md` (`tegami/naskah.py`), dan `kota2/chats2.py` unit `k2-u3`–`k2-u16` **sudah bersih dan autentik Okayama** (menyebut Stasiun Okayama, Korakuen, Kurashiki, kibidango, buah persik, dan museum seni). Cerita `k2-u2` bahkan secara eksplisit menghindari kalimat Hiroshima dari `k1.py` (lihat catatan baris 36 `Naskah_Cerita_Okayama_atum.md`).
 
 ---
 

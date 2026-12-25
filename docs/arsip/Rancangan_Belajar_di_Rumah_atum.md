@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Keputusan bagian 2 (Cek hasil belajar).
+
 # Rancangan Belajar di rumah
 
 Status: mockup disetujui pemilik pada 2 Desember 2026. Kerangka (tanpa Buku Paw PDF) dan label peta dikerjakan 3 Desember 2026; lihat Keputusan bagian 6.
@@ -29,7 +31,7 @@ Pengguna mengunduh Buku Paw (PDF per Paw: materi dan latihan), belajar dengan ca
 ## Bergantung pada
 
 - Produksi Buku Paw bertahap (kuarter 1: Fukuoka Paw 1 sampai 6).
-- Komponen mode ujian dari pekerjaan Ujian N5 (`docs/Rancangan_Ujian_atum.md`, PR #128): navigasi soal, tandai, dan hasil yang memisahkan dilewati dan salah.
+- Komponen mode ujian dari pekerjaan Ujian N5 (`docs/arsip/Rancangan_Ujian_atum.md`, PR #128): navigasi soal, tandai, dan hasil yang memisahkan dilewati dan salah.
 - Segmen Ulangan | Ujian di tab Ulangan.
 
 ## Belum diputuskan

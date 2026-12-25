@@ -1,9 +1,13 @@
 # Pedoman tata letak soal
 
 Status: **berlaku**. Disetujui pemilik 15 November 2026 (lembar visual versi 3 di artifact "Pedoman tata letak
-soal"), dengan pilihan di bagian 9. Diterapkan di branch `claude/bacaan-per-huruf` (`src/domain/layoutScale.ts`, `Utterance`, tes di `tests/e2e/layout-scale.spec.ts` dan `reading-fit.spec.ts`). Pedoman ini melengkapi CLAUDE.md aturan 4 sampai 6 dan 9,
-`docs/PRD_Tata_Letak_atum.md` bagian 2 (skala tipografi), dan Keputusan bagian 1 (Bantuan romaji) dan 6 (Tata
+soal"), dengan pilihan di bagian 9. Diterapkan di `src/domain/layoutScale.ts` dan `Utterance` (tes di `tests/e2e/layout-scale.spec.ts` dan `reading-fit.spec.ts`). Pedoman ini melengkapi CLAUDE.md aturan 4 sampai 6 dan 9,
+`docs/arsip/PRD_Tata_Letak_atum.md` bagian 2 (asal skala tipografi), dan Keputusan bagian 1 (Bantuan romaji) dan 6 (Tata
 letak soal). Angka di sini menggantikan angka yang berbeda di dokumen-dokumen itu untuk layar belajar.
+
+**Tentang romaji.** Sejak 26 November 2026 romaji tidak pernah tampil di Paw dan fitur yang berjalan bersamanya
+(Keputusan bagian 1, Batas romaji). Aturan romaji di bawah hanya berlaku untuk sesi huruf kana dan halaman uji. Di
+layar belajar bacaannya furigana: 0,5 em dari huruf dasarnya, paling kecil 11 px (`--furigana-size`).
 
 ## 1. Prinsip
 
@@ -18,13 +22,13 @@ letak soal). Angka di sini menggantikan angka yang berbeda di dokumen-dokumen it
 6. **Kalimat satu baris kalau mungkin.** Ruang mendatar dimaksimalkan dulu, lalu ukuran diturunkan, dan baru patah di antara kata (seimbang) kalau di 16 px pun tidak muat (bagian 4a).
 7. **Tidak ada bocoran jawaban dari tampilan** (huruf kapital, panjang ubin, urutan).
 
-## 2. Skala huruf Jepang (usulan token baru)
+## 2. Skala huruf Jepang
 
-Skala lama (20, 24, 32, 44, 64) dinilai terlalu besar. Usulan, dengan pemetaan dari token lama:
+Sudah berlaku di seluruh aplikasi, menggantikan skala lama (20, 24, 32, 44, 64) yang terlalu besar:
 
 | Token baru | Ukuran | Pengganti | Dipakai untuk |
 | --- | ---: | --- | --- |
-| `--jp-xs` | 16 px | baru (sudah ada di branch) | batas bawah teks kartu, kalimat panjang |
+| `--jp-xs` | 16 px | baru | batas bawah teks kartu, kalimat panjang |
 | `--jp-sm` | 18 px | baru | kata menengah di kartu, kalimat di gelembung |
 | `--jp-base` | 20 px | `--jp-sm` lama | kata di ubin dan pilihan, jawaban di umpan balik |
 | `--jp-md` | 22 px | `--jp-md` lama (24) | kata pendek di kartu, kalimat pendek di gelembung |
@@ -34,15 +38,11 @@ Skala lama (20, 24, 32, 44, 64) dinilai terlalu besar. Usulan, dengan pemetaan d
 
 Tinggi baris huruf Jepang 1.3. Dengan romaji, satu baris = 15 px romaji + 2 px jarak + tinggi baris huruf.
 
-**Dampak di luar layar belajar** (ikut mengecil kalau token lama diubah): tab Kata, tab Huruf, papan kanji, kartu
-kenalan. Pilihan: ubah token lama (semua ikut turun) atau tambahkan token baru hanya untuk layar belajar. Usulan:
-ubah token lama, lalu periksa tab Kata dan Huruf dengan tangkapan layar.
-
 ## 3. Romaji, furigana, dan hierarki
 
 | | Romaji per huruf | Furigana (kana di atas kanji) | Huruf Jepang |
 | --- | --- | --- | --- |
-| Ukuran | 13 px (`--type-label`) | 13 px | sesuai bagian 4 |
+| Ukuran | 13 px (`--type-label`) | 0,5 em, paling kecil 11 px | sesuai bagian 4 |
 | Font | Plus Jakarta Sans | font Jepang sistem | font Jepang sistem |
 | Ketebalan | 600 (`--font-weight`) | 600 | 600 |
 | Warna | `--color-text-muted` | `--color-text-muted` | `--color-text` |
@@ -53,7 +53,7 @@ ubah token lama, lalu periksa tab Kata dan Huruf dengan tangkapan layar.
   huruf sesudahnya sebagai konsonan ganda (っしゃ ssha, ッチ cchi, っと tto); ー menyatu dengan huruf sebelumnya (コー
   kō); kanji per huruf bila pembagian bacaannya pasti, kalau tidak per kelompok (一人 hitori). Sudah di kode.
 - Huruf Jepang tidak boleh tampak lebih tipis atau lebih pucat dari romajinya. Romaji tidak pernah 700.
-- Satu tampilan memakai satu jenis bantuan: romaji (Romaji Nyala) atau furigana (Romaji Mati, Furigana Nyala).
+- Satu tampilan memakai satu jenis bantuan: romaji di sesi huruf kana, furigana di layar lain.
 
 ## 4. Ukuran teks Jepang menurut panjang
 
@@ -172,17 +172,17 @@ Semua warna dari `tokens.css`, terang dan gelap.
 ## 8. Pemeriksaan otomatis
 
 Semua di halaman uji `/_bacaan` (hanya `npm run dev`), semua soal dari seluruh konten, 360 x 640 dan 375 x 660,
-romaji Nyala dan Mati, plus satu lebar desktop 1280:
+dengan furigana, plus satu lebar desktop 1280:
 
 | # | Pemeriksaan | Cara |
 | --- | --- | --- |
 | 1 | Setiap huruf kana dan kanji punya bacaan | `scripts/reading-sweep.mjs` di `check:content` (sudah ada) |
 | 2 | Ukuran terhitung sesuai tabel bagian 4 dan 4a (termasuk letak tombol suara dan jumlah baris) | `getComputedStyle(...).fontSize` tiap teks Jepang dibandingkan fungsi ambang yang sama |
 | 3 | Tidak ada yang keluar kartu | `scrollWidth ≤ clientWidth`, setiap kata dan `rt` di dalam kartu (sudah ada) |
-| 4 | Kartu setinggi isinya | tinggi ≤ isi + padding + garis + 3 px, atau tinggi kartu sebaris (sudah ada di branch) |
+| 4 | Kartu setinggi isinya | tinggi ≤ isi + padding + garis + 3 px, atau tinggi kartu sebaris |
 | 5 | Romaji di tengah hurufnya | untuk setiap `ruby`: selisih titik tengah `rt` dan hurufnya ≤ 1 px |
 | 6 | Huruf tidak renggang, romaji tidak menempel | lebar satuan − lebar huruf ≤ max(0, lebar romaji + 2 − lebar huruf) + 1 px; jarak antar-romaji sebaris ≥ 2 px |
-| 7 | Hierarki | warna huruf = `--color-text`, warna `rt` = muted, `rt` 13 px dan tidak 700, huruf ≥ 16 px |
+| 7 | Hierarki | warna huruf = `--color-text`, warna `rt` = muted, `rt` 0,5 em (paling kecil 11 px) dan tidak 700, huruf ≥ 16 px |
 | 8 | Tanpa tanda baca yatim | setiap 。、？！ berada di baris yang sama dengan huruf sebelumnya |
 | 9 | Tanpa bocoran kapital | di bank kata Indonesia, ubin berhuruf kapital hanya nama diri |
 | 10 | Kotak seragam, huruf per teks | dalam satu soal kotak sejenis selisih lebar dan tinggi ≤ 1 px; ukuran tiap teks ≤ ambang jumlah hurufnya sendiri dan tidak lebih kecil dari teks yang lebih panjang |
@@ -192,7 +192,6 @@ romaji Nyala dan Mati, plus satu lebar desktop 1280:
 Selain otomatis: tangkapan layar setiap jenis soal (L01 sampai L09, kartu belajar, umpan balik benar dan salah,
 soal situasi, pasangkan, bank kata dua arah, pilihan bergambar) di 360 px terang dan gelap, dilihat satu per satu
 dengan daftar: hierarki, perataan romaji, aliran kalimat, ukuran seimbang, tanpa ruang kosong, tanpa bocoran.
-Semua tangkapan akhir masuk artifact "Bacaan per huruf".
 
 ## 9. Keputusan pemilik (15 November 2026)
 
@@ -203,7 +202,7 @@ Semua tangkapan akhir masuk artifact "Bacaan per huruf".
 3. **Tabel kucing bagian 4a seperti lembar versi 3**: 96, 64, atau 40 px; kucing 40 px tetap tampil (tidak
    disembunyikan) di tingkat 3 sampai 5.
 4. **Ukuran dihitung dari tabel** (ambang jumlah huruf di bagian 4 dan lebar kalimat di bagian 4a, fungsi domain
-   murni), menggantikan pengecilan terukur `useFitText` di branch.
+   murni), bukan diukur ulang di browser.
 
 ## 10. Tambahan dari pemeriksaan pemilik (15 November 2026)
 

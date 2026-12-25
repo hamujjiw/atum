@@ -1,12 +1,14 @@
 # Pedoman Kurikulum atum
 
-Status: **berlaku**, disetujui pemilik 14 November 2026 (G1 sampai G43, ditambah G44 dan G45 pada 4 Desember 2026, G46 pada 5 Desember 2026, G47 pada 12 Desember 2026, serta pembaruan selingan kartu G7 dan batas G10 merata untuk Paw 1–156 pada 10 Desember 2026, termasuk keputusan 16.3 dengan romaji dan furigana hanya Nyala atau Mati). Dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
+Status: **berlaku**, disetujui pemilik 14 November 2026 (G1 sampai G43, ditambah G44 dan G45 pada 4 Desember 2026, G46 pada 5 Desember 2026, G47 pada 12 Desember 2026, serta pembaruan selingan kartu G7 dan batas G10 merata untuk semua Paw pada 10 Desember 2026). Dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
 
-Pemicu: pemilik ingin pembelajaran yang "benar dan terarah, bukan hanya game tebak-tebakan kata dengan hadiah koban". Audit 14 November (`docs/Restrukturisasi_Kurikulum_atum.md` bagian 1) menemukan salam dan perkenalan baru muncul di sesi 49 dari 96, paw tanpa topik, satu butir diulang sampai 10 dari 12 soal, dan soal rancu.
+Pemicu: pemilik ingin pembelajaran yang "benar dan terarah, bukan hanya game tebak-tebakan kata dengan hadiah koban". Audit 14 November (`docs/arsip/Restrukturisasi_Kurikulum_atum.md` bagian 1) menemukan salam dan perkenalan baru muncul di sesi 49 dari 96, paw tanpa topik, satu butir diulang sampai 10 dari 12 soal, dan soal rancu.
 
 Ringkasan untuk pemilik (HP): artifact "Pedoman kurikulum atum" https://claude.ai/artifact/WnDD287UTyNf58yce3sFjL
 
-Cara memakai: bagian 2 sampai 10 berisi aturan bernomor (G1, G2, ...); bagian 13 sampai 16 (ditambahkan 14 November 2026) berisi riset dan aturan untuk hiragana dan katakana (G24 sampai G30), kanji (G31 sampai G38), dan tab Kata (G39 sampai G43). Setiap spesifikasi unit baru diperiksa dengan daftar di bagian 11. Ekonomi hadiah ada di `docs/Ekonomi_Koban_atum.md`, yang mengikuti bagian 9 di sini.
+Cara memakai: bagian 2 sampai 10 berisi aturan bernomor (G1, G2, ...); bagian 13 sampai 16 (ditambahkan 14 November 2026) berisi riset dan aturan untuk hiragana dan katakana (G24 sampai G30), kanji (G31 sampai G38), dan tab Kata (G39 sampai G43). Setiap spesifikasi unit baru diperiksa dengan daftar di bagian 11. Ekonomi hadiah ada di `docs/Ekonomi_Koban_atum.md`, yang mengikuti bagian 10 di sini.
+
+**Istilah lama.** Aturan yang ditulis sebelum Desember 2026 memakai kata *unit* (empat paw kecil dan satu ulangan unit). Kurikulum sekarang tersusun per Paw, jadi bacalah begini: *unit* berarti satu Paw, *paw 1 sampai 3* berarti jari 1 sampai 3, *paw 4* berarti jari 4 (praktik), dan *ulangan unit* berarti telapak. Angka yang benar-benar ditegakkan ada di `scripts/check-paw-sessions.mjs` dan `scripts/city-metrics.mjs`.
 
 ## Aturan mutlak (G44 sampai G47)
 
@@ -42,18 +44,18 @@ Asal aturan: audit 4 Desember 2026 menemukan kalimat Paw hampir seluruhnya kana 
 5. **Spasi bersih.** Tidak ada spasi ganda, spasi sebelum tanda baca, atau spasi di dalam kalimat Jepang.
 6. **Tampilan diperiksa.** Di 375 x 660, semua soal muat tanpa gulir, tidak ada teks yang keluar dari kartu, kartu pilihan satu soal sama lebar, dan tidak ada kalimat yang menyambung di baris kalimat sebelumnya.
 
-Penegakan: butir 1 sampai 5 diperiksa `check:content` (`scripts/check-g46.mjs`), dan generator memilih pengecoh yang lolos aturan yang sama (`tools/content-generator/rapi.py`). Butir 6 diperiksa tes tampilan (`tests/e2e/soal-rapi.spec.ts`). Keduanya gagal, tidak hanya memberi peringatan, sama seperti G44. Soal yang tidak bisa dirapikan diganti atau dibuang, dan sesinya boleh lebih pendek.
+Penegakan: butir 1 sampai 5 diperiksa `check:content` (`scripts/check-g46.mjs`), dan generator memilih pengecoh yang lolos aturan yang sama (`tools/content-generator/rapi.py`). Butir 6 diperiksa tes tampilan (`tests/e2e/reading-fit.spec.ts` dan `screens.spec.ts`). Keduanya gagal, tidak hanya memberi peringatan, sama seperti G44. Soal yang tidak bisa dirapikan diganti atau dibuang, dan sesinya boleh lebih pendek.
 
 Asal aturan: pemilik menemukan soal baca dialog Paw Okayama yang dua kalimatnya digabung jadi satu paragraf dan patah di tengah kalimat. Pilihannya pun disambung dengan " / ". Audit pertama (5 Desember 2026) menemukan 321 soal dialog dengan tampilan seperti itu dan 71 soal yang panjang pilihannya timpang (lebih dari 1,5 kali).
 
-**G47. Soal isian melatih pola yang diajarkan** (keputusan pilot atas pendelegasian pemilik, 12 Desember 2026). Soal isian (L09) di sesi Paw menutup bagian kalimat yang membentuk pola Paw itu atau pola dalam jendela G44, bukan sembarang partikel. Soal isian yang menutup partikel yang bukan inti polanya cacat (にたいして dengan の ditutup, pilihan の / は / も), begitu juga soal yang pengecohnya ikut benar. Berlaku di semua kota mulai Paw `dari_paw` di `tools/content-generator/pola_isian.json` (sekarang 37: N4 dan N3); nilai itu turun sampai 1 begitu baris tabel untuk N5 selesai.
+**G47. Soal isian melatih pola yang diajarkan** (keputusan pilot atas pendelegasian pemilik, 12 Desember 2026). Soal isian (L09) di sesi Paw menutup bagian kalimat yang membentuk pola Paw itu atau pola dalam jendela G44, bukan sembarang partikel. Soal isian yang menutup partikel yang bukan inti polanya cacat (にたいして dengan の ditutup, pilihan の / は / も), begitu juga soal yang pengecohnya ikut benar. Berlaku di semua kota mulai Paw `dari_paw` di `tools/content-generator/pola_isian.json` (sekarang 3, jadi berlaku di semua kota).
 
 1. **Sumber tunggal: tabel kurasi.** Tiap soal isian berasal dari satu baris `tools/content-generator/pola_isian.json`: [Paw yang mengenalkan pola, kunci pola, kalimat Paw dengan 【jawaban】, tiga pengecoh]. `blank()` di `sessions.py` tidak lagi memilih partikel sendiri. Latihan soal JLPT N4 dan N3 memakai baris tak bertanda yang sama dengan keempat pilihan (`latsol_pola.py` membaca tabel ini, jadi tidak ada dua daftar yang bisa berbeda isi); tiap level butuh paling sedikit 40 baris tak bertanda.
 2. **Pengecoh membuat kalimat yang salah.** Latihan soal tidak menampilkan terjemahan, jadi kalimat dengan tiap pengecoh harus salah bagi pembaca mana pun: bukan sinonim yang juga benar (ために dan ように, ところ dan ばかり, ことにする dan ことになる), bukan penghubung sebab (ので, ために, のおかげで), lawan (のに, くせに, ものの, ながら), atau tambahan (うえに, ばかりか) yang kalimatnya masih masuk akal dengan itu, dan bukan kalimat Paw mana pun. Yang aman: sambungan yang mustahil (ついでに atau たびに setelah kata sifat) atau arti yang jelas tidak masuk akal. Tiap baris baru dibaca sebagai kalimat utuh sebelum masuk; pemeriksa tidak bisa melihat ini (peninjau PR #257 menemukan おかげで, のに, dan ので yang tadinya bisa dianggap benar, dan 40 baris ditulis ulang).
 3. **Pilihan pendek dan sebentuk.** Jawaban dan pengecoh 1 sampai 8 huruf (baris tak bertanda, yang masuk Latihan soal, 2 sampai 8 huruf), sebentuk (semuanya kata bantu pola, atau semuanya bentuk kata kerja). Jawaban yang di kalimat Paw berkanji (最中に, 一方) ditulis 【kanji|kana】 supaya pilihan tetap kana dan ejaan tidak membocorkan jawaban. Soal Paw memakai jawaban dan dua dari tiga pengecoh (bergilir menurut nomor Paw, supaya kalimat yang sama diuji lagi dengan pengecoh lain di Paw berikutnya).
 4. **Partikel dasar hanya untuk pola partikel.** Jawaban satu partikel dasar (は, が, を, に, で, と, の, ...) hanya sah kalau judul pola itu memuat partikelnya, dan barisnya bertanda `paw` supaya tidak masuk Latihan soal (partikel dasar setara N5). Pola yang berpusat pada partikel lebih baik ditutup bersama kata di sekitarnya (がします, にします, が見えます), supaya soalnya menguji polanya dan bukan satu partikel.
 5. **Potongan pola tidak berbunyi.** Pilihan soal isian yang bukan partikel tidak dibacakan saat diketuk dan tidak masuk daftar klip (`speaksChoices` di `src/domain/exerciseAudio.ts`, dipakai juga `scripts/voice`), karena klip potongan itu tidak ada dan membuatnya butuh kunci Azure.
-6. **Muat di layar.** Kalimat dengan tiap pilihan (jawaban dan tiga pengecoh) dan dengan rumpang kosong tidak lebih dari dua baris di HP 360 px dengan romaji dan furigana menyala (CLAUDE.md aturan 9). Bagian sebelum rumpang yang sudah dua baris menaruh rumpang di baris ketiga, jadi kalimatnya terlalu panjang untuk soal isian. `check-g47.mjs` menghitungnya dengan model tata letak murni `src/domain/layoutScale.ts`, dicocokkan dengan pengukuran di browser (708 keadaan pada 375 dan 360 px): model tidak pernah menghitung baris lebih sedikit daripada yang tampil, kadang lebih banyak (10%).
+6. **Muat di layar.** Kalimat dengan tiap pilihan (jawaban dan tiga pengecoh) dan dengan rumpang kosong tidak lebih dari dua baris di HP 360 px dengan furigana menyala (CLAUDE.md aturan 9). Bagian sebelum rumpang yang sudah dua baris menaruh rumpang di baris ketiga, jadi kalimatnya terlalu panjang untuk soal isian. `check-g47.mjs` menghitungnya dengan model tata letak murni `src/domain/layoutScale.ts`, dicocokkan dengan pengukuran di browser (708 keadaan pada 375 dan 360 px): model tidak pernah menghitung baris lebih sedikit daripada yang tampil, kadang lebih banyak (10%).
 7. **Dua penanda baris, opsional.** `arti`: pengecoh tidak salah secara tata bahasa, hanya tidak cocok dengan arti yang ditampilkan di soal Paw. `paw`: jawabannya partikel dasar yang memang inti pola. Baris bertanda hanya dipakai soal Paw dan tidak masuk Latihan soal JLPT, yang tidak menampilkan arti dan tidak boleh berjawaban partikel dasar.
 8. **Potongan kalimat dibaca dari kalimat utuhnya.** Rumpang memotong kalimat, dan bisa memotong kata berkanji: 買っ dari 買って, 忘れ dari 忘れてしまいました, 高 dari 高すぎます. Potongan itu bukan kata kamus, jadi tanpa penanganan tiap kanjinya jatuh ke bacaan kanji tunggal (買 ばい, 高 こう, 忘 ぼう) dan furigana yang tampil salah: itu mengajarkan bacaan yang keliru kepada pembaca yang belum belajar kanjinya. Bagian sebelum dan sesudah rumpang dibaca lewat kamus soal (`fillDictionary` di `src/domain/fillReading.ts`, dipakai `ChoiceExercise` untuk soal isian dan `LatsolRoute` untuk soal pilih): kalimat utuh (sebelum + jawaban + sesudah) dipotong lewat kamus tampilan, dan potongan kata yang terbelah mendapat bacaan potongannya (買っ か, 高 たか). Kalau jawaban tampil dalam kana (`【合う|あう】`) dan kata yang terbelah hanya ada di kamus dengan jawaban berkanji (助け合う), ejaan campurannya (助けあう) didaftarkan di kunci `kamus` `pola_isian.json` ([ejaan, kana, arti]) supaya terbaca.
 
@@ -126,6 +128,10 @@ Kalau aturan atum memakai angka yang tidak berasal langsung dari riset (misalnya
 | 2 Hiroshima | A1 penuh | bertanya dan menjawab tentang hal pribadi dan kegiatan sehari-hari | menceritakan kegiatan sehari-hari dan waktunya; mengajak dan menjawab ajakan; bilang suka, bisa, dan ingin; minta tolong dan minta izin; membaca kanji paling umum di papan dan menu |
 | 3 Okayama | A2 awal | memahami kalimat dan ungkapan yang sering dipakai di bidang yang paling dekat; tugas rutin yang butuh tukar informasi sederhana | menjelaskan keadaan dan alasan; berbicara sopan di toko dan penginapan; menceritakan rencana dan pengalaman singkat |
 | 4 Kobe | A2 penuh menuju B1 | menggambarkan latar, lingkungan, dan kebutuhan langsung; mulai menangkap pokok pembicaraan yang jelas tentang hal yang akrab | menceritakan keputusan dan kebiasaan; mengikuti aturan lingkungan dan minta tolong ke tetangga; menjelaskan gejala ke dokter; ngobrol santai dengan teman |
+| 5 sampai 7 Osaka, Kyoto, Nagoya | B1 | mengikuti pokok pembicaraan dan bacaan yang jelas tentang hal yang akrab; menjelaskan pendapat dan alasan | daftar yang berlaku ada di `canDo` tiap kota di `content/stages.json` |
+| 8 sampai 11 Shizuoka, Yokohama, Tokyo, Sendai (N2, belum rilis) | menuju B2 | memahami bacaan dan pembicaraan yang lebih rumit | sama, di `content/stages.json` |
+
+Can-do yang tampil di aplikasi selalu dibaca dari `canDo` di `content/stages.json`. Kolom terakhir untuk kota 1 sampai 4 adalah usulan awal dan bisa sedikit berbeda.
 
 **G2. Kota dirancang mundur.** Urutan kerja untuk kota baru: (1) can-do kota, (2) tugas penutup kota (tes tiket) yang membuktikan can-do itu, (3) can-do per unit yang menyusun tugas penutup, (4) baru kosakata, pola, dan soal. (UbD **[K]**, analisis kebutuhan Long **[K]**) Bentuk, kepadatan, dan alur kota baru diukur terhadap kota yang sudah ada menurut `docs/Cetak_Biru_Kota_atum.md`.
 
@@ -137,14 +143,14 @@ Kalau aturan atum memakai angka yang tidak berasal langsung dari riset (misalnya
 
 | Tingkat | Hasil yang diinginkan | Bukti | Kegiatan |
 | --- | --- | --- | --- |
-| Kota | 4 sampai 6 can-do kota (G1) | tes tiket: tugas situasi tanpa bantuan | 16 unit |
-| Unit | 1 can-do unit (`goal`), gabungan can-do paw | ulangan unit: minimal 60% soal situasi atau balasan, lulus 80% | 4 paw |
-| Paw | 1 can-do kecil (judul paw, kata kerja) | minimal 2 soal "bukti" di sesi terakhir paw: situasi atau balasan yang memakai butir paw itu tanpa contoh di layar | 2 sesi (Fukuoka) atau 3 (kota lain sampai diputuskan) |
+| Kota | 3 sampai 5 can-do kota (G1) | tes tiket: tugas situasi tanpa bantuan | 24 Paw dalam 12 tahap |
+| Tahap | gabungan can-do dua Paw | ujian tahap, lulus 80% | 2 Paw |
+| Paw | 1 can-do kecil (judul Paw) | telapak: tes tanpa bantuan dari isi Paw itu, lulus 80%, lalu Ingat lagi keesokan harinya | 4 jari (2 sampai 4 sesi per jari), telapak, dan Ingat lagi; 13 sampai 18 sesi |
 | Sesi | 1 sampai 3 butir baru dalam satu topik | 2 soal tanpa bantuan di akhir | 12 soal |
 
-**G5. Setiap unit berakhir dengan tugas komunikasi.** Paw 4 adalah praktik satu situasi utuh (pra-tugas: ingat ungkapan; tugas: obrolan, situasi, balasan dengan celah informasi; pasca-tugas: satu catatan bentuk). Obrolan kucing unit itu adalah versi terbuka dari tugas yang sama. (Willis, Ellis, Bryfonski dan McKay **[M]**, efek positif tetapi besarnya diperdebatkan)
+**G5. Setiap Paw berakhir dengan tugas komunikasi.** Jari 4 adalah praktik satu situasi utuh (pra-tugas: ingat ungkapan; tugas: obrolan, situasi, balasan dengan celah informasi; pasca-tugas: satu catatan bentuk). Obrolan kucing di Paw itu adalah versi terbuka dari tugas yang sama. (Willis, Ellis, Bryfonski dan McKay **[M]**, efek positif tetapi besarnya diperdebatkan)
 
-**G6. Bentuk paw.** Paw 1 sampai 3 masing-masing satu topik dengan can-do sendiri; paw 4 praktik. Semua kata baru di paw berasal dari situasi paw itu. Pola ikut kalau situasinya butuh, tidak pernah jadi judul. (Irodori dan Marugoto: setiap pelajaran satu tujuan komunikasi **[K]**; Landasan P9)
+**G6. Bentuk Paw.** Jari 1 sampai 3 mengenalkan kata, pola, dan kanji Paw itu dan mengulang pola dari Paw sebelumnya; jari 4 praktik. Semua kata baru berasal dari situasi Paw itu. Pola ikut kalau situasinya butuh, tidak pernah jadi judul. (Irodori dan Marugoto: setiap pelajaran satu tujuan komunikasi **[K]**; Landasan P9)
 
 **G7. Urutan dalam satu paw.** (VanPatten, Erlam dan Ellis **[E]**; Norris dan Ortega **[M]**)
 1. **Kenalkan berseling (micro-batch)**: di pemutar sesi Paw (`LessonPlayer` + `buildInterleavedCards`), kartu kata tidak ditumpuk semua di awal, melainkan diselingi latihan ringan: **1–2 kata baru -> langsung soal pengenalan kata (`L02w`/`L03w`/`L04w`/`L05`) -> 1–2 kata berikutnya -> baru kartu pola** tepat sebelum soal kalimat pertama. Pola baru memakai kartu singkat (satu kalimat aturan, dua contoh, satu kontras kalau ada pasangan yang sering tertukar). (keputusan pemilik 10 Desember 2026)
@@ -159,7 +165,7 @@ Sesi 1 berhenti di langkah 3 untuk pola baru; sesi 2 mulai dari langkah 2 dengan
 
 ## 4. Kosakata dan pola: pemilihan dan urutan
 
-**G10. Batas butir baru per sesi**: paling banyak 3 kata/kanji baru dan paling banyak 1 pola baru. Sesi yang mengenalkan pola baru paling banyak 2 kata/kanji baru. Berlaku merata untuk **seluruh Paw 1–156 (N5, N4, N3)** tanpa pengecualian Paw 1–36, dan **kartu kanji (`carrier`) ikut dihitung** dalam batas butir baru per sesi (ditegakkan `scripts/check-paw-sessions.mjs`; keputusan pemilik 10 Desember 2026). Kata yang dikenalkan dalam batas ini juga harus dilatih di sesi yang sama (G7 langkah 2), jadi kartu kata tidak pernah hanya dibaca lalu ditinggal. (beban kognitif **[P]**; Nakata dan Webb 2016 **[E]**: ukuran set bukan penentu ingatan, jadi batas ini **(pilihan desain)** untuk rasa mampu)
+**G10. Batas butir baru per sesi**: paling banyak 3 kata/kanji baru dan paling banyak 1 pola baru. Sesi yang mengenalkan pola baru paling banyak 2 kata/kanji baru. Berlaku merata untuk **seluruh Paw 1–168 (N5, N4, N3)** dan 96 Paw N2 yang belum rilis, tanpa pengecualian, dan **kartu kanji (`carrier`) ikut dihitung** dalam batas butir baru per sesi (ditegakkan `scripts/check-paw-sessions.mjs`; keputusan pemilik 10 Desember 2026). Kata yang dikenalkan dalam batas ini juga harus dilatih di sesi yang sama (G7 langkah 2), jadi kartu kata tidak pernah hanya dibaca lalu ditinggal. (beban kognitif **[P]**; Nakata dan Webb 2016 **[E]**: ukuran set bukan penentu ingatan, jadi batas ini **(pilihan desain)** untuk rasa mampu)
 
 **G11. Urutan pemilihan butir** (urutan prioritas, yang pertama menang):
 1. **Kebutuhan situasi paw** (analisis kebutuhan, Long **[K]**). Ungkapan yang dibutuhkan untuk menyelesaikan tugas paw masuk walaupun hurufnya belum dikenalkan.
@@ -248,7 +254,7 @@ Pujian setelah benar boleh singkat dan beragam; yang lebih bermakna adalah pujia
 **G22. Kemajuan diukur dengan kemampuan dan ingatan, bukan XP.** XP tetap ada sebagai ukuran kerja, tetapi layar kemajuan (Profil, lembar unit, kartu kota) menampilkan:
 1. **Can-do yang tercapai**: paw dan unit yang buktinya lulus, ditulis sebagai kalimat kemampuan, dengan cek diri opsional ("Aku bisa ini" atau "Belum yakin") seperti Can-do Check di Marugoto dan Irodori **[K]**.
 2. **Kata yang benar-benar diingat**: jumlah butir yang dijawab benar setelah jeda minimal 7 hari (SRS level 4 ke atas), bukan jumlah kata yang pernah dilihat. (tes tunda adalah ukuran yang dipakai semua riset 1.1 **[M]**)
-3. **Ulangan unit kumulatif**: mulai Unit 3, setiap ulangan unit memuat 20 sampai 30% soal dari dua unit sebelumnya, supaya kelulusan juga bukti ingatan, bukan hanya hafalan hari itu. (successive relearning **[E]**)
+3. **Ulangan kumulatif**: ujian tahap dan ujian kota memuat materi Paw sebelumnya, supaya kelulusan juga bukti ingatan, bukan hanya hafalan hari itu. (successive relearning **[E]**)
 4. **Tes tiket kota** tanpa bantuan sebagai bukti can-do kota.
 
 Gamifikasi (XP, streak, koban, kostum) dipakai untuk membantu kembali, bukan sebagai ukuran belajar. (Sailer dan Homner **[M]**; Hanus dan Fox **[E]**; Mekler dkk. **[E]**: poin menaikkan jumlah kerja, bukan motivasi)
@@ -264,13 +270,13 @@ Gamifikasi (XP, streak, koban, kostum) dipakai untuk membantu kembali, bukan seb
 
 Rinciannya di `docs/Ekonomi_Koban_atum.md`.
 
-## 11. Daftar periksa unit baru
+## 11. Daftar periksa Paw baru
 
-Sebelum spesifikasi unit di-commit, jawab semua dengan "ya":
+Sebelum spesifikasi Paw di-commit, jawab semua dengan "ya":
 
 **Tujuan dan bukti**
-- [ ] Can-do unit dan can-do keempat paw tertulis sebagai kata kerja dan situasi, selaras dengan can-do kota (G1, G4).
-- [ ] Paw 4 adalah tugas komunikasi satu situasi (G5), dan ulangan unit minimal 30% soal tugas.
+- [ ] Can-do Paw tertulis sebagai kata kerja dan situasi, selaras dengan can-do kota (G1, G4).
+- [ ] Jari 4 adalah tugas komunikasi satu situasi (G5).
 - [ ] Setiap paw punya minimal 2 soal bukti di sesi terakhirnya (G4).
 
 **Isi**
@@ -278,10 +284,10 @@ Sebelum spesifikasi unit di-commit, jawab semua dengan "ya":
 - [ ] Paling banyak 3 butir baru dan 1 pola baru per sesi; sesi dengan pola baru paling banyak 2 kata baru (G10).
 - [ ] Ungkapan yang dibutuhkan situasi diajarkan utuh (G12).
 - [ ] Kontras yang sering tertukar dilatih setelah kedua anggotanya dikenal (G9).
-- [ ] Ada cerita, surat, atau obrolan di tahap ini yang memakai butir unit (G8).
+- [ ] Ada cerita, surat, atau obrolan di tahap ini yang memakai butir Paw ini (G8).
 
 **Pengulangan**
-- [ ] `audit.py` lolos batas G16 (kata 4, pola baru 6, kalimat 2 per sesi dan 4 per unit, huruf 3).
+- [ ] `audit.py` lolos batas G16 (kata 4, pola baru 6, kalimat 2 per sesi dan 4 per Paw, huruf 3).
 - [ ] Setiap kata baru muncul di minimal 3 sesi pelajaran dan target pertemuan G15 tercapai bersama SRS.
 - [ ] Tidak ada sesi tanpa butir baru di paw 1 sampai 3.
 
@@ -289,11 +295,10 @@ Sebelum spesifikasi unit di-commit, jawab semua dengan "ya":
 - [ ] Proporsi jenis soal per sesi masuk rentang G19.
 - [ ] Generator `strict` lolos aturan anti-rancu G20 tanpa peringatan.
 - [ ] Soal pilihan menyorot jawaban benar dan salah di tempat dengan lembar umpan balik ringkas, dan soal ketik atau susun menampilkan jawaban benar ringkas (G21).
-- [ ] Ulangan unit memuat 20 sampai 30% soal dari dua unit sebelumnya (mulai Unit 3) (G22).
 
 **Huruf, kanji, dan Kata** (bagian 14 sampai 16)
-- [ ] Huruf yang diuji di unit sudah dikenalkan; pasangan huruf mirip tidak dikenalkan di sesi yang sama (G24, G27).
-- [ ] Kanji baru unit paling banyak 8, masing-masing punya kata yang sudah dikenal pengguna, dan soal cara baca hanya menguji bacaan dalam kata (G32, G33, G35).
+- [ ] Huruf yang diuji sudah dikenalkan; pasangan huruf mirip tidak dikenalkan di sesi yang sama (G24, G27).
+- [ ] Kanji baru paling banyak 8 per Paw, masing-masing punya kata yang sudah dikenal pengguna, dan soal cara baca hanya menguji bacaan dalam kata (G32, G33, G35).
 - [ ] Kata benda bergambar yang keluar dari pelajaran menjadi kata koleksi, tidak hilang dari tab Kata (G39).
 
 **Bahasa dan aset**
@@ -342,7 +347,7 @@ Bukti jarak dan mengingat di bagian 1.1 (Kim dan Webb, Cepeda dkk., Rawson dan D
 
 - Studi tentang **ukuran kelompok kana per sesi** yang optimal: tidak ditemukan. Angka di G24 adalah pilihan desain, diarahkan oleh Nakata dan Webb 2016 (ukuran set tidak penentu ingatan) dan G10.
 - Patokan **kecepatan membaca kana** yang menandai "lancar" untuk pemelajar asing: tidak ditemukan. Angka di G29 pilihan desain.
-- Studi langsung **romaji per huruf lawan romaji per kata**: tidak ditemukan. G30 memakai temuan Chung dan Okuyama hanya sebagai alasan menyarankan mematikan; tampilannya mengikuti keputusan pemilik (Nyala atau Mati).
+- Studi langsung **romaji per huruf lawan romaji per kata**: tidak ditemukan. G30 mengikuti keputusan pemilik, dengan temuan Chung dan Okuyama sebagai alasan pendukung.
 - Studi terkontrol **kanji lewat kata lawan kanji sendirian**: hanya Mori 2002 (*Applied Psycholinguistics*, menebak arti gabungan kanji dari konteks dan bagian kata, hasil belum terbaca) dan pendapat praktisi.
 - Jumlah **kanji baru per sesi atau minggu** yang optimal: tidak ditemukan.
 
@@ -365,28 +370,26 @@ Bukti jarak dan mengingat di bagian 1.1 (Kim dan Webb, Cepeda dkk., Rawson dan D
 - **Dakuten** (が) dikenalkan setelah baris dasarnya mencapai level 2; kartunya menunjukkan hubungan か + ゛ = が (sudah ada).
 - **Huruf gabungan** (きゃ) setelah huruf い-kolom barisnya dan baris や dikenal.
 - **っ dan bunyi panjang** (おかあさん, コーヒー, ー) dikenalkan lewat **kata**, bukan huruf sendirian, karena kesulitannya ada di bunyi kata (soal baca kata yang rawan, seperti di tes penempatan). Katakana ー bersama baris katakana pertama yang membutuhkannya.
-- Kata situasi di pelajaran boleh memakai bentuk ini sebelum dikenalkan, dengan suara dan romaji (G11, G12); yang diuji sebagai huruf hanya yang sudah dikenalkan.
+- Kata situasi di pelajaran boleh memakai bentuk ini sebelum dikenalkan, dengan suara (G11, G12); yang diuji sebagai huruf hanya yang sudah dikenalkan.
 
 **G29. Pengulangan berjarak dan ukuran "bisa".** Huruf memakai jadwal SRS yang sama (G17). Di pelajaran paling banyak 3 soal huruf per sesi (G16); latihan huruf yang lebih banyak di tab Huruf. Tingkatan:
 
 | Status | Syarat | Dipakai untuk |
 | --- | --- | --- |
-| dikenal | level 2 (benar sekali setelah jeda 1 hari) | hitungan kemajuan huruf di tab Huruf (bukan untuk menyembunyikan romaji, lihat G30) |
-| lancar | level 4 (benar setelah jeda 7 hari) **dan** di Latihan terakhir benar dengan rata-rata di bawah 3 detik per huruf | saran mematikan romaji (G30), lencana Penakluk Kana |
+| dikenal | level 2 (benar sekali setelah jeda 1 hari) | hitungan kemajuan huruf di tab Huruf |
+| lancar | level 4 (benar setelah jeda 7 hari) **dan** di Latihan terakhir benar dengan rata-rata di bawah 3 detik per huruf | lencana Penakluk Kana |
 | dikuasai | level 6 | tanda di petak tab Huruf |
 
 Kecepatan dihitung dari soal baca huruf (L01) di tab Huruf saja, bukan soal kata. **(pilihan desain**: tidak ditemukan patokan kecepatan untuk pemelajar asing; 3 detik dipilih supaya membaca satu kata pendek tidak lebih dari beberapa detik)
 
-**G30. Romaji per huruf (Nyala/Mati): konsisten, dimatikan oleh pengguna sendiri.** Keputusan pemilik (14 November 2026): bantuan bacaan yang menghilang sendiri ("bolong") membingungkan, jadi romaji dan furigana hanya **Nyala** atau **Mati**. Konsistensi lebih penting daripada penyusutan bertahap; penyusutan dipindah menjadi pilihan pengguna lewat saran (no. 4). Riset Chung dan Okuyama tetap dipakai sebagai alasan menyarankan mematikan, bukan untuk menyembunyikan romaji secara otomatis.
-1. **Nyala** menampilkan romaji di bawah **setiap** huruf, tanpa pengecualian dan tanpa melihat level hafalan.
-2. **Mati** tidak menampilkan romaji sama sekali; mengetuk kata tetap memberi bacaan (bantuan sesudah mencoba, Chung **[E]**).
-3. Soal yang menguji huruf (L01, susun huruf, tes penempatan) tidak pernah menampilkan romaji, apa pun pengaturannya (sudah berlaku).
-4. **Saran mematikan** muncul sekali sebagai kartu ringan (bukan pemberitahuan berulang) saat salah satu terpenuhi: semua hiragana **lancar** (G29), atau ujian gerbang kana lulus. Kartu yang sama untuk katakana. Pengguna boleh menolak; saran tidak muncul lagi sampai aksara berikutnya. (Okuyama **[E]**: romaji tidak menambah kata; Deci dkk. **[M]**: pilihan sendiri menjaga motivasi, jadi tidak dipaksa)
-5. Romaji tidak dipakai untuk kanji; kanji memakai furigana (G36). Dalam satu kalimat tidak ada huruf yang bercampur romaji dan furigana (keputusan B3 tetap).
+**G30. Romaji hanya untuk mengenal kana.** (Menggantikan aturan romaji per huruf 14 November 2026.) Romaji tampil di tahap kana sebelum Paw, di papan Hiragana dan Katakana beserta lembar hurufnya, dan di sesi huruf kana. Pengaturan **Romaji kana** hanya mengatur tempat-tempat itu.
+1. **Tidak ada romaji di Paw**, dan tidak ada di semua yang berjalan bersamanya: kartu, soal, umpan balik, cerita, obrolan, surat, Ulangan, Kilat, tab Kata, dan Kanji. Nilai pengaturan lama tidak bisa menyalakannya kembali. (keputusan pemilik; dijaga `tests/e2e/aid-rules.spec.ts`)
+2. Soal yang menguji huruf di dalam Paw berbentuk dengar klip lalu pilih hurufnya, bukan pilih romaji.
+3. Kanji memakai furigana (G36), tidak pernah romaji. Mengetuk kata tetap menampilkan artinya. (Chung **[E]**, Okuyama **[E]**)
 
 ## 15. Kanji
 
-**Keadaan atum sekarang** (`audit.py`, 14 November 2026): 253 kartu kanji (Fukuoka 0, Hiroshima 103, Okayama 36, Kobe 114), 0 kanji tanpa kartu. Kanji mulai Hiroshima Tahap 2 (`KANJI_START = 'u4'`), paling banyak 8 per unit dengan ramp 4, 4, 6, 6 (`KANJI_PER_UNIT`, `KANJI_RAMP`), dikenalkan ke kalimat lewat `kanji_form()` untuk kata yang sudah dikenal dalam kana, dan kanji baru lewat `kanji()`. Tab Huruf > Kanji mengenalkan 2 kanji per sesi dengan urutan rak tema (`kanjiOrder`), dan hafalan dicatat per kanji (`kanji:X`) serta per pasangan kanji dan kata (`kanjiword:`). Saat Furigana Nyala, furigana tampil untuk kanji yang belum dipelajari dan otomatis hilang pada kanji yang sudah dipelajari (G36, G45).
+**Keadaan atum sekarang** (`node scripts/city-metrics.mjs`, 25 Desember 2026): 652 kanji di Paw 1 sampai 168 (Fukuoka 54, Hiroshima 46, Okayama 96, Kobe 96, Osaka, Kyoto, dan Nagoya masing-masing 120) dan 480 kanji di Paw N2 yang belum rilis. Kanji pertama diajarkan di Paw 2. N4 mengenalkan 4 kanji per Paw, N3 dan N2 5 kanji per Paw. Hafalan dicatat per kanji (`kanji:X`) serta per pasangan kanji dan kata (`kanjiword:`). Saat Furigana Nyala, furigana tampil untuk kanji yang belum dipelajari dan otomatis hilang pada kanji yang sudah dipelajari (G36, G45).
 
 **G31. Urutan kanji: kebutuhan situasi, frekuensi, lalu komponen.** Urutan pertimbangan:
 1. Kanji yang dibutuhkan situasi kota (papan, harga, menu, stasiun, nama hari) dan muncul di kata unit itu.
@@ -395,7 +398,7 @@ Kecepatan dihitung dari soal baca huruf (L01) di tab Huruf saja, bukan soal kata
 4. Urutan kelas sekolah Jepang **tidak** dipakai sebagai acuan. (Librenjak **[P]**; kelas sekolah dibuat untuk anak penutur asli)
 Rak tema di tab Huruf tetap; urutan di dalam rak mengikuti kemunculan di unit (sudah), dengan frekuensi sebagai pemecah seri. **Kanji tidak dimulai sebelum kana dasar tamat** (keputusan "Kana dulu, baru kanji" tetap).
 
-**G32. Jumlah kanji baru.** Paling banyak **8 per unit** dengan ramp di unit kanji pertama (sudah), dan **2 per sesi** Pelajari kanji di tab Huruf (sudah). Sesi Pelajari kanji boleh **3** kalau ketiganya sederhana (5 goresan atau kurang) dan salah satunya komponen yang lain. **(pilihan desain**; tidak ditemukan studi jumlah optimal; Nakata dan Webb **[E]**: ukuran set bukan penentu, jadi batasnya untuk beban dan rasa mampu)
+**G32. Jumlah kanji baru.** Paling banyak **8 per Paw** (sekarang 0 sampai 5), dan **2 per sesi** Pelajari kanji di tab Huruf (sudah). Sesi Pelajari kanji boleh **3** kalau ketiganya sederhana (5 goresan atau kurang) dan salah satunya komponen yang lain. **(pilihan desain**; tidak ditemukan studi jumlah optimal; Nakata dan Webb **[E]**: ukuran set bukan penentu, jadi batasnya untuk beban dan rasa mampu)
 
 **G33. Kanji dikenalkan lewat kata yang sudah dikenal.** Kanji pertama kali tampil sebagai bentuk tulis kata yang sudah dikenal pengguna dalam kana atau suara (`kanji_form`, sudah). Kartu kenalan kanji dimulai dari **kata itu** (がっこう jadi 学校), lalu kanji sendirian dengan arti dan bacaan yang dipakai kata itu. Kanji yang belum punya kata yang dikenal pengguna tidak dikenalkan; ia menunggu katanya. (Guan dkk. **[E]**: hubungan bentuk dan arti yang dikuatkan; pengetahuan kata yang sudah ada memberi pengait, pendapat praktisi **[P]**)
 
@@ -414,14 +417,7 @@ Rak tema di tab Huruf tetap; urutan di dalam rak mengikuti kemunculan di unit (s
 
 ## 16. Kosakata dan tab Kata
 
-**Keadaan sekarang**: tab Kata berisi kata benda bergambar per unit (`words` di `stages.json`, dibuat `unit_meta` di `build.py` dari butir `vocab` `pos='n'` yang punya emoji dan dikenalkan di pelajaran unit itu): 344 kata (Fukuoka 61, Hiroshima 125, Okayama 71, Kobe 87). Progres di `srs.words` (kunci `vocab:...`), terpisah dari `srs.items` pelajaran. Pelajari kata mengenalkan 3 kata (kartu, tebak dari gambar, pasangkan, tebak arti tanpa gambar); bintang emas di papan pada level 6 (`MASTERED_LEVEL`).
-
-### 16.1 Dampak restrukturisasi Fukuoka ke tab Kata
-
-- **Unit berubah**: papan Fukuoka di tab Kata dikelompokkan menurut 16 unit baru (`f-u1` sampai `f-u16`) dengan judul topiknya, karena `words` per unit dibuat ulang generator dari unit tempat kata dikenalkan. Tidak perlu kode baru untuk pengelompokan.
-- **Id kata tetap** (Restrukturisasi 3.1), jadi **progres kata tetap**: `srs.words` berkunci id `vocab:*`, tidak berkunci unit. Migrasi `remapFukuoka` tidak menyentuh `srs.words`.
-- **Enam kata yang pindah ke Fukuoka** (`vocab:densha`, `vocab:raamen`, dan lainnya) pindah papan dari Hiroshima atau Okayama ke unit Fukuoka barunya; progresnya ikut.
-- **Celah yang harus ditutup**: Restrukturisasi 2.1 no. 3 memindahkan "kata benda bergambar yang tidak dibutuhkan situasinya ke tab Kata", padahal generator hanya memasukkan kata yang dikenalkan di pelajaran. Tanpa perubahan, kata itu **hilang dari papan** dan progres `srs.words`-nya menjadi yatim. Karena itu dibutuhkan butir "kata koleksi" (G39) dan pemeriksa yang gagal kalau ada id `vocab:*` yang dulu ada di `words` tetapi tidak ada lagi di papan mana pun.
+**Keadaan sekarang**: tab Kata menampilkan semua kata yang diajarkan Paw, dikelompokkan per kota dan Paw, ditambah Kotoba N3 per tema. Progres di `srs.words` (kunci `vocab:...`), terpisah dari `srs.items` pelajaran. Bintang emas di papan pada level 6 (`MASTERED_LEVEL`). Rincian tab Kata yang berlaku ada di `docs/Keputusan_atum.md` bagian 3.
 
 **G39. Kata yang masuk tab Kata.**
 1. **Inti**: kata benda bergambar yang dikenalkan di pelajaran (seperti sekarang).
@@ -450,25 +446,13 @@ Paling banyak 4 soal per kata per sesi (G16).
 
 **G43. Ukuran kemajuan kata.** Yang ditampilkan adalah **kata yang diingat setelah 7 hari**: kata level 4 ke atas di `srs.words` atau `srs.items` (mana yang lebih tinggi), dihitung sekali per id (sama dengan G22 no. 2 dan langkah R10). Kepala papan tab Kata menulis "N kata kamu ingat" di samping "N dipelajari". Bintang emas tetap di level 6 (diingat setelah 30 hari) sebagai tanda dikuasai.
 
-### 16.2 Apa yang berubah di aplikasi (ringkas)
-
-| Area | Sekarang | Sesudah aturan | Aturan |
-| --- | --- | --- | --- |
-| Tab Huruf, kana | baris per sesi, menulis dipandu, pengecoh mirip | kartu kontras pasangan mirip, petunjuk bentuk opsional, status lancar (level 4 + kecepatan), saran mematikan romaji | G25, G27, G29, G30 |
-| Romaji per huruf | sedang dibangun (Nyala/Mati) | tetap Nyala untuk setiap huruf; ditambah kartu saran Mati sekali per aksara | G30 |
-| Tab Huruf, kanji | 2 per sesi, urutan rak, kartu kanji dulu | kartu mulai dari kata, satu komponen dan pengait, frekuensi pemecah seri, bacaan muncul sesudah menjawab, menggores opsional | G31 sampai G38 |
-| Generator kanji | `kanji(char, arti, en, on, kun)` | tambah `hint=` dan pemeriksa "kanji tanpa kata yang dikenal" | G33, G34 |
-| Tab Kata | kata pelajaran saja, judul unit | kata koleksi, judul topik, dengar lalu pilih, soal produktif untuk kata level 2, "kata kamu ingat" | G39 sampai G43 |
-| SRS kata | dua jadwal terpisah | satu jadwal efektif per kata | G42 |
-
-### 16.3 Keputusan untuk pemilik (huruf, kanji, Kata)
+### 16.1 Keputusan pemilik (huruf, kanji, Kata)
 
 | No | Pertanyaan | Rekomendasi |
 | --- | --- | --- |
-| 1 | Romaji per huruf dan furigana: bagaimana perilaku saat Nyala? | **Romaji per huruf tampil untuk setiap huruf selama Nyala** tanpa penyusutan otomatis (G30); **furigana tampil untuk kanji yang belum dipelajari dan otomatis hilang pada kanji yang sudah dipelajari** selama Nyala, atau tersembunyi penuh saat Mati (G36, G45) |
-| 2 | Kartu saran mematikan romaji muncul sekali saat hiragana lancar atau gerbang kana lulus? | **Ya, sekali per aksara**, tanpa memaksa |
+| 1 | Romaji dan furigana: bagaimana perilakunya? | **Romaji hanya untuk mengenal kana, tidak pernah di Paw** (G30); **furigana tampil untuk kanji yang belum dipelajari dan otomatis hilang pada kanji yang sudah dipelajari** selama Nyala, atau tersembunyi penuh saat Mati (G36, G45) |
 | 3 | Menulis kanji: opsional (satu soal dipandu untuk kanji sederhana, pengaturan bawaan Mati), wajib, atau tidak ada? | **Opsional** (G38) |
 | 4 | Tab Kata: tetap kata benda bergambar plus kata koleksi; kata kerja dan sifat ditunda? | **Ya** (G39) |
 | 5 | Satu jadwal hafalan per kata di semua jalur (pelajaran, Ulangan, tab Kata)? | **Ya** (G42); mengurangi rasa "itu lagi itu lagi" tanpa migrasi skema |
-| 6 | Kartu kanji dimulai dari kata yang sudah dikenal, plus satu komponen dan kalimat pengait? | **Ya** (G33, G34); pengait ditulis Opus per kanji (253 kanji) |
-| 7 | Petunjuk bentuk kana (mnemonik gambar) ditulis untuk semua huruf atau hanya pasangan mirip? | **Hanya huruf di pasangan mirip** (sekitar 40 huruf); buktinya campuran, jadi biayanya dijaga kecil |
+| 6 | Kartu kanji dimulai dari kata yang sudah dikenal, plus satu komponen dan kalimat pengait? | **Ya** (G33, G34) |
+| 7 | Petunjuk bentuk kana (gambar cara ingat) untuk semua huruf atau hanya pasangan mirip? | **Semua huruf dasar** (22 Desember 2026, G25) |

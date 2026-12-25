@@ -3,6 +3,7 @@ import {
   rewardPresentationActive,
   rewardPresentationJustEnded,
 } from '@/hooks/useRewardPresentation'
+import { overlayOpen, popupTurnTaken, takePopupTurn } from '@/lib/popupTurn'
 
 /** Tab utama tempat ajakan boleh muncul (bukan di tengah pelajaran, ujian, atau layar satu langkah). */
 export const PROMPT_ROUTES = new Set(['/belajar', '/kana', '/ulangan', '/kata', '/profil'])
@@ -21,20 +22,26 @@ export function useQuietPrompt(
     if (!enabled) return
     let timer: number
     const blocked = () =>
-      rewardPresentationActive() ||
-      document.visibilityState !== 'visible' ||
-      document.querySelector('dialog[open], [data-overlay-open]') !== null
+      rewardPresentationActive() || document.visibilityState !== 'visible' || overlayOpen()
     const delay = rewardPresentationJustEnded() ? 75 : 1000
     let wasBlocked: boolean | undefined
+    const attempt = () => {
+      if (blocked()) return
+      if (popupTurnTaken()) {
+        timer = window.setTimeout(attempt, delay)
+        return
+      }
+      if (!take()) return
+      takePopupTurn()
+      onOpen()
+    }
     const reconsider = () => {
       const waiting = blocked()
       if (waiting === wasBlocked) return
       wasBlocked = waiting
       window.clearTimeout(timer)
       if (waiting) return
-      timer = window.setTimeout(() => {
-        if (!blocked() && take()) onOpen()
-      }, delay)
+      timer = window.setTimeout(attempt, delay)
     }
     const observer = new MutationObserver(reconsider)
     observer.observe(document.body, {

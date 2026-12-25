@@ -1,6 +1,6 @@
 """Paw 38 (Kota 3 Okayama · Tahap 1 · Jalan-jalan di Kota): Bisa atau Tidak (Bentuk Potensial).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-38 ← k2-u2):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-38 ← k2-u2):
 - 3 pola tata bahasa: `kanou`, `kanou-neg`, `mou-kanou-neg`.
 - 6 kanji N4 baru: 作 (作る), 料 (料理), 理 (料理), 味 (味), 肉 (肉), 桃 (桃).
 - 27 kosakata kunci blueprint (17 kata baru + 10 kata dasar N5 yang sudah dikenal, ditambah

@@ -1,12 +1,14 @@
 # Bahan Rilis Android atum (Google Play Store)
 
-Dokumen ini menyiapkan seluruh teks dan data formulir untuk pendaftaran aplikasi **atum** (`pet.atum.app`, `versionName 1.2.0`, `versionCode 1`) di Google Play Console. Seluruh informasi mengacu pada halaman Privasi dan data aplikasi (`src/strings/id.ts` & `src/strings/en.ts`, berlaku 20 Desember 2026).
+Dokumen ini menyiapkan teks dan data formulir untuk mendaftarkan **atum** (`pet.atum.app`) di Google Play Console. Isinya mengacu pada halaman Privasi (`src/strings/id.ts` dan `src/strings/en.ts`).
+
+**Periksa ulang sebelum dikirim.** Teks toko ditulis 20 Desember 2026, sebelum paket berbayar, JFT, dan notifikasi. Sebelum mengisi formulir: (1) samakan `versionName` di `android/app/build.gradle` (masih 1.2.0) dengan versi di `package.json`; (2) tulis dengan jujur bagian yang gratis dan yang berbayar sesuai keadaan hari itu; (3) cocokkan lagi jawaban Data Safety dengan halaman Privasi.
 
 ## 1. Identitas Aplikasi & Konfigurasi Build
 
 * **Nama aplikasi:** atum
 * **Application ID / Package name:** `pet.atum.app`
-* **Versi awal:** `1.2.0` (`versionCode: 1`)
+* **Versi awal:** ikut `package.json` saat rilis (`versionCode: 1`)
 * **Bahasa antarmuka:** Bahasa Indonesia (utama) dan Bahasa Inggris
 * **Kategori Play Store:** Education (Pendidikan)
 * **Email dukungan:** `halo@atum.pet`
@@ -94,13 +96,15 @@ Berdasarkan praktik nyata di aplikasi atum dan halaman Privasi (`https://atum.pe
 | **Personal info** | Email address | Ya | Tidak (hanya diproses penyedia kirim email transaksional untuk konfirmasi daftar dan atur ulang sandi) | Opsional (hanya saat membuat akun) | App functionality, Account management |
 | **Personal info** | User IDs (ID akun Supabase) | Ya | Tidak | Opsional (hanya saat masuk akun) | App functionality, Account management, Analytics internal |
 | **App activity** | App interactions (progres belajar, jadwal ulangan SRS, XP, lencana, jawaban polling singkat, catatan unduhan Buku Paw per akun, waktu masuk akun) | Ya | Tidak | Opsional untuk sinkronisasi akun (lokal saja bila tanpa akun) | App functionality, Personalization, Analytics internal |
+| **App activity** | Nama tampilan, nama dan penampilan kucing, tingkat belajar, XP minggu ini, dan tanda paket di Balap Kucing (hanya kalau pengguna memilih nama tampilan) | Ya | Tampil ke paling banyak 30 pengguna lain di grup yang sama | Opsional | App functionality |
+| **Financial info** | Purchase history (paket, harga, waktu, dan status pembelian yang dilakukan di web dengan akun yang sama) | Ya, mulai penjualan dibuka | Diproses penyedia pembayaran | Opsional | App functionality, Account management |
 | **App activity** | Other user generated content (saran, kritik, dan laporan soal yang dikirim pengguna secara sukarela) | Ya | Tidak | Opsional | App functionality, Developer communications |
 | **App info and performance** | Crash logs / Diagnostics (jenis error, pesan singkat, halaman, dan versi aplikasi tanpa identitas saat masuk akun) | Ya | Tidak | Otomatis saat masuk akun | Analytics, App functionality (perbaikan bug) |
 
 ### Data yang TIDAK Dikumpulkan atum
 
 * Lokasi (kasar maupun presisi): **Tidak**
-* Informasi keuangan / kartu pembayaran / riwayat pembelian in app (belum ada fitur bayar di rilis ini): **Tidak**
+* Nomor kartu, rekening, atau dompet digital: **Tidak** (pembayaran di web diproses penyedia pembayaran; app rilis pertama tidak punya tombol beli)
 * Foto, video, audio pengguna, atau rekaman mikrofon: **Tidak** (suara bahasa Jepang adalah rekaman pra-buat; aplikasi tidak memakai izin mikrofon)
 * Kontak, SMS, log panggilan, kalender: **Tidak**
 * Advertising ID / pelacakan iklan lintas aplikasi: **Tidak** (tanpa iklan, tanpa SDK iklan)
@@ -113,7 +117,7 @@ Berdasarkan praktik nyata di aplikasi atum dan halaman Privasi (`https://atum.pe
 * **Bahasa kasar / umpatan:** Tidak ada.
 * **Narkoba / alkohol / tembakau:** Tidak ada (hanya sebutan kosakata umum bahasa Jepang dalam konteks pendidikan, tanpa dorongan penggunaan).
 * **Perjudian simulasi / taruhan uang nyata:** Tidak ada.
-* **Interaksi antar pengguna (chat bebas / forum publik):** Tidak ada (obrolan di aplikasi bersifat naskah latihan terkurasi dengan karakter maskot, bukan obrolan antar pengguna).
+* **Interaksi antar pengguna:** tidak ada chat atau forum. Balap Kucing menampilkan nama tampilan yang ditulis pengguna ke anggota grupnya, jadi jawab **Ya** kalau formulir bertanya apakah pengguna bisa melihat konten buatan pengguna lain. Obrolan di aplikasi adalah naskah latihan dengan maskot.
 * **Berbagi lokasi pengguna / pembelian digital di aplikasi:** Tidak ada pada rilis awal ini.
 * **Perkiraan hasil rating:** **Everyone / Semua Umur (PEGI 3 / USK 0 / IARC 3+)**.
 * **Target audience (Families policy):** Disarankan memilih **13 tahun ke atas (13+)** untuk menghindari syarat tambahan program Families sambil tetap dapat dipakai pelajar umum dan dewasa.
