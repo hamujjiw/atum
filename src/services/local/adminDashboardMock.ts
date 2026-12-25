@@ -174,7 +174,7 @@ export function createLocalAdminDashboard(): AdminDashboardService {
   let access: AccessOverview = {
     lockAt: null,
     shop: false,
-    slots: 50,
+    slots: 100,
     maneki: 12,
     pass: 31,
   }

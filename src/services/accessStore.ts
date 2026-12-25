@@ -43,8 +43,12 @@ export const accessStore = {
     }
     listeners.forEach((listener) => listener())
   },
-  /** Tamu tidak ikut sinkron, jadi pengaturan kuncinya ditanya sekali, hanya saat membuka materi di luar Paw gratis. */
-  askAsGuest(): Promise<void> {
+  /**
+   * Tamu tidak ikut sinkron, jadi pengaturan kuncinya ditanya sekali, hanya saat membuka materi di luar Paw gratis.
+   * `again` menanyakannya ulang, untuk sisa slot di halaman beli.
+   */
+  askAsGuest(again = false): Promise<void> {
+    if (again) guestAsked = null
     guestAsked ??= (async () => {
       const answer = await supabase?.rpc('access_public')
       accessStore.put(null, answer?.data)

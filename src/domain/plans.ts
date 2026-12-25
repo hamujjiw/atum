@@ -11,7 +11,7 @@ export const PASS_OPTIONS = [
 
 /** Maneki berlaku selamanya. Batas slotnya dijaga server (`_maneki_slots`). */
 export const MANEKI_PRICE = 49_000
-export const MANEKI_SLOTS = 50
+export const MANEKI_SLOTS = 100
 
 /** Versi syarat pembelian yang disetujui pembeli. Naikkan setiap kali `terms` di `src/strings/plans.ts` berubah. */
 export const TERMS_VERSION = '2026-12-25'
