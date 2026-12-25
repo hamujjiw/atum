@@ -1,8 +1,9 @@
 name: CI & Full App Artifact
 
 on:
-  # Repo publik: menit Actions gratis, jadi pemeriksaan cepat berjalan di setiap PR ke cabang utama.
+  # Hemat menit: PR dibuka sebagai draf selama masih dikerjakan, dan pemeriksaan baru berjalan sesudah PR ditandai siap.
   pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
     branches:
       - claude/new-session-2823kr
   workflow_dispatch:
@@ -16,6 +17,7 @@ concurrency:
 
 jobs:
   verify-and-artifact:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -66,7 +68,9 @@ jobs:
           npm run build:artifact
           cp dist-artifact/atum.html dist-artifact/index.html
 
+      # Berkasnya sekitar 357 MB, jadi hanya disimpan kalau dijalankan manual.
       - name: Upload full app artifact
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: atum-full-app-artifact
@@ -75,5 +79,5 @@ jobs:
             dist-artifact/index.html
             dist-artifact/voice-*.mp3
             dist-artifact/licenses/*.txt
-          retention-days: 3
+          retention-days: 1
           if-no-files-found: error
