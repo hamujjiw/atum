@@ -7,6 +7,8 @@ export type Locale = 'id' | 'en'
 export const LOCALES: readonly Locale[] = ['en', 'id']
 
 const KEY = 'atum:lang'
+/** Ada kalau bahasanya dipilih sendiri di perangkat ini, bukan bawaan Inggris untuk pengunjung baru. */
+const CHOSEN_KEY = 'atum:lang-chosen'
 /** Kunci progres lokal (lihat `store.ts`). Hanya dicek ada atau tidaknya. */
 const PROGRESS_KEY = 'atum:v1'
 const RESUME_KEY = 'atum:lang-resume'
@@ -43,6 +45,17 @@ function read(): { locale: Locale; explicit: Locale | null } {
   return { locale: 'en', explicit: null }
 }
 
+function wasChosen(): boolean {
+  try {
+    // Indonesia tidak pernah jadi bawaan yang disimpan, jadi pasti pilihan pengguna (atau pengguna lama).
+    return (
+      window.localStorage.getItem(CHOSEN_KEY) !== null || window.localStorage.getItem(KEY) === 'id'
+    )
+  } catch {
+    return false
+  }
+}
+
 /** Penanda titipan sebelum muat ulang, misalnya langkah perkenalan yang dilanjutkan. Dibaca sekali lalu dihapus. */
 function takeResume(): string | null {
   try {
@@ -59,6 +72,9 @@ const current = initial.locale
 const resume = takeResume()
 if (typeof document !== 'undefined') document.documentElement.lang = current
 
+/** Bahasa akun sudah disimpan di perangkat ini tapi halaman masih memakai bahasa lama. */
+let stale = false
+
 export const localeService = {
   /** Bahasa yang dipakai sejak halaman dimuat. Teks dan konten dipilih sekali saat aplikasi dimulai. */
   locale: current,
@@ -66,11 +82,44 @@ export const localeService = {
   explicitLocale: initial.explicit,
   /** Penanda dari `set` sebelum halaman dimuat ulang, atau null. */
   resume,
+  /** Bahasa yang dipilih sendiri di perangkat ini, atau undefined kalau masih bawaan. */
+  chosen(): Locale | undefined {
+    return wasChosen() ? current : undefined
+  },
+  /** Pengguna memastikan bahasa yang sedang dipakai, misalnya Inggris di perkenalan. */
+  confirm() {
+    try {
+      window.localStorage.setItem(KEY, current)
+      window.localStorage.setItem(CHOSEN_KEY, '1')
+    } catch {
+      // Penyimpanan diblokir: pilihannya tidak bisa diingat.
+    }
+  },
+  /**
+   * Baru masuk ke akun di perangkat yang bahasanya belum pernah dipilih: pakai bahasa akun. Halaman dimuat ulang saat
+   * pindah halaman berikutnya (`reloadIfStale`), jadi tidak pernah memotong langkah masuk.
+   */
+  follow(locale: unknown) {
+    if (!isLocale(locale) || locale === current || wasChosen()) return
+    try {
+      window.localStorage.setItem(KEY, locale)
+      window.localStorage.setItem(CHOSEN_KEY, '1')
+      stale = true
+    } catch {
+      // Penyimpanan diblokir: tetap bahasa sekarang.
+    }
+  },
+  reloadIfStale() {
+    if (!stale) return
+    stale = false
+    window.location.reload()
+  },
   /** Simpan bahasa baru lalu muat ulang halaman supaya semua teks dan konten ikut berganti. */
   set(locale: Locale, resumeAt?: string) {
     if (locale === current) return
     try {
       window.localStorage.setItem(KEY, locale)
+      window.localStorage.setItem(CHOSEN_KEY, '1')
       if (resumeAt) window.sessionStorage.setItem(RESUME_KEY, resumeAt)
     } catch {
       return

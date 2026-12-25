@@ -55,6 +55,8 @@ export interface Settings {
   /** Pemberitahuan bahwa romaji berhenti di kalimat (setelah kana tamat) sudah ditampilkan. */
   romajiNotice?: boolean
   theme?: ThemeMode
+  /** Bahasa yang dipilih, supaya perangkat baru memakainya sesudah masuk. Perangkat sendiri tetap `atum:lang`. */
+  locale?: 'id' | 'en'
   autoAudio: boolean
   sfx: boolean
   haptics: boolean

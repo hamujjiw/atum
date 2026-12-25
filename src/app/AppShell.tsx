@@ -55,6 +55,7 @@ export function AppShell() {
   const [pollArmed, setPollArmed] = useState(false)
   const pollHeld = pollArmed && (pathname === '/belajar' || pathname === '/kana')
   useLayoutEffect(() => {
+    localeService.reloadIfStale()
     flushStaleVoiceReload(pathname)
     window.scrollTo(0, 0)
     document.title = tabTitle(pathname)
