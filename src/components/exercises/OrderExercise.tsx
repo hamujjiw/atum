@@ -38,6 +38,31 @@ interface OrderExerciseProps {
   intro?: ReactNode
 }
 
+/** Baris ubin di sebuah wadah, dari posisi atas ubin yang berbeda. */
+const rowsOf = (box: HTMLElement) =>
+  new Set([...box.querySelectorAll('button')].map((tile) => tile.offsetTop)).size
+
+/**
+ * Soal susun yang panjang tetap muat tanpa gulir. Hanya kalau halaman melebihi layar: bekas ubin yang sudah terpakai
+ * dilepas begitu jawabannya melewati garis yang disediakan, lalu area kosong, kucing, dan jaraknya dirapatkan. Rapat
+ * bertahan sampai soalnya selesai supaya layar tidak berubah-ubah di tiap ketukan.
+ */
+function fitToScreen(area: HTMLElement, tray: HTMLElement, review: boolean) {
+  const page = document.documentElement
+  // Halaman pemeriksa menumpuk ratusan soal, tidak ada yang bisa dimuatkan.
+  if (page.scrollHeight > 3 * page.clientHeight) return
+  const over = () => page.scrollHeight > page.clientHeight
+  const release = () => {
+    delete tray.dataset.fit
+    if (over() && rowsOf(area) > (area.dataset.fit ? 1 : 2)) tray.dataset.fit = 'left'
+  }
+  if (area.dataset.fit === 'review') delete area.dataset.fit
+  release()
+  if (!over()) return
+  area.dataset.fit = review ? 'review' : 'tight'
+  release()
+}
+
 export function OrderExercise({
   question,
   checked,
@@ -99,6 +124,31 @@ export function OrderExercise({
   const tiles = useRef(new Map<string, HTMLButtonElement>())
   const before = useRef<Map<string, DOMRect> | null>(null)
   const lastPicked = useRef(picked)
+  const areaRef = useRef<HTMLDivElement>(null)
+  const bankRef = useRef<HTMLDivElement>(null)
+  const fitted = useRef<string[]>(undefined)
+
+  // Sebelum gerak ubin di bawah, supaya posisi akhirnya sudah benar.
+  useLayoutEffect(() => {
+    const area = areaRef.current
+    const tray = bankRef.current
+    if (!area || !tray) return
+    if (fitted.current !== bank) delete area.dataset.fit
+    fitted.current = bank
+    const fit = () => fitToScreen(area, tray, review)
+    fit()
+    // Furigana yang dimuat belakangan melebarkan ubin tanpa render ulang di sini.
+    let frame = 0
+    const watch = new ResizeObserver(() => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(fit)
+    })
+    for (const box of [area, tray, area.parentElement]) if (box) watch.observe(box)
+    return () => {
+      watch.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [bank, picked, checked, review, column, short, tileHeight])
 
   useLayoutEffect(() => {
     const rects = before.current
@@ -110,9 +160,9 @@ export function OrderExercise({
       const index = Number(key.slice(2))
       const from = key.startsWith('a')
         ? rects.get(was.includes(index) ? key : `b-${index}`)
-        : was.includes(index) && !picked.includes(index)
-          ? rects.get(`a-${index}`)
-          : undefined
+        : picked.includes(index)
+          ? undefined
+          : rects.get(was.includes(index) ? `a-${index}` : key)
       if (!from) continue
       const to = cssRect(element)
       const dx = from.left - to.left
@@ -198,6 +248,7 @@ export function OrderExercise({
       />
       {intro}
       <div
+        ref={areaRef}
         className={cx(styles.answerArea, review && styles.answerAreaReview)}
         style={areaStyle}
         aria-label={t.questions.answerArea}
@@ -232,6 +283,7 @@ export function OrderExercise({
         )}
       </div>
       <div
+        ref={bankRef}
         className={styles.bank}
         role="group"
         aria-label={t.questions.wordBank}
