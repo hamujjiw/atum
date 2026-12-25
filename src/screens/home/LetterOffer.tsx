@@ -5,6 +5,7 @@ import type { LetterScript } from '@/domain/letters'
 import { useGuestGate } from '@/hooks/useGuestGate'
 import { useLetterOffer } from '@/hooks/useLetters'
 import { reducedMotion } from '@/lib/motion'
+import { overlayOpen, POPUP_TURN_MS, popupTurnTaken, takePopupTurn } from '@/lib/popupTurn'
 import { progressService } from '@/services'
 import { t } from '@/strings'
 import { Envelope } from '../letter/Envelope'
@@ -36,9 +37,16 @@ export function LetterOffer({ ready }: { ready: boolean }) {
 
   useEffect(() => {
     if (!ready || !pending || current || shown) return
+    let retry = 0
     const offerWhenClear = () => {
-      if (document.querySelector('dialog[open], [data-overlay-open]')) return
+      window.clearTimeout(retry)
+      if (overlayOpen()) return
+      if (popupTurnTaken()) {
+        retry = window.setTimeout(offerWhenClear, POPUP_TURN_MS)
+        return
+      }
       observer.disconnect()
+      takePopupTurn()
       setShown(true)
     }
     const observer = new MutationObserver(offerWhenClear)
@@ -56,6 +64,7 @@ export function LetterOffer({ ready }: { ready: boolean }) {
     )
     return () => {
       window.clearTimeout(id)
+      window.clearTimeout(retry)
       observer.disconnect()
     }
   }, [ready, pending, current, shown])
