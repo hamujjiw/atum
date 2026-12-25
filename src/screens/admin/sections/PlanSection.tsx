@@ -203,7 +203,7 @@ function GrantForm({ onDone }: { onDone: () => void }) {
             ? `Beri ${KINDS[kind]}${kind === 'pass' ? ` ${months} bulan` : ''} ke ${email.trim()}?`
             : confirming === 'cabut'
               ? `Cabut semua ${KINDS[kind]} dari ${email.trim()}?`
-              : 'Aktifkan sesudah pembayarannya masuk. Pass baru menyambung Pass yang masih aktif.')}
+              : `Pembayaran DOKU aktif otomatis. Pakai ini hanya kalau ada kendala.${kind === 'pass' ? ' Pass baru menyambung Pass yang masih aktif.' : ''}`)}
       </p>
       <div className={form.actions}>
         <button type="submit" className={form.primary} disabled={!ready}>
