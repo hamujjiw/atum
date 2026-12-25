@@ -261,14 +261,17 @@
 }
 
 .barTitle {
-  display: -webkit-box;
-  overflow: hidden;
   font-size: var(--type-heading);
   font-weight: var(--type-heading-weight);
   line-height: var(--type-heading-leading);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
 }
+
+/* Judul panjang boleh dua baris, tidak pernah dipotong titik tiga. */
+.barTitle[data-long] {
+  font-size: var(--type-body);
+  text-wrap: balance;
+}
+
 .barGoal {
   display: -webkit-box;
   overflow: hidden;

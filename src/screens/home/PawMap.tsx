@@ -94,7 +94,7 @@ export function PawMap({
       // Diukur dari pembungkusnya yang diam, bukan dari kartunya: kartu bergeser selama animasi masuk, dan hasil
       // ukur yang ikut bergeser membuat kartu berkedip di batas pergantian.
       const top = cssRect(wrap, zoom).top
-      const line = top + bar.offsetTop + bar.offsetHeight + 12
+      const line = top + bar.offsetTop + BAR_HEIGHT + 12
       // Unit pertama tiap tahap dimulai dari judul tahapnya. Judul paling atas tetap tampil sendiri sampai
       // mulai tertutup bar atas, baru kartunya turun menggantikannya.
       let active: string | undefined
@@ -262,6 +262,11 @@ export function PawMap({
 
 /** Jarak dari bawah layar (bar tab) yang dianggap sudah keluar dari pandangan. */
 const JUMP_MARGIN = 96
+/**
+ * Tinggi kartu unit berjudul satu baris (`min-height` di CSS). Garis pergantian kartu memakai angka tetap: kalau ikut
+ * tinggi kartu yang berubah karena judul dua baris, dua unit bisa bergantian terus di batasnya.
+ */
+const BAR_HEIGHT = 68
 /** Judul tahap pertama harus tertutup bar atas sebanyak ini sebelum kartu unit turun menggantikannya. */
 const FIRST_CUT = 12
 /** Guliran dalam selang ini setelah peta dibuka berasal dari peta sendiri. */
@@ -303,7 +308,9 @@ function UnitBar({
                 <Icon name="crown" size={16} label={t.home.unitPassed} />
               )}
             </span>
-            <span className={styles.barTitle}>{unit.meta.title}</span>
+            <span className={styles.barTitle} data-long={unit.meta.title.length > 25 || undefined}>
+              {unit.meta.title}
+            </span>
             <span className={styles.barGoal}>{unit.meta.goal}</span>
           </span>
           <button
