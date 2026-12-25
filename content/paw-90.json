@@ -291,15 +291,29 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["wakenaoshimashita"],
+          "type": "L06",
+          "words": ["gomi", "wakenaoshimashita"],
+          "trains": "naosu",
           "meaning": {
-            "id": "memilah ulang",
-            "en": "sorted again"
+            "id": "Saya memilah ulang sampahnya.",
+            "en": "I sorted the garbage again."
           },
-          "choices": ["わけなおしました", "かきなおしました", "ちこくしました"],
-          "answer": 0,
-          "key": "one-10-l04"
+          "tokens": ["ごみ", "を", "わけなおしました"],
+          "distractors": ["ふきだしました"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["name", "kakinaoshimashita"],
+          "trains": "naosu",
+          "meaning": {
+            "id": "Saya menulis ulang nama saya.",
+            "en": "I rewrote my name."
+          },
+          "tokens": ["名前", "を", "かきなおしました"],
+          "distractors": ["急に"],
+          "key": "one-04-l06"
         },
         {
           "key": "one-12-l05",
@@ -410,24 +424,6 @@
           "key": "one-29-l06j"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["window", "arainaoshimashita"],
-          "trains": "naosu",
-          "jp": "窓をあらいなおしました",
-          "meaning": {
-            "id": "Saya mencuci ulang jendelanya.",
-            "en": "I washed the windows again."
-          },
-          "decoys": [
-            {
-              "id": "menulis ulang",
-              "en": "rewrote"
-            }
-          ],
-          "key": "one-59-l06j"
-        },
-        {
           "key": "one-60-l05",
           "kind": "match",
           "words": ["kakinaoshimashita", "arainaoshimashita", "kangaenaoshimasu"]
@@ -470,20 +466,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hinanbasho", "ike"],
-          "trains": "meireikei",
-          "jp": "ひなんばしょへ行け",
+          "words": ["tomare"],
           "meaning": {
-            "id": "Pergi ke tempat evakuasi!",
-            "en": "Go to the evacuation site!"
+            "id": "Di sini tertulis: berhenti!",
+            "en": "It says \"stop!\" here."
           },
-          "decoys": [
-            {
-              "id": "tiba-tiba",
-              "en": "suddenly"
-            }
-          ],
-          "key": "one-66-l06j"
+          "tokens": ["ここに", "止まれ", "とかいてあります"],
+          "distractors": ["かんがえなおします"],
+          "key": "one-66-l06"
         },
         {
           "kind": "drill",
@@ -563,10 +553,11 @@
             "one-01-l03",
             "one-03-l02",
             "one-05-l04",
-            "s2-write-namae",
-            "one-10-l04",
-            "one-08-l03",
+            "one-02-l06",
             "one-12-l05",
+            "one-04-l06",
+            "s2-write-namae",
+            "one-08-l03",
             "s2-write-wake"
           ]
         },
@@ -590,11 +581,10 @@
         {
           "cards": [],
           "exercises": [
-            "one-59-l06j",
             "one-60-l05",
             "one-65-l06",
             "one-61-l03",
-            "one-66-l06j",
+            "one-66-l06",
             "one-62-l04",
             "one-63-l02"
           ]
@@ -769,13 +759,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomare"],
+          "words": ["sat", "morning-t", "kusatori", "saseraremashita"],
+          "trains": "saserareru",
           "meaning": {
-            "id": "Di sini tertulis: berhenti!",
-            "en": "It says \"stop!\" here."
+            "id": "Sabtu pagi saya disuruh mencabut rumput.",
+            "en": "On Saturday morning I was made to pull weeds."
           },
-          "tokens": ["ここに", "止まれ", "とかいてあります"],
-          "distractors": ["わけなおしました"],
+          "tokens": ["土曜日", "の", "朝、", "くさとり", "を", "させられました"],
+          "distractors": ["によると"],
+          "alternatives": [["くさとり", "を", "土曜日", "の", "朝、", "させられました"]],
           "key": "two-97-l06"
         },
         {
@@ -822,15 +814,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["snow", "bus", "okuremashita"],
-          "trains": "te-de-riyuu",
+          "words": ["kouminkan", "sun", "igai", "aiteimasu"],
+          "trains": "igai",
           "meaning": {
-            "id": "Busnya terlambat karena salju.",
-            "en": "The bus was late because of the snow."
+            "id": "Balai warga buka setiap hari selain hari Minggu.",
+            "en": "The community hall is open every day except Sunday."
           },
-          "before": "雪",
-          "after": "バスが遅れました",
-          "choices": ["で", "を", "へ"],
+          "before": "こうみんかんは日曜日",
+          "after": "開いています",
+          "choices": ["いがい", "まで", "から"],
           "answer": 0,
           "key": "two-132-l09"
         },
@@ -849,15 +841,20 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["gomi", "wakekata", "about-n", "setsumeishimasu"],
+          "words": ["oshirase", "niyoruto", "sagyou", "morning-t"],
           "trains": "nitsuite-niyoruto",
+          "jp": "お知らせによると、作業は朝からだそうです",
           "meaning": {
-            "id": "Saya jelaskan tentang cara memilah sampah.",
-            "en": "I will explain how to sort the garbage."
+            "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
+            "en": "According to the notice, the cleanup starts in the morning."
           },
-          "tokens": ["ごみ", "の", "分け方", "について", "説明します"],
-          "distractors": ["によると"],
-          "key": "two-140-l06"
+          "decoys": [
+            {
+              "id": "mencuci ulang",
+              "en": "washed again"
+            }
+          ],
+          "key": "two-171-l06j"
         },
         {
           "key": "two-145-l05",
@@ -881,15 +878,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kobe", "minato", "town", "iwareteimasu"],
-          "trains": "to-iwarete-iru",
+          "words": ["matsuri", "muryou", "toiukotodesu"],
+          "trains": "to-iu-koto",
           "meaning": {
-            "id": "Kobe disebut kota pelabuhan.",
-            "en": "Kobe is said to be a port town."
+            "id": "Katanya festivalnya gratis.",
+            "en": "It says the festival is free."
           },
-          "before": "神戸は港の町だと",
-          "after": "います",
-          "choices": ["いわれて", "いわせて", "いえて"],
+          "before": "祭りはむりょうだと",
+          "after": "",
+          "choices": ["いうことです", "いうはずです", "いうつもりです"],
           "answer": 0,
           "key": "two-161-l09"
         },
@@ -1005,19 +1002,19 @@
           ],
           "exercises": [
             "two-108-l02",
+            "two-171-l06j",
+            "two-133-l04",
+            "two-111-l06",
             "two-116-l05",
             "s3-write-tenki",
-            "two-111-l06",
             "two-132-l09",
-            "s3-write-wakekata",
-            "two-133-l04"
+            "s3-write-wakekata"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-shitsumon",
-            "two-140-l06",
             "two-145-l05",
             "two-142-l06",
             "two-161-l09",
@@ -1120,32 +1117,18 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["sat", "morning-t", "kusatori", "saseraremashita"],
-          "trains": "saserareru",
-          "meaning": {
-            "id": "Sabtu pagi saya disuruh mencabut rumput.",
-            "en": "On Saturday morning I was made to pull weeds."
-          },
-          "tokens": ["土曜日", "の", "朝、", "くさとり", "を", "させられました"],
-          "distractors": ["かきなおしました"],
-          "alternatives": [["くさとり", "を", "土曜日", "の", "朝、", "させられました"]],
-          "key": "three-173-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
-          "words": ["matsuri", "muryou", "toiukotodesu"],
-          "trains": "to-iu-koto",
+          "words": ["kyuuni", "rain", "furidashimashita"],
+          "trains": "dasu",
           "meaning": {
-            "id": "Katanya festivalnya gratis.",
-            "en": "It says the festival is free."
+            "id": "Tiba-tiba hujan turun.",
+            "en": "Suddenly it started to rain."
           },
-          "before": "祭りはむりょうだと",
+          "before": "急に雨が降り",
           "after": "",
-          "choices": ["いうことです", "いうはずです", "いうつもりです"],
+          "choices": ["だしました", "おわりました", "すぎました"],
           "answer": 0,
-          "key": "three-174-l09"
+          "key": "three-175-l09"
         },
         {
           "key": "three-185-l05",
@@ -1155,20 +1138,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["oshirase", "niyoruto", "sagyou", "morning-t"],
-          "trains": "nitsuite-niyoruto",
-          "jp": "お知らせによると、作業は朝からだそうです",
+          "words": ["gomibukuro", "many", "motaseraremashita"],
+          "trains": "saserareru",
           "meaning": {
-            "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
-            "en": "According to the notice, the cleanup starts in the morning."
+            "id": "Saya disuruh membawa banyak kantong sampah.",
+            "en": "I was made to carry lots of garbage bags."
           },
-          "decoys": [
-            {
-              "id": "cara memilah",
-              "en": "how to sort"
-            }
-          ],
-          "key": "three-184-l06j"
+          "tokens": ["ごみぶくろ", "を", "たくさん", "持たせられました"],
+          "distractors": ["かきなおしました"],
+          "alternatives": [["たくさん", "ごみぶくろ", "を", "持たせられました"]],
+          "key": "three-186-l06"
         },
         {
           "kind": "drill",
@@ -1200,14 +1179,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["road", "souji", "saseraremashita"],
-          "trains": "saserareru",
+          "words": ["sagyou", "gunte", "hitsuyou"],
           "meaning": {
-            "id": "Saya disuruh membersihkan jalan.",
-            "en": "I was made to clean the street."
+            "id": "Untuk kerja bakti perlu sarung tangan kerja.",
+            "en": "You need work gloves for the cleanup."
           },
-          "tokens": ["道", "の", "そうじ", "を", "させられました"],
-          "distractors": ["かきなおしました"],
+          "tokens": ["作業", "には", "ぐんて", "が", "必要", "です"],
+          "distractors": ["わけなおしました"],
           "key": "three-205-l06"
         },
         {
@@ -1218,20 +1196,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["window", "arawaseraremashita"],
-          "trains": "saserareru",
-          "jp": "窓を洗わせられました",
+          "words": ["hinanbasho", "ike"],
+          "trains": "meireikei",
           "meaning": {
-            "id": "Saya disuruh mencuci jendela.",
-            "en": "I was made to wash the windows."
+            "id": "Pergi ke tempat evakuasi!",
+            "en": "Go to the evacuation site!"
           },
-          "decoys": [
-            {
-              "id": "menulis ulang",
-              "en": "rewrote"
-            }
-          ],
-          "key": "three-206-l06j"
+          "tokens": ["ひなんばしょ", "へ", "行け"],
+          "distractors": ["分け方"],
+          "key": "three-206-l06"
         },
         {
           "kind": "drill",
@@ -1305,9 +1278,8 @@
             "s3-match-1",
             "s3-carrier-業",
             "s3-write-a",
-            "three-173-l06",
-            "s3-write-b",
-            "three-174-l09"
+            "three-175-l09",
+            "s3-write-b"
           ]
         },
         {
@@ -1323,7 +1295,7 @@
             "s3-carrier-写",
             "three-185-l05",
             "s3-write-a2",
-            "three-184-l06j",
+            "three-186-l06",
             "three-199-l09",
             "three-200-l04"
           ]
@@ -1333,7 +1305,7 @@
           "exercises": [
             "three-205-l06",
             "three-217-l05",
-            "three-206-l06j",
+            "three-206-l06",
             "three-219-l03",
             "three-220-l04",
             "three-221-l02"
@@ -1406,19 +1378,6 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["kunren", "about-n", "question-n"],
-          "trains": "nitsuite-niyoruto",
-          "meaning": {
-            "id": "Saya punya pertanyaan tentang latihan.",
-            "en": "I have a question about the drill."
-          },
-          "tokens": ["くんれん", "について", "質問", "があります"],
-          "distractors": ["わけなおしました"],
-          "key": "four-229-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
           "words": ["saseraremashita"],
           "jp": "させられました",
@@ -1442,26 +1401,55 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["gomibukuro", "many", "motaseraremashita"],
+          "words": ["window", "arawaseraremashita"],
           "trains": "saserareru",
           "meaning": {
-            "id": "Saya disuruh membawa banyak kantong sampah.",
-            "en": "I was made to carry lots of garbage bags."
+            "id": "Saya disuruh mencuci jendela.",
+            "en": "I was made to wash the windows."
           },
-          "tokens": ["ごみぶくろ", "を", "たくさん", "持たせられました"],
+          "tokens": ["窓", "を", "洗わせられました"],
           "distractors": ["かきなおしました"],
-          "alternatives": [["たくさん", "ごみぶくろ", "を", "持たせられました"]],
           "key": "four-231-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sagyou", "gunte", "hitsuyou"],
+          "words": ["kunren", "about-n", "question-n"],
+          "trains": "nitsuite-niyoruto",
+          "jp": "くんれんについて質問があります",
           "meaning": {
-            "id": "Untuk kerja bakti perlu sarung tangan kerja.",
-            "en": "You need work gloves for the cleanup."
+            "id": "Saya punya pertanyaan tentang latihan.",
+            "en": "I have a question about the drill."
           },
-          "tokens": ["作業", "には", "ぐんて", "が", "必要", "です"],
+          "decoys": [
+            {
+              "id": "memilah ulang",
+              "en": "sorted again"
+            }
+          ],
+          "key": "four-254-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["jishin", "baai", "desk", "under", "enter-te"],
+          "trains": "baai-wa",
+          "meaning": {
+            "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
+            "en": "In case of an earthquake, get under a desk."
+          },
+          "tokens": [
+            "じしん",
+            "の",
+            "場合",
+            "は",
+            "つくえ",
+            "の",
+            "下",
+            "に",
+            "入って",
+            "ください"
+          ],
           "distractors": ["わけなおしました"],
           "key": "four-242-l06"
         },
@@ -1529,14 +1517,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hinanbasho", "ike"],
-          "trains": "meireikei",
+          "words": ["kaji", "baai", "elevator", "tsukawanaide"],
+          "trains": "baai-wa",
           "meaning": {
-            "id": "Pergi ke tempat evakuasi!",
-            "en": "Go to the evacuation site!"
+            "id": "Kalau terjadi kebakaran, jangan memakai lift.",
+            "en": "In case of fire, do not use the elevator."
           },
-          "tokens": ["ひなんばしょ", "へ", "行け"],
-          "distractors": ["分け方"],
+          "tokens": ["火事", "の", "場合", "は", "エレベーター", "を", "使わないで", "ください"],
+          "distractors": ["あらいなおしました"],
+          "alternatives": [
+            ["エレベーター", "を", "火事", "の", "場合", "は", "使わないで", "ください"]
+          ],
           "key": "four-244-l06"
         }
       ],
@@ -1547,11 +1538,11 @@
             "s4-write-b",
             "s4-match-1",
             "s4-write-a2",
-            "four-229-l06",
-            "s4-write-a",
             "four-233-l02",
+            "s4-write-a",
+            "four-231-l06",
             "s4-write-b2",
-            "four-231-l06"
+            "four-254-l06j"
           ]
         },
         {
@@ -1628,15 +1619,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["window", "arawaseraremashita"],
-          "trains": "saserareru",
+          "words": ["rain", "baai", "kunren", "chuushi"],
+          "trains": "baai-wa",
           "meaning": {
-            "id": "Saya disuruh mencuci jendela.",
-            "en": "I was made to wash the windows."
+            "id": "Kalau hujan, latihannya batal.",
+            "en": "If it rains, the drill is cancelled."
           },
-          "tokens": ["窓", "を", "洗わせられました"],
-          "distractors": ["かきなおしました"],
-          "key": "palm-254-l06"
+          "tokens": ["雨", "の", "場合", "は", "くんれん", "は", "中止", "です"],
+          "distractors": ["あらいなおしました"],
+          "alternatives": [["くんれん", "は", "雨", "の", "場合", "は", "中止", "です"]],
+          "key": "palm-255-l06"
         },
         {
           "kind": "drill",
@@ -1658,7 +1650,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-258-l03"
+          "key": "palm-259-l03"
         },
         {
           "kind": "drill",
@@ -1670,7 +1662,7 @@
           },
           "choices": ["ぐんて", "ひなんばしょ", "高い所"],
           "answer": 0,
-          "key": "palm-259-l04"
+          "key": "palm-260-l04"
         }
       ],
       "sessions": [
@@ -1678,11 +1670,11 @@
           "cards": [],
           "exercises": [
             "palm-write-a",
-            "palm-254-l06",
+            "palm-255-l06",
             "palm-write-b",
-            "palm-258-l03",
+            "palm-259-l03",
             "palm-write-a2",
-            "palm-259-l04",
+            "palm-260-l04",
             "palm-write-b2"
           ]
         }
@@ -1763,30 +1755,6 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["jishin", "baai", "desk", "under", "enter-te"],
-          "trains": "baai-wa",
-          "meaning": {
-            "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
-            "en": "In case of an earthquake, get under a desk."
-          },
-          "tokens": [
-            "じしん",
-            "の",
-            "場合",
-            "は",
-            "つくえ",
-            "の",
-            "下",
-            "に",
-            "入って",
-            "ください"
-          ],
-          "distractors": ["わけなおしました"],
-          "key": "review-266-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
           "words": ["jishin"],
           "meaning": {
@@ -1795,7 +1763,22 @@
           },
           "choices": ["じしん", "ぐんて", "くさとり"],
           "answer": 0,
-          "key": "review-267-l04"
+          "key": "review-268-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["weather-forecast", "niyoruto", "pm", "rain"],
+          "trains": "nitsuite-niyoruto",
+          "meaning": {
+            "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+            "en": "According to the weather forecast, it will rain this afternoon."
+          },
+          "before": "天気予報",
+          "after": "、午後は雨だそうです",
+          "choices": ["によると", "について", "にとって"],
+          "answer": 0,
+          "key": "review-279-l09"
         }
       ],
       "sessions": [
@@ -1805,11 +1788,11 @@
             "rev-write-a",
             "rev-match-1",
             "rev-write-b",
-            "review-266-l06",
+            "review-268-l04",
             "rev-write-a2",
             "rev-match-2",
             "rev-write-b2",
-            "review-267-l04"
+            "review-279-l09"
           ]
         }
       ]

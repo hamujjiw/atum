@@ -76,6 +76,7 @@ from paw34 import PAW34  # noqa: E402
 from paw35 import PAW35  # noqa: E402
 from paw36 import PAW36  # noqa: E402
 from paw_index import write_index as write_paw_index, write_pattern_uses  # noqa: E402
+from pola_dulu import practise_all  # noqa: E402
 from sessions import add_sessions, build_share, trim_to_ranges, type_ranges, type_share  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 from n5.split_n5_24 import build_n5_48, write_v13_migration  # noqa: E402
@@ -380,12 +381,14 @@ def write(root):
     global OKAYAMA24_KANJI_PAW
     OKAYAMA24_KANJI_PAW = {c['char']: int(p['id'][4:]) for p in okayama_paws for c in p['carriers']}
     # Soal yang dibuang G44 tidak boleh membuat proporsi jenis soal Okayama keluar rentang pengecualiannya.
-    build_max = max(build_share(paw) for paw in paws)
+    # Tidak melewati batas proporsi L06/L07 tersempit di Cetak Biru (Okayama 36,4%).
+    build_max = min(0.364, max(build_share(paw) for paw in paws))
     l07_bounds = (min(type_share(paw, 'L07') for paw in paws), max(type_share(paw, 'L07') for paw in paws))
     okayama_ranges = {**type_ranges('okayama')}
     okayama_ranges.setdefault('L07', l07_bounds)
     for paw in okayama_paws:
         trim_to_ranges(paw, okayama_ranges, build_max=build_max)
+    practise_all([*paws, *okayama_paws])
     bad = [(paw['id'], *item) for paw in [*paws, *okayama_paws] for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -398,6 +401,7 @@ def write(root):
     kobe_ranges.setdefault('L07', l07_bounds)
     for paw in kobe_paws:
         trim_to_ranges(paw, kobe_ranges, build_max=build_max)
+    practise_all(kobe_paws)
     bad = [(paw['id'], *item) for paw in kobe_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -408,6 +412,7 @@ def write(root):
     osaka_ranges = type_ranges('osaka')
     for paw in osaka_paws:
         trim_to_ranges(paw, osaka_ranges, build_max=build_max)
+    practise_all(osaka_paws)
     bad = [(paw['id'], *item) for paw in osaka_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -418,6 +423,7 @@ def write(root):
     kyoto_ranges = type_ranges('kyoto')
     for paw in kyoto_paws:
         trim_to_ranges(paw, kyoto_ranges, build_max=build_max)
+    practise_all(kyoto_paws)
     bad = [(paw['id'], *item) for paw in kyoto_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -430,6 +436,7 @@ def write(root):
     nagoya_ranges = type_ranges('nagoya')
     for paw in nagoya_paws:
         trim_to_ranges(paw, nagoya_ranges, build_max=build_max)
+    practise_all(nagoya_paws)
     bad = [(paw['id'], *item) for paw in nagoya_paws for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))

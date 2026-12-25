@@ -76,9 +76,14 @@ function meaningPrompt(question: ChoiceQuestionL03): { audio?: string; kana?: st
 
   return kanjiMeaningPrompt(item, displayGlossary.get(jp)?.kana, hasRecordedVoice)
 }
-/** Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. */
+/**
+ * Soal huruf tanpa suara: bunyinya ditulis dalam romaji, jawabannya huruf. Kata satu huruf (ご, に) tetap soal kata:
+ * yang ditanyakan artinya, bukan bunyinya.
+ */
 const isKanaPick = (question: ChoiceQuestion) =>
-  question.type === 'L04' && question.choices.every((choice) => kanaTexts.has(choice))
+  question.type === 'L04' &&
+  question.choices.every((choice) => kanaTexts.has(choice)) &&
+  !question.items.some((id) => id.startsWith('vocab:'))
 
 function questionTitle(question: ChoiceQuestion): string {
   if (question.instruction) return question.instruction

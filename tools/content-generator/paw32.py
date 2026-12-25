@@ -91,8 +91,8 @@ MOD_PROMISE = L('{today}は{friend}と{meet-v}{promise-n}があります', 'Hari
                 'Today I have plans to meet a friend.', 'mod-plain')
 MOD_ERRAND = L('{company}で{meeting-n}をする{errand-n}があります', 'Saya ada urusan rapat di perusahaan.',
                'I have an errand to hold a meeting at the company.', 'mod-plain')
-MOD_PLACE = L('{hiroshima}は{someday}{live-v}{place-n}です', 'Hiroshima adalah tempat yang suatu hari ingin saya tinggali.',
-              'Hiroshima is a place to live in someday.', 'mod-plain')
+MOD_PLACE = L('{hiroshima}は{someday}{live-v}{place-n}です', 'Hiroshima adalah tempat yang suatu hari akan saya tinggali.',
+              'Hiroshima is a place where I will live someday.', 'mod-plain')
 MOD_THING = L('{travel}に{hold-v}{thing-n}を{prep-n}します', 'Saya menyiapkan barang yang dibawa untuk berwisata.',
               'I prepare the things to bring for the trip.', 'mod-plain')
 ASK_WHO_HAT = L('{blue-a}{hat}を{wearing-hat}{person}は{who}ですか', 'Siapa orang yang memakai topi biru?',
@@ -180,7 +180,7 @@ PAW32 = P.build([
         P.write('palm-ms', 'mod-state', '{blue-a}{sweater-n}を{wearing-clothes}{person}は{friend}です',
                 'Bilang: “Orang yang memakai sweter biru adalah teman saya.”', 'Say: “The person wearing the blue sweater is my friend.”'),
         P.write('palm-mn', 'mod-plain', '{hiroshima}は{someday}{live-v}{place-n}です',
-                'Bilang: “Hiroshima adalah tempat untuk tinggal suatu hari nanti.”', 'Say: “Hiroshima is a place to live someday.”'),
+                'Bilang: “Hiroshima adalah tempat yang suatu hari akan saya tinggali.”', 'Say: “Hiroshima is a place where I will live someday.”'),
         understand('palm-listen', 'listen', [ASK_WHO_HAT, ANS_HAT_FRIEND], [MOD_BOUGHT], [MOD_PROMISE]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [

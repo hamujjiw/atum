@@ -24,10 +24,10 @@ async function openHub(page: Page) {
   await expect(hub(page)).toBeVisible()
 }
 
-async function answer(page: Page) {
+async function answer(page: Page, next = /^Pelajari di Paw \d+$/) {
   await choices(page).first().click()
   await expect(page.getByText(/^(Betul!|Belum tepat\.)$/)).toBeVisible()
-  await expect(page.getByRole('button', { name: /^Pelajari di Paw \d+$/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: next })).toBeVisible()
 }
 
 for (const viewport of [
@@ -77,7 +77,8 @@ for (const viewport of [
     await page.getByRole('button', { name: 'Kosakata', exact: true }).click()
     await expect(page).toHaveURL(/\/ujian\/latsol\/n3\/kosakata$/)
     await atQuestion(page, 1)
-    await answer(page)
+    // Kata Kotoba N3 di luar Paw ditawari disimpan ke ulangan, bukan dibuka Paw-nya.
+    await answer(page, /^(Pelajari di Paw \d+|Simpan ke ulangan)$/)
     await page.getByRole('button', { name: 'Tutup' }).first().click()
     await expect(page).toHaveURL(/\/ulangan$/)
     // Level yang tidak ada tetap dialihkan ke tab Ujian.

@@ -409,6 +409,15 @@ def _extract_paw(n, words_so_far):
     return extracted
 
 
+# Arti kalimat yang di Paw hanya jadi contoh jawaban soal tulis (perintahnya bukan terjemahan kalimat itu).
+WRITE_MEANINGS = {
+    'サービスもよいし、親切だし': {
+        'id': 'Pelayanannya bagus, ramah pula.',
+        'en': 'The service is good, and the staff are kind too.',
+    },
+}
+
+
 class Material:
     """Semua yang sudah dikenalkan sampai Paw `number`."""
 
@@ -434,6 +443,9 @@ class Material:
                 else:
                     self.sentences.setdefault(sk, sm)
             self.pattern_titles.extend(pt)
+        for jp, meaning in WRITE_MEANINGS.items():
+            if norm(jp) in self.sentences and self.sentences[norm(jp)] is None:
+                self.sentences[norm(jp)] = meaning
         self.own_words = [w['key'] for w in self.paw.get('words', [])]
         self.clips = _get_clips()
         self.strokes = _get_strokes()

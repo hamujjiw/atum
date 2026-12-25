@@ -1,5 +1,6 @@
 import { expect, test, type Page } from './base'
 import { accountState, seedAccount } from './accounts'
+import { markPawsCompleted } from '../../src/domain/pawMap.ts'
 
 async function expectNoRomaji(page: Page) {
   await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
@@ -69,6 +70,38 @@ for (const level of [1, 4]) {
     await expectNoRomaji(page)
   })
 }
+
+test('kata satu huruf di Ulangan ditanya artinya, bukan bunyi huruf', async ({ page }) => {
+  // Laporan 25 Desember 2026: ご (lima) memakai judul "Mana huruf untuk bunyi ini?" padahal tidak ada bunyinya.
+  await page.addInitScript(() => {
+    Math.random = () => 0.1
+  })
+  const state = accountState('new')
+  state.progress.lessons = markPawsCompleted(
+    {},
+    ['paw-01', 'paw-02', 'paw-03', 'paw-04'],
+    Date.now() - 1e8,
+  )
+  state.srs.items = Object.fromEntries(
+    ['five', 'one', 'two', 'three', 'four', 'six'].map((key) => [
+      `vocab:paw-04:${key}`,
+      { lvl: 3, due: key === 'five' ? 1 : Date.now() + 1e10, last: 1, ok: 2, ng: 0 },
+    ]),
+  )
+  for (const letter of ['ki', 'ko', 'ji', 'to'])
+    state.srs.items[`kana:hira:${letter}`] = {
+      lvl: 3,
+      due: Date.now() + 1e10,
+      last: 1,
+      ok: 2,
+      ng: 0,
+    }
+  await seedAccount(page, state)
+  await page.goto('/ulangan/sesi')
+  await expect(page.getByText('lima', { exact: true })).toBeVisible()
+  await expect(page.getByText('Pilih terjemahan yang benar')).toBeVisible()
+  await expect(page.getByText('Mana huruf untuk bunyi ini?')).toHaveCount(0)
+})
 
 async function mountKanaTeaching(page: Page, kana: string, showRomaji = false) {
   await seedAccount(page, accountState('new'))
