@@ -3,7 +3,8 @@ walau hurufnya benar (いくらですか sesudah わ terdengar "waikura", 二時
 diketahui dikirim dengan kanji itu.
 
 Tulisan kanji hanya dipakai kalau rekamannya berbunyi sama dengan klip yang sudah lulus ha_he.py (suku katanya
-dibandingkan, nadanya tidak), jadi kanji yang dibaca lain oleh Azure (明日 dibaca あす) tidak pernah lolos.
+dibandingkan, nadanya tidak) dan vokalnya cocok dengan ejaan kana (vokal.py), jadi kanji yang dibaca lain oleh Azure
+(明日 dibaca あす) tidak lolos.
 
 Keluaran scripts/voice/nada.json: `kirim` (teks -> tulisan yang dikirim, dipakai shared.mjs) dan `lulus` (sidik kunci
 dan teks kirim yang sudah didengar, dicocokkan check-sound.mjs).
@@ -26,6 +27,7 @@ import parselmouth
 
 sys.path.insert(0, 'tools/voice')
 import ha_he  # noqa: E402
+import vokal  # noqa: E402
 from particles import KANJI, WRITTEN, strip_punct, tagger  # noqa: E402
 
 MARK = re.compile(r'[、，。？！?!\s・「」『』（）()…〜～]')
@@ -126,11 +128,18 @@ def lexicon():
 
 
 LEXICON = lexicon()
+# 曜日 selalu menempel ke kata lain; sendirian ia mengubah どようび jadi ど曜日.
+LEXICON.pop('ようび', None)
+# Sudah terbukti salah baca kalau ditulis kanji: お姉さん terdengar "owanesan" (laporan 25 Desember 2026).
+KEEP_KANA = {'おねえさん'}
 
 
 def rewritten(sentence):
     """Kalimat kana dengan kata bendanya ditulis kanji, untuk kalimat yang di konten tidak punya tulisan kanji."""
     words = list(tagger(sentence))
+    # だ + 医者 dari だいしゃ: kata tidak pernah diawali kata bantu, jadi penggalannya salah.
+    if words and words[0].feature.pos1 == '助動詞':
+        return sentence
     noun = [word.feature.pos1 in ('名詞', '接頭辞', '接尾辞') for word in words]
     out = []
     for at, word in enumerate(words):
@@ -153,12 +162,20 @@ def options_of(entry):
     return [''.join(out)]
 
 
+def opens_with_particle(written):
+    words = tokens(written)
+    return bool(words) and words[0][2]
+
+
 def written_forms(entry):
     """Tulisan yang boleh dicoba, partikelnya apa adanya lebih dulu, lalu ditulis わ/え."""
     found = []
     for spelled in (False, True):
         for option in options_of(entry):
             text = merge(entry['text'], option, spelled)
+            if text and text[0] in 'はへ' and opens_with_particle(option):
+                # Potongan kalimat (は形からして): tanpa kata di depannya, partikel は dibaca "ha".
+                text = {'は': 'わ', 'へ': 'え'}[text[0]] + text[1:]
             if text and KANJI.search(text) and text not in found:
                 found.append(text)
     return found
@@ -170,6 +187,8 @@ OFF_PITCH = 0.15
 # Jarak bunyi terbesar sepanjang satu suku kata; di atas ini kanjinya dibaca lain. Dikalibrasi 24 Desember 2026:
 # pasangan sebunyi rata-rata 1,6, beda satu partikel rata-rata 3,1.
 SAME_SOUND = 2.3
+# Vokal yang tidak ada di ejaan (vokal.py) boleh bertambah paling banyak segini dari klip kana-nya: お姉さん 0,98.
+STRAY = 0.9
 # Kanji berbacaan ganda yang bunyinya mirip: bacaan lain itu dibandingkan langsung.
 READINGS = {'何': 'なに なん', '七': 'しち なな', '四': 'し よん よ', '九': 'く きゅう', '私': 'わたし わたくし',
             '日本': 'にほん にっぽん', '開い': 'あい ひらい', '開き': 'あき ひらき', '辛い': 'からい つらい',
@@ -255,10 +274,16 @@ def second_pass(job):
     """Alasan tulisan ini ditolak, atau None."""
     entry, voice, form = job
     load = lambda text: ha_he.features(np.load(ha_he.reference((voice, text, False))))  # noqa: E731
-    clip, new = ha_he.features(ha_he.clip_samples(entry['key'])), load(form)
+    old, samples = ha_he.clip_samples(entry['key']), np.load(ha_he.reference((voice, form, False)))
+    clip, new = ha_he.features(old), load(form)
     far = max(farthest(clip, new), farthest(new, clip))
     if far > SAME_SOUND:
         return entry, form, f'bunyi {far:.1f}'
+    if not KANJI.search(entry['text']):
+        kana = strip_punct(entry['text'])
+        stray = vokal.stray_vowel(samples, kana) - vokal.stray_vowel(old, kana)
+        if stray > STRAY:
+            return entry, form, f'vokal {stray:.1f}'
     for wrong in misread(form, entry['text']):
         if ha_he.leaning(new, clip, load(wrong)) > 0:
             return entry, form, f'mirip {wrong}'
@@ -295,7 +320,8 @@ def main():
         state = {'kirim': chosen, 'lulus': sorted({fingerprint(e, form) for e, form, far in heard if far <= SAME_SOUND})}
         print(f'{len(heard)} klip didengar, {len(bad)} bukan rekaman tulisannya', bad[:20])
     else:
-        fresh = [entry for entry in entries if entry['text'] not in chosen and len(strip_punct(entry['text'])) > 3]
+        fresh = [entry for entry in entries if entry['text'] not in chosen and len(strip_punct(entry['text'])) > 3
+                 and strip_punct(entry['text']) not in KEEP_KANA]
         forms = {entry['key']: found for entry in fresh if (found := written_forms(entry))}
         jobs = [(entry, entry['voice'], forms[entry['key']][0]) for entry in fresh if entry['key'] in forms]
         print(f'{len(jobs)} kalimat dibandingkan dengan tulisan kanjinya', flush=True)

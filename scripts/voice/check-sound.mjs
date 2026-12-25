@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { haHeList } from './ha-he-list.mjs'
-import { nadaReading, sentFingerprint } from './shared.mjs'
+import { nadaReading, sentFingerprint, spoken } from './shared.mjs'
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 execFileSync('node', ['scripts/voice/texts.mjs'], { stdio: ['ignore', 'ignore', 'inherit'] })
@@ -16,6 +16,20 @@ const stale = texts.filter((entry) => !recorded.has(sentFingerprint(entry)))
 // Sama dengan fingerprint() di tools/voice/ha_he.py.
 const fingerprint = (key, sent) =>
   createHash('sha1').update(`${key}|${sent}`).digest('hex').slice(0, 8)
+// Huruf tunggal (tab Huruf) didengar tools/voice/vokal.py: デ pernah terdengar "di" (laporan 25 Desember 2026).
+const letters = texts
+  .filter((entry) => entry.speaker === 'kana')
+  .map((entry) => ({
+    key: entry.key,
+    text: entry.text,
+    sidik: fingerprint(entry.key, spoken(entry)),
+  }))
+if (process.argv.includes('--huruf')) {
+  console.log(JSON.stringify(letters))
+  process.exit(0)
+}
+const lettersHeard = new Set(read('scripts/voice/vokal.json').lulus)
+const unheardLetters = letters.filter(({ sidik }) => !lettersHeard.has(sidik))
 const heard = new Set(read('scripts/voice/ha-he.json').lulus)
 const unheard = haHeList().filter(
   ({ key, base, sent }) => !heard.has(fingerprint(key, sent || base || '')),
@@ -38,7 +52,8 @@ report(
   unheardPitch,
   'klip bertulisan kanji belum didengar; jalankan python3 tools/voice/nada.py --dengar',
 )
+report(unheardLetters, 'huruf belum didengar; jalankan python3 tools/voice/vokal.py')
 if (!process.exitCode)
   console.log(
-    `Bunyi: ${texts.length} klip sesuai teks kirimnya, ${haHeList().length} klip ber-は/へ atau berkanji dan ${pitched.length} klip bernada kanji sudah didengar.`,
+    `Bunyi: ${texts.length} klip sesuai teks kirimnya, ${haHeList().length} klip ber-は/へ atau berkanji dan ${pitched.length} klip bernada kanji sudah didengar, begitu juga ${letters.length} huruf.`,
   )
