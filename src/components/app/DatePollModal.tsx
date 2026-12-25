@@ -18,7 +18,7 @@ const ACCESS = [
   [false, false, true],
 ] as const
 
-/** Polling tanggal mulai paket: penjelasan, pilih tanggal, isi tiap paket, paket yang bakal dipilih, lalu isian bebas. */
+/** Polling tanggal mulai paket: penjelasan, isi tiap paket, paket yang bakal dipilih, pilih tanggal, lalu isian bebas. */
 export function DatePollModal({
   locale,
   open,
@@ -108,27 +108,6 @@ export function DatePollModal({
           ),
         },
         {
-          title: p.date.title,
-          mascot: 'atum',
-          nextDisabled: date === null,
-          content: (
-            <>
-              <p role="status">{counts ? p.date.voted(total) : p.date.body}</p>
-              <div className={styles.options} role="radiogroup" aria-label={p.date.title}>
-                {dates.map((entry, index) =>
-                  option(
-                    date === index,
-                    'calendar',
-                    () => setDate(index),
-                    [entry[locale]],
-                    counts?.[index],
-                  ),
-                )}
-              </div>
-            </>
-          ),
-        },
-        {
           title: p.compare.title,
           mascot: 'ace',
           content: (
@@ -179,6 +158,27 @@ export function DatePollModal({
               >
                 {p.plan.options.map((entry, index) =>
                   option(plan === index, PLAN_ICONS[index]!, () => setPlan(index), entry),
+                )}
+              </div>
+            </>
+          ),
+        },
+        {
+          title: p.date.title,
+          mascot: 'atum',
+          nextDisabled: date === null,
+          content: (
+            <>
+              <p role="status">{counts ? p.date.voted(total) : p.date.body}</p>
+              <div className={styles.options} role="radiogroup" aria-label={p.date.title}>
+                {dates.map((entry, index) =>
+                  option(
+                    date === index,
+                    'calendar',
+                    () => setDate(index),
+                    [entry[locale]],
+                    counts?.[index],
+                  ),
                 )}
               </div>
             </>

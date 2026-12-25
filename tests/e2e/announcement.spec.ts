@@ -103,9 +103,9 @@ const DATE_POLL = {
   id: {
     titles: [
       'Atum bakal punya paket berbayar',
-      'Enaknya mulai kapan?',
       'Dapetnya apa aja?',
       'Kamu bakal pilih yang mana?',
+      'Enaknya mulai kapan?',
       'Ada kritik atau saran buat Atum?',
     ],
     note: 'Tulis di sini (opsional)',
@@ -118,9 +118,9 @@ const DATE_POLL = {
   en: {
     titles: [
       'Paid plans are coming to Atum',
-      'When should we start?',
       'What do you get?',
       'Which one would you pick?',
+      'When should we start?',
       'Any feedback for Atum?',
     ],
     note: 'Write it here (optional)',
@@ -403,14 +403,14 @@ test.describe('popup pengumuman', () => {
             })
           }
           await shot(String(index + 1))
-          if (index === 1) {
+          if (index === 3) {
             if (size.width === 360)
               await expect(popup(page).getByRole('button', { name: p.next })).toBeDisabled()
             await popup(page).getByRole('radio', { name: p.date }).click()
             await expect(popup(page).getByRole('status')).toHaveText(p.voted)
-            await shot('2-hasil')
+            await shot('4-hasil')
           }
-          if (index === 3) {
+          if (index === 2) {
             if (size.width === 360)
               await expect(popup(page).getByRole('button', { name: p.next })).toBeDisabled()
             await popup(page).getByRole('radio', { name: 'Atum Pass' }).click()
@@ -451,6 +451,9 @@ test.describe('popup pengumuman', () => {
     await page.goto('/belajar')
     await expect(popup(page)).toBeVisible({ timeout: 15_000 })
     await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('radio', { name: 'Atum Pass' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
     const picked = popup(page).getByRole('radio', { name: /1 Januari/ })
     await picked.click()
     await expect(picked).toContainText('1.241')
@@ -469,13 +472,13 @@ test.describe('popup pengumuman', () => {
     server.announce(DATE_NOTICE)
     await page.goto('/belajar')
     await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('radio', { name: 'Gratis dulu' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
     await popup(page)
       .getByRole('radio', { name: /1 Januari/ })
       .click()
     await expect(popup(page).getByRole('status')).toHaveText('Bantu kami pilih tanggalnya, ya.')
-    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
-    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
-    await popup(page).getByRole('radio', { name: 'Gratis dulu' }).click()
     await popup(page).getByRole('button', { name: 'Lanjut' }).click()
     await popup(page).getByRole('button', { name: 'Selesai' }).click()
     await expect
