@@ -175,18 +175,19 @@ export async function loadPatternDetail(pattern: PawPattern): Promise<PawPattern
         if ('pattern' in card && card.pattern === pattern.key) {
           return {
             body: card.body.id || card.body.en ? card.body : pattern.reason,
+            // Contoh kartu Paw 1 selalu tentang diri sendiri (topiknya わたし).
             examples: card.examples.map((ex) => {
-              const topic = pawWords[ex.topic]?.meaning
-              const pred = pawWords[ex.predicate]?.meaning
-              const idText =
-                ex.pattern === 'deny'
-                  ? `${topic?.id ?? ''} bukan ${pred?.id ?? ''}.`
-                  : `${topic?.id ?? ''} adalah ${pred?.id ?? ''}.`
-              const enText =
-                ex.pattern === 'deny'
-                  ? `${topic?.en ?? ''} is not ${pred?.en ?? ''}.`
-                  : `${topic?.en ?? ''} is ${pred?.en ?? ''}.`
-              return { jp: pawLine(ex), meaning: { id: idText, en: enText } }
+              const role = pawWords[ex.predicate]!.meaning
+              const article = /^[aeiou]/i.test(role.en) ? 'an' : 'a'
+              const [idVerb, enVerb] =
+                ex.pattern === 'deny' ? ['bukan', 'am not'] : ['adalah', 'am']
+              return {
+                jp: pawLine(ex),
+                meaning: {
+                  id: `Saya ${idVerb} ${role.id}.`,
+                  en: `I ${enVerb} ${article} ${role.en}.`,
+                },
+              }
             }),
           }
         }

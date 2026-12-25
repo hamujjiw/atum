@@ -825,9 +825,82 @@ def write(root):
         ('電気をつけるべき', 'でんきをつけるべき', 'denki o tsukeru beki', 'seharusnya menyalakan lampu', 'should turn on the light'),
     ]
     existing_jp = {g.get('jp') for g in glossary}
+    # Kata di contoh penjelasan pola (kartu pola dan Lihat pola). `display`: hanya untuk furigana, tidak ikut memotong
+    # teks suara, supaya rekaman suara pelan yang sudah diperiksa tidak berubah.
+    _NOTE_GLOSS = [
+        ('嫌いな', 'きらいな', 'kiraina', 'yang tidak disukai', 'disliked'),
+        ('何だった', 'なんだった', 'nan datta', 'apa (lampau)', 'what was'),
+        ('怖がる', 'こわがる', 'kowagaru', 'merasa takut', 'be scared'),
+        ('日によって', 'ひによって', 'hi ni yotte', 'tergantung harinya', 'depending on the day'),
+        ('優しい', 'やさしい', 'yasashii', 'baik hati, lembut', 'kind, gentle'),
+        ('連絡', 'れんらく', 'renraku', 'kabar, kontak', 'word, contact'),
+        ('急がない', 'いそがない', 'isoganai', 'tidak buru-buru', 'do not hurry'),
+        ('始めた', 'はじめた', 'hajimeta', 'memulai (lampau)', 'start (something) (past)'),
+        ('以来', 'いらい', 'irai', 'sejak saat itu', 'since then'),
+        ('払わず', 'はらわず', 'harawazu', 'tanpa membayar', 'without paying'),
+        ('払って', 'はらって', 'haratte', 'membayar (bentuk て)', 'paying'),
+        ('若者', 'わかもの', 'wakamono', 'anak muda', 'young people'),
+        ('飲めば', 'のめば', 'nomeba', 'kalau minum', 'if you drink'),
+        ('年をとる', 'としをとる', 'toshi o toru', 'bertambah usia', 'get older'),
+        ('三日間', 'みっかかん', 'mikkakan', 'selama tiga hari', 'for three days'),
+        ('使いきる', 'つかいきる', 'tsukaikiru', 'memakai sampai habis', 'use up'),
+        ('疲れきる', 'つかれきる', 'tsukarekiru', 'lelah sekali', 'be worn out'),
+        ('上る', 'のぼる', 'noboru', 'naik (ke atas)', 'go up'),
+        ('気がする', 'きがする', 'ki ga suru', 'rasanya, merasa', 'feel like'),
+        ('洪水', 'こうずい', 'kōzui', 'banjir', 'flood'),
+        ('風邪ぎみ', 'かぜぎみ', 'kaze gimi', 'agak masuk angin', 'slightly under the weather'),
+        ('話しあう', 'はなしあう', 'hanashiau', 'saling bicara, berunding', 'talk it over'),
+        ('年齢', 'ねんれい', 'nenrei', 'usia', 'age'),
+        ('面接', 'めんせつ', 'mensetsu', 'wawancara kerja', 'job interview'),
+        ('飛ぶ', 'とぶ', 'tobu', 'terbang, melompat', 'fly, jump'),
+        ('飛びこむ', 'とびこむ', 'tobikomu', 'melompat ke dalam', 'jump in'),
+        ('遅れかねない', 'おくれかねない', 'okurekanenai', 'bisa-bisa terlambat', 'might be late'),
+        ('転ぶ', 'ころぶ', 'korobu', 'jatuh (tersandung)', 'fall over'),
+        ('鍵をかけた', 'かぎをかけた', 'kagi o kaketa', 'mengunci (lampau)', 'locked'),
+        ('缶なら', 'かんなら', 'kan nara', 'kalau kaleng', 'if it is a can'),
+        ('働けば', 'はたらけば', 'hatarakeba', 'kalau bekerja', 'if you work'),
+        ('勝って', 'かって', 'katte', 'menang (bentuk て)', 'winning'),
+        ('降りおくれる', 'おりおくれる', 'oriokureru', 'terlambat turun', 'miss getting off'),
+        ('起きてから', 'おきてから', 'okite kara', 'setelah terjadi', 'after it happens'),
+        ('直さない', 'なおさない', 'naosanai', 'tidak memperbaiki', 'do not fix'),
+        ('二日という', 'ふつかという', 'futsuka to iu', 'yang dua hari', 'of two days'),
+        ('早ければ', 'はやければ', 'hayakereba', 'kalau cepat', 'if it is early'),
+        ('悲しくて', 'かなしくて', 'kanashikute', 'sedih (bentuk て)', 'sad and'),
+        ('望んで', 'のぞんで', 'nozonde', 'berharap (bentuk て)', 'wishing'),
+        ('変えず', 'かえず', 'kaezu', 'tanpa mengubah', 'without changing'),
+        ('知りつつ', 'しりつつ', 'shiritsutsu', 'sambil tahu', 'while knowing'),
+        ('書こう', 'かこう', 'kakō', 'mau menulis', 'try to write'),
+        ('書けない', 'かけない', 'kakenai', 'tidak bisa menulis', "can't write"),
+        ('数えきれない', 'かぞえきれない', 'kazoekirenai', 'tak terhitung', 'countless'),
+        ('楽しげ', 'たのしげ', 'tanoshige', 'kelihatan senang', 'looking happy'),
+        ('撮る', 'とる', 'toru', 'memotret', 'take a photo'),
+        ('実力', 'じつりょく', 'jitsuryoku', 'kemampuan nyata', 'real ability'),
+        ('着かないか', 'つかないか', 'tsukanai ka', 'belum juga tiba', 'not yet arrived'),
+        ('降っては', 'ふっては', 'futte wa', 'kalau turun (hujan)', 'if it rains'),
+        ('守りとおす', 'まもりとおす', 'mamoritōsu', 'menjaga sampai akhir', 'protect to the end'),
+        ('十人', 'じゅうにん', 'jūnin', 'sepuluh orang', 'ten people'),
+        ('壊して', 'こわして', 'kowashite', 'merusak (bentuk て)', 'breaking'),
+        ('知っていません', 'しっていません', 'shitte imasen', 'tidak tahu (keadaan)', 'am not knowing'),
+        ('集める事', 'あつめること', 'atsumeru koto', 'mengumpulkan (hal)', 'collecting'),
+        ('雨の時', 'あめのとき', 'ame no toki', 'saat hujan', 'when it rains'),
+        ('褒めます', 'ほめます', 'homemasu', 'memuji', 'praise'),
+        ('運ばせます', 'はこばせます', 'hakobasemasu', 'menyuruh membawa', 'make someone carry'),
+        ('選びます', 'えらびます', 'erabimasu', 'memilih', 'choose, select'),
+        ('買わない', 'かわない', 'kawanai', 'tidak membeli', "don't buy"),
+        ('買わずに', 'かわずに', 'kawazu ni', 'tanpa membeli', 'without buying'),
+        ('疲れぎみ', 'つかれぎみ', 'tsukare gimi', 'agak lelah', 'a little tired'),
+        ('疲れている', 'つかれている', 'tsukarete iru', 'sedang lelah', 'be tired'),
+        ('降って', 'ふって', 'futte', 'turun (hujan)', 'raining'),
+        ('客として', 'きゃくとして', 'kyaku to shite', 'sebagai tamu', 'as a guest'),
+    ]
     for jp, kana, romaji, mid, men in _EXTRA_GLOSS:
         if jp not in existing_jp:
             glossary.append({'jp': jp, 'kana': kana, 'romaji': romaji, 'meaning': mid})
+            existing_jp.add(jp)
+        core.EN.setdefault(mid, men)
+    for jp, kana, romaji, mid, men in _NOTE_GLOSS:
+        if jp not in existing_jp:
+            glossary.append({'jp': jp, 'kana': kana, 'romaji': romaji, 'meaning': mid, 'display': True})
             existing_jp.add(jp)
         core.EN.setdefault(mid, men)
     _GLOSS_MEANING_FIX = {

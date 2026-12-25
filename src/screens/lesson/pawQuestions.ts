@@ -1,4 +1,4 @@
-import type { Question } from '@/domain/content'
+import type { PatternNoteRef, Question } from '@/domain/content'
 import { pawLine, pawWordId, pawWords, type PawStep } from '@/domain/paw01'
 import { paw02, paw02Carriers, paw02WordId, paw02Words, type Paw02Step } from '@/domain/paw02'
 import {
@@ -44,6 +44,7 @@ export function paw01Questions(step: PawStep): Question[] {
         instruction: prompt,
         prompt: { id: prompt },
         speakerLine: question.npc && pawLine(question.npc),
+        freeAnswer: true,
         accept: [],
       }
     }
@@ -254,4 +255,19 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
           prompt: { jp: dialogText(lines) },
         }
   })
+}
+
+/**
+ * Soal tulis di langkah belajar membawa catatan polanya. Telapak dan ulangan besoknya tidak, karena di sana
+ * pengguna mengingat sendiri.
+ */
+export function withPatternNotes(
+  questions: Question[],
+  stepKey: string,
+  noteOf: (id: string) => PatternNoteRef | undefined,
+): Question[] {
+  if (stepKey === 'palm' || stepKey === 'review') return questions
+  return questions.map((question) =>
+    question.type === 'L07' ? { ...question, note: noteOf(question.id) } : question,
+  )
 }

@@ -25,7 +25,7 @@ import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { NotReady } from './NotReady'
 import { PawFlow } from './PawFlow'
-import { coursePawQuestions } from './pawQuestions'
+import { coursePawQuestions, withPatternNotes } from './pawQuestions'
 
 const copy = t.pawCourse
 
@@ -103,7 +103,18 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
     () =>
       canBuild
         ? paw.steps.map((step) => {
-            const questions = coursePawQuestions(paw, step)
+            const questions = withPatternNotes(coursePawQuestions(paw, step), step.key, (key) => {
+              const entry = step.exercises.find((exercise) => exercise.key === key)
+              return entry?.kind === 'write'
+                ? {
+                    pawId: paw.id,
+                    pattern: entry.target,
+                    title: paw.patterns[entry.target]!.title,
+                    prompt: entry.prompt,
+                    answers: [entry.example, ...entry.accept],
+                  }
+                : undefined
+            })
             return stepSessions(step).map(({ cards, exercises }) => ({
               cards: cardsFor({ ...step, cards }),
               questions: sessionQuestions(questions, exercises),
