@@ -9,6 +9,7 @@ import { N2_RELEASED } from '@/domain/city'
 import { MANEKI_PRICE, MANEKI_SLOTS, PASS_OPTIONS } from '@/domain/plans'
 import { useAccess } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
+import { useLiveRefresh } from '@/hooks/useLiveRefresh'
 import { accessStore } from '@/services/accessStore'
 import { purchaseService } from '@/services/purchaseService'
 import { t } from '@/strings'
@@ -43,6 +44,9 @@ const slotText = (taken: number) =>
       ? copy.slotsAll(MANEKI_SLOTS)
       : copy.slotsLeft(MANEKI_SLOTS - taken, MANEKI_SLOTS)
 
+/** Jeda pembaruan sisa slot Maneki selama halaman beli terbuka. */
+const SLOT_REFRESH_MS = 30_000
+
 /** Halaman paket `/beli`: harga dan isi paket. Publik supaya bisa dibaca tanpa akun. */
 export function Plans() {
   const navigate = useNavigate()
@@ -57,10 +61,14 @@ export function Plans() {
   }, [visitor])
   // Pembayaran yang selesai di tempat lain langsung terlihat di sini.
   useEffect(() => {
-    if (!open) return
-    void purchaseService.refreshAccess().catch(() => undefined)
-    void purchaseService.recover()
+    if (open) void purchaseService.recover()
   }, [open])
+  // Sisa slot tetap segar selama halaman ini terlihat. Penentunya tetap server saat tagihan dibuat.
+  useLiveRefresh(open, SLOT_REFRESH_MS, () => {
+    void (visitor ? accessStore.askAsGuest(true) : purchaseService.refreshAccess()).catch(
+      () => undefined,
+    )
+  })
   const plan = activePlan(access, now)
   const selling = access?.shop === true
   // Sebelum dijual belum ada slot yang terpakai, jadi garisnya tetap bisa tampil tanpa jawaban server.
