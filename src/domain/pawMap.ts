@@ -472,7 +472,6 @@ export function markPawsCompleted(
   return next ?? lessons
 }
 
-/** Paw pertama yang belum lulus telapaknya, atau null kalau semua Paw sudah selesai. */
 /** Paw dari kota yang belum rilis (`HIDDEN_CITIES`) hanya terbuka untuk admin. */
 export const pawReleased = (id: string, admin = false) =>
   admin || !HIDDEN_CITIES.includes(pawCityOf(id) ?? '')

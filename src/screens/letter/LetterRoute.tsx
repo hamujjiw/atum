@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { BootSplash } from '@/app/BootSplash'
 import { unlockedLetters } from '@/domain/letters'
+import { useOwnedProgress } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAdminPending } from '@/hooks/useAdminPending'
-import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { contentService, progressService } from '@/services'
 import { course } from '@/services/local/contentService'
@@ -18,7 +18,7 @@ export function LetterRoute() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const { progress } = useAppState()
+  const progress = useOwnedProgress()
   const admin = useAdmin()
   const letters = useAsync(() => contentService.getLetters(), [])
   const letter = letters.data?.find((candidate) => candidate.id === id)

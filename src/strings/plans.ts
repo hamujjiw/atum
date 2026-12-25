@@ -137,8 +137,7 @@ const id = {
     contact: 'Hubungi atum',
   },
   lockedTitle: 'Lanjutannya ada di Atum Pass',
-  lockedBody:
-    'Kana dan Fukuoka tetap gratis. Paw yang udah kamu selesaikan juga tetap bisa dibuka.',
+  lockedBody: 'Kana dan Fukuoka tetap gratis. Paw yang udah kamu pelajari juga tetap bisa dibuka.',
   see: 'Lihat paket',
   signIn: 'Masuk ke akunku',
 }
@@ -270,7 +269,7 @@ const en: PlanStrings = {
     contact: 'Contact atum',
   },
   lockedTitle: 'The rest is in Atum Pass',
-  lockedBody: 'Kana and Fukuoka stay free. Paws you’ve finished stay open too.',
+  lockedBody: 'Kana and Fukuoka stay free. Paws you’ve studied stay open too.',
   see: 'See plans',
   signIn: 'Sign in to my account',
 }

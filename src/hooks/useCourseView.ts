@@ -1,8 +1,10 @@
 import { useMemo } from 'react'
+import { activePlan } from '@/domain/access'
 import { HIDDEN_CITIES, isUpcomingLevel } from '@/domain/city'
 import { buildCourseView } from '@/domain/courseView'
 import { kanaPassed } from '@/domain/kanaGate'
 import { course } from '@/services/local/contentService'
+import { useAccess, useServerNow } from './useAccess'
 import { useAdmin } from './useAdmin'
 import { useAppState } from './useAppState'
 
@@ -14,9 +16,12 @@ import { useAppState } from './useAppState'
 export function useCourseView(includeUpcoming = false) {
   const { progress } = useAppState()
   const admin = useAdmin()
+  const access = useAccess()
+  const now = useServerNow()
+  const planned = activePlan(access, now) !== null
   const kanaReady = kanaPassed(progress.kana)
   return useMemo(() => {
-    const view = buildCourseView(course, progress, kanaReady, admin)
+    const view = buildCourseView(course, progress, kanaReady, admin, planned)
     return {
       ...view,
       cities: view.cities.filter((city) => {
@@ -24,5 +29,5 @@ export function useCourseView(includeUpcoming = false) {
         return admin || !HIDDEN_CITIES.includes(city.meta.id)
       }),
     }
-  }, [progress, kanaReady, admin, includeUpcoming])
+  }, [progress, kanaReady, admin, planned, includeUpcoming])
 }

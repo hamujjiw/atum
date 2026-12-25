@@ -106,6 +106,12 @@ export function ticketPassed(progress: ProgressDoc, city: string): boolean {
   return progress.units[ticketId(city)]?.status === 'completed'
 }
 
+/** Kota ini dilompati: pengguna sudah lulus tes tiket atau tes penempatan ke kota sesudahnya. */
+export function cityPassedOver(progress: ProgressDoc, city: string): boolean {
+  const index = (CITY_IDS as readonly string[]).indexOf(city)
+  return index !== -1 && CITY_IDS.slice(index + 1).some((later) => ticketPassed(progress, later))
+}
+
 /** Sisa jeda sebelum tes tiket boleh diambil lagi, dalam milidetik. 0 berarti boleh sekarang. */
 export function ticketWait(failedAt: number | undefined, now: number): number {
   if (!failedAt) return 0

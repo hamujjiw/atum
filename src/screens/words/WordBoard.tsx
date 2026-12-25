@@ -81,13 +81,13 @@ export function WordBoard() {
     upcomingLevel,
     picker,
   } = useCollectionCity({ learnedCities, onCityChange: () => setShowAll(false) })
-  const { canOpen } = usePaidLock()
+  const { canBrowse } = usePaidLock()
   const { shown, hidden, paid } = visiblePawWordSections(
     progress,
     introduced,
     value,
     showAll,
-    canOpen,
+    canBrowse,
   )
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const activeSrs = useActiveSrs(true)

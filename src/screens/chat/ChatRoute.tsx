@@ -4,9 +4,9 @@ import { BootSplash } from '@/app/BootSplash'
 import type { Reward } from '@/components/app/RewardFly'
 import type { PlayerResult } from '@/components/player/LessonPlayer'
 import { chatFor, chatTurns, isChatUnlocked, nextChat } from '@/domain/chat'
+import { useOwnedProgress } from '@/hooks/useAccess'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAdminPending } from '@/hooks/useAdminPending'
-import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useMascot } from '@/hooks/useMascot'
 import { audioService, contentService, progressService } from '@/services'
@@ -24,7 +24,7 @@ type Phase = 'chat' | 'summary'
 export function ChatRoute() {
   const [params] = useSearchParams()
   const requested = params.get('unit')
-  const { progress } = useAppState()
+  const progress = useOwnedProgress()
   const admin = useAdmin()
   const blocked = Boolean(
     requested &&
@@ -38,7 +38,7 @@ export function ChatRoute() {
 
 function ChatSession({ requested }: { requested: string | null }) {
   const navigate = useNavigate()
-  const { progress } = useAppState()
+  const progress = useOwnedProgress()
   const mascot = useMascot()
   const admin = useAdmin()
   // Obrolan dibekukan saat rute dibuka, supaya tidak berganti setelah hasilnya disimpan. Admin bisa membuka

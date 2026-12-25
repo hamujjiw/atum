@@ -38,7 +38,7 @@ import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
-import { useAccess } from '@/hooks/useAccess'
+import { useAccess, useServerNow } from '@/hooks/useAccess'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { progressService } from '@/services'
@@ -142,7 +142,7 @@ export function Profile() {
     navigate(location.pathname, { replace: true, state: null })
   }, [location, navigate])
   const access = useAccess()
-  const [now] = useState(() => Date.now())
+  const now = useServerNow()
   const plan = activePlan(access, now)
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')

@@ -231,6 +231,8 @@ export interface KanaSessionResult {
 export interface PlacementResult {
   startUnit: string
   skippedUnitIds: string[]
+  /** Kota yang dibuka tanpa menandai kota sebelumnya selesai, sama dengan lulus tes tiketnya. */
+  openCity?: string
   knownScripts: KanaScript[]
   knownKanaIds: string[]
 }

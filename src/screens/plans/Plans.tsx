@@ -7,7 +7,7 @@ import { Button, Icon, IconButton, ProgressBar } from '@/components/ui'
 import { activePlan } from '@/domain/access'
 import { N2_RELEASED } from '@/domain/city'
 import { MANEKI_PRICE, MANEKI_SLOTS, PASS_OPTIONS } from '@/domain/plans'
-import { useAccess } from '@/hooks/useAccess'
+import { useAccess, useServerNow } from '@/hooks/useAccess'
 import { useAppState } from '@/hooks/useAppState'
 import { useLiveRefresh } from '@/hooks/useLiveRefresh'
 import { accessStore } from '@/services/accessStore'
@@ -54,7 +54,7 @@ export function Plans() {
   const { auth } = useAppState()
   const access = useAccess()
   const open = useShopOpen()
-  const [now] = useState(() => Date.now())
+  const now = useServerNow()
   const visitor = auth.status !== 'linked'
   useEffect(() => {
     if (visitor) void accessStore.askAsGuest()

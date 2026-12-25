@@ -43,7 +43,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
   const view = useCourseView()
   const kanaScript = scriptOf(script)
   const admin = useAdmin()
-  const { canOpen } = usePaidLock()
+  const { canBrowse } = usePaidLock()
   const [plan] = useState(() => {
     if (kanaScript === 'kanji') {
       if (mode === 'confusable') return planKanjiConfusableSession(srs.items, itemsById, admin)
@@ -53,7 +53,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
         progress,
         [view.currentUnitId, view.currentLessonId],
         admin,
-        kanjiOpener(srs.items, canOpen),
+        kanjiOpener(srs.items, canBrowse),
       )
       return planKanjiSession(
         mode === 'learn' ? 'learn' : 'practice',
