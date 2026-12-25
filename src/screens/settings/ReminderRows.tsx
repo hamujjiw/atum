@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui'
 import { useDevicePref } from '@/hooks/useDevicePref'
 import { cx } from '@/lib/cx'
 import { reminderService } from '@/services/reminderService'
-import { t } from '@/strings'
+import { reminderText as r } from '@/strings/reminder'
 import styles from './Settings.module.css'
 
 export default function ReminderRows() {
@@ -19,18 +19,18 @@ export default function ReminderRows() {
           <Icon name="bell" size={20} />
         </span>
         <span className={page.grow}>
-          <span>{t.reminder.title}</span>
-          {on && denied && <span className={page.small}>{t.reminder.denied}</span>}
+          <span>{r.title}</span>
+          {on && denied && <span className={page.small}>{r.denied}</span>}
         </span>
         <Switch
           checked={on}
-          label={t.reminder.title}
+          label={r.title}
           onChange={(value) => void (value ? reminderService.enable() : reminderService.disable())}
         />
       </div>
       {on && (
         <div className={page.row}>
-          <span className={page.grow}>{t.reminder.time}</span>
+          <span className={page.grow}>{r.time}</span>
           <ReminderTime />
         </div>
       )}

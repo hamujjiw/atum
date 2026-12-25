@@ -2022,25 +2022,6 @@ export const t = {
     learnNextKanji: (count: number) => `Pelajari ${count} kanji`,
   },
 
-  reminder: {
-    title: 'Pengingat belajar',
-    time: 'Jam',
-    timeLabel: 'Jam pengingat',
-    denied: 'Izin notifikasi atum masih mati di pengaturan HP.',
-    askTitle: 'Mau diingetin belajar?',
-    askBody: 'Sekali sehari di jam ini. Kalau hari itu sudah belajar, nggak ada notifikasi.',
-    askYes: 'Ingetin aku',
-    askLater: 'Nanti saja',
-    daily: [
-      { title: 'Waktunya belajar bareng kucingmu', body: 'Satu sesi aja cukup buat hari ini.' },
-      { title: 'Kucingmu sudah siap', body: 'Yuk, lanjut dari yang terakhir.' },
-      { title: 'Sebentar aja, yuk', body: 'Belajar sedikit hari ini, besok lebih gampang ingat.' },
-    ],
-    comeback: [
-      { title: 'Petamu masih di tempat yang sama', body: 'Lanjut lagi kapan pun kamu siap.' },
-      { title: 'Kucingmu nungguin', body: 'Mulai dari satu sesi pendek dulu, yuk.' },
-    ],
-  },
   settings: {
     title: 'Pengaturan',
     back: 'Kembali ke profil',

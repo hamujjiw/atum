@@ -1,9 +1,35 @@
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { REMINDER_IDS, type PlannedReminder } from '@/domain/reminder'
-import { t } from '@/strings'
+import { eventCopy } from '@/components/app/eventCopy'
+import type { SeasonalEvent } from '@/domain/seasonalEvent'
+import { reminderText as r } from '@/strings/reminder'
 import { nativePlatform } from '../platform'
 
 const CHANNEL = 'pengingat'
+
+const eventName = (event: SeasonalEvent) => {
+  const copy = eventCopy(event)
+  return { name: copy.titlePrefix.trim(), end: copy.untilShort }
+}
+
+function textOf(item: PlannedReminder): { title: string; body: string } {
+  switch (item.kind) {
+    case 'daily':
+      return r.daily[item.turn % r.daily.length]!
+    case 'comeback':
+      return r.comeback
+    case 'letter':
+      return r.letter
+    case 'streak':
+      return r.streak(item.days)
+    case 'eventStart':
+      return r.eventStart(eventName(item.event).name)
+    case 'eventEnd': {
+      const { name, end } = eventName(item.event)
+      return r.eventEnd(name, item.left, end)
+    }
+  }
+}
 
 export async function reminderPermission(ask: boolean): Promise<boolean> {
   const { display } = await LocalNotifications.checkPermissions()
@@ -18,24 +44,20 @@ export async function replaceReminders(plan: readonly PlannedReminder[]): Promis
   if (nativePlatform() === 'android') {
     await LocalNotifications.createChannel({
       id: CHANNEL,
-      name: t.reminder.title,
+      name: r.title,
       importance: 3,
     })
   }
   await LocalNotifications.schedule({
-    notifications: plan.map(({ id, at, comeback, turn }) => {
-      const texts = comeback ? t.reminder.comeback : t.reminder.daily
-      const text = texts[turn % texts.length]!
-      return {
-        id,
-        title: text.title,
-        body: text.body,
-        channelId: CHANNEL,
-        // Bawaan plugin meminta alarm tepat waktu dan membuka pengaturan HP; pengingat tidak butuh itu.
-        isExactNotification: false,
-        schedule: { at, allowWhileIdle: true },
-      }
-    }),
+    notifications: plan.map((item) => ({
+      id: item.id,
+      ...textOf(item),
+      channelId: CHANNEL,
+      extra: { path: item.kind === 'eventStart' || item.kind === 'eventEnd' ? '/event' : null },
+      // Bawaan plugin meminta alarm tepat waktu dan membuka pengaturan HP; pengingat tidak butuh itu.
+      isExactNotification: false,
+      schedule: { at: item.at, allowWhileIdle: true },
+    })),
   })
 }
 
@@ -45,4 +67,12 @@ export async function clearShownReminders(): Promise<void> {
   const shown = notifications.filter(({ id }) => REMINDER_IDS.includes(id))
   if (shown.length > 0)
     await LocalNotifications.removeDeliveredNotifications({ notifications: shown })
+}
+
+/** Notifikasi event membuka halaman event; yang lain cukup membuka aplikasinya. */
+export function onReminderTap(open: (path: string) => void): void {
+  void LocalNotifications.addListener('localNotificationActionPerformed', ({ notification }) => {
+    const path: unknown = (notification.extra as { path?: unknown } | undefined)?.path
+    if (path === '/event') open(path)
+  })
 }

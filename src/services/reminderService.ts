@@ -1,5 +1,8 @@
 import { localDate } from '@/domain/dates'
+import { letterToOffer } from '@/domain/letters'
 import { planReminders } from '@/domain/reminder'
+import { eventSwitch } from './eventSwitch'
+import { contentService, course } from './local/contentService'
 import { prefService } from './local/prefService'
 import { store } from './local/store'
 import { isNativeApp } from './platform'
@@ -10,6 +13,18 @@ import { isNativeApp } from './platform'
  */
 
 const plugin = () => import('./native/reminders')
+
+const TAP_ROUTES = new Set([
+  '/',
+  '/belajar',
+  '/kana',
+  '/ulangan',
+  '/kata',
+  '/peringkat',
+  '/profil',
+  '/pengaturan',
+  '/lemari',
+])
 
 let denied = false
 /** Kosong berarti jadwal di HP belum diketahui, jadi selalu ditulis ulang. */
@@ -24,6 +39,11 @@ function setDenied(value: boolean) {
   for (const listener of listeners) listener()
 }
 
+async function letterWaiting(): Promise<boolean> {
+  const letters = await contentService.getLetters().catch(() => [])
+  return letterToOffer(course, store.getState().progress, letters) !== null
+}
+
 async function apply(): Promise<void> {
   const { auth, user } = store.getState()
   const active = prefService.get('reminderOn') && auth.status !== 'signedOut' && user !== null
@@ -32,12 +52,27 @@ async function apply(): Promise<void> {
   setDenied(active && !allowed)
   const now = Date.now()
   const plan = allowed
-    ? planReminders(now, localDate(now), user.stats.lastGoalDate, prefService.get('reminderTime'))
+    ? planReminders({
+        now,
+        today: localDate(now),
+        time: prefService.get('reminderTime'),
+        stats: user.stats,
+        closet: user.closet,
+        eventPaused: eventSwitch.pausedFor(auth),
+        letterWaiting: await letterWaiting(),
+      })
     : []
-  const signature = plan.map(({ id, at }) => `${id}@${at.getTime()}`).join()
+  const signature = JSON.stringify(plan)
   if (signature === lastPlan) return
   await replaceReminders(plan)
   lastPlan = signature
+}
+
+/** Pindah halaman lewat router tanpa memuat ulang aplikasi; di tengah pelajaran dibiarkan. */
+function openPath(path: string) {
+  if (!TAP_ROUTES.has(window.location.pathname)) return
+  window.history.pushState(null, '', path)
+  window.dispatchEvent(new PopStateEvent('popstate'))
 }
 
 /** Berurutan, supaya batal dan jadwal dari dua perubahan yang berdekatan tidak saling menimpa. */
@@ -86,11 +121,11 @@ export const reminderService = {
     if (import.meta.env.MODE !== 'mobile' || started || !isNativeApp()) return
     started = true
     const onVisible = () => {
-      if (document.visibilityState !== 'visible') return
-      void plugin()
-        .then((module) => module.clearShownReminders())
-        .catch(() => {})
-      // Izin bisa berubah selagi pengguna di pengaturan HP.
+      if (document.visibilityState === 'visible')
+        void plugin()
+          .then((module) => module.clearShownReminders())
+          .catch(() => {})
+      // Dibuka: izin bisa berubah di pengaturan HP. Ditutup: cap event dan surat terbaru ikut dihitung.
       void refresh()
     }
     document.addEventListener('visibilitychange', onVisible)
@@ -106,5 +141,8 @@ export const reminderService = {
       void refresh()
     })
     onVisible()
+    void plugin()
+      .then((module) => module.onReminderTap(openPath))
+      .catch(() => {})
   },
 }

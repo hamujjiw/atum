@@ -8,7 +8,7 @@ import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
 import { useSplashDone } from '@/hooks/useSplashDone'
 import { prefService } from '@/services'
 import { reminderService } from '@/services/reminderService'
-import { t } from '@/strings'
+import { reminderText as r } from '@/strings/reminder'
 import { MedallionCat } from './MedallionCat'
 import { ReminderTime } from './ReminderTime'
 import styles from './ReminderPrompt.module.css'
@@ -49,7 +49,7 @@ function ReminderInvitation() {
       onClose={() => setOpen(false)}
       showClose={false}
       className={styles.modal}
-      title={t.reminder.askTitle}
+      title={r.askTitle}
       illustration={<MedallionCat size="large" />}
       actions={
         <>
@@ -63,16 +63,16 @@ function ReminderInvitation() {
               })
             }}
           >
-            {t.reminder.askYes}
+            {r.askYes}
           </Button>
           <Button block variant="ghost" onClick={() => setOpen(false)}>
-            {t.reminder.askLater}
+            {r.askLater}
           </Button>
         </>
       }
     >
       <div className={styles.body}>
-        <p>{t.reminder.askBody}</p>
+        <p>{r.askBody}</p>
         <ReminderTime large />
       </div>
     </Modal>

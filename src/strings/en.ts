@@ -2000,25 +2000,6 @@ export const t: Strings = {
     learnNextKanji: (count: number) => `Learn ${count} kanji`,
   },
 
-  reminder: {
-    title: 'Study reminder',
-    time: 'Time',
-    timeLabel: 'Reminder time',
-    denied: 'Notifications for atum are still off in your phone settings.',
-    askTitle: 'Want a study reminder?',
-    askBody: 'Once a day at this time. If you already studied that day, no notification.',
-    askYes: 'Remind me',
-    askLater: 'Maybe later',
-    daily: [
-      { title: 'Time to study with your cat', body: 'One session is enough for today.' },
-      { title: 'Your cat is ready', body: 'Pick up where you left off.' },
-      { title: 'Got a few minutes?', body: 'A little today makes tomorrow easier.' },
-    ],
-    comeback: [
-      { title: 'Your map is right where you left it', body: 'Come back whenever you feel ready.' },
-      { title: 'Your cat is waiting', body: 'Start with one short session.' },
-    ],
-  },
   settings: {
     title: 'Settings',
     back: 'Back to profile',

@@ -2,7 +2,7 @@ import { cx } from '@/lib/cx'
 import { parseReminderTime } from '@/domain/reminder'
 import { useDevicePref } from '@/hooks/useDevicePref'
 import { reminderService } from '@/services/reminderService'
-import { t } from '@/strings'
+import { reminderText as r } from '@/strings/reminder'
 import styles from './ReminderTime.module.css'
 
 /** Jam pengingat memakai pemilih jam bawaan HP. */
@@ -12,7 +12,7 @@ export function ReminderTime({ large = false }: { large?: boolean }) {
     <input
       type="time"
       className={cx(styles.time, large && styles.large)}
-      aria-label={t.reminder.timeLabel}
+      aria-label={r.timeLabel}
       value={time}
       onChange={(event) => {
         // Pemilih jam bisa dikosongkan; jam lama tetap berlaku.
