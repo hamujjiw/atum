@@ -1,10 +1,12 @@
-import { lazy, Suspense, useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Splash } from '@/components/app/Splash'
 import { FeedbackAsk } from '@/components/app/FeedbackAsk'
 import { InstallIntroPrompt } from '@/components/app/InstallIntroPrompt'
 import { ShareIntroPrompt } from '@/components/app/ShareIntroPrompt'
+import { loadCostume25D } from '@/components/ui/costumes25d/registry'
 import { useAppState } from '@/hooks/useAppState'
+import { useWear } from '@/hooks/useMascot'
 import { useTheme } from '@/hooks/useTheme'
 import { flushStaleVoiceReload } from '@/lib/staleVoiceReload'
 import { announcementInbox } from '@/services/announcementInbox'
@@ -44,6 +46,11 @@ function tabTitle(pathname: string): string {
 export function AppShell() {
   const { pathname } = useLocation()
   useTheme()
+  // Kostum yang dipakai dimuat selama layar logo, jadi kucingnya langsung berkostum di layar mana pun.
+  const wear = useWear()
+  useEffect(() => {
+    if (wear) loadCostume25D(wear).catch(() => {})
+  }, [wear])
   // Polling dipasang gerbang malas; beranda (atau tab Kana, tempat sesi kana kembali) ditahan sampai polling diisi.
   const [pollArmed, setPollArmed] = useState(false)
   const pollHeld = pollArmed && (pathname === '/belajar' || pathname === '/kana')
