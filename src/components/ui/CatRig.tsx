@@ -13,6 +13,8 @@ import type { Costume25DEntry } from './costumes25d/types'
 import { CatRig2D } from './CatRig2D'
 import styles from './CatRig.module.css'
 
+const COSTUME_RETRY_MS = 2000
+
 function useCostume25D(wear: SetId | null, enabled: boolean): Costume25DEntry | null {
   const target = enabled && wear && HAS_COSTUME_25D.has(wear) ? wear : null
   const cached = target ? getLoadedCostume25D(target) : null
@@ -21,13 +23,22 @@ function useCostume25D(wear: SetId | null, enabled: boolean): Costume25DEntry | 
   useEffect(() => {
     if (!target || cached) return
     let cancelled = false
-    void loadCostume25D(target)
-      .then((entry) => {
-        if (!cancelled && entry) setLoaded(entry)
-      })
-      .catch(() => {})
+    let retry: number | undefined
+    const load = (triesLeft: number) => {
+      void loadCostume25D(target)
+        .then((entry) => {
+          if (!cancelled && entry) setLoaded(entry)
+        })
+        .catch(() => {
+          if (!cancelled && triesLeft > 0) {
+            retry = window.setTimeout(() => load(triesLeft - 1), COSTUME_RETRY_MS)
+          }
+        })
+    }
+    load(3)
     return () => {
       cancelled = true
+      window.clearTimeout(retry)
     }
   }, [target, cached])
 
@@ -99,7 +110,9 @@ export function CatRig({
 }: CatRigProps) {
   const allow2DEngine = !face && !outfit && !host && look?.coat !== 'panjang'
   const costume25D = useCostume25D(wear, allow2DEngine)
-  const use2DEngine = allow2DEngine && (Boolean(costume25D) || (!still && !wear))
+  // Selama kostumnya dimuat, kucing bergerak tampil polos dengan mesin yang sama, bukan gambar lama.
+  const use2DEngine =
+    allow2DEngine && (Boolean(costume25D) || (!still && (!wear || HAS_COSTUME_25D.has(wear))))
   const prefix = `c${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const html = useMemo(() => {
     if (use2DEngine) return ''

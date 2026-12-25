@@ -102,6 +102,28 @@ const SLOT_MARKER_CLASS: Partial<Record<string, string>> = {
   'new-orbit-front': 'set-front',
 }
 
+/** Bagian wajah yang `transform`-nya sudah diatur tiap frame. */
+const PLACED_SLOTS: ReadonlySet<string> = new Set([
+  'eye-l',
+  'eye-r',
+  'brow-l',
+  'brow-r',
+  'mouth',
+  'mouth-open',
+])
+
+/**
+ * Safari iPhone kadang tidak melukis isi `<g>` yang masuk lewat innerHTML selama grupnya sendiri tidak berubah:
+ * telinga, tangan, ekor, dan kostum hilang padahal ada di DOM. Mengubah `transform` memaksa grupnya dihitung ulang.
+ */
+function repaintSlot(slot: string, el: SVGElement) {
+  if (PLACED_SLOTS.has(slot)) return
+  el.setAttribute(
+    'transform',
+    el.getAttribute('transform') === 'translate(0 0)' ? 'translate(0 0.01)' : 'translate(0 0)',
+  )
+}
+
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const smoothstep = (x: number, e0: number, e1: number) => {
@@ -695,6 +717,7 @@ export function CatRig2D({
       const el = q(slot)
       if (el) {
         el.innerHTML = html
+        repaintSlot(slot, el)
         prevHtml.set(slot, html)
       }
     }
@@ -705,6 +728,7 @@ export function CatRig2D({
         el.innerHTML = rawHtml ? scopeSvgIds(rawHtml, uid) : ''
         const marker = SLOT_MARKER_CLASS[slot]
         if (marker) el.classList.toggle(marker, Boolean(rawHtml))
+        repaintSlot(slot, el)
         prevHtml.set(slot, rawHtml)
       }
     }
@@ -1749,6 +1773,25 @@ export function CatRig2D({
     // Gambar frame awal segera supaya tidak pernah berkedip kosong!
     drawFrame(0)
 
+    // Isi ulang semua bagian sesudah layar pertama kali dilukis dan setiap kali aplikasi dibuka lagi.
+    const redrawAll = () => {
+      prevHtml.clear()
+      drawFrame(0)
+    }
+    const onShow = () => {
+      if (!document.hidden) redrawAll()
+    }
+    let firstPaint = requestAnimationFrame(() => {
+      firstPaint = requestAnimationFrame(redrawAll)
+    })
+    document.addEventListener('visibilitychange', onShow)
+    window.addEventListener('pageshow', onShow)
+    const stopRedraw = () => {
+      cancelAnimationFrame(firstPaint)
+      document.removeEventListener('visibilitychange', onShow)
+      window.removeEventListener('pageshow', onShow)
+    }
+
     if (
       still ||
       motionReduced ||
@@ -1757,6 +1800,7 @@ export function CatRig2D({
       reaction === 'combo'
     ) {
       return () => {
+        stopRedraw()
         if (drawRef.current === drawFrame) drawRef.current = null
       }
     }
@@ -1788,6 +1832,7 @@ export function CatRig2D({
     raf = requestAnimationFrame(tick)
 
     return () => {
+      stopRedraw()
       cancelAnimationFrame(raf)
       observer?.disconnect()
       if (drawRef.current === drawFrame) drawRef.current = null
