@@ -377,6 +377,8 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
     [
       ...allPawStageExams.map(({ id }) => id),
       ...liveCities.map((city) => `paw-${city}-ujian`),
+      // Kota N2 sudah punya bank ujian selama masih terkunci, supaya siap saat dirilis.
+      ...['shizuoka', 'yokohama', 'tokyo', 'sendai'].map((city) => `paw-${city}-ujian`),
     ].sort(),
   )
   for (const bank of banks) {

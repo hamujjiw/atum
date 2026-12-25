@@ -103,9 +103,7 @@ function questionTitle(question: ChoiceQuestion): string {
   if (question.type === 'L01' && !kanaTexts.has(question.prompt.jp)) return t.questions.L01Word
   if (question.type === 'L02') {
     if (question.choices.every((choice) => kanaTexts.has(choice))) return t.questions.L02
-    return question.choices.some((choice) => /[。、？]/.test(choice))
-      ? t.questions.L02Sentence
-      : t.questions.L02Word
+    return question.choices.some(isJapanese) ? t.questions.L02Heard : t.questions.L02Meaning
   }
   return t.questions[question.type]
 }

@@ -227,7 +227,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     }
   }
   await expect(heading(page, 'Kata baru')).toBeVisible()
-  await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
+  await expect(page.getByText('Paw 1', { exact: true })).toBeVisible()
   await button(page, 'Keluar dari pelajaran').click()
   await expect(page.getByRole('alertdialog', { name: 'Keluar dari pelajaran?' })).toBeVisible()
   await capture('exit')
@@ -238,7 +238,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   // Sesi 0 menyelingi 2 kata awal -> soal pengenalan -> kata ke-3 -> soal pengenalan -> kartu pola 〜は〜です
   // tepat sebelum soal kalimat pertama (read-student & hear-teacher).
   await expect(page.getByRole('heading')).toHaveText('Apa artinya?')
-  await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
+  await expect(page.getByText('Paw 1', { exact: true })).toBeVisible()
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
   await button(page, 'Laporkan soal').click()
   await expect(page.getByRole('dialog', { name: 'Ada yang salah di soal ini?' })).toBeVisible()
@@ -395,7 +395,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await input(page).fill('私 は 先 生 です。')
   await check(page)
   const wrongRole = page.locator('mark')
-  await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
+  await expect(page.getByText('Paw 1', { exact: true })).toBeVisible()
   await expect(wrongRole.locator('rt')).toHaveText('せんせい')
   // Furigana tampil di semua kanji yang belum dipelajari (Keputusan bagian 6); di Paw 1 itu termasuk 私.
   await expect(wrongRole.locator('..').locator('rt')).toHaveText(['わたし', 'せんせい'])

@@ -98,7 +98,7 @@ test('desktop: menu kiri tetap terlihat saat lembar bawah terbuka', async ({ pag
 test('desktop: Lemari dan Toko tampil di kolom tengah tanpa gulir ke samping', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
   await page.goto('/lemari')
-  await expect(page.getByRole('radiogroup', { name: 'Lemari atau Toko' })).toBeVisible()
+  await expect(page.getByRole('radiogroup', { name: 'Lemari, Toko, atau Event' })).toBeVisible()
   await page.getByRole('radio', { name: 'Toko', exact: true }).click()
   await expect(page.getByRole('button', { name: /^Coba / }).first()).toBeVisible()
   await expectNoHorizontalScroll(page)

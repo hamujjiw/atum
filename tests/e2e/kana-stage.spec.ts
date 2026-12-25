@@ -203,7 +203,8 @@ test('new learner studies a section, then completes the independent kana test', 
   expect(completed.srs.items['kana:kata:do']).toMatchObject({ lvl: 3 })
   expect(completed.user?.badges['penakluk-kana']).toEqual(expect.any(Number))
   expect(completed.user?.closet).toMatchObject({
-    earned: 50,
+    // 25 untuk tiap aksara, ditambah 5 karena target harian ikut tercapai.
+    earned: 55,
     claims: { 'kana:hira': 1, 'kana:kata': 1 },
   })
   // Owner request, 30 Nov: a newly earned badge has its own screen before the handoff.
@@ -239,7 +240,7 @@ test('new learner studies a section, then completes the independent kana test', 
   await tap(page, 'Mulai dari dasar N5').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
   await expect(heading(page, 'Kata baru')).toBeVisible()
-  await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
+  await expect(page.getByText('Paw 1', { exact: true })).toBeVisible()
   expect((await saved(page)).user?.closet).toEqual(completed.user?.closet)
   await page.goto('/belajar')
   await expect(page).toHaveURL(/\/belajar$/)

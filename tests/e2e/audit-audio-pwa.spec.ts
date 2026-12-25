@@ -751,9 +751,9 @@ test('contentLocale fallback string kosong dan batas lazy loading bukuPaw/voiceP
   const entryFiles = new Set(graph.chunks.filter((c) => c.entry).map((c) => c.file))
   for (const file of adminFiles) {
     const code = readFileSync(`dist/${file}`, 'utf8')
-    // Entri main.tsx (PR #372) sengaja membaca localStorage.getItem('atum:v1') !== null untuk bahasa boot;
+    // Bahasa boot (PR #372, localeService) sengaja membaca localStorage.getItem('atum:v1') !== null;
     // pastikan store penuh (atum:sync) tetap tidak terbawa ke entri maupun potongan admin/NormalApp.
-    if (!entryFiles.has(file)) {
+    if (!entryFiles.has(file) && !/localeService/.test(file)) {
       expect(code, `${file} tidak boleh memuat atum:v1`).not.toContain('atum:v1')
     }
     expect(code, `${file} tidak boleh memuat atum:sync`).not.toContain('atum:sync')
