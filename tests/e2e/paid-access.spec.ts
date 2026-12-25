@@ -793,6 +793,27 @@ test.describe('kunci paket', () => {
     await expect(page.getByRole('button', { name: /butuh Atum Pass/ })).toHaveCount(0)
   })
 
+  test('unduh PDF membawa tanda akun supaya server bisa memeriksa haknya', async ({ page }) => {
+    await signedIn(page, rights({ plans: [plan('maneki', -1, null)] }))
+    await page.goto('/buku-paw')
+    const asked = page.waitForRequest(/\/buku\/paw-48\.pdf$/)
+    const download = page.waitForEvent('download')
+    await book(page, 48)
+      .getByRole('button', { name: /^Unduh PDF, / })
+      .click()
+    expect((await asked).headers().authorization).toMatch(/^Bearer \S+\.\S+\.\S+$/)
+    expect((await download).suggestedFilename()).toBe('atum-paw-48.pdf')
+
+    // Ditolak server: pesan yang jelas, bukan berkas rusak.
+    await page.route(/\/buku\/paw-47\.pdf$/, (route) =>
+      route.fulfill({ status: 403, body: 'Locked' }),
+    )
+    await book(page, 47)
+      .getByRole('button', { name: /^Unduh PDF, / })
+      .click()
+    await expect(page.getByRole('alert')).toBeVisible()
+  })
+
   test('akun baru: yang sudah dipelajari tetap terbuka dan bisa diulang', async ({ page }) => {
     await signedIn(page, rights())
     await page.goto('/kata')
