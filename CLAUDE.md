@@ -14,7 +14,7 @@ Dokumen acuan utama (baca bila perlu detail):
 - `docs/Landasan_Kurikulum_atum.md`: catatan riset di balik kurikulum.
 - `docs/Rancangan_N4_48_Paw_atum.md`, `docs/Penyelarasan_Pola_N4_atum.md`, `docs/Penyelarasan_Pola_N3_atum.md`, `docs/Rancangan_N2_atum.md`: pemetaan pola N4, N3, dan N2.
 - `docs/arsip/`: dokumen lama yang sudah digantikan. Riwayat saja, jangan dijadikan acuan.
-- Desain acuan (layar, eksplorasi, keputusan visual): kanvas claude.ai https://claude.ai/artifact/LERxh78aDdQutcgKFHvtDG
+- `docs/Standar_Desain_atum.md`: **bentuk tampilan yang berlaku sekarang** dan komponen yang harus dipakai layar baru. Kanvas eksplorasi lama (https://claude.ai/artifact/LERxh78aDdQutcgKFHvtDG) hanya riwayat.
 
 ## Perintah
 

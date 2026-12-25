@@ -9,6 +9,7 @@ Mulai dari [`Status_atum.md`](Status_atum.md): satu halaman tentang keadaan seka
 | [`../CLAUDE.md`](../CLAUDE.md) dan [`../AGENTS.md`](../AGENTS.md) | Aturan proyek: perintah, struktur, gaya teks, git, dan pengecekan sebelum commit. |
 | [`Status_atum.md`](Status_atum.md) | Yang sudah live, yang ditahan, dan aturan keras dari pemilik. |
 | [`Keputusan_atum.md`](Keputusan_atum.md) | Semua keputusan produk dan teknis per topik. Keputusan baru dicatat di hari yang sama. |
+| [`Standar_Desain_atum.md`](Standar_Desain_atum.md) | Bentuk tampilan yang berlaku dan komponen yang harus dipakai. |
 | [`Standar_Kualitas_Produk_atum.md`](Standar_Kualitas_Produk_atum.md) | Standar layar soal, suara, layar hasil, tab Ulangan dan Ujian, dan daftar periksa PR. |
 | [`Pedoman_Tata_Letak_Soal_atum.md`](Pedoman_Tata_Letak_Soal_atum.md) | Ukuran huruf dan aturan tata letak di layar belajar, HP dan desktop. |
 

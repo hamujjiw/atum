@@ -2,7 +2,7 @@
 
 **Cara membaca nomornya:** tabel di sini memakai nomor Paw rancangan pertama (Okayama 37–52, Kobe 53–68). Setelah itu N4 dipecah menjadi 48 Paw dan N5 menjadi 48 Paw, sehingga susunan yang berlaku adalah Okayama 49–72 dan Kobe 73–96 di [Rancangan N4 48 Paw](Rancangan_N4_48_Paw_atum.md). Dokumen ini tetap dipakai untuk label level tiap pola, bukan untuk nomor Paw.
 
-**Pola yang masih kurang (diperiksa 25 Desember 2026):** 〜たり〜たりする belum diajarkan di Paw mana pun, padahal termasuk pola N5 sampai N4. Menunggu keputusan pemilik; saran pilot: ditambahkan setelah kunci paket selesai.
+**Pola yang masih kurang (diperiksa 25 Desember 2026):** 〜たり〜たりする belum diajarkan di Paw mana pun, padahal termasuk pola N5 sampai N4. Pemilik setuju ditambahkan (26 Desember 2026), sesudah kunci paket selesai. Usulan tempat: Paw 41, bersama bentuk た.
 
 **Usulan disetujui pemilik pada 29 November 2026** dan sudah dicatat di [Pemetaan Kobe](arsip/Pemetaan_Kobe_N4_atum.md). JLPT tidak menerbitkan daftar resmi pola per level. Label di sini adalah hasil perbandingan materi persiapan, bukan jaminan cakupan ujian atau alasan untuk mengganti tujuan komunikasi tiap Paw.
 

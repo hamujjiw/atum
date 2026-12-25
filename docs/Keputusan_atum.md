@@ -166,7 +166,9 @@ N5 gratis. N4 dan N3 ikut kunci paket.
 
 **Penyelarasan pola N3** (12 Desember 2026, tabel 144 pola di `docs/Penyelarasan_Pola_N3_atum.md`): pola Paw 97 sampai 168 dicocokkan dengan daftar butir beberapa sumber, lalu diberi kelas A sampai H. Buku boleh dipakai sebagai acuan urutan dan daftar butir di dokumen, tetapi kalimat, dialog, dan latihannya tidak boleh disalin, dan antarmuka serta konten tidak menyebut buku. Latihan soal N3 hanya menguji kelas A sampai E.
 
-**Belum diputuskan pemilik** (dicatat 26 Desember 2026): 34 dari 144 pola N3 (kelas F) hanya berlabel N2 atau N1 di sumber yang terbaca. Usulan: tetap diajarkan sebagai jembatan ke N2 dan tidak diganti sebelum penjualan dibuka, karena menggantinya berarti rekaman baru dan soal baru di banyak Paw. Selain itu 〜たり〜たりする (N4) belum diajarkan di Paw mana pun; usulan: ditambahkan sesudah kunci paket selesai.
+Pola yang hanya berlabel N2 atau N1 (34 dari 144, kelas F) sudah dikeluarkan dari Latihan soal N3 pada 12 Desember 2026. Di Paw ia masih diajarkan sebagai jembatan ke N2.
+
+**〜たり〜たりする akan ditambahkan** (keputusan pemilik 26 Desember 2026), karena belum diajarkan di Paw mana pun. Usulan tempatnya Paw 41: bentuk た diajarkan di situ dan polanya baru satu, jadi tidak perlu Paw baru atau geser nomor. Dikerjakan sesudah kunci paket, dengan contoh kalimat yang ditunjukkan dulu.
 
 ### Soal isian dari tabel kurasi
 
@@ -386,7 +388,7 @@ Tiap bulan ada satu event dengan kostum eksklusif. Tiga misi harian memberi pali
 
 Tampilannya: kartu dua baris di atas tab Belajar (dan tab Huruf selama tahap Kana), kartu setara di panel kanan desktop, ikon bintang di bar atas dengan titik merah saat ada misi yang belum dilihat hari itu, tab Event di Lemari, dan halaman `/event` (`EventPage`) berisi panggung kostum, kartu cap 6 x 2, dan daftar misi. Di luar masa event, `/event` menampilkan misi harian dan batas koban harian. Tanpa hitung mundur detik.
 
-**Event jalan sendiri tiap tahun (24 Desember 2026, keputusan pemilik):** `EVENT_PLANS` (`src/domain/eventCalendar.ts`) memuat satu tema per bulan; `activeEvent` membentuk event tahun itu sendiri: tanggal 1 sampai 25, 12 cap, paling banyak 3 cap sehari, id dan klaim `<tema>-<tahun>` dan `ev:<tema><tahun>:…`. Satu-satunya pengecualian `santa-2026` (20 sampai 31 Desember, 10 cap). Event tidak berlaku mundur sebelum tahun `since`, dan bulan yang belum dibuat tidak punya event. **Semua kostum event setara epic** (keputusan pemilik 24 Desember 2026, menggantikan pembagian 7 bulan epic dan 5 bulan biasa). Di kode, Februari masih bertingkat Spesial; tingkat semua bulan disamakan di PR event Maret sampai Mei. Event gratis untuk semua, termasuk yang masih di Kana.
+**Event jalan sendiri tiap tahun (24 Desember 2026, keputusan pemilik):** `EVENT_PLANS` (`src/domain/eventCalendar.ts`) memuat satu tema per bulan; `activeEvent` membentuk event tahun itu sendiri: tanggal 1 sampai 25, 12 cap, paling banyak 3 cap sehari, id dan klaim `<tema>-<tahun>` dan `ev:<tema><tahun>:…`. Satu-satunya pengecualian `santa-2026` (20 sampai 31 Desember, 10 cap). Event tidak berlaku mundur sebelum tahun `since`, dan bulan yang belum dibuat tidak punya event. **Semua kostum event setara epic** (keputusan pemilik 24 Desember 2026, ditegaskan 26 Desember, menggantikan pembagian 7 bulan epic dan 5 bulan biasa). Di kode, Februari masih bertingkat Spesial; tingkat semua bulan disamakan di PR event Maret sampai Mei. Event gratis untuk semua, termasuk yang masih di Kana.
 
 - **Hadiah:** kostum masuk Lemari otomatis saat cap penuh. Yang sudah punya kostumnya sejak sebelum event tahun itu mulai mendapat 50 koban (`EVENT_REPEAT_KOBAN`, di luar batas harian, klaim `ev:<tema><tahun>:koban` sekali), kartunya mulai kosong lagi, dan `/event` menulis hadiahnya koban.
 - **Komik pembuka:** tiap event punya cerita empat panel tentang asal kostumnya (`eventStories.ts`, `EventStory`), dibuka sekali saat `/event` pertama kali dikunjungi (`atum:event-story`), tiap ketukan membuka satu panel, dan bisa dibaca lagi lewat ikon buku. Kalimatnya narasi biasa yang bersambung dengan akhir lucu dan seruan ("Lho, ...?!", "Eh, ...!"), bukan ucapan tokohnya, tanpa warna merah atau kotak miring. Tata letak `/event` tidak berubah. Santa 2026 belum punya komik; wajib ada sebelum Desember 2027.
@@ -423,6 +425,8 @@ Tuan rumah per tab (`TabHost` di `src/components/app/TabHost.tsx`, `src/domain/h
 ## 6. Tampilan dan layar
 
 ### Identitas
+
+Ringkasan bentuk yang berlaku ada di `docs/Standar_Desain_atum.md`.
 
 Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi biru polos dengan paw putih. Bentuk paw ada di `src/components/ui/pawShape.ts` dan dipakai di mana pun paw muncul. Ikon bar tab dan menu desktop (`TabIcons.tsx`) memakai ikon antarmuka yang sama (lihat Ikon antarmuka): buku untuk Belajar, panah putar untuk Ulangan, blok untuk Huruf, kartu untuk Kata, dan ikon Profil. Bar statistik atas di HP maupun desktop, serta bar tab di bawah 1024 px, memakai ikon dan angka bila perlu, tanpa label teks terlihat. Nama aksesibel tetap ada, dan tab aktif berwarna utama dengan latar pil lembut. Menu desktop tetap menampilkan label di samping ikon, semuanya dengan tipografi yang seragam.
 

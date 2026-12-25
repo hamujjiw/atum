@@ -40,12 +40,16 @@ Papan judul tahap di peta, kostum Juni sampai November, singgasana Maneki, bahas
 7. **Teks seminimal mungkin.** Tidak ada titik tengah, tidak ada teks terpotong titik tiga, tidak ada kalimat bertumpuk lebih dari tiga.
 8. **Popup tidak pernah bertumpuk**, dan pengumuman paling banyak satu per akun per hari.
 9. **Satu ikon satu makna.** Layar dan peta tidak boleh ramai.
-10. **Perubahan tampilan ditunjukkan dulu** sebagai pratinjau lengkap, HP dan desktop, sebelum dibangun.
+10. **Perubahan tampilan ditunjukkan dulu** sebagai pratinjau lengkap, HP dan desktop, dan mengikuti [`Standar_Desain_atum.md`](Standar_Desain_atum.md).
 11. **Perbaikan tidak boleh memunculkan bug baru.** Cek dulu keadaan sebenarnya di kode, baru menjawab atau mengubah.
 12. **Penggabungan hanya dengan "Gabung PR N"** dari pemilik. Perubahan di server butuh izin sendiri.
 13. Nomor Paw, id soal, dan bentuk data progres tidak berubah. Konten hanya lewat generator.
 
+## Sudah diputuskan, belum dikerjakan
+
+- 〜たり〜たりする ditambahkan ke Paw, sesudah kunci paket selesai (usulan tempat: Paw 41).
+- Semua kostum event setara epic. Februari di kode disamakan bersama event Maret sampai Mei, sebelum 1 Februari.
+
 ## Menunggu pendapat pemilik
 
-- 34 dari 144 pola di kota N3 dicatat setara N2 atau lebih tinggi di sebagian sumber (`Penyelarasan_Pola_N3_atum.md`). Usulan: jangan diganti sebelum penjualan dibuka.
-- 〜たり〜たりする belum diajarkan di Paw mana pun. Usulan: ditambahkan sesudah kunci paket selesai.
+- 34 pola setara N2 atau N1 sudah keluar dari Latihan soal N3, tetapi masih diajarkan di Paw. Usulan: dibiarkan sebagai jembatan ke N2.
