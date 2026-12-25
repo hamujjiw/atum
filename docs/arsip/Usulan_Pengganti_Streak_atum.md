@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Keputusan bagian 1 (Streak).
+
 # Usulan Pengganti Streak Harian atum
 
 Status: **Keputusan pemilik disetujui (3 Desember 2026) — Konsep B: Hari Istirahat Kucing ("Kucing Tidur Siang")**. Belum ada kode yang ditulis pada dokumen ini; implementasi dikerjakan pada PR terpisah mengikuti spesifikasi di bawah.

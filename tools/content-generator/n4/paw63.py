@@ -1,6 +1,6 @@
 """Paw 63 (Kota 4 Kobe · Tahap 2 · Minta Tolong dan Meneruskan Pesan Tetangga): (〜てほしい、〜ないでほしい / 〜てくれない、〜てもらえない / 〜ように言われた).
 
-Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-55, kini paw-63):
+Mengikuti rancangan `docs/arsip/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-55, kini paw-63):
 - 3 pola tata bahasa sesuai `docs/Penyelarasan_Pola_N4_atum.md` (PR #90): `te-hoshii`, `te-kurenai`, `youni-iwareta`
   (てもらいたい tidak jadi slot sendiri).
 - 6 kanji N4 baru: 貸 (貸す), 借 (借りる), 返 (返す), 伝 (伝える), 隣 (隣), 親 (親切).

@@ -1,6 +1,6 @@
 """Paw 49 (Kota 3 Okayama · Tahap 7 · Bertanya dan Hormat): Apakah, Bahwa & Karena (〜か / 〜かどうか / 〜のは、のが / 〜ので).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-49 ← k2-u13):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-49 ← k2-u13):
 - 3 pola tata bahasa: `ka-dou-ka`, `no-wa-ga`, `node`.
 - 6 kanji N4 baru: 知 (知る), 考 (考える), 質 (質問), 問 (質問 / 問題), 調 (調べる), 美 (美術館).
 - 27 kosakata kunci blueprint (25 kata baru + 2 kata N4 sebelumnya yang dirujuk silang:

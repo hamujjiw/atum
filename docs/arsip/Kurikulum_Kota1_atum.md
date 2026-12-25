@@ -1,6 +1,8 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: isi kota di `content/` dan spesifikasi `tools/content-generator/kota1/`.
+
 # Kurikulum Kota 1 (Fukuoka) atum
 
-Isi Fukuoka sejak langkah R2 (15 November 2026): **16 unit dalam 8 tahap, 4 paw per unit, 2 sesi per paw (128 sesi)**. Rancangan di `docs/Restrukturisasi_Kurikulum_atum.md` bagian 2.5, aturan di `docs/Pedoman_Kurikulum_atum.md`. Spesifikasinya `tools/content-generator/kota1/g1.py` sampai `g8.py` (satu berkas per tahap) dengan `city('fukuoka', ..., strict=True)`: penyusun sesi strict memilih bentuk soal sesuai kuota G19 dan batas G16, dan build menolak pelanggaran G4, G16, G19, G20, dan G21. Dokumen ini menggantikan `docs/Pemetaan_Kota1_atum.md` untuk Fukuoka.
+Isi Fukuoka sejak langkah R2 (15 November 2026): **16 unit dalam 8 tahap, 4 paw per unit, 2 sesi per paw (128 sesi)**. Rancangan di `docs/arsip/Restrukturisasi_Kurikulum_atum.md` bagian 2.5, aturan di `docs/Pedoman_Kurikulum_atum.md`. Spesifikasinya `tools/content-generator/kota1/g1.py` sampai `g8.py` (satu berkas per tahap) dengan `city('fukuoka', ..., strict=True)`: penyusun sesi strict memilih bentuk soal sesuai kuota G19 dan batas G16, dan build menolak pelanggaran G4, G16, G19, G20, dan G21. Dokumen ini menggantikan `docs/arsip/Pemetaan_Kota1_atum.md` untuk Fukuoka.
 
 ## Ringkas
 

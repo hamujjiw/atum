@@ -1,8 +1,10 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: PRD_Kostum_Set_atum.md dan Keputusan bagian 5.
+
 # PRD Kostum: Kucing Tetap, Koban, dan Toko Kostum
 
 Status: **siap dieksekusi**, disusun 12 November 2026 dari diskusi dengan pemilik proyek. Semua keputusan sudah dikunci (Bagian 12). **Katalog kostum dan setiap gambar kostum wajib disetujui pemilik proyek sebelum dikode** (Bagian 9.4).
 
-Dokumen ini ditulis untuk sesi Claude Code yang mengerjakan kodenya. Semua aturan di `CLAUDE.md` tetap berlaku. Kerjakan per langkah di Bagian 11; setelah tiap langkah: commit, beri ringkasan dan cara mencobanya, lalu tunggu persetujuan. PRD surat ada di `docs/PRD_Tegami_atum.md` dan tidak bergantung pada dokumen ini.
+Dokumen ini ditulis untuk sesi Claude Code yang mengerjakan kodenya. Semua aturan di `CLAUDE.md` tetap berlaku. Kerjakan per langkah di Bagian 11; setelah tiap langkah: commit, beri ringkasan dan cara mencobanya, lalu tunggu persetujuan. PRD surat ada di `docs/arsip/PRD_Tegami_atum.md` dan tidak bergantung pada dokumen ini.
 
 ## 1. Ringkasan
 

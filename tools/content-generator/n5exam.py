@@ -1,4 +1,4 @@
-"""Simulasi N5 (docs/Rancangan_Ujian_atum.md): soal bagian 1 Kosakata dan huruf, bagian 2 Tata bahasa dan membaca,
+"""Simulasi N5 (docs/arsip/Rancangan_Ujian_atum.md): soal bagian 1 Kosakata dan huruf, bagian 2 Tata bahasa dan membaca,
 bagian 3 Mendengar, dan contoh soal.
 
 Jalankan sendiri (`python3 tools/content-generator/n5exam.py`) atau lewat build.py; menulis

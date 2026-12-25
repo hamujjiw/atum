@@ -22,7 +22,7 @@ from n5.kanji import KANJI as N5_KANJI, taught_by as n5_taught_by
 BLUEPRINT_PATH = os.path.normpath(
     os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
-        '..', '..', '..', 'docs', 'Pemetaan_Okayama_N4_atum.md',
+        '..', '..', '..', 'docs', 'arsip', 'Pemetaan_Okayama_N4_atum.md',
     )
 )
 
@@ -30,7 +30,7 @@ OLD_COLLISION_AND_WRONG_CITY = {'聞', '年', '朝', '多', '外', '国', '広'}
 
 
 def _parse_blueprint_table():
-    """Baca tabel Bagian 4.1 di docs/Pemetaan_Okayama_N4_atum.md: paw -> (chars, carriers)."""
+    """Baca tabel Bagian 4.1 di docs/arsip/Pemetaan_Okayama_N4_atum.md: paw -> (chars, carriers)."""
     with open(BLUEPRINT_PATH, encoding='utf-8') as f:
         text = f.read()
     pattern = re.compile(

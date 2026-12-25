@@ -1,6 +1,6 @@
 """Paw 50 (Kota 3 Okayama · Tahap 7 · Bertanya dan Hormat): Bahasa Hormat (Sonkeigo — いらっしゃいます / お〜ください / お〜になります).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-50 ← k2-u14):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-50 ← k2-u14):
 - 3 pola tata bahasa: `sonkeigo-tokushu`, `o-kudasai`, `o-ni-narimasu`.
 - 6 kanji N4 baru: 客 (お客様), 席 (席), 待 (待つ), 座 (座る), 茶 (お茶), 様 (お客様).
 - 27 kosakata kunci blueprint (25 kata baru + 2 kata N5 yang dirujuk silang:

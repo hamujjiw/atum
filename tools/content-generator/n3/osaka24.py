@@ -1,4 +1,4 @@
-"""Kota 5 Osaka (N3): Paw 85–108, 24 Paw dalam 12 tahap (`docs/Rancangan_N3_atum.md`).
+"""Kota 5 Osaka (N3): Paw 85–108, 24 Paw dalam 12 tahap (`docs/arsip/Rancangan_N3_atum.md`).
 
 Sama seperti Kobe: 16 Paw sumber (48 pola) dibagi `split24` menjadi 24 Paw dengan 2 pola baru dan 1 pola ulang per Paw,
 tetapi kanjinya 5 per Paw (120 kanji N3). Kanji N3 hanya ditampilkan selama Osaka dibangun, jadi Paw 1–84 tidak

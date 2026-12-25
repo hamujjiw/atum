@@ -1,5 +1,7 @@
 # Landasan Kurikulum atum
 
+> **Cara memakai sekarang (25 Desember 2026).** Dokumen ini tempat catatan riset di balik kurikulum. Aturan yang ditegakkan ada di `docs/Pedoman_Kurikulum_atum.md` dan `docs/Cetak_Biru_Kota_atum.md`. Bagian 6 sampai 9 ditulis untuk bentuk lama (pelajaran dan unit, romaji per huruf) dan disimpan sebagai riwayat; Paw tidak pernah menampilkan romaji.
+
 Status: **berlaku** (30 Oktober 2026), **kecuali bagian yang bertentangan dengan `docs/Pedoman_Kurikulum_atum.md`** (14 November 2026). Pedoman disetujui pemilik pada 14 November 2026 dan kini menggantikan aturan yang bertentangan di sini, terutama bagian 6 (aturan per sesi: proporsi jenis soal G19, batas pengulangan G16), bagian 7 (aturan per pelajaran dan unit: bukti per paw G4, ulangan unit kumulatif G22, target pertemuan kata G15), bagian 9 no. 2 (ungkapan utuh G12), dan bagian 11 (P9 sampai P12 kini dirinci di Pedoman G6, G11, G16, G20). Catatan riset di dokumen ini tetap dipakai sebagai latar. Keputusan untuk Kota 1 ada di bagian 9. Bagian 11 (prinsip baru) berlaku sejak 14 November 2026, dengan angka rincinya di Pedoman. Dokumen ini menjadi acuan cara menyusun setiap kota, unit, pelajaran, dan sesi. Spesifikasi konten (`tools/content-generator/`) dan dokumen kurikulum per kota (`Kurikulum_Kota1_atum.md`, `Kurikulum_Kota2_atum.md`) harus mengikuti dokumen ini; kalau berbeda, dokumen ini yang diperbarui lebih dulu.
 
 Catatan sumber: semua rujukan di bawah sudah diperiksa lewat pencarian, tetapi sebagian besar baru sampai abstrak, katalog, atau kutipan di karya lain, belum teks lengkap. Rujukan bertanda **(abstrak)** berarti angkanya diambil dari abstrak atau kutipan sekunder. Rujukan bertanda **(kecil)** berarti sampelnya kecil atau korelasional, jadi dipakai sebagai petunjuk, bukan dasar tunggal. Rujukan bertanda **(tautan?)** berasal dari hasil pencarian yang sama dengan temuannya, tetapi kecocokan tautan dengan studi yang disebut belum dipastikan. Bagian 10 mencatat apa yang masih perlu dibaca langsung.
@@ -7,7 +9,7 @@ Catatan sumber: semua rujukan di bawah sudah diperiksa lewat pencarian, tetapi s
 ## 1. Siapa penggunanya dan apa tujuannya
 
 - **Pengguna utama:** penutur bahasa Indonesia yang benar-benar mulai dari nol (belum tahu kana, belum tahu satu kata pun), belajar sendiri di HP dalam sesi pendek. Pengguna yang sudah bisa melewati bagian awal lewat tes penempatan dan Lompat tahap, jadi kurikulum **dirancang untuk pemula total**, bukan untuk rata-rata.
-- **Tujuan per kota** ditulis sebagai *can-do* (bisa melakukan apa dalam bahasa Jepang), seperti JF Standard dan CEFR, bukan sebagai daftar tata bahasa. Kota 1 sampai 2 setara kira-kira A1, kota sesudahnya naik bertahap ke A2. Ini hanya catatan internal; aplikasi tidak menjanjikan level atau ujian apa pun.
+- **Tujuan per kota** ditulis sebagai *can-do* (bisa melakukan apa dalam bahasa Jepang), seperti JF Standard dan CEFR, bukan sebagai daftar tata bahasa. Kota 1 sampai 2 setara kira-kira A1, kota sesudahnya naik bertahap ke A2. Aplikasi boleh menyebut N5 sampai N2, tetapi tidak menjanjikan lulus ujian apa pun.
   - JF Standard memakai enam level A1 sampai C2 dan pernyataan Can-do; *Marugoto* Starter adalah A1 dengan sekitar 50 Can-do yang berpusat pada interaksi. [Marugoto, konsep](https://marugoto.jpf.go.jp/en/teacher/feature/)
   - *Irodori* (Japan Foundation, gratis) Starter = A1, Elementary 1 dan 2 = A2; tiap jilid 9 topik kehidupan sehari-hari dalam 18 pelajaran. Can-do Irodori diturunkan dari "JF Can-do for Life in Japan" (2019), dan halaman sumbernya menyediakan tabel padanan dua arah. [Irodori, tentang](https://www.irodori.jpf.go.jp/en/about.html), [sumber dan tabel padanan](https://www.irodori.jpf.go.jp/en/resources.html)
   - Duolingo juga mengikat unitnya ke level CEFR (lima unit pertama kursus Spanyol dan Prancis setara A1 sampai A2). [Duolingo, kerangka efikasi](https://blog.duolingo.com/duolingo-efficacy-research-framework), [whitepaper](https://www.scribd.com/document/684747885/duolingo-method-whitepaper)
@@ -24,7 +26,7 @@ Catatan sumber: semua rujukan di bawah sudah diperiksa lewat pencarian, tetapi s
 
 Sumber: [daftar Starter](https://www.irodori.jpf.go.jp/en/starter/pdf.html). Irodori Starter tidak memuat penjelasan tata bahasa di Pelajaran 1 dan 2. [ulasan Irodori](https://yuuniji.github.io/posts/japanese-5-textbook-irodori)
 
-**Implikasi untuk atum:** Kota 1 sudah memakai pola kalimat sebagai pusat (bab 1 sampai 25, `Pemetaan_Kota1_atum.md`), dan itu dipertahankan karena pola yang berurutan memudahkan generator memeriksa "kenalkan dulu, baru uji". Yang diambil dari Irodori adalah **lapisan kebutuhan hidup di atasnya**: ungkapan bertahan hidup di awal Unit 1, satu can-do per unit, dan kosakata pengisi pola yang dipilih dari topik hidup sehari-hari (bagian 7).
+**Implikasi untuk atum:** Kota 1 sudah memakai pola kalimat sebagai pusat (bab 1 sampai 25, `docs/arsip/Pemetaan_Kota1_atum.md`), dan itu dipertahankan karena pola yang berurutan memudahkan generator memeriksa "kenalkan dulu, baru uji". Yang diambil dari Irodori adalah **lapisan kebutuhan hidup di atasnya**: ungkapan bertahan hidup di awal Unit 1, satu can-do per unit, dan kosakata pengisi pola yang dipilih dari topik hidup sehari-hari (bagian 7).
 
 ## 2. Prinsip yang dipegang
 
@@ -194,7 +196,7 @@ Pemilik proyek menyerahkan pilihannya; keputusannya:
 
 > Bagian ini dirinci dan disesuaikan di `docs/Pedoman_Kurikulum_atum.md`. Kalau angkanya berbeda (misalnya batas pola baru 5 di P11 lawan 6 di Pedoman G16), Pedoman yang berlaku.
 
-Status: **berlaku**, disetujui pemilik 14 November 2026. Dasar dan angkanya di `docs/Restrukturisasi_Kurikulum_atum.md` bagian 1 (audit) dan 2 (usulan). Bagian ini menggantikan aturan yang bertentangan di bagian 6, 7, dan 9 (no. 2).
+Status: **berlaku**, disetujui pemilik 14 November 2026. Dasar dan angkanya di `docs/arsip/Restrukturisasi_Kurikulum_atum.md` bagian 1 (audit) dan 2 (usulan). Bagian ini menggantikan aturan yang bertentangan di bagian 6, 7, dan 9 (no. 2).
 
 ### P9. Satu paw, satu topik, satu can-do
 Setiap paw (pelajaran) punya satu situasi dan satu kemampuan yang tampil sebagai judulnya, ditulis sebagai kata kerja ("Menyapa orang", "Memperkenalkan diri", "Memesan minuman"). Semua kata baru di paw itu berasal dari situasi itu; pola tata bahasa ikut kalau situasinya membutuhkannya, tetapi tidak menjadi judul. Paw 1 sampai 3 di setiap unit masing-masing satu topik, paw 4 adalah praktik satu situasi utuh yang memakai ketiganya. Ini melengkapi P1 dan bagian 7: can-do sekarang ada di tingkat paw, bukan hanya unit, sama seperti Irodori yang memberi setiap pelajaran satu tujuan komunikasi.

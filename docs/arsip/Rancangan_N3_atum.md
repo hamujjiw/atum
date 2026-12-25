@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: isi kota di `content/`, Penyelarasan_Pola_N3_atum.md, dan Keputusan bagian 2.
+
 # Rancangan N3 72 Paw
 
 Status: **sedang dibangun**, tanpa menunggu persetujuan (perintah pemilik di master prompt N3, 8 Desember 2026). Osaka

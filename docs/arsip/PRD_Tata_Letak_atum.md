@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Pedoman_Tata_Letak_Soal_atum.md.
+
 # PRD Tata Letak atum: perataan tengah, skala tipografi, bar tab, dan tata letak desktop
 
 Status: **L1 (audit dan rencana) selesai, menunggu persetujuan pemilik.** L2 mengerjakan dokumen ini tanpa menebak.

@@ -1,4 +1,4 @@
-"""Penyusun Paw sumber N3 (`docs/Rancangan_N3_atum.md`).
+"""Penyusun Paw sumber N3 (`docs/arsip/Rancangan_N3_atum.md`).
 
 Satu Paw sumber berisi tiga pola. Tiap pola jadi satu jari utuh (kata, kartu pola, soal dengar, baca, tulis, dan
 pasangan) yang nanti dipakai `n4.split24` untuk menyusun 24 Paw kota, sama seperti Kobe.

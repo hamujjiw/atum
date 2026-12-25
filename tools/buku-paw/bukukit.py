@@ -3,7 +3,7 @@
 Isi Jepang diambil dari content/paw-*.json, tidak dikarang di sini. Spesifikasi tiap Paw (paw/pawNN.py) hanya
 memilih kalimat dan kata dari materi, lalu menambahkan teks Indonesia: penjelasan, "Sering keliru", soal, budaya.
 Pemeriksa (`check`) menolak buku kalau ada kalimat di luar materi, kanji yang belum dipelajari, atau kunci
-jawaban yang tidak cocok. Kalimat tanpa rekaman Azure hanya diperingatkan (npm run voice). Panduan lengkap: docs/Panduan_Buku_Paw_atum.md.
+jawaban yang tidak cocok. Kalimat tanpa rekaman Azure hanya diperingatkan (npm run voice).
 
 Teks Indonesia di spesifikasi memakai tanda kecil:
 - *tebal*                 huruf tebal

@@ -1,6 +1,6 @@
 """Paw 45 (Kota 3 Okayama · Tahap 5 · Kelihatannya dan Katanya): Kelihatannya Enak (〜そう / 〜すぎる / 〜やすい、にくい).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-45 ← k2-u9):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-45 ← k2-u9):
 - 3 pola tata bahasa: `sou-mitame`, `sugimasu`, `yasui-nikui`.
 - 6 kanji N4 baru: 重 (重い), 軽 (軽い), 甘 (甘い), 買 (買い物 / 買う), 物 (買い物), 選 (選ぶ).
 - 27 kosakata kunci blueprint (22 kata baru + 5 kata dasar N5 yang dirujuk silang:

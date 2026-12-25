@@ -1,6 +1,6 @@
 """Paw 46 (Kota 3 Okayama · Tahap 5 · Kelihatannya dan Katanya): Katanya & Sepertinya (〜そうです kabar / 〜らしい / 〜よう、みたい).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-46 ← k2-u10):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-46 ← k2-u10):
 - 3 pola tata bahasa: `sou-denbun`, `rashii`, `you-mitai`.
 - 6 kanji N4 baru: 祭 (祭り), 予 (予報), 報 (予報), 風 (風), 雲 (雲), 雪 (雪).
 - 26 kosakata kunci blueprint (24 kata baru + 2 kata dasar N5 `wind` & `snow`, dengan

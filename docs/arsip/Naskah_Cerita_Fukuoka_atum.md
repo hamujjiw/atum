@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: `content/stories.json`.
+
 # Naskah Obrolan dan Cerita Fukuoka (atum)
 
 Ringkasan naskah langkah R3 untuk persetujuan pemilik. Fukuoka 16 unit dalam 8 tahap: obrolan kucing di unit pertama tiap tahap, cerita bergambar di unit kedua. Semua kalimat Jepang diambil dari pelajaran sampai unit itu (jadi rekamannya bisa dibuat di R9) dan hanya memakai butir yang sudah diajarkan. Sumber: `tools/content-generator/kota1/chats1.py` dan `stories1.py`.

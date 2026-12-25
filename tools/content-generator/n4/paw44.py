@@ -1,6 +1,6 @@
 """Paw 44 (Kota 3 Okayama · Tahap 4 · Kalau dan Supaya): Supaya dan Demi (〜ように / 〜ようになりました / 〜ために、〜のに).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-44 ← k2-u8):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-44 ← k2-u8):
 - 3 pola tata bahasa: `youni`, `youni-narimashita`, `tameni-noni`.
 - 6 kanji N4 baru: 習 (習う / 練習), 勉 (勉強), 強 (勉強), 使 (使う), 貯 (貯金), 通 (通う).
 - 27 kosakata kunci blueprint (21 kata baru + 6 kata dasar N5 yang dirujuk silang:

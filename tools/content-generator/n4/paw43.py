@@ -1,6 +1,6 @@
 """Paw 43 (Kota 3 Okayama · Tahap 4 · Kalau dan Supaya): Kalau Begitu (〜ば / 〜ばいいですか / 〜なら).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-43 ← k2-u7):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-43 ← k2-u7):
 - 3 pola tata bahasa: `ba`, `ba-ii`, `nara`.
 - 6 kanji N4 baru: 急 (急ぐ), 城 (城 / 岡山城), 橋 (橋), 歩 (歩く), 渡 (渡る), 園 (後楽園 / 公園).
 - 27 kosakata kunci blueprint (18 kata baru + 9 kata dasar N5/Batch 1 yang dirujuk silang:

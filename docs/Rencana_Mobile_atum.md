@@ -1,6 +1,6 @@
 # Rencana Mobile atum (Android dan iOS)
 
-Status: **berjalan (M1 dan M2 selesai, menunggu tinjauan pemilik)**. Dokumen ini catatan hidup: centang butir yang selesai dan tulis ringkasan singkat di bagian Log setiap kali satu fase beres.
+Status: **berjalan (M1 dan M2 selesai dan sudah digabung; M3 sampai M5 belum)**. Dokumen ini catatan hidup: centang butir yang selesai dan tulis ringkasan singkat di bagian Log setiap kali satu fase beres.
 
 ## 1. Keputusan yang sudah final
 
@@ -9,6 +9,7 @@ Status: **berjalan (M1 dan M2 selesai, menunggu tinjauan pemilik)**. Dokumen ini
 - **Backend tetap Supabase**: akun, progres, dan sinkron sama dengan web. Tidak ada layanan eksternal baru tanpa keputusan pemilik.
 - **Android dan iOS rilis bersamaan, paling lambat Februari 2027** (25 Desember 2026, menggantikan rencana Android lebih dulu). Akun Google Play didaftarkan akhir Desember. Akun Apple Developer didaftarkan begitu Maneki gelombang 1 laku, paling lambat pertengahan Januari.
 - **Rilis pertama dipotong**: isi sama dengan web ditambah syarat wajib toko. Ditunda: pembayaran, mode offline penuh, Mandarin. Pengingat belajar **tidak** ditunda (25 Desember 2026), lihat Fase 3.
+- **Gerbang sebelum rilis** (25 Desember 2026): semua alur utama diaudit lebih dulu (mengetik, suara, simpanan progres, pembayaran di web), lalu 20 sampai 30 tester memakai atum di HP asli selama closed testing. Tidak rilis kalau masih ada laporan yang mengganggu belajar.
 - Semua pekerjaan berat untuk kedua platform ditargetkan selesai **sebelum 16 Januari 2027**.
 - Pemilik tidak punya HP Android: tes harian lewat emulator Android Studio, HP asli lewat closed testing. iOS lewat simulator Xcode dan iPhone pemilik dengan Apple ID gratis.
 
@@ -49,7 +50,7 @@ Setiap PR: `typecheck`, `lint`, prettier untuk berkas yang berubah, `check:conte
 
 - [ ] Suara: buka kunci di ketukan pertama, lanjut setelah app kembali dari latar belakang, tetap terdengar sesuai perilaku tombol senyap iPhone yang diputuskan.
 - [ ] Getar lewat `@capacitor/haptics`, mengikuti pengaturan bunyi dan getar yang sudah ada.
-- [ ] Pengingat belajar harian lewat `@capacitor/local-notifications`: dijadwalkan di HP tanpa server, jam dan mati-nyalanya dipilih pengguna, izin diminta sesudah satu Paw selesai (bukan saat pertama dibuka), dan tidak muncul kalau hari itu sudah belajar. Jamnya boleh meleset beberapa menit, jadi tidak meminta izin alarm tepat waktu.
+- [ ] Pengingat belajar lewat `@capacitor/local-notifications`, bergaya pesan dari kucing pengguna (aturan dan teksnya di `docs/Keputusan_atum.md` bagian 9, Notifikasi aplikasi mobile). Kodenya baru sebagian dan belum digabung. Dijadwalkan di HP tanpa server, jam dan mati-nyalanya dipilih pengguna, izin diminta sesudah satu Paw selesai (bukan saat pertama dibuka), dan tidak muncul kalau hari itu sudah belajar. Jamnya boleh meleset beberapa menit, jadi tidak meminta izin alarm tepat waktu.
 - [ ] Cek ukuran layar HP umum, tanpa gulir ke samping, keyboard tidak menutupi soal ketik.
 - **Selesai kalau**: satu sesi Paw penuh, Ulangan, dan obrolan kucing mulus di emulator dan simulator, dengan screenshot 375 x 660 dalam bahasa Indonesia dan Inggris.
 
@@ -65,7 +66,7 @@ Setiap PR: `typecheck`, `lint`, prettier untuk berkas yang berubah, `check:conte
 | Kode | Risiko | Mitigasi |
 | --- | --- | --- |
 | R1 | **Nama paket suara berhash berganti saat isi suara berubah, dan atum.pet hanya menyimpan berkas deploy terbaru.** App yang belum diperbarui bisa meminta berkas suara yang sudah tidak ada. | **Dipilih: manifest suara dinamis di `atum.pet` (`voice-manifest.json` + indeks JSON per ember).** Setiap build produksi web menerbitkan `/voice-manifest.json` yang menunjuk ke berkas `assets/voice-index-<ember>-<hash>.json` (memuat pasangan offset klip dan URL `voice-*.bin` terbaru dari deploy yang sama). App mobile mengambil manifest ini lewat `CapacitorHttp` (dicache di `atum-voice-index-v1`), jatuh mulus ke indeks bawaan saat luring/sebelum deploy pertama, dan otomatis menyegarkan manifest bila menemui 404/HTML setelah deploy baru. Dengan begitu, app versi lama tidak ikut rusak saat `npm run voice` dan deploy web berjalan, tanpa perlu menumpuk paket `.bin` lama di hosting. |
-| R2 | Closed testing Play butuh 12 tester aktif selama 14 hari berturut-turut (akun pribadi baru). | Rekrut 20–30 tester dari pengguna atum lewat Google Group yang mereka ikuti sendiri. Mulai paling lambat 28 Desember. |
+| R2 | Closed testing Play butuh 12 tester aktif selama 14 hari berturut-turut (akun pribadi baru). | Rekrut 20 sampai 30 tester dari pengguna atum lewat Google Group yang mereka ikuti sendiri. Closed testing mulai paling lambat 16 Januari 2027 supaya rilis Februari masih terkejar. |
 | R3 | Review Apple menolak app yang dianggap sekadar situs web. | Aset di dalam app, login native, getar, dan perilaku offline dasar. Siapkan catatan review dan akun demo. |
 | R4 | Login Google native berbeda per platform (client ID Android, iOS, dan web). | Client ID dibuat pemilik di Google Cloud; nonce tetap dicek Supabase. Tes di emulator dengan akun Google uji. |
 | R5 | `check:load` tembus batas. | Semua plugin dimuat malas dan hanya di native; jalankan `check:load` di setiap PR. |
@@ -76,7 +77,7 @@ Setiap PR: `typecheck`, `lint`, prettier untuk berkas yang berubah, `check:conte
 ### Saat akun Google Play aktif
 
 - [ ] Bayar dan verifikasi akun pengembang ($25, sekali).
-- [ ] Buat app "atum" di Play Console, isi kebijakan privasi (`https://atum.pet/privasi`) dan kuesioner konten.
+- [ ] Buat app "atum" di Play Console, isi kebijakan privasi (`https://atum.pet/tentang/privasi`) dan kuesioner konten.
 - [ ] Buat keystore rilis, simpan di tempat aman di luar repo, dan catat sidik jari SHA-256 untuk `assetlinks.json` dan client ID Google Android.
 - [ ] Buat Google Group tester dan buka internal testing, lalu closed testing.
 
@@ -91,10 +92,12 @@ Setiap PR: `typecheck`, `lint`, prettier untuk berkas yang berubah, `check:conte
 
 1. ~~Mitigasi R1 (lokasi suara untuk app) sebelum rilis publik.~~ *(Sudah dipilih dan dipasang: `/voice-manifest.json` + indeks JSON per ember di `atum.pet` dengan refresh otomatis di app mobile.)*
 2. Tombol senyap iPhone: suara atum ikut mati saat mode senyap, atau tetap berbunyi seperti app belajar pada umumnya.
-3. Nama app di toko dan ID paket (misalnya `pet.atum.app`).
+
+Nama app dan ID paket sudah dipasang: atum, `pet.atum.app`.
 
 ## 7. Log
 
 - 20 Desember 2026: rancangan pertama ditulis dari kode di `claude/new-session-2823kr` (`77f1094`).
 - 20 Desember 2026: M1 + M2 selesai di branch `feat/mobile-capacitor-m1-m2` (Capacitor 9, proyek `android/` dan `ios/` SwiftPM, build `dist-mobile/` tanpa SW/suara/PDF, `CapacitorHttp` untuk suara & Buku Paw dari `https://atum.pet`, ikon + splash + `SystemBars` safe area + hardware back Android, login Google native + Sign in with Apple di balik `VITE_APPLE_SIGN_IN=1`). Teruji langsung di emulator Android API 37 (tamu sampai Paw 1, klip suara jarak jauh terunduh tanpa galat CORS, tombol back berjalan, `check:load` web lulus tanpa tambahan byte). Uji simulator iOS menunggu unduhan runtime iOS Simulator di Xcode.
 - 20 Desember 2026: perbaikan review PR #416: tambah `android/` & `ios/` ke `.prettierignore`; buang header CORS & `/buku/*` dari `public/_headers` dan `vercel.json`; hitung hash sha256 CSP mobile otomatis dari skrip inline `index.html`; hapus `scopes` Google Sign-In di Android; daftarkan `CFBundleURLTypes` iOS lewat `GoogleSignIn.xcconfig` yang disinkron otomatis dari `VITE_GOOGLE_IOS_CLIENT_ID`; simpan & bagikan PDF Buku Paw lewat `@capacitor/filesystem` + `@capacitor/share`; arahkan tombol Back Android di tengah sesi ke konfirmasi keluar `LessonPlayer`/`ChatPlayer`; dan tambahkan `voice-manifest.json` + indeks JSON per ember agar app versi lama tetap tahan deploy suara baru.
+- 25 Desember 2026: jadwal, gerbang sebelum rilis, dan arah notifikasi diperbarui. Halaman beli hanya ada di web; di app tidak ada tombol beli pada rilis pertama.

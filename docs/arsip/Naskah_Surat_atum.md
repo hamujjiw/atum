@@ -1,6 +1,8 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: `content/letters.json`.
+
 # Naskah Surat Tegami
 
-Naskah final 15 surat untuk `docs/PRD_Tegami_atum.md`, ditulis dan diperiksa 12 November 2026, ditambah 8 surat Kobe yang menunggu persetujuan (bagian Kobe di akhir dokumen). **Sumber datanya `tools/content-generator/tegami/naskah.py`**; dokumen ini hanya tampilan untuk dibaca dan ditinjau. Kalau naskah diubah, ubah berkas Python itu lalu jalankan:
+Naskah final 15 surat untuk `docs/arsip/PRD_Tegami_atum.md`, ditulis dan diperiksa 12 November 2026, ditambah 8 surat Kobe yang menunggu persetujuan (bagian Kobe di akhir dokumen). **Sumber datanya `tools/content-generator/tegami/naskah.py`**; dokumen ini hanya tampilan untuk dibaca dan ditinjau. Kalau naskah diubah, ubah berkas Python itu lalu jalankan:
 
 ```sh
 python3 tools/content-generator/tegami/check_naskah.py

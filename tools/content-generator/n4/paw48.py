@@ -1,6 +1,6 @@
 """Paw 48 (Kota 3 Okayama · Tahap 6 · Kena dan Izin Kerja): Menyuruh, Membiarkan & Minta Izin (Bentuk Kausatif 〜させる / 〜させてください).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-48 ← k2-u12):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-48 ← k2-u12):
 - 3 pola tata bahasa: `shieki`, `shieki-kyoka`, `sasete-kudasai`.
 - 6 kanji N4 baru: 働 (働く), 早 (早い), 帰 (帰る), 許 (許す), 頼 (頼む), 運 (運ぶ).
 - 27 kosakata kunci blueprint (23 kata baru + 4 kata dasar N5/Batch 1/paw-47 yang dirujuk silang:

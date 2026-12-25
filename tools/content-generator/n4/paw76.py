@@ -1,6 +1,6 @@
 """Paw 76 (Kota 4 Kobe · Pemetaan tahap 8 · Perpisahan): ばよかった / といい / のに (padahal).
 
-Spesifikasi sumber Pemetaan Kobe Paw 68 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
+Spesifikasi sumber Pemetaan Kobe Paw 68 (`docs/arsip/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
 - 3 pola: `ba-yokatta` (menyesal), `to-ii` (berharap), `noni-padahal` (hasil di luar harapan).
 - 6 kanji: 神 戸 (神戸), 残 念 (残念), 世 (お世話), 迎 (迎える).
 """

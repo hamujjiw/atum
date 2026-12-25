@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: riwayat commit dan PR di GitHub.
+
 # Catatan rilis atum
 
 Ringkasan perubahan yang bisa dicoba pengguna, per calon deploy. Bagian terbaru di atas.

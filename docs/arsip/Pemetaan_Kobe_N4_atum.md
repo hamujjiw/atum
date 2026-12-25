@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Rancangan_N4_48_Paw_atum.md.
+
 # Pemetaan Kobe (Paw 53 sampai 68)
 
 Status: **rancangan kota**; pemilik menyetujui daftar pola pada 29 November 2026. Keputusan naskah di bagian 5 masih

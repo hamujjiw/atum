@@ -1,6 +1,6 @@
 """Paw 52 (Kota 3 Okayama · Tahap 8 · Rendah Hati dan Pamitan): Baru Saja & Sampai Jumpa, Okayama (〜ところ / 〜たばかり / 〜あいだに).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-52 ← k2-u16):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-52 ← k2-u16):
 - 3 pola tata bahasa: `tokoro`, `ta-bakari`, `aida-ni`.
 - 6 kanji N4 baru: 始 (始まる), 終 (終わる), 着 (着く), 発 (出発), 次 (次), 別 (別れる).
 - 27 kosakata kunci blueprint (24 kata baru + 3 kata N5/N4 sebelumnya yang dirujuk silang:
