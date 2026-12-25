@@ -1,6 +1,6 @@
 """Paw 47 (Kota 3 Okayama · Tahap 6 · Kena dan Izin Kerja): Kena Juga (Bentuk Pasif 〜られる).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-47 ← k2-u11):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-47 ← k2-u11):
 - 3 pola tata bahasa: `ukemi`, `ukemi-meiwaku`, `ukemi-de`.
 - 6 kanji N4 baru: 落 (落とす), 怒 (怒る), 褒 (褒める), 盗 (盗む), 壊 (壊す), 割 (割る).
 - 27 kosakata kunci blueprint (24 kata baru + 3 kata dasar N5/Batch 1 yang dirujuk silang:

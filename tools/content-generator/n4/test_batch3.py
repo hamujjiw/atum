@@ -5,7 +5,7 @@ Memverifikasi:
 2. Konsolidasi penuh Batch 1 + Batch 2 + Batch 3:
    - 16 Paw (`paw-37`..`paw-52`), rantai `prev` kontinyu (`paw-36`..`paw-51`).
    - 48 pola tata bahasa N4 unik (3 per Paw).
-   - 96/96 Kanji N4 unik tepat sesuai Tabel 4.1 `docs/Pemetaan_Okayama_N4_atum.md`.
+   - 96/96 Kanji N4 unik tepat sesuai Tabel 4.1 `docs/arsip/Pemetaan_Okayama_N4_atum.md`.
    - 0 bentrok dengan 100 kanji N5 (`n5/kanji.py`), 0 duplikasi kanji antar-paw, 0 duplikasi word key lintas N5 + seluruh N4.
    - 0 referensi Hiroshima/Miyajima/okonomiyaki/momiji manju/trem Hiroshima.
    - 0 kebocoran romaji atau aksara Jepang pada prompt tulis ID/EN.

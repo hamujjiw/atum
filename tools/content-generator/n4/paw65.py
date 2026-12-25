@@ -1,6 +1,6 @@
 """Paw 65 (Kota 4 Kobe · Tahap 3 · Menjaga Badan Tetap Hangat): (〜くする／にする / 〜まま / 〜間).
 
-Mengikuti `docs/Pemetaan_Kobe_N4_atum.md` (paw-57, kini paw-65) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
+Mengikuti `docs/arsip/Pemetaan_Kobe_N4_atum.md` (paw-57, kini paw-65) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
 - 3 pola tata bahasa: `ku-suru`, `mama`, `aida` (うちに／ないうちに dan っぱなし ditunda ke N3).
 - 5 kanji N4 baru: 冷 (冷たい), 温 (温泉), 消 (消す), 寝 (寝る), 窓 (窓).
 """

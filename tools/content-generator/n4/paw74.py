@@ -1,6 +1,6 @@
 """Paw 74 (Kota 4 Kobe · Pemetaan tahap 7 · Jalan-jalan Kitano, sifat orang): みたいなN、らしい / に見える / がる、たがる.
 
-Spesifikasi sumber Pemetaan Kobe Paw 66 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
+Spesifikasi sumber Pemetaan Kobe Paw 66 (`docs/arsip/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
 - 3 pola: `mitaina-rashii` (seperti / khas), `ni-mieru` (kesan yang terlihat, bukan fakta), `garu-tagaru` (perasaan
   orang lain).
 - 6 kanji: 春 夏 秋 冬 (musim), 服 (服), 妹 (妹).

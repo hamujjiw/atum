@@ -23,7 +23,7 @@ Run all of these and push only when they pass (target < 15 minutes per PR):
 npm ci
 npm run typecheck
 npm run lint
-npm run format:check
+npx prettier --check --ignore-unknown <changed files>
 npm run check:content
 npm run build
 npm run check:load
@@ -36,12 +36,13 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
   `aid-rules.spec.ts`) run in the parallel 14-shard GitHub Actions workflow (`.github/workflows/e2e-full.yml`), NOT
   locally on every PR. Agents must NOT sit waiting on the full suite locally.
 - `CI & Full App Artifact` (`.github/workflows/ci-artifact.yml`: typecheck, lint, format check, check:content,
-  build, check:load, and the full-app artifact) runs automatically on every pull request to `claude/new-session-2823kr` (the
-  repository is public, so Actions minutes are free; decision 2 December 2026). A PR must be green there before merge.
+  build, check:load, and the full-app artifact) runs automatically on every pull request to `claude/new-session-2823kr` (minutes are free while the repository
+  is public; once it goes private the check runs once per PR when the PR is ready, see `docs/Keputusan_atum.md`
+  section 9). A PR must be green there before merge.
 - The full e2e workflow (`e2e-full.yml`) still runs ONLY by manual `workflow_dispatch`
   (Actions > Full E2E > Run workflow; the optional `shards` input picks shards, e.g. `[6, 14]`): before a city release,
-  and for large PRs (sync, account, admin, layout) when the reviewer asks. It MUST be green before the owner lifts
-  `MAINTENANCE_LOCK` or before releasing a new city. If a full-suite shard goes red later, fix it in a small follow-up
+  and for large PRs (sync, account, admin, layout) when the reviewer asks. It uses paid minutes on a private repository, so ask the
+  owner before dispatching it. It MUST be green before releasing a new city. If a full-suite shard goes red later, fix it in a small follow-up
   PR.
 - Layout specs assume a fixed-width (1 em) Japanese font. On a machine without Hiragino, Noto Sans JP or Yu Gothic,
   install one and use `tests/fontconfig/fonts.conf` (copy it to `~/.config/fontconfig/`), or reading-fit fails falsely.
@@ -53,7 +54,8 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
 ## Content
 
 - Never edit `content/*.json` by hand. Change the specs in `tools/content-generator/`, then run
-  `python3 tools/content-generator/build.py`, `npm run format` and `npm run check:content`.
+  `python3 tools/content-generator/build.py`, `npx prettier --write "content/**/*.json"` and `npm run check:content`.
+  Never run Prettier over the whole repository.
 - The generator must stay deterministic: two builds from the same source give the same files. Do not introduce
   unordered set iteration, randomness or time into generated output.
 - Japanese text changes need new voice clips (`npm run voice`); keep existing clips, never re-record them in bulk.
@@ -61,7 +63,7 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
 
 ## New cities
 
-- A new city (Okayama, Kobe, ...) must follow `docs/Cetak_Biru_Kota_atum.md`: its metrics stay inside the
+- A new city must follow `docs/Cetak_Biru_Kota_atum.md`: its metrics stay inside the
   Fukuoka + Hiroshima baseline unless a named exception approved by the owner is listed in
   `scripts/city-blueprint-exceptions.json`. `npm run check:content` fails otherwise.
 - Paste the full table from `node scripts/city-metrics.mjs` (all cities side by side) into every PR that adds or
@@ -75,7 +77,9 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
 
 ## Forbidden
 
-- Deploying, or changing Vercel settings or environment variables (including `MAINTENANCE_LOCK`).
+- Deploying by hand, or changing Cloudflare or Supabase settings, secrets or environment variables. A merge into
+  `claude/new-session-2823kr` deploys https://atum.pet by itself (Cloudflare Workers Builds).
+- Merging without the owner writing the PR number ("Gabung PR 525").
 - Changing the production Supabase database (schema, data, policies). Migrations go in `supabase/migrations/` and are
   applied by the owner.
 - Putting a model or tool name in commit messages (no `Co-Authored-By` lines naming a model).
@@ -86,4 +90,6 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
 - One rule lives in one place. When a new decision replaces an old one, update that section and delete the replaced
   text instead of adding a second, conflicting paragraph.
 - Record product and technical decisions in `docs/Keputusan_atum.md` (the right numbered section) and curriculum rules
-  in `docs/Pedoman_Kurikulum_atum.md`.
+  in `docs/Pedoman_Kurikulum_atum.md`, on the same day the owner decides them, in the PR that carries the change.
+- Read `docs/Status_atum.md` first: what is live, what is on hold, and the rules the owner repeats most.
+- Files in `docs/arsip/` are history. Never use them as a reference for new work.

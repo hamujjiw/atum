@@ -1,6 +1,6 @@
 """Generator Tes Tiket Kota 3 Okayama -> Kota 4 Kobe (`tiket-kobe`).
 
-Mengikuti spesifikasi Bagian 2 `docs/Pemetaan_Okayama_N4_atum.md` dan skema `ExamContent` /
+Mengikuti spesifikasi Bagian 2 `docs/arsip/Pemetaan_Okayama_N4_atum.md` dan skema `ExamContent` /
 `Question` di `src/domain/content.ts` (selaras dengan `TICKET_PASS = 0.85` dan `ticketId('kobe') = 'tiket-kobe'`
 di `src/domain/city.ts`):
 - 20 soal tanpa bantuan (`bare: True` pada seluruh soal; 0 romaji, 0 petunjuk pola).

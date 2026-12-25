@@ -4,15 +4,17 @@ Aplikasi web belajar bahasa Jepang dari nol untuk penutur bahasa Indonesia (jalu
 
 Dokumen acuan utama (baca bila perlu detail):
 
+- `docs/Status_atum.md`: **baca dulu**, satu halaman tentang yang sudah live, yang ditahan, dan aturan keras pemilik.
 - `docs/README.md`: daftar isi seluruh dokumen aktif di `docs/`.
 - `docs/Pedoman_Kurikulum_atum.md`: **acuan tertinggi kurikulum** (G1 sampai G47, termasuk selingan kartu G7 dan batas G10 merata Paw 1–168 aktif); kalau berbeda dengan Landasan, Pedoman yang berlaku.
 - `docs/Keputusan_atum.md`: semua keputusan produk dan teknis yang sudah diambil, per topik (lihat bagian Keputusan di bawah).
 - `docs/Cetak_Biru_Kota_atum.md`: patokan bentuk, kepadatan, dan alur kota baru (diukur `node scripts/city-metrics.mjs`, diperiksa `check:content`) beserta pengecualian bernama dan daftar periksa PR kota baru.
 - `docs/Pedoman_Tata_Letak_Soal_atum.md`: skala tipografi dan aturan tata letak teks Jepang di layar belajar.
 - `docs/Standar_Kualitas_Produk_atum.md`: **standar kualitas produk satu pintu** untuk layar soal, suara/haptic, layar hasil, Tab Ulangan/Ujian, Rangkuman Pola, performa, dan daftar periksa PR.
-- `docs/Landasan_Kurikulum_atum.md`: landasan kurikulum berbasis riset (prinsip, aturan per sesi, pelajaran, unit, dan kota) yang diikuti semua spesifikasi konten.
-- `docs/Kurikulum_Kota1_atum.md`, `docs/Pemetaan_Hiroshima_atum.md`, `docs/Pemetaan_Okayama_N4_atum.md`, `docs/Pemetaan_Kobe_N4_atum.md`, `docs/Rancangan_N4_48_Paw_atum.md`, `docs/Rancangan_N3_atum.md`: pemetaan kurikulum kota N5, N4, dan N3.
-- Desain acuan (layar, eksplorasi, keputusan visual): kanvas claude.ai https://claude.ai/artifact/LERxh78aDdQutcgKFHvtDG
+- `docs/Landasan_Kurikulum_atum.md`: catatan riset di balik kurikulum.
+- `docs/Rancangan_N4_48_Paw_atum.md`, `docs/Penyelarasan_Pola_N4_atum.md`, `docs/Penyelarasan_Pola_N3_atum.md`, `docs/Rancangan_N2_atum.md`: pemetaan pola N4, N3, dan N2.
+- `docs/arsip/`: dokumen lama yang sudah digantikan. Riwayat saja, jangan dijadikan acuan.
+- `docs/Standar_Desain_atum.md`: **bentuk tampilan yang berlaku sekarang** dan komponen yang harus dipakai layar baru. Kanvas eksplorasi lama (https://claude.ai/artifact/LERxh78aDdQutcgKFHvtDG) hanya riwayat.
 
 ## Perintah
 
@@ -21,8 +23,8 @@ npm run dev           # server pengembangan, juga bisa dibuka dari HP di jaringa
 npm run build         # typecheck + build produksi
 npm run typecheck
 npm run lint
-npm run format        # rapikan dengan Prettier
-npm run format:check
+npx prettier --write <berkas yang berubah>   # jangan merapikan seluruh repo
+npx prettier --check --ignore-unknown <berkas yang berubah>
 npm run check:load      # sesudah build: layar pembuka ada di index.html dan muatan sebelum render pertama di bawah batas
 npm run check:content   # periksa struktur soal, aturan "kenalkan dulu, baru uji", dan cetak biru kota
 node scripts/city-metrics.mjs   # tabel metrik kota berdampingan (Cetak Biru Kota)
@@ -33,18 +35,18 @@ python3 tools/voice/ha_he.py    # dengarkan klip ber-は/へ sesudah npm run voi
 python3 tools/voice/nada.py     # cari kalimat kana yang nadanya meleset dan tulisan kanji penggantinya, lalu synth.mjs dan nada.py --dengar
 python3 tools/voice/bacaan.py   # cocokkan furigana dan kana semua teks berkanji dengan kamus Jepang
 python3 tools/content-generator/audit.py   # audit konten tanpa menulis: kanji tanpa kartu, kata kana yang kanjinya sudah berkartu, kata, kosakata, dan kanji per kota dan unit
-python3 tools/content-generator/build.py   # bangun ulang content/ dari spesifikasi kurikulum, lalu npm run format
+python3 tools/content-generator/build.py   # bangun ulang content/ dari spesifikasi kurikulum, lalu npx prettier --write "content/**/*.json"
 python3 tools/content-generator/jembatan.py   # pemeriksa jembatan: beban per sesi dan unit naik paling banyak 30% (akhir kota ke awal kota berikutnya, dan antar-unit)
 python3 tools/scene-generator/scenes.py src/assets/scene   # gambar ulang latar obrolan kucing
 node tools/scene-generator/shinkansen3d/render.mjs <folder dengan node_modules/three> <keluaran>   # render ulang kereta dan bidikan 3D (three.js lewat Playwright), lalu salin ke src/assets/kota
 node tools/memory-art/build.mjs   # bangun ulang content/kana-hints.json dan content/kanji-hints.json (cara ingat huruf) dari letters.mjs dan kanji.mjs di folder yang sama
 python3 tools/buku-jft/build.py --check --manifest src/domain/bukuJftManifest.json   # periksa 16 bab Buku JFT dan tulis isi halaman dengarnya; cetak PDF lewat tools/buku-jft/render.mjs
 node --experimental-strip-types tools/letter-art/build.mjs   # bangun ulang perangko dan pemandangan surat Tegami per kota di src/assets/surat
-node tools/costume-art/build.mjs [folder]   # bangun ulang gambar 16 set di src/components/ui/setArtData.ts (dan folder/sets.json untuk costume-check)
+node tools/costume-art/build.mjs [folder]   # bangun ulang gambar set lama di src/components/ui/setArtData.ts (dan folder/sets.json untuk costume-check)
 node tools/costume-check/check.mjs <sets.json> [folder]   # pemeriksaan otomatis sambungan kostum per frame (PRD Kostum Set 4.7), contoh masukan tools/costume-check/contoh-set.json; set `fill: true` dan `hideArms: true`, markup `head`, `body`, `back` seperti di setArtData.ts
 ```
 
-Sebelum commit, jalankan `typecheck`, `lint`, `format:check`, `check:content`, `build`, lalu `check:load`. Jalankan `test:e2e` setelah mengubah alur atau konten.
+Sebelum commit, jalankan `typecheck`, `lint`, Prettier untuk berkas yang berubah, `check:content`, `build`, lalu `check:load`. Jalankan `test:e2e` setelah mengubah alur atau konten.
 
 ## Stack
 
@@ -61,7 +63,7 @@ Vite 8, React 19, TypeScript 6 (strict), React Router 8 (`RouterProvider` diimpo
    **Teks Jepang** selalu diberi `lang="ja"` (pakai komponen `Jp` atau atribut `lang`).
 6. **Aksesibilitas.** Area ketuk minimal 44 x 44 px. Tombol ikon wajib punya label bahasa Indonesia. Benar dan salah dibedakan lewat warna, ikon, dan teks. Hormati `prefers-reduced-motion`. Tidak ada teks di bawah 13 px kecuali semua furigana: 0,5 em dari huruf dasarnya (standar cetak Jepang) dengan batas bawah 11 px dan tanpa batas atas (lihat Keputusan bagian 6).
 7. **Ringan.** Tanpa library UI atau animasi. Animasi cukup CSS, 150 sampai 250 ms. Gerak yang lebih panjang hanya untuk pengecualian yang terdaftar di `docs/Keputusan_atum.md` (bagian Pengecualian gerak); gerak panjang yang baru harus didaftarkan di sana. Semuanya mati di `prefers-reduced-motion`.
-8. **Konten** berupa JSON di `content/` dan mengikuti skema PRD Bagian 10. `id` item tidak boleh diubah setelah dipakai. `audioText` ditulis dalam kana.
+8. **Konten** berupa JSON di `content/` dan mengikuti skema yang diperiksa `scripts/check-content.mjs`. `id` item tidak boleh diubah setelah dipakai. `audioText` ditulis dalam kana.
 9. **Tata letak** dirancang mulai dari lebar 360 px. Tidak boleh ada gulir ke samping. Layar yang isinya satu langkah (soal dan lembar umpan balik, ringkasan sesi, pemberitahuan romaji, kenalan, adopsi, onboarding, tes awal, masuk) harus muat tanpa gulir di 375 x 660 (iPhone mini di Safari); jangan memberi jarak atau tinggi minimum yang hanya mengisi ruang. Pemutar soal punya tingkat rapat `max-height: 720px` dan ringkasan `max-height: 760px`; kenalan, adopsi, onboarding, dan sambutan punya tingkat rapat `max-height: 680px` atau `700px` (HP Android 360 x 640, iPhone SE) dan `600px` (320 x 568), serta tingkat HP tinggi `min-height: 820px` yang memperbesar isi dan menaruhnya di tengah supaya tidak ada ruang kosong panjang di atas tombol. Ukuran yang diuji `tests/e2e/screens.spec.ts`: 360 x 640, 375 x 660, 375 x 667, 390 x 844, 412 x 915, dan 430 x 932 harus muat tanpa gulir; batas terkecil yang didukung 360 x 640, sedangkan 320 x 568 boleh bergulir sedikit. Di desktop (≥ 1024 px) layar satu langkah memakai satu blok di tengah layar: isi dan tombol utama menempel (tombol tepat di bawah pilihan, tanpa bar bawah). Halaman daftar (peta, tab, pengaturan, tentang) boleh digulir, tapi tetap tanpa ruang kosong yang tidak perlu. Di bawah 1024 px semua layar memakai kolom tengah maksimal 480 px. Mulai 1024 px semua layar memakai tata letak desktop (lihat Keputusan), kecuali halaman pengembangan.
 10. **Komentar kode seperlunya.** Tulis komentar hanya untuk hal yang tidak jelas dari kodenya.
 
@@ -70,7 +72,7 @@ Vite 8, React 19, TypeScript 6 (strict), React Router 8 (`RouterProvider` diimpo
 ```
 content/              JSON kurikulum: items.json, stages.json, units/, exams/, placement.json, kana.json, i18n/en.json (kamus terjemahan), signs.json (papan kota), stories.json (cerita bergambar),
                       glossary.json (petunjuk ketuk untuk partikel dan nama), strokes.json (goresan KanjiVG),
-                      chats.json (naskah obrolan kucing per unit), letters.json (15 surat Tegami)
+                      chats.json (naskah obrolan kucing per unit), letters.json (surat Tegami)
 src/app/              App, router, penjaga rute (guards.tsx), TabLayout
 src/screens/          layar S01 sampai S16, satu folder per layar (words/ untuk tab Kata, chat/ untuk obrolan kucing, story/ untuk cerita bergambar, letter/ untuk surat Tegami di rute /surat/:id: amplop, pembaca, soal paham, balasan); dev/ untuk galeri komponen
 src/components/ui/    komponen dasar: Button, IconButton, Card, ChoiceButton, ProgressBar,
@@ -95,14 +97,14 @@ tests/                playwright.config.ts dan tsconfig.json untuk tes
 tests/e2e/            Playwright; cloud.spec.ts memakai Supabase tiruan (fakeSupabase.ts) di server uji port 5198
 tools/content-generator/  generator konten: core.py (pembangun soal), build.py (menulis content/), merge-en.mjs,
                       spesifikasi Fukuoka di kota1/ (g1.py sampai g8.py, chats1.py, stories1.py, pemeriksa pedoman.py) dan kota lain per tahap di mnn1/ (t1.py sampai t8.py, focus.py, signs.py; nama folder lama, id konten tidak berubah),
-                      letters.py (pembangun surat) dan tegami/ (naskah.py: naskah 15 surat; check_naskah.py dan check_cerita.py: pemeriksa naskah)
+                      letters.py (pembangun surat) dan tegami/ (naskah surat; check_naskah.py dan check_cerita.py: pemeriksa naskah)
 tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/scene; shinkansen3d/: model Shinkansen dan stasiun 3D (three.js) yang dirender jadi gambar tiba-*
 ```
 
 ## Cara kerja
 
 - Keputusan pemilik dicatat di `docs/Keputusan_atum.md` di hari yang sama, termasuk yang belum ada kodenya. Angka uang tidak ditulis di repo karena repo ini publik.
-- Ikuti urutan PRD Bagian 15. Setelah setiap langkah: commit, beri ringkasan singkat dan cara mencobanya, lalu tunggu persetujuan sebelum lanjut.
+- Satu tugas selesai dulu baru pindah ke tugas berikutnya. Setelah setiap langkah: commit, beri ringkasan singkat dan cara mencobanya, lalu tunggu persetujuan sebelum lanjut.
 - `BottomSheet` dan `Modal` memakai elemen `<dialog>` bawaan lewat `useModalDialog`: fokus dan tombol Esc ditangani browser, animasi keluar lewat atribut `data-closing`.
 
 ## Keputusan
@@ -130,7 +132,7 @@ Aturan yang berlaku di hampir semua tugas:
 - **Soal rapi dan konsisten** (Pedoman G46): dialog tampil satu kalimat per baris, tanda akhir lengkap, pilihan sebentuk dengan panjang seimbang (maks 1,5x), terjemahan pilihan maks 60 huruf, dan muat tanpa gulir di 375 x 660.
 - **Soal isian melatih pola** (Pedoman G47): soal isian (L09) di Paw nomor `dari_paw` ke atas hanya dari baris tabel kurasi `tools/content-generator/pola_isian.json`, menutup bagian pola yang dilatih dengan pengecoh yang membuat kalimat salah. Tabel yang sama dibaca Latihan soal N4 dan N3 (`latsol_pola.py`, hanya baris tak bertanda `arti` atau `paw`), jadi satu baris tidak bisa berbeda di dua tempat. `check:content` (`scripts/check-g47.mjs`) gagal untuk soal isian di luar tabel dan untuk kalimat yang dengan salah satu pilihannya lebih dari dua baris di 360 px; potongan pola yang bukan partikel tidak berbunyi dan tidak butuh klip. Rumpang yang memotong kata berkanji (買っ dari 買って) dibaca dari kalimat utuhnya (`fillDictionary` di `src/domain/fillReading.ts`, dipakai soal isian dan Latihan soal), dan `scripts/check-fill-reading.mjs` gagal kalau furigana potongannya berbeda dari bacaan kalimat utuh.
 - **Pengenalan kata berseling & batas G10 merata** (Pedoman G7 & G10): di pemutar Paw (`pawInterleave.ts`), kartu kata diselingi latihan pengenalan ringan (1–2 kata baru -> soal pengenalan -> 1–2 kata berikutnya -> kartu pola sebelum kalimat pertama); batas G10 (maks 3 kata/kanji baru atau maks 2 jika ada pola baru, termasuk kartu kanji `carrier`) berlaku merata untuk seluruh Paw 1–168 aktif (dan 96 Paw N2 terkunci, `paw-169`–`paw-264`).
-- **Konten dibuat generator.** Jangan mengubah JSON di `content/` langsung: ubah spesifikasi di `tools/content-generator/`, jalankan `python3 tools/content-generator/build.py`, `npm run format`, lalu `npm run check:content`. Generator menolak butir yang belum dikenalkan.
+- **Konten dibuat generator.** Jangan mengubah JSON di `content/` langsung: ubah spesifikasi di `tools/content-generator/`, jalankan `python3 tools/content-generator/build.py`, `npx prettier --write "content/**/*.json"`, lalu `npm run check:content`. Generator menolak butir yang belum dikenalkan.
 - **Teks Jepang di konten berubah** berarti `npm run voice` dijalankan ulang (butuh kunci Azure).
 - **Data progres berubah bentuk** berarti periksa `CURRICULUM_VERSION` di `src/domain/progressModel.ts` dan migrasi di `store.ts` serta `supabase/migrations/`.
 - **Teks Indonesia di konten berubah** berarti kamus `content/i18n/en.json` ikut diperbarui.

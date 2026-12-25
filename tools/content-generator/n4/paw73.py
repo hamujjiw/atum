@@ -1,6 +1,6 @@
 """Paw 73 (Kota 4 Kobe · Pemetaan tahap 7 · Ngobrol santai di kafe): ようとする / としたら / ことにしている.
 
-Spesifikasi sumber Pemetaan Kobe Paw 65 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
+Spesifikasi sumber Pemetaan Kobe Paw 65 (`docs/arsip/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
 Keputusan pemilik 3 Desember 2026 (pilihan B): ketiga slot Pemetaan (Vて minta santai, って kutipan, とか) diganti
 ようとする, としたら, dan ことにしている dari Tabel 4 Penyelarasan. Bentuk lama boleh muncul sebagai ungkapan di obrolan.
 - 3 pola: `you-to-suru`, `to-shitara`, `koto-ni-shiteiru`.

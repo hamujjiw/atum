@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Pedoman_Kurikulum_atum.md dan Cetak_Biru_Kota_atum.md.
+
 # Kerangka kurikulum atum: satu kota, satu tingkat
 
 Status: **arah disetujui pemilik proyek (31 Oktober 2026)**: Kota 1 untuk yang benar-benar nol, kota sesudahnya naik tingkat, tes awal bisa langsung ke Kota 2, dan Kota 2 diisi lengkap. Rincian di bawah dikerjakan bertahap dan boleh dikoreksi pemilik proyek.

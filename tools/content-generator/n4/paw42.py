@@ -1,6 +1,6 @@
 """Paw 42 (Kota 3 Okayama · Tahap 3 · Rencana dan Saran): Saran dan Kemungkinan (〜たほうがいい / 〜ないほうがいい / 〜でしょう、〜かもしれない).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-42 ← k2-u6):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-42 ← k2-u6):
 - 3 pola tata bahasa: `ta-hou-ga-ii`, `nai-hou-ga-ii`, `deshou-kamo`.
 - 6 kanji N4 baru: 病 (病院), 院 (病院), 薬 (薬), 体 (体), 熱 (熱), 晴 (晴れる).
 - 27 kosakata kunci blueprint (25 kata baru termasuk `kaze-cold` untuk masuk angin agar tidak

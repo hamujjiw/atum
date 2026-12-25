@@ -1,4 +1,4 @@
-"""Simulasi N4 (docs/Rancangan_Ujian_atum.md): bentuknya sama dengan Simulasi N5 (n5exam.py), ditambah soal
+"""Simulasi N4 (docs/arsip/Rancangan_Ujian_atum.md): bentuknya sama dengan Simulasi N5 (n5exam.py), ditambah soal
 pemakaian kata (`penggunaan`) di bagian 1 seperti JLPT N4 asli.
 
 Menguji Paw 37 sampai 84 (Okayama dan Kobe). Kanji hanya kanji pembawa Paw 1 sampai 84; bentuk salah di soal tulis

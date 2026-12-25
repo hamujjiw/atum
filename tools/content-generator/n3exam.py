@@ -1,4 +1,4 @@
-"""Simulasi N3 (docs/Rancangan_Ujian_atum.md): bentuknya sama dengan Simulasi N4 (n4exam.py), dengan tiga bagian
+"""Simulasi N3 (docs/arsip/Rancangan_Ujian_atum.md): bentuknya sama dengan Simulasi N4 (n4exam.py), dengan tiga bagian
 (Kosakata dan huruf, Tata bahasa dan membaca, Mendengar) dan contoh soal.
 
 Menguji Paw 85 sampai 156 (Osaka, Kyoto, dan Nagoya). Kanji hanya kanji pembawa Paw 1 sampai 156; bentuk salah di soal

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from './base.ts'
 import { applyPreset } from './helpers.ts'
 
-// Ujian tahap dan kota dalam mode ujian (docs/Rancangan_Ujian_atum.md bagian 7): fase Dengar, Baca, Tulis; ujian tahap
+// Ujian tahap dan kota dalam mode ujian (docs/arsip/Rancangan_Ujian_atum.md bagian 7): fase Dengar, Baca, Tulis; ujian tahap
 // 4/5/3 soal, ujian kota 8/9/7 dengan total ≥ 80% serta Dengar dan Baca masing-masing ≥ 60%.
 
 const fits = async (page: Page, where: string) => {

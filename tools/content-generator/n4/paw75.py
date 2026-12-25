@@ -1,6 +1,6 @@
 """Paw 75 (Kota 4 Kobe · Pemetaan tahap 8 · Masak nabe bergantian): うちに / かわりに / Vた後で.
 
-Spesifikasi sumber Pemetaan Kobe Paw 67 (`docs/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
+Spesifikasi sumber Pemetaan Kobe Paw 67 (`docs/arsip/Pemetaan_Kobe_N4_atum.md`), dipecah ulang oleh `kobe24.py`.
 Keputusan pemilik 3 Desember 2026 (pilihan B): slot おきに dan から作る、でできている diganti うちに dan かわりに dari
 Tabel 4 Penyelarasan.
 - 3 pola: `uchi-ni`, `kawari-ni`, `ta-ato-de`.

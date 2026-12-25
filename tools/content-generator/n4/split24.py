@@ -269,7 +269,7 @@ def split24(old, first, titles, roles, with_sessions=True, assume_clips=True, pr
 
     `word_first`: kanji yang kata pembawanya baru dikenalkan di Paw sesudahnya (G33) digeser ke Paw itu, dan tempatnya
     diisi kanji berikutnya yang katanya sudah dikenal, supaya tiap Paw tetap 4 kanji.
-    `kanji_per`: jumlah kanji per Paw (N3 Osaka 5, `docs/Rancangan_N3_atum.md`).
+    `kanji_per`: jumlah kanji per Paw (N3 Osaka 5, `docs/arsip/Rancangan_N3_atum.md`).
     `lean_writes`: jari 3 dan telapak masing-masing satu soal tulis lebih sedikit (N3), supaya porsi L07 tetap di patokan
     N5 walau sesi N3 lebih pendek.
     """

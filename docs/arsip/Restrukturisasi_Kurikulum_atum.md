@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Pedoman_Kurikulum_atum.md.
+
 # Restrukturisasi Kurikulum atum
 
 Status: **selesai** (Fukuoka 16 unit terpasang dan siap rilis per 20 November 2026), **disetujui pemilik** (14 November 2026; R0 selesai, keputusan 1 sampai 11 di bagian 4), **disesuaikan dengan `docs/Pedoman_Kurikulum_atum.md`** (bagian 2.0 mencatat apa yang berubah). Kalau dokumen ini dan Pedoman berbeda, Pedoman yang berlaku. Prinsip barunya dicatat di `docs/Landasan_Kurikulum_atum.md` bagian 11, langkah kerjanya di `docs/arsip/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum". Ringkasan untuk pemilik (HP): artifact "Kurikulum baru atum" https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN.

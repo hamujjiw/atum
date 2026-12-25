@@ -1027,7 +1027,7 @@ export function phaseExam(
 const HOME_PER_PAW = { dengar: 1, baca: 2, tulis: 1 } as const
 
 /**
- * Tes Belajar di rumah (docs/Rancangan_Belajar_di_Rumah_atum.md): 3 sampai 4 soal per Paw yang dicentang, dalam
+ * Tes Belajar di rumah (docs/arsip/Rancangan_Belajar_di_Rumah_atum.md): 3 sampai 4 soal per Paw yang dicentang, dalam
  * mode ujian tiga fase. Paw tanpa soal tulis mendapat satu soal baca lagi. `attempt` memilih set soal.
  */
 export function homeCheckExam(pawIds: readonly string[], attempt: number): ExamSection[] {

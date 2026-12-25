@@ -1,6 +1,8 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: `content/stories.json`.
+
 # Naskah Obrolan dan Cerita Kobe
 
-Naskah 8 obrolan kucing (unit pertama tiap tahap) dan 8 cerita bergambar (unit kedua tiap tahap) untuk Kobe, sesuai ritme `docs/PRD_Tegami_atum.md` Bagian 5.3 dan `docs/Kurikulum_Kota4_atum.md` Bagian 6. Ditulis 14 November 2026 (B12a dan B12b), **menunggu persetujuan pemilik**. Sumber datanya:
+Naskah 8 obrolan kucing (unit pertama tiap tahap) dan 8 cerita bergambar (unit kedua tiap tahap) untuk Kobe, sesuai ritme `docs/arsip/PRD_Tegami_atum.md` Bagian 5.3 dan `docs/arsip/Kurikulum_Kota4_atum.md` Bagian 6. Ditulis 14 November 2026 (B12a dan B12b), **menunggu persetujuan pemilik**. Sumber datanya:
 
 - obrolan: `tools/content-generator/kota4/chats4.py`
 - cerita: `tools/content-generator/tegami/cerita_kobe.py`

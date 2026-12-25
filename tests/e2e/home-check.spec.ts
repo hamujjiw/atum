@@ -4,7 +4,7 @@ import type { ExamQuestion } from '../../src/domain/examMode.ts'
 import { homePawState, homeVerdicts, HOME_RETRY_MS } from '../../src/domain/homeCheck.ts'
 import { emptyProgress } from '../../src/domain/progressModel.ts'
 
-// Belajar di rumah (docs/Rancangan_Belajar_di_Rumah_atum.md): tes singkat per Paw, lolos kalau salah paling banyak
+// Belajar di rumah (docs/arsip/Rancangan_Belajar_di_Rumah_atum.md): tes singkat per Paw, lolos kalau salah paling banyak
 // satu; yang lolos tercatat selesai, yang belum baru bisa dites lagi besok.
 
 const question = (paw: number): ExamQuestion => ({

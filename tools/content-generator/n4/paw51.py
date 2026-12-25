@@ -1,6 +1,6 @@
 """Paw 51 (Kota 3 Okayama · Tahap 8 · Rendah Hati dan Pamitan): Bahasa Rendah Hati (Kenjougo — 申します / 参ります / お〜します / 〜ていただけませんか).
 
-Mengikuti blueprint `docs/Pemetaan_Okayama_N4_atum.md` (paw-51 ← k2-u15):
+Mengikuti blueprint `docs/arsip/Pemetaan_Okayama_N4_atum.md` (paw-51 ← k2-u15):
 - 3 pola tata bahasa: `kenjougo-tokushu`, `o-shimasu`, `te-itadakemasenka`.
 - 6 kanji N4 baru: 申 (申します), 参 (参ります), 届 (届ける), 送 (送る), 助 (助ける), 礼 (お礼).
 - 26 kosakata kunci blueprint (24 kata baru + 2 kata sebelumnya yang dirujuk silang:

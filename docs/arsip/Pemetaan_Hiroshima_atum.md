@@ -1,6 +1,8 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: isi kota di `content/` dan spesifikasi `tools/content-generator/kota2h/`.
+
 # Pemetaan Hiroshima baru atum
 
-Rancangan Hiroshima yang dirancang ulang dari nol seperti Fukuoka (langkah R2), bukan merapikan `mnn1/t2.py` sampai `t8.py`. Acuan: `docs/Pedoman_Kurikulum_atum.md` (G1 sampai G23, daftar periksa bagian 11), `docs/Restrukturisasi_Kurikulum_atum.md` 2.0 sampai 2.5 dan 3.1. Status: **rancangan disetujui pemilik; tahap 2 (spesifikasi `kota2h/`) selesai, hasilnya di bagian 11.** Obrolan, cerita, surat, dan suara Hiroshima baru menyusul di tahap 3. Angka kata per unit adalah rencana (selisih kira-kira 2); daftar pastinya ditulis di spesifikasi tahap 2.
+Rancangan Hiroshima yang dirancang ulang dari nol seperti Fukuoka (langkah R2), bukan merapikan `mnn1/t2.py` sampai `t8.py`. Acuan: `docs/Pedoman_Kurikulum_atum.md` (G1 sampai G23, daftar periksa bagian 11), `docs/arsip/Restrukturisasi_Kurikulum_atum.md` 2.0 sampai 2.5 dan 3.1. Status: **rancangan disetujui pemilik; tahap 2 (spesifikasi `kota2h/`) selesai, hasilnya di bagian 11.** Obrolan, cerita, surat, dan suara Hiroshima baru menyusul di tahap 3. Angka kata per unit adalah rencana (selisih kira-kira 2); daftar pastinya ditulis di spesifikasi tahap 2.
 
 Dirancang mundur (G2): can-do kota, tes tiket, can-do per unit, baru butir.
 

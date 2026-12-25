@@ -59,12 +59,12 @@ sebagai pengecualian bernama di `scripts/city-blueprint-exceptions.json`, satu e
   di `HIDDEN_CITIES`** (`src/domain/city.ts`). Begitu kota dikeluarkan dari daftar itu untuk dirilis, pengecualian ini
   tidak berlaku lagi dan semua metrik diperiksa penuh. Dipakai Kobe (`kobe-sedang-dibangun`, 2 Desember 2026) sampai Kobe
   dirilis 6 Desember 2026; entrinya sudah dihapus. Dipakai lagi oleh Osaka (`osaka-sedang-dibangun`), Kyoto (`kyoto-sedang-dibangun`), dan Nagoya (`nagoya-sedang-dibangun`, disetujui pemilik 8 Desember 2026) sampai N3 dirilis; ketiga entrinya dihapus di PR rilis N3. Supaya Kobe dan kota N3 tetap di patokan, `build.py` memangkas drill
-  generator tiap Paw Kobe, Osaka, Kyoto, dan Nagoya ke rentang pengecualian kotanya dan ke batas atas L06/L07 jari 1–3 Paw 1–36
+  generator tiap Paw Kobe, Osaka, Kyoto, dan Nagoya ke rentang pengecualian kotanya dan ke batas atas L06/L07 jari 1–3 kota N5
   (`trim_to_ranges` dan `build_share` di `sessions.py`, seperti Okayama), tanpa melebarkan pengecualian.
 - **Seragam 24 Paw per kota (N5, N4, dan N3) & batas maks 4 sesi per jari** (disetujui pemilik 15 Desember 2026):
   Fukuoka (Paw 1 sampai 24) dan Hiroshima (Paw 25 sampai 48) diperluas dari 18 menjadi 24 Paw per kota (masing-masing memecah 6 Paw terberat lewat `tools/content-generator/n5/split_n5_24.py`), sehingga seluruh 7 kota (N5 sampai N3) seragam 24 Paw dan 12 tahap per kota (total 168 Paw: Okayama 49 sampai 72, Kobe 73 sampai 96, Osaka 97 sampai 120, Kyoto 121 sampai 144, Nagoya 145 sampai 168). Seluruh jari Paw di semua kota diseimbangkan agar maksimal **4 sesi per jari** (ditegakkan sebagai error keras di `scripts/check-paw-sessions.mjs` dan `MAX_TOE_SESSIONS = 4` di `sessions.py`), tanpa menghapus kata atau pola dan tanpa rekaman suara Azure baru. Progres pengguna v12 dipetakan non-destruktif ke v13 lewat `src/domain/migrateV13.ts` (`CURRICULUM_VERSION = 13`, `RESET_BEFORE_VERSION = 12`).
-- **Kota N3 berisi 24 Paw** (`docs/Rancangan_N3_atum.md`, disetujui pemilik 8 Desember 2026): tingkat N3 terdiri dari tiga
-  kota masing-masing 24 Paw dan 12 tahap, yaitu Osaka (Paw 85–108), Kyoto (Paw 109–132), dan Nagoya (Paw 133–156), total
+- **Kota N3 berisi 24 Paw** (`docs/arsip/Rancangan_N3_atum.md`, disetujui pemilik 8 Desember 2026): tingkat N3 terdiri dari tiga
+  kota masing-masing 24 Paw dan 12 tahap, yaitu Osaka (Paw 97–120), Kyoto (Paw 121–144), dan Nagoya (Paw 145–168), total
   72 Paw. Sejak rilis N3, ketiganya dikeluarkan dari `HIDDEN_CITIES` (pengecualian `*-sedang-dibangun` tidak lagi aktif).
 - **Pengecualian N3** (disetujui pemilik 11 Desember 2026, rilis N3): untuk Osaka, Kyoto, dan Nagoya,
   `kota-n3-24-paw` (24 Paw, 12 tahap, 13 ujian), `N3-surat-per-tahap` (8 surat), `N3-kanji` (120 kanji per kota, 5 per
@@ -101,5 +101,5 @@ Paw pertama kota baru mengalir dari Paw terakhir kota sebelumnya tanpa lompatan 
 - [ ] Tabel `node scripts/city-metrics.mjs` (semua kota berdampingan) ditempel di deskripsi PR.
 - [ ] `npm run check:content` lolos, termasuk "Cetak biru kota: 0 pelanggaran".
 - [ ] Setiap pengecualian bernama punya alasan, rentang baru, dan persetujuan pemilik.
-- [ ] Daftar periksa unit baru di Pedoman bagian 11 terjawab untuk setiap Paw.
+- [ ] Daftar periksa Paw baru di Pedoman bagian 11 terjawab untuk setiap Paw.
 - [ ] Klip suara yang kurang sudah direkam, tanpa merekam ulang klip lama.

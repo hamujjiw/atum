@@ -2,6 +2,8 @@
 
 Paket gratis Supabase tidak punya backup otomatis. Saat dijalankan manual, workflow `.github/workflows/backup-supabase.yml` mengekspor data tabel `profiles`, `progress`, `srs`, `admins`, `saweria_donations`, `feedback`, `content_reports`, `login_events`, `buku_paw_downloads`, dan `client_errors` (tabel internal sementara `_client_error_rate` tidak ikut), mengenkripsinya, dan menyimpannya sebagai artefak GitHub Actions selama 3 hari.
 
+**Belum ikut dicadangkan** (25 Desember 2026): `entitlements`, `purchases`, `access_settings`, `announcements`, `announcement_receipts`, `announcement_targets`, `poll_answers`, `poll_windows`, `rank_players`, `rank_members`, `rank_weeks`, `event_settings`, dan `support_milestone_*`. Dua yang pertama menyimpan paket dan pembelian pengguna, jadi **workflow harus ditambah sebelum penjualan dibuka**. Tabel baru ditambahkan ke daftar workflow di PR yang sama dengan migrasinya.
+
 ## Menyalakan
 
 1. Di dasbor Supabase buka Connect, pilih **Session pooler**, salin alamatnya (berisi kata sandi database). Di GitHub: Settings > Secrets and variables > Actions > New repository secret, nama `SUPABASE_DB_URL`.

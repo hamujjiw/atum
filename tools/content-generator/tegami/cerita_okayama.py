@@ -1,7 +1,7 @@
 """Naskah 8 cerita bergambar Okayama (unit kedua tiap tahap), data untuk langkah T9.
 
 Hanya data: T9 menyalinnya ke tools/content-generator/kota2/stories2.py lewat story(), panel(), line(), dan ask()
-dari core.py. Tampilan bacanya di docs/Naskah_Cerita_Okayama_atum.md. Periksa dengan:
+dari core.py. Tampilan bacanya di docs/arsip/Naskah_Cerita_Okayama_atum.md. Periksa dengan:
 
     python3 tools/content-generator/tegami/check_cerita.py
 

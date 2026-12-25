@@ -1,10 +1,12 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Keputusan bagian 4 (Surat).
+
 # PRD Tegami: Surat dari Teman Kucing
 
 Status: **siap dieksekusi** (semua keputusan dikunci, Bagian 14), disusun 12 November 2026 dari diskusi dengan pemilik proyek. Pratinjau interaktif yang sudah disetujui arahnya: https://claude.ai/artifact/4wRL3GZXR7g1R5rX7M7XMC
 
 Dokumen ini ditulis untuk sesi Claude Code yang mengerjakan kodenya. Semua aturan di `CLAUDE.md` tetap berlaku (layanan, teks di `src/strings`, token di `tokens.css`, ukuran layar, aksesibilitas, generator konten). Kerjakan per langkah di Bagian 13; setelah tiap langkah: commit, beri ringkasan dan cara mencobanya, lalu tunggu persetujuan.
 
-PRD terpisah untuk kostum, koin, dan kucing tanpa tumbuh ada di `docs/PRD_Kostum_atum.md`. Tegami tidak bergantung padanya.
+PRD terpisah untuk kostum, koin, dan kucing tanpa tumbuh ada di `docs/arsip/PRD_Kostum_atum.md`. Tegami tidak bergantung padanya.
 
 ## 1. Ringkasan
 
@@ -70,7 +72,7 @@ Angka dibaca lewat kueri admin yang sudah ada untuk retensi (tidak perlu layanan
 
 ### 5.2 Daftar surat
 
-Naskah final ke-15 surat sudah ditulis dan diperiksa: **`docs/Naskah_Surat_atum.md`** (tampilan) dengan sumber data **`tools/content-generator/tegami/naskah.py`**. Isinya teks Jepang per paragraf, terjemahan Indonesia dan Inggris, pembagian lembar, kata baru, 3 soal paham, dan balasan (kerangka, contoh utama, dan balasan lain yang diterima).
+Naskah final ke-15 surat sudah ditulis dan diperiksa: **`docs/arsip/Naskah_Surat_atum.md`** (tampilan) dengan sumber data **`tools/content-generator/tegami/naskah.py`**. Isinya teks Jepang per paragraf, terjemahan Indonesia dan Inggris, pembagian lembar, kata baru, 3 soal paham, dan balasan (kerangka, contoh utama, dan balasan lain yang diterima).
 
 | Surat | Setelah ujian | Pengirim |
 | --- | --- | --- |
@@ -410,7 +412,7 @@ Setiap langkah ditutup dengan `typecheck`, `lint`, `format:check`, `check:conten
 
 ## Lampiran A: Naskah surat
 
-Dipindah ke `docs/Naskah_Surat_atum.md`. Catatan dari penulisan naskah:
+Dipindah ke `docs/arsip/Naskah_Surat_atum.md`. Catatan dari penulisan naskah:
 - Contoh `surat-h3` di versi awal PRD memakai 毎日; pemeriksa menemukan 毎日 baru ditulis kanji mulai Hiroshima Unit 11, jadi naskah final memakai まいにち.
 - Terjemahan kalimat bentuk sopan memakai "Saya" dan "Apakah" sesuai aturan 3 di `CLAUDE.md`.
 - Beberapa kata yang terasa wajar ternyata belum diajarkan di Hiroshima (おこのみやき, しんかんせん, らいねん, おきゃくさん) dan diganti.

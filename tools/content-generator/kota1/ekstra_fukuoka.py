@@ -1,6 +1,6 @@
 # Tambahan 4 set narasi Fukuoka (N5, tahap peta Paw 2, 4, 7, 10; Paws 01..24).
 # Format mengikuti n3/obrolan_osaka.py, n3/cerita_osaka.py, dan tegami/naskah_osaka.py.
-# Sesuai docs/PRD_Tegami_atum.md:54-55, Fukuoka belum memiliki surat (EXTRA_LETTERS = []).
+# Sesuai docs/arsip/PRD_Tegami_atum.md:54-55, Fukuoka belum memiliki surat (EXTRA_LETTERS = []).
 
 EXTRA_CHATS = [
     ('paw-03', 'sekolah',

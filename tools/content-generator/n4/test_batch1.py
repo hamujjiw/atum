@@ -4,7 +4,7 @@ Memverifikasi:
 1. Struktur JSON/schema seragam 100% dengan `paw01`–`paw18` (`id`, `prev`, `title`, `words`,
    `carriers`, `patterns`, `steps` dengan 6 langkah + `sessions`).
 2. Jumlah Paw = 6 (`paw-37`..`paw-42`), jumlah pola tata bahasa = 18 (3 per Paw),
-   jumlah kanji unik baru = 36 (6 per Paw, tepat sesuai `docs/Pemetaan_Okayama_N4_atum.md`),
+   jumlah kanji unik baru = 36 (6 per Paw, tepat sesuai `docs/arsip/Pemetaan_Okayama_N4_atum.md`),
    0 bentrok dengan 100 kanji N5 (`n5/kanji.py`), dan 0 duplikat ID internal.
 3. Validasi langsung melalui validator resmi JS repo (`scripts/check-paw-course.mjs` dan
    `scripts/check-paw-sessions.mjs`) pada folder temporer yang otomatis dibersihkan.

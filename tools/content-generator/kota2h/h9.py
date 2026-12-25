@@ -1,6 +1,6 @@
 # Kota 2 (Hiroshima) baru, Tahap 21 "Teman di Hiroshima": Unit h-u17 (ngobrol santai, pengalaman, perubahan) dan
 # h-u18 (pendapat, kabar, janji dengan syarat). Bentuk biasa, pernah, とき, たら, dan ても di sini dipakai Okayama
-# dan Kobe (docs/Pemetaan_Hiroshima_atum.md bagian 6), jadi namanya diteruskan lewat mnn1/t6.py sampai t8.py.
+# dan Kobe (docs/arsip/Pemetaan_Hiroshima_atum.md bagian 6), jadi namanya diteruskan lewat mnn1/t6.py sampai t8.py.
 from core import *
 from h8 import *  # noqa: F401,F403
 

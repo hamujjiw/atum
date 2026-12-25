@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Keputusan bagian 3 (Kotoba N3).
+
 # Rencana Penambahan Kotoba N3 atum
 
 Status: **keputusan pemilik final (20 Desember 2026) — Gelombang 1 (400 kata) sudah digabung, Gelombang 2 (400 kata, total 800 kata) siap review.**

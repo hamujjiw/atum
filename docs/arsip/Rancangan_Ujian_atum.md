@@ -1,3 +1,5 @@
+> **Arsip.** Dokumen ini riwayat dan tidak dipakai lagi sebagai acuan. Yang berlaku sekarang: Keputusan bagian 2 (Ujian).
+
 # Rancangan ujian atum (keputusan pemilik, menunggu persetujuan gambar layar)
 
 Status: **revisi 4**, belum dikerjakan di kode. Arahan dan keputusan pemilik lewat pilot (2 Desember 2026) sudah dimasukkan; tinggal persetujuan gambar layar (bagian 6) sebelum dibangun. Isinya:
@@ -32,7 +34,7 @@ Bagian 2 dinaikkan dari 14 ke 20 soal dan 20 menit (keputusan pemilik 2 Desember
 
 ### 2a. Mode ujian (terpisah dari pola pelajaran)
 
-Keputusan pemilik, 2 Desember 2026. Mode ini satu komponen yang dipakai ulang oleh ujian N5, ujian kota dan tahap, contoh soal, dan Belajar di rumah (`docs/Rancangan_Belajar_di_Rumah_atum.md`), jadi navigasi soal, tandai, jawaban tersimpan, hasil per bagian atau per Paw, dan soal ketik hiragana dirancang sekali.
+Keputusan pemilik, 2 Desember 2026. Mode ini satu komponen yang dipakai ulang oleh ujian N5, ujian kota dan tahap, contoh soal, dan Belajar di rumah (`docs/arsip/Rancangan_Belajar_di_Rumah_atum.md`), jadi navigasi soal, tandai, jawaban tersimpan, hasil per bagian atau per Paw, dan soal ketik hiragana dirancang sekali.
 
 - **Jawaban tersimpan saat dipilih.** Tanpa tombol Periksa, tanpa koreksi, tanpa benar atau salah, tanpa ulang soal. Hasil hanya di akhir.
 - **Satu soal per layar**, pilihan besar, dirancang dari HP 360 px.

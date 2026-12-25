@@ -1,5 +1,5 @@
 # Kota 2 (Hiroshima) baru, Tahap 2 "Hari-hariku": Unit h-u1 (jam) dan h-u2 (rutinitas).
-# Rancangan: docs/Pemetaan_Hiroshima_atum.md, aturan docs/Pedoman_Kurikulum_atum.md. Kota strict seperti Fukuoka:
+# Rancangan: docs/arsip/Pemetaan_Hiroshima_atum.md, aturan docs/Pedoman_Kurikulum_atum.md. Kota strict seperti Fukuoka:
 # spesifikasi memberi kata baru, kartu pola, kalimat, dan soal tugas (R balasan, SC situasi) per sesi.
 # Id butir lama Hiroshima (mnn1/t2.py sampai t8.py di riwayat git) dipakai lagi; kanji mulai di unit ini.
 from core import *
