@@ -9,6 +9,7 @@ import { clampDisplayName } from '@/domain/stateSafety'
 import { countersOf, mergeAccountState, type Counters } from '@/domain/syncMerge'
 import { markAdminCheckSettled, resetAdminCheck } from '../local/adminCheck'
 import { newUser } from '../local/defaults'
+import { localeService } from '../local/localeService'
 import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
 import { accessStore } from '../accessStore'
@@ -331,6 +332,16 @@ function rowsOf(uid: string, state: AppState, unknownCloset?: UnknownCloset) {
       words: json(srs.words ?? {}),
       kanji: json(srs.kanji ?? {}),
     },
+  }
+}
+
+/** Bahasa perangkat dicatat di akun yang belum punya, supaya perangkat berikutnya langsung memakainya. */
+function withLocale(state: AppState): AppState {
+  const chosen = localeService.chosen()
+  if (!state.user || state.user.settings.locale || !chosen) return state
+  return {
+    ...state,
+    user: { ...state.user, settings: { ...state.user.settings, locale: chosen } },
   }
 }
 
@@ -896,8 +907,9 @@ export function createSync(supabase: SupabaseClient) {
           if (kanaPassed(kana)) next = completeKanaPreparation(next, Date.now())
         }
       }
+      if (!own) localeService.follow(theirs.user?.settings.locale)
       // Downloaded achievements are history, not milestones just earned on this device.
-      apply(next)
+      apply(withLocale(next))
     } else {
       // Data demo tidak pernah dikirim ke akun: akun kosong mulai dari awal.
       const mine = demo
@@ -914,7 +926,7 @@ export function createSync(supabase: SupabaseClient) {
           displayName: user.displayName ?? info.name,
         },
       })
-      apply(next)
+      apply(withLocale(next))
     }
     next = store.getState()
     connectedUid = uid
