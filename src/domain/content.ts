@@ -75,6 +75,10 @@ export interface ChoiceQuestionL02 extends QuestionBase {
   type: 'L02'
   audioText: string
   audioParts?: { text: string; label: string }[]
+  /** Arti kalimatnya, untuk bentuk baca soal yang pilihannya kalimat Jepang. */
+  meaning?: string
+  /** Yang ditanyakan hanya kalimat pertama dialognya. */
+  firstLine?: boolean
   choices: string[]
   answer: string
 }

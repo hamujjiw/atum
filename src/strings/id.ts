@@ -456,6 +456,8 @@ export const t = {
     L07Kana: 'Ubah ke hiragana',
     L07StartsWith: 'Diawali',
     L07Polite: 'Tulis bentuk sopannya',
+    cannotListen: 'Lagi nggak bisa dengar',
+    canListen: 'Sudah bisa dengar',
     L07Kata: 'Ubah ke katakana',
     L07Listen: 'Dengar, lalu ketik',
     L09: 'Isi bagian yang kosong',

@@ -5,6 +5,7 @@
 
 Setelah itu jalankan `npm run format` dan `npm run check:content`.
 """
+import glob
 import importlib
 import json
 import os
@@ -364,6 +365,49 @@ def rendered():
     return units, focus, exams, checkpoints, chats, stories
 
 
+def listen_meanings(root):
+    """Soal dengar berpilihan kalimat Jepang yang artinya tidak ditemukan aplikasi di Paw-nya sendiri (sentenceMeaning
+    di pawQuestions.ts, tidak dipakai Paw 1 dan 2): artinya ditulis di soalnya, supaya mode tanpa suara
+    (src/domain/quietMode.ts) bisa mengubahnya jadi soal baca."""
+    def meanings(paw):
+        for step in paw['steps']:
+            for card in step['cards']:
+                yield from ((line['jp'], line['meaning']) for line in card.get('examples', []) if 'jp' in line)
+            for entry in step['exercises']:
+                if entry['kind'] in ('read', 'listen'):
+                    yield from ((line['jp'], line['meaning']) for line in entry['lines'] if 'jp' in line)
+                if entry['kind'] != 'drill':
+                    continue
+                answer = (entry.get('choices') or [None])[entry.get('answer') or 0]
+                if entry.get('jp') and isinstance(answer, dict):
+                    yield entry['jp'], answer
+                if entry.get('meaning'):
+                    said = entry.get('jp') or ''.join(entry.get('tokens') or [])
+                    yield said or f"{entry.get('before', '')}{answer}{entry.get('after', '')}", entry['meaning']
+
+    def plain(text):
+        return re.sub('[。？?]', '', text)
+
+    known = {}
+    paws = [json.load(open(path, encoding='utf-8')) for path in sorted(glob.glob(f'{root}/paw-[0-9]*.json'))]
+    for paw in paws:
+        for jp, meaning in meanings(paw):
+            known.setdefault(plain(jp), meaning)
+    for paw in paws:
+        own = set() if paw['id'] in ('paw-01', 'paw-02') else {plain(jp) for jp, _ in meanings(paw)}
+        changed = False
+        for step in paw['steps']:
+            for entry in step['exercises']:
+                if entry.get('type') != 'L02' or not isinstance(entry['choices'][0], str):
+                    continue
+                jp = plain(entry['jp'])
+                if jp not in own and jp in known:
+                    entry['meaning'] = known[jp]
+                    changed = True
+        if changed:
+            dump(f"{root}/{paw['id']}.json", paw)
+
+
 def write(root):
     raw_n5 = [PAW01, PAW02, PAW03, PAW04, PAW05, PAW06, PAW07, PAW08, PAW09, PAW10, PAW11, PAW12, PAW13, PAW14,
               PAW15, PAW16, PAW17, PAW18, PAW19, PAW20, PAW21, PAW22, PAW23, PAW24, PAW25, PAW26, PAW27, PAW28,
@@ -493,6 +537,7 @@ def write(root):
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in sendai_paws:
         dump(f"{root}/{paw['id']}.json", kartu_pola.apply_paw(paw))
+    listen_meanings(root)
     # Indeks ringkas untuk peta dan kata; isi soal lengkap tiap Paw dimuat aplikasi saat dibuka.
     write_paw_index(root)
     write_pattern_uses(root)
