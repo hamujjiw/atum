@@ -378,6 +378,28 @@ function emitBuildInfo(mode: string): Plugin {
 }
 
 /**
+ * Alamat dan kunci publik Supabase untuk Worker, yang memeriksa hak unduh PDF buku (pdfGuard.mjs). Isinya sama dengan
+ * yang sudah ada di berkas aplikasi, jadi bukan rahasia.
+ */
+function accountServerInfo(mode: string): Plugin {
+  return {
+    name: 'atum-account-server',
+    apply: 'build',
+    generateBundle() {
+      const env = loadEnv(mode, process.cwd(), 'VITE_SUPABASE')
+      const url = env.VITE_SUPABASE_URL
+      const key = env.VITE_SUPABASE_PUBLISHABLE_KEY
+      if (url && key)
+        this.emitFile({
+          type: 'asset',
+          fileName: 'akses.json',
+          source: `${JSON.stringify({ url: url.replace(/\/+$/, ''), key })}\n`,
+        })
+    },
+  }
+}
+
+/**
  * Sisipkan daftar aset masuk (JS/CSS entry, NormalApp, App, dan font .woff2 terkait) ke dist/sw.js
  * agar muat ulang luring pada kunjungan pertama tidak macet di layar pembuka statis (.boot).
  */
@@ -660,7 +682,9 @@ export default defineConfig(({ mode }) => {
       storyTitles(),
       voiceIndexSplit(mode),
       emitBuildInfo(mode),
-      ...(mode === 'artifact' || isMobile ? [] : [chunkGraph(), swPrecache(), publicPages()]),
+      ...(mode === 'artifact' || isMobile
+        ? []
+        : [chunkGraph(), swPrecache(), publicPages(), accountServerInfo(mode)]),
       ...(isMobile ? [mobileBundle(mode)] : []),
     ],
     define: {
