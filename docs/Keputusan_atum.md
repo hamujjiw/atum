@@ -396,6 +396,8 @@ Tata letak soal (hasil kanvas Eksplorasi UI atum): judul soal (`--type-question`
 
 **Huruf dobel di keyboard HP (25 Desember 2026, laporan pengguna "ddesu"):** sebagian keyboard HP mengirim ulang kata yang sedang diketik alih-alih mengganti yang sudah masuk. `readTyping` di `src/hooks/useKanaInput.ts` membuang ulangannya, dan kursor tetap di ujung ketikan walau di tengah kalimat. Berlaku untuk semua kolom ketik Jepang. Tes `romaji-typing.spec.ts` meniru sembilan cara kerja keyboard; cara baru yang ditemukan ditambahkan ke daftar itu.
 
+**Ejaan romaji yang lazim diterima (25 Desember 2026, keputusan pemilik):** "empitsu", "shimbun", "matcha", "shya", dan petik melengkung iPhone (kin’youbi) langsung diubah `toKana`. Ejaan yang artinya baru jelas dari jawabannya ("kinyoubi" untuk きんようび, "tsuzukeru" untuk つづける, "paatii" untuk パーティー) dikembalikan `restoreSpelling` di `src/domain/romaji.ts` saat diperiksa, hanya kalau hasilnya memang jawaban yang diterima, lalu ditampilkan dengan ejaan kananya yang benar. Berlaku di pelajaran, Ulangan, tes, ujian, Ngobrol, dan surat.
+
 ### Kartu pola
 
 Kartu **Pola baru** menampilkan pola besar di tengah, satu arti ringkas dari butir pola bila tersedia, serta satu contoh Jepang dengan suara dan terjemahan kecil. Tanpa panel, garis pemisah, paragraf penjelasan terbuka, atau bacaan yang bertumpuk. Ketuk pola untuk membuka penjelasan lengkap; ketuk kalimat untuk membuka romaji atau kana sesuai pengaturan dan arti kata. Sasaran ketuk minimal 44 × 44 px. Semua contoh tetap disajikan satu per langkah lewat Lanjut, dengan penghitung ringkas; bacaan dan lembar detail kembali tertutup pada contoh berikutnya. Kartu huruf dan latihan biasa tetap memakai bantuan baca semula.
