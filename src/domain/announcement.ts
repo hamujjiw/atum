@@ -39,7 +39,7 @@ export const NEWS_INTRO_PATH = '/peringkat?kabar=desember'
 export const NEWS_INTRO_TITLE = { id: 'Ada yang baru di Atum', en: 'What’s new in Atum' }
 
 /**
- * Polling dengan tujuan ini menampilkan polling tanggal mulai paket empat halaman. Tanggalnya diambil dari pilihan
+ * Polling dengan tujuan ini menampilkan polling tanggal mulai paket lima halaman. Tanggalnya diambil dari pilihan
  * pollingnya, jadi versi aplikasi lama tetap bisa menjawab tanggalnya lewat popup polling biasa.
  */
 export const DATE_POLL_PATH = '/beli?polling=mulai'
