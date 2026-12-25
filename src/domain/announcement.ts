@@ -38,6 +38,18 @@ export const NEWS_INTRO_PATH = '/peringkat?kabar=desember'
 /** Judul di Riwayat dan di versi aplikasi lama. */
 export const NEWS_INTRO_TITLE = { id: 'Ada yang baru di Atum', en: 'What’s new in Atum' }
 
+/**
+ * Polling dengan tujuan ini menampilkan polling tanggal mulai paket lima halaman. Tanggalnya diambil dari pilihan
+ * pollingnya, jadi versi aplikasi lama tetap bisa menjawab tanggalnya lewat popup polling biasa.
+ */
+export const DATE_POLL_PATH = '/beli?polling=mulai'
+
+/** Judul di Riwayat dan di versi aplikasi lama. */
+export const DATE_POLL_TITLE = { id: 'Enaknya paket mulai kapan?', en: 'When should plans start?' }
+
+/** Pilihan paket di polling tanggal, sesuai urutan jawaban yang disimpan. */
+export const DATE_POLL_PLANS = ['Maneki', 'Atum Pass', 'Gratis dulu'] as const
+
 /** Awalan isian bebas dari popup paket di tabel saran, supaya bisa dipisahkan di Dashboard admin. */
 export const PLAN_NOTE_PREFIX = '[Paket] '
 

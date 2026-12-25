@@ -94,6 +94,44 @@ const NOTICES = [
   notice('terima-kasih'),
 ]
 
+const DATE_NOTICE = notice('polling', {
+  title: both('Enaknya paket mulai kapan?', 'When should plans start?'),
+  cta: { label: both('Selesai', 'Done'), path: '/beli?polling=mulai' },
+  options: [both('30 Desember', 'December 30'), both('1 Januari', 'January 1')],
+})
+const DATE_POLL = {
+  id: {
+    titles: [
+      'Atum bakal punya paket berbayar',
+      'Dapetnya apa aja?',
+      'Kamu bakal pilih yang mana?',
+      'Enaknya mulai kapan?',
+      'Ada kritik atau saran buat Atum?',
+    ],
+    note: 'Tulis di sini (opsional)',
+    next: 'Lanjut',
+    back: 'Kembali',
+    done: 'Selesai',
+    date: /1 Januari/,
+    voted: '1.338 orang udah milih',
+  },
+  en: {
+    titles: [
+      'Paid plans are coming to Atum',
+      'What do you get?',
+      'Which one would you pick?',
+      'When should we start?',
+      'Any feedback for Atum?',
+    ],
+    note: 'Write it here (optional)',
+    next: 'Next',
+    back: 'Back',
+    done: 'Done',
+    date: /January 1/,
+    voted: '1,338 people have voted',
+  },
+}
+
 async function signedIn(page: Page, lang: 'id' | 'en' = 'id') {
   await page.setViewportSize({ width: 375, height: 660 })
   const server = await fakeSupabase(page, [{ ...RINA }])
@@ -330,6 +368,128 @@ test.describe('popup pengumuman', () => {
         .poll(() => server.announcementsDone)
         .toEqual([{ p_id: 'umum-info', p_cta: true, p_answer: null }])
     })
+
+  for (const lang of ['id', 'en'] as const)
+    test(`polling tanggal: lima halaman muat, hasil tanggal tampil, dua jawaban dan sarannya tercatat (${lang})`, async ({
+      page,
+    }, testInfo) => {
+      const server = await signedIn(page, lang)
+      const p = DATE_POLL[lang]
+      server.announce(DATE_NOTICE)
+      server.setVotes({ '0': 97, '1': 1240 })
+      await page.goto('/belajar')
+      await expect(popup(page).getByRole('heading', { name: p.titles[0] })).toBeVisible()
+      await page.keyboard.press('Escape')
+      await page.keyboard.press('Escape')
+      await page.mouse.click(5, 5)
+      for (const size of [
+        { width: 360, height: 640 },
+        { width: 375, height: 660 },
+      ]) {
+        await page.setViewportSize(size)
+        for (const [index, title] of p.titles.entries()) {
+          await expect(popup(page).getByRole('heading', { name: title })).toBeVisible()
+          const shot = async (name: string) => {
+            const fits = await popup(page).evaluate(
+              (node) =>
+                node.scrollHeight <= node.clientHeight + 1 &&
+                node.getBoundingClientRect().height <= innerHeight,
+            )
+            expect(fits, `${name} ${size.width}`).toBe(true)
+            await expectNoHorizontalScroll(page)
+            await page.waitForTimeout(300)
+            await page.screenshot({
+              path: testInfo.outputPath(`tanggal-${size.width}-${name}-${lang}.png`),
+            })
+          }
+          await shot(String(index + 1))
+          if (index === 3) {
+            if (size.width === 360)
+              await expect(popup(page).getByRole('button', { name: p.next })).toBeDisabled()
+            await popup(page).getByRole('radio', { name: p.date }).click()
+            await expect(popup(page).getByRole('status')).toHaveText(p.voted)
+            await shot('4-hasil')
+          }
+          if (index === 2) {
+            if (size.width === 360)
+              await expect(popup(page).getByRole('button', { name: p.next })).toBeDisabled()
+            await expect(popup(page).getByRole('radio', { name: /Maneki/ })).toContainText(
+              /(Cuma|Only) \d+ slot/,
+            )
+            await popup(page).getByRole('radio', { name: 'Atum Pass' }).click()
+            await expect(popup(page)).not.toContainText('97')
+          }
+          if (index === 4) {
+            await popup(page)
+              .getByRole('textbox', { name: p.note })
+              .fill('  Tambah latihan bicara, sama contoh kalimat yang lebih santai ya. Makasih!  ')
+            await shot('5-isi')
+          }
+          if (index < p.titles.length - 1)
+            await popup(page).getByRole('button', { name: p.next }).click()
+        }
+        if (size.width === 360)
+          for (let step = 0; step < p.titles.length - 1; step++)
+            await popup(page).getByRole('button', { name: p.back }).click()
+      }
+      await popup(page).getByRole('button', { name: p.done }).click()
+      await expect(popup(page)).toHaveCount(0)
+      await expect
+        .poll(() => server.announcementsDone)
+        .toEqual([{ p_id: 'umum-polling', p_cta: true, p_answer: 1, p_plan: 1 }])
+      await expect
+        .poll(() => server.feedbacks.map((row) => row.note))
+        .toEqual([
+          '[Paket] Tambah latihan bicara, sama contoh kalimat yang lebih santai ya. Makasih!',
+        ])
+    })
+
+  test('polling tanggal: jumlah suara bergerak sendiri selama popupnya terbuka', async ({
+    page,
+  }) => {
+    await page.clock.install()
+    const server = await signedIn(page)
+    server.announce(DATE_NOTICE)
+    server.setVotes({ '0': 97, '1': 1240 })
+    await page.goto('/belajar')
+    await expect(popup(page)).toBeVisible({ timeout: 15_000 })
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('radio', { name: 'Atum Pass' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    const picked = popup(page).getByRole('radio', { name: /1 Januari/ })
+    await picked.click()
+    await expect(picked).toContainText('1.241')
+    server.setVotes({ '0': 98, '1': 1250 })
+    await page.clock.fastForward(11_000)
+    await expect(picked).toContainText('1.251')
+    await expect(picked).toBeChecked()
+    // Gagal sekali: angka terakhir tetap tampil.
+    server.setVotes(null)
+    await page.clock.fastForward(11_000)
+    await expect(picked).toContainText('1.251')
+  })
+
+  test('polling tanggal tetap bisa dijawab saat jumlah suaranya gagal dimuat', async ({ page }) => {
+    const server = await signedIn(page)
+    server.announce(DATE_NOTICE)
+    await page.goto('/belajar')
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('radio', { name: 'Gratis dulu' }).click()
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page)
+      .getByRole('radio', { name: /1 Januari/ })
+      .click()
+    await expect(popup(page).getByRole('status')).toHaveText('Bantu kami pilih tanggalnya, ya.')
+    await popup(page).getByRole('button', { name: 'Lanjut' }).click()
+    await popup(page).getByRole('button', { name: 'Selesai' }).click()
+    await expect
+      .poll(() => server.announcementsDone)
+      .toEqual([{ p_id: 'umum-polling', p_cta: true, p_answer: 1, p_plan: 2 }])
+    // Isian dibiarkan kosong: tidak ada saran kosong yang terkirim.
+    expect(server.feedbacks).toEqual([])
+  })
 })
 
 test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu mematikannya', async ({
@@ -393,6 +553,23 @@ test('dashboard: membuat pengumuman dengan pratinjau langsung dua bahasa lalu me
   await preview.screenshot({ path: testInfo.outputPath('dashboard-kabar-hp.png') })
   await page.setViewportSize({ width: 1280, height: 900 })
 
+  // Polling tanggal: teksnya sudah jadi, hanya tanggalnya yang diisi.
+  await page.getByRole('combobox', { name: 'Popup' }).selectOption('tanggal')
+  await expect(page.getByLabel('Untuk siapa')).toHaveValue('semua')
+  await expect(page.getByLabel('Judul Indonesia')).toHaveCount(0)
+  await expect(publish).toBeDisabled()
+  await page.getByLabel('Pilihan 1 Indonesia').fill('30 Desember')
+  await page.getByLabel('Pilihan 1 Inggris').fill('December 30')
+  await page.getByLabel('Pilihan 2 Indonesia').fill('1 Januari')
+  await page.getByLabel('Pilihan 2 Inggris').fill('January 1')
+  await expect(publish).toBeEnabled()
+  await preview.getByRole('button', { name: 'Lanjut' }).click()
+  await preview.getByRole('button', { name: 'Lanjut' }).click()
+  await preview.getByRole('radio', { name: 'Atum Pass' }).click()
+  await preview.getByRole('button', { name: 'Lanjut' }).click()
+  await expect(preview.getByRole('radio', { name: '1 Januari' })).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('dashboard-tanggal.png'), fullPage: true })
+
   await page.getByRole('combobox', { name: 'Popup' }).selectOption('sendiri')
   await page.getByLabel('Untuk siapa').selectOption('semua')
   await page.getByLabel('Judul Indonesia').fill('Event Oshogatsu mulai')
@@ -432,6 +609,9 @@ test('dashboard: Pengumuman live menampilkan kartu hasil, isian bebas, dan tombo
   await expect(card('Isian bebas')).toContainText('2')
   await expect(card('Tayang sampai')).toContainText('6 hari lagi')
   await expect(plan.getByText('Semoga ada paket pelajar.')).toBeVisible()
+  const dates = page.getByRole('region', { name: 'Enaknya paket mulai kapan?' })
+  await expect(dates.getByRole('region', { name: 'Paket yang dipilih' })).toContainText('Maneki')
+  await expect(dates.getByRole('region', { name: 'Jawaban' })).toContainText('1 Januari')
   await page.screenshot({ path: testInfo.outputPath('live.png'), fullPage: true })
   await page.getByRole('radio', { name: 'Gelap' }).click()
   await page.screenshot({ path: testInfo.outputPath('live-gelap.png'), fullPage: true })

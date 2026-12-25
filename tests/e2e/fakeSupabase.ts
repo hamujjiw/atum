@@ -118,6 +118,7 @@ export async function fakeSupabase(
   /** Pengumuman admin yang sedang tayang, dan catatan popup yang sudah ditutup. */
   let announcement: Row | null = null
   const announcementsDone: Row[] = []
+  let votes: Row | null = null
   /** Hak akses paket di jawaban `sync_pull`; undefined berarti migrasinya belum dijalankan. */
   let access: Row | undefined
   /** Tombol darurat event; undefined berarti migrasinya belum dijalankan. */
@@ -288,6 +289,10 @@ export async function fakeSupabase(
       announcementsDone.push(request.postDataJSON() as Row)
       return route.fulfill({ status: 204, headers: CORS })
     }
+    if (path === '/rest/v1/rpc/announcement_votes')
+      return votes
+        ? json(route, 200, votes)
+        : json(route, 404, { code: 'PGRST202', message: 'Could not find the function' })
     if (path === '/rest/v1/rpc/access_public') {
       requests.push('rpc/access_public')
       return access
@@ -519,6 +524,10 @@ export async function fakeSupabase(
     payments,
     announce(row: Row | null) {
       announcement = row
+    },
+    /** Jumlah jawaban polling tanggal; tanpa ini server dianggap belum punya fungsinya. */
+    setVotes(row: Row | null) {
+      votes = row
     },
     /** Server belum punya fungsi sinkron: aplikasi harus kembali memakai tabelnya langsung. */
     withoutSyncFunctions() {

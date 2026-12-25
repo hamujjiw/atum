@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Button, Icon } from '@/components/ui'
 import { announcementTexts } from '@/strings/announcement'
+import { NoteField } from './NoteField'
 import { ManekiPrice, PassPrices, PlanPerks } from './PlanCards'
 import { SlideModal, type Slide } from './SlideModal'
 import styles from './PlanIntroModal.module.css'
-
-const NOTE_MAX = 500
 
 /** Pengenalan paket berbayar: terima kasih, yang tetap gratis dan alasannya, Pass, Maneki, lalu penutup dengan masukan dan tombol tertarik. */
 export function PlanIntroModal({
@@ -80,15 +79,7 @@ export function PlanIntroModal({
       content: (
         <>
           <p>{p.closing.body}</p>
-          <textarea
-            className={styles.field}
-            rows={3}
-            maxLength={NOTE_MAX}
-            aria-label={p.note}
-            placeholder={p.note}
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-          />
+          <NoteField label={p.note} value={note} onChange={setNote} />
         </>
       ),
     },

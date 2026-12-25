@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { PLAN_INTRO_TITLE } from '@/domain/announcement'
+import { DATE_POLL_PLANS, PLAN_INTRO_TITLE } from '@/domain/announcement'
 import {
   adminDashboardService,
   type AnnouncementRow,
@@ -22,6 +22,18 @@ interface Share {
   count: number
 }
 
+const withRest = (shares: Share[], seen: number): Share[] => {
+  const answered = shares.reduce((sum, share) => sum + share.count, 0)
+  return [...shares, { label: 'Tidak menjawab', count: Math.max(0, seen - answered) }]
+}
+
+/** Polling tanggal mulai paket: paket yang bakal dipilih. */
+const planShares = (row: AnnouncementRow) =>
+  withRest(
+    DATE_POLL_PLANS.map((label, index) => ({ label, count: row.plans?.[String(index)] ?? 0 })),
+    row.seen,
+  )
+
 /** Pilihan pembaca dari hasil yang tersimpan; sisanya menutup popup tanpa memilih. */
 function sharesOf(row: AnnouncementRow): Share[] {
   if (row.options) {
@@ -29,8 +41,7 @@ function sharesOf(row: AnnouncementRow): Share[] {
       label: option.id,
       count: row.answers[String(index)] ?? 0,
     }))
-    const answered = shares.reduce((sum, share) => sum + share.count, 0)
-    return [...shares, { label: 'Tidak menjawab', count: Math.max(0, row.seen - answered) }]
+    return withRest(shares, row.seen)
   }
   const plan = row.titleId === PLAN_INTRO_TITLE.id
   return [
@@ -73,6 +84,33 @@ function Notes({ notes }: { notes: PlanNote[] }) {
           Tampilkan lagi ({fmtNum(notes.length - shown)})
         </button>
       )}
+    </section>
+  )
+}
+
+/** Pilihan terakhir selalu sisa yang tidak menjawab. */
+function Answers({ title, shares, total }: { title: string; shares: Share[]; total: number }) {
+  return (
+    <section className={form.panel} aria-label={title}>
+      <h2 className={form.heading}>{title}</h2>
+      <ul className={live.shares}>
+        {shares.map((share, index) => (
+          <li key={share.label}>
+            <span className={live.shareLabel}>
+              <span>{share.label}</span>
+              <span>
+                {fmtNum(share.count)} ({fmtRatioPct(share.count, total)})
+              </span>
+            </span>
+            <span className={live.track} aria-hidden="true">
+              <span
+                data-rest={index === shares.length - 1 || undefined}
+                style={{ width: `${total > 0 ? (share.count / total) * 100 : 0}%` }}
+              />
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -157,27 +195,12 @@ function LiveAnnouncement({
         <KpiGrid items={items} />
         {notes && <Notes notes={notes} />}
         {row.options && (
-          <section className={form.panel} aria-label="Jawaban">
-            <h2 className={form.heading}>Jawaban</h2>
-            <ul className={live.shares}>
-              {shares.map((share, index) => (
-                <li key={share.label}>
-                  <span className={live.shareLabel}>
-                    <span>{share.label}</span>
-                    <span>
-                      {fmtNum(share.count)} ({fmtRatioPct(share.count, row.seen)})
-                    </span>
-                  </span>
-                  <span className={live.track} aria-hidden="true">
-                    <span
-                      data-rest={index === shares.length - 1 || undefined}
-                      style={{ width: `${row.seen > 0 ? (share.count / row.seen) * 100 : 0}%` }}
-                    />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <div className={live.answers}>
+            <Answers title="Jawaban" shares={shares} total={row.seen} />
+            {row.plans && (
+              <Answers title="Paket yang dipilih" shares={planShares(row)} total={row.seen} />
+            )}
+          </div>
         )}
       </div>
     </section>
