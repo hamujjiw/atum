@@ -168,7 +168,7 @@ N5 gratis. N4 dan N3 ikut kunci paket.
 
 Pola yang hanya berlabel N2 atau N1 (34 dari 144, kelas F) sudah dikeluarkan dari Latihan soal N3 pada 12 Desember 2026. Di Paw ia masih diajarkan sebagai jembatan ke N2.
 
-**〜たり〜たりする akan ditambahkan** (keputusan pemilik 26 Desember 2026), karena belum diajarkan di Paw mana pun. Usulan tempatnya Paw 41: bentuk た diajarkan di situ dan polanya baru satu, jadi tidak perlu Paw baru atau geser nomor. Dikerjakan sesudah kunci paket, dengan contoh kalimat yang ditunjukkan dulu.
+**〜たり〜たりする akan ditambahkan** (keputusan pemilik 26 Desember 2026), karena belum diajarkan di Paw mana pun. Tempatnya Paw 41: bentuk た diajarkan di situ dan polanya baru satu, jadi tidak perlu Paw baru atau geser nomor. Yang sudah lewat Paw 41 harus tetap mendapat jalan untuk mempelajarinya. Dikerjakan sesudah kunci paket, dengan contoh kalimat yang ditunjukkan dulu.
 
 ### Soal isian dari tabel kurasi
 
