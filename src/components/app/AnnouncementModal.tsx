@@ -1,6 +1,7 @@
 import { Button, Cat, Icon, Modal } from '@/components/ui'
 import type { IconName } from '@/components/ui/Icon'
 import {
+  DATE_POLL_PATH,
   NEWS_INTRO_PATH,
   PLAN_INTRO_PATH,
   type Announcement,
@@ -8,6 +9,7 @@ import {
 } from '@/domain/announcement'
 import { announcementTexts } from '@/strings/announcement'
 import styles from './AnnouncementModal.module.css'
+import { DatePollModal } from './DatePollModal'
 import { NewsIntroModal } from './NewsIntroModal'
 import { PlanIntroModal } from './PlanIntroModal'
 
@@ -29,6 +31,7 @@ export function AnnouncementModal({
   onClose,
   onCta,
   onAnswer,
+  votes = null,
   onNote,
   inline,
 }: {
@@ -37,7 +40,10 @@ export function AnnouncementModal({
   open: boolean
   onClose: () => void
   onCta: () => void
-  onAnswer: (index: number) => void
+  /** `plan` hanya diisi polling tanggal mulai paket. */
+  onAnswer: (index: number, plan?: number) => void
+  /** Jumlah jawaban sejauh ini, untuk polling yang menampilkan hasilnya. */
+  votes?: readonly number[] | null
   /** Masukan bebas dari pengenalan paket; tanpa ini (pratinjau admin) tidak dikirim ke mana pun. */
   onNote?: (note: string) => void
   /** Kartunya saja di tempat, untuk pratinjau langsung di Dashboard admin. */
@@ -65,6 +71,17 @@ export function AnnouncementModal({
         open={open}
         onClose={onClose}
         onOpen={onCta}
+        inline={inline}
+      />
+    )
+  if (cta?.path === DATE_POLL_PATH && options)
+    return (
+      <DatePollModal
+        locale={locale}
+        open={open}
+        dates={options}
+        votes={votes}
+        onDone={onAnswer}
         inline={inline}
       />
     )

@@ -239,6 +239,8 @@ export interface AnnouncementRow {
   seen: number
   taps: number
   answers: Record<string, number>
+  /** Paket yang bakal dipilih; hanya polling tanggal mulai paket. */
+  plans?: Record<string, number> | null
 }
 
 /** Isian bebas dari popup paket, tanpa ID atau email akun. */

@@ -1,6 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { PLAN_INTRO_PATH, PLAN_NOTE_PREFIX, type Announcement } from '@/domain/announcement'
+import {
+  DATE_POLL_PATH,
+  PLAN_INTRO_PATH,
+  PLAN_NOTE_PREFIX,
+  type Announcement,
+} from '@/domain/announcement'
 import { PROMPT_ROUTES, useQuietPrompt } from '@/hooks/useQuietPrompt'
 import { useRewardPresentationActive } from '@/hooks/useRewardPresentation'
 import { useSplashDone } from '@/hooks/useSplashDone'
@@ -25,6 +30,8 @@ export default function AnnouncementPrompt({
   const splashDone = useSplashDone()
   const [open, setOpen] = useState(false)
   const [finished, setFinished] = useState(false)
+  const [votes, setVotes] = useState<number[] | null>(null)
+  const datePoll = announcement.cta?.path === DATE_POLL_PATH
   const quiet = PROMPT_ROUTES.has(pathname) && !rewardActive && splashDone
 
   useQuietPrompt(
@@ -34,9 +41,20 @@ export default function AnnouncementPrompt({
     [key, announcement.id],
   )
 
-  const finish = (cta: boolean, answer: number | null) => {
+  useEffect(() => {
+    if (!open || !datePoll) return
+    let live = true
+    void announcementService
+      .votes(announcement.id, announcement.options?.length ?? 0)
+      .then((counts) => live && setVotes(counts))
+    return () => {
+      live = false
+    }
+  }, [open, datePoll, announcement])
+
+  const finish = (cta: boolean, answer: number | null, plan: number | null = null) => {
     if (finished) return
-    announcementService.done(uid, { id: announcement.id, cta, answer })
+    announcementService.done(uid, { id: announcement.id, cta, answer, plan })
     setFinished(true)
     setOpen(false)
   }
@@ -60,8 +78,9 @@ export default function AnnouncementPrompt({
             if (result !== 'ok') showToast(announcementTexts[announcementLocale].plan.noteFailed)
           })
         }}
-        onAnswer={(index) => {
-          finish(true, index)
+        votes={votes}
+        onAnswer={(index, plan) => {
+          finish(true, index, plan ?? null)
           showToast(announcementTexts[announcementLocale].thanks)
         }}
       />

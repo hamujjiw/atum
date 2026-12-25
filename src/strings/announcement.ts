@@ -38,6 +38,42 @@ const id = {
       list: ['Belajar dan kumpulin XP', 'Mulai lagi dari nol tiap Senin', 'Juara 1 dapat 40 koban'],
     },
   },
+  datePoll: {
+    done: 'Selesai',
+    intro: {
+      title: 'Atum bakal punya paket berbayar',
+      body: 'Ini yang bikin Atum bisa jalan terus dan makin lengkap.',
+      free: 'Kana dan N5 tetap gratis',
+      freeNote: 'Selamanya, tanpa iklan',
+      list: ['N4 dan N3 nanti butuh paket', 'Buat biaya server dan materi baru'],
+    },
+    date: {
+      title: 'Enaknya mulai kapan?',
+      body: 'Bantu kami pilih tanggalnya, ya.',
+      voted: (n: number) => `${n.toLocaleString('id')} orang udah milih`,
+    },
+    compare: {
+      title: 'Dapetnya apa aja?',
+      yes: 'Dapat',
+      no: 'Terkunci',
+      plans: [
+        ['Gratis', 'Rp0', 'selamanya'],
+        ['Pass', 'Rp19.000', '1 bulan'],
+        ['Maneki', 'Rp49.000', 'sekali bayar'],
+      ],
+      rows: ['Kana dan N5', 'N4 dan N3', 'N2 begitu rilis', 'Simulasi JFT', 'Kostum Maneki'],
+      note: 'N5 penuh itu bonus buat akun yang daftar sebelum paket dibuka.',
+    },
+    plan: {
+      title: 'Kamu bakal pilih yang mana?',
+      body: 'Ini cuma polling, belum bayar apa pun.',
+      options: [
+        ['Maneki', 'Rp49.000, sekali bayar'],
+        ['Atum Pass', 'Mulai Rp19.000'],
+        ['Gratis dulu', 'Cuma Kana dan N5'],
+      ],
+    },
+  },
   plan: {
     interested: 'Aku tertarik',
     noted: 'Siap, kamu dikabarin pas Maneki dibuka.',
@@ -120,6 +156,43 @@ const en: AnnouncementStrings = {
         'Study and collect XP',
         'Everyone starts fresh on Monday',
         'First place wins 40 koban',
+      ],
+    },
+  },
+  datePoll: {
+    done: 'Done',
+    intro: {
+      title: 'Paid plans are coming to Atum',
+      body: 'This is what helps Atum keep going and growing.',
+      free: 'Kana and N5 stay free',
+      freeNote: 'Forever, with no ads',
+      list: ['N4 and N3 will need a plan', 'Pays for servers and new lessons'],
+    },
+    date: {
+      title: 'When should we start?',
+      body: 'Help us pick the date.',
+      voted: (n) =>
+        n === 1 ? '1 person has voted' : `${n.toLocaleString('en')} people have voted`,
+    },
+    compare: {
+      title: 'What do you get?',
+      yes: 'Included',
+      no: 'Locked',
+      plans: [
+        ['Free', 'Rp0', 'forever'],
+        ['Pass', 'Rp19,000', '1 month'],
+        ['Maneki', 'Rp49,000', 'pay once'],
+      ],
+      rows: ['Kana and N5', 'N4 and N3', 'N2 on release', 'JFT simulation', 'Maneki costume'],
+      note: 'Full N5 is a bonus for accounts created before plans open.',
+    },
+    plan: {
+      title: 'Which one would you pick?',
+      body: 'Just a poll, you won’t pay anything now.',
+      options: [
+        ['Maneki', 'Rp49,000, pay once'],
+        ['Atum Pass', 'From Rp19,000'],
+        ['Free for now', 'Only Kana and N5'],
       ],
     },
   },
