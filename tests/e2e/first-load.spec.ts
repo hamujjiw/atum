@@ -41,5 +41,5 @@ test('Mulai belajar langsung ke kenalan walau indeks suara belum datang', async 
   })
   await page.goto('/mulai')
   await page.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Halo, ini atum!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Pilih bahasa aplikasi' })).toBeVisible()
 })

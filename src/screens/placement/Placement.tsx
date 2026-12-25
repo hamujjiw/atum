@@ -21,7 +21,7 @@ import { course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import jlpt from '@/styles/Jlpt.module.css'
 import { placementExam } from '../lesson/pawExam'
-import { LevelChoice } from '../onboarding/OnboardingRoute'
+import { LevelChoice } from '../onboarding/LevelChoice'
 import { SkipCelebration } from './SkipCelebration'
 import { Milestone, MilestoneHandoff } from '../lesson/Milestone'
 import styles from './Placement.module.css'
@@ -34,10 +34,8 @@ export function Placement() {
   const rawReturn = location.state?.returnTo
   const returnTo = rawReturn === '/kota' || rawReturn === '/pengaturan' ? rawReturn : undefined
   const shortcutLevel = location.state?.kanaShortcut
-  const shortcutCityId =
-    shortcutLevel === 'N3' ? 'osaka' : shortcutLevel === 'N4' ? 'okayama' : undefined
-  const shortcutIndex = shortcutCityId
-    ? placementCities.findIndex(({ id }) => id === shortcutCityId)
+  const shortcutIndex = shortcutLevel
+    ? placementCities.findIndex(({ level }) => level.endsWith(shortcutLevel))
     : -1
   const levelShortcut = shortcutIndex !== -1
   // Keadaan saat tes dibuka: hasil yang sedang disimpan tidak boleh mengubah layar hasil.

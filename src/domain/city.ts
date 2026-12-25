@@ -38,6 +38,11 @@ export const UPCOMING_LEVELS: readonly UpcomingLevel[] = N2_RELEASED ? [] : ['N2
 export const isUpcomingLevel = (level: string): level is UpcomingLevel =>
   (UPCOMING_LEVELS as readonly string[]).includes(level)
 
+/** Isi yang sudah dibuka, untuk teks yang menyebut jumlah kota, Paw, dan tingkat tertinggi. */
+export const OPEN_CITIES = CITY_IDS.length - HIDDEN_CITIES.length
+export const OPEN_PAWS = OPEN_CITIES * 24
+export const TOP_LEVEL = N2_RELEASED ? 'N2' : 'N3'
+
 export const FIRST_CITY: CityId = 'fukuoka'
 /** Unit pertama Kota 1, untuk pengguna baru yang belum bisa kana. */
 export const FIRST_UNIT = 'f-u1'

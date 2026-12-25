@@ -1,67 +1,29 @@
+/* Kenalan: pita musim di atas, pilihan setinggi tetap di bawahnya, supaya kucing tidak meloncat antarlangkah. */
 .screen {
   display: flex;
   flex-direction: column;
   min-height: calc(100 * var(--dvh));
+  overflow-x: clip;
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  height: 64px;
-  padding: 0 var(--space-4) 0 var(--space-2);
-}
-
-.steps {
-  display: grid;
-  flex: 1;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: 6px;
-}
-
-.steps span {
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--color-locked);
-  transition: background-color var(--duration-base) var(--ease-out);
-}
-
-.steps .stepOn {
-  background: var(--color-primary);
-}
-
-.stepText {
-  color: var(--color-text-muted);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-}
-
-/* Isi berada di tengah ruang yang tersisa supaya tidak menumpuk di atas; kalau penuh, tetap mulai dari atas. */
 .body {
+  --flow-body: 292px;
   display: flex;
-  flex: 1;
+  flex: 1 0 var(--flow-body);
   flex-direction: column;
-  justify-content: safe center;
+  justify-content: center;
   gap: var(--space-3);
-  padding: var(--space-6) var(--space-5);
-}
-
-.title {
-  margin-bottom: var(--space-3);
-  font-size: var(--type-title);
-  font-weight: var(--type-title-weight);
-  line-height: var(--type-title-leading);
-  text-align: center;
+  padding: var(--space-4) var(--space-5) var(--space-2);
 }
 
 .option {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 14px;
-  min-height: 76px;
-  padding: 12px 16px;
+  gap: 12px;
+  min-height: 0;
+  max-height: 88px;
+  padding: 6px 12px;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
@@ -88,8 +50,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-small);
   background: var(--color-primary-soft);
   color: var(--color-primary-ink);
@@ -99,11 +61,10 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
   min-width: 0;
   font-size: var(--type-heading);
   font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-leading);
+  line-height: 1.25;
 }
 
 .optionHead {
@@ -117,7 +78,7 @@
   color: var(--color-text-muted);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
+  line-height: 1.25;
 }
 
 .badge {
@@ -147,266 +108,48 @@
   text-align: center;
 }
 
+.body[data-step='reason'] {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+}
+
+.body[data-step='reason'] .option {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  max-height: none;
+  text-align: center;
+}
+
+.body[data-step='reason'] .optionText {
+  flex: none;
+}
+
 .jlpt {
   composes: matte from '../../styles/Jlpt.module.css';
 
-  align-self: center;
-  justify-self: center;
-  width: fit-content;
-  padding: var(--space-2) var(--space-3);
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   color: var(--color-done-strong);
   font-weight: var(--font-weight-heavy);
 }
 
-.route,
+.body[data-step='level'] {
+  flex-basis: auto;
+}
+
 .levelChoices {
   display: grid;
   gap: var(--space-3);
-  width: min(100%, 360px);
-  margin-inline: auto;
-}
-
-.route {
-  position: relative;
-  gap: 10px;
-  padding-inline-start: 28px;
-  list-style: none;
-}
-
-.route::before {
-  position: absolute;
-  inset-block: 30px;
-  inset-inline-start: 7px;
-  width: 2px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(
-    to bottom,
-    var(--color-primary-border) 0%,
-    var(--color-primary-soft) 78%,
-    var(--color-border-strong) 100%
-  );
-  content: '';
-}
-
-.route li {
-  position: relative;
-}
-
-.route li::before {
-  position: absolute;
-  top: 50%;
-  inset-inline-start: -26px;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--color-background);
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  content: '';
-  translate: 0 -50%;
-}
-
-.route .startStop::before {
-  border-color: var(--color-surface);
-  box-shadow: 0 0 0 4px var(--color-primary-soft);
-}
-
-.route .station {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  min-height: 64px;
-  overflow: hidden;
-  padding: 8px 14px;
-}
-
-.route .kanaStation {
-  border-color: var(--color-primary-border);
-  background: linear-gradient(135deg, var(--color-primary-faint) 0%, var(--color-surface) 58%);
-}
-
-.skylineWrap {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.skylineWrap > span {
-  bottom: 0;
-  height: 48px;
-  opacity: 0.45;
-}
-
-.stationCopy {
-  position: relative;
-  z-index: 1;
-  grid-column: 1 / -1;
-  justify-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  padding: 3px 14px;
-  border-radius: var(--radius-small);
-  background: color-mix(in srgb, var(--color-surface) 84%, transparent);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  text-align: center;
-}
-
-.station > .cityName,
-.station > .stationName {
-  position: relative;
-  z-index: 1;
-  grid-column: 2;
-}
-
-.stationName {
-  font-size: var(--type-heading);
-  font-weight: var(--type-heading-weight);
-  line-height: 1.2;
-}
-
-.stationCities {
-  color: var(--color-text-muted);
-  font-size: var(--type-label);
-  font-weight: var(--font-weight);
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.cityName {
-  font-size: var(--jp-md);
-}
-
-.station .jlpt {
-  justify-self: end;
-}
-
-.route .futureStop::before {
-  border-color: var(--color-border-strong);
-  background: var(--color-background);
-}
-
-.route .futureStation {
-  border-style: dashed;
-  border-color: var(--color-border-strong);
-  background: var(--color-background-2);
-  color: var(--color-text-2);
-  box-shadow: none;
-}
-
-.route .futurePeek {
-  position: absolute;
-  bottom: 0;
-  left: 10px;
-  display: flex;
-  align-items: flex-end;
-  width: 46px;
-  height: 46px;
-  pointer-events: none;
-}
-
-@media (max-height: 680px) {
-  .route {
-    gap: 7px;
-  }
-
-  .route .station {
-    min-height: 54px;
-    padding: 5px 12px;
-  }
-
-  .skylineWrap > span {
-    height: 40px;
-  }
-
-  .route .futurePeek {
-    width: 40px;
-    height: 40px;
-  }
-}
-
-.futurePeek :global(.eyes-look) {
-  transform: translateX(-2.5px);
-}
-
-.futureCenter {
-  position: relative;
-  z-index: 1;
-  grid-column: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.futureLock {
-  flex-shrink: 0;
-  color: var(--color-text-muted);
-}
-
-.futureLabel {
-  color: var(--color-text-2);
-  font-size: var(--type-caption);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-caption-leading);
-}
-
-.futureLevel {
-  position: relative;
-  z-index: 1;
-  grid-column: 3;
-  justify-self: end;
-  padding: 3px 10px;
-  border: 1.5px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text-muted);
-  font-size: var(--type-label);
-  font-weight: var(--font-weight-heavy);
-  line-height: var(--type-label-leading);
-}
-
-.kanaMark {
-  position: relative;
-  z-index: 1;
-  grid-column: 1;
-  justify-self: start;
-  padding: 3px 9px;
-  border-radius: var(--radius-small);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
-  font-size: var(--jp-xs);
-  font-weight: var(--font-weight-strong);
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.kanaPill {
-  position: relative;
-  z-index: 1;
-  grid-column: 3;
-  justify-self: end;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-ink);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-  white-space: nowrap;
 }
 
 .levelOption {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-}
-
-.levelOption > .jlpt {
-  flex-shrink: 0;
 }
 
 .levelCities {
@@ -423,194 +166,117 @@
   line-height: 1;
 }
 
+.cityName {
+  font-size: var(--jp-md);
+}
+
 .foot {
   position: sticky;
   bottom: 0;
-  padding: var(--space-3) var(--space-5) calc(var(--space-4) + env(safe-area-inset-bottom));
+  padding: var(--space-2) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom));
   background: var(--color-background);
 }
 
-.levelFoot > button {
-  width: min(100%, 360px);
-  margin-inline: auto;
+@media (max-width: 1023px) and (max-height: 650px) {
+  .body {
+    --flow-body: 280px;
+  }
 }
 
-/* HP pendek (iPhone mini di Safari): lima pilihan alasan harus muat tanpa gulir. */
-@media (max-height: 760px) {
-  .top {
-    height: 52px;
+/* Empat level (sesudah N2 dibuka) tetap muat bersama kucingnya di HP pendek dan desktop pendek. */
+@media (max-width: 1023px) and (max-height: 759px), (min-width: 1024px) and (max-height: 819px) {
+  .levelChoices {
+    gap: var(--space-2);
   }
 
-  .body {
+  .levelChoices > button {
+    min-height: 56px;
+    padding: 2px var(--space-3);
+  }
+
+  .levelOption {
     gap: var(--space-3);
-    padding-block: var(--space-4);
   }
 
-  .title {
-    margin-bottom: 0;
+  .levelCities {
+    gap: 0;
+  }
+
+  .levelCities .cityName {
+    font-size: var(--jp-sm);
+  }
+
+  .levelCitySeparator {
+    margin-block-end: 0;
+  }
+}
+
+@media (max-width: 1023px) and (min-height: 760px) {
+  .body {
+    --flow-body: 348px;
   }
 
   .option {
-    gap: 12px;
-    min-height: 60px;
-    padding: 6px 12px;
+    max-height: 104px;
   }
 
   .optionIcon {
-    width: 36px;
-    height: 36px;
+    width: 48px;
+    height: 48px;
   }
 
-  .optionText {
-    gap: 0;
-    font-size: var(--type-body);
-    font-weight: var(--type-body-weight);
-    line-height: var(--type-body-leading);
+  .body[data-step='reason'] {
+    grid-auto-rows: minmax(0, 156px);
   }
 
   .foot {
-    padding-block: var(--space-2) calc(var(--space-3) + env(safe-area-inset-bottom));
+    padding-block: var(--space-3) calc(var(--space-4) + env(safe-area-inset-bottom));
   }
 }
 
-/* HP Android 360 x 640 dan iPhone SE: judul dan keterangan pilihan dirapatkan lagi. */
-@media (max-width: 1023px) and (max-height: 680px) {
-  .body {
-    gap: var(--space-2);
-    padding-block: var(--space-2);
-  }
-
-  .route {
-    gap: 8px;
-  }
-
-  .route .station {
-    min-height: 54px;
-    padding: 6px 12px;
-  }
-
-  .skylineWrap > span {
-    height: 40px;
-  }
-
-  .route .futurePeek {
-    left: 8px;
-    width: 42px;
-    height: 42px;
-  }
-
-  .top {
-    height: 44px;
-  }
-
-  .title {
-    font-size: var(--type-heading);
-    font-weight: var(--type-heading-weight);
-    line-height: var(--type-heading-leading);
-  }
-
-  .option {
-    min-height: 52px;
-    padding-block: 4px;
-  }
-
-  .optionText {
-    line-height: 1.25;
-  }
-
-  .detail {
-    line-height: 1.25;
-  }
-}
-
-/* Layar sangat pendek (320 x 568): keterangan pilihan disembunyikan, nama pilihan tetap. */
-@media (max-width: 1023px) and (max-height: 600px) {
-  .detail {
-    display: none;
-  }
-}
-
-/* HP tinggi (390 x 844 ke atas): pilihan diperbesar dan isinya berada di tengah, supaya tidak ada ruang kosong panjang di atas tombol. */
-@media (max-width: 1023px) and (min-height: 820px) {
-  .body {
-    justify-content: center;
-    gap: var(--space-4);
-    padding-bottom: var(--space-8);
-  }
-
-  .option {
-    min-height: 88px;
-  }
-
-  .optionIcon {
-    width: 52px;
-    height: 52px;
-  }
-}
-
+/* Desktop: pita, pilihan, dan tombol satu blok di tengah layar. */
 @media (min-width: 1024px) {
-  .top,
-  .body {
+  .screen {
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--space-6);
+  }
+
+  .screen > * {
     width: 100%;
-    max-width: 680px;
-    margin-inline: auto;
+    max-width: 640px;
   }
 
-  .top {
+  .body {
+    --flow-body: 300px;
+    flex: none;
+    height: var(--flow-body);
+    padding: var(--space-5) 0 var(--space-2);
+  }
+
+  .body[data-step='route'] {
+    --flow-body: 348px;
+  }
+
+  .body[data-step='level'] {
     height: auto;
-    margin-top: auto;
-    padding-top: var(--space-6);
   }
 
-  /* Bar atas, isi, dan tombol utama satu blok di tengah layar; tinggi blok mengikuti langkahnya. */
-  .screen > .body {
-    flex: 0 0 auto;
-    padding-top: var(--space-6);
-  }
-
-  /* Pilihan level tidak punya bar atas, jadi isinya sendiri yang mendorong blok ke tengah. */
-  .screen > .body:first-child {
-    margin-top: auto;
-  }
-
-  .body[data-grid] {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .body[data-grid] .title,
-  .body[data-grid] .hint {
-    grid-column: 1 / -1;
-  }
-
-  .title {
-    font-size: var(--type-title);
-    font-weight: var(--type-title-weight);
-    line-height: var(--type-title-leading);
-  }
-
-  .screen > .foot {
+  .foot {
     position: static;
     display: flex;
-    flex-direction: row-reverse;
-    justify-content: center;
-    gap: var(--space-3);
-    margin-bottom: auto;
-    padding: var(--space-6) var(--space-5) var(--space-8);
-    border-top: 0;
-  }
-
-  .screen > .foot > button {
-    width: min(100%, 360px);
-  }
-
-  .screen > .routeFoot,
-  .screen > .levelFoot {
-    padding-block-start: 0;
-  }
-
-  .screen > .levelFoot {
     flex-direction: column;
     align-items: center;
+    padding: var(--space-5) 0 0;
+  }
+
+  .foot > button {
+    width: min(100%, 360px);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 819px) {
+  .screen {
+    padding-block: var(--space-1);
   }
 }

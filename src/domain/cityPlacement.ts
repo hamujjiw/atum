@@ -8,6 +8,10 @@ import {
   PAW_OKAYAMA_EXAM,
   PAW_OSAKA_EXAM,
   PAWS_PER_STAGE,
+  PAW_SHIZUOKA_EXAM,
+  PAW_YOKOHAMA_EXAM,
+  PAW_TOKYO_EXAM,
+  PAW_SENDAI_EXAM,
   pawsOfCity,
 } from './pawMap'
 
@@ -20,6 +24,10 @@ export const placementCities = [
   { id: 'osaka', name: 'Osaka', exam: PAW_OSAKA_EXAM, level: 'earlyN3' as const },
   { id: 'kyoto', name: 'Kyoto', exam: PAW_KYOTO_EXAM, level: 'midN3' as const },
   { id: 'nagoya', name: 'Nagoya', exam: PAW_NAGOYA_EXAM, level: 'N3' as const },
+  { id: 'shizuoka', name: 'Shizuoka', exam: PAW_SHIZUOKA_EXAM, level: 'earlyN2' as const },
+  { id: 'yokohama', name: 'Yokohama', exam: PAW_YOKOHAMA_EXAM, level: 'midN2' as const },
+  { id: 'tokyo', name: 'Tokyo', exam: PAW_TOKYO_EXAM, level: 'midN2' as const },
+  { id: 'sendai', name: 'Sendai', exam: PAW_SENDAI_EXAM, level: 'N2' as const },
 ].filter((city) => !HIDDEN_CITIES.includes(city.id))
 
 /** Indeks kota penempatan pertama yang belum tuntas seluruh Paw-nya, atau -1 bila semua kota aktif sudah selesai. */
@@ -29,7 +37,7 @@ export function firstOpenPlacementIndex(isPawDone: (pawId: string) => boolean): 
   )
 }
 
-export type PlacementLevel = 'N5' | 'N4' | 'N3'
+export type PlacementLevel = 'N5' | 'N4' | 'N3' | 'N2'
 
 /** Level yang masih bisa dites, masing-masing dengan indeks kota pertamanya yang belum tuntas. */
 export function openPlacementLevels(

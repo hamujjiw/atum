@@ -34,7 +34,7 @@ import { LoginPrompt } from '../login/LoginPrompt'
 import styles from './KanaStage.module.css'
 import { scriptOf } from './script'
 import { Milestone } from '../lesson/Milestone'
-import { KanaLevelChoice } from '../onboarding/OnboardingRoute'
+import { KanaLevelChoice } from '../onboarding/LevelChoice'
 import { KanaMilestoneHandoff } from './KanaMilestoneHandoff'
 
 const learnPath = `${KANA_STAGE_PATH}/belajar`

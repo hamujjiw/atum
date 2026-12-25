@@ -146,7 +146,7 @@ test('pengguna biasa: kota N3 terbuka di semua layar yang dirapikan sejak N3 ril
   await expect(practiceCard.getByRole('radio', { name: 'N4', exact: true })).toBeVisible()
   await expect(practiceCard.getByRole('radio', { name: 'N3', exact: true })).toBeVisible()
 
-  // Rute Onboarding: 5 kartu (Kana, N5, N4, N3, N2 segera hadir) muat tanpa gulir.
+  // Rute Onboarding: 5 label (Kana, N5, N4, N3, N2 segera hadir) muat tanpa gulir.
   await page.goto('/onboarding')
   await page.getByRole('radio', { name: /Budaya/ }).click()
   const next = page.getByRole('button', { name: 'Lanjut', exact: true })
@@ -156,7 +156,7 @@ test('pengguna biasa: kota N3 terbuka di semua layar yang dirapikan sejak N3 ril
   await next.click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveCount(5)
-  await expect(route.getByRole('listitem').filter({ hasText: 'Segera hadir' })).toHaveCount(
+  await expect(route.getByRole('listitem').filter({ hasText: 'segera hadir' })).toHaveCount(
     N2_RELEASED ? 0 : 1,
   )
   await expect(route.getByRole('listitem').filter({ hasText: 'N2' })).toHaveCount(1)

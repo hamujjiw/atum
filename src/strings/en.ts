@@ -1,4 +1,5 @@
 import type { SetId } from '@/domain/costume'
+import { OPEN_CITIES, OPEN_PAWS, TOP_LEVEL } from '@/domain/city'
 import type { BubbleLine, Strings } from './id'
 
 const number = new Intl.NumberFormat('en-US')
@@ -196,8 +197,8 @@ export const t: Strings = {
     /** Pilihan bahasa di Pengaturan, sependek pilihan lainnya. */
     setting: { id: 'Indonesia', en: 'English' },
     question: {
-      id: 'Mau belajar pakai bahasa apa?',
-      en: 'Which language do you want to learn in?',
+      id: 'Pilih bahasa aplikasi',
+      en: 'Choose your app language',
     },
   },
 
@@ -213,40 +214,17 @@ export const t: Strings = {
   },
 
   intro: {
-    skip: 'Skip',
-    back: 'Back',
     next: 'Next',
-    progress: (current: number, total: number) => `Part ${current} of ${total}`,
-    slides: [
-      {
-        title: 'Hi, this is atum!',
-        body: 'Learn Japanese from zero up to JLPT N3.',
-      },
-      {
-        title: 'A little, every day',
-        body: 'Start with characters and everyday words, in short sessions that fit your time.',
-      },
-      {
-        title: 'Follow the paw prints',
-        body: 'Each Paw is one real situation. Sentence patterns build up slowly from N5 to N3.',
-      },
-      {
-        title: 'Someone to keep you company',
-        body: 'Every time you study, your cat gets happier. Don’t forget to give it pets.',
-      },
-    ],
     adopt: (name: string) => `Adopt ${name}`,
-    wordMeaning: 'water',
-    goal: 'できた！',
   },
 
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Follows JLPT N5 to N3',
+    jlpt: (top: string) => `Follows JLPT N5 to ${top}`,
     reasons: {
       budaya: 'Culture and entertainment',
-      kerja: 'Working or interning in Japan',
+      kerja: 'Work or internship',
       studi: 'Studying',
       penasaran: 'Just curious',
     },
@@ -261,19 +239,13 @@ export const t: Strings = {
     kanaTitle: 'Which kana do you know?',
     routeTitle: 'Your learning route',
     routeKana: 'Kana',
-    routeBasics: 'Basics',
-    routeKanaTest: 'Quick test',
-    routeComingSoon: 'Coming soon',
+    routeKanaTest: 'Kana test',
+    routeSoon: (level: string) => `${level} coming soon`,
     levelTitle: 'Where do you want to start?',
     kana: {
       none: 'None yet',
       hiragana: 'Hiragana',
       both: 'Hiragana and katakana',
-    },
-    kanaDetail: {
-      none: 'Start slowly from the basics',
-      hiragana: 'Keep learning, or test out anytime',
-      both: 'Quick test to skip kana right away',
     },
   },
 
@@ -389,6 +361,9 @@ export const t: Strings = {
       earlyN3: 'Early N3 level',
       midN3: 'Mid N3 level',
       N3: 'N3 level',
+      earlyN2: 'Early N2 level',
+      midN2: 'Mid N2 level',
+      N2: 'N2 level',
     },
     dontKnow: "I don't know yet",
     exit: 'Close test',
@@ -2256,7 +2231,7 @@ export const t: Strings = {
     title: 'About atum',
     whatTitle: 'What is atum',
     whatBody: [
-      'atum is a web app for learning Japanese following JLPT N5 to N3 levels, available in Indonesian and English.',
+      `atum is a web app for learning Japanese following JLPT N5 to ${TOP_LEVEL} levels, available in Indonesian and English.`,
       'Learn characters, words, and sentence patterns through short sessions with Atum, Miko, Ace, and Mochi.',
     ],
     howTitle: 'How it works',
@@ -2288,7 +2263,7 @@ export const t: Strings = {
       'Kana and Fukuoka are free forever, with no ads. For now, everything else already released is free too.',
     releaseTitle: 'What’s in this version',
     release: [
-      '168 Paws across 7 cities (JLPT N5 to N3), with reviews and exams.',
+      `${OPEN_PAWS} Paws across ${OPEN_CITIES} cities (JLPT N5 to ${TOP_LEVEL}), with reviews and exams.`,
       'Hiragana, katakana, kanji, and a word collection that follows your study progress.',
       'Paw Books as PDFs with audio, and Kotoba N3 practice.',
       'Cat chats, stories, Tegami letters, and recorded Japanese audio.',

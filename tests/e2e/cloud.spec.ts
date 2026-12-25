@@ -1101,10 +1101,8 @@ test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ 
   const server = await fakeSupabase(page, [BAYU])
   await start(page)
   await button(page, 'Mulai belajar').click()
-  // Sapaan, lalu pilihan bahasa (bahasa Indonesia sudah terpilih).
+  // Pilihan bahasa (bahasa Indonesia sudah terpilih).
   await button(page, 'Lanjut').click()
-  await button(page, 'Lanjut').click()
-  await button(page, 'Lewati').click()
   await page.getByRole('radio', { name: /^Lincah/ }).click()
   await button(page, /^Adopsi /).click()
   await page.goto('/masuk?mode=masuk&dari=%2Fpengaturan')

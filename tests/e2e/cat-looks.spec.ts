@@ -9,8 +9,6 @@ async function openIntroCreator(page: Page) {
   await freshStart(page)
   await button(page, 'Mulai belajar').click()
   await button(page, 'Lanjut').click()
-  await button(page, 'Lanjut').click()
-  await button(page, 'Lewati').click()
   await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
 }
 
@@ -186,17 +184,13 @@ test('pembuat kucing: bulu panjang jatuh ke rig SVG tanpa menindih pil nama dan 
   await expect(cat).toHaveAttribute('data-engine', '2d')
   await expect.poll(tailWidth).toBeLessThan(longTailW - 20)
 
-  // Pilih bulu panjang -> kembali ke rig SVG lama, kontrol interaktif & petunjuk disembunyikan, tidak menindih pil nama.
+  // Pilih bulu panjang -> kembali ke rig SVG lama, kontrol interaktif disembunyikan, tidak menindih pil nama.
   await page
     .getByRole('radiogroup', { name: 'Bulu' })
     .getByRole('radio', { name: 'Panjang' })
     .click()
   await expect(cat).not.toHaveAttribute('data-engine', '2d')
   await expect(page.getByRole('group', { name: 'Kontrol panggung kucing' })).toHaveCount(0)
-  await expect(page.getByText('Geser untuk putar, ketuk untuk elus')).toHaveAttribute(
-    'aria-hidden',
-    'true',
-  )
 
   const svgBox = (await cat.locator('svg').boundingBox())!
   const nameInputBox = (await page.getByLabel('Nama kucingmu').boundingBox())!

@@ -331,8 +331,6 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   await freshStart(page)
   await tap(page, 'Mulai belajar').click()
   await tap(page, 'Lanjut').click()
-  await tap(page, 'Lanjut').click()
-  await tap(page, 'Lewati').click()
   await page.getByRole('button', { name: /^Adopsi / }).click()
   await page.getByRole('radio', { name: /Budaya/ }).click()
   await tap(page, 'Lanjut').click()
@@ -342,13 +340,15 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   await tap(page, 'Lanjut').click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
   await expect(route.getByRole('listitem')).toHaveText([
-    kanaLabel.test('Hiragana dan katakana') ? /Kana.*Tes singkat/ : /Kana.*Dasar/,
-    /JLPT N5.*Fukuoka, Hiroshima/,
-    /JLPT N4.*Okayama, Kobe/,
-    /JLPT N3.*Osaka, Kyoto, Nagoya/,
-    N2_RELEASED ? /JLPT N2.*Shizuoka, Yokohama/ : /Segera hadir.*N2/,
+    kanaLabel.test('Hiragana dan katakana') ? /Tes kana/ : /Kana/,
+    /N5.*Fukuoka, Hiroshima/,
+    /N4.*Okayama, Kobe/,
+    /N3.*Osaka, Kyoto, Nagoya/,
+    N2_RELEASED ? /N2.*Shizuoka, Yokohama, Tokyo, Sendai/ : /N2 segera hadir/,
   ])
-  await expect(page.getByRole('main').locator('p')).toHaveCount(0)
+  await expect(page.getByRole('main').locator('p')).toHaveText([
+    N2_RELEASED ? 'Ikut JLPT N5 sampai N2' : 'Ikut JLPT N5 sampai N3',
+  ])
   await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })
   await tap(page, 'Kembali').click()
   await expect(page.getByRole('radio', { name: kanaLabel })).toBeChecked()

@@ -39,12 +39,8 @@ for (const [width, height] of SIZES) {
     // Rangkaian pembuka sambutan selesai sekitar 5 detik.
     await expectFits(page, 'sambutan', 5500)
     await button(page, 'Mulai belajar').click()
-    await expectFits(page, 'sapaan')
-    await button(page, 'Lanjut').click()
     await expectFits(page, 'pilih bahasa')
     await button(page, 'Lanjut').click()
-    await expectFits(page, 'cerita')
-    await button(page, 'Lewati').click()
     await expectFits(page, 'buat kucing')
     await page.getByRole('tab', { name: 'Bentuk' }).click()
     await expectFits(page, 'buat kucing: bentuk')
