@@ -128,7 +128,8 @@ export function ChoiceExercise({
   intro,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
-  const choices = useMemo(() => shuffle(question.choices), [question])
+  const { choices: options } = question
+  const choices = useMemo(() => shuffle(options), [options])
   const isFill = question.type === 'L09'
   const fillGrid = isFill && choices.every((choice) => [...choice].length <= 7)
   const picture = question.type === 'L04' && question.layout === 'picture'

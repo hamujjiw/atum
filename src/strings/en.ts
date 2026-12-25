@@ -443,6 +443,8 @@ export const t: Strings = {
     L07Kana: 'Turn into hiragana',
     L07StartsWith: 'Starts with',
     L07Polite: 'Write the polite form',
+    cannotListen: 'Can’t listen right now',
+    canListen: 'I can listen now',
     L07Kata: 'Turn into katakana',
     L07Listen: 'Listen, then type',
     L09: 'Fill in the blank',
