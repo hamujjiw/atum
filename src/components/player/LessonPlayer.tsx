@@ -19,7 +19,6 @@ import { dialogLines, isDialog } from '@/domain/dialog'
 import { capitalFirst } from '@/domain/layoutScale'
 import { kanaListeningQuestion, readingWordMeaning } from '@/domain/exerciseDisplay'
 import { readingVersion } from '@/domain/quietMode'
-import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
 import type { KanaScriptMode } from '@/hooks/useKanaInput'
@@ -55,7 +54,10 @@ import { kanaTexts } from '@/services/local/contentService'
 import { randomPraise, t } from '@/strings'
 import { CardDeck } from './CardDeck'
 import { ComboPop } from './ComboPop'
+import { CorrectAnswer, FeedbackLine, ReasonLine } from './CorrectAnswer'
+import { FeedbackAnswer } from './FeedbackAnswer'
 import { FeedbackPanel } from './FeedbackPanel'
+import { questionHint } from './questionHint'
 import { ReportSheet } from './ReportSheet'
 import { MarkerScene } from './MarkerScene'
 import { TeachCard } from './TeachCard'
@@ -581,19 +583,18 @@ export function LessonPlayer({
         : t.feedback.traceRetry
     const wordMeaning = readingWordMeaning(question, items, (text) => kanaTexts.has(text))
     const meaningLine = wordMeaning ? (
-      <span className={styles.fbMeaning} data-feedback-meaning="">
-        {mixedParts(t.feedback.wordMeaning(wordMeaning.word, wordMeaning.meaning)).map(
-          (part, index) => (part.jp ? <Jp key={index}>{part.text}</Jp> : part.text),
-        )}
-      </span>
+      <FeedbackLine text={t.feedback.wordMeaning(wordMeaning.word, wordMeaning.meaning)} />
     ) : undefined
     if (lastCorrect && typedGrade?.detail) return typedGrade.detail
     if (lastCorrect) return meaningLine ?? (combo >= 3 ? t.lesson.combo(combo) : undefined)
     if (typedGrade) return typedGrade.detail
+    const hint = questionHint(question, choice, words)
     // Semua soal pilihan: pilihan tetap tampil dengan jawaban benar hijau dan pilihan salah merah, jadi lembar
-    // salah tetap ringkas tanpa kartu jawaban benar maupun penjelasan koreksi (kecuali arti singkat kata bacaan).
-    if (isChoiceQuestion(question)) return meaningLine
+    // salah tetap ringkas tanpa kartu jawaban benar: paling banyak satu baris arti kata atau alasan polanya.
+    if (isChoiceQuestion(question))
+      return hint?.reason ? <ReasonLine reason={hint.reason} /> : meaningLine
     const answer = question.type === 'L06' ? orderAnswerText(question) : (question.accept[0] ?? '')
+    if (hint) return <CorrectAnswer text={answer} hint={hint} />
     return (
       <>
         {!kanjiQuestion && <span>{t.feedback.correctAnswer}</span>}

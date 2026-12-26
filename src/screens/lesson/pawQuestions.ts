@@ -48,6 +48,7 @@ export function paw01Questions(step: PawStep): Question[] {
         question,
         local,
         question.words.filter((key) => pawWords[key]).map(pawWordId),
+        1,
       )
     if (question.kind === 'write') {
       const prompt = local(question.prompt)
@@ -106,6 +107,7 @@ export function paw02Questions(step: Paw02Step): Question[] {
         question,
         local,
         question.words.filter((key) => paw02Words[key]).map(paw02WordId),
+        2,
       )
     if (question.kind === 'write') {
       const instruction = local(question.prompt)
@@ -205,6 +207,7 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
         question,
         local,
         question.words.filter((key) => coursePawWords[key]).map(coursePawWordId),
+        Number(paw.id.slice('paw-'.length)),
       )
       const meaning = drill.type === 'L02' && sentenceMeaning(paw, drill.audioText)
       return meaning ? { ...drill, meaning: local(meaning) } : drill

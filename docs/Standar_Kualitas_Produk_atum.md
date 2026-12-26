@@ -33,7 +33,8 @@ Berlaku seragam untuk **Paw, Ulangan SRS, Latihan Huruf (Kana dan Kanji), Latiha
    - Begitu pengguna menjawab soal pilihan, seluruh pilihan tetap di posisinya (tidak menghilang atau bergeser): jawaban benar hijau, pilihan salah merah, sisanya redup.
    - Soal isian (L09) memakai Opsi B: kartu arti putih terpisah di atas, kalimat dengan rumpang berlebar tetap, dan kisi pilihan 2×2.
 5. **Popup umpan balik (`FeedbackPanel`) seragam dan ringkas (Penyelarasan G21).**
-   - Semua soal pilihan (termasuk **Latsol JLPT**) memakai `FeedbackPanel` mode `compact` yang seragam dengan Paw: tampil di ruang cadangan bawah tanpa menggeser soal dan tanpa kartu jawaban benar terpisah.
+   - Semua soal pilihan (termasuk **Latsol JLPT**) memakai `FeedbackPanel` mode `compact` yang seragam dengan Paw: tampil di ruang cadangan bawah tanpa menggeser soal dan tanpa kartu jawaban benar terpisah. Di samping kucing boleh ada satu baris: arti kata, atau alasan pola yang dilatih (Keputusan bagian 1, "Petunjuk saat salah jawab").
+   - Soal susun dan ketik Fukuoka menandai bagian jawaban benar yang berbeda dari jawaban pengguna (hijau dan garis bawah), lalu satu baris alasan kalau polanya yang salah.
    - Khusus Latsol JLPT, tautan singkat `Pelajari di Paw X` (dan 1 baris catatan inti bila diperlukan) dibuat ringkas agar tinggi lembar tetap setara Paw dan tidak menutupi pilihan terakhir.
 
 ---

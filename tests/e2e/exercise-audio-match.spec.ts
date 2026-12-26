@@ -441,6 +441,7 @@ test('Sesi Paw: drill L03 punya audio (bukan showAudio: false) dan patuh bare/NO
     },
     (text) => text.id,
     ['vocab:watashi', 'vocab:gakusei'],
+    1,
   )
   expect(pawL03.type).toBe('L03')
   if (pawL03.type !== 'L03') throw new Error('expected L03')

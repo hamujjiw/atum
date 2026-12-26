@@ -82,7 +82,7 @@ test('soal tambahan sesi jadi soal pemutar dengan jawaban yang benar', () => {
   expect(drills.length).toBeGreaterThan(500)
   const local = (text: { id: string }) => text.id
   for (const drill of drills as unknown as Parameters<typeof drillQuestion>[0][]) {
-    const question = drillQuestion(drill, local, drill.words)
+    const question = drillQuestion(drill, local, drill.words, 1)
     expect(question).toMatchObject({ id: drill.key, type: drill.type })
     if ('choices' in question && drill.choices) {
       expect(question.choices).toContain(question.answer)
