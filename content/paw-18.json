@@ -1539,7 +1539,7 @@
           },
           "before": "バスはバスてい",
           "after": "出ます",
-          "choices": ["から", "を", "が"],
+          "choices": ["から", "の", "が"],
           "answer": 0,
           "key": "two-301-l09"
         },
@@ -2125,15 +2125,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["tv", "watch-masen"],
-          "trains": "masen",
+          "words": ["not-much", "tv", "watch-masen"],
+          "trains": "amari",
           "meaning": {
-            "id": "Saya tidak menonton TV.",
-            "en": "I don't watch TV."
+            "id": "Saya jarang menonton TV.",
+            "en": "I don't watch much TV."
           },
-          "before": "テレビを",
+          "before": "あまりテレビを",
           "after": "",
-          "choices": ["みません", "みるません", "みないます"],
+          "choices": ["みません", "みます", "みました"],
           "answer": 0,
           "key": "three-392-l09"
         }
@@ -2370,15 +2370,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["not-much", "tv", "watch-masen"],
+          "words": ["not-much", "book", "read-masen"],
           "trains": "amari",
           "meaning": {
-            "id": "Saya jarang menonton TV.",
-            "en": "I don't watch much TV."
+            "id": "Saya jarang membaca buku.",
+            "en": "I don't read books much."
           },
-          "before": "あまりテレビを",
+          "before": "あまり本を",
           "after": "",
-          "choices": ["みません", "みます", "みました"],
+          "choices": ["よみません", "よみます", "よみました"],
           "answer": 0,
           "key": "four-415-l09"
         },
@@ -2450,15 +2450,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["not-much", "coffee", "drink-masen"],
-          "trains": "amari",
+          "words": ["every-morning", "coffee", "drink-masu"],
+          "trains": "freq",
           "meaning": {
-            "id": "Saya jarang minum kopi.",
-            "en": "I don't drink much coffee."
+            "id": "Setiap pagi saya minum kopi.",
+            "en": "I drink coffee every morning."
           },
-          "before": "あまりコーヒーを",
-          "after": "",
-          "choices": ["のみません", "のみます", "のみました"],
+          "before": "",
+          "after": "コーヒーを飲みます",
+          "choices": ["まいあさ", "あまり", "ぜんぜん"],
           "answer": 0,
           "key": "four-428-l09"
         }
@@ -2625,21 +2625,6 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["not-much", "book", "read-masen"],
-          "trains": "amari",
-          "meaning": {
-            "id": "Saya jarang membaca buku.",
-            "en": "I don't read books much."
-          },
-          "before": "あまり本を",
-          "after": "",
-          "choices": ["よみません", "よみます", "よみました"],
-          "answer": 0,
-          "key": "palm-440-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
           "words": ["library", "go-masu"],
           "trains": "ni-iku",
@@ -2654,7 +2639,31 @@
             "ゆうびんきょくに行きます"
           ],
           "answer": 0,
-          "key": "palm-441-l04"
+          "key": "palm-440-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["today", "bank", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": [null, "kara-kuru"],
+          "jp": "今日ぎんこうに行きます",
+          "choices": [
+            {
+              "id": "Hari ini saya pergi ke bank.",
+              "en": "I'm going to the bank today."
+            },
+            {
+              "id": "Pergi ke mana?",
+              "en": "Where are you going?"
+            },
+            {
+              "id": "Hari ini saya datang dari bank.",
+              "en": "I'm coming from the bank today."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-441-l03"
         }
       ],
       "sessions": [
@@ -2665,8 +2674,8 @@
             "palm-listen",
             "palm-438-l06",
             "palm-437-l02j",
-            "palm-440-l09",
-            "palm-441-l04"
+            "palm-440-l04",
+            "palm-441-l03"
           ]
         }
       ]
@@ -2799,22 +2808,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["today", "bank", "go-masu"],
+          "words": ["library", "go-masu"],
           "trains": "ni-iku",
-          "choiceTrains": [null, "kara-kuru"],
-          "jp": "今日ぎんこうに行きます",
+          "choiceTrains": ["ni-iku", "ni-iku"],
+          "jp": "としょかんに行きます",
           "choices": [
             {
-              "id": "Hari ini saya pergi ke bank.",
-              "en": "I'm going to the bank today."
+              "id": "Saya pergi ke perpustakaan.",
+              "en": "I'm going to the library."
             },
             {
-              "id": "Pergi ke mana?",
-              "en": "Where are you going?"
+              "id": "Saya pulang ke rumah jam enam.",
+              "en": "I go home at six."
             },
             {
-              "id": "Hari ini saya datang dari bank.",
-              "en": "I'm coming from the bank today."
+              "id": "Besok saya pergi ke perpustakaan.",
+              "en": "I'm going to the library tomorrow."
             }
           ],
           "answer": 0,
