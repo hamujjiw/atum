@@ -26,7 +26,7 @@ BOOK = Book(
             'kara-kuru',
             'Tempatから来ます / 出ます: datang atau berangkat dari',
             'tempat asal + から + 来ます / 出ます',
-            examples=['駅から来ます', '友だちは駅から来ます', 'バスはバスていから出ます', 'どこから来ますか'],
+            examples=['駅から来ます', '友だちは駅から来ます', 'バスは八時に駅から出ます', '父は病院から来ます'],
             body='Partikel *から* yang sebelumnya berarti "dari" untuk waktu juga dipakai untuk *tempat asal*. '
                  'Pasangkan dengan *来ます* ("datang") untuk menyebut asal kedatangan, atau dengan *出ます* ("berangkat/keluar") '
                  'untuk titik berangkat kendaraan seperti *バスはバスていから出ます*.',
@@ -35,11 +35,11 @@ BOOK = Book(
                 'Untuk asal tempat selalu pakai から, bukan ✗{駅に来ます} (yang berarti datang ke stasiun).',
             ],
             exercise=[
-                fill('駅から来ます', 'から', hint='dari'),
+                fill('父は病院から来ます', 'から', hint='dari'),
                 fill('どこから来ますか', 'どこ', hint='dari mana'),
                 fill('バスはバスていから出ます', '出ます', hint='berangkat'),
-                order('友だちは駅から来ます', ['友だち', 'は', '駅から', '来ます']),
-                write('Tulis: "Saya datang dari kota."', '町から来ます'),
+                order('友だちはインドネシアから来ます', ['友だち', 'は', 'インドネシアから', '来ます']),
+                write('Tulis: "Saya datang dari sekolah."', '学校から来ます'),
             ],
         ),
     ],
@@ -52,14 +52,14 @@ BOOK = Book(
         'intro': 'Tanaka dan Rina mengobrol di dekat halte bus tentang jadwal bus dan kedatangan teman mereka.',
         'lines': [
             ('Tanaka', 'どこから来ますか'),
-            ('Rina', '家から来ます'),
+            ('Rina', '学校から来ます'),
             ('Tanaka', '友だちは駅から来ます'),
             ('Rina', '八時に駅に着きます'),
             ('Tanaka', 'バスはバスていから出ます'),
             ('Rina', '公園に行きます'),
         ],
         'questions': [
-            ask('Dari mana Rina datang dan dari mana temannya datang?', 'Rina datang dari rumah (家); temannya datang dari stasiun (駅).'),
+            ask('Dari mana Rina datang dan dari mana temannya datang?', 'Rina datang dari sekolah (学校); temannya datang dari stasiun (駅).'),
             ask('Jam berapa tiba di stasiun?', 'Jam delapan (八時に駅に着きます).'),
             ask('Dari mana busnya berangkat?', 'Dari halte bus (バスていから出ます).'),
         ],
@@ -77,7 +77,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('学校から来ます'),
+        read('妹は公園から来ます'),
         read('バスはバスていから出ます'),
         write('Tulis: "Saya tiba di stasiun jam delapan."', '八時に駅に着きます'),
         kanji_write(('くる', '来る'), ('きます', '来ます')),

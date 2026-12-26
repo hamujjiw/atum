@@ -75,6 +75,21 @@ ASK_HOW = L('なにで{go-masu}か', 'Pergi naik apa?', 'How are you going?', 'd
 SAY_BUS = L('{bus}で{go-masu}', 'Saya naik bus.', "I'm going by bus.", 'de-tool')
 SAY_CAR = L('{car}で{go-masu}', 'Saya naik mobil.', "I'm going by car.", 'de-tool')
 SAY_SHINKANSEN = L('{shinkansen}で{go-masu}', 'Saya naik shinkansen.', "I'm going by bullet train.", 'de-tool')
+CHOPSTICKS_FISH = L('{chopsticks}で{fish}を{eat-masu}', 'Saya makan ikan pakai sumpit.', 'I eat fish with chopsticks.', 'de-tool')
+CHOPSTICKS_VEGETABLE = L('{chopsticks}で{vegetable}を{eat-masu}', 'Saya makan sayur pakai sumpit.',
+                         'I eat vegetables with chopsticks.', 'de-tool')
+PEN_NAME = L('{pen}で{name}を{write-masu}', 'Saya menulis nama pakai pena.', 'I write my name with a pen.', 'de-tool')
+PENCIL_NAME = L('{pencil}で{name}を{write-masu}', 'Saya menulis nama pakai pensil.', 'I write my name with a pencil.',
+                'de-tool')
+FATHER_CAR = L('{father}は{car}で{bank}に{go-masu}', 'Ayah saya pergi ke bank naik mobil.', 'My father goes to the bank by car.',
+               'de-tool')
+FATHER_SUBWAY = L('{father}は{subway}で{bank}に{go-masu}', 'Ayah saya pergi ke bank naik kereta bawah tanah.',
+                  'My father goes to the bank by subway.', 'de-tool')
+FATHER_CAR_HOSPITAL = L('{father}は{car}で{hospital}に{go-masu}', 'Ayah saya pergi ke rumah sakit naik mobil.',
+                        'My father goes to the hospital by car.', 'de-tool')
+BUS_LIBRARY = L('{bus}で{library}に{go-masu}', 'Saya pergi ke perpustakaan naik bus.', 'I go to the library by bus.', 'de-tool')
+BUS_POST = L('{bus}で{post-office}に{go-masu}', 'Saya pergi ke kantor pos naik bus.', 'I go to the post office by bus.',
+             'de-tool')
 
 LIB_STUDY = L('{library}で{study-masu}', 'Saya belajar di perpustakaan.', 'I study at the library.', 'de-place')
 STATION_OFF = L('{station}で{get-off-masu}', 'Saya turun di stasiun.', 'I get off at the station.', 'de-place')
@@ -82,6 +97,14 @@ STATION_RIDE = L('{station}で{train}に{ride-masu}', 'Saya naik kereta di stasi
 PARK_WALK = L('{park}で{walk-masu}', 'Saya berjalan kaki di taman.', 'I walk in the park.', 'de-place')
 BUS_STOP = L('{bus}は{bus-stop}で{stop-masu}', 'Busnya berhenti di halte.', 'The bus stops at the bus stop.', 'de-place')
 SHOP_COFFEE = L('{shop}で{coffee}を{drink-masu}', 'Saya minum kopi di toko.', 'I drink coffee at the shop.', 'de-place')
+CLASS_READ = L('{classroom}で{book}を{read-masu}', 'Saya membaca buku di ruang kelas.', 'I read a book in the classroom.',
+               'de-place')
+ROOM_READ = L('{room}で{book}を{read-masu}', 'Saya membaca buku di kamar.', 'I read a book in my room.', 'de-place')
+PARK_BENTO = L('{park}で{bento}を{eat-masu}', 'Saya makan bekal di taman.', 'I eat my boxed lunch in the park.', 'de-place')
+SCHOOL_BENTO = L('{school}で{bento}を{eat-masu}', 'Saya makan bekal di sekolah.', 'I eat my boxed lunch at school.',
+                 'de-place')
+HOUSE_REST = L('{house}で{rest-masu}', 'Saya beristirahat di rumah.', 'I rest at home.', 'de-place')
+GARDEN_REST = L('{garden}で{rest-masu}', 'Saya beristirahat di halaman.', 'I rest in the garden.', 'de-place')
 
 FRIEND_GO = L('{friend}と{park}に{go-masu}', 'Saya pergi ke taman dengan teman.', 'I go to the park with a friend.', 'to')
 MOTHER_SHOP = L('{mother}と{shop}に{go-masu}', 'Saya pergi ke toko dengan ibu.', 'I go to the shop with my mother.', 'to')
@@ -90,6 +113,27 @@ FRIEND_STUDY = L('{friend}と{study-masu}', 'Saya belajar dengan teman.', 'I stu
 ASK_WHO = L('{who}と{go-masu}か', 'Pergi dengan siapa?', 'Who are you going with?', 'to')
 SAY_FRIEND = L('{friend}と{go-masu}', 'Saya pergi dengan teman.', 'I go with a friend.', 'to')
 SAY_FAMILY = L('{family}と{go-masu}', 'Saya pergi dengan keluarga.', 'I go with my family.', 'to')
+BROTHER_SCHOOL = L('{younger-brother}と{school}に{go-masu}', 'Saya pergi ke sekolah dengan adik laki-laki.',
+                   'I go to school with my younger brother.', 'to')
+OLDER_SCHOOL = L('{older-brother}と{school}に{go-masu}', 'Saya pergi ke sekolah dengan kakak laki-laki.',
+                 'I go to school with my older brother.', 'to')
+BROTHER_PARK = L('{younger-brother}と{park}に{go-masu}', 'Saya pergi ke taman dengan adik laki-laki.',
+                 'I go to the park with my younger brother.', 'to')
+FATHER_TV = L('{father}と{tv}を{watch-masu}', 'Saya menonton TV dengan ayah.', 'I watch TV with my father.', 'to')
+SISTER_TV = L('{older-sister}と{tv}を{watch-masu}', 'Saya menonton TV dengan kakak perempuan.',
+              'I watch TV with my older sister.', 'to')
+CAT_SLEEP = L('{cat}と{sleep-masu}', 'Saya tidur dengan kucing.', 'I sleep with my cat.', 'to')
+DOG_SLEEP = L('{dog}と{sleep-masu}', 'Saya tidur dengan anjing.', 'I sleep with my dog.', 'to')
+DOG_WALK = L('{dog}と{walk-masu}', 'Saya berjalan kaki dengan anjing.', 'I walk with my dog.', 'to')
+EVERYDAY_FISH = L('{every-day}{fish}を{eat-masu}', 'Setiap hari saya makan ikan.', 'I eat fish every day.', None)
+PEN_PAPER = L('{pen}で{paper}に{write-masu}', 'Saya menulis di kertas pakai pena.', 'I write on paper with a pen.', 'de-tool')
+BIKE_LIBRARY = L('{bicycle}で{library}に{go-masu}', 'Saya pergi ke perpustakaan naik sepeda.',
+                 'I go to the library by bike.', 'de-tool')
+CLASS_STUDY = L('{classroom}で{study-masu}', 'Saya belajar di ruang kelas.', 'I study in the classroom.', 'de-place')
+PARK_BREAD = L('{park}で{bread}を{eat-masu}', 'Saya makan roti di taman.', 'I eat bread in the park.', 'de-place')
+GARDEN_BREAKFAST = L('{garden}で{breakfast}を{eat-masu}', 'Saya sarapan di halaman.',
+                     'I have breakfast in the garden.', 'de-place')
+FATHER_BOOK = L('{father}と{book}を{read-masu}', 'Saya membaca buku dengan ayah.', 'I read a book with my father.', 'to')
 
 GROUPS = {
     'vehicles': ['train', 'subway', 'shinkansen', 'bicycle'],
@@ -109,6 +153,10 @@ PAW15 = P.build([
     ], [
         understand('tool-listen', 'listen', [BIKE_PARK], [TRAIN_SCHOOL], [PLANE_JAPAN]),
         understand('tool-read', 'read', [TAXI_HOME], [SUBWAY_GO], [BIKE_PARK]),
+        understand('tool-read-2', 'read', [CHOPSTICKS_FISH], [CHOPSTICKS_VEGETABLE], [EVERYDAY_FISH]),
+        understand('tool-read-3', 'read', [PEN_NAME], [PENCIL_NAME], [PEN_PAPER]),
+        understand('tool-read-4', 'read', [FATHER_CAR], [FATHER_SUBWAY], [FATHER_CAR_HOSPITAL]),
+        understand('tool-read-5', 'read', [BUS_LIBRARY], [BUS_POST], [BIKE_LIBRARY]),
         P.carrier('carrier-den', 'train', ['train', 'car', 'bicycle']),
         P.carrier('carrier-kuruma', 'car', ['car', 'train', 'taxi']),
         P.write('tool-guided', 'de-tool', orders(['{train}で', dest('school')], '{go-masu}', pre='[{self}は]'),
@@ -123,6 +171,9 @@ PAW15 = P.build([
     ], [
         understand('place-listen', 'listen', [PARK_WALK], [LIB_STUDY], [STATION_OFF]),
         understand('place-read', 'read', [BUS_STOP], [STATION_RIDE], [SHOP_COFFEE]),
+        understand('place-read-2', 'read', [CLASS_READ], [ROOM_READ], [CLASS_STUDY]),
+        understand('place-read-3', 'read', [PARK_BENTO], [SCHOOL_BENTO], [PARK_BREAD]),
+        understand('place-read-4', 'read', [GARDEN_REST], [HOUSE_REST], [GARDEN_BREAKFAST]),
         P.carrier('carrier-eki', 'station', ['station', 'library', 'park']),
         P.write('place-guided', 'de-place', '[{self}は]{library}で{study-masu}', 'Bilang: “Saya belajar di perpustakaan.”',
                 'Say: “I study at the library.”'),
@@ -136,6 +187,9 @@ PAW15 = P.build([
     ], [
         understand('to-listen', 'listen', [ASK_WHO, SAY_FRIEND], [ASK_WHO, SAY_FAMILY], [ASK_HOW, SAY_BUS]),
         understand('to-read', 'read', [FAMILY_EAT], [FRIEND_STUDY], [FRIEND_GO]),
+        understand('to-read-2', 'read', [BROTHER_SCHOOL], [OLDER_SCHOOL], [BROTHER_PARK]),
+        understand('to-read-3', 'read', [FATHER_TV], [SISTER_TV], [FATHER_BOOK]),
+        understand('to-read-4', 'read', [DOG_WALK], [CAT_SLEEP], [DOG_SLEEP]),
         P.write('to-guided', 'to', orders(['{friend}と', dest('park')], '{go-masu}', pre='[{self}は]'),
                 'Bilang: “Saya pergi ke taman dengan teman.”', 'Say: “I go to the park with a friend.”'),
         match('route-words', GROUPS['route']),

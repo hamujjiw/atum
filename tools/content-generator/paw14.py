@@ -85,8 +85,6 @@ RINA_COME = L('{teacher}は{village}から{come-masu}', 'Guru datang dari desa.'
 ASK_FROM = L('{where}から{come-masu}か', 'Datang dari mana?', 'Where are you coming from?', 'kara-kuru')
 SAY_JAPAN = L('{school}から{come-masu}', 'Saya datang dari sekolah.', "I'm coming from school.", 'kara-kuru')
 SAY_TOWN = L('{town}から{come-masu}', 'Saya datang dari kota.', 'I come from town.', 'kara-kuru')
-HOUSE_COME = L('{house}から{come-masu}', 'Saya datang dari rumah.', "I'm coming from home.", 'kara-kuru')
-BANK_COME = L('{bank}から{come-masu}', 'Saya datang dari bank.', "I'm coming from the bank.", 'kara-kuru')
 TODAY_TOWN_COME = L('{today}{town}から{come-masu}', 'Hari ini saya datang dari kota.',
                     'I come from town today.', 'kara-kuru')
 TODAY_HOUSE_COME = L('{today}{house}から{come-masu}', 'Hari ini saya datang dari rumah.',
@@ -97,6 +95,47 @@ STUDENT_COME = L('{student}は{school}から{come-masu}', 'Mahasiswa datang dari
                  'The student comes from school.', 'kara-kuru')
 TEACHER_TOWN_COME = L('{teacher}は{town}から{come-masu}', 'Guru datang dari kota.',
                       'The teacher comes from town.', 'kara-kuru')
+MOTHER_SHOP_COME = L('{mother}は{shop}から{come-masu}', 'Ibu saya datang dari toko.', 'My mother is coming from the shop.',
+                     'kara-kuru')
+MOTHER_POST_COME = L('{mother}は{post-office}から{come-masu}', 'Ibu saya datang dari kantor pos.',
+                     'My mother is coming from the post office.', 'kara-kuru')
+FATHER_HOSPITAL_COME = L('{father}は{hospital}から{come-masu}', 'Ayah saya datang dari rumah sakit.',
+                         'My father is coming from the hospital.', 'kara-kuru')
+FATHER_UNIVERSITY_COME = L('{father}は{university}から{come-masu}', 'Ayah saya datang dari universitas.',
+                           'My father is coming from the university.', 'kara-kuru')
+FRIEND_INDONESIA_COME = L('{friend}は{indonesia}から{come-masu}', 'Teman saya datang dari Indonesia.',
+                          'My friend is coming from Indonesia.', 'kara-kuru')
+FRIEND_JAPAN_COME = L('{friend}は{japan}から{come-masu}', 'Teman saya datang dari Jepang.',
+                      'My friend is coming from Japan.', 'kara-kuru')
+SISTER_PARK_COME = L('{younger-sister}は{park}から{come-masu}', 'Adik perempuan saya datang dari taman.',
+                     'My younger sister is coming from the park.', 'kara-kuru')
+SISTER_SCHOOL_COME = L('{younger-sister}は{school}から{come-masu}', 'Adik perempuan saya datang dari sekolah.',
+                       'My younger sister is coming from school.', 'kara-kuru')
+CAT_GARDEN = L('{cat}は{garden}から{come-masu}', 'Kucingnya datang dari halaman.', 'The cat comes from the garden.', 'kara-kuru')
+CAT_KITCHEN = L('{cat}は{kitchen}から{come-masu}', 'Kucingnya datang dari dapur.', 'The cat comes from the kitchen.',
+                'kara-kuru')
+BUS_EIGHT = L('{bus}は{eight}{hour-o}に{station}から{leave-masu}', 'Busnya berangkat dari stasiun jam delapan.',
+              'The bus leaves from the station at eight.', 'kara-kuru')
+BUS_SIX = L('{bus}は{six}{hour-o}に{station}から{leave-masu}', 'Busnya berangkat dari stasiun jam enam.',
+            'The bus leaves from the station at six.', 'kara-kuru')
+BUS_EIGHT_SCHOOL = L('{bus}は{eight}{hour-o}に{school}から{leave-masu}', 'Busnya berangkat dari sekolah jam delapan.',
+                     'The bus leaves from the school at eight.', 'kara-kuru')
+MOTHER_SHOP_GO = L('{mother}は{shop}に{go-masu}', 'Ibu saya pergi ke toko.', 'My mother is going to the shop.', 'ni-iku')
+FATHER_HOSPITAL_GO = L('{father}は{hospital}に{go-masu}', 'Ayah saya pergi ke rumah sakit.',
+                       'My father is going to the hospital.', 'ni-iku')
+FRIEND_INDONESIA_BACK = L('{friend}は{indonesia}に{return-masu}', 'Teman saya pulang ke Indonesia.',
+                          'My friend is going back to Indonesia.', 'ni-iku')
+SISTER_PARK_BE = L('{younger-sister}は{park}に{iru-masu}', 'Adik perempuan saya ada di taman.',
+                   'My younger sister is in the park.', None)
+CAT_GARDEN_BE = L('{cat}は{garden}に{iru-masu}', 'Kucingnya ada di halaman.', 'The cat is in the garden.', None)
+FROM_UNIVERSITY = L('{university}から{come-masu}', 'Datang dari universitas.', 'From the university.', 'kara-kuru')
+TO_UNIVERSITY = L('{university}に{go-masu}', 'Pergi ke universitas.', 'To the university.', 'ni-iku')
+TO_HOSPITAL = L('{hospital}に{go-masu}', 'Pergi ke rumah sakit.', 'To the hospital.', 'ni-iku')
+ASK_FATHER = L('{father}は{where}から{come-masu}か', 'Ayah datang dari mana?', 'Where is your father coming from?', 'kara-kuru')
+FROM_BANK = L('{bank}から{come-masu}', 'Datang dari bank.', 'From the bank.', 'kara-kuru')
+FROM_HOSPITAL = L('{hospital}から{come-masu}', 'Datang dari rumah sakit.', 'From the hospital.', 'kara-kuru')
+ASK_FATHER_TO = L('{father}は{where}に{go-masu}か', 'Ayah pergi ke mana?', 'Where is your father going?', 'ni-iku')
+TO_BANK = L('{bank}に{go-masu}', 'Pergi ke bank.', 'To the bank.', 'ni-iku')
 
 GROUPS = {
     'go': ['go-v', 'come-v', 'return-v'],
@@ -148,12 +187,13 @@ PAW14 = P.build([
     ], [
         understand('kara-listen', 'listen', [ASK_FROM, SAY_JAPAN], [ASK_FROM, SAY_TOWN], [ASK_WHERE, SAY_PARK]),
         understand('kara-read', 'read', [BUS_LEAVE], [RINA_COME], [FRIEND_COME]),
-        understand('kara-read-2', 'read', [SAY_TOWN], [TODAY_TOWN_COME], [SAY_JAPAN]),
-        understand('kara-read-3', 'read', [TODAY_HOUSE_COME], [HOUSE_COME], [TODAY_TOWN_COME]),
-        understand('kara-read-4', 'read', [TODAY_BANK_COME], [BANK_COME], [TODAY_HOUSE_COME]),
-        understand('kara-read-5', 'read', [HOUSE_COME], [TODAY_HOUSE_COME], [SAY_JAPAN]),
+        understand('kara-read-2', 'read', [MOTHER_SHOP_COME], [MOTHER_POST_COME], [MOTHER_SHOP_GO]),
+        understand('kara-read-3', 'read', [FATHER_HOSPITAL_COME], [FATHER_UNIVERSITY_COME], [FATHER_HOSPITAL_GO]),
+        understand('kara-read-5', 'read', [SISTER_PARK_COME], [SISTER_SCHOOL_COME], [SISTER_PARK_BE]),
         understand('kara-read-6', 'read', [RINA_COME, STUDENT_COME],
                    [RINA_COME, TEACHER_TOWN_COME], [FRIEND_COME, STUDENT_COME]),
+        understand('kara-read-8', 'read', [BUS_EIGHT], [BUS_SIX], [BUS_EIGHT_SCHOOL]),
+        understand('kara-listen-2', 'listen', [ASK_FATHER, FROM_BANK], [ASK_FATHER, FROM_HOSPITAL], [ASK_FATHER_TO, TO_BANK]),
         P.carrier('carrier-kuru', 'come-v', GO),
         P.write('kara-guided', 'kara-kuru', '[{self}は]{station}から{come-masu}', 'Bilang: “Saya datang dari stasiun.”',
                 "Say: “I'm coming from the station.”"),
@@ -164,7 +204,10 @@ PAW14 = P.build([
         match('polite2-words', GROUPS['polite2']),
     ]),
     step('four', 'Ke mana, dari mana', 'Where to, where from', [], [
-        understand('mix-listen', 'listen', [ASK_WHERE, SAY_POST], [ASK_WHERE, SAY_PARK], [ASK_FROM, SAY_JAPAN]),
+        understand('mix-listen', 'listen', [ASK_WHERE, TO_UNIVERSITY], [ASK_WHERE, TO_HOSPITAL], [ASK_FROM, FROM_UNIVERSITY]),
+        understand('kara-read-4', 'read', [FRIEND_INDONESIA_COME], [FRIEND_JAPAN_COME], [FRIEND_INDONESIA_BACK]),
+        understand('kara-read-7', 'read', [CAT_GARDEN], [CAT_KITCHEN], [CAT_GARDEN_BE]),
+        understand('kara-read-9', 'read', [TODAY_BANK_COME], [TODAY_HOUSE_COME], [BANK_GO]),
         understand('mix-read', 'read', [ARRIVE_NINE], [HOME_SIX], [RINA_COME]),
         P.write('ni-transfer', 'ni-iku', to('house', 'return-masu', '{six}{hour-o}に'),
                 'Bilang: “Saya pulang ke rumah jam enam.”', 'Say: “I go home at six.”'),

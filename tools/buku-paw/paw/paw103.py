@@ -33,7 +33,7 @@ BOOK = Book(
             exercise=[
                 fill('会議は明日だっけ', 'だっけ', hint='besok, ya?'),
                 order('つうてんかくは新世界にあるんだっけ', ['つうてんかくは', '新世界に', 'あるんだっけ']),
-                write('Tulis: "Tenggatnya kapan, ya?"', 'しめきりはいつだっけ'),
+                write('Tulis: "Batas waktunya hari ini, ya?"', 'きげんは今日だっけ'),
             ],
         ),
         Pattern(
@@ -65,12 +65,12 @@ BOOK = Book(
         'lines': [
             ('Kenji', '会議は明日だっけ'),
             ('Rina', 'つうてんかくは新世界にあるんだっけ'),
-            ('Kenji', 'しめきりはいつだっけ'),
+            ('Kenji', 'きげんは今日だっけ'),
             ('Rina', 'たこやきなんかどうですか'),
             ('Kenji', 'おみやげにおかしなんかどうですか'),
         ],
         'questions': [
-            ask('Hal apa saja yang coba diingat ulang Kenji dan Rina dengan 〜っけ?', 'Jadwal rapat besok, lokasi Tsutenkaku di Shinsekai, dan waktu tenggat (しめきり).'),
+            ask('Hal apa saja yang coba diingat ulang Kenji dan Rina dengan 〜っけ?', 'Jadwal rapat besok, lokasi Tsutenkaku di Shinsekai, dan batas waktu hari ini (きげん).'),
             ask('Apa yang diusulkan Kenji untuk oleh-oleh?', 'Kue manis / camilan (おかし).'),
         ],
     },

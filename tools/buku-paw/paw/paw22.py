@@ -27,7 +27,7 @@ BOOK = Book(
             'mashita',
             'Vました: menceritakan kegiatan yang sudah terjadi',
             '(きのう) + keterangan / objek + kata kerja ました',
-            examples=['きのう空港に行きました', 'きのうラーメンを食べました', 'おみやげを買いました', 'ホテルにとまりました', 'カレーを作りました'],
+            examples=['きのう空港に行きました', 'おとうとは魚を食べました', 'せんしゅうくつを買いました', '駅の近くのホテルにとまりました', '母はばんごはんを作りました'],
             body='Untuk menceritakan kegiatan yang *sudah selesai dilakukan*, cukup ganti akhiran *ます* menjadi *ました*. '
                  'Polanya seragam untuk semua kata kerja: *行きます → 行きました* (sudah pergi), *食べます → 食べました* '
                  '(sudah makan), *買います → 買いました* (sudah membeli), dan *つくる → 作りました* (sudah membuat). '
@@ -38,7 +38,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('きのう空港に行きました', '行きました', hint='pergi (lampau)'),
-                fill('きのうラーメンを食べました', '食べました', hint='makan (lampau)'),
+                fill('おとうとは魚を食べました', '食べました', hint='makan (lampau)'),
                 fill('ホテルにとまりました', 'に', hint='di (tempat menginap)'),
                 order('おみやげを買いました', ['おみやげ', 'を', '買いました']),
                 write('Tulis: "Saya mengambil foto."', '写真をとりました'),
@@ -48,11 +48,11 @@ BOOK = Book(
     kanji_words={},
     dialog={
         'title': 'Cerita perjalanan kemarin',
-        'intro': 'Rina dan Tanaka saling bercerita tentang kegiatan perjalanan dan makan kemarin.',
+        'intro': 'Rina dan Tanaka saling bercerita tentang perjalanan dan kegiatan mereka kemarin.',
         'lines': [
             ('Rina', 'きのう空港に行きました'),
             ('Rina', 'ホテルにとまりました'),
-            ('Tanaka', 'きのうラーメンを食べました'),
+            ('Tanaka', '公園で写真をとりました'),
             ('Rina', 'おみやげを買いました'),
             ('Tanaka', 'カレーを作りました'),
             ('Rina', 'いっしょに食べましょう'),
@@ -60,7 +60,7 @@ BOOK = Book(
         'questions': [
             ask('Ke mana Rina pergi kemarin dan di mana ia menginap?', 'Rina pergi ke bandara (空港) dan menginap di hotel (ホテル).'),
             ask('Apa yang dibeli Rina?', 'Rina membeli oleh-oleh (おみやげ).'),
-            ask('Apa yang dimakan dan dibuat Tanaka?', 'Tanaka makan ramen (ラーメン) dan membuat kari (カレーを作りました).'),
+            ask('Apa yang dilakukan Tanaka?', 'Tanaka mengambil foto di taman (公園で写真をとりました) dan membuat kari (カレーを作りました).'),
         ],
     },
     culture=[
@@ -76,7 +76,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('きのう空港に行きました'),
+        read('せんしゅう映画館に行きました'),
         read('おみやげを買いました'),
         write('Tulis: "Saya membuat kari."', 'カレーを作りました'),
         write('Tulis: "Kemarin saya makan ramen."', 'きのうラーメンを食べました'),

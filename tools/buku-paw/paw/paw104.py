@@ -12,7 +12,7 @@ BOOK = Book(
     warmup=[
         fill('会議は明日だっけ', 'だっけ', lead='Lengkapi:', hint='... ya?'),
         fill('たこやきなんかどうですか', 'なんか', lead='Lengkapi:', hint='misalnya'),
-        fill('しめきりはいつだっけ', 'いつ', lead='Lengkapi:', hint='kapan'),
+        fill('きげんは今日だっけ', 'きげん', lead='Lengkapi:', hint='batas waktu'),
     ],
     vocab=[
         ('Kesan dan sifat', ['wasureppoi', 'osakajin', 'seikaku', 'taishoku', 'tokuni', 'jissai']),

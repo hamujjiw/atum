@@ -26,7 +26,7 @@ BOOK = Book(
             'de-tool',
             'NでV: menyebut kendaraan atau sarana',
             'kendaraan + で + (tujuan + に) + 行きます / 帰ります; なにで行きますか',
-            examples=['電車で学校に行きます', 'ひこうきで日本に行きます', 'タクシーで家に帰ります', 'なにで行きますか'],
+            examples=['電車で学校に行きます', 'ひこうきで日本に行きます', 'はしで魚を食べます', 'なにで行きますか'],
             body='Partikel *で* di belakang nama kendaraan berarti "naik / menggunakan ...". Polanya: *kendaraan + で + tujuan + に + 行きます*. '
                  'Untuk bertanya "pergi naik apa?", pakai *なにで行きますか*.',
             tips=[
@@ -43,7 +43,7 @@ BOOK = Book(
             'de-place',
             'TempatでV: menandai tempat berlangsungnya kegiatan',
             'tempat + で + kegiatan (Vます)',
-            examples=['としょかんで勉強します', '駅で降ります', '駅で電車に乗ります', '公園で歩きます'],
+            examples=['としょかんで勉強します', '駅で降ります', 'きょうしつで本を読みます', '公園でおべんとうを食べます'],
             body='Partikel *で* juga dipakai untuk *tempat di mana kamu melakukan aksi*, seperti belajar di perpustakaan '
                  '(*としょかんで勉強します*), turun di stasiun (*駅で降ります*), atau berjalan di taman (*公園で歩きます*). '
                  'Ingat bedanya dengan に: *に* untuk keberadaan (います/あります) dan tujuan (行きます), sedangkan *で* untuk aksi.',
@@ -60,7 +60,7 @@ BOOK = Book(
             'to',
             'NとV: melakukan kegiatan bersama seseorang',
             'orang + と + kegiatan; だれと行きますか',
-            examples=['友だちと公園に行きます', '母と店に行きます', 'かぞくと食べます', 'だれと行きますか'],
+            examples=['友だちと公園に行きます', '父とテレビを見ます', 'いぬと歩きます', 'だれと行きますか'],
             body='Untuk menyatakan "bersama / dengan (seseorang)", tempelkan partikel *と* tepat di belakang orangnya: '
                  '*友だちと* ("bersama teman"), *母と* ("bersama ibu"), *かぞくと* ("bersama keluarga"). Tanya dengan '
                  '*だれと行きますか* ("Pergi dengan siapa?").',
@@ -110,7 +110,7 @@ BOOK = Book(
     ],
     final=[
         read('ひこうきで日本に行きます'),
-        read('かぞくと食べます'),
+        read('おとうとと学校に行きます'),
         write('Tulis: "Saya naik mobil."', '車で行きます'),
         kanji_write(('でんしゃ', '電車'), ('くるま', '車'), ('えき', '駅')),
     ],

@@ -277,8 +277,9 @@ def s5(kanji):
           ('Pakai だっけ atau たっけ di akhir kalimat santai untuk arti "ya?"', 'Use だっけ or たっけ at the end of a casual sentence to mean "again?"'),
           ('Apa ya?', 'What was it?'),
           ['tsuutenkaku', 'shinsekai', 'nakama', 'mukashi', 'senpai', 'kouhai', 'kigen'], [
-              ('{meeting-n}は{tomorrow}だっけ', 'Rapatnya besok, ya?', 'Was the meeting tomorrow?'),
+              ('{kigen}は{today}だっけ', 'Batas waktunya hari ini, ya?', 'Was the due date today?'),
               ('{tsuutenkaku}は{shinsekai}にあるんだっけ', 'Tsutenkaku ada di Shinsekai, ya?', 'Tsutenkaku is in Shinsekai, right?'),
+              ('{meeting-n}は{tomorrow}だっけ', 'Rapatnya besok, ya?', 'Was the meeting tomorrow?'),
               ('{shimekiri}は{when-q}だっけ', 'Tenggatnya kapan, ya?', 'When was the deadline again?'),
               ('{nakama}の{name}は{what}だっけ', 'Nama temanmu siapa, ya?', 'What was your buddy\'s name again?'),
               ('{mukashi}、{here}に{shop}があったっけ', 'Dulu di sini ada toko, ya?', 'Was there a shop here before?'),
