@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: 40px;
-  padding: var(--space-3) var(--space-4) var(--space-8);
+  padding: var(--space-5) var(--space-4) var(--space-8);
 }
 
 .stage {
@@ -20,80 +20,91 @@
   gap: 40px;
 }
 
-/* Jarak lebih lebar antartahap supaya ujian tahap tidak menempel ke banner tahap berikutnya. */
+/* Jarak lebih lebar antartahap supaya ujian tahap tidak menempel ke judul tahap berikutnya. */
 .stage + .stage {
   margin-top: 40px;
 }
 
-.stageBanner {
-  position: relative;
+/* Judul tahap sengaja tanpa papan: satu-satunya papan berwarna di peta adalah kartu unit yang menempel di atas. */
+.stageHeading {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  padding: 14px 14px 14px 18px;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background-color: var(--tahap);
-  box-shadow: 0 5px 0 var(--tahap-edge);
-  color: var(--color-on-color);
+  text-align: center;
 }
 
-.stageBanner::before {
+/* Judul tahap berdiri di pemandangan kotanya: dua landmark mengapit judul di atas garis tanah berwarna tahap. */
+.stageScene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-3) 80px var(--space-4);
+}
+
+.stageScene::after {
   position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle, var(--color-on-color) 0 5px, transparent 5.5px),
-    radial-gradient(circle, var(--color-on-color) 0 2.5px, transparent 3px);
-  background-position:
-    0 0,
-    22px 22px;
-  background-size:
-    44px 44px,
-    44px 44px;
-  opacity: 0.14;
-  mask-image: linear-gradient(90deg, transparent 30%, var(--color-text));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--tahap);
   content: '';
 }
 
-.stageBanner > * {
+.stageScene > * {
   position: relative;
 }
 
-.stageText {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
+/* Sedikit lebih pendek daripada di papan kota supaya landmark terlebar pun tidak menyentuh judul di 360 px. */
+.stageScene > :first-child {
+  position: absolute;
+  bottom: 4px;
+  height: 38px;
 }
 
-.stageSub {
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  opacity: 0.9;
+/* Cahaya senja hanya untuk papan kota yang berlatar putih. */
+.stageScene > :first-child::before {
+  display: none;
+}
+
+.stageLabel {
+  color: var(--tahap-ink);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
 }
 
 .stageTitle {
+  color: var(--color-text);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  text-wrap: balance;
+}
+
+/* Judul terpanjang memakai ukuran di bawahnya supaya tidak menyentuh landmark di 360 px. */
+.stageTitle[data-long] {
   font-size: var(--type-heading);
-  font-weight: var(--type-heading-weight);
   line-height: var(--type-heading-leading);
 }
 
-/* Tombol lompat tahap di spanduk tahap yang masih terkunci. */
+/* Tombol lompat tahap di bawah judul tahap yang masih terkunci. */
 .skipStage {
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
-  margin-top: var(--space-2);
   gap: 2px;
   min-height: var(--tap-min);
-  padding: 0 var(--space-2) 0 var(--space-3);
+  padding: 0 var(--space-3) 0 var(--space-4);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-on-color) 22%, transparent);
-  color: inherit;
+  background: var(--tahap-soft);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tahap) 35%, var(--tahap-soft));
+  color: var(--tahap-ink);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
@@ -101,7 +112,8 @@
 }
 
 .skipStage:active {
-  background: color-mix(in srgb, var(--color-on-color) 32%, transparent);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--tahap) 35%, var(--tahap-soft));
 }
 
 .unitBlock {
@@ -157,21 +169,31 @@
   margin: 0 calc(-1 * var(--space-4)) -40px;
 }
 
-.barWrap[data-hidden] {
-  visibility: hidden;
-}
-
 /* Pita latar di atas kartu menutup peta yang lewat di celah antara bar atas dan kartu. */
 .barInner {
   padding: var(--space-2) var(--space-4) 0;
   background: linear-gradient(var(--color-background) 60%, transparent);
-  animation: bar-drop var(--duration-slow) var(--ease-out);
+}
+
+.barWrap[data-animate] .barInner {
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    visibility 0s;
+}
+
+.barWrap[data-hidden] .barInner {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.barWrap[data-animate][data-hidden] .barInner {
+  transition-delay: 0s, 0s, var(--duration-base);
 }
 
 /* Kartu bergerak masuk hanya kalau berganti karena peta digulir, tidak saat peta baru dibuka. */
-.barWrap:not([data-animate]) .barInner,
-.barWrap:not([data-animate]) .barText,
-.barWrap[data-hidden] .barInner {
+.barWrap:not([data-animate]) .barText {
   animation: none;
 }
 
@@ -239,14 +261,17 @@
 }
 
 .barTitle {
-  display: -webkit-box;
-  overflow: hidden;
   font-size: var(--type-heading);
   font-weight: var(--type-heading-weight);
   line-height: var(--type-heading-leading);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
 }
+
+/* Judul panjang boleh dua baris, tidak pernah dipotong titik tiga. */
+.barTitle[data-long] {
+  font-size: var(--type-body);
+  text-wrap: balance;
+}
+
 .barGoal {
   display: -webkit-box;
   overflow: hidden;
@@ -271,13 +296,6 @@
 
 .barGuide:active {
   background: color-mix(in srgb, var(--color-on-color) 30%, transparent);
-}
-
-@keyframes bar-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
 }
 
 @keyframes bar-in {
@@ -328,11 +346,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .unitBar {
+  .unitBar,
+  .barWrap[data-animate] .barInner {
     transition: none;
   }
 
-  .barInner,
   .barText,
   .jump,
   .toeCurrent,

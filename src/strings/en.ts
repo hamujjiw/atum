@@ -578,7 +578,8 @@ export const t: Strings = {
   },
 
   skipStage: {
-    button: (stage: number) => `Jump to Stage ${stage}`,
+    button: 'Jump here',
+    buttonLabel: (stage: number) => `Jump here, Stage ${stage}`,
     title: (stage: number) => `Jump to Stage ${stage}?`,
     body: (from: number, to: number) =>
       from === to ? `Take a test on Stage ${from}.` : `Take a test on Stages ${from} to ${to}.`,
@@ -1109,7 +1110,8 @@ export const t: Strings = {
       'Health & Economy',
       'Tanabata & Finale',
     ],
-    unitBarKicker: (stage: number, code: string) => `Stage ${stage}, Unit ${code}`,
+    unitBarKicker: (stage: number, code: string, paw: boolean) =>
+      `Stage ${stage}, ${paw ? 'Paw' : 'Unit'} ${code}`,
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
     jumpToCurrent: 'Back to your lesson',
     guide: (code: string) => `Unit ${code} guide`,
