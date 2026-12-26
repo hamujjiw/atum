@@ -87,6 +87,15 @@ for (const [lang, see, check] of [
   })
 }
 
+test('lihat pola: berkasnya gagal dimuat, soalnya tetap bisa dijawab', async ({ page }) => {
+  await page.route('**/components/app/PatternNote.tsx*', (route) => route.fulfill({ status: 404 }))
+  await open(page, 'id', '/pelajaran/paw-22?langkah=four&sesi=1')
+  await expect(page.getByRole('button', { name: 'Lihat pola', exact: true })).toHaveCount(0)
+  await page.locator('input[lang="ja"]').fill('わたし')
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+})
+
 test('lihat pola: tidak ada di telapak dan ulangan besoknya', async ({ page }) => {
   for (const step of ['palm', 'review']) {
     await open(page, 'id', `/pelajaran/paw-22?langkah=${step}&sesi=1`)

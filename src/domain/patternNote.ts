@@ -1,4 +1,5 @@
 import patternUses from '../../content/pattern-uses.json' with { type: 'json' }
+import { optionalChunk } from '@/lib/staleVoiceReload'
 import type { PatternNoteRef } from './content'
 import { loadPatternDetail, pawPatternSections, type PawPatternExample } from './pawPatterns'
 
@@ -26,7 +27,7 @@ export async function patternNote(note: PatternNoteRef): Promise<PatternNoteCont
     .find((section) => section.pawId === note.pawId)
     ?.patterns.find((entry) => entry.key === note.pattern)
   if (!pattern) return null
-  const detail = await loadPatternDetail(pattern).catch(() => null)
+  const detail = await optionalChunk(() => loadPatternDetail(pattern)).catch(() => null)
   return {
     use: uses[pattern.id] ?? pattern.reason,
     body: detail?.body ?? pattern.reason,

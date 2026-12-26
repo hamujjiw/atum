@@ -11,7 +11,12 @@ import {
   VOICE_BUCKETS,
 } from '../../scripts/voice/buckets.mjs'
 import { hasLocalOriginSession, stripTrailingDotUrl } from '../../src/domain/canonicalHost.ts'
-import { flushStaleVoiceReload, scheduleStaleVoiceReload } from '../../src/lib/staleVoiceReload.ts'
+import {
+  flushStaleVoiceReload,
+  optionalChunk,
+  reloadForMissingChunk,
+  scheduleStaleVoiceReload,
+} from '../../src/lib/staleVoiceReload.ts'
 import { contentTranslator } from '../../src/services/local/contentLocale.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
 import { initialState } from '../../src/services/local/store.ts'
@@ -1126,6 +1131,37 @@ test('staleVoiceReload: menunda muat ulang di tengah sesi aktif dan menyalakanny
   expect(reloads).toBe(1)
   expect(scheduleStaleVoiceReload('/ujian/jlpt', reload)).toBe(true)
   expect(reloads).toBe(2)
+})
+
+test('potongan kode hilang: pelengkap menunggu sesi selesai, potongan wajib memuat ulang langsung', async () => {
+  let reloads = 0
+  let path = '/pelajaran/paw-08'
+  // Meniru Vite: event terkirim dulu, baru errornya sampai ke pemanggil.
+  const missing = () => {
+    const error = new Error('Failed to fetch dynamically imported module')
+    reloadForMissingChunk(
+      error,
+      () => path,
+      () => (reloads += 1),
+    )
+    return Promise.reject(error)
+  }
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 10))
+
+  await expect(optionalChunk(missing)).rejects.toThrow('Failed to fetch')
+  await settle()
+  expect(reloads).toBe(0)
+  expect(flushStaleVoiceReload('/belajar')).toBe(true)
+  expect(reloads).toBe(1)
+
+  await expect(missing()).rejects.toThrow('Failed to fetch')
+  await settle()
+  expect(reloads).toBe(2)
+
+  path = '/belajar'
+  await expect(optionalChunk(missing)).rejects.toThrow('Failed to fetch')
+  await settle()
+  expect(reloads).toBe(3)
 })
 
 test('voicePack: tetap menyimpan potongan klip paket > 2 MB ke Cache Storage saat origin mengabaikan Range', async ({
