@@ -1,3 +1,4 @@
+import { prefService } from './prefService'
 import { adminOpen } from '@/domain/adminAccess'
 import type { Course } from '@/domain/content'
 import { clearDownloadedBukuPaws } from '@/domain/bukuPaw'
@@ -349,6 +350,7 @@ export const store = {
       (prevUid !== null && nextUid !== null && prevUid !== nextUid)
     ) {
       clearDownloadedBukuPaws()
+      prefService.remove('practiceDone')
     }
     state = next
     save()

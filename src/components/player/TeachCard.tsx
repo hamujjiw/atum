@@ -27,6 +27,8 @@ interface TeachCardProps {
   showRomaji?: boolean
   /** Petunjuk cek volume, hanya di huruf pertama pengguna baru. */
   soundHint?: boolean
+  /** Dikenalkan ulang, jadi labelnya bukan kata atau kanji baru. */
+  again?: boolean
 }
 
 const SMALL_Y: Record<string, string> = {
@@ -186,6 +188,7 @@ function FactCard({
   onContinue,
   showRomaji = false,
   soundHint = false,
+  again = false,
 }: TeachCardProps) {
   const isKanjiLearned = useKanjiLearned()
   const carrier = item.id.startsWith('kanjicarrier:')
@@ -228,7 +231,7 @@ function FactCard({
       >
         <Chip className={styles.chip}>
           <Icon name="star" size={14} strokeWidth={2.6} />
-          {kind}
+          {again ? t.teach.again : kind}
         </Chip>
         <Surface
           as={raisedCard ? undefined : 'section'}

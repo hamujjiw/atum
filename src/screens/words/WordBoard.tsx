@@ -1,3 +1,4 @@
+import { usePracticeMarks } from '@/hooks/usePracticeMarks'
 import { useEffect, useMemo, useState } from 'react'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
@@ -30,6 +31,7 @@ import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { wordItem, wordItems } from './words'
 import { DrillActions } from '@/components/app/DrillActions'
+import { PickGrid } from '@/components/app/PickGrid'
 import { DrillTile } from '@/components/app/DrillTile'
 import styles from './Words.module.css'
 
@@ -63,6 +65,7 @@ export function WordBoard() {
   const { srs, progress } = useLearnedView()
   const [open, setOpen] = useState<PawWord | null>(null)
   const [showAll, setShowAll] = useState(false)
+  const [picking, setPicking] = useState(false)
 
   const record = (id: string) => srs.items[id]
   const introduced = (id: string) => Boolean(srs.items[id])
@@ -91,6 +94,11 @@ export function WordBoard() {
   )
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const activeSrs = useActiveSrs(true)
+  const wordsDone = usePracticeMarks('words')
+  const practiced = pawWordSections.filter(
+    (section) =>
+      section.city === value && section.words.some((word) => Boolean(activeSrs.items[word.id])),
+  )
   const canPractice = pawWordCount(openCities, activeSrs.items).introduced > 0
   const canConfusable = useMemo(
     () => wordConfusableAvailable(activeSrs.items, allWordItems),
@@ -151,6 +159,13 @@ export function WordBoard() {
               }
               drills={
                 <>
+                  {practiced.length > 0 && (
+                    <DrillTile
+                      icon="cards"
+                      title={t.words.byPaw}
+                      onClick={() => setPicking(true)}
+                    />
+                  )}
                   <DrillTile
                     icon="shuffle"
                     title={t.words.confusableTitle}
@@ -159,6 +174,7 @@ export function WordBoard() {
                   />
                   <DrillTile
                     icon="bolt"
+                    wide={practiced.length > 0}
                     title={t.kana.flashTitle}
                     locked={canFlash ? undefined : t.words.flashLocked}
                     onClick={() => go('/ulangan/kilat', { state: { from: '/kata' } })}
@@ -281,6 +297,21 @@ export function WordBoard() {
             </Button>
           </div>
         )}
+      </BottomSheet>
+      <BottomSheet open={picking} onClose={() => setPicking(false)} title={t.words.pickPaw}>
+        <PickGrid
+          columns={4}
+          cells={practiced.map((section) => ({
+            id: section.pawId,
+            text: String(section.number),
+            done: wordsDone(section.pawId),
+            label: t.words.section(
+              section.number,
+              section.title ? section.title[localeService.locale] : t.paw01.title,
+            ),
+          }))}
+          onPick={(paw) => go(`/latihan-kata?paw=${paw}`)}
+        />
       </BottomSheet>
       {guestPrompt}
     </main>
