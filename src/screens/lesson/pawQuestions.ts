@@ -1,5 +1,12 @@
 import type { PatternNoteRef, Question } from '@/domain/content'
-import { pawLine, pawWordId, pawWords, type PawStep } from '@/domain/paw01'
+import {
+  pawLine,
+  pawRoleWord,
+  pawWordId,
+  pawWords,
+  type PawGrade,
+  type PawStep,
+} from '@/domain/paw01'
 import { paw02, paw02Carriers, paw02WordId, paw02Words, type Paw02Step } from '@/domain/paw02'
 import {
   coursePawWordId,
@@ -23,6 +30,13 @@ const joinLines = (lines: string[]) =>
     .join('')
 
 export const paw02CarrierId = (key: string) => `kanji:${paw02Carriers[key]!.char}`
+/** Peran yang tertukar dijelaskan artinya; kesalahan lain memakai petunjuk umum. */
+export function pawRetryReason(grade: PawGrade): string | undefined {
+  if (grade.status === 'correct' || grade.reason === 'wrongTopic') return undefined
+  const typed = grade.reason === 'role' && pawRoleWord(grade.fragment ?? '')
+  return typed ? t.paw01.means(typed.jp, local(typed.meaning)) : t.paw01.reasons[grade.reason]
+}
+
 export const pawMeaning = (line: Parameters<typeof pawLine>[0]) =>
   t.paw01[line.pattern](local(pawWords[line.predicate]!.meaning))
 
@@ -43,7 +57,7 @@ export function paw01Questions(step: PawStep): Question[] {
         type: 'L07',
         instruction: prompt,
         prompt: { id: prompt },
-        speakerLine: question.npc && pawLine(question.npc),
+        speakerLine: question.npc && pawWords[question.npc]!.jp,
         freeAnswer: true,
         accept: [],
       }

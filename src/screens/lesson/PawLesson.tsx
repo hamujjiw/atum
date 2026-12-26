@@ -17,7 +17,7 @@ import { sessionQuestions, stepSessions } from '@/domain/pawDrill'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { PawFlow } from './PawFlow'
-import { paw01Questions, pawMeaning, withPatternNotes } from './pawQuestions'
+import { paw01Questions, pawMeaning, pawRetryReason, withPatternNotes } from './pawQuestions'
 
 const copy = t.paw01
 const local = (text: { id: string; en: string }) => text[localeService.locale]
@@ -81,7 +81,7 @@ function gradeTyped(step: PawStep, question: TypeQuestion, value: string) {
   if (grade.status === 'correct') return { correct: true }
   const fragment =
     'fragment' in grade && /^(?:role|wrongTopic)$/.test(grade.reason) ? grade.fragment : undefined
-  const reason = !fragment && grade.reason !== 'wrongTopic' ? copy.reasons[grade.reason] : undefined
+  const reason = pawRetryReason(grade)
   const example = grade.status === 'retry' ? pawCorrection(original, value) : undefined
   return {
     correct: false,

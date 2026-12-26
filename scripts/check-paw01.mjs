@@ -97,7 +97,9 @@ export function checkPaw01(paw) {
             learnedWords.has(q.role) && learnedWords.has('self'),
             `${q.key}: peran atau topik belum diajarkan`,
           )
-        if (q.npc) checkLine(q.npc, q.key)
+        // Kalimat lain yang sepola di gelembung kucing terbaca sebagai contoh untuk disalin.
+        if (q.npc)
+          need(learnedWords.has(q.npc), `${q.key}: ucapan kucing harus kata yang sudah diajarkan`)
       } else if (q.kind === 'match') {
         need(keysOnly(q, ['key', 'kind', 'words']), `${q.key}: gunakan rujukan kosakata`)
         need(

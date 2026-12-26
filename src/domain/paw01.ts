@@ -15,7 +15,8 @@ export type Write = {
   target: 'introduce' | 'topic' | 'deny'
   prompt: Text
   role?: string
-  npc?: Line
+  /** Kata yang diucapkan kucing sebelum dibalas. Bukan kalimat sepola: itu terbaca sebagai contoh untuk disalin. */
+  npc?: string
 }
 
 export type Exercise =
@@ -101,6 +102,9 @@ const roles: Record<string, readonly string[]> = {
 
 const knownRole = (noun: string) =>
   Object.keys(roles).find((role) => roles[role]?.includes(katakanaToHiragana(noun)))
+
+/** Kata Paw dari peran yang diketik pengguna, untuk menjelaskan kenapa bukan itu yang diminta. */
+export const pawRoleWord = (noun: string) => pawWords[knownRole(noun) ?? '']
 
 const isPredicate = (text: string) =>
   japanese.test(text) && !/(?:です|じゃない|ます|から|でした|せん)$/.test(text)

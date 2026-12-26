@@ -35,6 +35,7 @@ export const t = {
     audioLine: (n: number) => `Dengar pembicara ${n}`,
     identity: (role: string) => `Saya adalah ${role}.`,
     deny: (role: string) => `Saya bukan ${role}.`,
+    means: (jp: string, meaning: string) => `${jp} artinya ${meaning}.`,
     correct: 'Benar!',
     wrong: 'Belum tepat.',
     tryAgain: 'Coba lagi',

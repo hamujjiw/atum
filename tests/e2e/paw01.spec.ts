@@ -415,12 +415,10 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect(model).toHaveText('わたしはがくせいです')
   await expect(model).not.toHaveText(/[\p{Script=Han}々]/u)
   await expect(page.getByRole('status')).toContainText('Saya adalah mahasiswa.')
+  await expect(page.getByRole('status')).toContainText('せんせい artinya guru.')
   const markedAnswer = (await wrongRole.locator('..').boundingBox())!
   const sheet = (await page.locator('section[class*="feedback"]').boundingBox())!
-  const prompt = (await page
-    .getByText('わたしはせんせいです', { exact: true })
-    .first()
-    .boundingBox())!
+  const prompt = (await page.getByText('はじめまして', { exact: true }).first().boundingBox())!
   expect(markedAnswer.y - (prompt.y + prompt.height)).toBeGreaterThanOrEqual(28)
   // Lembar umpan balik menimpa bagian bawah layar dan soal tidak bergeser saat lembar muncul (Keputusan bagian 1,
   // 8b0ac86), jadi soal tidak lagi ditengahkan ke ruang di atas lembar; jawaban yang ditandai tetap terlihat utuh.

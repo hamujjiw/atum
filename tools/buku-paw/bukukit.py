@@ -395,8 +395,6 @@ def _extract_paw(n, words_so_far):
                             if isinstance(ln, dict) and 'topic' in ln:
                                 add_paw01_line(ln)
                 elif kind == 'write':
-                    if isinstance(ex.get('npc'), dict) and 'topic' in ex['npc']:
-                        add_paw01_line(ex['npc'])
                     if ex.get('role') and ex.get('target') in ('topic', 'deny'):
                         add_paw01_line({
                             'pattern': 'deny' if ex['target'] == 'deny' else 'identity',
