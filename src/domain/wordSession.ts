@@ -14,6 +14,7 @@ import { distinctValues, pickDistractors, sameKindFirst } from './distractorPick
 import { hasKanji } from './hints'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { sharesSense } from './meaningOverlap'
+import { practiceFocus } from './practiceFocus'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
@@ -336,19 +337,13 @@ export function planWordSession(
     return { questions, freshIds: fresh.map((item) => item.id) }
   }
 
-  const weakest = [...learned]
-    .sort((a, b) => {
-      const left = progress[a.id]
-      const right = progress[b.id]
-      return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
-    })
-    .slice(0, PRACTICE_SIZE)
+  const focus = practiceFocus(learned, progress, PRACTICE_SIZE)
   const pool = poolOf(learned)
-  const questions: Question[] = shuffle(weakest).map((word, index) =>
+  const questions: Question[] = shuffle(focus).map((word, index) =>
     card(word, index % 2 === 0 ? 'word' : 'emoji', pool, 3),
   )
   const practiceMatch = pickMatchItems(
-    sample(weakest, MATCH_PAIRS),
+    sample(focus, MATCH_PAIRS),
     learned,
     (item) => ({ id: item.id, left: item.jp, right: meaningOf(item) }),
     MATCH_PAIRS,

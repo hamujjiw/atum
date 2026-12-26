@@ -246,8 +246,8 @@ KARTU = {
     (15, 'to'): (
         'Buat bilang bersama siapa',
         'To say who you do it with',
-        'Dengan teman: 友だち[と]行きます\nDengan ibu: はは[と]行きます',
-        'With a friend: 友だち[と]行きます\nWith mom: はは[と]行きます',
+        'Pergi dengan teman: 友だち[と]行きます\nPergi dengan ibu: はは[と]行きます',
+        'Go with a friend: 友だち[と]行きます\nGo with mom: はは[と]行きます',
     ),
     (16, 'masenka'): (
         'Buat mengajak dengan halus',

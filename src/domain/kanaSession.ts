@@ -22,6 +22,7 @@ import {
 } from './confusable'
 import { KANA_GROUPS, KATA_TYPE_MAX } from './kanaGate'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
+import { practiceFocus } from './practiceFocus'
 import { kanaToRomaji, katakanaToHiragana, toKana } from './romaji'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
@@ -30,7 +31,6 @@ import type { SrsItem } from './srs'
 const LEARN_MAX = 5
 const PRACTICE_SIZE = 7
 /** Tempat di sesi Latihan untuk huruf paling lemah; sisanya bergiliran. */
-const PRACTICE_WEAK = 3
 /** Minimal huruf yang sudah dipelajari untuk membuka Tebak cepat 1 menit. */
 export const KANA_FLASH_MIN = 4
 
@@ -654,7 +654,7 @@ export function planKanaSession(
   }
   return {
     questions: kanaPracticeQuestions(
-      practiceFocus(learned, srs),
+      practiceFocus(learned, srs, PRACTICE_SIZE),
       learned,
       srs,
       words,
@@ -722,29 +722,4 @@ export function buildKanaFlashDeck(
     round += 1
   }
   return deck
-}
-
-const errorRate = (item?: SrsItem) => (item ? item.ng / Math.max(1, item.ok + item.ng) : 0)
-
-/**
- * Huruf yang dilatih: beberapa yang paling lemah (level terendah, lalu paling sering salah), sisanya huruf yang paling
- * lama tidak dilatih. Huruf yang sama kuatnya diurutkan acak, jadi sesudah lulus kana (semua huruf setara) tiap
- * latihan berganti huruf dan lama-lama mencakup semuanya.
- */
-function practiceFocus(learned: Item[], srs: Record<string, SrsItem>): Item[] {
-  const last = (item: Item) => srs[item.id]?.last ?? 0
-  const ranked = shuffle(learned)
-  const weak = [...ranked]
-    .sort((a, b) => {
-      const left = srs[a.id]
-      const right = srs[b.id]
-      return (
-        (left?.lvl ?? 0) - (right?.lvl ?? 0) ||
-        errorRate(right) - errorRate(left) ||
-        last(a) - last(b)
-      )
-    })
-    .slice(0, PRACTICE_WEAK)
-  const rest = ranked.filter((item) => !weak.includes(item)).sort((a, b) => last(a) - last(b))
-  return [...weak, ...rest].slice(0, PRACTICE_SIZE)
 }

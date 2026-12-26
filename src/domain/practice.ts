@@ -1,4 +1,5 @@
 import type { Course, Item, MatchQuestion, Question } from './content'
+import { lastSessionIds } from './practiceFocus'
 import { buildReviewQuestions, distractors } from './reviewQuestions'
 import { isSentence } from './sessionVariety'
 import { dueItemIds, REVIEW_SESSION_SIZE, type SrsItem } from './srs'
@@ -66,8 +67,15 @@ function uniquePairs(words: Item[]): Item[] {
 }
 
 function weakestIds(srs: Record<string, SrsItem>, limit = PRACTICE_SIZE): string[] {
+  const resting = lastSessionIds(Object.keys(srs), srs, limit)
   return Object.entries(srs)
-    .sort(([, a], [, b]) => a.lvl - b.lvl || b.ng - b.ok - (a.ng - a.ok) || a.last - b.last)
+    .sort(
+      ([idA, a], [idB, b]) =>
+        Number(resting.has(idA)) - Number(resting.has(idB)) ||
+        a.lvl - b.lvl ||
+        b.ng - b.ok - (a.ng - a.ok) ||
+        a.last - b.last,
+    )
     .slice(0, limit)
     .map(([id]) => id)
 }
@@ -242,6 +250,7 @@ export function buildUnitPractice(
   voiced?: (text: string) => boolean,
 ): Question[] {
   srs = inCourse(srs, dictionary)
+  const resting = lastSessionIds(unitItems, srs, UNIT_PRACTICE_SIZE)
   const ids = unitItems
     .filter(
       (id) => srs[id] && (dictionary[id]?.type === 'vocab' || dictionary[id]?.type === 'pattern'),
@@ -252,8 +261,10 @@ export function buildUnitPractice(
       if (!left || !right) return 0
       return (
         Number(right.due <= now) - Number(left.due <= now) ||
+        Number(resting.has(a)) - Number(resting.has(b)) ||
         left.lvl - right.lvl ||
-        right.ng - left.ng
+        right.ng - left.ng ||
+        left.last - right.last
       )
     })
     .slice(0, UNIT_PRACTICE_SIZE)

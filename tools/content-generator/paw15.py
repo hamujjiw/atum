@@ -88,8 +88,8 @@ MOTHER_SHOP = L('{mother}と{shop}に{go-masu}', 'Saya pergi ke toko dengan ibu.
 FAMILY_EAT = L('{family}と{eat-masu}', 'Saya makan dengan keluarga.', 'I eat with my family.', 'to')
 FRIEND_STUDY = L('{friend}と{study-masu}', 'Saya belajar dengan teman.', 'I study with a friend.', 'to')
 ASK_WHO = L('{who}と{go-masu}か', 'Pergi dengan siapa?', 'Who are you going with?', 'to')
-SAY_FRIEND = L('{friend}と{go-masu}', 'Dengan teman.', 'With a friend.', 'to')
-SAY_FAMILY = L('{family}と{go-masu}', 'Dengan keluarga.', 'With my family.', 'to')
+SAY_FRIEND = L('{friend}と{go-masu}', 'Saya pergi dengan teman.', 'I go with a friend.', 'to')
+SAY_FAMILY = L('{family}と{go-masu}', 'Saya pergi dengan keluarga.', 'I go with my family.', 'to')
 
 GROUPS = {
     'vehicles': ['train', 'subway', 'shinkansen', 'bicycle'],
