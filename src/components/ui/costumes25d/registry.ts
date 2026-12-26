@@ -1,4 +1,5 @@
 import type { SetId } from '@/domain/costume'
+import { optionalChunk } from '@/lib/staleVoiceReload'
 import type { Costume25DBatch, Costume25DEntry } from './types'
 
 type BatchLoader = () => Promise<Costume25DBatch>
@@ -79,7 +80,7 @@ export async function loadCostume25D(id: SetId): Promise<Costume25DEntry | null>
 
   let pending = inflightLoaders.get(loader)
   if (!pending) {
-    pending = loader()
+    pending = optionalChunk(loader)
       .then((batch) => {
         for (const [key, entry] of Object.entries(batch) as [
           SetId,

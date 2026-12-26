@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { useMixedKanaInput, useTypeToFocus, type KanaScriptMode } from '@/hooks/useKanaInput'
 import { useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { BottomSheet, Icon, Jp } from '@/components/ui'
@@ -7,7 +7,8 @@ import { useAid } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { AUDIO_FAILED_EVENT } from '@/services/local/audioService'
 import { wordReadingOf } from '@/services/local/contentService'
-import type { TypeQuestion } from '@/domain/content'
+import type { PatternNoteRef, TypeQuestion } from '@/domain/content'
+import { optionalChunk } from '@/lib/staleVoiceReload'
 import { t } from '@/strings'
 import { KanaScriptToggle } from './KanaScriptToggle'
 import { ListenButton } from './ListenButton'
@@ -15,9 +16,9 @@ import { Speech } from './Speech'
 import { Utterance } from './Utterance'
 import styles from './Exercises.module.css'
 
+type PatternNoteView = ComponentType<{ note: PatternNoteRef }>
 const loadPatternNote = () =>
-  import('@/components/app/PatternNote').then((module) => ({ default: module.PatternNote }))
-const PatternNote = lazy(loadPatternNote)
+  optionalChunk(() => import('@/components/app/PatternNote').then((module) => module.PatternNote))
 
 interface TypeExerciseProps {
   question: TypeQuestion
@@ -131,12 +132,21 @@ export function TypeExercise({
   const katakana = kana.katakana
   const { note } = question
   const [noteOpen, setNoteOpen] = useState(false)
+  const [PatternNote, setPatternNote] = useState<PatternNoteView | 'failed' | null>(null)
   const preview = checked ? null : kana.preview
   const [audioFailedFor, setAudioFailedFor] = useState<string | null>(null)
   const audioHint = Boolean(question.audioText) && audioFailedFor === question.id
 
   useEffect(() => {
-    if (note) void loadPatternNote()
+    if (!note) return
+    let alive = true
+    loadPatternNote().then(
+      (view) => alive && setPatternNote(() => view),
+      () => alive && setPatternNote('failed'),
+    )
+    return () => {
+      alive = false
+    }
   }, [note])
 
   useEffect(() => {
@@ -215,7 +225,7 @@ export function TypeExercise({
       )}
       {intro}
       <div className={styles.typeField}>
-        {note && !checked && (
+        {note && !checked && PatternNote !== 'failed' && (
           <button
             type="button"
             className={styles.noteButton}
@@ -292,13 +302,13 @@ export function TypeExercise({
           </div>
         )}
       </div>
-      {note && (
+      {note && PatternNote !== 'failed' && (
         <BottomSheet
           open={noteOpen && !checked}
           onClose={() => setNoteOpen(false)}
           title={<Jp>{note.title}</Jp>}
         >
-          <Suspense>{noteOpen && <PatternNote note={note} />}</Suspense>
+          {noteOpen && PatternNote && <PatternNote note={note} />}
         </BottomSheet>
       )}
     </>

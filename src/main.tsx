@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { scheduleStaleVoiceReload } from './lib/staleVoiceReload'
+import { reloadForMissingChunk, scheduleStaleVoiceReload } from './lib/staleVoiceReload'
 import { isDashboardHost } from './domain/adminDashboardHost'
 import { hasLocalOriginSession, stripTrailingDotUrl } from './domain/canonicalHost'
 import { initInstallPrompt } from './hooks/useInstallPrompt'
@@ -241,8 +241,8 @@ if (
 // supaya mendapat versi terbaru; jeda 10 detik mencegah muat ulang berulang kalau berkasnya memang rusak.
 // Jangan panggil event.preventDefault(): di Vite 8, mencegah error membuat impor selesai sebagai undefined
 // dan sempat memicu TypeError sebelum halaman sempat dimuat ulang.
-window.addEventListener('vite:preloadError', () => {
-  reloadOnceAfterDeploy()
+window.addEventListener('vite:preloadError', (event) => {
+  reloadForMissingChunk(event.payload, () => window.location.pathname, reloadOnceAfterDeploy)
 })
 
 // Berkas suara berhash (index.json / voice-*.bin) yang sudah terhapus setelah deploy baru dibalas fallback
