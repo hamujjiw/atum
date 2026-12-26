@@ -21,6 +21,7 @@ import { sharesSense } from './meaningOverlap'
 import { distinctValues, pickDistractors, sameKindFirst } from './distractorPick'
 import { kanjiWordClass } from './wordClass'
 import { kanjiReadingMap } from './readingLetters'
+import { practiceFocus } from './practiceFocus'
 import { sample, shuffle } from './shuffle'
 import { isKanjiLearned, type SrsItem } from './srs'
 
@@ -303,13 +304,13 @@ export function planKanjiSession(
         !hasKanji(char) || isKanjiLearned(srs, char === '々' ? (chars[index - 1] ?? char) : char),
     )
   }
-  // Kata yang paling lemah (atau belum pernah dijawab) di hafalan per pasangan kanji dan kata didahulukan. Kata yang
-  // memuat kanji belum dipelajari (学校 tanpa 校) tidak dipakai.
+  // Kata yang paling lemah (atau belum pernah dijawab) di hafalan per pasangan kanji dan kata didahulukan, lalu yang
+  // paling lama tidak dilatih. Kata yang memuat kanji belum dipelajari (学校 tanpa 校) tidak dipakai.
   const weakestWord = (kanji: Item): KanjiWord | undefined =>
     shuffle(wordsOf(kanji).filter(canTestReading)).sort((a, b) => {
       const left = wordSrs[kanjiWordId(a.jp)]
       const right = wordSrs[kanjiWordId(b.jp)]
-      return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
+      return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (left?.last ?? 0) - (right?.last ?? 0)
     })[0]
   const all = kanjiOrder(dictionary)
   const visibleSigns = visibleCitySigns(signs, dictionary, includeHidden)
@@ -389,17 +390,11 @@ export function planKanjiSession(
     }
   }
 
-  const weakest = [...learned]
-    .sort((a, b) => {
-      const left = srs[a.id]
-      const right = srs[b.id]
-      return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
-    })
-    .slice(0, PRACTICE_SIZE)
+  const focus = practiceFocus(learned, srs, PRACTICE_SIZE)
   const pool = poolOf(learned)
   const words = wordPool(learned)
   const questions: Question[] = []
-  shuffle(weakest).forEach((kanji, index) => {
+  shuffle(focus).forEach((kanji, index) => {
     const word = weakestWord(kanji)
     if (index % 3 === 0)
       questions.push(word ? wordMeaning(kanji, word, words) : meaning(kanji, pool, 3))
@@ -409,18 +404,18 @@ export function planKanjiSession(
     }
   })
   const practiceMatch = pickMatchItems(
-    sample(weakest, MATCH_PAIRS),
+    sample(focus, MATCH_PAIRS),
     learned,
     (item) => ({ id: item.id, left: item.jp, right: meaningOf(item) }),
     MATCH_PAIRS,
   )
   if (practiceMatch.length >= 3) questions.splice(3, 0, match(practiceMatch))
-  const built = shuffle(weakest.flatMap(wordsOf))
+  const built = shuffle(focus.flatMap(wordsOf))
     .map((word) => build(word, byChar(learned), pool))
     .find(Boolean)
   if (built) questions.push(built)
   for (const sign of sample(readable(learned), 2)) questions.push(signQuestion(sign, visibleSigns))
-  for (const kanji of weakest.slice(0, 2))
+  for (const kanji of focus.slice(0, 2))
     questions.push(pickKanji(kanji, pool, 3), trace(kanji, false))
   return {
     questions: withBareEnding(questions, new Set(learned.map((item) => item.jp))),

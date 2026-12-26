@@ -19,8 +19,8 @@ const FLASH_MISSED_MAX = 30
 /** Setiap kelipatan kombo ini menambah waktu. */
 const FLASH_BONUS_EVERY = 5
 export const FLASH_BONUS_SECONDS = 2
-/** Butir yang paling baru dipelajari untuk cakupan "Yang baru". */
-const FLASH_RECENT = 20
+/** Kata yang paling baru disentuh untuk cakupan "Terbaru"; sekitar tiga kali isi satu tantangan 60 detik. */
+const FLASH_RECENT = 60
 export const FLASH_MIN_WORDS = 4
 const FLASH_DECK_MAX = 80
 /** Disimpan di progress.lessons tanpa migrasi: bestAccuracy berisi skor terbaik. */
@@ -36,7 +36,13 @@ function flashWords(
   const learned = Object.entries(inCourse(srs, dictionary))
     .filter(([id]) => dictionary[id]?.type === 'vocab' && dictionary[id]?.meaning)
     .sort(([, a], [, b]) => b.last - a.last)
-  const picked = scope === 'recent' ? learned.slice(0, FLASH_RECENT) : learned
+  // Tiap jawaban ikut memperbarui `last`, jadi urutan `last` saja mengunci kata yang sama. Di antara kata terbaru,
+  // yang paling jarang dijawab didahulukan.
+  const answered = ({ ok, ng }: SrsItem) => ok + ng
+  const picked =
+    scope === 'recent'
+      ? shuffle(learned.slice(0, FLASH_RECENT)).sort(([, a], [, b]) => answered(a) - answered(b))
+      : shuffle(learned)
   return picked.flatMap(([id]) => (dictionary[id] ? [dictionary[id]] : []))
 }
 
@@ -65,7 +71,7 @@ export function buildFlashDeck(
   const deck: ChoiceQuestion[] = []
   let round = 0
   while (deck.length < 40) {
-    for (const item of shuffle(words)) {
+    for (const item of round === 0 ? words : shuffle(words)) {
       // Pengecoh dihitung per soal; dengan ribuan kata (tampilan admin) deck yang tak dibatasi membekukan layar.
       if (deck.length >= FLASH_DECK_MAX) break
       const kind = (deck.length + round) % 3

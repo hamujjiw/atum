@@ -138,6 +138,7 @@ import kanaJson from '../../content/kana.json' with { type: 'json' }
 import itemsJson from '../../content/items.json' with { type: 'json' }
 import unitFU9 from '../../content/units/f-u9.json' with { type: 'json' }
 import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
+import { planWordSession } from '../../src/domain/wordSession.ts'
 import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
 import { ticketQuestions } from '../../src/domain/ticket.ts'
 import { BADGE_IDS, CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
@@ -1429,7 +1430,7 @@ test('tantangan kilat: deret soal dari kata yang dipelajari dan bonus waktu tiap
   const { readFileSync } = await import('node:fs')
   const items = JSON.parse(readFileSync('content/items.json', 'utf8')) as Item[]
   const dictionary = Object.fromEntries(items.map((item) => [item.id, item]))
-  const vocab = items.filter((item) => item.type === 'vocab' && item.meaning).slice(0, 30)
+  const vocab = items.filter((item) => item.type === 'vocab' && item.meaning).slice(0, 80)
   const srs = Object.fromEntries(
     vocab.map((item, index) => [item.id, { lvl: 1, due: 0, ok: 0, ng: 0, last: index }]),
   )
@@ -1438,8 +1439,8 @@ test('tantangan kilat: deret soal dari kata yang dipelajari dan bonus waktu tiap
   expect(buildFlashDeck(few, dictionary, 'all')).toEqual([])
   const recent = buildFlashDeck(srs, dictionary, 'recent')
   expect(recent.length).toBeGreaterThanOrEqual(40)
-  // Cakupan "Yang baru": hanya 20 kata yang paling baru dipelajari.
-  const newest = new Set(vocab.slice(-20).map((item) => item.id))
+  // Cakupan "Terbaru": hanya 60 kata yang terakhir disentuh.
+  const newest = new Set(vocab.slice(-60).map((item) => item.id))
   expect(recent.every((q) => q.items.every((id) => newest.has(id)))).toBe(true)
   expect(new Set(recent.map((q) => q.type))).toEqual(new Set(['L03', 'L04']))
   expect(recent.every((q) => q.choices.includes(q.answer))).toBe(true)
@@ -1601,6 +1602,69 @@ test('latihan huruf sesudah lulus kana: huruf bergiliran ke semua huruf, yang le
     const { questions } = planKanaSession('practice', table, 'hira', srs, dictionary)
     expect(practised(questions).has(weak)).toBe(true)
   }
+})
+
+test('latihan bebas berganti butir tiap sesi walau level tidak naik', () => {
+  const items = itemsJson as unknown as Item[]
+  const dictionary = Object.fromEntries(items.map((item) => [item.id, item]))
+  const now = 1_800_000_000_000
+  const words = items.filter((item) => item.type === 'vocab').slice(0, 300)
+  const kanji = items.filter((item) => item.type === 'kanji').slice(0, 100)
+  const open = new Set(kanji.map((item) => item.jp))
+  const unit = words.slice(0, 40).map((item) => item.id)
+  type Srs = Record<string, SrsItem>
+  const plans: { name: string; learned: Item[]; plan: (srs: Srs, now: number) => Question[] }[] = [
+    {
+      name: 'kata',
+      learned: words,
+      plan: (srs) => planWordSession('practice', srs, words).questions,
+    },
+    {
+      name: 'kanji',
+      learned: kanji,
+      plan: (srs) => planKanjiSession('practice', srs, dictionary, [], {}, open).questions,
+    },
+    {
+      name: 'kata lemah',
+      learned: words,
+      plan: (srs, at) => buildPractice('weak', srs, dictionary, at, () => true),
+    },
+    {
+      name: 'ulang unit',
+      learned: words.slice(0, 40),
+      plan: (srs, at) => buildUnitPractice(unit, srs, dictionary, [], at, () => true),
+    },
+    {
+      name: 'kilat terbaru',
+      learned: words,
+      plan: (srs) => buildFlashDeck(srs, dictionary, 'recent', () => true).slice(0, 20),
+    },
+  ]
+  // Semua setara, atau tiga butir lebih lemah dari yang lain.
+  for (const weaker of [0, 3])
+    for (const { name, learned, plan } of plans) {
+      let srs: Srs = Object.fromEntries(
+        learned.map((item, i) => [
+          item.id,
+          { lvl: i < weaker ? 1 : 3, due: now * 2, ok: 1, ng: 0, last: now - 1000 - i },
+        ]),
+      )
+      const times = new Map<string, number>()
+      for (let session = 0; session < 6; session += 1) {
+        const at = now + session * 60_000
+        const ids = [...new Set(plan(srs, at).flatMap((question) => question.items))].filter(
+          (id) => srs[id],
+        )
+        for (const id of ids) times.set(id, (times.get(id) ?? 0) + 1)
+        srs = applyAnswers(
+          srs,
+          ids.map((id) => ({ itemIds: [id], correct: true })),
+          at,
+        ).items
+      }
+      expect(times.size, name).toBeGreaterThanOrEqual(30)
+      expect(Math.max(...times.values()), name).toBeLessThan(6)
+    }
 })
 
 test('ulang unit tamat: soal kalimat dari unit itu, bukan pola sebagai kata', () => {
