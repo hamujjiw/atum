@@ -56,6 +56,36 @@ test('ulang kanji satu Paw: hanya kanji Paw itu yang dikenalkan, dan yang belum 
   expect(locked.questions).toEqual([])
 })
 
+test('ulang kanji: panjang sesinya wajar di semua Paw, dan setiap kanjinya dikenalkan, ditulis, dan diuji', () => {
+  const all = Object.values(items).filter((item) => item.type === 'kanji')
+  const srs = learned(all.map(({ id }) => id))
+  for (let paw = 1; paw <= 168; paw += 1) {
+    const ids = kanjiOf(paw).map(({ id }) => id)
+    if (ids.length === 0) continue
+    const { questions } = planKanjiSession(
+      'learn',
+      srs,
+      items,
+      [],
+      {},
+      undefined,
+      false,
+      new Set(ids),
+    )
+    expect(questions.length, `paw-${paw}`).toBeLessThanOrEqual(24)
+    for (const id of ids) {
+      const own = questions.filter((question) => question.items.includes(id))
+      expect(own.some(({ type }) => type === 'L08')).toBe(true)
+      expect(own.filter(({ type }) => type !== 'L08').length).toBeGreaterThanOrEqual(2)
+    }
+    for (const question of questions)
+      if (question.type === 'L03' || question.type === 'L04') {
+        expect(question.choices).toContain(question.answer)
+        expect(new Set(question.choices).size).toBe(question.choices.length)
+      }
+  }
+})
+
 test('tanpa bantuan: semua soal arti tampil polos, dan hanya dari kota yang dipilih', () => {
   const ids = [2, 3, 4, 5].flatMap((paw) => kanjiOf(paw).map(({ id }) => id))
   const only = new Set(ids.slice(0, 6))
@@ -170,6 +200,25 @@ test('ulang kanji satu Paw sampai selesai, lalu kotaknya bertanda', async ({ pag
   await reopen()
   await expect(sheet.getByRole('button', { name: /Paw 2.*sudah dilatih/ })).toBeVisible()
   await expect(sheet.getByRole('button', { name: /sudah dilatih/ })).toHaveCount(1)
+})
+
+test('kanji lama tanpa Paw tidak jadi kotak yang tidak bisa dibuka', async ({ page }) => {
+  const old = Object.values(items)
+    .filter((item) => item.type === 'kanji' && item.paw === undefined)
+    .map(({ id }) => id)
+  expect(old.length).toBeGreaterThan(0)
+  await open(
+    page,
+    [...[73, 74].flatMap((paw) => kanjiOf(paw).map(({ id }) => id)), ...old],
+    '/kana',
+  )
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('radio', { name: 'N4', exact: true }).click()
+  await expect(page.getByRole('progressbar', { name: /^Kobe/ })).toBeVisible()
+  await openDrill(page, 'Latihan', 'Ulangi kanji')
+  const sheet = page.getByRole('dialog', { name: 'Ulangi yang mana?' })
+  await expect(sheet.locator('[class*="cell"]')).toHaveCount(2)
+  await expect(sheet.locator('[class*="cell"]').last()).toContainText('Paw 74')
 })
 
 test('menulis satu baris: pindah di dalam barisnya saja, dan bertanda sesudah semuanya ditulis', async ({

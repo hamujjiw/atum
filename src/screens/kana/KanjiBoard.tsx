@@ -132,6 +132,8 @@ export function KanjiBoard() {
   const writePaws = (shelf?.paws ?? [])
     .map((paw) => ({ paw: paw.paw, kanji: paw.kanji.filter((item) => level(item.id) > 0) }))
     .filter((group) => group.kanji.length > 0)
+  // Kanji lama tanpa Paw tetap bisa ditulis lewat Tulis semua, tapi tidak punya kotak sendiri.
+  const pawGroups = writePaws.filter((group) => group.paw !== undefined)
   const toWrite = writePaws.find((group) => String(group.paw) === writePaw)?.kanji ?? learnedKanji
   const writeDone = usePracticeMarks('write')
   const relearnDone = usePracticeMarks('kanji')
@@ -154,7 +156,7 @@ export function KanjiBoard() {
   const pick = (kind: 'write' | 'relearn') => {
     if (guestBlocked) go('/kana', { state: { script: 'kanji' } })
     // Satu kelompok saja tidak perlu dipilih: langsung menulis.
-    else if (kind === 'write' && writePaws.length < 2) startWriting(null)
+    else if (kind === 'write' && pawGroups.length < 2) startWriting(null)
     else setPicking(kind)
   }
   const startWriting = (paw: string | null) => {
@@ -244,7 +246,7 @@ export function KanjiBoard() {
                       onClick={() => go(`/latihan-kana/kanji?kota=${value}&bantuan=0`)}
                     />
                   )}
-                  {stamped > 0 && (
+                  {pawGroups.length > 0 && (
                     <DrillTile
                       icon="review"
                       title={t.kana.relearn}
@@ -267,7 +269,7 @@ export function KanjiBoard() {
                   <DrillTile
                     icon="bolt"
                     title={t.kana.flashTitle}
-                    wide={learned > 0 && stamped === 0}
+                    wide={learned > 0 && pawGroups.length === 0}
                     locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
                     onClick={() => go('/kana/kilat/kanji')}
                   />
@@ -471,10 +473,10 @@ export function KanjiBoard() {
         <PickGrid
           jp
           columns={4}
-          cells={writePaws.map((group) => ({
+          cells={pawGroups.map((group) => ({
             id: String(group.paw),
             text: group.kanji[0]!.jp,
-            note: group.paw === undefined ? '' : `Paw ${group.paw}`,
+            note: `Paw ${group.paw}`,
             done: (picking === 'relearn' ? relearnDone : writeDone)(pawKey(group.paw)),
           }))}
           onPick={(paw) =>

@@ -129,7 +129,10 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
       script: kanaScript,
       newItemIds: plan.freshIds,
       answers: result.answers.map((answer) => ({
-        itemIds: answer.itemIds,
+        // Kata pembawa di belajar ulang bukan butir hafalan; tanpa ini sesinya terhitung materi baru di balapan.
+        itemIds: paw
+          ? answer.itemIds.filter((id) => !id.startsWith('kanjicarrier:'))
+          : answer.itemIds,
         correct: answer.correct,
         production: plan.questions.some(
           (question) =>

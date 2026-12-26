@@ -339,8 +339,11 @@ export function planKanjiSession(
       ? learned.filter((item) => only.has(item.id))
       : nextKanjiToLearn(dictionary, srs, available)
     if (only && fresh.length === 0) return { questions: [], freshIds: [] }
+    // Satu Paw bisa berisi 5 kanji, sedangkan belajar pertama 2 per sesi. Lebih dari itu alurnya diringkas (tiap kanji
+    // kartu, menulis, dan dua soal) supaya panjang sesinya tetap setara.
+    const brief = fresh.length > KANJI_BATCH
     const others = learned.filter((item) => !fresh.includes(item))
-    const warm = sample(others, 2)
+    const warm = brief ? [] : sample(others, 2)
     const known = [...fresh, ...others]
     const pool = poolOf(known)
     const words = wordPool(known)
@@ -363,6 +366,10 @@ export function planKanjiSession(
           answer: first.meaning,
           items: [`kanjicarrier:${kanji.jp}`],
         })
+      if (brief) {
+        questions.push(trace(kanji, true))
+        continue
+      }
       questions.push(meaning(kanji, pool, 2), trace(kanji, true))
       if (first) questions.push(wordMeaning(kanji, first, words))
       if (second) questions.push(wordMeaning(kanji, second, words))
@@ -393,7 +400,7 @@ export function planKanjiSession(
     return {
       questions: [
         ...withBareEnding(questions, new Set(known.map((item) => item.jp))),
-        ...fresh.map((item) => trace(item, false)),
+        ...(brief ? [] : fresh.map((item) => trace(item, false))),
       ],
       freshIds: only ? [] : fresh.map((item) => item.id),
     }

@@ -328,7 +328,7 @@ Saran pengguna, tampilan disetujui pemilik 26 Desember 2026. Tempatnya di Ulanga
 Keputusan pemilik 26 Desember 2026, dari saran pengguna (belajar kanji bisa diulang, menulis per kelompok, kata per bab). Gratis, dan mengikuti aturan buka yang sama dengan materinya.
 
 - **Letaknya di menu Latihan**, bukan tombol di judul Paw. Ubinnya selalu genap dua kolom; kalau jumlahnya ganjil, yang terakhir selebar dua kolom.
-- **Ulangi kanji** mengulang kanji satu Paw dengan alur belajar pertama: kartu, arti, menulis, lalu tanpa bantuan. Kartunya berlabel "Diingat lagi". Hanya kanji yang sudah dipelajari yang ikut, juga lewat alamat langsung. **Kenali kanji** dan **Tanpa bantuan** hanya memakai kanji kota yang sedang dipilih.
+- **Ulangi kanji** mengulang kanji satu Paw dengan alur belajar pertama: kartu, arti, menulis, lalu tanpa bantuan. Kartunya berlabel "Diingat lagi". Hanya kanji yang sudah dipelajari yang ikut, juga lewat alamat langsung. Paw berisi lebih dari 2 kanji memakai alur ringkas (tiap kanji: kartu, menulis, dan dua soal), jadi satu sesi paling banyak 24 soal. **Kenali kanji** dan **Tanpa bantuan** hanya memakai kanji kota yang sedang dipilih.
 - **Menulis** memilih satu baris kana (ん ikut baris わ) atau kanji satu Paw, atau "Tulis semua". Kalau baru ada satu kelompok, langsung menulis. Saklar **Contoh** di pojok lembar membuka atau menutup contoh kapan saja.
 - **Kata per Paw** hanya menguji kata Paw itu; pengecohnya boleh dari Paw lain yang sudah dipelajari.
 - **Bentuk pilihannya satu** (`PickGrid`, juga untuk partikel): kotak sama besar, satu huruf besar dan satu keterangan pendek, tanpa furigana, muat tanpa gulir.
