@@ -27,7 +27,7 @@ BOOK = Book(
             'deshita',
             'Nでした: menyatakan keadaan yang sudah lewat',
             'waktu lalu + は + kata benda + でした; どうでしたか',
-            examples=['きのうは雨でした', 'きのうは休みでした', 'きのうの天気は雨でした', '天気はどうでしたか', '寒い冬でした'],
+            examples=['きのうは雨でした', '母はてんいんでした', 'ここは駅でした', '天気はどうでしたか', '寒い冬でした'],
             body='Kalau kata kerja memakai ました, maka *kata benda* (termasuk cuaca seperti 雨, 晴れ, 雪, dan hari libur 休み) '
                  'mengubah *です* menjadi *でした* untuk waktu lampau: *雨＋です → 雨でした* ("kemarin hujan"), '
                  '*休み＋です → 休みでした* ("kemarin libur"). Untuk bertanya "bagaimana (dulu)?", pakai *どうでしたか*.',
@@ -46,7 +46,7 @@ BOOK = Book(
             'janakatta',
             'Nじゃなかったです: menyangkal keadaan masa lalu',
             'waktu lalu + は + kata benda + じゃなかったです',
-            examples=['きのうは雨じゃなかったです', 'きょねんは学生じゃなかったです', '天気は晴れじゃなかったです', 'いいえ、雨じゃなかったです'],
+            examples=['きのうは雨じゃなかったです', 'きょねんは学生じゃなかったです', 'ばんごはんは魚じゃなかったです', 'ここは病院じゃなかったです'],
             body='Untuk menyangkal kata benda di masa lalu, ubah *じゃないです* (Paw 01) menjadi *じゃなかったです*: '
                  '*雨＋じゃないです → 雨じゃなかったです* ("tidak hujan"), *学生＋じゃないです → 学生じゃなかったです* '
                  '("dulu bukan mahasiswa").',
@@ -97,7 +97,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('きのうは雪でした'),
+        read('おもしろい本でした'),
         read('暑い夏でした'),
         write('Tulis: "Film yang menarik."', 'おもしろい映画でした'),
         kanji_write(('てんき', '天気'), ('あめ', '雨')),

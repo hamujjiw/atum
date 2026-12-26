@@ -26,7 +26,7 @@ BOOK = Book(
             'mashouka',
             'Vましょうか: mengusulkan rencana ("bagaimana kalau ...?")',
             '(kata tanya / tempat) + Vましょうか',
-            examples=['駅で会いましょうか', 'なにを食べましょうか', '何時に会いましょうか', 'どちらを買いましょうか'],
+            examples=['公園で会いましょうか', 'なにを食べましょうか', '何時に会いましょうか', 'どちらを買いましょうか'],
             body='Tambahkan *か* di belakang ましょう menjadi *ましょうか* untuk mengusulkan rencana bersama ("bagaimana kalau '
                  'kita ...?") atau bertanya saran saat mengambil keputusan bareng, seperti *なにを食べましょうか* ("kita makan apa?").',
             tips=[
@@ -43,7 +43,7 @@ BOOK = Book(
             'to-ya',
             'NとN dan NやN: daftar lengkap vs daftar contoh',
             'benda A + と + benda B (lengkap); benda A + や + benda B (dan lain-lain)',
-            examples=['パンとたまごを食べます', 'おかしとジュースです', 'おかしやジュースを買います', '映画館やレストランに行きます'],
+            examples=['パンとたまごを食べます', '肉と野菜を食べます', 'シャツやズボンを買います', '映画館やレストランに行きます'],
             body='Keduanya menghubungkan kata benda seperti "dan", tetapi maknanya berbeda. *と* dipakai saat kamu menyebut '
                  '*semua* barangnya (*パンとたまご* = hanya roti dan telur). *や* dipakai saat kamu hanya menyebut *beberapa '
                  'contoh* dari daftar yang lebih panjang (*おかしやジュース* = kue, jus, dan lain-lain).',
@@ -61,7 +61,7 @@ BOOK = Book(
             'ka',
             'NかN: menyatakan pilihan "A atau B"',
             'pilihan A + か + pilihan B + partikel + Vます / です',
-            examples=['コーヒーかジュースを飲みます', 'レストランかきっさてんで会いましょう', '一人か二人です'],
+            examples=['コーヒーかジュースを飲みます', 'バスか電車で行きます', '土曜日か日曜日に会いましょう'],
             body='Letakkan partikel *か* di antara dua kata benda untuk arti *"atau"*: *コーヒーかジュース* ("kopi atau jus"), '
                  '*一人か二人* ("satu atau dua orang"). Partikel penanda objek atau tempat cukup dipasang sekali di akhir.',
             tips=[
@@ -106,7 +106,7 @@ BOOK = Book(
     ],
     final=[
         read('ほかになにを買いますか'),
-        read('コーヒーかジュースを飲みます'),
+        read('りんごかバナナを食べます'),
         write('Tulis: "Kue dan jus."', 'おかしとジュースです'),
         write('Tulis: "Kalau begitu, ayo bertemu di stasiun."', 'それでは駅で会いましょう'),
     ],

@@ -76,6 +76,7 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
     .map(read)
   const allKeys = new Set(files.flatMap(({ words }) => words.map(({ key }) => key)))
   const prior = new Set()
+  const priorPatterns = new Set()
   const words = new Map(files.flatMap(({ words }) => words.map((word) => [word.key, word])))
   let g10Sessions = 0
   let g10WordsTotal = 0
@@ -83,7 +84,18 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
   let g10MaxWithPat = 0
   let g10MaxPats = 0
   for (const course of files) {
-    problems.push(...checkPawSessions(course, allKeys, prior, pilotClips, (key) => words.get(key)))
+    problems.push(
+      ...checkPawSessions(
+        course,
+        allKeys,
+        prior,
+        pilotClips,
+        (key) => words.get(key),
+        priorPatterns,
+      ),
+    )
+    for (const step of course.steps)
+      for (const { pattern } of step.cards) if (pattern) priorPatterns.add(pattern)
     const pawNum = Number(course.id.replace('paw-', ''))
     if (pawNum >= 49) {
       for (const step of course.steps) {

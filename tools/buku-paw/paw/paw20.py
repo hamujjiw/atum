@@ -27,7 +27,7 @@ BOOK = Book(
             'masenka',
             'Vませんか: mengajak dengan sopan ("maukah ...?")',
             '(いっしょに) + kegiatan + Vませんか',
-            examples=['いっしょに映画を見ませんか', '明日テニスをしませんか', 'いっしょにあそびませんか'],
+            examples=['いっしょに映画を見ませんか', '金曜日にテニスをしませんか', '公園であそびませんか'],
             body='Untuk mengajak teman dengan sopan tanpa memaksa, ubah akhiran *ます* menjadi *ませんか*: '
                  '*見ます → 見ませんか* ("maukah menonton?"), *します → しませんか* ("maukah bermain?"). '
                  'Tambahkan *いっしょに* di depan kegiatan untuk arti "bersama-sama".',
@@ -46,7 +46,7 @@ BOOK = Book(
             'mashou',
             'Vましょう: "ayo ..." dan jawaban menerima ajakan',
             '(いっしょに) + kegiatan + Vましょう',
-            examples=['映画を見ましょう', 'いっしょに食べましょう', '映画館に行きましょう', '行きましょう'],
+            examples=['映画を見ましょう', 'ラーメンを食べましょう', 'としょかんに行きましょう', 'バスで行きましょう'],
             body='Ubah *ます* menjadi *ましょう* untuk arti *"ayo ..."*: *見ましょう* (ayo nonton), *食べましょう* '
                  '(ayo makan), *行きましょう* (ayo pergi). Pola ini juga dipakai sebagai jawaban bersemangat untuk '
                  'menerima ajakan *Vませんか*.',
@@ -95,7 +95,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('いっしょに映画を見ませんか'),
+        read('らいしゅうスポーツをしませんか'),
         read('映画館に行きましょう'),
         write('Tulis: "Ayo nonton film."', '映画を見ましょう'),
         kanji_write(('みる', '見る'), ('みましょう', '見ましょう'), ('みませんか', '見ませんか')),

@@ -82,7 +82,31 @@ export function writesBeforePractice(paw) {
   return early
 }
 
-export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
+/** Soal yang melatih pola baru Paw ini di sesi sebelum kartu polanya tampil. Pola yang kuncinya sudah diajarkan di
+ * Paw lebih awal (〜ですか di Paw 2, lagi di Paw 3) sudah dikenal. */
+export function questionsBeforePattern(paw, priorPatterns = new Set()) {
+  const own = new Set(
+    paw.steps.flatMap((step) =>
+      step.cards.flatMap(({ pattern }) =>
+        pattern && !priorPatterns.has(pattern) ? [pattern] : [],
+      ),
+    ),
+  )
+  const early = []
+  for (const step of paw.steps) {
+    const byKey = new Map(step.exercises.map((q) => [q.key, q]))
+    const sessions = step.sessions ?? [{ cards: step.cards, exercises: [...byKey.keys()] }]
+    for (const [index, { cards, exercises }] of sessions.entries()) {
+      for (const card of cards) own.delete(card.pattern)
+      for (const key of exercises)
+        for (const pattern of new Set(patternsOf(byKey.get(key) ?? {})))
+          if (own.has(pattern)) early.push({ at: `${step.key} sesi ${index + 1}`, key, pattern })
+    }
+  }
+  return early
+}
+
+export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf, priorPatterns) {
   const problems = []
   const need = (ok, message) => {
     if (!ok) problems.push(`${paw.id}: ${message}`)
@@ -96,6 +120,9 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
         false,
         `${at}: G7 pola baru ${pattern} langsung ditulis (${key}) sesudah ${times} latihan (minimal ${PRACTICE_BEFORE_WRITE})`,
       )
+  if (Number(paw.id.slice(4)) <= ACTIVE_MAX_PAW)
+    for (const { at, key, pattern } of questionsBeforePattern(paw, priorPatterns))
+      need(false, `${at}: pola baru ${pattern} diuji (${key}) sebelum kartunya tampil`)
   for (const step of paw.steps) {
     const sessions = step.sessions ?? [
       { cards: step.cards, exercises: step.exercises.map((q) => q.key) },

@@ -27,7 +27,7 @@ BOOK = Book(
             'masendeshita',
             'Vませんでした: tidak melakukan (masa lalu)',
             '(きのう) + objek / tempat + kata kerja ませんでした',
-            examples=['きのうしゅくだいをしませんでした', 'きのう学校に行きませんでした', '朝ご飯を食べませんでした', 'いいえ、しませんでした'],
+            examples=['きのうしゅくだいをしませんでした', 'きのう学校に行きませんでした', 'おとうとは野菜を食べませんでした', 'せんしゅう映画を見ませんでした'],
             body='Untuk menyatakan sesuatu *tidak terjadi di masa lalu*, tambahkan *でした* di belakang bentuk ません menjadi '
                  '*ませんでした*: *しません → しませんでした* (tidak mengerjakan), *行きません → 行きませんでした* (tidak pergi), '
                  '*食べません → 食べませんでした* (tidak makan).',
@@ -46,7 +46,7 @@ BOOK = Book(
             'kara-kimashita',
             'Tempatから来ました: menyebut asal kedatangan',
             'negara / tempat + から + 来ました; どこから来ましたか',
-            examples=['どこから来ましたか', 'インドネシアから来ました', '外国から来ました', '空港から来ました'],
+            examples=['どこから来ましたか', 'インドネシアから来ました', '先生は大学から来ました', '妹は学校から来ました'],
             body='Saat mengenalkan asal negara atau kota tempat kamu datang ke Jepang, orang Jepang memakai bentuk lampau '
                  '*来ました* ("sudah datang") bersama partikel *から*: *インドネシアから来ました* ("Saya datang dari Indonesia"). '
                  'Bentuk ini jauh lebih alami daripada 来ます saat kamu sudah tiba di lokasi sekarang.',
@@ -92,7 +92,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('駅で待ちました'),
+        read('公園で友だちを待ちました'),
         read('きのう学校に行きませんでした'),
         write('Tulis: "Saya tidak menonton TV."', 'テレビを見ませんでした'),
         write('Tulis: "Kamu datang dari mana?"', 'どこから来ましたか'),

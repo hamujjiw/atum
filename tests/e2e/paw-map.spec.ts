@@ -447,17 +447,20 @@ test('ujian kota menguji kata, pola, dan kanji tiap Paw kotanya, berurutan per k
     },
     ['/src/screens/lesson/pawExam.ts', '/src/domain/pawMap.ts', '/src/domain/pawCourse.ts'],
   )
-  // 9 Paw Kobe–Nagoya hanya memiliki kalimat berkosakata baru pada salah satu dari 2 polanya; pola keduanya
-  // hanya punya contoh berkosakata Paw sebelumnya, jadi tetap diwajibkan >= 1 kata baru dan 2 pola Paw berbeda.
+  // 11 Paw Kobe–Nagoya hanya memiliki kalimat berkosakata baru pada salah satu dari 2 polanya; pola keduanya
+  // hanya punya contoh berkosakata Paw sebelumnya, atau (paw-119 dan paw-154) contoh berkosakata barunya tidak
+  // punya pengecoh yang mirip (G44), jadi tetap diwajibkan >= 1 kata baru dan 2 pola Paw berbeda.
   const singleOwnVocabPaws = new Set([
     'paw-80',
     'paw-103',
     'paw-112',
+    'paw-119',
     'paw-120',
     'paw-129',
     'paw-141',
     'paw-148',
     'paw-149',
+    'paw-154',
     'paw-166',
   ])
   for (const { city, size, paws, questions } of cities) {

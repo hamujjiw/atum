@@ -78,24 +78,48 @@ WAIT_STATION = L('{station}で{wait-mashita}', 'Saya menunggu di stasiun.', 'I w
 TOOK_HOUR = L('{one}{hours-time}{take-time-mashita}', 'Butuh satu jam.', 'It took an hour.', 'mashita')
 WENT_OUT = L('{yesterday}{go-out-mashita}', 'Kemarin saya pergi keluar.', 'I went out yesterday.', 'mashita')
 DID_HW = L('{homework}を{do-mashita}か', 'Apakah kamu sudah mengerjakan PR?', 'Did you do your homework?', 'mashita')
-YEST_PHOTO = L('{yesterday}{photo}を{take-mashita}', 'Kemarin saya mengambil foto.',
-               'I took photos yesterday.', 'mashita')
-YEST_SEND_PHOTO = L('{yesterday}{photo}を{send-mashita}', 'Kemarin saya mengirim foto.',
-                    'I sent photos yesterday.', 'mashita')
-YEST_GIFT = L('{yesterday}{souvenir}を{buy-mashita}', 'Kemarin saya membeli oleh-oleh.',
-              'I bought souvenirs yesterday.', 'mashita')
-YEST_CURRY = L('{yesterday}{curry}を{eat-mashita}', 'Kemarin saya makan kari.',
-               'I ate curry yesterday.', 'mashita')
-YEST_HOTEL = L('{yesterday}{hotel}に{stay-mashita}', 'Kemarin saya menginap di hotel.',
-               'I stayed at a hotel yesterday.', 'mashita')
-YEST_STATION = L('{yesterday}{station}に{go-mashita}', 'Kemarin saya pergi ke stasiun.',
-                 'I went to the station yesterday.', 'mashita')
-YEST_MAKE_CURRY = L('{yesterday}{curry}を{make-mashita}', 'Kemarin saya membuat kari.',
-                    'I made curry yesterday.', 'mashita')
-LASTWEEK_FOREIGN = L('{last-week}{foreign}に{go-mashita}', 'Minggu lalu saya pergi ke luar negeri.',
-                     'I went abroad last week.', 'mashita')
-LASTWEEK_STATION = L('{last-week}{station}に{go-mashita}', 'Minggu lalu saya pergi ke stasiun.',
-                     'I went to the station last week.', 'mashita')
+FATHER_BANK = L('{father}は{last-month}{bank}に{go-mashita}', 'Bulan lalu ayah saya pergi ke bank.',
+                'My father went to the bank last month.', 'mashita')
+FATHER_POST = L('{father}は{last-month}{hospital}に{go-mashita}', 'Bulan lalu ayah saya pergi ke rumah sakit.',
+                'My father went to the hospital last month.', 'mashita')
+LASTWEEK_CINEMA = L('{last-week}{cinema}に{go-mashita}', 'Minggu lalu saya pergi ke bioskop.',
+                    'I went to the cinema last week.', 'mashita')
+BROTHER_FISH = L('{younger-brother}は{fish}を{eat-mashita}', 'Adik laki-laki saya makan ikan.',
+                 'My younger brother ate fish.', 'mashita')
+BROTHER_MEAT = L('{younger-brother}は{meat}を{eat-mashita}', 'Adik laki-laki saya makan daging.',
+                 'My younger brother ate meat.', 'mashita')
+PARK_PHOTO = L('{park}で{photo}を{take-mashita}', 'Saya mengambil foto di taman.', 'I took photos in the park.', 'mashita')
+HOTEL_PHOTO = L('{hotel}で{photo}を{take-mashita}', 'Saya mengambil foto di hotel.', 'I took photos at the hotel.',
+                'mashita')
+MOTHER_DINNER = L('{mother}は{dinner}を{make-mashita}', 'Ibu saya membuat makan malam.', 'My mother made dinner.',
+                  'mashita')
+MOTHER_SWEETS = L('{mother}は{sweets}を{make-mashita}', 'Ibu saya membuat kue.', 'My mother made sweets.', 'mashita')
+LASTWEEK_SHOES = L('{last-week}{shoes}を{buy-mashita}', 'Minggu lalu saya membeli sepatu.', 'I bought shoes last week.',
+                   'mashita')
+LASTWEEK_HAT = L('{last-week}{hat}を{buy-mashita}', 'Minggu lalu saya membeli topi.', 'I bought a hat last week.',
+                 'mashita')
+LASTMONTH_SHOES = L('{last-month}{shoes}を{buy-mashita}', 'Bulan lalu saya membeli sepatu.',
+                    'I bought shoes last month.', 'mashita')
+NEAR_HOTEL = L('{station}の{near}の{hotel}に{stay-mashita}', 'Saya menginap di hotel dekat stasiun.',
+               'I stayed at a hotel near the station.', 'mashita')
+TRAIN_LIBRARY = L('{train}で{library}に{go-mashita}', 'Saya pergi ke perpustakaan naik kereta.',
+                  'I went to the library by train.', 'mashita')
+BUS_LIBRARY = L('{bus}で{library}に{go-mashita}', 'Saya pergi ke perpustakaan naik bus.',
+                'I went to the library by bus.', 'mashita')
+TRAIN_DEPARTMENT = L('{train}で{department}に{go-mashita}', 'Saya pergi ke toserba naik kereta.',
+                     'I went to the department store by train.', 'mashita')
+BROTHER_CAR = L('{older-brother}は{car}を{buy-mashita}', 'Kakak laki-laki saya membeli mobil.',
+                'My older brother bought a car.', 'mashita')
+BROTHER_BIKE = L('{older-brother}は{bicycle}を{buy-mashita}', 'Kakak laki-laki saya membeli sepeda.',
+                 'My older brother bought a bicycle.', 'mashita')
+FAMILY_TRAVEL = L('{family}と{travel-mashita}', 'Saya berwisata dengan keluarga.', 'I traveled with my family.', 'mashita')
+FRIEND_TRAVEL = L('{friend}と{travel-mashita}', 'Saya berwisata dengan teman.', 'I traveled with a friend.', 'mashita')
+ASK_WENT = L('{yesterday}{where}に{go-mashita}か', 'Kemarin kamu pergi ke mana?', 'Where did you go yesterday?', 'mashita')
+WENT_POOL = L('{pool}に{go-mashita}', 'Saya pergi ke kolam renang.', 'I went to the pool.', 'mashita')
+WENT_PARK = L('{park}に{go-mashita}', 'Saya pergi ke taman.', 'I went to the park.', 'mashita')
+ASK_ATE = L('なにを{eat-mashita}か', 'Kamu makan apa?', 'What did you eat?', 'mashita')
+ATE_EGG = L('{egg}を{eat-mashita}', 'Saya makan telur.', 'I ate eggs.', 'mashita')
+ATE_BREAD = L('{bread}を{eat-mashita}', 'Saya makan roti.', 'I ate bread.', 'mashita')
 
 NO_HW = L('{yesterday}{homework}を{do-masendeshita}', 'Kemarin saya tidak mengerjakan PR.',
           "I didn't do my homework yesterday.", 'masendeshita')
@@ -107,13 +131,108 @@ NO_GIFT = L('{souvenir}を{buy-masendeshita}', 'Tadi saya tidak membeli oleh-ole
 NO_DID = L('{no}、{do-masendeshita}', 'Tidak, saya tidak mengerjakannya.', "No, I didn't.", 'masendeshita')
 YES_DID = L('{yes}、{do-mashita}', 'Ya, sudah.', 'Yes, I did.', 'mashita')
 
+BROTHER_NO_VEGETABLE = L('{younger-brother}は{vegetable}を{eat-masendeshita}', 'Adik laki-laki saya tidak makan sayur.',
+                         "My younger brother didn't eat vegetables.", 'masendeshita')
+BROTHER_NO_FRUIT = L('{younger-brother}は{fruit}を{eat-masendeshita}', 'Adik laki-laki saya tidak makan buah.',
+                     "My younger brother didn't eat fruit.", 'masendeshita')
+LASTWEEK_NO_MOVIE = L('{last-week}{movie}を{watch-masendeshita}', 'Minggu lalu saya tidak nonton film.',
+                      "I didn't watch a movie last week.", 'masendeshita')
+LASTMONTH_NO_MOVIE = L('{last-month}{movie}を{watch-masendeshita}', 'Bulan lalu saya tidak nonton film.',
+                       "I didn't watch a movie last month.", 'masendeshita')
+LASTWEEK_NO_TV = L('{last-week}{tv}を{watch-masendeshita}', 'Minggu lalu saya tidak menonton TV.',
+                   "I didn't watch TV last week.", 'masendeshita')
+NO_CLOTHES = L('{department}で{clothes}を{buy-masendeshita}', 'Saya tidak membeli baju di toserba.',
+               "I didn't buy clothes at the department store.", 'masendeshita')
+NO_BAG = L('{department}で{bag}を{buy-masendeshita}', 'Saya tidak membeli tas di toserba.',
+           "I didn't buy a bag at the department store.", 'masendeshita')
+WAIT_FRIEND = L('{park}で{friend}を{wait-mashita}', 'Saya menunggu teman di taman.', 'I waited for a friend in the park.',
+                'mashita')
+WAIT_BROTHER = L('{park}で{younger-brother}を{wait-mashita}', 'Saya menunggu adik laki-laki di taman.',
+                 'I waited for my younger brother in the park.', 'mashita')
+MOTHER_OUT_NIGHT = L('{mother}は{night}{six}{hour-o}に{go-out-mashita}', 'Ibu saya pergi keluar jam enam malam.',
+                     'My mother went out at six in the evening.', 'mashita')
+
 FROM_INDONESIA = L('{indonesia}から{come-mashita}', 'Saya berasal dari Indonesia.', 'I came from Indonesia.', 'kara-kimashita')
 FROM_FOREIGN = L('{foreign}から{come-mashita}', 'Saya datang dari luar negeri.', 'I came from abroad.', 'kara-kimashita')
 FROM_AIRPORT = L('{airport}から{come-mashita}', 'Saya datang dari bandara.', 'I came from the airport.', 'kara-kimashita')
+FRIEND_JAPAN = L('{friend}は{last-month}{japan}から{come-mashita}', 'Bulan lalu teman saya datang dari Jepang.',
+                 'My friend came from Japan last month.', 'kara-kimashita')
+FRIEND_INDONESIA = L('{friend}は{last-month}{indonesia}から{come-mashita}', 'Bulan lalu teman saya datang dari Indonesia.',
+                     'My friend came from Indonesia last month.', 'kara-kimashita')
+TEACHER_UNIVERSITY = L('{teacher}は{university}から{come-mashita}', 'Guru datang dari universitas.',
+                       'The teacher came from the university.', 'kara-kimashita')
+TEACHER_HOTEL = L('{teacher}は{hotel}から{come-mashita}', 'Guru datang dari hotel.', 'The teacher came from the hotel.',
+                  'kara-kimashita')
+SISTER_SCHOOL = L('{younger-sister}は{school}から{come-mashita}', 'Adik perempuan saya datang dari sekolah.',
+                  'My younger sister came from school.', 'kara-kimashita')
+SISTER_PARK = L('{younger-sister}は{park}から{come-mashita}', 'Adik perempuan saya datang dari taman.',
+                'My younger sister came from the park.', 'kara-kimashita')
 WHERE_FROM = L('{where}から{come-mashita}か', 'Kamu datang dari mana?', 'Where did you come from?', 'kara-kimashita')
 HOTEL_HOW = L('{hotel}は{dou}ですか', 'Hotelnya bagaimana?', "How's the hotel?", None)
 REALLY = L('{really}ですか', 'Benarkah?', 'Really?', None)
 THANKS = L('{doumo}{thanks}', 'Terima kasih banyak.', 'Thanks a lot.', None)
+LASTWEEK_POOL = L('{last-week}{pool}に{go-mashita}', 'Minggu lalu saya pergi ke kolam renang.',
+                  'I went to the pool last week.', 'mashita')
+YEST_CINEMA = L('{yesterday}{cinema}に{go-mashita}', 'Kemarin saya pergi ke bioskop.',
+                'I went to the cinema yesterday.', 'mashita')
+BROTHER_BUY_FISH = L('{younger-brother}は{fish}を{buy-mashita}', 'Adik laki-laki saya membeli ikan.',
+                     'My younger brother bought fish.', 'mashita')
+PARK_BENTO = L('{park}で{bento}を{eat-mashita}', 'Saya makan bekal di taman.', 'I ate my boxed lunch in the park.', 'mashita')
+MOTHER_ATE_DINNER = L('{mother}は{dinner}を{eat-mashita}', 'Ibu saya makan malam.', 'My mother ate dinner.', 'mashita')
+NEAR_AIRPORT_HOTEL = L('{airport}の{near}の{hotel}に{stay-mashita}', 'Saya menginap di hotel dekat bandara.',
+                       'I stayed at a hotel near the airport.', 'mashita')
+FRONT_HOTEL = L('{station}の{front}の{hotel}に{stay-mashita}', 'Saya menginap di hotel depan stasiun.',
+                'I stayed at a hotel in front of the station.', 'mashita')
+BROTHER_BY_CAR = L('{older-brother}は{car}で{go-mashita}', 'Kakak laki-laki saya pergi naik mobil.',
+                   'My older brother went by car.', 'mashita')
+FATHER_YEST_BANK = L('{father}は{yesterday}{bank}に{go-mashita}', 'Kemarin ayah saya pergi ke bank.',
+                     'My father went to the bank yesterday.', 'mashita')
+FAMILY_HOTEL = L('{family}と{hotel}に{stay-mashita}', 'Saya menginap di hotel dengan keluarga.',
+                 'I stayed at a hotel with my family.', 'mashita')
+ASK_WENT_LASTWEEK = L('{last-week}{where}に{go-mashita}か', 'Minggu lalu kamu pergi ke mana?',
+                      'Where did you go last week?', 'mashita')
+ASK_BOUGHT = L('なにを{buy-mashita}か', 'Kamu beli apa?', 'What did you buy?', 'mashita')
+BOUGHT_EGG = L('{egg}を{buy-mashita}', 'Saya membeli telur.', 'I bought eggs.', 'mashita')
+BROTHER_NO_BUY_VEGETABLE = L('{younger-brother}は{vegetable}を{buy-masendeshita}', 'Adik laki-laki saya tidak membeli sayur.',
+                             "My younger brother didn't buy vegetables.", 'masendeshita')
+BROTHER_NO_UNIV = L('{older-brother}は{today}{university}に{go-masendeshita}',
+                    'Hari ini kakak laki-laki saya tidak pergi ke universitas.',
+                    "My older brother didn't go to university today.", 'masendeshita')
+BROTHER_NO_LIBRARY = L('{older-brother}は{today}{library}に{go-masendeshita}',
+                       'Hari ini kakak laki-laki saya tidak pergi ke perpustakaan.',
+                       "My older brother didn't go to the library today.", 'masendeshita')
+BROTHER_LASTWEEK_NO_UNIV = L('{older-brother}は{last-week}{university}に{go-masendeshita}',
+                             'Minggu lalu kakak laki-laki saya tidak pergi ke universitas.',
+                             "My older brother didn't go to university last week.", 'masendeshita')
+SHOP_NO_CLOTHES = L('{shop}で{clothes}を{buy-masendeshita}', 'Saya tidak membeli baju di toko.',
+                    "I didn't buy clothes at the shop.", 'masendeshita')
+WAIT_FRIEND_AIRPORT = L('{airport}で{friend}を{wait-mashita}', 'Saya menunggu teman di bandara.',
+                        'I waited for a friend at the airport.', 'mashita')
+TRAIN_THREE = L('{train}で{three}{hours-time}{take-time-mashita}', 'Naik kereta butuh tiga jam.',
+                'It took three hours by train.', 'mashita')
+TRAIN_TWO = L('{train}で{two}{hours-time}{take-time-mashita}', 'Naik kereta butuh dua jam.',
+              'It took two hours by train.', 'mashita')
+BUS_THREE = L('{bus}で{three}{hours-time}{take-time-mashita}', 'Naik bus butuh tiga jam.',
+              'It took three hours by bus.', 'mashita')
+MOTHER_OUT_SIX = L('{mother}は{morning-t}{six}{hour-o}に{go-out-mashita}', 'Ibu saya pergi keluar jam enam pagi.',
+                   'My mother went out at six in the morning.', 'mashita')
+MOTHER_OUT_EIGHT = L('{mother}は{morning-t}{eight}{hour-o}に{go-out-mashita}', 'Ibu saya pergi keluar jam delapan pagi.',
+                     'My mother went out at eight in the morning.', 'mashita')
+FRIEND_LASTWEEK_JAPAN = L('{friend}は{last-week}{japan}から{come-mashita}', 'Minggu lalu teman saya datang dari Jepang.',
+                          'My friend came from Japan last week.', 'kara-kimashita')
+TEACHER_WENT_UNIVERSITY = L('{teacher}は{university}に{go-mashita}', 'Guru pergi ke universitas.',
+                            'The teacher went to the university.', 'mashita')
+SISTER_WENT_SCHOOL = L('{younger-sister}は{school}に{go-mashita}', 'Adik perempuan saya pergi ke sekolah.',
+                       'My younger sister went to school.', 'mashita')
+ASK_BREAKFAST = L('{breakfast}を{eat-mashita}か', 'Apakah kamu sudah sarapan?', 'Did you eat breakfast?', 'mashita')
+ASK_DINNER = L('{dinner}を{eat-mashita}か', 'Apakah kamu sudah makan malam?', 'Did you eat dinner?', 'mashita')
+YES_ATE = L('{yes}、{eat-mashita}', 'Ya, sudah makan.', 'Yes, I ate.', 'mashita')
+NO_ATE = L('{no}、{eat-masendeshita}', 'Tidak, saya tidak makan.', "No, I didn't eat.", 'masendeshita')
+TEACHER_FROM = L('{teacher}は{where}から{come-mashita}か', 'Guru datang dari mana?',
+                 'Where did the teacher come from?', 'kara-kimashita')
+FROM_UNIVERSITY = L('{university}から{come-mashita}', 'Datang dari universitas.', 'From the university.', 'kara-kimashita')
+TEACHER_TO = L('{teacher}は{where}に{go-mashita}か', 'Guru pergi ke mana?', 'Where did the teacher go?', 'mashita')
+TO_UNIVERSITY = L('{university}に{go-mashita}', 'Pergi ke universitas.', 'To the university.', 'mashita')
 
 GROUPS = {
     'trip': ['travel', 'foreign', 'airport', 'hotel'],
@@ -136,14 +255,18 @@ PAW17 = P.build([
         understand('past-listen', 'listen', [BUY_GIFT], [TAKE_PHOTO], [STAY_HOTEL]),
         understand('past-read', 'read', [MAKE_CURRY], [SEND_PHOTO], [TRAVEL_JP]),
         understand('trip-read', 'read', [STAY_HOTEL], [GO_AIRPORT], [BUY_GIFT]),
-        understand('past-read-2', 'read', [LASTWEEK_FOREIGN, LASTWEEK_STATION],
-                   [LASTWEEK_FOREIGN, YEST_STATION], [YEST_STATION, LASTWEEK_STATION]),
-        understand('past-read-3', 'read', [YEST_CURRY], [EAT_RAMEN], [YEST_MAKE_CURRY]),
-        understand('past-read-4', 'read', [TAKE_PHOTO, SEND_PHOTO],
-                   [TAKE_PHOTO, YEST_SEND_PHOTO], [YEST_PHOTO, SEND_PHOTO]),
-        understand('past-read-5', 'read', [YEST_PHOTO], [TAKE_PHOTO], [YEST_GIFT]),
-        understand('past-read-6', 'read', [YEST_GIFT], [BUY_GIFT], [YEST_HOTEL]),
-        understand('past-read-7', 'read', [YEST_HOTEL], [STAY_HOTEL], [GO_AIRPORT]),
+        understand('past-read-2', 'read', [LASTWEEK_CINEMA], [LASTWEEK_POOL], [YEST_CINEMA]),
+        understand('past-read-3', 'read', [BROTHER_FISH], [BROTHER_MEAT], [BROTHER_BUY_FISH]),
+        understand('past-read-4', 'read', [PARK_PHOTO], [HOTEL_PHOTO], [PARK_BENTO]),
+        understand('past-read-5', 'read', [MOTHER_DINNER], [MOTHER_SWEETS], [MOTHER_ATE_DINNER]),
+        understand('past-read-6', 'read', [LASTWEEK_SHOES], [LASTWEEK_HAT], [LASTMONTH_SHOES]),
+        understand('past-read-7', 'read', [NEAR_HOTEL], [NEAR_AIRPORT_HOTEL], [FRONT_HOTEL]),
+        understand('past-read-8', 'read', [TRAIN_LIBRARY], [BUS_LIBRARY], [TRAIN_DEPARTMENT]),
+        understand('past-read-9', 'read', [BROTHER_CAR], [BROTHER_BIKE], [BROTHER_BY_CAR]),
+        understand('past-read-10', 'read', [FATHER_BANK], [FATHER_POST], [FATHER_YEST_BANK]),
+        understand('past-read-11', 'read', [FAMILY_TRAVEL], [FRIEND_TRAVEL], [FAMILY_HOTEL]),
+        understand('past-listen-2', 'listen', [ASK_WENT, WENT_POOL], [ASK_WENT, WENT_PARK], [ASK_WENT_LASTWEEK, WENT_POOL]),
+        understand('past-listen-3', 'listen', [ASK_ATE, ATE_EGG], [ASK_ATE, ATE_BREAD], [ASK_BOUGHT, BOUGHT_EGG]),
         P.write('mashita-guided', 'mashita',
                 ['[{self}は]{yesterday}{ramen}を{eat-mashita}', '{yesterday}[{self}は]{ramen}を{eat-mashita}'],
                 'Bilang: “Kemarin saya makan ramen.”', 'Say: “I ate ramen yesterday.”'),
@@ -161,6 +284,13 @@ PAW17 = P.build([
         understand('neg-listen', 'listen', [DID_HW, NO_DID], [DID_HW, YES_DID], [NO_TV]),
         understand('neg-read', 'read', [NO_BREAKFAST], [NO_GIFT], [NO_TV]),
         understand('past3-read', 'read', [WAIT_STATION], [TOOK_HOUR], [WENT_OUT]),
+        understand('neg-read-2', 'read', [BROTHER_NO_VEGETABLE], [BROTHER_NO_FRUIT], [BROTHER_NO_BUY_VEGETABLE]),
+        understand('neg-read-3', 'read', [LASTWEEK_NO_MOVIE], [LASTMONTH_NO_MOVIE], [LASTWEEK_NO_TV]),
+        understand('neg-read-4', 'read', [BROTHER_NO_UNIV], [BROTHER_NO_LIBRARY], [BROTHER_LASTWEEK_NO_UNIV]),
+        understand('neg-read-5', 'read', [NO_CLOTHES], [NO_BAG], [SHOP_NO_CLOTHES]),
+        understand('past3-read-2', 'read', [WAIT_FRIEND], [WAIT_BROTHER], [WAIT_FRIEND_AIRPORT]),
+        understand('past3-read-3', 'read', [TRAIN_THREE], [TRAIN_TWO], [BUS_THREE]),
+        understand('past3-read-4', 'read', [MOTHER_OUT_SIX], [MOTHER_OUT_EIGHT], [MOTHER_OUT_NIGHT]),
         P.write('neg-guided', 'masendeshita', '[{self}は]{breakfast}を{eat-masendeshita}', 'Bilang: “Tadi saya tidak sarapan.”',
                 "Say: “I didn't have breakfast.”"),
         P.write('neg-tv', 'masendeshita', '[{self}は]{tv}を{watch-masendeshita}', 'Bilang: “Tadi saya tidak menonton TV.”',
@@ -176,12 +306,15 @@ PAW17 = P.build([
     ], [
         understand('from-listen', 'listen', [WHERE_FROM, FROM_INDONESIA], [WHERE_FROM, FROM_AIRPORT], [REALLY, THANKS]),
         understand('talk-read', 'read', [HOTEL_HOW], [REALLY], [THANKS]),
+        understand('from-read', 'read', [FRIEND_JAPAN], [FRIEND_INDONESIA], [FRIEND_LASTWEEK_JAPAN]),
+        understand('from-read-2', 'read', [TEACHER_UNIVERSITY], [TEACHER_HOTEL], [TEACHER_WENT_UNIVERSITY]),
+        understand('from-read-3', 'read', [SISTER_SCHOOL], [SISTER_PARK], [SISTER_WENT_SCHOOL]),
         P.write('from-guided', 'kara-kimashita', '[{self}は]{indonesia}から{come-mashita}',
                 'Bilang: “Saya berasal dari Indonesia.”', 'Say: “I came from Indonesia.”'),
         match('talk-words', GROUPS['talk']),
     ]),
     step('four', 'Ceritakan perjalanan', 'Tell about a trip', [], [
-        understand('mix-listen', 'listen', [DID_HW, NO_DID], [GO_AIRPORT], [NO_SCHOOL]),
+        understand('mix-listen', 'listen', [ASK_BREAKFAST, NO_ATE], [ASK_BREAKFAST, YES_ATE], [ASK_DINNER, NO_ATE]),
         understand('mix-read', 'read', [FROM_AIRPORT], [TRAVEL_JP], [NO_HW]),
         P.write('mashita-transfer', 'mashita', '[{self}は]{hotel}に{stay-mashita}', 'Bilang: “Saya menginap di hotel.”',
                 'Say: “I stayed at a hotel.”'),
@@ -206,7 +339,8 @@ PAW17 = P.build([
                 'Bilang: “Kemarin saya tidak mengerjakan PR.”', "Say: “I didn't do my homework yesterday.”"),
         P.write('review-from', 'kara-kimashita', '[{self}は]{airport}から{come-mashita}', 'Bilang: “Saya datang dari bandara.”',
                 'Say: “I came from the airport.”'),
-        understand('review-listen', 'listen', [WHERE_FROM, FROM_INDONESIA], [DID_HW, YES_DID], [REALLY, THANKS]),
+        understand('review-listen', 'listen', [TEACHER_FROM, FROM_UNIVERSITY], [TEACHER_FROM, FROM_AIRPORT],
+                   [TEACHER_TO, TO_UNIVERSITY]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
     ]),
 ])

@@ -3078,75 +3078,66 @@
           "kind": "listen",
           "lines": [
             {
-              "pattern": "he-iku",
-              "words": ["today", "hospital", "go-masu"],
-              "jp": "今日病院へ行きます",
+              "pattern": "ni-iku",
+              "words": ["friend", "indonesia", "return-masu"],
+              "jp": "友だちはインドネシアに帰ります",
               "meaning": {
-                "id": "Hari ini saya pergi ke rumah sakit.",
-                "en": "I'm going to the hospital today."
+                "id": "Teman saya pulang ke Indonesia.",
+                "en": "My friend is going back to Indonesia."
               }
             },
             {
-              "pattern": "he-iku",
-              "words": ["village", "return-masu"],
-              "jp": "むらへ帰ります",
+              "pattern": "ni-iku",
+              "words": ["hospital", "go-masu"],
+              "jp": "病院に行きます",
               "meaning": {
-                "id": "Saya pulang ke desa.",
-                "en": "I'm going back to the village."
+                "id": "Pergi ke rumah sakit.",
+                "en": "To the hospital."
               }
             }
           ],
           "choices": [
             [
               {
-                "pattern": "he-iku",
-                "words": ["today", "hospital", "go-masu"],
-                "jp": "今日病院へ行きます",
+                "pattern": "ni-iku",
+                "words": ["friend", "indonesia", "return-masu"],
+                "jp": "友だちはインドネシアに帰ります",
                 "meaning": {
-                  "id": "Hari ini saya pergi ke rumah sakit.",
-                  "en": "I'm going to the hospital today."
-                }
-              },
-              {
-                "pattern": "he-iku",
-                "words": ["village", "return-masu"],
-                "jp": "むらへ帰ります",
-                "meaning": {
-                  "id": "Saya pulang ke desa.",
-                  "en": "I'm going back to the village."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "he-iku",
-                "words": ["today", "hospital", "go-masu"],
-                "jp": "今日病院へ行きます",
-                "meaning": {
-                  "id": "Hari ini saya pergi ke rumah sakit.",
-                  "en": "I'm going to the hospital today."
+                  "id": "Teman saya pulang ke Indonesia.",
+                  "en": "My friend is going back to Indonesia."
                 }
               },
               {
                 "pattern": "ni-iku",
-                "words": ["six", "hour-o", "house", "return-masu"],
-                "jp": "六時に家に帰ります",
+                "words": ["hospital", "go-masu"],
+                "jp": "病院に行きます",
                 "meaning": {
-                  "id": "Saya pulang ke rumah jam enam.",
-                  "en": "I go home at six."
+                  "id": "Pergi ke rumah sakit.",
+                  "en": "To the hospital."
                 }
               }
             ],
             [
               {
-                "pattern": "he-iku",
-                "words": ["tomorrow", "embassy", "go-masu"],
-                "jp": "明日大使館へ行きます",
+                "pattern": "ni-iku",
+                "words": ["friend", "indonesia", "return-masu"],
+                "jp": "友だちはインドネシアに帰ります",
                 "meaning": {
-                  "id": "Besok saya pergi ke kedutaan.",
-                  "en": "I'm going to the embassy tomorrow."
+                  "id": "Teman saya pulang ke Indonesia.",
+                  "en": "My friend is going back to Indonesia."
                 }
               },
+              {
+                "pattern": "ni-iku",
+                "words": ["university", "go-masu"],
+                "jp": "大学に行きます",
+                "meaning": {
+                  "id": "Pergi ke universitas.",
+                  "en": "To the university."
+                }
+              }
+            ],
+            [
               {
                 "pattern": "he-iku",
                 "words": ["village", "return-masu"],
@@ -3154,6 +3145,15 @@
                 "meaning": {
                   "id": "Saya pulang ke desa.",
                   "en": "I'm going back to the village."
+                }
+              },
+              {
+                "pattern": "ni-iku",
+                "words": ["hospital", "go-masu"],
+                "jp": "病院に行きます",
+                "meaning": {
+                  "id": "Pergi ke rumah sakit.",
+                  "en": "To the hospital."
                 }
               }
             ]
@@ -3182,21 +3182,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["which-n", "shirt"],
-          "choiceTrains": ["i-n", "i-n"],
-          "jp": "どのシャツですか",
+          "words": ["hospital", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "he-iku"],
+          "jp": "病院に行きます",
           "choices": [
             {
-              "id": "Kemeja yang mana?",
-              "en": "Which shirt?"
+              "id": "Pergi ke rumah sakit.",
+              "en": "To the hospital."
             },
             {
-              "id": "Kemeja putih.",
-              "en": "The white shirt."
+              "id": "Saya pulang ke rumah jam enam.",
+              "en": "I go home at six."
             },
             {
-              "id": "Kemeja merah.",
-              "en": "The red shirt."
+              "id": "Hari ini saya pergi ke rumah sakit.",
+              "en": "I'm going to the hospital today."
             }
           ],
           "answer": 0,
@@ -3205,30 +3206,65 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["color", "red-n"],
-          "trains": "iro",
+          "words": ["friend", "indonesia", "return-masu"],
+          "trains": "ni-iku",
           "meaning": {
-            "id": "Warnanya merah.",
-            "en": "The color is red."
+            "id": "Teman saya pulang ke Indonesia.",
+            "en": "My friend is going back to Indonesia."
           },
-          "tokens": ["色", "は", "赤", "です"],
-          "distractors": ["病院"],
+          "tokens": ["友だち", "は", "インドネシア", "に", "帰ります"],
+          "distractors": ["行きます"],
           "key": "review-531-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["milk", "drink-masen"],
+          "trains": "masen",
+          "choiceTrains": ["masen", "freq"],
+          "meaning": {
+            "id": "Saya tidak minum susu.",
+            "en": "I don't drink milk."
+          },
+          "choices": [
+            "ぎゅうにゅうを飲みません",
+            "朝ご飯を食べません",
+            "毎朝ぎゅうにゅうを飲みます"
+          ],
+          "answer": 0,
+          "key": "review-538-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["coffee", "drink-masen"],
+          "trains": "masen",
+          "meaning": {
+            "id": "Saya tidak minum kopi.",
+            "en": "I don't drink coffee."
+          },
+          "before": "コーヒーを",
+          "after": "",
+          "choices": ["のみません", "のまません", "のむません"],
+          "answer": 0,
+          "key": "review-539-l09"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "review-match-1",
             "review-write-ni-iku",
-            "review-match-2",
             "review-listen",
+            "review-match-1",
+            "review-530-l03",
+            "review-match-2",
+            "review-531-l06",
             "review-match-3",
             "review-write-he-iku",
             "review-match-4",
-            "review-530-l03",
-            "review-531-l06"
+            "review-538-l04",
+            "review-539-l09"
           ]
         }
       ]

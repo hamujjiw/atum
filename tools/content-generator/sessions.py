@@ -1076,7 +1076,7 @@ class Builder:
         self.spread_matches(sessions, known)
         if key in FINGERS:
             self.spread_writes(sessions, known, paw)
-            self.balance_build(sessions, known)
+            self.balance_build(sessions, known, paw if balanced else None)
         if balanced:
             self.top_up_sessions(sessions, session_pools, paw, step)
             self.practise_new(sessions, session_pools, paw, step)
@@ -1328,6 +1328,8 @@ class Builder:
     def spread_writes(self, sessions, known, paw):
         """G19: soal tulis karangan (L07) di jari 1 sampai 3 paling banyak dua per sesi."""
         own = {card['pattern'] for st in paw['steps'] for card in st['cards'] if 'pattern' in card}
+        waiting = (self.waiting_patterns(sessions, paw) if int(paw['id'].split('-')[1]) <= ACTIVE_MAX_PAW
+                   else [frozenset()] * len(sessions))
         taught, pats, seen_pats = [], [], set()
         for session in sessions:
             known = known | {w for card in session['cards'] for w in card.get('words', [])}
@@ -1360,6 +1362,7 @@ class Builder:
                         if e['kind'] == 'drill' and e.get('_warmup') is None and e.get('_cover') is None
                         and not e.get('_needed') and player_type(e) != 'L07' and player_type(e) != 'L05'
                         and item_ids(e) <= taught[index]
+                        and not trained(e) & waiting[index]
                     ),
                     None,
                 )
@@ -1367,8 +1370,21 @@ class Builder:
                     sessions[dest]['exercises'].remove(swap)
                     session['exercises'].append(swap)
 
-    def balance_build(self, sessions, known):
+    def waiting_patterns(self, sessions, paw):
+        """Pola baru Paw ini yang kartunya belum tampil sampai akhir tiap sesi; soalnya tidak boleh pindah ke sesi itu."""
+        def shown(cards):
+            return {card['pattern'] for card in cards if 'pattern' in card}
+        here = shown([card for session in sessions for card in session['cards']])
+        own = {p for step in paw['steps'] for p in shown(step['cards'])}
+        waiting, out = own - (self.paw_patterns - here), []
+        for session in sessions:
+            waiting = waiting - shown(session['cards'])
+            out.append(waiting)
+        return out
+
+    def balance_build(self, sessions, known, paw=None):
         """G19: pastikan sesi ke-2 dan seterusnya di jari 1 sampai 3 minimal sepertiga L06/L07."""
+        waiting = self.waiting_patterns(sessions, paw) if paw else [frozenset()] * len(sessions)
         taught = []
         seen = set(known)
         for session in sessions:
@@ -1393,11 +1409,13 @@ class Builder:
                             if e['kind'] == 'drill' and player_type(e) == 'L06'
                             and e.get('_warmup') is None and e.get('_cover') is None
                             and not e.get('_needed') and item_ids(e) <= taught[index]
+                            and not trained(e) & waiting[index]
                         ),
                         None,
                     )
                     if cand is None and donor_idx == 0 and sum(e['kind'] == 'write' for e in exs) < MAX_WRITES:
-                        cand = next((e for e in reversed(donor) if e['kind'] == 'write'), None)
+                        cand = next((e for e in reversed(donor) if e['kind'] == 'write'
+                                     and not trained(e) & waiting[index]), None)
                     if cand is not None:
                         donor.remove(cand)
                         exs.append(cand)
@@ -1407,6 +1425,7 @@ class Builder:
                                 if e['kind'] == 'drill' and player_type(e) in ('L02', 'L03', 'L04')
                                 and e.get('_warmup') is None and e.get('_cover') is None
                                 and not e.get('_needed') and item_ids(e) <= taught[donor_idx]
+                                and not trained(e) & waiting[donor_idx]
                             ),
                             None,
                         )
