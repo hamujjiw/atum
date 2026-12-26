@@ -99,13 +99,44 @@ NO_COFFEE = L('{coffee}を{drink-masen}', 'Saya tidak minum kopi.', "I don't dri
 NO_TV = L('{tv}を{watch-masen}', 'Saya tidak menonton TV.', "I don't watch TV.", 'masen')
 NO_BREAKFAST = L('{breakfast}を{eat-masen}', 'Saya tidak sarapan.', "I don't eat breakfast.", 'masen')
 NO_BOOK = L('{book}を{read-masen}', 'Saya tidak membaca buku.', "I don't read books.", 'masen')
-NO_TEA = L('{tea}を{drink-masen}', 'Saya tidak minum teh.', "I don't drink tea.", 'masen')
+NO_MILK = L('{milk}を{drink-masen}', 'Saya tidak minum susu.', "I don't drink milk.", 'masen')
+NO_MEAT = L('{meat}を{eat-masen}', 'Saya tidak makan daging.', "I don't eat meat.", 'masen')
+NO_PORK = L('{pork}を{eat-masen}', 'Saya tidak makan daging babi.', "I don't eat pork.", 'masen')
+MOTHER_NO_COFFEE = L('{mother}は{coffee}を{drink-masen}', 'Ibu saya tidak minum kopi.',
+                     "My mother doesn't drink coffee.", 'masen')
+MOTHER_COFFEE = L('{mother}は{coffee}を{drink-masu}', 'Ibu saya minum kopi.', 'My mother drinks coffee.', None)
+MOTHER_NO_MILK = L('{mother}は{milk}を{drink-masen}', 'Ibu saya tidak minum susu.', "My mother doesn't drink milk.",
+                   'masen')
+BROTHER_NO_VEGETABLE = L('{younger-brother}は{vegetable}を{eat-masen}', 'Adik laki-laki saya tidak makan sayur.',
+                         "My younger brother doesn't eat vegetables.", 'masen')
 NO_LUNCH = L('{lunch}を{eat-masen}', 'Saya tidak makan siang.', "I don't eat lunch.", 'masen')
 
 RARE_TV = L('{not-much}{tv}を{watch-masen}', 'Saya jarang menonton TV.', "I don't watch much TV.", 'amari')
 RARE_COFFEE = L('{not-much}{coffee}を{drink-masen}', 'Saya jarang minum kopi.', "I don't drink much coffee.", 'amari')
 RARE_BOOK = L('{not-much}{book}を{read-masen}', 'Saya jarang membaca buku.', "I don't read books much.", 'amari')
-RARE_TEA = L('{not-much}{tea}を{drink-masen}', 'Saya jarang minum teh.', "I don't drink much tea.", 'amari')
+BROTHER_VEGETABLE = L('{younger-brother}は{vegetable}を{eat-masu}', 'Adik laki-laki saya makan sayur.',
+                      'My younger brother eats vegetables.', None)
+BROTHER_NO_MEAT = L('{younger-brother}は{meat}を{eat-masen}', 'Adik laki-laki saya tidak makan daging.',
+                    "My younger brother doesn't eat meat.", 'masen')
+YES_MEAT = L('{meat}を{eat-masu}', 'Saya makan daging.', 'I eat meat.', None)
+RARE_FISH = L('{not-much}{fish}を{eat-masen}', 'Saya jarang makan ikan.', "I don't eat much fish.", 'amari')
+RARE_FRUIT = L('{not-much}{fruit}を{eat-masen}', 'Saya jarang makan buah.', "I don't eat much fruit.", 'amari')
+RARE_JUICE = L('{not-much}{juice}を{drink-masen}', 'Saya jarang minum jus.', "I don't drink much juice.", 'amari')
+FATHER_RARE_TV = L('{father}は{not-much}{tv}を{watch-masen}', 'Ayah saya jarang menonton TV.',
+                   "My father doesn't watch much TV.", 'amari')
+FATHER_OFTEN_TV = L('{father}は{often}{tv}を{watch-masu}', 'Ayah saya sering menonton TV.',
+                    'My father often watches TV.', 'freq')
+FATHER_RARE_BOOK = L('{father}は{not-much}{book}を{read-masen}', 'Ayah saya jarang membaca buku.',
+                     "My father doesn't read books much.", 'amari')
+OFTEN_FISH = L('{often}{fish}を{eat-masu}', 'Saya sering makan ikan.', 'I often eat fish.', 'freq')
+OFTEN_JUICE = L('{often}{juice}を{drink-masu}', 'Saya sering minum jus.', 'I often drink juice.', 'freq')
+OFTEN_CURRY = L('{often}{curry}を{eat-masu}', 'Saya sering makan kari.', 'I often eat curry.', 'freq')
+SOMETIMES_RAMEN = L('{sometimes}{ramen}を{eat-masu}', 'Kadang-kadang saya makan ramen.',
+                    'I sometimes eat ramen.', 'freq')
+ASK_READ = L('{often}{book}を{read-masu}か', 'Apakah kamu sering membaca buku?', 'Do you often read books?', 'freq')
+REPLY_READ = L('{no}、{not-much}{read-masen}', 'Tidak, saya jarang membaca.', "No, I don't read much.", 'amari')
+REPLY_WATCH = L('{no}、{not-much}{watch-masen}', 'Tidak, saya jarang menonton.', "No, I don't watch much.", 'amari')
+REPLY_READ_YES = L('{yes}、{every-day}{read-masu}', 'Ya, saya membaca setiap hari.', 'Yes, I read every day.', 'freq')
 
 GROUPS = {
     'times': ['morning-t', 'noon', 'night'],
@@ -152,11 +183,14 @@ PAW11 = P.build([
     ]),
     step('two', 'Tidak melakukan', "Don't do it", [
         {'words': [*GROUPS['study'], *GROUPS['senses'], *GROUPS['polite'], *GROUPS['neg']]},
-        P.pattern('masen', 'ます jadi ません.', 'ます becomes ません.', NO_COFFEE, NO_TV),
+        P.pattern('masen', 'ます jadi ません.', 'ます becomes ません.', NO_COFFEE, NO_MEAT),
     ], [
         understand('masen-listen', 'listen', [NO_BREAKFAST], [NO_COFFEE], [MORNING_COFFEE]),
         understand('masen-read', 'read', [NO_BOOK], [NO_TV], [NO_BREAKFAST]),
-        understand('masen-read-2', 'read', [NO_TEA, NO_LUNCH], [NO_TEA, NO_BREAKFAST], [NO_COFFEE, NO_LUNCH]),
+        understand('masen-read-2', 'read', [NO_MILK, NO_LUNCH], [NO_MILK, NO_BREAKFAST], [NO_COFFEE, NO_LUNCH]),
+        understand('masen-read-3', 'read', [NO_MEAT], [YES_MEAT], [NO_PORK]),
+        understand('masen-read-4', 'read', [MOTHER_NO_COFFEE], [MOTHER_COFFEE], [MOTHER_NO_MILK]),
+        understand('masen-read-5', 'read', [BROTHER_NO_VEGETABLE], [BROTHER_VEGETABLE], [BROTHER_NO_MEAT]),
         P.write('masen-guided', 'masen', '[{self}は]{coffee}を{drink-masen}', 'Bilang: “Saya tidak minum kopi.”',
                 "Say: “I don't drink coffee.”"),
         match('study-words', GROUPS['study']),
@@ -166,11 +200,17 @@ PAW11 = P.build([
     ]),
     step('three', 'Seberapa sering?', 'How often?', [
         {'words': [*GROUPS['freq'], *GROUPS['clothes']]},
-        P.pattern('amari', 'あまり + ません.', 'あまり + ません.', RARE_TV, RARE_COFFEE),
+        P.pattern('amari', 'あまり + ません.', 'あまり + ません.', RARE_TV, RARE_FISH),
     ], [
         understand('amari-listen', 'listen', [RARE_BOOK], [OFTEN_READ], [NO_BOOK]),
         understand('freq-adverb-read', 'read', [SOMETIMES_TV], [RARE_TV], [NO_TV]),
-        understand('amari-read-2', 'read', [RARE_TEA], [RARE_COFFEE], [NO_TEA]),
+        understand('amari-read-2', 'read', [RARE_JUICE], [OFTEN_JUICE], [RARE_COFFEE]),
+        understand('amari-read-3', 'read', [RARE_FISH], [OFTEN_FISH], [RARE_FRUIT]),
+        understand('amari-read-4', 'read', [FATHER_RARE_TV], [FATHER_OFTEN_TV], [FATHER_RARE_BOOK]),
+        understand('amari-listen-2', 'listen', [ASK_READ, REPLY_READ], [ASK_READ, REPLY_READ_YES],
+                   [ASK_READ, REPLY_WATCH]),
+        understand('freq-adverb-read-4', 'read', [SOMETIMES_RAMEN, RARE_FRUIT], [SOMETIMES_RAMEN, RARE_FISH],
+                   [OFTEN_CURRY, RARE_FRUIT]),
         P.write('amari-guided', 'amari', '[{self}は]{not-much}{tv}を{watch-masen}', 'Bilang: “Saya jarang menonton TV.”',
                 "Say: “I don't watch much TV.”"),
         P.write('often-guided', 'freq', '[{self}は]{often}{book}を{read-masu}', 'Bilang: “Saya sering membaca buku.”',

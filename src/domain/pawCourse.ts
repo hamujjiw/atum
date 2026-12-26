@@ -429,6 +429,11 @@ const ACCEPT_STANDALONE_TIME = new RegExp(
   'u',
 )
 const BOUND_TIME_FOLLOW = /^(?:まで|から|の|に|も|より|中|じゅう(?!じ|時))/u
+// Kata waktu dan kata seberapa sering juga benar sesudah objeknya: 本をあまり読みません = あまり本を読みません.
+const MOVED_ADVERB = new RegExp(
+  `^((?:[^はを]+は)?)(.+?を)(${TIME_TOKEN}|あまり|よく|ときどき|時々|いつも|けさ|今朝|こんばん|今晩)(.+)$`,
+  'u',
+)
 const FIRST_PERSON_PROMPT_ID = /(?:^|[“"])Saya (?!dan\b|punya\b)/i
 const FIRST_PERSON_PROMPT_EN = /(?:^|[“"])I(?:'m|'ve|'d|'ll|\s)/i
 const TOPIC_TARGETS = new Set(['wa', 'topic', 'self', 'ha', 'mo'])
@@ -471,6 +476,11 @@ function equivalentForms(question: CoursePawWrite, text: string): Set<string> {
       for (const next of fn(item)) addVariant(forms, next)
     }
   }
+
+  expand((item) => {
+    const [, topic = '', object = '', adverb = '', rest = ''] = MOVED_ADVERB.exec(item) ?? []
+    return adverb && !BOUND_TIME_FOLLOW.test(rest) ? [`${topic}${adverb}${object}${rest}`] : []
+  })
 
   expand((item) => {
     const out: string[] = []

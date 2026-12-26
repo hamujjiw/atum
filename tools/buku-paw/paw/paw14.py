@@ -27,7 +27,7 @@ BOOK = Book(
             'masen',
             'Vません: menyatakan "tidak melakukan"',
             'objek + を + kata kerja ません',
-            examples=['コーヒーを飲みません', 'テレビを見ません', '朝ご飯を食べません', '本を読みません'],
+            examples=['コーヒーを飲みません', '肉を食べません', '母はコーヒーを飲みません', 'おとうとは野菜を食べません'],
             body='Untuk mengatakan "tidak melakukan" secara sopan, cukup ganti akhiran *ます* menjadi *ません*. '
                  'Aturannya berlaku sama untuk semua kata kerja: *食べます → 食べません*, *飲みます → 飲みません*, '
                  '*見ます → 見ません*, dan *読みます → 読みません*.',
@@ -36,7 +36,7 @@ BOOK = Book(
             ],
             exercise=[
                 fill('コーヒーを飲みません', '飲みません', hint='tidak minum'),
-                fill('テレビを見ません', '見ません', hint='tidak menonton'),
+                fill('肉を食べません', '食べません', hint='tidak makan'),
                 order('朝ご飯を食べません', ['朝ご飯', 'を', '食べません']),
                 write('Tulis: "Saya tidak membaca buku."', '本を読みません'),
             ],
@@ -45,18 +45,18 @@ BOOK = Book(
             'amari',
             'あまりVません: menyatakan "jarang"',
             'あまり + objek + を + kata kerja ません',
-            examples=['あまりテレビを見ません', 'あまりコーヒーを飲みません', 'あまり本を読みません', 'ときどきテレビを見ます'],
+            examples=['あまりテレビを見ません', 'あまり魚を食べません', '父はあまりテレビを見ません', 'ときどきラーメンを食べます'],
             body='Kata *あまり* berarti "tidak terlalu / jarang" dan *harus selalu berpasangan dengan bentuk negatif ません*. '
                  'Bandingkan dengan *ときどき* (kadang-kadang), *よく* (sering), dan *いつも* (selalu) yang memakai bentuk '
-                 'positif *ます* seperti *ときどきテレビを見ます*.',
+                 'positif *ます* seperti *ときどきラーメンを食べます*.',
             tips=[
                 'あまり tidak pernah dipakai bersama bentuk positif ます: ✗{あまりテレビを見ます} → あまりテレビを見ません.',
             ],
             exercise=[
                 fill('あまりテレビを見ません', 'あまり', hint='jarang'),
-                fill('あまりコーヒーを飲みません', '飲みません', hint='tidak minum'),
+                fill('あまり魚を食べません', '食べません', hint='tidak makan'),
                 order('あまり本を読みません', ['あまり', '本', 'を', '読みません']),
-                write('Tulis: "Kadang-kadang saya menonton TV."', 'ときどきテレビを見ます'),
+                write('Tulis: "Kadang-kadang saya makan ramen."', 'ときどきラーメンを食べます'),
             ],
         ),
     ],
@@ -91,7 +91,7 @@ BOOK = Book(
         ),
     ],
     final=[
-        read('あまりコーヒーを飲みません'),
+        read('あまりジュースを飲みません'),
         read('朝ご飯を食べません'),
         write('Tulis: "Saya tidak menonton TV."', 'テレビを見ません'),
         write('Tulis: "Saya jarang menonton TV."', 'あまりテレビを見ません'),

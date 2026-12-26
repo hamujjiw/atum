@@ -25,6 +25,9 @@ def word(key, jp, id, en, *spellings, extension=False, new_sense=False):
     return entry
 
 
+IMPLIED_TOPICS = ('{self}は', '{you}は', '{that}は', 'それは')
+
+
 def hira(value):
     return ''.join(chr(ord(c) - 0x60) if 'ァ' <= c <= 'ヶ' else c for c in value)
 
@@ -129,10 +132,18 @@ class Paw:
         return {'pattern': key, 'title': self.patterns[key]['title'], 'body': text(id, en),
                 'examples': list(examples)}
 
+    def example(self, template):
+        """Contoh jawaban menyebut pokok yang ditanya soalnya (コーヒーは熱いです untuk "Kopinya panas"), walau jawaban
+        tanpa pokok tetap diterima. Pokok yang lazim dihilangkan (わたしは, あなたは, それは) tidak ditulis."""
+        topic = re.match(r'\[([^\]]*は)\]', template)
+        if topic and topic[1] not in IMPLIED_TOPICS:
+            template = topic[1] + template[topic.end():]
+        return self.render(template)
+
     def write(self, key, target, accept, id, en, cue=None, context=None, bonus=()):
         accept = [accept] if isinstance(accept, str) else accept
         entry = {'key': key, 'kind': 'write', 'target': target, 'prompt': text(id, en),
-                 'accept': [self.regex(a) for a in accept], 'example': self.render(accept[0]),
+                 'accept': [self.regex(a) for a in accept], 'example': self.example(accept[0]),
                  'words': list(dict.fromkeys(k for a in accept for k in self._keys(a) if k not in bonus))}
         if cue:
             entry['cue'] = text(*cue)
