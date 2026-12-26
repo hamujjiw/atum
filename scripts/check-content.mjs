@@ -761,6 +761,25 @@ const blueprint = checkCities()
     Number(name.slice(4, -5)) >= curated.mulai_paw &&
     curated.kalimat[exercise.tokens.join('')]?.includes(order.join(''))
   const tiles = (tokens) => tokens.toSorted().join('|')
+  // Kata waktu tanpa partikel boleh di depan topik (毎朝母は…) atau sesudah objek (水を毎日…). Urutan itu juga benar,
+  // jadi soal susun harus menerimanya; tulis di urutan_sah.json.
+  const TIME =
+    /^(毎朝|まいあさ|まいばん|毎晩|毎日|まいにち|毎週|まいしゅう|毎月|明日|あした|今日|きょう|きのう|昨日|今朝|けさ|今晩|こんばん|来週|先週|来月|先月|来年|らいねん|去年|きょねん|ときどき|いつも)$/
+  const missingTimeOrder = (tokens, orders) => {
+    if (tokens.some((token) => token.includes('、'))) return null
+    const topic = tokens.indexOf('は')
+    const at = tokens.findIndex((token) => TIME.test(token))
+    if (
+      at < 0 ||
+      /^(は|が|に|の|も|を|から|まで|です|でした|だ|だった|だっけ)$/.test(tokens[at + 1] ?? 'だ')
+    )
+      return null
+    if (topic >= 0 && topic < at && !/時$/.test(tokens[topic - 1]))
+      return orders.some((order) => order.startsWith(tokens[at])) ? null : `${tokens[at]} di depan`
+    return at === 0 && topic < 0 && tokens.includes('を') && !orders.length
+      ? `${tokens[at]} sesudah objek`
+      : null
+  }
   const lines = new Set()
   const crossed = new Set()
   for (const name of readdirSync(new URL('../content/', import.meta.url)))
@@ -789,6 +808,10 @@ const blueprint = checkCities()
           for (const order of curated.kalimat[jp] ?? [])
             if (!orders.includes(order))
               problems.push(`Urutan sah belum diterima: ${name} ${exercise.key}: ${order}`)
+          const missing =
+            Number(name.slice(4, -5)) <= 168 && missingTimeOrder(exercise.tokens, orders)
+          if (missing)
+            problems.push(`Urutan waktu belum diterima: ${name} ${exercise.key}: ${missing}`)
         }
   for (const jp of Object.keys(curated.kalimat))
     if (!lines.has(jp)) problems.push(`urutan_sah.json: kalimat tidak dipakai soal susun: ${jp}`)

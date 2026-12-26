@@ -479,12 +479,12 @@
               "en": "every morning"
             },
             {
-              "id": "selamat tidur",
-              "en": "good night"
-            },
-            {
               "id": "siang",
               "en": "noon"
+            },
+            {
+              "id": "pagi",
+              "en": "morning"
             }
           ],
           "answer": 0,
@@ -616,17 +616,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-morning", "bread", "eat-masu"],
+          "words": ["every-morning", "nanji", "wake-masu"],
           "trains": "freq",
-          "jp": "毎朝パンを食べます",
+          "jp": "毎朝何時に起きますか",
           "meaning": {
-            "id": "Setiap pagi saya makan roti.",
-            "en": "I eat bread every morning."
+            "id": "Setiap pagi kamu bangun jam berapa?",
+            "en": "What time do you get up every morning?"
           },
           "decoys": [
             {
-              "id": "menulis",
-              "en": "to write"
+              "id": "melakukan",
+              "en": "to do"
             }
           ],
           "key": "one-27-l06j"
@@ -721,45 +721,48 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-morning", "breakfast", "eat-masu"],
+          "words": ["every-morning", "bread", "eat-masu"],
           "trains": "freq",
           "meaning": {
-            "id": "Setiap pagi saya sarapan.",
-            "en": "I eat breakfast every morning."
+            "id": "Setiap pagi saya makan roti.",
+            "en": "I eat bread every morning."
           },
-          "tokens": ["毎朝", "朝ご飯", "を", "食べます"],
-          "distractors": ["見る"],
-          "alternatives": [["朝ご飯", "を", "毎朝", "食べます"]],
+          "tokens": ["毎朝", "パン", "を", "食べます"],
+          "distractors": ["書く"],
+          "alternatives": [["パン", "を", "毎朝", "食べます"]],
           "key": "one-58-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["every-night", "ten", "hour-o", "sleep-masu"],
+          "words": ["every-morning", "coffee", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", "freq"],
+          "choiceTrains": ["freq", null],
           "meaning": {
-            "id": "Setiap malam saya tidur jam sepuluh.",
-            "en": "I go to bed at ten every night."
+            "id": "Setiap pagi saya minum kopi.",
+            "en": "I drink coffee every morning."
           },
-          "choices": ["まいばん十時に寝ます", "毎朝コーヒーを飲みます", "まいばん十時半に寝ます"],
+          "choices": [
+            "毎朝コーヒーを飲みます",
+            "毎朝ぎゅうにゅうを飲みます",
+            "今日コーヒーを飲みます"
+          ],
           "answer": 0,
           "key": "one-73-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-day", "bread", "eat-masu"],
-          "trains": "freq",
-          "jp": "毎日パンを食べます",
+          "words": ["noon", "ramen", "eat-masu"],
+          "jp": "昼にラーメンを食べます",
           "meaning": {
-            "id": "Setiap hari saya makan roti.",
-            "en": "I eat bread every day."
+            "id": "Siang hari saya makan ramen.",
+            "en": "I eat ramen at noon."
           },
           "decoys": [
             {
-              "id": "menulis",
-              "en": "to write"
+              "id": "mendengar",
+              "en": "to listen"
             }
           ],
           "key": "one-59-l06j"
@@ -818,7 +821,7 @@
             "id": "Saya tidak minum kopi.",
             "en": "I don't drink coffee."
           },
-          "choices": ["コーヒーを飲みません", "昼ご飯を食べません", "毎日コーヒーを飲みます"],
+          "choices": ["コーヒーを飲みません", "昼ご飯を食べません", "毎朝コーヒーを飲みます"],
           "answer": 0,
           "key": "one-86-l04"
         },
@@ -1348,8 +1351,8 @@
               "en": "I don't eat lunch."
             },
             {
-              "id": "Setiap hari saya minum teh.",
-              "en": "I drink tea every day."
+              "id": "Setiap malam saya minum teh.",
+              "en": "I drink tea every night."
             }
           ],
           "answer": 0,
@@ -2261,12 +2264,12 @@
           "type": "L04",
           "words": ["breakfast", "eat-masen"],
           "trains": "masen",
-          "choiceTrains": ["masen", "freq"],
+          "choiceTrains": ["masen", "when"],
           "meaning": {
             "id": "Saya tidak sarapan.",
             "en": "I don't eat breakfast."
           },
-          "choices": ["朝ご飯を食べません", "昼ご飯を食べません", "毎朝朝ご飯を食べます"],
+          "choices": ["朝ご飯を食べません", "昼ご飯を食べません", "六時に朝ご飯を食べます"],
           "answer": 0,
           "key": "three-419-l04"
         },
@@ -2451,14 +2454,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-night", "ten", "hour-o", "half", "sleep-masu"],
+          "words": ["every-night", "tea", "drink-masu"],
           "trains": "freq",
           "meaning": {
-            "id": "Setiap malam saya tidur jam setengah sebelas.",
-            "en": "I go to bed at half past ten every night."
+            "id": "Setiap malam saya minum teh.",
+            "en": "I drink tea every night."
           },
-          "tokens": ["まいばん", "十", "時", "半", "に", "寝ます"],
-          "distractors": ["書く"],
+          "tokens": ["まいばん", "お茶", "を", "飲みます"],
+          "distractors": ["勉強する"],
+          "alternatives": [["お茶", "を", "まいばん", "飲みます"]],
           "key": "three-519-l06"
         },
         {
@@ -2469,13 +2473,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["noon", "tea", "drink-masu"],
+          "words": ["noon", "curry", "eat-masu"],
           "meaning": {
-            "id": "Siang hari saya minum teh.",
-            "en": "I drink tea at noon."
+            "id": "Siang hari saya makan kari.",
+            "en": "I eat curry at noon."
           },
-          "tokens": ["昼", "お茶", "を", "飲みます"],
-          "distractors": ["聞く"],
+          "tokens": ["昼", "に", "カレー", "を", "食べます"],
+          "distractors": ["書く"],
+          "alternatives": [["カレー", "を", "昼", "に", "食べます"]],
           "key": "three-520-l06"
         },
         {
@@ -2521,7 +2526,7 @@
           "type": "L03",
           "words": ["breakfast", "eat-masen"],
           "trains": "masen",
-          "choiceTrains": ["masen", "freq"],
+          "choiceTrains": ["masen", "when"],
           "jp": "朝ご飯を食べません",
           "choices": [
             {
@@ -2533,8 +2538,8 @@
               "en": "I don't eat lunch."
             },
             {
-              "id": "Setiap pagi saya sarapan.",
-              "en": "I eat breakfast every morning."
+              "id": "Saya sarapan jam enam.",
+              "en": "I eat breakfast at six."
             }
           ],
           "answer": 0,
@@ -2949,13 +2954,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["noon", "coffee", "drink-masu"],
+          "words": ["every-morning", "milk", "drink-masu"],
+          "trains": "freq",
           "meaning": {
-            "id": "Siang hari saya minum kopi.",
-            "en": "I drink coffee at noon."
+            "id": "Setiap pagi saya minum susu.",
+            "en": "I drink milk every morning."
           },
-          "tokens": ["昼", "コーヒー", "を", "飲みます"],
-          "distractors": ["する"],
+          "tokens": ["毎朝", "ぎゅうにゅう", "を", "飲みます"],
+          "distractors": ["見る"],
+          "alternatives": [["ぎゅうにゅう", "を", "毎朝", "飲みます"]],
           "key": "four-614-l06"
         },
         {
@@ -3020,15 +3027,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-morning", "tea", "drink-masu"],
+          "words": ["every-day", "water", "drink-masu"],
           "trains": "freq",
           "meaning": {
-            "id": "Setiap pagi saya minum teh.",
-            "en": "I drink tea every morning."
+            "id": "Setiap hari saya minum air.",
+            "en": "I drink water every day."
           },
-          "tokens": ["毎朝", "お茶", "を", "飲みます"],
+          "tokens": ["毎日", "水", "を", "飲みます"],
           "distractors": ["する"],
-          "alternatives": [["お茶", "を", "毎朝", "飲みます"]],
+          "alternatives": [["水", "を", "毎日", "飲みます"]],
           "key": "four-647-l06"
         },
         {
@@ -3056,14 +3063,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["every-morning", "coffee", "drink-masu"],
+          "words": ["every-night", "tea", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", "masen"],
+          "choiceTrains": ["freq", "amari"],
           "meaning": {
-            "id": "Setiap pagi saya minum kopi.",
-            "en": "I drink coffee every morning."
+            "id": "Setiap malam saya minum teh.",
+            "en": "I drink tea every night."
           },
-          "choices": ["毎朝コーヒーを飲みます", "毎朝五時に起きます", "コーヒーを飲みません"],
+          "choices": ["まいばんお茶を飲みます", "まいばん魚を食べます", "あまりお茶を飲みません"],
           "answer": 0,
           "key": "four-649-l04"
         },
@@ -3271,15 +3278,18 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-day", "coffee", "drink-masu"],
+          "words": ["father", "every-morning", "coffee", "drink-masu"],
           "trains": "freq",
           "meaning": {
-            "id": "Setiap hari saya minum kopi.",
-            "en": "I drink coffee every day."
+            "id": "Setiap pagi ayah saya minum kopi.",
+            "en": "My father drinks coffee every morning."
           },
-          "tokens": ["毎日", "コーヒー", "を", "飲みます"],
-          "distractors": ["勉強する"],
-          "alternatives": [["コーヒー", "を", "毎日", "飲みます"]],
+          "tokens": ["父", "は", "毎朝", "コーヒー", "を", "飲みます"],
+          "distractors": ["聞く"],
+          "alternatives": [
+            ["毎朝", "父", "は", "コーヒー", "を", "飲みます"],
+            ["父", "は", "コーヒー", "を", "毎朝", "飲みます"]
+          ],
           "key": "palm-665-l06"
         },
         {
@@ -3287,23 +3297,21 @@
           "type": "L02",
           "words": ["breakfast", "eat-masen"],
           "trains": "masen",
-          "choiceTrains": ["masen", "freq"],
+          "choiceTrains": ["masen", "when"],
           "jp": "朝ご飯を食べません",
-          "choices": ["朝ご飯を食べません", "昼ご飯を食べません", "毎朝朝ご飯を食べます"],
+          "choices": ["朝ご飯を食べません", "昼ご飯を食べません", "六時に朝ご飯を食べます"],
           "answer": 0,
           "key": "palm-658-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["every-morning", "breakfast", "eat-masu"],
-          "trains": "freq",
-          "choiceTrains": ["freq", "masen"],
+          "words": ["noon", "curry", "eat-masu"],
           "meaning": {
-            "id": "Setiap pagi saya sarapan.",
-            "en": "I eat breakfast every morning."
+            "id": "Siang hari saya makan kari.",
+            "en": "I eat curry at noon."
           },
-          "choices": ["毎朝朝ご飯を食べます", "毎朝五時に起きます", "朝ご飯を食べません"],
+          "choices": ["昼にカレーを食べます", "昼にラーメンを食べます", "明日カレーを食べます"],
           "answer": 0,
           "key": "palm-667-l04"
         },
@@ -3514,22 +3522,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["every-night", "ten", "hour-o", "sleep-masu"],
+          "words": ["every-morning", "coffee", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", "freq"],
-          "jp": "まいばん十時に寝ます",
+          "choiceTrains": ["freq", "masen"],
+          "jp": "毎朝コーヒーを飲みます",
           "choices": [
             {
-              "id": "Setiap malam saya tidur jam sepuluh.",
-              "en": "I go to bed at ten every night."
+              "id": "Setiap pagi saya minum kopi.",
+              "en": "I drink coffee every morning."
             },
             {
-              "id": "Setiap pagi saya bangun jam lima.",
-              "en": "I get up at five every morning."
+              "id": "Setiap pagi kamu bangun jam berapa?",
+              "en": "What time do you get up every morning?"
             },
             {
-              "id": "Setiap malam saya tidur jam setengah sebelas.",
-              "en": "I go to bed at half past ten every night."
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             }
           ],
           "answer": 0,
@@ -3538,15 +3546,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-day", "tea", "drink-masu"],
+          "words": ["every-morning", "egg", "eat-masu"],
           "trains": "freq",
           "meaning": {
-            "id": "Setiap hari saya minum teh.",
-            "en": "I drink tea every day."
+            "id": "Setiap pagi saya makan telur.",
+            "en": "I eat eggs every morning."
           },
-          "tokens": ["毎日", "お茶", "を", "飲みます"],
+          "tokens": ["毎朝", "たまご", "を", "食べます"],
           "distractors": ["する"],
-          "alternatives": [["お茶", "を", "毎日", "飲みます"]],
+          "alternatives": [["たまご", "を", "毎朝", "食べます"]],
           "key": "review-683-l06"
         }
       ],

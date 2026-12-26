@@ -170,6 +170,10 @@ Pola yang hanya berlabel N2 atau N1 (34 dari 144, kelas F) sudah dikeluarkan dar
 
 **〜たり〜たりする diajarkan di Paw 41** (keputusan pemilik 26 Desember 2026), jari tengah, bersama bentuk た: enam kata bentuk たり, satu kartu pola, dan soalnya di sesi, telapak, serta ulasan. Tidak ada Paw baru atau nomor yang bergeser. Paw 45 ikut mengulangnya, begitu juga Latihan soal N5, tab Kata, halaman Dengar, dan Buku Paw 41 (spesifikasi `tools/content-generator/n5/tari41.py`).
 
+**Kalimat satu Paw harus bervariasi** (keputusan pemilik 26 Desember 2026, dari saran pengguna yang jenuh karena kotobanya itu-itu saja). Yang diulang adalah polanya, bukan benda dan pelakunya. Kalimat baru memakai kata yang sudah diajarkan, jadi tidak menambah kata baru (G10), pola, atau sesi. Paw 13 jadi contoh: 16 kalimat yang berputar di kopi, teh, dan roti diganti jadi 20 kalimat dengan 11 makanan dan minuman, ditambah pelaku ayah, ibu, adik, dan satu kalimat tanya. Urutan kerjanya: tulis kalimat di spesifikasi, `build.py`, rekam suaranya, lalu `build.py` sekali lagi, karena sebagian jenis soal hanya memakai kalimat yang sudah punya rekaman. Buku Paw-nya ikut diubah. Paw Fukuoka lain menyusul satu per satu, mulai dari yang paling monoton, contohnya ditunjukkan dulu ke pemilik.
+
+**Urutan kata waktu:** kata waktu tanpa partikel (毎朝, まいばん, 明日) boleh di depan topik (毎朝母は五時に起きます) atau sesudah objek (水を毎日飲みます), jadi soal susun kalimat harus menerimanya. `check:content` gagal untuk Paw 1 sampai 168 kalau urutannya belum ada; tulis di `tools/content-generator/urutan_sah.json`.
+
 **Pola susulan:** pola yang ditambahkan ke Paw yang sudah tayang didaftarkan bersama kata barunya di `src/domain/pawAdded.ts`. Yang sudah melewati langkahnya melihat kartu "Pola baru" di Ulangan > Pola, yang membuka sesi pertama yang masih berisi kata belum dikenal dan hilang sesudah semuanya dipelajari. Katanya tidak masuk Ulangan sebelum dikenalkan. Yang sedang di tengah jari mendapat kartu kata dan kartu polanya di sesi berikutnya (`src/domain/pawMissed.ts`). Tidak ada progres yang dibuka lagi atau diulang paksa.
 
 ### Soal isian dari tabel kurasi

@@ -25,11 +25,12 @@ BOOK = Book(
         Pattern(
             'freq',
             '毎朝、まいばん＋Vます: menceritakan kebiasaan rutin',
-            '毎朝 / まいばん / 昼 (tanpa に) + (jam + に) + Vます',
-            examples=['毎朝六時に起きます', '毎朝コーヒーを飲みます', 'まいばん十時に寝ます', '昼コーヒーを飲みます'],
+            '毎朝 / まいばん / 毎日 (tanpa に) + (jam + に) + Vます',
+            examples=['毎朝六時に起きます', '毎朝コーヒーを飲みます', 'まいばん十時に寝ます', '昼にカレーを食べます'],
             body='Kata kebiasaan seperti *毎朝* (setiap pagi), *まいばん* (setiap malam), dan *毎日* (setiap hari) ditaruh '
                  'di awal kalimat *tanpa partikel に*. Kalau kamu mau menambahkan jam pastinya, letakkan jam + *に* sesudah '
-                 'kata kebiasaan itu: *毎朝六時に起きます* ("setiap pagi bangun jam enam").',
+                 'kata kebiasaan itu: *毎朝六時に起きます* ("setiap pagi bangun jam enam"). '
+                 'Kata *昼* (siang) boleh memakai *に*: *昼にカレーを食べます*.',
             tips=[
                 'Jangan menambahkan に di belakang 毎朝 atau まいばん: ✗{毎朝に起きます} → 毎朝六時に起きます.',
                 'Perhatikan bentuk sopan dari おきる adalah 起きます, dan dari ねる adalah 寝ます.',
@@ -51,18 +52,18 @@ BOOK = Book(
     kanji_extra=1,
     dialog={
         'title': 'Rutinitas pagi dan malam',
-        'intro': 'Tanaka dan Rina saling berbagi jadwal bangun, minum kopi, dan tidur setiap hari.',
+        'intro': 'Tanaka dan Rina saling berbagi kebiasaan bangun, makan, minum kopi, dan tidur setiap hari.',
         'lines': [
             ('Tanaka', '毎朝六時に起きます'),
             ('Rina', '毎朝コーヒーを飲みます'),
-            ('Tanaka', '昼コーヒーを飲みます'),
-            ('Rina', '六時に食べます'),
-            ('Tanaka', '八時にばんごはんを食べます'),
+            ('Tanaka', '父は毎朝コーヒーを飲みます'),
+            ('Rina', '昼にカレーを食べます'),
+            ('Tanaka', 'まいばん魚を食べます'),
             ('Rina', 'まいばん十時に寝ます'),
         ],
         'questions': [
             ask('Jam berapa Tanaka bangun setiap pagi?', 'Jam enam pagi (毎朝六時に起きます).'),
-            ask('Kapan Rina minum kopi, dan kapan Tanaka minum kopi?', 'Rina minum kopi setiap pagi (毎朝); Tanaka minum kopi siang hari (昼).'),
+            ask('Siapa saja yang minum kopi setiap pagi?', 'Rina dan ayah Tanaka (父は毎朝コーヒーを飲みます).'),
             ask('Jam berapa Rina tidur setiap malam?', 'Jam sepuluh malam (まいばん十時に寝ます).'),
         ],
     },
@@ -80,7 +81,7 @@ BOOK = Book(
     ],
     final=[
         read('毎朝六時に起きます'),
-        read('昼コーヒーを飲みます'),
+        read('昼にカレーを食べます'),
         write('Tulis: "Setiap pagi saya minum kopi."', '毎朝コーヒーを飲みます'),
         kanji_write(('まいにち', '毎日'), ('あさ', '朝'), ('よる', '夜')),
     ],
