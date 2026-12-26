@@ -47,7 +47,6 @@ Kostum Juni sampai November, singgasana Maneki, bahasa Mandarin, dan widget. Jan
 
 ## Sudah diputuskan, belum dikerjakan
 
-- 〜たり〜たりする ditambahkan ke Paw 41, sesudah kunci paket selesai.
 - Semua kostum event setara epic. Februari di kode disamakan bersama event Maret sampai Mei, sebelum 1 Februari.
 
 ## Menunggu pendapat pemilik

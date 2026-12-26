@@ -22,7 +22,7 @@ test('cara ingat kanji lengkap, singkat, dan tiap goresan punya bagian', () => {
 })
 
 /** Paw yang langkah ketiganya dibuka dengan kartu kanji. */
-const PAWS = ['paw-41', 'paw-20']
+const PAWS = ['paw-38', 'paw-20']
 
 const width = (hint: KanjiHint, locale: 'id' | 'en') =>
   'parts' in hint

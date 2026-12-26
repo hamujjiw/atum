@@ -501,6 +501,12 @@ KARTU = {
         'Pernah pergi: 行った[ことがあります]\nPernah memakai: 着た[ことがあります]',
         'Have been: 行った[ことがあります]\nHave worn: 着た[ことがあります]',
     ),
+    (30, 'tari-tari'): (
+        'Buat sebut beberapa kegiatan sebagai contoh',
+        'To list a few activities as examples',
+        'Membaca: 読んだ → 読んだり\nMelihat: 見た → 見たり\nTutup dengan します: 読んだり見たり[します]',
+        'Read: 読んだ → 読んだり\nSee: 見た → 見たり\nEnd with します: 読んだり見たり[します]',
+    ),
     (30, 'te-kara'): (
         'Buat bilang "setelah itu, baru …"',
         'To say "after that, then …"',

@@ -185,6 +185,66 @@
         "en": "many times"
       },
       "spellings": ["何回も"]
+    },
+    {
+      "key": "read-tari",
+      "jp": "よんだり",
+      "meaning": {
+        "id": "membaca dan lain-lain",
+        "en": "reading and so on"
+      },
+      "spellings": ["読んだり"],
+      "form": true
+    },
+    {
+      "key": "see-tari",
+      "jp": "みたり",
+      "meaning": {
+        "id": "melihat dan lain-lain",
+        "en": "seeing and so on"
+      },
+      "spellings": ["見たり"],
+      "form": true
+    },
+    {
+      "key": "climb-tari",
+      "jp": "のぼったり",
+      "meaning": {
+        "id": "mendaki dan lain-lain",
+        "en": "climbing and so on"
+      },
+      "spellings": ["登ったり"],
+      "form": true
+    },
+    {
+      "key": "enter-tari",
+      "jp": "はいったり",
+      "meaning": {
+        "id": "masuk dan lain-lain",
+        "en": "entering and so on"
+      },
+      "spellings": ["入ったり"],
+      "form": true
+    },
+    {
+      "key": "eat-tari",
+      "jp": "たべたり",
+      "meaning": {
+        "id": "makan dan lain-lain",
+        "en": "eating and so on"
+      },
+      "spellings": ["食べたり"],
+      "form": true
+    },
+    {
+      "key": "wear-tari",
+      "jp": "きたり",
+      "meaning": {
+        "id": "memakai baju dan lain-lain",
+        "en": "wearing and so on"
+      },
+      "spellings": ["着たり"],
+      "form": true
     }
   ],
   "carriers": [
@@ -209,6 +269,13 @@
       "reason": {
         "id": "Untuk menceritakan pengalaman (\"pernah ...\"): bentuk Vた + ことがあります; tidak pernah: ありません.",
         "en": "To talk about past experiences (\"have done ...\"): Vた-form + ことがあります; never: ありません."
+      }
+    },
+    "tari-tari": {
+      "title": "V1たり、V2たりします",
+      "reason": {
+        "id": "Untuk menyebut beberapa kegiatan sebagai contoh: ganti た jadi たり, lalu tutup dengan します.",
+        "en": "To list a few activities as examples: change た to たり, then end with します."
       }
     }
   },
@@ -1984,15 +2051,80 @@
     {
       "key": "three",
       "title": {
-        "id": "Mantapkan pola dan kanji",
-        "en": "Reinforce pattern and kanji"
+        "id": "Sebutkan beberapa kegiatan (Vたり、Vたりします)",
+        "en": "List a few activities (Vたり、Vたりします)"
       },
       "cards": [
+        {
+          "words": ["read-tari", "see-tari"]
+        },
+        {
+          "pattern": "tari-tari",
+          "title": "V1たり、V2たりします",
+          "body": {
+            "id": "Membaca: 読んだ → 読んだり\nMelihat: 見た → 見たり\nTutup dengan します: 読んだり見たり[します]",
+            "en": "Read: 読んだ → 読んだり\nSee: 見た → 見たり\nEnd with します: 読んだり見たり[します]"
+          },
+          "examples": [
+            {
+              "pattern": "tari-tari",
+              "words": ["sun", "book", "read-tari", "movie", "see-tari"],
+              "jp": "日曜日は本を読んだり、映画を見たりします",
+              "meaning": {
+                "id": "Hari Minggu saya kadang membaca buku, kadang menonton film.",
+                "en": "On Sundays I do things like read books and watch movies."
+              }
+            }
+          ],
+          "use": {
+            "id": "Buat sebut beberapa kegiatan sebagai contoh",
+            "en": "To list a few activities as examples"
+          }
+        },
+        {
+          "words": ["climb-tari", "enter-tari"]
+        },
+        {
+          "words": ["eat-tari", "wear-tari"]
+        },
         {
           "carrier": "空"
         }
       ],
       "exercises": [
+        {
+          "key": "tari-sunday-guided",
+          "kind": "write",
+          "target": "tari-tari",
+          "prompt": {
+            "id": "Bilang: “Hari Minggu saya kadang membaca buku, kadang menonton film.”",
+            "en": "Say: “On Sundays I do things like read books and watch movies.”"
+          },
+          "accept": [
+            "^(?:にちようび|日曜日|日曜)は(?:ほん|本)を(?:よんだり|読んだり)(?:えいが|映画)を(?:みたり|見たり)します$"
+          ],
+          "example": "日曜日は本を読んだり映画を見たりします",
+          "words": ["sun", "book", "read-tari", "movie", "see-tari"]
+        },
+        {
+          "key": "tari-kyoto-guided",
+          "kind": "write",
+          "target": "tari-tari",
+          "prompt": {
+            "id": "Bilang: “Di Kyoto saya melihat kuil, memakai kimono, dan lain-lain.”",
+            "en": "Say: “In Kyoto I did things like see temples and wear a kimono.”"
+          },
+          "accept": [
+            "^(?:きょうと|京都)で(?:おてら|お寺)を(?:みたり|見たり)(?:きもの|着物)を(?:きたり|着たり)しました$"
+          ],
+          "example": "きょうとでおてらを見たり着物を着たりしました",
+          "words": ["kyoto", "temple", "see-tari", "kimono", "wear-tari"]
+        },
+        {
+          "key": "tari-words",
+          "kind": "match",
+          "words": ["read-tari", "see-tari", "climb-tari", "enter-tari", "eat-tari"]
+        },
         {
           "key": "carrier-sora",
           "kind": "carrier",
@@ -2003,78 +2135,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["go-ta"],
-          "jp": "行った",
+          "words": ["see-tari"],
+          "jp": "見たり",
           "choices": [
             {
-              "id": "pergi (bentuk た)",
-              "en": "went (た-form)"
+              "id": "melihat dan lain-lain",
+              "en": "seeing and so on"
             },
             {
-              "id": "membuat (bentuk た)",
-              "en": "made (た-form)"
+              "id": "melihat (bentuk た)",
+              "en": "saw (た-form)"
             },
             {
-              "id": "mendaki (bentuk た)",
-              "en": "climbed (た-form)"
+              "id": "ingin melihat",
+              "en": "want to see"
             }
           ],
           "answer": 0,
           "key": "three-300-l02"
-        },
-        {
-          "key": "three-302-l05",
-          "kind": "match",
-          "words": ["wear-ta", "festival", "fireworks", "onsen"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wear-ta"],
-          "meaning": {
-            "id": "memakai baju (bentuk た)",
-            "en": "wore (た-form)"
-          },
-          "choices": ["着た", "作った", "食べた"],
-          "answer": 0,
-          "key": "three-308-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["temple", "go-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
-          "meaning": {
-            "id": "Saya pernah pergi ke kuil Buddha.",
-            "en": "I have been to a Buddhist temple."
-          },
-          "tokens": ["おてら", "へ", "行った", "こと", "が", "あります"],
-          "distractors": ["お祭り"],
-          "key": "three-305-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["no", "once-t"],
-          "trains": "ta-koto",
-          "choiceTrains": ["ta-koto", "shitte"],
-          "jp": "いいえ、いちどもありません",
-          "choices": [
-            {
-              "id": "Tidak, belum pernah sekali pun.",
-              "en": "No, not even once."
-            },
-            {
-              "id": "Ya, pernah sekali.",
-              "en": "Yes, once."
-            },
-            {
-              "id": "Tidak, saya tidak tahu.",
-              "en": "No, I do not know."
-            }
-          ],
-          "answer": 0,
-          "key": "three-303-l03"
         },
         {
           "kind": "drill",
@@ -2086,44 +2164,12 @@
           },
           "choices": ["行った", "作った", "登った"],
           "answer": 0,
-          "key": "three-301-l04"
+          "key": "three-302-l04"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yes", "once-t", "aru-masu"],
-          "trains": "ta-koto",
-          "choiceTrains": ["ta-koto", "shitte"],
-          "jp": "はい、いちどあります",
-          "choices": [
-            {
-              "id": "Ya, pernah sekali.",
-              "en": "Yes, once."
-            },
-            {
-              "id": "Tidak, belum pernah sekali pun.",
-              "en": "No, not even once."
-            },
-            {
-              "id": "Ya, saya tahu.",
-              "en": "Yes, I know."
-            }
-          ],
-          "answer": 0,
-          "key": "three-304-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mt-fuji", "climb-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
-          "meaning": {
-            "id": "Apakah kamu pernah mendaki Gunung Fuji?",
-            "en": "Have you ever climbed Mount Fuji?"
-          },
-          "tokens": ["ふじさん", "に", "登った", "こと", "が", "あります", "か"],
-          "distractors": ["けいけん"],
-          "key": "three-311-l06"
+          "key": "three-306-l05",
+          "kind": "match",
+          "words": ["wear-ta", "festival", "fireworks", "onsen"]
         },
         {
           "kind": "drill",
@@ -2145,29 +2191,262 @@
             }
           ],
           "answer": 0,
-          "key": "three-299-l03"
+          "key": "three-311-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sun", "book", "read-tari", "movie", "see-tari"],
+          "trains": "tari-tari",
+          "meaning": {
+            "id": "Hari Minggu saya kadang membaca buku, kadang menonton film.",
+            "en": "On Sundays I do things like read books and watch movies."
+          },
+          "tokens": ["日曜日", "は", "本", "を", "読んだり、", "映画", "を", "見たり", "します"],
+          "distractors": ["行った"],
+          "key": "three-299-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["day-off", "soccer", "see-tari", "book", "read-tari"],
+          "trains": "tari-tari",
+          "meaning": {
+            "id": "Hari libur saya menonton sepak bola, membaca buku, dan lain-lain.",
+            "en": "On days off I do things like watch soccer and read books."
+          },
+          "before": "休みはサッカーを見たり、本を読ん",
+          "after": "します",
+          "choices": ["だり", "ながら", "たり"],
+          "answer": 0,
+          "key": "three-309-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["festival"],
-          "jp": "お祭り",
+          "words": ["go-ta"],
+          "jp": "行った",
           "choices": [
             {
-              "id": "festival",
-              "en": "festival"
+              "id": "pergi (bentuk た)",
+              "en": "went (た-form)"
             },
             {
-              "id": "berkali-kali",
-              "en": "many times"
+              "id": "membuat (bentuk た)",
+              "en": "made (た-form)"
             },
             {
-              "id": "kastel, istana",
-              "en": "castle"
+              "id": "mendaki (bentuk た)",
+              "en": "climbed (た-form)"
             }
           ],
           "answer": 0,
-          "key": "three-307-l02"
+          "key": "three-304-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["no", "once-t"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "shitte"],
+          "jp": "いいえ、いちどもありません",
+          "choices": [
+            {
+              "id": "Tidak, belum pernah sekali pun.",
+              "en": "No, not even once."
+            },
+            {
+              "id": "Ya, pernah sekali.",
+              "en": "Yes, once."
+            },
+            {
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
+            }
+          ],
+          "answer": 0,
+          "key": "three-307-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["day-off", "soccer", "see-tari", "book", "read-tari"],
+          "trains": "tari-tari",
+          "meaning": {
+            "id": "Hari libur saya menonton sepak bola, membaca buku, dan lain-lain.",
+            "en": "On days off I do things like watch soccer and read books."
+          },
+          "tokens": ["休み", "は", "サッカー", "を", "見たり、", "本", "を", "読んだり", "します"],
+          "distractors": ["行った"],
+          "key": "three-301-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wear-ta"],
+          "meaning": {
+            "id": "memakai baju (bentuk た)",
+            "en": "wore (た-form)"
+          },
+          "choices": ["着た", "作った", "食べた"],
+          "answer": 0,
+          "key": "three-313-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["climb-tari"],
+          "jp": "登ったり",
+          "choices": [
+            {
+              "id": "mendaki dan lain-lain",
+              "en": "climbing and so on"
+            },
+            {
+              "id": "mendaki (bentuk た)",
+              "en": "climbed (た-form)"
+            },
+            {
+              "id": "ingin mendaki",
+              "en": "want to climb"
+            }
+          ],
+          "answer": 0,
+          "key": "three-342-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eat-tari"],
+          "jp": "食べたり",
+          "choices": [
+            {
+              "id": "makan dan lain-lain",
+              "en": "eating and so on"
+            },
+            {
+              "id": "makan (bentuk た)",
+              "en": "ate (た-form)"
+            },
+            {
+              "id": "ingin makan",
+              "en": "want to eat"
+            }
+          ],
+          "answer": 0,
+          "key": "three-343-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["travel", "mountain", "climb-tari", "onsen", "enter-tari"],
+          "trains": "tari-tari",
+          "meaning": {
+            "id": "Waktu liburan saya mendaki gunung, berendam di onsen, dan lain-lain.",
+            "en": "On my trip I did things like climb a mountain and visit a hot spring."
+          },
+          "tokens": [
+            "旅行",
+            "で",
+            "山",
+            "に",
+            "登ったり、",
+            "おんせん",
+            "に",
+            "入ったり",
+            "しました"
+          ],
+          "distractors": ["行った"],
+          "key": "three-341-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["see-tari"],
+          "meaning": {
+            "id": "melihat dan lain-lain",
+            "en": "seeing and so on"
+          },
+          "choices": ["見たり", "見た", "見たい"],
+          "answer": 0,
+          "key": "three-358-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["festival", "fireworks", "see-tari", "okonomiyaki", "eat-tari"],
+          "trains": "tari-tari",
+          "meaning": {
+            "id": "Di festival saya melihat kembang api, makan okonomiyaki, dan lain-lain.",
+            "en": "At the festival I did things like watch fireworks and eat okonomiyaki."
+          },
+          "tokens": [
+            "お祭り",
+            "で",
+            "花火",
+            "を",
+            "見たり、",
+            "おこのみやき",
+            "を",
+            "食べたり",
+            "しました"
+          ],
+          "distractors": ["読んだり"],
+          "key": "three-344-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "once-t", "aru-masu"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "shitte"],
+          "meaning": {
+            "id": "Ya, pernah sekali.",
+            "en": "Yes, once."
+          },
+          "choices": ["はい、いちどあります", "いいえ、いちどもありません", "はい、知っています"],
+          "answer": 0,
+          "key": "three-356-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["temple", "go-ta", "koto", "aru-masu"],
+          "trains": "ta-koto",
+          "meaning": {
+            "id": "Saya pernah pergi ke kuil Buddha.",
+            "en": "I have been to a Buddhist temple."
+          },
+          "tokens": ["おてら", "へ", "行った", "こと", "が", "あります"],
+          "distractors": ["登ったり"],
+          "key": "three-346-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["no", "once-t"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "shitte"],
+          "meaning": {
+            "id": "Tidak, belum pernah sekali pun.",
+            "en": "No, not even once."
+          },
+          "choices": ["いいえ、いちどもありません", "はい、いちどあります", "いいえ、知りません"],
+          "answer": 0,
+          "key": "three-359-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mt-fuji", "climb-ta", "koto", "aru-masu"],
+          "trains": "ta-koto",
+          "meaning": {
+            "id": "Apakah kamu pernah mendaki Gunung Fuji?",
+            "en": "Have you ever climbed Mount Fuji?"
+          },
+          "tokens": ["ふじさん", "に", "登った", "こと", "が", "あります", "か"],
+          "distractors": ["入ったり"],
+          "key": "three-348-l06"
         },
         {
           "kind": "drill",
@@ -2177,9 +2456,66 @@
             "id": "mendaki (bentuk た)",
             "en": "climbed (た-form)"
           },
-          "choices": ["登った", "作った", "入った"],
+          "choices": ["登った", "登ったり", "作った"],
           "answer": 0,
-          "key": "three-314-l04"
+          "key": "three-365-l04"
+        },
+        {
+          "key": "three-398-l05",
+          "kind": "match",
+          "words": ["wear-tari", "kimono", "go-ta", "experience"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["climb-tari"],
+          "meaning": {
+            "id": "mendaki dan lain-lain",
+            "en": "climbing and so on"
+          },
+          "choices": ["登ったり", "登った", "登りたい"],
+          "answer": 0,
+          "key": "three-414-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["travel", "mountain", "climb-tari", "onsen", "enter-tari"],
+          "trains": "tari-tari",
+          "jp": "旅行で山に登ったり、おんせんに入ったりしました",
+          "meaning": {
+            "id": "Waktu liburan saya mendaki gunung, berendam di onsen, dan lain-lain.",
+            "en": "On my trip I did things like climb a mountain and visit a hot spring."
+          },
+          "decoys": [
+            {
+              "id": "kimono",
+              "en": "kimono"
+            }
+          ],
+          "key": "three-464-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["eat-tari"],
+          "jp": "食べたり",
+          "choices": [
+            {
+              "id": "makan dan lain-lain",
+              "en": "eating and so on"
+            },
+            {
+              "id": "makan (bentuk た)",
+              "en": "ate (た-form)"
+            },
+            {
+              "id": "ingin makan",
+              "en": "want to eat"
+            }
+          ],
+          "answer": 0,
+          "key": "three-415-l02"
         },
         {
           "kind": "drill",
@@ -2191,61 +2527,26 @@
             "en": "Yes, once."
           },
           "tokens": ["はい、", "いちど", "あります"],
-          "distractors": ["花火"],
-          "key": "three-352-l06"
-        },
-        {
-          "key": "three-363-l05",
-          "kind": "match",
-          "words": ["festival", "fireworks", "onsen", "temple"]
+          "distractors": ["着たり"],
+          "key": "three-399-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["festival", "fireworks", "see-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
-          "jp": "お祭りで花火を見たことがあります",
+          "words": ["sun", "book", "read-tari", "movie", "see-tari"],
+          "trains": "tari-tari",
+          "jp": "日曜日は本を読んだり、映画を見たりします",
           "meaning": {
-            "id": "Saya pernah melihat kembang api di festival.",
-            "en": "I have seen fireworks at a festival."
+            "id": "Hari Minggu saya kadang membaca buku, kadang menonton film.",
+            "en": "On Sundays I do things like read books and watch movies."
           },
           "decoys": [
             {
-              "id": "pemandian air panas, onsen",
-              "en": "hot spring"
+              "id": "mendaki dan lain-lain",
+              "en": "climbing and so on"
             }
           ],
-          "key": "three-353-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["enter-ta"],
-          "meaning": {
-            "id": "masuk (bentuk た)",
-            "en": "entered (た-form)"
-          },
-          "choices": ["入った", "作った", "登った"],
-          "answer": 0,
-          "key": "three-364-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["castle", "go-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
-          "jp": "お城へ行ったことがあります",
-          "meaning": {
-            "id": "Saya pernah pergi ke kastel.",
-            "en": "I have been to a castle."
-          },
-          "decoys": [
-            {
-              "id": "kimono",
-              "en": "kimono"
-            }
-          ],
-          "key": "three-354-l06j"
+          "key": "three-400-l06j"
         },
         {
           "kind": "drill",
@@ -2269,376 +2570,146 @@
             }
           ],
           "answer": 0,
-          "key": "three-378-l02"
+          "key": "three-417-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["temple", "go-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
-          "jp": "おてらへ行ったことがあります",
+          "words": ["day-off", "soccer", "see-tari", "book", "read-tari"],
+          "trains": "tari-tari",
+          "jp": "休みはサッカーを見たり、本を読んだりします",
           "meaning": {
-            "id": "Saya pernah pergi ke kuil Buddha.",
-            "en": "I have been to a Buddhist temple."
+            "id": "Hari libur saya menonton sepak bola, membaca buku, dan lain-lain.",
+            "en": "On days off I do things like watch soccer and read books."
           },
           "decoys": [
             {
-              "id": "kembang api",
-              "en": "fireworks"
+              "id": "mendaki dan lain-lain",
+              "en": "climbing and so on"
             }
           ],
-          "key": "three-355-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["fireworks"],
-          "jp": "花火",
-          "choices": [
-            {
-              "id": "kembang api",
-              "en": "fireworks"
-            },
-            {
-              "id": "berkali-kali",
-              "en": "many times"
-            },
-            {
-              "id": "kuil Buddha",
-              "en": "Buddhist temple"
-            }
-          ],
-          "answer": 0,
-          "key": "three-379-l03"
+          "key": "three-401-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["make-ta"],
+          "words": ["eat-tari"],
           "meaning": {
-            "id": "membuat (bentuk た)",
-            "en": "made (た-form)"
+            "id": "makan dan lain-lain",
+            "en": "eating and so on"
           },
-          "choices": ["作った", "入った", "登った"],
+          "choices": ["食べたり", "食べた", "食べたい"],
           "answer": 0,
-          "key": "three-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["onsen"],
-          "jp": "おんせん",
-          "choices": [
-            {
-              "id": "pemandian air panas, onsen",
-              "en": "hot spring"
-            },
-            {
-              "id": "satu kali, sekali",
-              "en": "once"
-            },
-            {
-              "id": "sebelum",
-              "en": "before"
-            }
-          ],
-          "answer": 0,
-          "key": "three-380-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["castle"],
-          "jp": "お城",
-          "choices": [
-            {
-              "id": "kastel, istana",
-              "en": "castle"
-            },
-            {
-              "id": "berkali-kali",
-              "en": "many times"
-            },
-            {
-              "id": "kembang api",
-              "en": "fireworks"
-            }
-          ],
-          "answer": 0,
-          "key": "three-382-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["no", "once-t"],
-          "trains": "ta-koto",
-          "choiceTrains": ["ta-koto", "shitte"],
-          "meaning": {
-            "id": "Tidak, belum pernah sekali pun.",
-            "en": "No, not even once."
-          },
-          "choices": ["いいえ、いちどもありません", "はい、いちどあります", "いいえ、知りません"],
-          "answer": 0,
-          "key": "three-365-l04"
+          "key": "three-419-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["peace-park", "go-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
-          "jp": "へいわこうえんへ行ったことがあります",
+          "words": ["festival", "fireworks", "see-tari", "okonomiyaki", "eat-tari"],
+          "trains": "tari-tari",
+          "jp": "お祭りで花火を見たり、おこのみやきを食べたりしました",
           "meaning": {
-            "id": "Saya pernah pergi ke Taman Perdamaian.",
-            "en": "I have been to Peace Park."
+            "id": "Di festival saya melihat kembang api, makan okonomiyaki, dan lain-lain.",
+            "en": "At the festival I did things like watch fireworks and eat okonomiyaki."
           },
           "decoys": [
             {
-              "id": "kembang api",
-              "en": "fireworks"
+              "id": "membaca dan lain-lain",
+              "en": "reading and so on"
             }
           ],
-          "key": "three-415-l06j"
-        },
-        {
-          "key": "three-421-l05",
-          "kind": "match",
-          "words": ["fireworks", "onsen", "temple", "castle"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ramen", "eat-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
-          "jp": "ラーメンを食べたことがあります",
-          "meaning": {
-            "id": "Saya pernah makan ramen.",
-            "en": "I have eaten ramen before."
-          },
-          "decoys": [
-            {
-              "id": "festival",
-              "en": "festival"
-            }
-          ],
-          "key": "three-416-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yes", "once-t", "aru-masu"],
-          "trains": "ta-koto",
-          "choiceTrains": ["ta-koto", "shitte"],
-          "meaning": {
-            "id": "Ya, pernah sekali.",
-            "en": "Yes, once."
-          },
-          "choices": ["はい、いちどあります", "いいえ、いちどもありません", "はい、知っています"],
-          "answer": 0,
-          "key": "three-422-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mt-fuji", "climb-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
-          "jp": "ふじさんに登ったことがありますか",
-          "meaning": {
-            "id": "Apakah kamu pernah mendaki Gunung Fuji?",
-            "en": "Have you ever climbed Mount Fuji?"
-          },
-          "decoys": [
-            {
-              "id": "festival",
-              "en": "festival"
-            }
-          ],
-          "key": "three-417-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["eat-ta"],
-          "jp": "食べた",
-          "choices": [
-            {
-              "id": "makan (bentuk た)",
-              "en": "ate (た-form)"
-            },
-            {
-              "id": "membuat (bentuk た)",
-              "en": "made (た-form)"
-            },
-            {
-              "id": "masuk (bentuk た)",
-              "en": "entered (た-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-423-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["no", "once-t"],
-          "trains": "ta-koto",
-          "jp": "いいえ、いちどもありません",
-          "meaning": {
-            "id": "Tidak, belum pernah sekali pun.",
-            "en": "No, not even once."
-          },
-          "decoys": [
-            {
-              "id": "pengalaman",
-              "en": "experience"
-            }
-          ],
-          "key": "three-420-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["temple"],
-          "jp": "おてら",
-          "choices": [
-            {
-              "id": "kuil Buddha",
-              "en": "Buddhist temple"
-            },
-            {
-              "id": "berkali-kali",
-              "en": "many times"
-            },
-            {
-              "id": "festival",
-              "en": "festival"
-            }
-          ],
-          "answer": 0,
-          "key": "three-425-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["once-t"],
-          "meaning": {
-            "id": "satu kali, sekali",
-            "en": "once"
-          },
-          "choices": ["いちど", "おんせん", "前に"],
-          "answer": 0,
-          "key": "three-424-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["enter-ta"],
-          "jp": "入った",
-          "choices": [
-            {
-              "id": "masuk (bentuk た)",
-              "en": "entered (た-form)"
-            },
-            {
-              "id": "membuat (bentuk た)",
-              "en": "made (た-form)"
-            },
-            {
-              "id": "mendaki (bentuk た)",
-              "en": "climbed (た-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-427-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mt-fuji"],
-          "jp": "ふじさん",
-          "choices": [
-            {
-              "id": "Gunung Fuji",
-              "en": "Mount Fuji"
-            },
-            {
-              "id": "Taman Perdamaian",
-              "en": "Peace Park"
-            },
-            {
-              "id": "Miyajima",
-              "en": "Miyajima"
-            }
-          ],
-          "answer": 0,
-          "key": "three-429-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["many-times"],
-          "meaning": {
-            "id": "berkali-kali",
-            "en": "many times"
-          },
-          "choices": ["なんかいも", "お城", "花火"],
-          "answer": 0,
-          "key": "three-428-l04"
+          "key": "three-465-l06j"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "carrier": "空"
+              "words": ["read-tari", "see-tari"]
+            },
+            {
+              "pattern": "tari-tari",
+              "title": "V1たり、V2たりします",
+              "body": {
+                "id": "Membaca: 読んだ → 読んだり\nMelihat: 見た → 見たり\nTutup dengan します: 読んだり見たり[します]",
+                "en": "Read: 読んだ → 読んだり\nSee: 見た → 見たり\nEnd with します: 読んだり見たり[します]"
+              },
+              "examples": [
+                {
+                  "pattern": "tari-tari",
+                  "words": ["sun", "book", "read-tari", "movie", "see-tari"],
+                  "jp": "日曜日は本を読んだり、映画を見たりします",
+                  "meaning": {
+                    "id": "Hari Minggu saya kadang membaca buku, kadang menonton film.",
+                    "en": "On Sundays I do things like read books and watch movies."
+                  }
+                }
+              ],
+              "use": {
+                "id": "Buat sebut beberapa kegiatan sebagai contoh",
+                "en": "To list a few activities as examples"
+              }
             }
           ],
           "exercises": [
-            "carrier-sora",
             "three-300-l02",
-            "three-302-l05",
-            "three-308-l04",
-            "three-305-l06",
-            "three-303-l03",
-            "three-301-l04",
+            "three-302-l04",
+            "three-299-l06",
+            "three-309-l09",
+            "three-306-l05",
+            "three-311-l03",
+            "tari-sunday-guided",
             "three-304-l02",
-            "three-311-l06",
-            "three-299-l03",
-            "three-307-l02",
-            "three-314-l04"
+            "three-307-l03",
+            "three-301-l06",
+            "three-313-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["enter-tari", "climb-tari"]
+            },
+            {
+              "words": ["eat-tari"]
+            }
+          ],
           "exercises": [
-            "three-352-l06",
-            "three-363-l05",
-            "three-353-l06j",
-            "three-364-l04",
-            "three-354-l06j",
-            "three-378-l02",
-            "three-355-l06j",
-            "three-379-l03",
-            "three-367-l04",
-            "three-380-l02",
-            "three-382-l03",
+            "three-342-l02",
+            "three-343-l03",
+            "tari-words",
+            "three-341-l06",
+            "three-358-l04",
+            "three-344-l06",
+            "three-356-l04",
+            "three-346-l06",
+            "three-359-l04",
+            "three-348-l06",
             "three-365-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["wear-tari"]
+            },
+            {
+              "carrier": "空"
+            }
+          ],
           "exercises": [
-            "three-415-l06j",
-            "three-421-l05",
-            "three-416-l06j",
-            "three-422-l04",
-            "three-417-l06j",
-            "three-423-l03",
-            "three-420-l06j",
-            "three-425-l02",
-            "three-424-l04",
-            "three-427-l03",
-            "three-429-l02",
-            "three-428-l04"
+            "three-398-l05",
+            "carrier-sora",
+            "three-414-l04",
+            "three-464-l06j",
+            "three-415-l02",
+            "three-399-l06",
+            "tari-kyoto-guided",
+            "three-400-l06j",
+            "three-417-l02",
+            "three-401-l06j",
+            "three-419-l04",
+            "three-465-l06j"
           ]
         }
       ]
@@ -2666,6 +2737,20 @@
           "words": ["onsen", "enter-ta", "koto", "aru-masu"]
         },
         {
+          "key": "tari-transfer",
+          "kind": "write",
+          "target": "tari-tari",
+          "prompt": {
+            "id": "Bilang: “Hari libur saya menonton sepak bola, membaca buku, dan lain-lain.”",
+            "en": "Say: “On days off I do things like watch soccer and read books.”"
+          },
+          "accept": [
+            "^(?:やすみ|休み)は(?:さっかー)を(?:みたり|見たり)(?:ほん|本)を(?:よんだり|読んだり)します$"
+          ],
+          "example": "休みはサッカーを見たり本を読んだりします",
+          "words": ["day-off", "soccer", "see-tari", "book", "read-tari"]
+        },
+        {
           "key": "four-match-extra-1",
           "kind": "match",
           "words": ["mt-fuji", "onsen", "festival", "fireworks"]
@@ -2679,6 +2764,232 @@
           "key": "four-match-extra-3",
           "kind": "match",
           "words": ["read-ta", "once-t", "many-times"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fireworks"],
+          "jp": "花火",
+          "choices": [
+            {
+              "id": "kembang api",
+              "en": "fireworks"
+            },
+            {
+              "id": "berkali-kali",
+              "en": "many times"
+            },
+            {
+              "id": "kuil Buddha",
+              "en": "Buddhist temple"
+            }
+          ],
+          "answer": 0,
+          "key": "four-466-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["festival"],
+          "jp": "お祭り",
+          "choices": [
+            {
+              "id": "festival",
+              "en": "festival"
+            },
+            {
+              "id": "berkali-kali",
+              "en": "many times"
+            },
+            {
+              "id": "kastel, istana",
+              "en": "castle"
+            }
+          ],
+          "answer": 0,
+          "key": "four-467-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["enter-ta"],
+          "meaning": {
+            "id": "masuk (bentuk た)",
+            "en": "entered (た-form)"
+          },
+          "choices": ["入った", "入ったり", "作った"],
+          "answer": 0,
+          "key": "four-468-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "once-t", "aru-masu"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "shitte"],
+          "jp": "はい、いちどあります",
+          "choices": [
+            {
+              "id": "Ya, pernah sekali.",
+              "en": "Yes, once."
+            },
+            {
+              "id": "Tidak, belum pernah sekali pun.",
+              "en": "No, not even once."
+            },
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            }
+          ],
+          "answer": 0,
+          "key": "four-470-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["castle"],
+          "jp": "お城",
+          "choices": [
+            {
+              "id": "kastel, istana",
+              "en": "castle"
+            },
+            {
+              "id": "berkali-kali",
+              "en": "many times"
+            },
+            {
+              "id": "kembang api",
+              "en": "fireworks"
+            }
+          ],
+          "answer": 0,
+          "key": "four-471-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["make-ta"],
+          "meaning": {
+            "id": "membuat (bentuk た)",
+            "en": "made (た-form)"
+          },
+          "choices": ["作った", "入った", "登った"],
+          "answer": 0,
+          "key": "four-473-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["onsen"],
+          "jp": "おんせん",
+          "choices": [
+            {
+              "id": "pemandian air panas, onsen",
+              "en": "hot spring"
+            },
+            {
+              "id": "satu kali, sekali",
+              "en": "once"
+            },
+            {
+              "id": "sebelum",
+              "en": "before"
+            }
+          ],
+          "answer": 0,
+          "key": "four-472-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eat-ta"],
+          "jp": "食べた",
+          "choices": [
+            {
+              "id": "makan (bentuk た)",
+              "en": "ate (た-form)"
+            },
+            {
+              "id": "makan dan lain-lain",
+              "en": "eating and so on"
+            },
+            {
+              "id": "membuat (bentuk た)",
+              "en": "made (た-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-475-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["once-t"],
+          "meaning": {
+            "id": "satu kali, sekali",
+            "en": "once"
+          },
+          "choices": ["いちど", "おんせん", "前に"],
+          "answer": 0,
+          "key": "four-477-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["many-times"],
+          "meaning": {
+            "id": "berkali-kali",
+            "en": "many times"
+          },
+          "choices": ["なんかいも", "お城", "花火"],
+          "answer": 0,
+          "key": "four-512-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["enter-ta"],
+          "jp": "入った",
+          "choices": [
+            {
+              "id": "masuk (bentuk た)",
+              "en": "entered (た-form)"
+            },
+            {
+              "id": "masuk dan lain-lain",
+              "en": "entering and so on"
+            },
+            {
+              "id": "membuat (bentuk た)",
+              "en": "made (た-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-523-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["temple"],
+          "jp": "おてら",
+          "choices": [
+            {
+              "id": "kuil Buddha",
+              "en": "Buddhist temple"
+            },
+            {
+              "id": "berkali-kali",
+              "en": "many times"
+            },
+            {
+              "id": "festival",
+              "en": "festival"
+            }
+          ],
+          "answer": 0,
+          "key": "four-524-l02"
         },
         {
           "kind": "drill",
@@ -2700,7 +3011,108 @@
             }
           ],
           "answer": 0,
-          "key": "four-468-l03"
+          "key": "four-527-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "once-t", "aru-masu"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "shitte"],
+          "jp": "はい、いちどあります",
+          "choices": ["はい、いちどあります", "いいえ、いちどもありません", "はい、知っています"],
+          "answer": 0,
+          "key": "four-526-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["see-tari"],
+          "jp": "見たり",
+          "choices": [
+            {
+              "id": "melihat dan lain-lain",
+              "en": "seeing and so on"
+            },
+            {
+              "id": "melihat (bentuk た)",
+              "en": "saw (た-form)"
+            },
+            {
+              "id": "ingin melihat",
+              "en": "want to see"
+            }
+          ],
+          "answer": 0,
+          "key": "four-531-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mt-fuji"],
+          "jp": "ふじさん",
+          "choices": [
+            {
+              "id": "Gunung Fuji",
+              "en": "Mount Fuji"
+            },
+            {
+              "id": "Taman Perdamaian",
+              "en": "Peace Park"
+            },
+            {
+              "id": "Miyajima",
+              "en": "Miyajima"
+            }
+          ],
+          "answer": 0,
+          "key": "four-528-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["climb-tari"],
+          "jp": "登ったり",
+          "choices": [
+            {
+              "id": "mendaki dan lain-lain",
+              "en": "climbing and so on"
+            },
+            {
+              "id": "mendaki (bentuk た)",
+              "en": "climbed (た-form)"
+            },
+            {
+              "id": "ingin mendaki",
+              "en": "want to climb"
+            }
+          ],
+          "answer": 0,
+          "key": "four-534-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["no", "once-t"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "shitte"],
+          "jp": "いいえ、いちどもありません",
+          "choices": ["いいえ、いちどもありません", "はい、いちどあります", "いいえ、知りません"],
+          "answer": 0,
+          "key": "four-530-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
+          "trains": "shumi-koto",
+          "meaning": {
+            "id": "Hobi saya mengumpulkan prangko.",
+            "en": "My hobby is collecting stamps."
+          },
+          "tokens": ["私", "の", "しゅみ", "は", "切手", "を", "集める", "こと", "です"],
+          "distractors": ["けいけん"],
+          "key": "four-543-l06"
         },
         {
           "kind": "drill",
@@ -2722,19 +3134,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-469-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["can-v"],
-          "meaning": {
-            "id": "bisa, mampu",
-            "en": "can, to be able to"
-          },
-          "choices": ["できる", "集める", "忘れる"],
-          "answer": 0,
-          "key": "four-485-l04"
+          "key": "four-532-l02"
         },
         {
           "kind": "drill",
@@ -2747,31 +3147,29 @@
               "en": "climbed (た-form)"
             },
             {
-              "id": "membuat (bentuk た)",
-              "en": "made (た-form)"
+              "id": "mendaki dan lain-lain",
+              "en": "climbing and so on"
             },
             {
-              "id": "masuk (bentuk た)",
-              "en": "entered (た-form)"
+              "id": "membuat (bentuk た)",
+              "en": "made (た-form)"
             }
           ],
           "answer": 0,
-          "key": "four-471-l02"
+          "key": "four-554-l02"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["child", "money", "pay-nakutemo"],
-          "trains": "nakutemo",
+          "type": "L06",
+          "words": ["hobby", "soccer", "watch-v", "koto"],
+          "trains": "shumi-koto",
           "meaning": {
-            "id": "Anak-anak tidak perlu membayar.",
-            "en": "Children do not have to pay."
+            "id": "Hobi saya menonton sepak bola.",
+            "en": "My hobby is watching soccer."
           },
-          "before": "子どもはお金をはらわ",
-          "after": "いいです",
-          "choices": ["なくても", "ないも", "なくては"],
-          "answer": 0,
-          "key": "four-489-l09"
+          "tokens": ["しゅみ", "は", "サッカー", "を", "見る", "こと", "です"],
+          "distractors": ["お祭り"],
+          "key": "four-574-l06"
         },
         {
           "kind": "drill",
@@ -2793,7 +3191,25 @@
             }
           ],
           "answer": 0,
-          "key": "four-473-l02"
+          "key": "four-556-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["koto-dekiru", "nakutemo"],
+          "meaning": {
+            "id": "Ya, tidak perlu membayar.",
+            "en": "Yes, you do not need to pay."
+          },
+          "choices": [
+            "はい、はらわなくてもいいです",
+            "いいえ、できません",
+            "はい、ぬがなくてもいいです"
+          ],
+          "answer": 0,
+          "key": "four-576-l04"
         },
         {
           "kind": "drill",
@@ -2815,152 +3231,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-503-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yes", "pay-nakutemo"],
-          "trains": "nakutemo",
-          "choiceTrains": ["koto-dekiru", "nakutemo"],
-          "meaning": {
-            "id": "Ya, tidak perlu membayar.",
-            "en": "Yes, you do not need to pay."
-          },
-          "choices": [
-            "はい、はらわなくてもいいです",
-            "いいえ、できません",
-            "はい、ぬがなくてもいいです"
-          ],
-          "answer": 0,
-          "key": "four-506-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yes", "once-t", "aru-masu"],
-          "trains": "ta-koto",
-          "choiceTrains": ["ta-koto", "shitte"],
-          "jp": "はい、いちどあります",
-          "choices": ["はい、いちどあります", "いいえ、いちどもありません", "はい、知っています"],
-          "answer": 0,
-          "key": "four-504-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
-          "trains": "shumi-koto",
-          "meaning": {
-            "id": "Hobi saya mengumpulkan prangko.",
-            "en": "My hobby is collecting stamps."
-          },
-          "tokens": ["私", "の", "しゅみ", "は", "切手", "を", "集める", "こと", "です"],
-          "distractors": ["けいけん"],
-          "key": "four-508-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["no", "once-t"],
-          "trains": "ta-koto",
-          "choiceTrains": ["ta-koto", "shitte"],
-          "jp": "いいえ、いちどもありません",
-          "choices": ["いいえ、いちどもありません", "はい、いちどあります", "いいえ、知りません"],
-          "answer": 0,
-          "key": "four-505-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hobby", "soccer", "watch-v", "koto"],
-          "trains": "shumi-koto",
-          "meaning": {
-            "id": "Hobi saya menonton sepak bola.",
-            "en": "My hobby is watching soccer."
-          },
-          "tokens": ["しゅみ", "は", "サッカー", "を", "見る", "こと", "です"],
-          "distractors": ["お祭り"],
-          "key": "four-527-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["no", "cannot-masen"],
-          "trains": "koto-dekiru",
-          "choiceTrains": ["nakutemo", "shitte"],
-          "jp": "いいえ、できません",
-          "choices": [
-            {
-              "id": "Tidak, tidak bisa.",
-              "en": "No, you cannot."
-            },
-            {
-              "id": "Ya, tidak perlu dilepas.",
-              "en": "Yes, you do not have to take them off."
-            },
-            {
-              "id": "Tidak, saya tidak tahu.",
-              "en": "No, I do not know."
-            }
-          ],
-          "answer": 0,
-          "key": "four-528-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["worry-nai"],
-          "trains": "naide",
-          "choiceTrains": ["naide", "naide"],
-          "meaning": {
-            "id": "Tolong jangan khawatir.",
-            "en": "Please do not worry."
-          },
-          "choices": [
-            "しんぱいしないでください",
-            "さくらの花にさわらないでください",
-            "外へ行かないでください"
-          ],
-          "answer": 0,
-          "key": "four-529-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["season", "inside", "most", "like-na"],
-          "trains": "ichiban",
-          "meaning": {
-            "id": "Di antara semua musim, kapan yang paling kamu suka?",
-            "en": "Among the seasons, which time do you like most?"
-          },
-          "before": "きせつの中でいつが",
-          "after": "すきですか",
-          "choices": ["いちばん", "ぜんぜん", "どちら"],
-          "answer": 0,
-          "key": "four-530-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["can-v"],
-          "jp": "できる",
-          "choices": [
-            {
-              "id": "bisa, mampu",
-              "en": "can, to be able to"
-            },
-            {
-              "id": "mengumpulkan, mengoleksi",
-              "en": "to collect"
-            },
-            {
-              "id": "lupa",
-              "en": "to forget"
-            }
-          ],
-          "answer": 0,
-          "key": "four-532-l03"
+          "key": "four-558-l02"
         }
       ],
       "sessions": [
@@ -2969,34 +3240,44 @@
           "exercises": [
             "exp-transfer",
             "four-match-extra-1",
-            "four-468-l03",
-            "four-469-l02",
-            "four-485-l04",
-            "four-471-l02",
-            "four-489-l09",
-            "four-473-l02"
+            "four-466-l03",
+            "four-467-l02",
+            "four-468-l04",
+            "tari-transfer",
+            "four-470-l02",
+            "four-471-l03",
+            "four-473-l04",
+            "four-472-l02",
+            "four-475-l03",
+            "four-477-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-match-extra-2",
-            "four-503-l02",
-            "four-506-l04",
-            "four-504-l02j",
-            "four-508-l06",
-            "four-505-l02j"
+            "four-512-l04",
+            "four-523-l03",
+            "four-524-l02",
+            "four-527-l03",
+            "four-526-l02j",
+            "four-531-l03",
+            "four-528-l02",
+            "four-534-l03",
+            "four-530-l02j",
+            "four-543-l06",
+            "four-532-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-match-extra-3",
-            "four-527-l06",
-            "four-528-l02",
-            "four-529-l04",
-            "four-530-l09",
-            "four-532-l03"
+            "four-554-l02",
+            "four-574-l06",
+            "four-556-l02",
+            "four-576-l04",
+            "four-558-l02"
           ]
         }
       ]
@@ -3022,6 +3303,20 @@
           ],
           "example": "おんせんに入ったことがあります",
           "words": ["onsen", "enter-ta", "koto", "aru-masu"]
+        },
+        {
+          "key": "palm-write-tari",
+          "kind": "write",
+          "target": "tari-tari",
+          "prompt": {
+            "id": "Bilang: “Waktu liburan saya mendaki gunung, berendam di onsen, dan lain-lain.”",
+            "en": "Say: “On my trip I did things like climb a mountain and visit a hot spring.”"
+          },
+          "accept": [
+            "^(?:りょこう|旅行)で(?:やま|山)に(?:のぼったり|登ったり)(?:おんせん|温泉)に(?:はいったり|入ったり)しました$"
+          ],
+          "example": "旅行で山に登ったりおんせんに入ったりしました",
+          "words": ["travel", "mountain", "climb-tari", "onsen", "enter-tari"]
         },
         {
           "key": "palm-listen",
@@ -3120,64 +3415,40 @@
           },
           "tokens": ["しゅみ", "は", "何", "ですか"],
           "distractors": ["お祭り"],
-          "key": "palm-538-l06"
+          "key": "palm-585-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["train", "bus", "dochira", "fast-a"],
-          "trains": "dochira",
+          "words": ["sakura", "flower", "touch-nai"],
+          "trains": "naide",
           "meaning": {
-            "id": "Antara kereta dan bus, mana yang lebih cepat?",
-            "en": "Between the train and the bus, which is faster?"
+            "id": "Tolong jangan menyentuh bunga sakura.",
+            "en": "Please do not touch the cherry blossoms."
           },
-          "before": "電車とバスと",
-          "after": "がはやいですか",
-          "choices": ["どちら", "いつ", "どこ"],
+          "before": "さくらの花にさわら",
+          "after": "ください",
+          "choices": ["ないで", "ません", "なくて"],
           "answer": 0,
-          "key": "palm-540-l09"
+          "key": "palm-587-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["here", "eat-nai"],
+          "words": ["worry-nai"],
           "trains": "naide",
           "choiceTrains": ["naide", "naide"],
           "meaning": {
-            "id": "Tolong jangan makan di sini.",
-            "en": "Please do not eat here."
+            "id": "Tolong jangan khawatir.",
+            "en": "Please do not worry."
           },
           "choices": [
-            "ここで食べないでください",
-            "ここで写真をとらないでください",
+            "しんぱいしないでください",
+            "さくらの花にさわらないでください",
             "外へ行かないでください"
           ],
           "answer": 0,
-          "key": "palm-541-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["no", "cannot-masen"],
-          "trains": "koto-dekiru",
-          "choiceTrains": ["nakutemo", "shitte"],
-          "jp": "いいえ、できません",
-          "choices": [
-            {
-              "id": "Tidak, tidak bisa.",
-              "en": "No, you cannot."
-            },
-            {
-              "id": "Ya, tidak perlu dilepas.",
-              "en": "Yes, you do not have to take them off."
-            },
-            {
-              "id": "Tidak, saya tidak tahu.",
-              "en": "No, I do not know."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-542-l03"
+          "key": "palm-588-l04"
         }
       ],
       "sessions": [
@@ -3186,10 +3457,10 @@
           "exercises": [
             "palm-write-ta-koto",
             "palm-listen",
-            "palm-538-l06",
-            "palm-540-l09",
-            "palm-541-l04",
-            "palm-542-l03"
+            "palm-write-tari",
+            "palm-585-l06",
+            "palm-587-l09",
+            "palm-588-l04"
           ]
         }
       ]
@@ -3328,28 +3599,47 @@
           "words": ["read-ta", "once-t", "many-times"]
         },
         {
+          "key": "review-write-tari",
+          "kind": "write",
+          "target": "tari-tari",
+          "prompt": {
+            "id": "Bilang: “Di Hiroshima saya melihat kastel, makan ramen, dan lain-lain.”",
+            "en": "Say: “In Hiroshima I did things like see the castle and eat ramen.”"
+          },
+          "accept": [
+            "^(?:ひろしま|広島)で(?:おしろ|お城)を(?:みたり|見たり)(?:らーめん)を(?:たべたり|食べたり)しました$"
+          ],
+          "example": "ひろしまでお城を見たりラーメンを食べたりしました",
+          "words": ["hiroshima", "castle", "see-tari", "ramen", "eat-tari"]
+        },
+        {
+          "key": "review-match-tari",
+          "kind": "match",
+          "words": ["read-tari", "see-tari", "wear-tari", "eat-tari", "enter-tari", "climb-tari"]
+        },
+        {
           "kind": "drill",
           "type": "L03",
-          "words": ["shoes", "take-off-nakutemo"],
-          "trains": "nakutemo",
-          "choiceTrains": ["nakutemo", "nakutemo"],
-          "jp": "くつをぬがなくてもいいですか",
+          "words": ["no", "cannot-masen"],
+          "trains": "koto-dekiru",
+          "choiceTrains": ["nakutemo", "shitte"],
+          "jp": "いいえ、できません",
           "choices": [
             {
-              "id": "Apakah tidak perlu melepas sepatu?",
-              "en": "Do I not need to take off my shoes?"
+              "id": "Tidak, tidak bisa.",
+              "en": "No, you cannot."
             },
             {
-              "id": "Ya, tidak perlu membayar.",
-              "en": "Yes, you do not need to pay."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             },
             {
-              "id": "Di sini tidak perlu melepas sepatu.",
-              "en": "You do not have to take off your shoes here."
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
             }
           ],
           "answer": 0,
-          "key": "review-551-l03"
+          "key": "review-598-l03"
         },
         {
           "kind": "drill",
@@ -3362,7 +3652,7 @@
           },
           "tokens": ["しゅみ", "は", "え", "をかく", "こと", "です"],
           "distractors": ["着た"],
-          "key": "review-552-l06"
+          "key": "review-599-l06"
         }
       ],
       "sessions": [
@@ -3374,10 +3664,12 @@
             "review-match-2",
             "review-listen",
             "review-match-3",
-            "review-551-l03",
+            "review-write-tari",
             "review-match-4",
-            "review-552-l06",
-            "review-match-5"
+            "review-598-l03",
+            "review-match-5",
+            "review-599-l06",
+            "review-match-tari"
           ]
         }
       ]

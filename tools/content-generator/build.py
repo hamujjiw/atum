@@ -81,6 +81,7 @@ from pola_dulu import practise_all  # noqa: E402
 from sessions import add_sessions, build_share, trim_to_ranges, type_ranges, type_share  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 from n5.split_n5_24 import build_n5_48, write_v13_migration  # noqa: E402
+from n5.tari41 import add_tari  # noqa: E402
 from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
 from n4.kanji_okayama import KANJI as N4_OKAYAMA_KANJI, apply as apply_n4_okayama_kanji  # noqa: E402
 from n4.kanji_kobe import KANJI as N4_KOBE_KANJI, apply as apply_n4_kobe_kanji  # noqa: E402
@@ -415,6 +416,7 @@ def write(root):
     # Mulai sesi 48 Paw N5: Fukuoka 1-24 tetap angka kanji, Hiroshima 25-48 ke atas angka Arab.
     ejaan.ARABIC_FROM_PAW = 25
     paws = build_n5_48(raw_n5)
+    add_tari(paws)
     add_sessions(paws)
     n5_kanji_paw = {c['char']: int(p['id'][4:]) for p in paws for c in p.get('carriers', [])}
     for entry in N5_KANJI:
