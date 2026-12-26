@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 /** Suara tiap pembicara. `guide` dipakai soal pelajaran dan semua teks tanpa pembicara. */
 export const VOICES = {
   guide: 'ja-JP-NanamiNeural',
-  kana: 'ja-JP-NanamiNeural',
+  kana: 'ja-JP-Nanami:DragonHDLatestNeural',
   me: 'ja-JP-AoiNeural',
   atum: 'ja-JP-MasaruMultilingualNeural',
   ace: 'ja-JP-NaokiNeural',
@@ -109,6 +109,14 @@ function kanjiHaHeReadings() {
   }
   return kanjiHaHe
 }
+
+const toHiragana = (text) =>
+  [...text]
+    .map((char) => {
+      const code = char.charCodeAt(0)
+      return code >= 0x30a1 && code <= 0x30f6 ? String.fromCharCode(code - 0x60) : char
+    })
+    .join('')
 
 const toKatakana = (text) =>
   [...text]
@@ -232,13 +240,13 @@ export function midMarks(entry) {
 
 /**
  * Nama klip di cache: suara dan teks yang benar-benar dikirim ke Azure, jadi jeda, partikel, atau bacaan pengganti yang
- * berubah selalu merekam ulang klipnya. Huruf versi pelan direkam dengan kecepatan sendiri (LETTER_SLOW_RATE).
+ * berubah selalu merekam ulang klipnya. Huruf tunggal dibuat tools/voice/huruf.py, jadi hash-nya sendiri.
  */
 export const clipHash = (entry) =>
   createHash('sha1')
     .update(
       JSON.stringify([
-        entry.speaker === 'kana' && entry.slow ? 'letter-0.5' : 'azure',
+        entry.speaker === 'kana' ? 'huruf' : 'azure',
         voiceOf(entry),
         spoken(entry),
         Boolean(entry.slow),
@@ -249,17 +257,11 @@ export const clipHash = (entry) =>
 export const escapeXml = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-/**
- * Huruf Katakana tunggal yang salah dibaca Azure (デ jadi "di", ダ berakhir "e", シュ tanpa vokal; laporan 25 Desember
- * 2026): dikirim dalam hiragana, bunyinya sama.
- */
-const LETTER_AS_HIRAGANA = { デ: 'で', ダ: 'だ', シュ: 'しゅ' }
-
 /** Isi SSML satu teks: tanda baca di tengah diganti break eksplisit (？ dan ！ tetap ditulis demi intonasi). */
 export function spoken(entry) {
   const source =
-    entry.speaker === 'kana' && LETTER_AS_HIRAGANA[entry.text]
-      ? LETTER_AS_HIRAGANA[entry.text]
+    entry.speaker === 'kana'
+      ? toHiragana(entry.text)
       : needsKatakanaHaHe(entry)
         ? toKatakana(entry.text)
         : (nadaReading(entry) ??
