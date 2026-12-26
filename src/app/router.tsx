@@ -495,6 +495,22 @@ const routes: RouteObject[] = [
                 ],
                 ({ stageId }) => bucketsForStage(stageId),
               ),
+              voiceGate(
+                [
+                  {
+                    path: 'ulangan/pola',
+                    lazy: async () => ({
+                      Component: (await import('@/screens/review/PatternSession')).PatternSession,
+                    }),
+                  },
+                ],
+                (_, url) => {
+                  const paw = url.searchParams.get('paw')
+                  return paw
+                    ? bucketsForUnitOrPaw(paw)
+                    : bucketsForCity(url.searchParams.get('kota') ?? 'hiroshima')
+                },
+              ),
               voiceGate([
                 {
                   path: 'ulangan/sesi',

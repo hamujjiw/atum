@@ -448,6 +448,11 @@ export interface ProgressService {
   completeLesson(result: LessonResult): Promise<LessonOutcome>
   completeUnitTest(result: TestResult): Promise<TestOutcome>
   completeReview(result: ReviewResult): Promise<ReviewOutcome>
+  /**
+   * Latihan pola dan partikel di Ulangan: XP dan hitungan sesi seperti ulangan, tanpa mengubah hafalan kata. Bahannya
+   * selalu materi yang sudah lulus, jadi semua XP-nya dihitung mengulang di balapan.
+   */
+  completePatternPractice(result: { correct: number; total: number }): Promise<ReviewOutcome>
   /** Cerita bergambar selesai dibaca: dicatat di `progress.lessons['cerita-<unit>']`, tanpa XP dan SRS, tapi menghitung streak. */
   completeStory(result: { unitId: string; correct: number; total: number }): Promise<Outcome>
   /** Tantangan kilat: jawaban masuk SRS seperti latihan, skor terbaik di `progress.lessons.kilat`. */

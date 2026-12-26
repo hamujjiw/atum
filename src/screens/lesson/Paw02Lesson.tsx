@@ -1,11 +1,9 @@
 import { useNavigate } from 'react-router'
-import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
-import type { Card, PatternNoteRef, TypeQuestion } from '@/domain/content'
+import type { Card, PatternNoteRef } from '@/domain/content'
 import {
   gradePaw02Write,
   paw02,
   paw02Carriers,
-  paw02Example,
   paw02Ready,
   paw02StepItemIds,
   paw02WordId,
@@ -21,6 +19,7 @@ import { t } from '@/strings'
 import { NotReady } from './NotReady'
 import { PawFlow } from './PawFlow'
 import { paw02Questions, withPatternNotes } from './pawQuestions'
+import { gradePaw02Typed } from './typedGrade'
 
 const copy = t.paw02
 const local = (text: { id: string; en: string }) => text[localeService.locale]
@@ -91,22 +90,6 @@ const sessions = paw02.steps.map((step) => {
   }))
 })
 
-function gradeTyped(index: number, question: TypeQuestion, value: string) {
-  const entry = paw02.steps[index]?.exercises.find(({ key }) => key === question.id)
-  if (entry?.kind !== 'write') return { correct: false }
-  const grade = gradePaw02Write(entry, value)
-  if (grade === 'correct') return { correct: true }
-  return {
-    correct: false,
-    detail: (
-      <>
-        {copy.reasons[grade]}
-        {grade !== 'clarify' && <FeedbackAnswer text={paw02Example(entry)} />}
-      </>
-    ),
-  }
-}
-
 export function Paw02Lesson() {
   const { progress } = useAppState()
   const navigate = useNavigate()
@@ -135,7 +118,12 @@ export function Paw02Lesson() {
       steps={paw02.steps}
       sessions={sessions}
       items={items}
-      gradeTyped={gradeTyped}
+      gradeTyped={(index, question, value) =>
+        gradePaw02Typed(
+          paw02.steps[index]?.exercises.find(({ key }) => key === question.id),
+          value,
+        )
+      }
     />
   )
 }

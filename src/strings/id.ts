@@ -1320,6 +1320,11 @@ export const t = {
     examplesTitle: 'Contoh kalimat',
     loadingExamples: 'Memuat contoh...',
     openPaw: (paw: number) => `Buka Paw ${paw}`,
+    drill: 'Latihan pola',
+    drillPaw: (paw: number) => `Latihan pola Paw ${paw}`,
+    particles: 'Latihan partikel',
+    particlesTitle: 'Partikel mana?',
+    particlesAll: 'Campur semua',
   },
   exam: {
     segmentLabel: 'Ulangan atau ujian',

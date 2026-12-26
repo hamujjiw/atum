@@ -126,6 +126,7 @@ async function signedIn(
             bestAccuracy: 1,
             timesCompleted: 1,
             sessionsDone: 9,
+            xpEarned: 20,
           },
         ]),
       ),
@@ -869,6 +870,27 @@ test.describe('kunci paket', () => {
     await page.goto('/dengar/paw-30')
     await expect(page.locator('#kosakata')).toBeVisible()
     await expectLocked(page, '/dengar/paw-31')
+  })
+
+  test('latihan pola: Paw yang dikerjakan sendiri tetap bisa dilatih, yang hanya lulus lewat tes ikut terkunci', async ({
+    page,
+  }) => {
+    await signedIn(page, rights(), { done: range(1, 30), skipped: range(31, 48) })
+    await page.goto('/ulangan?bagian=pola')
+    await city(page, 'Hiroshima').click()
+    const drill = (number: number) =>
+      page.getByRole('button', { name: `Latihan pola Paw ${number}`, exact: true })
+    await expect(drill(30)).toBeVisible()
+    await expect(patternRow(page, 31)).toBeVisible()
+    await expect(drill(31)).toHaveCount(0)
+    await patternRow(page, 31).click()
+    await expect(locked(page)).toBeVisible()
+
+    await page.goto('/ulangan/pola?paw=paw-31')
+    await expect(page).toHaveURL(/\/ulangan\?bagian=pola$/)
+    await page.goto('/ulangan/pola?paw=paw-30')
+    await expect(page.getByRole('progressbar')).toBeVisible()
+    await expect(page).toHaveURL(/\/ulangan\/pola\?paw=paw-30$/)
   })
 
   test('Kotoba N3: satu Paw N3 yang lulus tidak membuka seluruh paketnya sesudah Pass habis', async ({

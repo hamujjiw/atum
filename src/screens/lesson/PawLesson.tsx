@@ -1,12 +1,9 @@
 import { useNavigate } from 'react-router'
 import { paw02 } from '@/domain/paw02'
-import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
-import { Jp } from '@/components/ui'
-import type { Card, PatternNoteRef, TypeQuestion } from '@/domain/content'
+import type { Card, PatternNoteRef } from '@/domain/content'
 import {
   gradePawWrite,
   paw01,
-  pawCorrection,
   pawLine,
   pawStepWordIds,
   pawWordId,
@@ -17,7 +14,8 @@ import { sessionQuestions, stepSessions } from '@/domain/pawDrill'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { PawFlow } from './PawFlow'
-import { paw01Questions, pawMeaning, pawRetryReason, withPatternNotes } from './pawQuestions'
+import { paw01Questions, pawMeaning, withPatternNotes } from './pawQuestions'
+import { gradePaw01Typed } from './typedGrade'
 
 const copy = t.paw01
 const local = (text: { id: string; en: string }) => text[localeService.locale]
@@ -74,40 +72,6 @@ const sessions = paw01.steps.map((step) => {
   }))
 })
 
-function gradeTyped(step: PawStep, question: TypeQuestion, value: string) {
-  const original = step.exercises.find((entry) => entry.key === question.id)
-  if (original?.kind !== 'write') return { correct: false }
-  const grade = gradePawWrite(original, value)
-  if (grade.status === 'correct') return { correct: true }
-  const fragment =
-    'fragment' in grade && /^(?:role|wrongTopic)$/.test(grade.reason) ? grade.fragment : undefined
-  const reason = pawRetryReason(grade)
-  const example = grade.status === 'retry' ? pawCorrection(original, value) : undefined
-  return {
-    correct: false,
-    fragment,
-    detail: (
-      <>
-        {reason
-          ?.split(/([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー]+)/u)
-          .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))}
-        {example && (
-          <>
-            {reason && <br />}
-            <FeedbackAnswer text={example.jp} />
-            {example.roleMeaning && (
-              <>
-                <br />
-                {copy[example.pattern](local(example.roleMeaning))}
-              </>
-            )}
-          </>
-        )}
-      </>
-    ),
-  }
-}
-
 export function PawLesson() {
   const navigate = useNavigate()
   return (
@@ -121,7 +85,12 @@ export function PawLesson() {
       steps={paw01.steps}
       sessions={sessions}
       items={itemsById}
-      gradeTyped={(index, question, value) => gradeTyped(paw01.steps[index]!, question, value)}
+      gradeTyped={(index, question, value) =>
+        gradePaw01Typed(
+          paw01.steps[index]!.exercises.find(({ key }) => key === question.id),
+          value,
+        )
+      }
     />
   )
 }

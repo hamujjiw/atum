@@ -1296,6 +1296,11 @@ export const t: Strings = {
     examplesTitle: 'Example sentences',
     loadingExamples: 'Loading examples...',
     openPaw: (paw: number) => `Open Paw ${paw}`,
+    drill: 'Pattern drill',
+    drillPaw: (paw: number) => `Practice Paw ${paw} patterns`,
+    particles: 'Particle drill',
+    particlesTitle: 'Which particle?',
+    particlesAll: 'Mix them all',
   },
   exam: {
     segmentLabel: 'Review or exam',

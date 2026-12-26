@@ -13,6 +13,7 @@ import { checkG44 } from './check-g44.mjs'
 import { checkG46 } from './check-g46.mjs'
 import { checkG47, loadFit } from './check-g47.mjs'
 import { checkFillReading, loadFillReading } from './check-fill-reading.mjs'
+import { checkParticles } from './check-partikel.mjs'
 import { checkG45, loadKanaOf } from './check-g45.mjs'
 import { checkLatsol } from './check-latsol.mjs'
 import { checkKotobaN3 } from './check-kotoba-n3.mjs'
@@ -844,8 +845,10 @@ const blueprint = checkCities()
 }
 
 // G47 (Pedoman): soal isian Paw menutup bagian pola yang dilatih, dari tabel kurasi pola_isian.json, gagal keras.
+const fillFit = await loadFit()
+const fillReadingOf = await loadFillReading()
 {
-  const found = checkG47(await loadFit())
+  const found = checkG47(fillFit)
   for (const f of found.problems) problems.push(`G47 ${f}`)
   console.log(
     `Pemeriksaan G47: ${found.rows} baris tabel, ${found.checked} soal isian Paw ${found.fromPaw} ke atas dari tabel, ${found.problems.length} masalah; ${found.legacy} soal isian sebelum Paw ${found.fromPaw} belum bertabel.`,
@@ -855,10 +858,24 @@ const blueprint = checkCities()
 // G47 (Pedoman), bacaan potongan kalimat: bagian sebelum dan sesudah rumpang soal isian Paw dan soal pilih Latihan soal
 // dibaca seperti kalimat utuhnya, bukan seperti kanji tunggal (買っ dari 買って tampil か, bukan ばい), gagal keras.
 {
-  const found = checkFillReading(await loadFillReading())
+  const found = checkFillReading(fillReadingOf)
   for (const f of found.problems) problems.push(`G47 bacaan potongan: ${f}`)
   console.log(
     `Pemeriksaan G47 bacaan potongan: ${found.checked} soal berkanji di sekitar rumpang, ${found.problems.length} bacaan salah.`,
+  )
+}
+
+// Latihan partikel di Ulangan > Pola: kalimat Paw N5 dengan satu partikel ditutup, gagal keras.
+{
+  const found = checkParticles({
+    fit: fillFit,
+    reading: fillReadingOf,
+    kanaOf,
+    clips: recordedClips,
+  })
+  for (const f of found.problems) problems.push(`Latihan partikel ${f}`)
+  console.log(
+    `Pemeriksaan Latihan partikel: ${found.rows} soal, ${found.particles} partikel, ${found.problems.length} masalah.`,
   )
 }
 

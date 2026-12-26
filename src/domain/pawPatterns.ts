@@ -1,10 +1,12 @@
-import { paw01, pawEvidence, pawLine, pawWords } from './paw01'
+import { canBrowsePaw, type AccessCheck } from './access'
+import { paw01, pawEvidence, pawLearned, pawLine, pawWords } from './paw01'
 import { paw02 } from './paw02'
 import { ADDED_PATTERNS } from './pawAdded'
 import { pawCourse } from './pawCourse'
 import { loadCoursePaw } from './pawCourseLoad'
 import { pawCityOf, type PawMapCity } from './pawMap'
 import { pawTeaching } from './pawSteps'
+import type { PracticeCheck } from './patternPractice'
 import type { SrsDoc } from '@/services/types'
 import type { ProgressDoc } from './progressModel'
 
@@ -175,6 +177,25 @@ export function addedPatternSession(
   )
   return next ? next.session + 1 : null
 }
+
+/** Pola yang langkahnya dimainkan sendiri, bukan hanya ditandai selesai oleh tes. */
+export function isPatternPlayed(progress: ProgressDoc, pattern: PawPattern): boolean {
+  const step = pawEvidence(progress, pattern.stepKey, pattern.pawId)
+  return (
+    pawLearned(progress, pattern.pawId) ||
+    (step !== undefined && (step.xpEarned !== undefined || step.timesCompleted > 1))
+  )
+}
+
+/** Isi pola boleh dibuka dan dilatih: dipelajari sendiri, atau termasuk paketnya. */
+export const ownsPattern = (pattern: PawPattern, check: AccessCheck): boolean =>
+  isPatternPlayed(check.progress, pattern) || canBrowsePaw(pattern.pawId, check)
+
+/** Pola yang bisa dilatih: sudah dipelajari, bukan pola susulan yang belum dikenalkan, dan tidak terkunci paket. */
+export const canPractice = (pattern: PawPattern, check: PracticeCheck): boolean =>
+  isPatternLearned(check.progress, pattern, check.allLearned) &&
+  (check.allLearned || addedPatternSession(check.progress, check.srs, pattern) === null) &&
+  ownsPattern(pattern, check)
 
 /** Hitungan pola yang sudah dipelajari dan total pola di kota tertentu. */
 export function pawPatternCount(

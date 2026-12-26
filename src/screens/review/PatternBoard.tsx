@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
 import page from '@/components/app/Page.module.css'
+import { DrillGrid, DrillTile } from '@/components/app/DrillTile'
 import { PatternBody } from '@/components/app/PatternBody'
 import { withJp } from '@/components/app/withJp'
 import { HintText } from '@/components/exercises/HintText'
@@ -9,6 +10,8 @@ import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import {
   isPatternLearned,
   addedPatternSession,
+  canPractice,
+  ownsPattern,
   loadPatternDetail,
   pawPatternCount,
   pawPatternSections,
@@ -16,16 +19,18 @@ import {
   type PawPatternDetail,
 } from '@/domain/pawPatterns'
 import type { PawMapCity } from '@/domain/pawMap'
-import { usePaidLock } from '@/hooks/useAccess'
-import { useAdmin } from '@/hooks/useAdmin'
+import { particleEntries, readyParticles } from '@/domain/patternPractice'
 import { useAppState } from '@/hooks/useAppState'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
-import { useDevicePref } from '@/hooks/useDevicePref'
+import { useGuestGate } from '@/hooks/useGuestGate'
+import { usePracticeCheck } from '@/hooks/usePracticeCheck'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import patternUses from '../../../content/pattern-uses.json' with { type: 'json' }
+import { particleRows } from './particles'
+import { ParticleSheet } from './ParticleSheet'
 import styles from './PatternBoard.module.css'
 
 const uses = patternUses as Record<string, { id: string; en: string } | undefined>
@@ -37,15 +42,15 @@ const uses = patternUses as Record<string, { id: string; en: string } | undefine
  */
 export function PatternBoard() {
   const navigate = useNavigate()
+  const { go, prompt: guestPrompt } = useGuestGate()
   const { user, progress, srs } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
-  const admin = useAdmin()
-  const { canBrowse } = usePaidLock()
-  const [adminAllLearned] = useDevicePref('adminAllLearned')
-  const allLearned = admin && adminAllLearned
+  const check = usePracticeCheck()
+  const { allLearned } = check
   const [query, setQuery] = useState('')
   const [showUpcoming, setShowUpcoming] = useState(false)
   const [open, setOpen] = useState<PawPattern | null>(null)
+  const [pickingParticle, setPickingParticle] = useState(false)
   const [loaded, setLoaded] = useState<{
     id: string
     detail: PawPatternDetail | null
@@ -75,6 +80,19 @@ export function PatternBoard() {
     () => pawPatternCount(activeCity, progress, allLearned),
     [activeCity, progress, allLearned],
   )
+
+  const practicable = useMemo(
+    () =>
+      new Set(
+        pawPatternSections
+          .filter((section) => section.city === activeCity)
+          .flatMap((section) => section.patterns)
+          .filter((pattern) => canPractice(pattern, check))
+          .map(({ pawId }) => pawId),
+      ),
+    [activeCity, check],
+  )
+  const particles = useMemo(() => readyParticles(particleEntries(particleRows, check)), [check])
 
   const added = useMemo(
     () =>
@@ -152,6 +170,26 @@ export function PatternBoard() {
         <CollectionPicker {...picker} />
         {!upcomingLevel && (
           <>
+            {(practicable.size > 0 || particles.length > 0) && (
+              <DrillGrid>
+                {practicable.size > 0 && (
+                  <DrillTile
+                    icon="pattern"
+                    title={t.patterns.drill}
+                    wide={particles.length === 0}
+                    onClick={() => go(`/ulangan/pola?kota=${activeCity}`)}
+                  />
+                )}
+                {particles.length > 0 && (
+                  <DrillTile
+                    icon="puzzle"
+                    title={t.patterns.particles}
+                    wide={practicable.size === 0}
+                    onClick={() => setPickingParticle(true)}
+                  />
+                )}
+              </DrillGrid>
+            )}
             <div className={styles.controls}>
               <div className={styles.searchWrap}>
                 <input
@@ -273,6 +311,16 @@ export function PatternBoard() {
                       {section.pawTitle}
                     </h2>
                   </div>
+                  {practicable.has(section.pawId) && (
+                    <button
+                      type="button"
+                      className={styles.pawDrill}
+                      aria-label={t.patterns.drillPaw(section.number)}
+                      onClick={() => go(`/ulangan/pola?paw=${section.pawId}`)}
+                    >
+                      {t.kana.practiceTitle}
+                    </button>
+                  )}
                 </header>
                 <ul className={styles.rows}>
                   {section.matched.map((entry) => {
@@ -283,7 +331,7 @@ export function PatternBoard() {
                           type="button"
                           className={cx(styles.row, !done && styles.rowLocked)}
                           onClick={() =>
-                            done || canBrowse(entry.pawId)
+                            ownsPattern(entry, check)
                               ? setOpen(entry)
                               : navigate(`/pelajaran/${entry.pawId}`)
                           }
@@ -295,7 +343,10 @@ export function PatternBoard() {
                             <Jp className={styles.formula}>{entry.title}</Jp>
                           </span>
                           <span className={styles.rowEnd} aria-hidden="true">
-                            <Icon name={done ? 'chevronRight' : 'lock'} size={18} />
+                            <Icon
+                              name={done && ownsPattern(entry, check) ? 'chevronRight' : 'lock'}
+                              size={18}
+                            />
                           </span>
                         </button>
                       </li>
@@ -306,6 +357,17 @@ export function PatternBoard() {
             ))}
           </div>
         ))}
+
+      <ParticleSheet
+        open={pickingParticle}
+        ready={particles}
+        onPick={(particle) => {
+          setPickingParticle(false)
+          go(`/ulangan/pola?partikel=${encodeURIComponent(particle)}`)
+        }}
+        onClose={() => setPickingParticle(false)}
+      />
+      {guestPrompt}
 
       <BottomSheet
         open={open !== null}
