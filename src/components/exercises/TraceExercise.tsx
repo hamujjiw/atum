@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import { IconButton, Jp, Skeleton } from '@/components/ui'
+import { withoutJumps, type TouchSample } from '@/domain/strokeJump'
 import { classifyStroke, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
 import { useLetterData } from '@/hooks/useMemory'
@@ -58,7 +59,7 @@ function Tracer({ kana, paths, viewBox, guided, startHint, demo, onDemoEnd, onDo
   const [done, setDone] = useState(0)
   const [drawn, setDrawn] = useState<Point[] | null>(null)
   const [failedStroke, setFailedStroke] = useState<Point[] | null>(null)
-  const stroke = useRef<Point[] | null>(null)
+  const stroke = useRef<TouchSample[] | null>(null)
   const doneTimer = useRef<number | undefined>(undefined)
   const shakeTimer = useRef<number | undefined>(undefined)
   const failedTimer = useRef<number | undefined>(undefined)
@@ -81,6 +82,22 @@ function Tracer({ kana, paths, viewBox, guided, startHint, demo, onDemoEnd, onDo
     }
   }, [])
 
+  // touch-action saja tidak cukup di browser bawaan aplikasi lain: aplikasinya tetap mengambil gerak jari untuk
+  // menciutkan bilah atau menutup halaman. Listener React bersifat pasif, jadi dipasang langsung.
+  useEffect(() => {
+    const element = svg.current
+    if (!element) return
+    const hold = (event: TouchEvent) => {
+      if (event.cancelable) event.preventDefault()
+    }
+    element.addEventListener('touchstart', hold, { passive: false })
+    element.addEventListener('touchmove', hold, { passive: false })
+    return () => {
+      element.removeEventListener('touchstart', hold)
+      element.removeEventListener('touchmove', hold)
+    }
+  }, [])
+
   useLayoutEffect(() => {
     const path = refs.current[done]
     if (!path) return
@@ -88,12 +105,13 @@ function Tracer({ kana, paths, viewBox, guided, startHint, demo, onDemoEnd, onDo
     setStart({ x: point.x, y: point.y })
   }, [done])
 
-  const toSvg = (event: PointerEvent<SVGSVGElement>): Point => {
+  const toSvg = (event: PointerEvent<SVGSVGElement>): TouchSample => {
+    const time = event.timeStamp
     const element = svg.current
     const matrix = element?.getScreenCTM()
-    if (!element || !matrix) return { x: 0, y: 0 }
+    if (!element || !matrix) return { x: 0, y: 0, time }
     const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
-    return { x: point.x, y: point.y }
+    return { x: point.x, y: point.y, time }
   }
 
   const onDown = (event: PointerEvent<SVGSVGElement>) => {
@@ -109,19 +127,24 @@ function Tracer({ kana, paths, viewBox, guided, startHint, demo, onDemoEnd, onDo
   const onMove = (event: PointerEvent<SVGSVGElement>) => {
     if (!stroke.current) return
     stroke.current = [...stroke.current, toSvg(event)]
-    setDrawn(stroke.current)
+    setDrawn(withoutJumps(stroke.current))
   }
 
   const onUp = () => {
     const path = refs.current[done]
-    const points = stroke.current
+    const raw = stroke.current
     stroke.current = null
-    if (!points || !path) return
+    if (!raw || !path) return
+    const points = withoutJumps(raw)
     setDrawn(null)
     const strokes = refs.current.map((element) =>
       element ? sampleOf(element) : { samples: [], total: 0 },
     )
-    const result = classifyStroke(strokes, done, points)
+    // Goresan aslinya tetap dinilai lebih dulu, jadi perbaikan lompatan tidak pernah menolak goresan yang benar.
+    const result =
+      classifyStroke(strokes, done, raw) === 'match'
+        ? 'match'
+        : classifyStroke(strokes, done, points)
     if (result === 'match') {
       const next = done + 1
       window.clearTimeout(failedTimer.current)
