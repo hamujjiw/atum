@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { planKanaSession } from '@/domain/kanaSession'
 import { kanaPassed, marksLessonDone } from '@/domain/kanaGate'
@@ -9,7 +9,13 @@ import {
   planKanjiConfusableSession,
   planKanjiSession,
 } from '@/domain/kanjiSession'
-import { availableKanji, kanjiOpener, visibleCitySigns } from '@/domain/kanjiAvailability'
+import {
+  availableKanji,
+  kanjiOpener,
+  kanjiPawCity,
+  kanjiPawId,
+  visibleCitySigns,
+} from '@/domain/kanjiAvailability'
 import { usePaidLock } from '@/hooks/useAccess'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useAdmin, useLearnedView } from '@/hooks/useAdmin'
@@ -44,6 +50,23 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
   const kanaScript = scriptOf(script)
   const admin = useAdmin()
   const { canBrowse } = usePaidLock()
+  const [params] = useSearchParams()
+  const paw = params.get('paw')
+  const city = params.get('kota')
+  const bare = params.get('bantuan') === '0'
+  const [only] = useState(() =>
+    paw || city
+      ? new Set(
+          kanjiOrder(itemsById)
+            .filter((item) =>
+              paw
+                ? kanjiPawId(item) === paw
+                : item.paw !== undefined && kanjiPawCity(item.paw) === city,
+            )
+            .map((item) => item.id),
+        )
+      : undefined,
+  )
   const [plan] = useState(() => {
     if (kanaScript === 'kanji') {
       if (mode === 'confusable') return planKanjiConfusableSession(srs.items, itemsById, admin)
@@ -63,6 +86,8 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
         srs.kanji,
         available,
         admin,
+        only,
+        bare,
       )
     }
     return kanaScript
@@ -81,6 +106,10 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
   const playerItems = useMemo(
     () => (kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : kanaItemsById),
     [kanaScript],
+  )
+  const [introduced] = useState(
+    () =>
+      new Set([...(only ?? [])].flatMap((id) => [id, `kanjicarrier:${id.replace('kanji:', '')}`])),
   )
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
   const [showLogin, setShowLogin] = useState(false)
@@ -119,6 +148,8 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
         centerExercises
         questions={plan.questions}
         items={playerItems}
+        introduced={paw ? introduced : undefined}
+        relearn={paw !== null}
         romajiMode={kanaScript !== 'kanji' && aidOn(user?.settings.romaji) ? 'always' : 'never'}
         mode={mode === 'learn' ? 'learn' : 'review'}
         label={

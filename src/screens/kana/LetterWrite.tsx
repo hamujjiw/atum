@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { StrokeSteps } from '@/components/exercises/StrokeSteps'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { Button } from '@/components/ui'
+import { Switch } from '@/components/app/Segmented'
 import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
@@ -12,27 +13,27 @@ interface LetterWriteProps {
   /** Arti kanji; kana tidak punya. */
   label?: string
   guided: boolean
-  onGuided: (guided: boolean) => void
   onClose: () => void
   /** Pindah ke huruf berikutnya yang sudah dipelajari, supaya bisa menulis banyak huruf berturut-turut. */
   onNext?: () => void
 }
 
+/** Saklar Contoh di pojok lembar menulis: bentuk huruf dan urutannya tampil atau disembunyikan. */
+export function ExampleSwitch({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <div className={styles.writeTop}>
+      <span aria-hidden="true">{t.kana.writeExample}</span>
+      <Switch checked={on} label={t.kana.writeExample} onChange={onChange} />
+    </div>
+  )
+}
+
 /** Latihan menulis huruf atau kanji dari lembar detailnya, di luar alur belajar dan tanpa mengubah progres. */
-export function LetterWrite({
-  id,
-  letter,
-  label,
-  guided,
-  onGuided,
-  onClose,
-  onNext,
-}: LetterWriteProps) {
+export function LetterWrite({ id, letter, label, guided, onClose, onNext }: LetterWriteProps) {
   const kana = label === undefined
   const [attempt, setAttempt] = useState(0)
   const [done, setDone] = useState(false)
-  const again = (withGuide: boolean) => {
-    onGuided(withGuide)
+  const again = () => {
     setDone(false)
     setAttempt((value) => value + 1)
   }
@@ -59,11 +60,11 @@ export function LetterWrite({
         )}
         <div className={onNext ? styles.writePair : styles.writeActions}>
           {done && (
-            <Button block variant={onNext ? 'secondary' : 'primary'} onClick={() => again(!guided)}>
-              {guided ? t.kana.writeFree : t.kana.writeGuided}
+            <Button block variant={onNext ? 'secondary' : 'primary'} onClick={again}>
+              {t.kana.writeAgain}
             </Button>
           )}
-          <Button block variant="secondary" onClick={done ? onClose : () => again(guided)}>
+          <Button block variant="secondary" onClick={done ? onClose : again}>
             {done ? (kana ? t.kana.writeBackKana : t.kana.writeBack) : t.kana.writeRestart}
           </Button>
           {!done && onNext && (

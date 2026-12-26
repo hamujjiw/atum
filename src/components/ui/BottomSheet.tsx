@@ -13,6 +13,8 @@ interface BottomSheetProps {
   ariaLabel?: string
   children: ReactNode
   footer?: ReactNode
+  /** Kendali kecil sebaris tombol tutup, di sisi kiri lembar tanpa judul. */
+  corner?: ReactNode
   className?: string
 }
 
@@ -44,6 +46,7 @@ export function BottomSheet({
   ariaLabel,
   children,
   footer,
+  corner,
   className,
 }: BottomSheetProps) {
   const titleId = useId()
@@ -57,12 +60,19 @@ export function BottomSheet({
       aria-label={!title ? (ariaLabel ?? t.app.name) : undefined}
     >
       {(title || onClose) && (
-        <header className={cx(styles.header, !title && styles.headerBare)}>
+        <header
+          className={cx(
+            styles.header,
+            !title && styles.headerBare,
+            Boolean(corner) && styles.headerCorner,
+          )}
+        >
           {title && (
             <h2 id={titleId} className={styles.title} tabIndex={-1} data-initial-focus="">
               {title}
             </h2>
           )}
+          {corner && <div className={styles.corner}>{corner}</div>}
           {onClose && (
             <IconButton
               icon="close"

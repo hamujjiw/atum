@@ -7,6 +7,7 @@ import { AppTour } from '@/components/app/AppTour'
 import { EventBanner } from '@/components/app/EventBanner'
 import page from '@/components/app/Page.module.css'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
+import { PickGrid } from '@/components/app/PickGrid'
 import { DrillTile } from '@/components/app/DrillTile'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
@@ -41,7 +42,7 @@ import { HintText } from '@/components/exercises/HintText'
 import { MemoryHint } from '@/components/exercises/MemoryHint'
 import { preloadLetters, whenLettersReady } from '@/hooks/useMemory'
 import { DrillActions } from '@/components/app/DrillActions'
-import { LetterWrite } from './LetterWrite'
+import { ExampleSwitch, LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
 
 const SECTIONS: KanaSection[] = ['gojuon', 'dakuten', 'yoon']
@@ -133,6 +134,8 @@ function KanaBoard({ script }: { script: KanaScript }) {
   const [open, setOpenCell] = useState<KanaCell | null>(null)
   const [writing, setWriting] = useState(false)
   const [writeGuided, setWriteGuided] = useState(true)
+  const [picking, setPicking] = useState(false)
+  const [writeRow, setWriteRow] = useState<string | null>(null)
   const setOpen = (cell: KanaCell | null) => {
     setOpenCell(cell)
     setWriting(false)
@@ -164,18 +167,29 @@ function KanaBoard({ script }: { script: KanaScript }) {
 
   // Huruf gabungan (きゃ) terdiri dari dua huruf, jadi tidak ditulis di satu kotak.
   const writable = cells.filter((cell) => [...cell.kana].length === 1 && level(cell.id) > 0)
+  // Satu baris tabel jadi satu kelompok; ん ikut baris わ supaya tidak sendirian.
+  const gojuon = kanaTable[script].gojuon
+  const writeRows = [...gojuon.slice(0, -2), gojuon.slice(-2).flat(), ...kanaTable[script].dakuten]
+    .map((row) => row.filter((cell) => cell !== null && writable.includes(cell)))
+    .filter((row) => row.length > 0)
+    .map((row) => row.map((cell) => cell!))
+  const toWrite = writeRow
+    ? (writeRows.find((row) => row[0]!.id === writeRow) ?? writable)
+    : writable
   const canWrite = open !== null && [...open.kana].length === 1
   const writeNext = open
-    ? (writable.find((cell) => cells.indexOf(cell) > cells.indexOf(open)) ??
-      writable.find((cell) => cell.id !== open.id))
+    ? (toWrite.find((cell) => cells.indexOf(cell) > cells.indexOf(open)) ??
+      toWrite.find((cell) => cell.id !== open.id))
     : undefined
   const showLetter = (cell: KanaCell) => {
     audioService.play(cell.kana, { speaker: 'kana' })
     setOpenCell(cell)
   }
-  const startWriting = () => {
-    const first = writable[0]
+  const startWriting = (row: string | null) => {
+    const first = writable.find((cell) => cell.id === row) ?? writable[0]
     if (!first) return
+    setPicking(false)
+    setWriteRow(row)
     showLetter(first)
     setWriteGuided(false)
     setWriting(true)
@@ -226,7 +240,11 @@ function KanaBoard({ script }: { script: KanaScript }) {
                   />
                 )}
                 {writable.length > 0 && (
-                  <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
+                  <DrillTile
+                    icon="pencil"
+                    title={t.kana.writeDrill}
+                    onClick={() => setPicking(true)}
+                  />
                 )}
                 {canConfusable && (
                   <DrillTile
@@ -307,14 +325,16 @@ function KanaBoard({ script }: { script: KanaScript }) {
         open={open !== null}
         onClose={() => setOpen(null)}
         ariaLabel={open ? open.kana : t.kana.title}
+        corner={
+          open && writing ? <ExampleSwitch on={writeGuided} onChange={setWriteGuided} /> : undefined
+        }
       >
         {open && writing && (
           <LetterWrite
-            key={open.id}
+            key={`${open.id}:${writeGuided}`}
             id={open.id}
             letter={open.kana}
             guided={writeGuided}
-            onGuided={setWriteGuided}
             onClose={() => setWriting(false)}
             onNext={writeNext && (() => showLetter(writeNext))}
           />
@@ -357,6 +377,7 @@ function KanaBoard({ script }: { script: KanaScript }) {
                 variant="secondary"
                 icon={<Icon name="pencil" size={22} />}
                 onClick={() => {
+                  setWriteRow(null)
                   setWriteGuided(true)
                   setWriting(true)
                 }}
@@ -389,6 +410,27 @@ function KanaBoard({ script }: { script: KanaScript }) {
             </div>
           </div>
         )}
+      </BottomSheet>
+      <BottomSheet
+        open={picking}
+        onClose={() => setPicking(false)}
+        title={t.kana.writePick}
+        footer={
+          <Button block onClick={() => startWriting(null)}>
+            {t.patterns.particlesAll}
+          </Button>
+        }
+      >
+        <PickGrid
+          jp
+          cells={writeRows.map((row) => ({
+            id: row[0]!.id,
+            text: row[0]!.kana,
+            note: row.map((cell) => cell.kana).join(''),
+            noteJp: true,
+          }))}
+          onPick={startWriting}
+        />
       </BottomSheet>
       {guestPrompt}
     </>

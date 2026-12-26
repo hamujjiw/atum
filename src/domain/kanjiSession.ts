@@ -296,6 +296,8 @@ export function planKanjiSession(
   wordSrs: Record<string, SrsItem> = {},
   available?: ReadonlySet<string>,
   includeHidden = false,
+  only?: ReadonlySet<string>,
+  bare = false,
 ): KanjiPlan {
   const canTestReading = (word: KanjiWord) => {
     const chars = [...word.jp]
@@ -330,9 +332,12 @@ export function planKanjiSession(
   const byChar = (list: Item[]) => new Map(list.map((item) => [item.jp, item]))
 
   if (mode === 'learn') {
-    const fresh = nextKanjiToLearn(dictionary, srs, available)
-    const warm = sample(learned, 2)
-    const known = [...fresh, ...learned]
+    const fresh = only
+      ? learned.filter((item) => only.has(item.id))
+      : nextKanjiToLearn(dictionary, srs, available)
+    const others = learned.filter((item) => !fresh.includes(item))
+    const warm = sample(others, 2)
+    const known = [...fresh, ...others]
     const pool = poolOf(known)
     const words = wordPool(known)
     const questions: Question[] = []
@@ -386,11 +391,15 @@ export function planKanjiSession(
         ...withBareEnding(questions, new Set(known.map((item) => item.jp))),
         ...fresh.map((item) => trace(item, false)),
       ],
-      freshIds: fresh.map((item) => item.id),
+      freshIds: only ? [] : fresh.map((item) => item.id),
     }
   }
 
-  const focus = practiceFocus(learned, srs, PRACTICE_SIZE)
+  const focus = practiceFocus(
+    only ? learned.filter((item) => only.has(item.id)) : learned,
+    srs,
+    PRACTICE_SIZE,
+  )
   const pool = poolOf(learned)
   const words = wordPool(learned)
   const questions: Question[] = []
@@ -418,7 +427,13 @@ export function planKanjiSession(
   for (const kanji of focus.slice(0, 2))
     questions.push(pickKanji(kanji, pool, 3), trace(kanji, false))
   return {
-    questions: withBareEnding(questions, new Set(learned.map((item) => item.jp))),
+    questions: bare
+      ? questions.map((question) =>
+          question.type === 'L03' || question.type === 'L04'
+            ? { ...question, bare: true }
+            : question,
+        )
+      : withBareEnding(questions, new Set(learned.map((item) => item.jp))),
     freshIds: [],
   }
 }

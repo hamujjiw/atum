@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router'
+import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
+import { pawWordSections } from '@/domain/pawWords'
 import { planWordConfusableSession, planWordSession } from '@/domain/wordSession'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { progressService } from '@/services'
@@ -17,10 +18,23 @@ import { wordItems, wordOrder } from './words'
 export function WordSession({ mode = 'practice' }: { mode?: 'practice' | 'confusable' }) {
   const navigate = useNavigate()
   const srs = useActiveSrs(true)
+  const [params] = useSearchParams()
+  const paw = params.get('paw')
   const [plan] = useState(() =>
     mode === 'confusable'
       ? planWordConfusableSession(srs.items, Object.values(wordItems))
-      : planWordSession('practice', srs.items, wordOrder),
+      : planWordSession(
+          'practice',
+          srs.items,
+          wordOrder,
+          paw
+            ? new Set(
+                pawWordSections
+                  .filter((section) => section.pawId === paw)
+                  .flatMap((section) => section.words.map(({ id }) => id)),
+              )
+            : undefined,
+        ),
   )
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
 

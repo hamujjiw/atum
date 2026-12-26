@@ -311,6 +311,7 @@ export function planWordSession(
   mode: 'learn' | 'practice',
   progress: Record<string, SrsItem>,
   order: Item[],
+  only?: ReadonlySet<string>,
 ): WordPlan {
   const learned = order.filter((item) => progress[item.id])
   // Kalau kata yang dikenal belum cukup, pengecoh diambil dari kata terdekat di urutan belajar.
@@ -337,7 +338,11 @@ export function planWordSession(
     return { questions, freshIds: fresh.map((item) => item.id) }
   }
 
-  const focus = practiceFocus(learned, progress, PRACTICE_SIZE)
+  const focus = practiceFocus(
+    only ? learned.filter((item) => only.has(item.id)) : learned,
+    progress,
+    PRACTICE_SIZE,
+  )
   const pool = poolOf(learned)
   const questions: Question[] = shuffle(focus).map((word, index) =>
     card(word, index % 2 === 0 ? 'word' : 'emoji', pool, 3),

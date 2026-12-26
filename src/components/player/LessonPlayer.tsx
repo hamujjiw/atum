@@ -84,6 +84,8 @@ interface LessonPlayerProps {
   cards?: Card[]
   /** Butir yang harus dikenalkan sesi ini walau sudah ada di hafalan (sisa kurikulum lama). */
   introduced?: ReadonlySet<string>
+  /** Belajar ulang: kartunya tidak disebut baru. */
+  relearn?: boolean
   items: Record<string, Item>
   mode?: PlayerMode
   retryMistakes?: boolean
@@ -138,6 +140,7 @@ export function LessonPlayer({
   questions: sourceQuestions,
   cards = NO_CARDS,
   introduced,
+  relearn = false,
   items,
   mode = 'lesson',
   retryMistakes = true,
@@ -703,6 +706,7 @@ export function LessonPlayer({
               showRomaji={romajiMode !== 'never'}
               key={toTeach}
               item={items[toTeach]}
+              again={relearn}
               autoAudio={cardAutoAudio && !question.bare}
               soundHint={kanaStage && taught.size === 0 && Object.keys(srs.items).length === 0}
               onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}

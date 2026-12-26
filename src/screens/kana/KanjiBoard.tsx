@@ -4,6 +4,7 @@ import page from '@/components/app/Page.module.css'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
+import { PickGrid } from '@/components/app/PickGrid'
 import { DrillTile } from '@/components/app/DrillTile'
 import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
@@ -40,7 +41,7 @@ import { t } from '@/strings'
 import { MemoryHint } from '@/components/exercises/MemoryHint'
 import { preloadLetters, whenLettersReady } from '@/hooks/useMemory'
 import { DrillActions } from '@/components/app/DrillActions'
-import { LetterWrite } from './LetterWrite'
+import { ExampleSwitch, LetterWrite } from './LetterWrite'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
@@ -76,6 +77,8 @@ export function KanjiBoard() {
   const [writing, setWriting] = useState(false)
   const [writeGuided, setWriteGuided] = useState(true)
   const [allWords, setAllWords] = useState(false)
+  const [picking, setPicking] = useState<'write' | 'relearn' | null>(null)
+  const [writePaw, setWritePaw] = useState<string | null>(null)
   useEffect(() => preloadLetters('kanji'), [])
   const setOpen = (item: Item | null) => {
     setOpenKanji(item)
@@ -123,23 +126,31 @@ export function KanjiBoard() {
       )
     : []
 
+  const writePaws = (shelf?.paws ?? [])
+    .map((paw) => ({ paw: paw.paw, kanji: paw.kanji.filter((item) => level(item.id) > 0) }))
+    .filter((group) => group.kanji.length > 0)
+  const toWrite = writePaws.find((group) => String(group.paw) === writePaw)?.kanji ?? learnedKanji
   const nextToWrite = (item: Item) => {
     const from = kanji.indexOf(item)
     return (
-      learnedKanji.find((entry) => kanji.indexOf(entry) > from) ??
-      learnedKanji.find((entry) => entry !== item)
+      toWrite.find((entry) => kanji.indexOf(entry) > from) ??
+      toWrite.find((entry) => entry !== item)
     )
   }
   const writeNext = open ? nextToWrite(open) : undefined
   const { user } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
-  const startWriting = () => {
-    if (guestBlocked) {
-      go('/kana', { state: { script: 'kanji' } })
-      return
-    }
-    const first = shelf?.kanji.find((item) => level(item.id) > 0) ?? learnedKanji[0]
+  const pick = (kind: 'write' | 'relearn') => {
+    if (guestBlocked) go('/kana', { state: { script: 'kanji' } })
+    else setPicking(kind)
+  }
+  const startWriting = (paw: string | null) => {
+    const first =
+      writePaws.find((group) => paw === null || String(group.paw) === paw)?.kanji[0] ??
+      learnedKanji[0]
     if (!first) return
+    setPicking(null)
+    setWritePaw(paw)
     if (autoAudio) playKanji(first)
     setOpenKanji(first)
     setWriteGuided(false)
@@ -206,15 +217,33 @@ export function KanjiBoard() {
               }
               drills={
                 <>
-                  {learned > 0 && (
+                  {stamped > 0 && (
                     <DrillTile
                       icon="cards"
                       title={t.kana.drillKanji}
-                      onClick={() => go('/latihan-kana/kanji')}
+                      onClick={() => go(`/latihan-kana/kanji?kota=${value}`)}
+                    />
+                  )}
+                  {stamped > 0 && (
+                    <DrillTile
+                      icon="eyeOff"
+                      title={t.kana.drillBare}
+                      onClick={() => go(`/latihan-kana/kanji?kota=${value}&bantuan=0`)}
+                    />
+                  )}
+                  {stamped > 0 && (
+                    <DrillTile
+                      icon="review"
+                      title={t.kana.relearn}
+                      onClick={() => pick('relearn')}
                     />
                   )}
                   {learned > 0 && (
-                    <DrillTile icon="pencil" title={t.kana.writeDrill} onClick={startWriting} />
+                    <DrillTile
+                      icon="pencil"
+                      title={t.kana.writeDrill}
+                      onClick={() => pick('write')}
+                    />
                   )}
                   <DrillTile
                     icon="shuffle"
@@ -225,6 +254,7 @@ export function KanjiBoard() {
                   <DrillTile
                     icon="bolt"
                     title={t.kana.flashTitle}
+                    wide={learned > 0 && stamped === 0}
                     locked={canFlash ? undefined : t.kana.kanjiFlashLocked}
                     onClick={() => go('/kana/kilat/kanji')}
                   />
@@ -287,6 +317,9 @@ export function KanjiBoard() {
       <BottomSheet
         open={open !== null}
         ariaLabel={open ? open.jp : t.kana.kanjiTitle}
+        corner={
+          open && writing ? <ExampleSwitch on={writeGuided} onChange={setWriteGuided} /> : undefined
+        }
         onClose={() => setOpen(null)}
         footer={
           open && !writing && allWords ? (
@@ -298,12 +331,11 @@ export function KanjiBoard() {
       >
         {open && writing && (
           <LetterWrite
-            key={open.id}
+            key={`${open.id}:${writeGuided}`}
             id={open.id}
             letter={open.jp}
             label={open.meaning ?? ''}
             guided={writeGuided}
-            onGuided={setWriteGuided}
             onClose={() => setWriting(false)}
             onNext={
               writeNext &&
@@ -373,6 +405,7 @@ export function KanjiBoard() {
                     go('/kana', { state: { script: 'kanji' } })
                     return
                   }
+                  setWritePaw(null)
                   setWriteGuided(true)
                   setWriting(true)
                 }}
@@ -408,6 +441,33 @@ export function KanjiBoard() {
             )}
           </div>
         )}
+      </BottomSheet>
+      <BottomSheet
+        open={picking !== null}
+        onClose={() => setPicking(null)}
+        title={picking === 'relearn' ? t.kana.relearnPick : t.kana.writePick}
+        footer={
+          picking === 'write' && (
+            <Button block onClick={() => startWriting(null)}>
+              {t.patterns.particlesAll}
+            </Button>
+          )
+        }
+      >
+        <PickGrid
+          jp
+          columns={4}
+          cells={writePaws.map((group) => ({
+            id: String(group.paw),
+            text: group.kanji[0]!.jp,
+            note: group.paw === undefined ? '' : `Paw ${group.paw}`,
+          }))}
+          onPick={(paw) =>
+            picking === 'write'
+              ? startWriting(paw)
+              : go(`/pelajari-kana/kanji?paw=paw-${paw.padStart(2, '0')}`)
+          }
+        />
       </BottomSheet>
       {guestPrompt}
     </AidContext>
