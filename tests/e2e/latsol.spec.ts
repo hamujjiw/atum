@@ -27,7 +27,7 @@ async function openHub(page: Page) {
 async function answer(page: Page, next = /^Pelajari di Paw \d+$/) {
   await choices(page).first().click()
   await expect(page.getByText(/^(Betul!|Belum tepat\.)$/)).toBeVisible()
-  await expect(page.getByRole('button', { name: next })).toBeVisible()
+  await expect(page.getByRole('button', { name: next }).first()).toBeVisible()
 }
 
 for (const viewport of [

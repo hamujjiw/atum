@@ -744,6 +744,13 @@ for (const size of [
     const nav = (path: string) => page.locator(`a[href="${path}"]:visible`).last()
     const atBottom = () =>
       page.evaluate(() => scrollY >= document.documentElement.scrollHeight - innerHeight - 80)
+    // Tunggu layarnya benar-benar berganti; ketukan yang terlalu cepat membatalkan perpindahan sebelumnya.
+    const viaWords = async () => {
+      await nav('/kata').click()
+      await expect(toe).toHaveCount(0)
+      await nav('/belajar').click()
+      await expect(toe).toHaveCount(1)
+    }
     await expect(toe).toBeInViewport()
     for (const path of ['/kata', '/ulangan', '/profil']) {
       await nav(path).click()
@@ -760,16 +767,14 @@ for (const size of [
     await page.mouse.wheel(0, 600)
     await page.waitForTimeout(300)
     const kept = await page.evaluate(() => scrollY)
-    await nav('/kata').click()
-    await nav('/belajar').click()
-    await page.waitForTimeout(600)
-    expect(Math.abs((await page.evaluate(() => scrollY)) - kept)).toBeLessThan(4)
+    await viaWords()
+    await expect
+      .poll(async () => Math.abs((await page.evaluate(() => scrollY)) - kept))
+      .toBeLessThan(4)
     await page.mouse.wheel(0, 50_000)
-    await page.waitForTimeout(300)
-    await nav('/kata').click()
-    await nav('/belajar').click()
-    await page.waitForTimeout(600)
-    expect(await atBottom()).toBe(false)
+    await expect.poll(atBottom).toBe(true)
+    await viaWords()
+    await expect.poll(atBottom).toBe(false)
     await expect(toe).toBeInViewport()
   })
 
