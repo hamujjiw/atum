@@ -65,30 +65,36 @@ OFTEN_READ = L('{often}{book}を{read-masu}', 'Saya sering membaca buku.', 'I of
 SOMETIMES_TV = L('{sometimes}{tv}を{watch-masu}', 'Kadang-kadang saya menonton TV.', 'I sometimes watch TV.', 'freq')
 WAKE_SIX = L('{every-morning}{six}{hour-o}に{wake-masu}', 'Setiap pagi saya bangun jam enam.',
              'I get up at six every morning.', 'freq')
-NOON_COFFEE = L('{noon}{coffee}を{drink-masu}', 'Siang hari saya minum kopi.', 'I drink coffee at noon.', None)
 NOON_REST = L('{noon}{rest-masu}', 'Siang saya istirahat.', 'I rest at noon.', None)
-MORNING_TEA = L('{every-morning}{tea}を{drink-masu}', 'Setiap pagi saya minum teh.',
-                'I drink tea every morning.', 'freq')
 MORNING_BREAD = L('{every-morning}{bread}を{eat-masu}', 'Setiap pagi saya makan roti.',
                   'I eat bread every morning.', 'freq')
-MORNING_BREAKFAST = L('{every-morning}{breakfast}を{eat-masu}', 'Setiap pagi saya sarapan.',
-                      'I eat breakfast every morning.', 'freq')
-EVERYDAY_COFFEE = L('{every-day}{coffee}を{drink-masu}', 'Setiap hari saya minum kopi.',
-                    'I drink coffee every day.', 'freq')
-EVERYDAY_TEA = L('{every-day}{tea}を{drink-masu}', 'Setiap hari saya minum teh.',
-                 'I drink tea every day.', 'freq')
-EVERYDAY_BREAD = L('{every-day}{bread}を{eat-masu}', 'Setiap hari saya makan roti.',
-                   'I eat bread every day.', 'freq')
+MORNING_EGG = L('{every-morning}{egg}を{eat-masu}', 'Setiap pagi saya makan telur.',
+                'I eat eggs every morning.', 'freq')
+MORNING_MILK = L('{every-morning}{milk}を{drink-masu}', 'Setiap pagi saya minum susu.',
+                 'I drink milk every morning.', 'freq')
+EVERYDAY_WATER = L('{every-day}{water}を{drink-masu}', 'Setiap hari saya minum air.',
+                   'I drink water every day.', 'freq')
+EVERYDAY_VEGETABLE = L('{every-day}{vegetable}を{eat-masu}', 'Setiap hari saya makan sayur.',
+                       'I eat vegetables every day.', 'freq')
 EVERYDAY_APPLE = L('{every-day}{apple}を{eat-masu}', 'Setiap hari saya makan apel.',
                    'I eat an apple every day.', 'freq')
-NIGHT_EIGHT = L('{every-night}{eight}{hour-o}に{sleep-masu}', 'Setiap malam saya tidur jam delapan.',
-                'I go to bed at eight every night.', 'freq')
+NOON_CURRY = L('{noon}に{curry}を{eat-masu}', 'Siang hari saya makan kari.', 'I eat curry at noon.', None)
+NOON_RAMEN = L('{noon}に{ramen}を{eat-masu}', 'Siang hari saya makan ramen.', 'I eat ramen at noon.', None)
+NIGHT_FISH = L('{every-night}{fish}を{eat-masu}', 'Setiap malam saya makan ikan.', 'I eat fish every night.', 'freq')
+NIGHT_TEA = L('{every-night}{tea}を{drink-masu}', 'Setiap malam saya minum teh.', 'I drink tea every night.', 'freq')
+FATHER_COFFEE = L('{father}は{every-morning}{coffee}を{drink-masu}', 'Setiap pagi ayah saya minum kopi.',
+                  'My father drinks coffee every morning.', 'freq')
+MOTHER_FIVE = L('{mother}は{every-morning}{five}{hour-o}に{wake-masu}', 'Setiap pagi ibu saya bangun jam lima.',
+                'My mother gets up at five every morning.', 'freq')
+BROTHER_EIGHT = L('{younger-brother}は{every-night}{eight}{hour-o}に{sleep-masu}',
+                  'Setiap malam adik laki-laki saya tidur jam delapan.',
+                  'My younger brother goes to bed at eight every night.', 'freq')
+ASK_WAKE = L('{every-morning}{nanji}に{wake-masu}か', 'Setiap pagi kamu bangun jam berapa?',
+             'What time do you get up every morning?', 'freq')
 NIGHT_TEN_HALF = L('{every-night}{ten}{hour-o}{half}に{sleep-masu}', 'Setiap malam saya tidur jam setengah sebelas.',
                    'I go to bed at half past ten every night.', 'freq')
 WAKE_FIVE = L('{every-morning}{five}{hour-o}に{wake-masu}', 'Setiap pagi saya bangun jam lima.',
               'I get up at five every morning.', 'freq')
-NOON_TEA = L('{noon}{tea}を{drink-masu}', 'Siang hari saya minum teh.', 'I drink tea at noon.', None)
-
 NO_COFFEE = L('{coffee}を{drink-masen}', 'Saya tidak minum kopi.', "I don't drink coffee.", 'masen')
 NO_TV = L('{tv}を{watch-masen}', 'Saya tidak menonton TV.', "I don't watch TV.", 'masen')
 NO_BREAKFAST = L('{breakfast}を{eat-masen}', 'Saya tidak sarapan.', "I don't eat breakfast.", 'masen')
@@ -122,17 +128,18 @@ PAW11 = P.build([
         {'carrier': '毎'}, {'carrier': '朝'}, {'carrier': '夜'},
     ], [
         understand('freq-listen', 'listen', [WAKE_SIX], [NIGHT_TEN], [MORNING_COFFEE]),
-        understand('freq-read', 'read', [NOON_COFFEE], [MORNING_COFFEE], [WAKE_SIX]),
-        understand('freq-read-2', 'read', [MORNING_TEA], [MORNING_COFFEE], [EVERYDAY_TEA]),
-        understand('freq-read-3', 'read', [EVERYDAY_COFFEE], [MORNING_COFFEE], [EVERYDAY_TEA]),
-        understand('freq-read-4', 'read', [EVERYDAY_TEA], [MORNING_TEA], [EVERYDAY_COFFEE]),
-        understand('freq-read-5', 'read', [MORNING_BREAD], [MORNING_BREAKFAST], [EVERYDAY_BREAD]),
-        understand('freq-read-6', 'read', [EVERYDAY_BREAD], [MORNING_BREAD], [EVERYDAY_APPLE]),
-        understand('freq-read-7', 'read', [NOON_TEA], [NOON_COFFEE], [MORNING_TEA]),
-        understand('freq-read-8', 'read', [MORNING_BREAKFAST, NIGHT_TEN_HALF],
-                   [MORNING_BREAKFAST, NIGHT_TEN], [MORNING_BREAD, NIGHT_TEN_HALF]),
-        understand('freq-read-9', 'read', [WAKE_FIVE, NIGHT_EIGHT],
-                   [WAKE_FIVE, NIGHT_TEN], [WAKE_SIX, NIGHT_EIGHT]),
+        understand('freq-read', 'read', [NOON_CURRY], [NOON_RAMEN], [MORNING_EGG]),
+        understand('freq-read-2', 'read', [MORNING_MILK], [MORNING_COFFEE], [EVERYDAY_WATER]),
+        understand('freq-read-3', 'read', [EVERYDAY_WATER], [MORNING_MILK], [EVERYDAY_VEGETABLE]),
+        understand('freq-read-4', 'read', [FATHER_COFFEE], [MORNING_COFFEE], [MOTHER_FIVE]),
+        understand('freq-read-5', 'read', [MORNING_EGG], [MORNING_BREAD], [EVERYDAY_APPLE]),
+        understand('freq-read-6', 'read', [EVERYDAY_VEGETABLE], [EVERYDAY_APPLE], [NIGHT_FISH]),
+        understand('freq-read-7', 'read', [NIGHT_FISH], [NIGHT_TEA], [EVERYDAY_VEGETABLE]),
+        understand('freq-read-8', 'read', [MOTHER_FIVE, BROTHER_EIGHT],
+                   [MOTHER_FIVE, NIGHT_TEN], [WAKE_FIVE, BROTHER_EIGHT]),
+        understand('freq-read-9', 'read', [ASK_WAKE, WAKE_SIX], [ASK_WAKE, WAKE_FIVE], [ASK_WAKE, NIGHT_TEN_HALF]),
+        understand('freq-read-10', 'read', [MORNING_BREAD, NIGHT_TEA],
+                   [MORNING_BREAD, NIGHT_FISH], [MORNING_EGG, NIGHT_TEA]),
         P.carrier('carrier-every', 'every-day', TIME),
         P.carrier('carrier-morning', 'morning-t', TIME),
         P.carrier('carrier-night', 'night', TIME),

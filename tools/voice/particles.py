@@ -489,6 +489,11 @@ def close_particles(text, marks):
 def decide(entry):
     if entry.get('speaker') == 'kana':
         return None
+    lines = entry['text'].split('\n')
+    if len(lines) > 1 and not entry.get('slow') and not checked_reading(entry, entry['text']):
+        # Dialog dibaca per kalimat, supaya tiap kalimatnya sama dengan klipnya sendiri (はははまいあさ…).
+        return '\n'.join(decide({**entry, 'key': re.sub(r'[。？！]+$', '', line), 'text': line}) or line
+                         for line in lines)
     key = entry['key']
     base = key.split('slow:', 1)[1] if key.startswith('slow:') else key
     base = base.split('|', 1)[1] if '|' in base else base

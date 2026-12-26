@@ -112,6 +112,7 @@ export const VOICE_CLIP_BUCKET_OVERRIDES = Object.freeze({
   なごやへいくとしてもきょうとをわすれません: 'kyoto',
   'slow:いらい': 'kyoto',
   なごやのことをわすれまい: 'nagoya',
+  飲む: 'fukuoka',
 })
 
 /** Memetakan sebuah kunci klip (dan paket asalnya) ke tepat satu ember indeks suara. */
