@@ -5,6 +5,7 @@ import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
 import { expandChoonpu, katakanaToHiragana, toKana } from './romaji'
+import { acceptWrittenForms } from './writtenForms'
 
 type Text = { id: string; en: string }
 export type CoursePawWord = {
@@ -609,8 +610,17 @@ const expandAccept = (source: string) => {
   return withChoonpu.replace(/\)へ(?=\(|も|い|行|お|泳|$)/gu, ')[へに]')
 }
 
+const acceptPatterns = new Map<string, RegExp>()
+function acceptPattern(source: string) {
+  let pattern = acceptPatterns.get(source)
+  if (!pattern) {
+    pattern = new RegExp(acceptWrittenForms(expandAccept(source)), 'u')
+    acceptPatterns.set(source, pattern)
+  }
+  return pattern
+}
 const fitsExact = (question: CoursePawWrite, text: string) =>
-  question.accept.some((source) => new RegExp(expandAccept(source), 'u').test(text))
+  question.accept.some((source) => acceptPattern(source).test(text))
 const fits = (question: CoursePawWrite, text: string) => {
   if (fitsExact(question, text)) return true
   for (const variant of equivalentForms(question, text)) {
