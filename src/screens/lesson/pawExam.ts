@@ -7,7 +7,7 @@ import type {
 } from '@/domain/content'
 import type { ExamQuestion, ExamSection } from '@/domain/examMode'
 import { isJapaneseChoice } from '@/domain/exerciseAudio'
-import { gradePawWrite, paw01, pawCorrection, pawLine, type Write } from '@/domain/paw01'
+import { gradePawWrite, paw01, pawCorrection, pawWords, type Write } from '@/domain/paw01'
 import { gradePaw02Write, paw02, paw02Example, type Paw02Write } from '@/domain/paw02'
 import {
   coursePawWordId,
@@ -49,7 +49,7 @@ import {
 import { contentService } from '@/services'
 import { voiceSource } from '@/services/local/audioService'
 import { t } from '@/strings'
-import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestions'
+import { coursePawQuestions, paw01Questions, paw02Questions, pawRetryReason } from './pawQuestions'
 import { ticketWriteDetail } from './pawWriteFeedback'
 
 const PASS = 0.8
@@ -612,7 +612,7 @@ const writes = new Map<string, WriteEntry[]>([
             id: `${paw01.id}:${exercise.key}`,
             paw: 1,
             prompt: exercise.prompt,
-            context: exercise.npc && pawLine(exercise.npc),
+            context: exercise.npc && pawWords[exercise.npc]!.jp,
             model,
             check: (value: string) => gradePawWrite(exercise, value).status === 'correct',
             grade: (value: string): WriteGrade => {
@@ -622,10 +622,7 @@ const writes = new Map<string, WriteEntry[]>([
                 'fragment' in result && /^(?:role|wrongTopic)$/.test(result.reason)
                   ? result.fragment
                   : undefined
-              const reason =
-                !fragment && result.reason !== 'wrongTopic'
-                  ? t.paw01.reasons[result.reason]
-                  : undefined
+              const reason = pawRetryReason(result)
               const corrected =
                 result.status === 'retry' ? pawCorrection(exercise, value)?.jp : undefined
               return { correct: false, fragment, reason, model: corrected ?? model }

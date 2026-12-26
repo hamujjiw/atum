@@ -27,6 +27,7 @@ export const t: Strings = {
     audioLine: (n: number) => `Listen to speaker ${n}`,
     identity: (role: string) => `I am ${indefinite(role)} ${role}.`,
     deny: (role: string) => `I am not ${indefinite(role)} ${role}.`,
+    means: (jp: string, meaning: string) => `${jp} means ${meaning}.`,
     correct: 'Correct!',
     wrong: 'Not quite.',
     tryAgain: 'Try again',

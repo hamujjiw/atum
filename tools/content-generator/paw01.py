@@ -152,7 +152,7 @@ PAW01 = {
             write('respond', 'topic',
                   'Balas: “Saya adalah mahasiswa.”',
                   'Reply: “I am a college student.”',
-                  role='student', npc=TEACHER),
+                  role='student', npc='pleased'),
         ]),
         step('palm', 'Bukti kenalan', 'Show what you can do', [], [
             write('palm-intro', 'topic',
