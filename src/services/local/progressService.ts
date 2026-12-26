@@ -778,6 +778,23 @@ export const progressService: ProgressService = {
     return { ...outcome, correct, total, leveledUp }
   },
 
+  async completePatternPractice({ correct, total }) {
+    const xp = reviewXp(correct)
+    const { nextState, outcome } = applyActivity(
+      store.getState(),
+      {
+        xp,
+        repeat: xp,
+        lessons: total >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
+        reviews: total,
+        newItemIds: [],
+      },
+      Date.now(),
+    )
+    store.replace(nextState)
+    return { ...outcome, correct, total, leveledUp: 0 }
+  },
+
   async completeStory(result) {
     const beforeState = store.getState()
     const first = !beforeState.progress.lessons[storyKey(result.unitId)]?.completedAt

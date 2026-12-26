@@ -5,6 +5,7 @@ const ACTIVE_EXACT_OR_CHILD = [
   '/tes',
   '/ulangan/sesi',
   '/ulangan/kilat',
+  '/ulangan/pola',
   '/ujian/rumah',
   '/ngobrol',
   '/latihan-kata',

@@ -310,6 +310,19 @@ Tab Ulangan: ringkasan jatuh tempo (SRS) dengan satu hitungan dan tombol Mulai u
 
 **Grafik Hafalanmu (25 Desember 2026):** di bawah grafik ada satu baris "Naik tingkat kalau diulang pas waktunya.", karena butir yang diulang sebelum jatuh tempo memang tidak naik tingkat dan grafiknya dikira rusak. Aturan naik tingkatnya tidak berubah.
 
+### Latihan pola dan partikel
+
+Saran pengguna, tampilan disetujui pemilik 26 Desember 2026. Tempatnya di Ulangan > Pola, layarnya `/ulangan/pola` (`PatternSession`), 10 soal per sesi, gratis.
+
+- **Tiga pintu:** Latihan pola mencampur pola kota yang sedang dipilih (`?kota=`), tombol Latihan di kartu Paw melatih pola Paw itu saja (`?paw=`), dan Latihan partikel membuka lembar pilihan satu partikel atau Campur semua (`?partikel=`).
+- **Hanya yang sudah dipelajari dan boleh dibuka.** Yang dianggap lulus lewat tes tetapi belum dikerjakan mengikuti aturan buka Paw (`canPractice`, `ownsPattern`), juga untuk alamat langsung dan lembar detail pola. Partikel tampil sesudah minimal dua partikel punya masing-masing 5 soal dan jumlahnya 20 soal, kira-kira mulai Paw 9.
+- **Soal pola** adalah soal Paw yang sama, hanya yang melatih satu pola Paw itu sendiri, dengan penilai ketikan yang sama (`typedGrade.tsx`). Isi Paw tidak berubah. Soal ketik paling banyak 3 per sesi.
+- **Soal partikel** hanya dari tabel kurasi `tools/content-generator/partikel.py` (`content/partikel.json`): kalimat Paw 1 sampai 48 yang sudah bersuara, dengan pengecoh yang membuat kalimatnya salah. は hanya boleh jadi pengecoh sesudah kata tanya. `scripts/check-partikel.mjs` (bagian dari `check:content`) menolak kalimat di luar Paw, tanpa rekaman, dobel, lebih dari dua baris, atau dengan pengecoh yang ikut benar.
+- **Satu partikel tetap punya pembanding:** 6 soal partikel itu dan 4 soal partikel lain, supaya jawabannya tidak selalu sama.
+- **Soal berputar:** 300 soal terakhir diingat di perangkat (`practiceSeen`), dan yang belum pernah atau paling lama tidak muncul didahulukan (`src/domain/patternPractice.ts`).
+- **Hasil** (`completePatternPractice`): XP seperti ulangan dan dihitung sebagai mengulang di Balap Kucing, sesi 10 soal dihitung satu pelajaran untuk target harian, dan hafalan kata tidak berubah. Hanya jawaban pertama tiap soal yang dinilai.
+- Pilihan partikel tidak berbunyi saat diketuk, karena は dan へ sendirian dibaca ha dan he; kalimat utuhnya berbunyi sesudah dijawab.
+
 ### Tantangan kilat
 
 Tantangan kilat (tugas 23, `src/domain/flash.ts`, `FlashChallenge`): 60 detik, soal kata datang terus (pilih arti, pilih kata, dengar) dari "Yang baru dipelajari" (20 kata terakhir) atau "Semua kata", dinilai langsung tanpa lembar umpan balik (jeda 320 ms), skor = jawaban benar, kombo kelipatan 5 menambah 2 detik. Terbuka setelah 4 kata dipelajari; pintasannya juga tersedia di tab Kata (`WordBoard`). Jawabannya dicatat seperti latihan (`completeReview`, XP latihan biasa), skor terbaik dan jumlah main di `progress.lessons.kilat` (`bestAccuracy` berisi skor), tanpa migrasi. Layar hasil menampilkan Rekor baru! dengan kucing bersorak kalau skornya memecahkan rekor.

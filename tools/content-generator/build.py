@@ -39,6 +39,7 @@ import n3exam  # noqa: E402
 import n4exam  # noqa: E402
 import n5exam  # noqa: E402
 import latsol  # noqa: E402
+import partikel  # noqa: E402
 import ejaan  # noqa: E402
 from paw01 import PAW01  # noqa: E402
 from paw02 import PAW02  # noqa: E402
@@ -1186,6 +1187,7 @@ def write(root):
             'Use Vにはおよばない for "no need to go so far as V", or Nにはおよばない for "no match for N". '
             "It means: My design is no match for the master craftsman's skill.",
     })
+    partikel.build(root)
     # Kamus Inggris: terjemahan dari spesifikasi, lalu kamus lama untuk teks yang sama.
     generated = f'{root}/i18n/.generated-en.json'
     dump(generated, core.EN)
