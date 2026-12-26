@@ -101,6 +101,15 @@ Tamu yang membuka pelajaran kedua melihat modal S09 tanpa tombol "Nanti saja". T
 
 Hampir benar (feedback pengguna 20 Desember 2026, "terjemahin rada mirip tapi disalahin"): soal tulis Paw ("Katakan:", "Bilang:", "Tulis:") yang hanya salah ketik di kata benda atau kata lain yang bentuknya tetap (はごはいくつですか untuk はこはいくつですか, たこやこ untuk たこやき) dihitung benar untuk XP, kombo, dan akurasi sesi, dengan banner kuning "Hampir benar!", "Cek lagi ejaannya.", dan kalimat contohnya. Di SRS butirnya tidak naik level dan dijadwalkan ulang secepat level 1 (`almost` di `applyAnswers`). Aturannya `isNearMissWrite` di `src/domain/nearMissWrite.ts`, dimuat terpisah saat pelajaran Paw dibuka: jawaban dan contoh dibandingkan dalam hiragana, paling banyak 1 huruf berbeda (2 untuk kalimat 10 huruf atau lebih), dan setiap huruf yang berbeda harus berada di dalam bacaan kata soal yang bentuknya tetap. Salah partikel, salah akhiran, dan salah ketik di kata kerja atau sifat (たべれば, たべませんでした, ゆうめい) tetap salah karena di situlah pola yang dilatih. Berlaku di pelajaran Paw 3 ke atas; ujian, tiket, tes kana, tab Kata, dan Kafe tetap tanpa hampir benar. Batas muat pertama ID naik dari 1.200 ke 1.201 KB untuk fitur ini (sisa sebelumnya 126 byte).
 
+### Petunjuk saat salah jawab
+
+Banyak diminta pemula, disetujui pemilik lewat preview 26 Desember 2026, gratis untuk semua, dimulai dari Fukuoka (Paw 1 sampai 24); kota lain menyusul dan sementara memakai lembar lama.
+
+- **Tanda.** Di soal susun dan soal ketik, bagian jawaban benar yang berbeda dari jawaban pengguna diberi latar hijau dan garis bawah (bukan warna saja). Kalau susunan lain juga diterima, yang ditandai hanya kata yang memang salah, bukan urutannya. Kalimat yang lebih dari separuhnya berbeda tidak ditandai; soal ketik lalu menampilkan aturan pola utuhnya.
+- **Alasan.** Satu baris, misalnya "Orang dan hewan pakai います.", hanya kalau yang salah memang bagian pola yang dilatih soal itu. Salah kata benda, salah tempat saja, atau keadaan yang tidak yakin cukup ditandai. Alasan melihat juga tulisan pengguna: この tertukar あの dan この tertukar これ punya kalimat berbeda.
+- **Soal pilih dan isian** hanya mendapat baris alasannya di samping kucing. Tinggi lembarnya tetap, jadi pilihan tidak bergeser.
+- **Kalimatnya** ditulis di `tools/content-generator/alasan.py` (Indonesia dan Inggris, wajib muat satu baris di layar 360 px) dan dibangun ke `content/pattern-slips.json`. Pencocokannya di `src/domain/answerHint.ts`, diuji `tests/e2e/answer-hint.spec.ts`. Menambah kota berarti menambah pola kota itu di `alasan.py`.
+
 ### Jawaban bentuk kasual di soal tulis Paw
 
 Laporan pengguna 24 Desember 2026: jawaban bentuk biasa (わけじゃない untuk わけではありません) ditolak padahal benar. Mulai Paw 49 (N4, saat bentuk biasa sudah diajarkan), jawaban soal tulis Paw yang hanya beda kesopanan di akhir kalimat dihitung benar penuh, dan lembar umpan balik menampilkan bentuk sopannya. Tidak berlaku kalau soalnya sendiri meminta bentuk sopan, dan tidak berlaku di ujian maupun tiket. Aturannya di `src/domain/casualWrite.ts`, dijaga `tests/e2e/casual-write.spec.ts`.

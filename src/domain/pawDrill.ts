@@ -52,12 +52,13 @@ export function drillQuestion(
   drill: PawDrill,
   local: (text: Text) => string,
   items: string[],
+  paw: number,
 ): Question {
   const choices = (drill.choices ?? []).map((choice) =>
     typeof choice === 'string' ? choice : local(choice),
   )
   const answer = choices[drill.answer ?? 0]!
-  const base = { id: drill.key, items }
+  const base = { id: drill.key, items, trains: { paw, key: drill.trains } }
   const meaning = drill.meaning ? local(drill.meaning) : ''
   switch (drill.type) {
     case 'L02':

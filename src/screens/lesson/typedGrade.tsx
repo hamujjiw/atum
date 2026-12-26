@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { CorrectAnswer, FeedbackLine } from '@/components/player/CorrectAnswer'
 import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
-import { Jp } from '@/components/ui'
+import { typedAnswerHint } from '@/components/player/questionHint'
+import { HINT_LAST_PAW } from '@/domain/answerHint'
 import { gradePawWrite, pawCorrection, type PawStep } from '@/domain/paw01'
 import { gradePaw02Write, paw02Example, type Paw02Step } from '@/domain/paw02'
 import {
@@ -48,25 +50,21 @@ export function gradePaw01Typed(entry: PawExercise | undefined, value: string): 
     'fragment' in grade && /^(?:role|wrongTopic)$/.test(grade.reason) ? grade.fragment : undefined
   const reason = pawRetryReason(grade)
   const example = grade.status === 'retry' ? pawCorrection(entry, value) : undefined
+  const hint =
+    example &&
+    typedAnswerHint(example.jp, value, {
+      paw: 1,
+      key: entry.target === 'deny' ? 'deny' : 'identity',
+    })
   return {
     correct: false,
     fragment,
     detail: (
       <>
-        {reason
-          ?.split(/([\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー]+)/u)
-          .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))}
-        {example && (
-          <>
-            {reason && <br />}
-            <FeedbackAnswer text={example.jp} />
-            {example.roleMeaning && (
-              <>
-                <br />
-                {t.paw01[example.pattern](local(example.roleMeaning))}
-              </>
-            )}
-          </>
+        {example && <CorrectAnswer text={example.jp} hint={hint && { marked: hint.marked }} />}
+        {reason && <FeedbackLine text={reason} reason />}
+        {example?.roleMeaning && (
+          <span>{t.paw01[example.pattern](local(example.roleMeaning))}</span>
         )}
       </>
     ),
@@ -77,12 +75,16 @@ export function gradePaw02Typed(entry: Paw02Exercise | undefined, value: string)
   if (entry?.kind !== 'write') return { correct: false }
   const grade = gradePaw02Write(entry, value)
   if (grade === 'correct') return { correct: true }
+  const reason = t.paw02.reasons[grade]
+  if (grade === 'clarify') return { correct: false, detail: reason }
+  const example = paw02Example(entry)
+  const hint = typedAnswerHint(example, value, { paw: 2, key: entry.target })
   return {
     correct: false,
     detail: (
       <>
-        {t.paw02.reasons[grade]}
-        {grade !== 'clarify' && <FeedbackAnswer text={paw02Example(entry)} />}
+        <CorrectAnswer text={example} hint={hint} />
+        {!hint?.reason && <FeedbackLine text={reason} reason />}
       </>
     ),
   }
@@ -128,16 +130,32 @@ export function gradeCoursePawTyped(
         ),
       }
   }
+  if (grade === 'clarify') return { correct: false, detail: t.pawCourse.clarify }
+  const slip = grade === 'particle' && t.pawCourse.particle(particleSlip(entry, value)!)
+  const general = local(paw.patterns[entry.target]!.reason)
+  const number = Number(paw.id.slice('paw-'.length))
+  if (number > HINT_LAST_PAW)
+    return {
+      correct: false,
+      detail: (
+        <>
+          {slip || general}
+          <FeedbackAnswer text={entry.example} />
+        </>
+      ),
+    }
+  const hint = typedAnswerHint(entry.example, value, { paw: number, key: entry.target })
+  // Tanpa petunjuk berarti kalimatnya terlalu jauh dari contoh: aturan polanya ditampilkan utuh.
+  const line = slip || (!hint && general)
   return {
     correct: false,
     detail: (
       <>
-        {grade === 'clarify'
-          ? t.pawCourse.clarify
-          : grade === 'particle'
-            ? t.pawCourse.particle(particleSlip(entry, value)!)
-            : local(paw.patterns[entry.target]!.reason)}
-        {grade !== 'clarify' && <FeedbackAnswer text={entry.example} />}
+        <CorrectAnswer
+          text={entry.example}
+          hint={hint && (line ? { marked: hint.marked } : hint)}
+        />
+        {line && <FeedbackLine text={line} reason />}
       </>
     ),
   }

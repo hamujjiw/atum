@@ -52,9 +52,16 @@ export interface CitySign {
 
 export type RomajiMode = 'always' | 'tap' | 'never'
 
+/** Pola yang dilatih soal Paw, untuk petunjuk di lembar jawaban salah (answerHint.ts). */
+export interface PatternRef {
+  paw: number
+  key?: string
+}
+
 interface QuestionBase {
   id: string
   items: string[]
+  trains?: PatternRef
   explanation?: string
   instruction?: string
   bare?: boolean

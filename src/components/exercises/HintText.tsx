@@ -40,6 +40,8 @@ interface HintTextProps {
   reading?: Reading
   /** Kamus pembaca teks ini kalau bukan kamus tampilan: potongan kalimat soal yang memotong kata berkanji (fillReading.ts). */
   dictionary?: ReadonlyMap<string, Gloss>
+  /** Letak huruf yang berbeda dari jawaban pengguna; katanya ditandai di lembar jawaban salah. */
+  marked?: ReadonlySet<number>
   className?: string
 }
 
@@ -173,6 +175,17 @@ export function ReadingWord({
   )
 }
 
+/** Nomor kata yang memuat huruf bertanda. */
+function markedWords(words: readonly WordLetters[], marked?: ReadonlySet<number>): Set<number> {
+  const found = new Set<number>()
+  let at = 0
+  words.forEach((word, index) => {
+    const end = at + word.segment.text.length
+    for (; at < end; at += 1) if (marked?.has(at)) found.add(index)
+  })
+  return found
+}
+
 /** Teks Jepang dengan romaji per kata, furigana per kanji, dan arti ketuk. */
 export function HintText({
   text,
@@ -185,6 +198,7 @@ export function HintText({
   lines,
   reading: readingOverride,
   dictionary = displayGlossary,
+  marked,
   className,
 }: HintTextProps) {
   const { taps, audio: aidAudio } = useAid()
@@ -250,6 +264,8 @@ export function HintText({
     groups.push({ index, word, tail: [] })
   })
 
+  const markedAt = useMemo(() => markedWords(words, marked), [words, marked])
+
   const body = (word: WordLetters) =>
     hasKanji(word.segment.text) ? (
       reading.furigana ? (
@@ -292,7 +308,11 @@ export function HintText({
           return (
             <span
               key={index}
-              className={cx(styles.group, reading.romaji && styles.spaced)}
+              className={cx(
+                styles.group,
+                reading.romaji && styles.spaced,
+                markedAt.has(index) && styles.marked,
+              )}
               data-word
             >
               <span className={styles.inner}>{body(word)}</span>

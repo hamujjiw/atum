@@ -403,7 +403,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
           if (q.key === 'relation-guided') {
             await input.fill('わたしはともだちです')
             await check()
-            await expect(page.getByRole('status')).toContainText('Hubungkan kedua kata benda.')
+            await expect(page.getByRole('status')).toContainText('の menghubungkan dua kata benda.')
             await expect(page.getByRole('status')).toContainText('わたしのともだちです')
             await expect(page.getByRole('status').locator('ruby')).toHaveCount(0)
             await capture('07-write-feedback')
