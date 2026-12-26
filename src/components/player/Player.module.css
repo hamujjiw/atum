@@ -889,6 +889,16 @@
   .reviewing > .dock > .feedback {
     position: relative;
   }
+
+  /* Soal susun terpanjang (`fitToScreen` di OrderExercise): susunan yang salah tetap utuh di atas lembar koreksi. */
+  .reviewing:has(:is([data-fit='review'], [data-fit='least'])) > .body {
+    padding-block: 0;
+  }
+
+  .reviewing:has([data-fit='least']) > .dock > .feedback {
+    gap: var(--space-1);
+    padding-block: var(--space-2) calc(var(--space-3) + env(safe-area-inset-bottom));
+  }
 }
 
 @media (max-width: 1023px) {

@@ -463,6 +463,12 @@
   display: none;
 }
 
+/* Lepas dari baris tanpa `display: none`, yang mengulang gerak masuk ubin tiap kali kembali tampil. */
+.bank[data-fit] .tokenEmpty {
+  position: absolute;
+  visibility: hidden;
+}
+
 .token {
   display: inline-flex;
   align-items: center;
@@ -1259,4 +1265,46 @@
   font-size: var(--type-caption);
   line-height: var(--type-caption-leading);
   text-wrap: balance;
+}
+
+/*
+ * Soal susun panjang (`fitToScreen` di OrderExercise): dirapatkan hanya kalau halamannya melebihi layar. Ubin cukup
+ * setinggi huruf dan furigananya (tetap ≥ 44 px), kucing memakai tingkat 40 px dari Pedoman bagian 4a.
+ */
+.answerArea[data-fit],
+.answerArea[data-fit] + .bank {
+  --row-gap: 4px;
+  --bank-gap: 4px;
+  /* Tinggi ubin dan ukuran kucing ditulis sebaris oleh komponennya. */
+  --tile-h: 45px !important;
+}
+
+.answerArea[data-fit] {
+  min-height: calc(var(--tile-h) + 8px);
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.answerArea[data-fit] + .bank {
+  margin-top: calc(-1 * var(--space-1));
+}
+
+:is(.answerArea[data-fit], .answerArea[data-fit] + .bank) .token {
+  padding-block: 0;
+}
+
+.speech:has(~ .answerArea[data-fit]) {
+  --speaker-cat: 40px !important;
+}
+
+.speech:has(~ .answerArea[data-fit]) .bubble {
+  margin-bottom: 6px;
+}
+
+.answerArea:is([data-fit='review'], [data-fit='least']) {
+  min-height: 0;
+  padding-bottom: 4px;
+}
+
+.title:has(~ .answerArea:is([data-fit='review'], [data-fit='least'])) {
+  display: none;
 }
