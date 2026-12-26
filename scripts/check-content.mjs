@@ -766,8 +766,13 @@ const blueprint = checkCities()
   // jadi soal susun harus menerimanya; tulis di urutan_sah.json.
   const TIME =
     /^(毎朝|まいあさ|まいばん|毎晩|毎日|まいにち|毎週|まいしゅう|毎月|明日|あした|今日|きょう|きのう|昨日|今朝|けさ|今晩|こんばん|来週|先週|来月|先月|来年|らいねん|去年|きょねん|ときどき|いつも)$/
+  // Kata seberapa sering boleh sebelum atau sesudah objeknya: あまり魚を食べません dan 魚をあまり食べません.
+  const OFTEN = /^(あまり|よく|ときどき|いつも)$/
   const missingTimeOrder = (tokens, orders) => {
     if (tokens.some((token) => token.includes('、'))) return null
+    const often = tokens.findIndex((token, i) => OFTEN.test(token) && tokens[i + 2] === 'を')
+    if (often >= 0 && !orders.some((order) => order.includes(`を${tokens[often]}`)))
+      return `${tokens[often]} sesudah objek`
     const topic = tokens.indexOf('は')
     const at = tokens.findIndex((token) => TIME.test(token))
     if (

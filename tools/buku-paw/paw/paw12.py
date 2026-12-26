@@ -39,7 +39,7 @@ BOOK = Book(
                 fill('たんじょうびは何月ですか', '何月', hint='bulan apa'),
                 fill('たんじょうびは三月です', '三月', hint='Maret'),
                 order('たんじょうびは十月です', ['たんじょうび', 'は', '十月', 'です']),
-                write('Tulis: "Bulan Mei."', '五月です'),
+                write('Tulis: "Ulang tahun saya bulan Mei."', 'たんじょうびは五月です'),
             ],
         ),
         Pattern(
@@ -57,7 +57,7 @@ BOOK = Book(
                 fill('なんさいですか', 'なんさい', hint='umur berapa'),
                 fill('私ははたちです', 'はたち', hint='20 tahun'),
                 order('子どもは五さいです', ['子ども', 'は', '五さい', 'です']),
-                write('Tulis: "Lima tahun."', '五さいです'),
+                write('Tulis: "Umur saya dua puluh tahun."', '私ははたちです'),
             ],
         ),
     ],
@@ -99,7 +99,7 @@ BOOK = Book(
     final=[
         read('たんじょうびは十月です'),
         read('子どもは五さいです'),
-        write('Tulis: "Bulan Maret."', '三月です'),
+        write('Tulis: "Ulang tahun saya bulan Maret."', 'たんじょうびは三月です'),
         kanji_write(('いちがつ', '一月'), ('いちねん', '一年'), ('にち', '日')),
     ],
     can=[

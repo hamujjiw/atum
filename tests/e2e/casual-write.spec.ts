@@ -32,6 +32,27 @@ test('laporan 24 Desember: bentuk santai わけではない diterima di Paw 102'
     expect(isCasualWrite(bag, wrong), wrong).toBe(false)
 })
 
+test('kata seberapa sering dan kata waktu boleh sesudah objeknya di soal tulis', () => {
+  for (const [paw, key, answer] of [
+    [14, 'amari-transfer', '本をあまり読みません'],
+    [14, 'amari-transfer', 'わたしは本をあまりよみません'],
+    [14, 'amari-guided', 'テレビをあまり見ません'],
+    [22, 'mashita-guided', 'ラーメンをきのう食べました'],
+    [39, 'must-med-guided', '薬を毎日飲まなければなりません'],
+    [116, 'rev-write-b', '学生の時はうどんを毎日食べたものです'],
+  ] as const)
+    expect(gradeCoursePawWrite(find(paw, key), answer), answer).toBe('correct')
+  for (const wrong of ['本をよく読みません', '本があまり読みません', '本をあまり読みます'])
+    expect(gradeCoursePawWrite(find(14, 'amari-transfer'), wrong), wrong).not.toBe('correct')
+})
+
+test('contoh jawaban menyebut pokok yang ditanya soalnya', () => {
+  expect(find(8, 'i-guided').example).toBe('コーヒーは熱いです')
+  expect(find(12, 'age-guided').example).toBe('子どもは五さいです')
+  for (const answer of ['コーヒーは熱いです', '熱いです'])
+    expect(gradeCoursePawWrite(find(8, 'i-guided'), answer), answer).toBe('correct')
+})
+
 test('bentuk sopan dari tiap golongan kata', () => {
   for (const [plain, polite] of [
     ['行く', '行きます'],
