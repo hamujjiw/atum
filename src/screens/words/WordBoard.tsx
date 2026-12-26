@@ -1,3 +1,4 @@
+import { usePracticeMarks } from '@/hooks/usePracticeMarks'
 import { useEffect, useMemo, useState } from 'react'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
@@ -93,6 +94,7 @@ export function WordBoard() {
   )
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const activeSrs = useActiveSrs(true)
+  const wordsDone = usePracticeMarks('words')
   const practiced = pawWordSections.filter(
     (section) =>
       section.city === value && section.words.some((word) => Boolean(activeSrs.items[word.id])),
@@ -302,6 +304,7 @@ export function WordBoard() {
           cells={practiced.map((section) => ({
             id: section.pawId,
             text: String(section.number),
+            done: wordsDone(section.pawId),
             label: t.words.section(
               section.number,
               section.title ? section.title[localeService.locale] : t.paw01.title,

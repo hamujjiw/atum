@@ -9,6 +9,8 @@ export interface DevicePrefs {
   installIntroDay: string
   /** Soal latihan pola dan partikel yang baru muncul, dipisah garis tegak (lihat domain/patternPractice). */
   practiceSeen: string
+  /** Pecahan latihan yang sudah pernah diselesaikan, dipisah garis tegak (lihat domain/practiceMarks). */
+  practiceDone: string
 }
 
 const KEY = 'atum:prefs'
@@ -19,13 +21,19 @@ const DEFAULTS: DevicePrefs = {
   toursSeen: '',
   installIntroDay: '',
   practiceSeen: '',
+  practiceDone: '',
 }
 
 const REVIEW_SEGMENTS = new Set<DevicePrefs['reviewSegment']>(['ulangan', 'pola', 'ujian'])
 
 function validPref<K extends keyof DevicePrefs>(key: K, value: unknown): value is DevicePrefs[K] {
   if (key === 'adminAllLearned') return typeof value === 'boolean'
-  if (key === 'toursSeen' || key === 'installIntroDay' || key === 'practiceSeen')
+  if (
+    key === 'toursSeen' ||
+    key === 'installIntroDay' ||
+    key === 'practiceSeen' ||
+    key === 'practiceDone'
+  )
     return typeof value === 'string'
   if (key === 'reviewSegment')
     return typeof value === 'string' && REVIEW_SEGMENTS.has(value as DevicePrefs['reviewSegment'])

@@ -16,6 +16,8 @@ interface LetterWriteProps {
   onClose: () => void
   /** Pindah ke huruf berikutnya yang sudah dipelajari, supaya bisa menulis banyak huruf berturut-turut. */
   onNext?: () => void
+  /** Hurufnya selesai ditulis, dengan atau tanpa contoh. */
+  onWritten: () => void
 }
 
 /** Saklar Contoh di pojok lembar menulis: bentuk huruf dan urutannya tampil atau disembunyikan. */
@@ -29,7 +31,15 @@ export function ExampleSwitch({ on, onChange }: { on: boolean; onChange: (on: bo
 }
 
 /** Latihan menulis huruf atau kanji dari lembar detailnya, di luar alur belajar dan tanpa mengubah progres. */
-export function LetterWrite({ id, letter, label, guided, onClose, onNext }: LetterWriteProps) {
+export function LetterWrite({
+  id,
+  letter,
+  label,
+  guided,
+  onClose,
+  onNext,
+  onWritten,
+}: LetterWriteProps) {
   const kana = label === undefined
   const [attempt, setAttempt] = useState(0)
   const [done, setDone] = useState(false)
@@ -49,7 +59,10 @@ export function LetterWrite({ id, letter, label, guided, onClose, onNext }: Lett
           guided,
           ...(label ? { label } : {}),
         }}
-        onDone={() => setDone(true)}
+        onDone={() => {
+          setDone(true)
+          onWritten()
+        }}
         example={<StrokeSteps letter={letter} kind={kana ? 'kana' : 'kanji'} />}
       />
       <div className={styles.writeActions}>

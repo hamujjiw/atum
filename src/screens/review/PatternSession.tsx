@@ -1,3 +1,4 @@
+import { markPractice } from '@/hooks/usePracticeMarks'
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
@@ -59,6 +60,7 @@ function PatternSessionInner({ params }: { params: URLSearchParams }) {
       correct: [...first.values()].filter(Boolean).length,
       total: first.size,
     })
+    if (particle && particle !== ALL_PARTICLES) markPractice('particle', [particle])
     setDone({ outcome, durationMs: result.durationMs })
   }
 

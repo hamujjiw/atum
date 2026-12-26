@@ -557,7 +557,7 @@ test('kanji: coba tulis dari lembar detail tanpa mengubah progres', async ({ pag
     scale: 'css',
   })
   for (let index = 0; index < total; index += 1) await traceStroke(page, index)
-  await dialog.getByRole('button', { name: 'Tulis tanpa contoh', exact: true }).click()
+  await dialog.getByRole('switch', { name: 'Contoh', exact: true }).click()
   await expect(dialog.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
   // Menulis dari ingatan tetap memberi petunjuk: titik biru di awal goresan pertama, bentuknya diingat sendiri.
   await expect(dialog.locator('svg[aria-label] circle')).toHaveCount(1)
@@ -568,7 +568,7 @@ test('kanji: coba tulis dari lembar detail tanpa mengubah progres', async ({ pag
   await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.85, { steps: 8 })
   await page.mouse.up()
   await expect(dialog.locator('svg[aria-label] [class*="traceGuide"]')).toHaveCount(1)
-  await dialog.getByRole('button', { name: 'Ulangi dari awal', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Dari awal', exact: true }).click()
   await expect(dialog.getByText(`Goresan 1 dari ${total}`)).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBe(before)
 })
@@ -590,7 +590,8 @@ test('kanji: latihan menulis berpindah ke kanji berikutnya tanpa mengubah progre
   const before = await page.evaluate(() => localStorage.getItem('atum:v1'))
   await page.getByRole('button', { name: 'Latihan', exact: true }).click()
   await page.getByRole('button', { name: 'Menulis', exact: true }).click()
-  const dialog = page.getByRole('dialog')
+  await page.getByRole('button', { name: 'Tulis semua', exact: true }).click()
+  const dialog = page.getByRole('dialog').filter({ has: page.locator('svg[aria-label]') })
   await expect(dialog.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
   const first = await dialog.getByText(/^Goresan 1 dari \d+$/).textContent()
   await settled(page)

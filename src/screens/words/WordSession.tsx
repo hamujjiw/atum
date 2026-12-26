@@ -1,3 +1,4 @@
+import { markPractice } from '@/hooks/usePracticeMarks'
 import { useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
@@ -51,6 +52,7 @@ export function WordSession({ mode = 'practice' }: { mode?: 'practice' | 'confus
       })),
       perfect: result.perfect,
     })
+    if (paw) markPractice('words', [paw])
     setDone({ outcome, result })
   }
 

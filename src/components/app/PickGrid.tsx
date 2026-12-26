@@ -1,4 +1,5 @@
 import { cx } from '@/lib/cx'
+import { t } from '@/strings'
 import styles from './PickGrid.module.css'
 
 export interface PickCell {
@@ -10,6 +11,8 @@ export interface PickCell {
   noteJp?: boolean
   /** Nama lengkap untuk pembaca layar kalau tulisannya saja belum cukup. */
   label?: string
+  /** Sudah pernah diselesaikan: latarnya emas pudar, tetap bisa dipilih lagi. */
+  done?: boolean
 }
 
 /**
@@ -30,12 +33,12 @@ export function PickGrid({
 }) {
   return (
     <div className={styles.grid} data-columns={columns}>
-      {cells.map(({ id, text, note, noteJp, label }) => (
+      {cells.map(({ id, text, note, noteJp, label, done }) => (
         <button
           key={id}
           type="button"
-          className={styles.cell}
-          aria-label={label}
+          className={cx(styles.cell, done && styles.done)}
+          aria-label={label && done ? `${label}, ${t.kana.practiced}` : label}
           onClick={() => onPick(id)}
         >
           <span
@@ -50,6 +53,7 @@ export function PickGrid({
               {note}
             </span>
           )}
+          {done && !label && <span className="sr-only">{t.kana.practiced}</span>}
         </button>
       ))}
     </div>

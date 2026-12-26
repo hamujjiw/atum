@@ -1,3 +1,4 @@
+import { usePracticeMarks, useWriteMarks } from '@/hooks/usePracticeMarks'
 import { Mastery } from '@/components/ui/Mastery'
 import { useEffect, useState } from 'react'
 import page from '@/components/app/Page.module.css'
@@ -66,6 +67,8 @@ function WithReading({ word }: { word: KanjiWord }) {
   )
 }
 
+const pawKey = (paw: number | string | undefined) => `paw-${String(paw ?? '').padStart(2, '0')}`
+
 /** Tab Huruf bagian Kanji: kanji dari Tahap 2 dan seterusnya, dilatih di dalam kata, belajar 2 per sesi. */
 export function KanjiBoard() {
   const isKanjiLearned = useKanjiLearned()
@@ -130,6 +133,14 @@ export function KanjiBoard() {
     .map((paw) => ({ paw: paw.paw, kanji: paw.kanji.filter((item) => level(item.id) > 0) }))
     .filter((group) => group.kanji.length > 0)
   const toWrite = writePaws.find((group) => String(group.paw) === writePaw)?.kanji ?? learnedKanji
+  const writeDone = usePracticeMarks('write')
+  const relearnDone = usePracticeMarks('kanji')
+  const markWritten = useWriteMarks(
+    writePaws.map((group) => ({
+      id: pawKey(group.paw),
+      letters: group.kanji.map((item) => item.id),
+    })),
+  )
   const nextToWrite = (item: Item) => {
     const from = kanji.indexOf(item)
     return (
@@ -142,6 +153,8 @@ export function KanjiBoard() {
   const autoAudio = user?.settings.autoAudio ?? true
   const pick = (kind: 'write' | 'relearn') => {
     if (guestBlocked) go('/kana', { state: { script: 'kanji' } })
+    // Satu kelompok saja tidak perlu dipilih: langsung menulis.
+    else if (kind === 'write' && writePaws.length < 2) startWriting(null)
     else setPicking(kind)
   }
   const startWriting = (paw: string | null) => {
@@ -336,6 +349,7 @@ export function KanjiBoard() {
             letter={open.jp}
             label={open.meaning ?? ''}
             guided={writeGuided}
+            onWritten={() => markWritten(open.id)}
             onClose={() => setWriting(false)}
             onNext={
               writeNext &&
@@ -449,7 +463,7 @@ export function KanjiBoard() {
         footer={
           picking === 'write' && (
             <Button block onClick={() => startWriting(null)}>
-              {t.patterns.particlesAll}
+              {t.kana.writeAll}
             </Button>
           )
         }
@@ -461,11 +475,10 @@ export function KanjiBoard() {
             id: String(group.paw),
             text: group.kanji[0]!.jp,
             note: group.paw === undefined ? '' : `Paw ${group.paw}`,
+            done: (picking === 'relearn' ? relearnDone : writeDone)(pawKey(group.paw)),
           }))}
           onPick={(paw) =>
-            picking === 'write'
-              ? startWriting(paw)
-              : go(`/pelajari-kana/kanji?paw=paw-${paw.padStart(2, '0')}`)
+            picking === 'write' ? startWriting(paw) : go(`/pelajari-kana/kanji?paw=${pawKey(paw)}`)
           }
         />
       </BottomSheet>

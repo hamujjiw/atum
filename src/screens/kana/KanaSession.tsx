@@ -1,3 +1,4 @@
+import { markPractice } from '@/hooks/usePracticeMarks'
 import { useMemo, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
@@ -137,6 +138,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
       })),
       perfect: result.perfect,
     })
+    if (paw) markPractice('kanji', [paw])
     setDone({ outcome, result })
   }
 
@@ -153,13 +155,15 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
         romajiMode={kanaScript !== 'kanji' && aidOn(user?.settings.romaji) ? 'always' : 'never'}
         mode={mode === 'learn' ? 'learn' : 'review'}
         label={
-          mode === 'learn'
-            ? t.kana.learnLabel(name)
-            : mode === 'confusable'
-              ? kanaScript === 'kanji'
-                ? t.kana.kanjiConfusableTitle
-                : t.kana.confusableLabel(name)
-              : t.kana.practiceLabel(name)
+          paw
+            ? t.kana.relearn
+            : mode === 'learn'
+              ? t.kana.learnLabel(name)
+              : mode === 'confusable'
+                ? kanaScript === 'kanji'
+                  ? t.kana.kanjiConfusableTitle
+                  : t.kana.confusableLabel(name)
+                : t.kana.practiceLabel(name)
         }
         onExit={back}
         onFinish={finish}
@@ -175,7 +179,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
         title={
           result.perfect
             ? t.summary.perfectTitle
-            : mode === 'learn'
+            : mode === 'learn' && !paw
               ? kanaScript === 'kanji'
                 ? t.kana.learnKanjiDone
                 : t.kana.learnDone
@@ -190,7 +194,7 @@ function KanaSessionInner({ mode, script }: { mode: Mode; script?: string }) {
           questions: plan.questions.length,
         })}
         items={
-          mode === 'learn'
+          mode === 'learn' && !paw
             ? newItemsText(outcome.newItems)
             : t.kana.practiceCount(plan.questions.length)
         }

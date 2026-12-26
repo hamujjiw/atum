@@ -287,6 +287,9 @@ interface KanjiPlan {
  * Sesi kanji di tab Huruf (beta): kenalan 2 kanji baru, atau latihan kanji yang paling lemah. Kanji selalu
  * dilatih di dalam kata (tugas 19): cara baca dan arti kata yang memakainya, susun kata dari ubin kanji, dan
  * papan di kota yang semua kanjinya sudah dipelajari.
+ *
+ * `only` membatasi ke kanji tertentu yang sudah dipelajari: belajar ulang kanji satu Paw (alurnya sama dengan pertama
+ * kali), atau latihan kanji satu kota. `bare`: semua soal artinya tampil tanpa bantuan, bukan hanya penutupnya.
  */
 export function planKanjiSession(
   mode: 'learn' | 'practice',
@@ -335,6 +338,7 @@ export function planKanjiSession(
     const fresh = only
       ? learned.filter((item) => only.has(item.id))
       : nextKanjiToLearn(dictionary, srs, available)
+    if (only && fresh.length === 0) return { questions: [], freshIds: [] }
     const others = learned.filter((item) => !fresh.includes(item))
     const warm = sample(others, 2)
     const known = [...fresh, ...others]

@@ -1972,6 +1972,8 @@ export const t: Strings = {
     writeNextKana: 'Next character',
     writeBackKana: 'Go back',
     writeSkip: 'Skip',
+    practiced: 'practiced',
+    writeAll: 'Write them all',
     writePick: 'Which ones?',
     writeExample: 'Example',
     writeDrill: 'Writing',

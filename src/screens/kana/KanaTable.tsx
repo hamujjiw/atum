@@ -1,3 +1,4 @@
+import { usePracticeMarks, useWriteMarks } from '@/hooks/usePracticeMarks'
 import { Mastery } from '@/components/ui/Mastery'
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
@@ -176,6 +177,10 @@ function KanaBoard({ script }: { script: KanaScript }) {
   const toWrite = writeRow
     ? (writeRows.find((row) => row[0]!.id === writeRow) ?? writable)
     : writable
+  const writeDone = usePracticeMarks('write')
+  const markWritten = useWriteMarks(
+    writeRows.map((row) => ({ id: row[0]!.id, letters: row.map((cell) => cell.id) })),
+  )
   const canWrite = open !== null && [...open.kana].length === 1
   const writeNext = open
     ? (toWrite.find((cell) => cells.indexOf(cell) > cells.indexOf(open)) ??
@@ -243,7 +248,7 @@ function KanaBoard({ script }: { script: KanaScript }) {
                   <DrillTile
                     icon="pencil"
                     title={t.kana.writeDrill}
-                    onClick={() => setPicking(true)}
+                    onClick={() => (writeRows.length < 2 ? startWriting(null) : setPicking(true))}
                   />
                 )}
                 {canConfusable && (
@@ -335,6 +340,7 @@ function KanaBoard({ script }: { script: KanaScript }) {
             id={open.id}
             letter={open.kana}
             guided={writeGuided}
+            onWritten={() => markWritten(open.id)}
             onClose={() => setWriting(false)}
             onNext={writeNext && (() => showLetter(writeNext))}
           />
@@ -417,7 +423,7 @@ function KanaBoard({ script }: { script: KanaScript }) {
         title={t.kana.writePick}
         footer={
           <Button block onClick={() => startWriting(null)}>
-            {t.patterns.particlesAll}
+            {t.kana.writeAll}
           </Button>
         }
       >
@@ -428,6 +434,7 @@ function KanaBoard({ script }: { script: KanaScript }) {
             text: row[0]!.kana,
             note: row.map((cell) => cell.kana).join(''),
             noteJp: true,
+            done: writeDone(row[0]!.id),
           }))}
           onPick={startWriting}
         />

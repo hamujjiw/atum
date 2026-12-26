@@ -1995,6 +1995,8 @@ export const t = {
     writeNextKana: 'Huruf berikutnya',
     writeBackKana: 'Kembali',
     writeSkip: 'Lewati',
+    practiced: 'sudah dilatih',
+    writeAll: 'Tulis semua',
     writePick: 'Tulis yang mana?',
     writeExample: 'Contoh',
     writeDrill: 'Menulis',
