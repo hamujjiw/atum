@@ -74,6 +74,8 @@ export function writePacks(texts, clipHash, speaker) {
   const paused = []
   const katakana = []
   const recorded = []
+  // Huruf Hiragana dan Katakana yang bunyinya sama menunjuk satu klip.
+  const letters = new Map()
   for (const entry of texts) {
     const hash = clipHash(entry)
     if (!existsSync(join(CACHE, `${hash}.mp3`))) {
@@ -87,6 +89,11 @@ export function writePacks(texts, clipHash, speaker) {
     if (result.status === 'periksa')
       notes.push(`${entry.key}\t${result.problems.join(', ')}\t${result.phonemes}`)
     if (entry.pack >= SPLIT) throw new Error(`nomor paket ${entry.pack} harus di bawah ${SPLIT}`)
+    if (letters.has(hash)) {
+      clips[entry.key] = letters.get(hash)
+      recorded.push(sentFingerprint(entry))
+      continue
+    }
     // Paket yang melewati PACK_LIMIT diteruskan ke paket lanjutan: bagian ke-n paket p bernomor n * SPLIT + p, jadi
     // nomor paket lain tidak bergeser.
     let id = parts.get(entry.pack) ?? entry.pack
@@ -98,6 +105,7 @@ export function writePacks(texts, clipHash, speaker) {
     }
     packs.set(id, pack)
     clips[entry.key] = [id, pack.size, data.length]
+    if (entry.speaker === 'kana') letters.set(hash, clips[entry.key])
     if (midMarks(entry).length) paused.push(entry.key)
     if (sentInKatakana(entry)) katakana.push(entry.key)
     recorded.push(sentFingerprint(entry))

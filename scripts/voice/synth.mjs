@@ -14,8 +14,6 @@ import { CACHE, RATE, encode, fillCacheFromPacks, pcm16, writePacks } from './pa
 import { VOICES, clipHash, spoken, voiceOf } from './shared.mjs'
 
 const SLOW_RATE = 0.75
-// Huruf tunggal versi pelan (tombol kura-kura di soal dengar huruf) jauh lebih pelan supaya konsonannya jelas.
-const LETTER_SLOW_RATE = 0.5
 const GAP_MS = 1800
 // Jeda di dalam satu teks (tanda 、 di versi pelan) jauh lebih pendek dari ini.
 const SPLIT_MS = 1300
@@ -113,7 +111,7 @@ const jobs = texts
     id: clipHash(entry),
     text: entry.text,
     slow: entry.slow,
-    rate: entry.slow ? (entry.speaker === 'kana' ? LETTER_SLOW_RATE : SLOW_RATE) : 1,
+    rate: entry.slow ? SLOW_RATE : 1,
     speaker: entry.speaker,
     voice: voiceOf(entry),
   }))
@@ -121,6 +119,15 @@ const jobs = texts
   .filter((job) => refresh.has(job.id) || !existsSync(join(CACHE, `${job.id}.mp3`)))
 
 console.log(`${taken} klip diambil dari paket, ${jobs.length} perlu dibuat dengan Azure.`)
+// Suara huruf berubah-ubah tiap direkam, jadi rekamannya dipilih dari banyak percobaan, bukan dibuat di sini.
+const letters = jobs.filter((job) => job.speaker === 'kana')
+if (letters.length) {
+  console.error(
+    `Berhenti: ${letters.length} klip huruf belum ada (${letters.slice(0, 5).map((job) => job.text)}). ` +
+      'Buat dulu dengan tools/voice/huruf.py.',
+  )
+  process.exit(1)
+}
 const MANY = 300
 if (jobs.length > MANY && process.env.VOICE_ALLOW_MANY !== '1') {
   console.error(
