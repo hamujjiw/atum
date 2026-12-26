@@ -187,6 +187,8 @@ Pola yang hanya berlabel N2 atau N1 (34 dari 144, kelas F) sudah dikeluarkan dar
 
 **Pola susulan:** pola yang ditambahkan ke Paw yang sudah tayang didaftarkan bersama kata barunya di `src/domain/pawAdded.ts`. Yang sudah melewati langkahnya melihat kartu "Pola baru" di Ulangan > Pola, yang membuka sesi pertama yang masih berisi kata belum dikenal dan hilang sesudah semuanya dipelajari. Katanya tidak masuk Ulangan sebelum dikenalkan. Yang sedang di tengah jari mendapat kartu kata dan kartu polanya di sesi berikutnya (`src/domain/pawMissed.ts`). Tidak ada progres yang dibuka lagi atau diulang paksa.
 
+**Ejaan kanji pola:** pola yang di kunci jawaban ditulis kana tetap benar kalau diketik dengan kanji lazimnya (に伴って, に対して, 出来ます, 貰います), laporan pengguna 26 Desember 2026. Daftarnya satu untuk semua Paw di `src/domain/writtenForms.ts`, dipakai `gradeCoursePawWrite`. Pola baru yang lazim berkanji ditambahkan ke daftar itu; `tests/e2e/written-forms.spec.ts` gagal kalau ada contoh jawaban yang ditolak dengan ejaan kanji polanya, atau kalau kalimat lain ikut diterima.
+
 ### Soal isian dari tabel kurasi
 
 Pedoman G47 (12 Desember 2026). Soal isian (L09) mulai Paw `dari_paw` (sekarang 3) berasal dari satu baris `tools/content-generator/pola_isian.json`: kalimat Paw dengan bagian pola ditutup dan tiga pengecoh yang membuat kalimat salah. Di Paw tampil tiga pilihan, di Latihan soal empat, dari baris yang sama. Baris bertanda `arti` (pengecoh benar secara tata bahasa tetapi artinya lain) dan `paw` hanya dipakai di Paw. Pola yang berpusat pada partikel ditutup bersama kata di sekitarnya, supaya yang diuji polanya.
